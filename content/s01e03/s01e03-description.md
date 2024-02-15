@@ -1,7 +1,7 @@
-We start out two part read-through of the CubeSat Design Specification document by diving head-first into the mechanical specs. This video is for you if you have just started learning about CubeSats or if you don't usually read a lot of technical docs and want to prepare for hands-of CubeSat development.
+We start our two part read-through of the CubeSat Design Specification document by diving head-first into the mechanical specs. This video is for you if you have just started learning about CubeSats or if you don't usually read a lot of technical docs and want to prepare for hands-on CubeSat development.
 
 # Corrections
-19:09 Slight correction here: 25% recessed surface are of the rails concerns the X and Y sides, I couldn't find a spec for the diameter of the deploymend switch holes on the Z ends.
+19:09 Slight correction here: 25% recessed surface are of the rails concerns the X and Y sides, I couldn't find a spec for the diameter of the deployment switch holes on the Z ends.
 
 # Sumamry
 - Purpose: "... to help ensure the success and safety of the mission, as well as provide
@@ -16,7 +16,7 @@ baseline requirements for CubeSat developers to design their spacecraft, such th
 - Side panels may not overlap the rails
 - Z- and Z+ standoffs: 0.1mm - 7.0mm
 - Z- side gets inserted into the dispenser first, so Z+ will be out first
-- Just looking at the [CIFP](https://www.cubesat.org/s/CP-CIFP-20W-Public-Version.pdf) makes a lot more clear
+- Just looking at the [CIFP](https://www.cubesat.org/s/CP-CIFP-20W-Public-Version.pdf) makes a lot clearer
 - Deployables need to be constrained to the envelope of the CubeSat when stowed. Duh.
 - Deployment switches are located in the Z+ rail ends
 - Maximum mass for 2U is specified to be 4kg, but this may be less. Check launch provider specs.
@@ -24,13 +24,12 @@ baseline requirements for CubeSat developers to design their spacecraft, such th
 - Materials for the structure: Aluminum 6061 and 7075. I will go with 6061 for the lower price. Hard anodized for sure.
 - Separation spring on the Z- face: Max. 6.7N force and more than 2.5mm stroke.
 
-
 # Timestamps
 03:37 Purpose of the document
 04:49 General Specifications
 06:05 Outgassing
 07:38 Mechanical Specifications
-14:20 Prortrusions and the CIFP
+14:20 Protrusions and the CIFP
 17:00 Deployables
 17:42 Surface Roughness and Anodization
 19:12 Deployment Switches
@@ -41,6 +40,8 @@ baseline requirements for CubeSat developers to design their spacecraft, such th
 
 # Repo Links
 [CDS Mechanical Specs Notes (stuff that needs more investigating, etc.)](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/s01e03/CDS-mechanical-notes.md)
+[CDS with my highlighting](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/s01e03/CDS-mechanical-notes.md)
+
 
 # Links
 [Cal Poly: CubeSat Design Specification (CP-CDS-R14.1)](https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf)
