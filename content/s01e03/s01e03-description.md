@@ -3,7 +3,7 @@ We start our two part read-through of the CubeSat Design Specification document 
 # Corrections
 19:09 Slight correction here: 25% recessed surface are of the rails concerns the X and Y sides, I couldn't find a spec for the diameter of the deployment switch holes on the Z ends.
 
-# Sumamry
+# Summary
 - Purpose: "... to help ensure the success and safety of the mission, as well as provide
 baseline requirements for CubeSat developers to design their spacecraft, such that they will be compatible with as many CubeSat dispensers and launch opportunities as possible."
 - Launch Provider specs take precedence!
@@ -40,7 +40,7 @@ baseline requirements for CubeSat developers to design their spacecraft, such th
 
 # Repo Links
 [CDS Mechanical Specs Notes (stuff that needs more investigating, etc.)](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/s01e03/CDS-mechanical-notes.md)
-[CDS with my highlighting](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/s01e03/CDS-mechanical-notes.md)
+[CDS with my highlighting](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/s01e03/CDS+REV14_1+2022-02-09-annotated.pdf)
 
 
 # Links
