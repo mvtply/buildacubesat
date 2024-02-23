@@ -2,6 +2,7 @@
 
 ## Investigate
 - Inhibits: What exactly is a physical device? Does this just mean hardware, not software? Is a FET enough or does it have to be a relay?
+- Not defined in the CDS: How much electrical power may a CubeSat store? May be defined in LP specs?
 
 ## Summary
 - CubeSat needs to be electrically inert (except for a battery protection circuit and a real time clock (RTC) that may be powered) until it is deployed.
