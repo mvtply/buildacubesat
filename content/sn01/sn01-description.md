@@ -1,5 +1,8 @@
 In this video we find out what’s the cheapest way to get your CubeSat to orbit in 2024 and talk about approximate cost.
 
+# Errata
+02:23 Of course, reusability also greatly contributes to Falcon 9's lower launch costs.
+
 # Links
 @BPSspace
 @scottmanley
@@ -22,3 +25,4 @@ In this video we find out what’s the cheapest way to get your CubeSat to orbit
 11. [SpaceX Transporter-6 Live Stream](https://www.youtube.com/watch?v=lSRXacd8wU8)
 
 Get in touch: <https://buildacubesat.space>
+Looking for a non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>
