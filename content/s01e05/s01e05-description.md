@@ -21,10 +21,5 @@ I found out more about the EXA Kratos on cubesatshop.com: This is a fully legit 
 # Links
 [Subscribe to the satsearch.co newsletter](https://satsearch.co/#mc_embed_signup)
 
-# Music Credits
-Local Elevator by Kevin MacLeod is licensed under a Creative Commons Attribution 4.0 license. https://creativecommons.org/licenses/by/4.0/
-Source: http://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300012
-Artist: http://incompetech.com/ 
-
 Get in touch: <https://buildacubesat.space>
 Looking for a non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>

@@ -8,4 +8,5 @@
 - Minimize use of threadlocker
 - No thread inserts (Helicoils, etc.)
 - No dead weight
-- Didn't mention it, but of course budget friendly and made of Aluminum 6061
+- Budget friendly
+- Made of Aluminum 6061 with 304 / A2 stainless steel fasteners (ISO 3506)

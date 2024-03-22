@@ -7,8 +7,8 @@
 | Episode | s01e03 | Released | CubeSat Standard Read-Through: Mechanical Specifications (Part 1 of 2) | 11 Feb 2024 |
 | Episode | s01e04 | Released | CubeSat Standard Read-Through: Electrical Specifications (Part 2 of 2) | 25 Feb 2024 |
 | Side Note | sn01 | Released | Launching a CubeSat to Space: Rideshare Missions Explained | 08 Mar 2024 |
-| Episode | s01e05 | Preproduction | Commercial CubeSat Bus Options | 22 Mar 2024 |
-| Episode | s01e06 | Development | CubeSat Structure: My Take on Iterative Design | 31 Mar 2024 |
+| Episode | s01e05 | Scheduled | Commercial CubeSat Bus Options | 22 Mar 2024 |
+| Episode | s01e06 | Postproduction | CubeSat Structure: My Take on Iterative Design | 31 Mar 2024 |
 | Side Note | sn02 | Postproduction | Direct to Cell Technology in 2024: A Quick Summary | 14 Apr 2024 |
 | Episode | s01e07 | Development | CubeSat Structure: Rails | 21 Apr 2024 |
 | Episode | s01e08 | Development | Battery selection for a CubeSat EPS | 05 May 2024 |
@@ -24,4 +24,4 @@
 | Episode | s01e16 | Idea | Launch Provider Shootout: Nanoracks vs. Exolaunch | 15 Sep 2024 |
 | Episode | s01e17 | Idea | RF Licensing | 29 Sep 2024 |
 | Episode | s01e18 | Idea | Orbital Debris Mitigation | 13 Oct 2024 |
-| #N/A | 2024_review | Idea |  | 31 Oct 2024 |
+| Episode | s01e19 | Idea | 2024 Review | 31 Oct 2024 |
