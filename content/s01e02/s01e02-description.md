@@ -15,3 +15,4 @@ Credits
 5. FLIR Blackfly S board level camera (here sans lens): https://www.flir.com/products/blackfly-s-board-level/
 
 Get in touch: https://buildacubesat.space
+Looking for a non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>

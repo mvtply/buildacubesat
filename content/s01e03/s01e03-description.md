@@ -41,7 +41,7 @@ baseline requirements for CubeSat developers to design their spacecraft, such th
 # Repo Links
 [CDS Mechanical Specs Notes (stuff that needs more investigating, etc.)](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/s01e03/CDS-mechanical-notes.md)
 [CDS with my highlighting](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/s01e03/CDS+REV14_1+2022-02-09-annotated.pdf)
-
+[Upcoming content](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/content-plan.md)
 
 # Links
 [Cal Poly: CubeSat Design Specification (CP-CDS-R14.1)](https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf)
@@ -52,3 +52,4 @@ baseline requirements for CubeSat developers to design their spacecraft, such th
 2. [Deployment Switch (SUPSI Space Lab)](https://tisat.supsi.ch/structeres-machanics-and-materials/) 
 
 Get in touch: <https://buildacubesat.space>
+Looking for a non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>

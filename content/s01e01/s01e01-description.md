@@ -11,3 +11,4 @@ Credits
 [3] AST SpaceMobilde, https://ast-science.com/
 
 Get in touch: https://buildacubesat.space
+Looking for a non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>
