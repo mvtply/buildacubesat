@@ -31,6 +31,7 @@ In this episode we finish our read-through of the CubeSat Design Specification d
 # Repo Links
 [CDS Mechanical Specs Notes (stuff that needs more investigating, etc.)](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/s01e04/CDS-electrical-notes.md)
 [CDS with my highlighting](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/s01e03/CDS+REV14_1+2022-02-09-annotated.pdf)
+[Upcoming content](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/content-plan.md)
 
 # Links
 [Cal Poly: CubeSat Design Specification (CP-CDS-R14.1)](https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf)
@@ -41,3 +42,4 @@ In this episode we finish our read-through of the CubeSat Design Specification d
 2. [Deployment Switch (Nano Satellite “ITF-2”)](https://www.jstage.jst.go.jp/article/tastj/17/2/17_17.253/_pdf/-char/en) 
 
 Get in touch: <https://buildacubesat.space>
+Looking for a non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>
