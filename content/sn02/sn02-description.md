@@ -1,4 +1,4 @@
-Satellite connection on your phone is about to make a big splash globally. Massive players like Apple, SpaceX, T-Mobile and Qualcomm are investing billions in this vision of planet wide, always on connection. How could small satellites, and specifically, CubeSats use this tech to make their missions easier and safer? That’s what we are talking about in this side note
+Satellite connection on your phone is about to make a big splash globally. Massive players like Apple, SpaceX, T-Mobile and Qualcomm are investing billions in this vision of planet wide, always on connection. How could small satellites, and specifically, CubeSats use this tech to make their missions easier and safer? That's what we are talking about in this side note
 
 # Support Me
 If you are looking for a way to support this channel, [leave a tip :)](https://ko-fi.com/buildacubesat)
@@ -8,7 +8,7 @@ If you are looking for a way to support this channel, [leave a tip :)](https://k
 - #SpaceX is starting to roll out text messaging through #Starlink in 2024 in some countries via partnerships with local network carriers, like #T-Mobile in the US.
 - Calls and data connections are to follow in 2025.
 - Deployment of larger #Starlink #V2 satellites is a driver for the #Starship program's pace. 
-- There is massive investment in DTC technology worldwide with a number of companies starting to bring satellites online – #AST and #Lynk are two of those.
+- There is massive investment in DTC technology worldwide with a number of companies starting to bring satellites online - #AST and #Lynk are two of those.
 - All in all, DTC is here to stay.
 - Potentially, this technology can be used in the future to make data connectivity for small satellites like #CubeSats and #PocketQubes significantly easier and more affordable.
 - It remains to be seen if this is a viable approach, as doppler shift and timing will be different for LTE modem on the ground vs. in LEO.
