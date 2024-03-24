@@ -17,6 +17,7 @@ In this episode we finish our read-through of the CubeSat Design Specification d
 - Testing and dispensers will be discussed in a future video.
 
 # Timestamps
+00:00 Intro
 00:35 Remove Before Flight Feature
 01:15 Deployment Switch
 03:30 Real Time Clock
@@ -41,5 +42,8 @@ In this episode we finish our read-through of the CubeSat Design Specification d
 1. [RBF Feature (Nano Satellite “ITF-2”)](https://www.jstage.jst.go.jp/article/tastj/17/2/17_17.253/_pdf/-char/en) 
 2. [Deployment Switch (Nano Satellite “ITF-2”)](https://www.jstage.jst.go.jp/article/tastj/17/2/17_17.253/_pdf/-char/en) 
 
+# Contact
 Get in touch: <https://buildacubesat.space>
-Looking for a non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>
+If you are looking for a way to support this channel, [leave a tip :)](https://ko-fi.com/buildacubesat)
+
+Need a friendly, non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>

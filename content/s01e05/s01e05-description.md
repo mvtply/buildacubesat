@@ -4,6 +4,7 @@ What if you wanted to buy a 1U CubeSat instead of making it and what are the key
 I found out more about the EXA Kratos on cubesatshop.com: This is a fully legit offering, but the price goes up to 150K for all options, with the Laser emitter option starting at 120K. 
 
 # Timestamps
+00:00 Intro
 01:21 Categories of offerings
 02:15 Endurosat
 04:12 Serenum Space
@@ -21,5 +22,8 @@ I found out more about the EXA Kratos on cubesatshop.com: This is a fully legit 
 # Links
 [Subscribe to the satsearch.co newsletter](https://satsearch.co/#mc_embed_signup)
 
+# Contact
 Get in touch: <https://buildacubesat.space>
-Looking for a non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>
+If you are looking for a way to support this channel, [leave a tip :)](https://ko-fi.com/buildacubesat)
+
+Need a friendly, non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>

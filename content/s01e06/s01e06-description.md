@@ -1,3 +1,5 @@
+In this episode I walk you through my thought process for designing an affordable, easy to use CubeSat structure that should allow for rapid and iterative design.
+
 # Repo Links
 [Structure Goals](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/s01e06/structure-goals.md)
 [Upcoming content](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/content-plan.md)
@@ -10,5 +12,8 @@ Local Elevator by Kevin MacLeod is licensed under a [Creative Commons Attributio
 [Source](http://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300012)
 [Artist](http://incompetech.com/)
 
+# Contact
 Get in touch: <https://buildacubesat.space>
-Looking for a non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>
+If you are looking for a way to support this channel, [leave a tip :)](https://ko-fi.com/buildacubesat)
+
+Need a friendly, non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>

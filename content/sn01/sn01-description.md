@@ -10,7 +10,6 @@ In this video we find out what’s the cheapest way to get your CubeSat to orbit
 @EverydayAstronaut
 [SatCatalog: CubeSat Launch Costs](https://www.satcatalog.com/insights/cubesat-launch-costs/)
 
-
 # Credits
 1. [Space Shot Development Rocket - Avalanche](https://www.youtube.com/watch?v=ggAe2p5uk34)
 2. [SpaceX Starship IFT-2 Broadcast reupload](https://www.youtube.com/watch?v=sSgozq8B-7A)
@@ -24,5 +23,8 @@ In this video we find out what’s the cheapest way to get your CubeSat to orbit
 10. [Nanorack CubeSat Deployment from ISS for Planet](https://www.youtube.com/watch?v=J7vES-3OO74)
 11. [SpaceX Transporter-6 Live Stream](https://www.youtube.com/watch?v=lSRXacd8wU8)
 
+# Contact
 Get in touch: <https://buildacubesat.space>
-Looking for a non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>
+If you are looking for a way to support this channel, [leave a tip :)](https://ko-fi.com/buildacubesat)
+
+Need a friendly, non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>

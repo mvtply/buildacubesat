@@ -1,6 +1,6 @@
 We start our two part read-through of the CubeSat Design Specification document by diving head-first into the mechanical specs. This video is for you if you have just started learning about CubeSats or if you don't usually read a lot of technical docs and want to prepare for hands-on CubeSat development.
 
-# Corrections
+# Errata
 19:09 Slight correction here: 25% recessed surface are of the rails concerns the X and Y sides, I couldn't find a spec for the diameter of the deployment switch holes on the Z ends.
 
 # Summary
@@ -25,6 +25,7 @@ baseline requirements for CubeSat developers to design their spacecraft, such th
 - Separation spring on the Z- face: Max. 6.7N force and more than 2.5mm stroke.
 
 # Timestamps
+00:00 Intro
 03:37 Purpose of the document
 04:49 General Specifications
 06:05 Outgassing
@@ -51,5 +52,8 @@ baseline requirements for CubeSat developers to design their spacecraft, such th
 1. [Fillet and Chamfer (Mechanical Minds)](https://mechanicalsphere.blogspot.com/2018/08/fillet-and-chamfer-why-and-when-to-use_3.html)
 2. [Deployment Switch (SUPSI Space Lab)](https://tisat.supsi.ch/structeres-machanics-and-materials/) 
 
+# Contact
 Get in touch: <https://buildacubesat.space>
-Looking for a non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>
+If you are looking for a way to support this channel, [leave a tip :)](https://ko-fi.com/buildacubesat)
+
+Need a friendly, non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>
