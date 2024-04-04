@@ -41,7 +41,12 @@ If you are looking for a way to support this channel, [leave a tip :)](https://k
 @ANT61
 @ScottManley
 
+# Credits
+[SpaceX + T-Mobile Update](https://www.youtube.com/watch?v=Qzli-Ww26Qs)
+
 # Contact
 Get in touch: <https://buildacubesat.space>
 
 Need a friendly, non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>
+
+This is #sidenote #sn01

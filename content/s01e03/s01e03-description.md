@@ -57,3 +57,5 @@ Get in touch: <https://buildacubesat.space>
 If you are looking for a way to support this channel, [leave a tip :)](https://ko-fi.com/buildacubesat)
 
 Need a friendly, non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>
+
+This is #episode #s01e03
