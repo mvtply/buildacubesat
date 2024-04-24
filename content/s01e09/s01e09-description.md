@@ -1,0 +1,16 @@
+In this episode we are taking a look at the CAD for EPS compartment of my CubeSat, basically where the batteries and the battery management system will go.
+
+# Timestamps
+00:00 Intro
+
+# Repo Links
+[Core CAD files in the Structure Repo](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/core)
+[Upcoming content](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/content-plan.md)
+
+# Contact
+Get in touch: <https://buildacubesat.space>
+If you are looking for a way to support this channel, [leave a tip :)](https://ko-fi.com/buildacubesat)
+
+Need a friendly, non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>
+
+#buildacubesat #episode #s01e09
