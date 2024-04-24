@@ -2,3 +2,4 @@
 
 - DTC Technology Availability
 - Launch becoming much more more affordable
+- Underestimating radiation
