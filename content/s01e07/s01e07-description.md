@@ -2,6 +2,20 @@ In this episode I tell you all about my CubeSat rail design. We get into their v
 
 # Timestamps
 00:00 Intro
+00:08 Cost
+01:08 Assembly
+04:15 PCB Clamp Demo
+05:48 Vibration Mitigation
+08:24 CAD Overview in #fusion360
+08:26 CDS Compliance of Bolt Hole Pattern
+11:57 Panel Mounting Slots
+12:36 Symmetrical Design
+13:05 Alignment Features
+14:47 Board Clamp r2 Changes
+15:30 Prototyping Hardware vs. Flight Hardware
+18:26 Open Design Questions
+19:20 Should I start selling stuff?
+20:05 Outro
 
 # Repo Links
 [Rails CAD files in the Structure Repo](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/rail)

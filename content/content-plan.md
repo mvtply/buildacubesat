@@ -9,19 +9,18 @@
 | Side Note | sn01 | Released | Launching a CubeSat to Space: Rideshare Missions Explained | 08 Mar 2024 |
 | Episode | s01e05 | Released | Commercial CubeSat Bus Options | 22 Mar 2024 |
 | Episode | s01e06 | Released | CubeSat Structure: From Idea to Mockup | 31 Mar 2024 |
-| Side Note | sn02 | Scheduled | Direct to Cell Technology in 2024: A Quick Summary | 14 Apr 2024 |
-| Episode | s01e07 | Preproduction | CubeSat Structure: Rails | 21 Apr 2024 |
-| Episode | s01e08 | Preproduction | Battery selection for a CubeSat EPS | 05 May 2024 |
-| Episode | s01e09 | Preproduction | CubeSat Structure: EPS Bay | 19 May 2024 |
-| Side Note | sn03 | Idea | What's the deal with uModules? | 27 May 2024 |
-| Episode | s01e10 | Development | Electric Power System (EPS): Overview | 02 Jun 2024 |
-| Side Note | sn04 | Idea | How Much Power May a CubeSat Store? | 14 Jun 2024 |
-| Episode | s01e11 | Development | Proposing MacroMod for DIY CubeSat Electronics Prototyping | 23 Jun 2024 |
-| Episode | s01e12 | Idea | Open CubeSat Projects Roundup | 07 Jul 2024 |
-| Episode | s01e13 | Idea | Electric Power System (EPS): Breadboarding | 28 Jul 2024 |
-| Episode | s01e14 | Idea | CubeSat Deployment Switch and Timer Development | 11 Aug 2024 |
-| Episode | s01e15 | Idea | Antenna Pod Development | 01 Sep 2024 |
-| Episode | s01e16 | Idea | Launch Provider Shootout: Nanoracks vs. Exolaunch | 15 Sep 2024 |
-| Episode | s01e17 | Idea | RF Licensing | 29 Sep 2024 |
-| Episode | s01e18 | Idea | Orbital Debris Mitigation | 13 Oct 2024 |
-| Episode | s01e19 | Idea | 2024 Review | 31 Oct 2024 |
+| Side Note | sn02 | Released | Direct to Cell Technology in 2024: A Quick Summary | 14 Apr 2024 |
+| Episode | s01e07 | Scheduled | CubeSat Structure: Rails v1 | 25 Apr 2024 |
+| Episode | s01e08 | Postproduction | Battery selection for a CubeSat EPS | 09 May 2024 |
+| Side Note | sn03 | Idea | Proposing MacroMod for DIY CubeSat Electronics Prototyping | 23 May 2024 |
+| Episode | s01e09 | Postproduction | CubeSat Structure: EPS Bay | 30 May 2024 |
+| Episode | s01e10 | Development | Electrical Power System (EPS): Overview | 13 Jun 2024 |
+| Episode | s01e11 | Development | EPS: Solar Cell Selection | 27 Jun 2024 |
+| Episode | s01e12 | Idea | EPS: Deployment Switch and Timer Development | 18 Jul 2024 |
+| Side Note | sn04 | Idea | What's the deal with uModules? | 25 Jul 2024 |
+| Episode | s01e13 | Idea | EPS: Breadboarding | 01 Aug 2024 |
+| Episode | s01e14 | Idea | Thermal Management: Active vs. Passive | 22 Aug 2024 |
+| Episode | s01e15 | Idea | Antenna Pod Development | 05 Sep 2024 |
+| Episode | s01e16 | Idea | CubeSat Prototyping with PCBWay | 26 Sep 2024 |
+| Episode | s01e17 | Idea | Open CubeSat Projects Roundup | 17 Oct 2024 |
+| Episode | s01e18 | Idea | 2024 Review | 31 Oct 2024 |
