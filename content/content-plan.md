@@ -10,17 +10,17 @@
 | Episode | s01e05 | Released | Commercial CubeSat Bus Options | 22 Mar 2024 |
 | Episode | s01e06 | Released | CubeSat Structure: From Idea to Mockup | 31 Mar 2024 |
 | Side Note | sn02 | Released | Direct to Cell Technology in 2024: A Quick Summary | 14 Apr 2024 |
-| Episode | s01e07 | Scheduled | CubeSat Structure: Rails v1 | 25 Apr 2024 |
-| Episode | s01e08 | Postproduction | Battery selection for a CubeSat EPS | 09 May 2024 |
-| Side Note | sn03 | Idea | Proposing MacroMod for DIY CubeSat Electronics Prototyping | 23 May 2024 |
+| Episode | s01e07 | Released | CubeSat Structure: Rails v1 | 25 Apr 2024 |
+| Episode | s01e08 | Scheduled | Battery Selection for a CubeSat EPS | 11 May 2024 |
+| Side Note | sn03 | Development | Proposing MacroMod for DIY CubeSat Electronics Prototyping | 23 May 2024 |
 | Episode | s01e09 | Postproduction | CubeSat Structure: EPS Bay | 30 May 2024 |
 | Episode | s01e10 | Development | Electrical Power System (EPS): Overview | 13 Jun 2024 |
-| Episode | s01e11 | Development | EPS: Solar Cell Selection | 27 Jun 2024 |
-| Episode | s01e12 | Idea | EPS: Deployment Switch and Timer Development | 18 Jul 2024 |
+| Episode | s01e11 | Development | EPS: Solar Cells | 27 Jun 2024 |
+| Episode | s01e12 | Idea | EPS: Breadboarding | 18 Jul 2024 |
 | Side Note | sn04 | Idea | What's the deal with uModules? | 25 Jul 2024 |
-| Episode | s01e13 | Idea | EPS: Breadboarding | 01 Aug 2024 |
-| Episode | s01e14 | Idea | Thermal Management: Active vs. Passive | 22 Aug 2024 |
-| Episode | s01e15 | Idea | Antenna Pod Development | 05 Sep 2024 |
-| Episode | s01e16 | Idea | CubeSat Prototyping with PCBWay | 26 Sep 2024 |
+| Episode | s01e13 | Development | EPS: Deployment Switch and Timer Development | 01 Aug 2024 |
+| Episode | s01e14 | Idea | EPS: Active vs. Passive Thermal Management | 22 Aug 2024 |
+| Episode | s01e15 | Idea | EPS: Modular PCB Design | 05 Sep 2024 |
+| Episode | s01e16 | Idea | CubeSat Prototyping with PCBWay OR Save Money When Prototyping Hardware | 26 Sep 2024 |
 | Episode | s01e17 | Idea | Open CubeSat Projects Roundup | 17 Oct 2024 |
-| Episode | s01e18 | Idea | 2024 Review | 31 Oct 2024 |
+| Episode | s01e18 | Idea | Year One of Building a CubeSat | 31 Oct 2024 |

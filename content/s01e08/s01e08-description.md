@@ -27,7 +27,7 @@ What do you need to take into account when choosing batteries for the harsh cond
 - [Battery Junction: LG MJ1 INR 18650](https://www.batteryjunction.com/lg-mj1)
 
 # Credits
-1. [Plumbob Fizeau Atomic Test UHD by atomcentral](https://www.youtube.com/watch?v=8PJEpeU00eU)
+1. ["Plumbob Fizeau Atomic Test UHD" by atomcentral](https://www.youtube.com/watch?v=8PJEpeU00eU)
 2. Clip from "Oppenheimer", Universal Pictures
 
 # Contact
