@@ -15,16 +15,16 @@ What do you need to take into account when choosing batteries for the harsh cond
 14:14 Next steps
 
 # Repo Links
-[Notes and datasheets for the mentioned cells](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/s01e08/)
-[Upcoming content](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/content-plan.md)
+- [Notes and datasheets for the mentioned cells](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/s01e08/)
+- [Upcoming content](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/content-plan.md)
 
 # Links
-[Ultra-Low Temperature 18650 Lithium Titanate LTO Battery](https://lithium-titanate-battery.com/ultra-low-temp-18650-lto-battery/)
-[UL Product iQ](https://productiq.ulprospector.com/en)
-[NASA STI](https://www.sti.nasa.gov/)
-[NASA Technical Reports Server (NTRS)](https://ntrs.nasa.gov/search)
-[“Commercial 18650 Lithium-Ion Cells for High-Energy, High-Power, and Radiation Applications](https://hdl.handle.net/hdl:2014/51890)
-[Battery Junction: LG MJ1 INR 18650](https://www.batteryjunction.com/lg-mj1)
+- [Ultra-Low Temperature 18650 Lithium Titanate LTO Battery](https://lithium-titanate-battery.com/ultra-low-temp-18650-lto-battery/)
+- [UL Product iQ](https://productiq.ulprospector.com/en)
+- [NASA STI](https://www.sti.nasa.gov/)
+- [NASA Technical Reports Server (NTRS)](https://ntrs.nasa.gov/search)
+- [“Commercial 18650 Lithium-Ion Cells for High-Energy, High-Power, and Radiation Applications](https://hdl.handle.net/hdl:2014/51890)
+- [Battery Junction: LG MJ1 INR 18650](https://www.batteryjunction.com/lg-mj1)
 
 # Credits
 1. [Plumbob Fizeau Atomic Test UHD by atomcentral](https://www.youtube.com/watch?v=8PJEpeU00eU)
