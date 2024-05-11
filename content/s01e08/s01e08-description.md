@@ -1,7 +1,18 @@
-What do you need to take into account when choosing batteries for the harsh conditions of launching to and operating in space? Find out as I share my journey into the rabbit hole of lithium ion batteries.
+What do you need to take into account when choosing batteries for the harsh conditions of launching to and operating in space? Find out as I share my journey into the rabbit hole of #lithium-ion #18650 #batteries and learn how the @JPL saves the day once again.
 
 # Timestamps
-00:00 Intro
+00:00 Intro and Requirements
+00:57 What's UL-listed?
+01:31 Choosing a form factor
+03:57 Choosing a chemistry
+06:48 Where to look?
+07:57 NASA Research
+08:31 JPL Presentation by Krause et al.
+09:35 The #LG #MJ1 Cell
+10:18 Battery pack configuration: 2S2P
+10:57 UL verification and sourcing
+12:20 Finding a coin cell
+14:14 Next steps
 
 # Repo Links
 [Notes and datasheets for the mentioned cells](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/s01e08/)
@@ -14,6 +25,10 @@ What do you need to take into account when choosing batteries for the harsh cond
 [NASA Technical Reports Server (NTRS)](https://ntrs.nasa.gov/search)
 [“Commercial 18650 Lithium-Ion Cells for High-Energy, High-Power, and Radiation Applications](https://hdl.handle.net/hdl:2014/51890)
 [Battery Junction: LG MJ1 INR 18650](https://www.batteryjunction.com/lg-mj1)
+
+# Credits
+1. [Plumbob Fizeau Atomic Test UHD by atomcentral](https://www.youtube.com/watch?v=8PJEpeU00eU)
+2. Clip from "Oppenheimer", Universal Pictures
 
 # Contact
 Get in touch: <https://buildacubesat.space>

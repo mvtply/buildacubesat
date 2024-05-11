@@ -4,7 +4,7 @@ In this episode we are taking a look at the CAD for EPS compartment of my CubeSa
 00:00 Intro
 
 # Repo Links
-[Core CAD files in the Structure Repo](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/core)
+[Core CAD files in the Structure Repo](https://codeberg.org/buildacubesat-project/bac-structure/src/branch/main/core)
 [Upcoming content](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/content-plan.md)
 
 # Contact
