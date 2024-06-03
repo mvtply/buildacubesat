@@ -1,5 +1,10 @@
-# Things I am counting on that may come back to bite me
+# Things that may come back to bite me
 
-- DTC Technology Availability
-- Launch becoming much more more affordable
-- Underestimating radiation
+- Counting on DTC Technology Availability
+- Counting on Launch becoming much more more affordable
+- Underestimating radiation effects
+- Trying too hard to avoid threads and cables
+- Too unconventional rail design
+- Not keeping it simple enough
+- Undersizing the main or RTC batteries
+- Underestimating temperature swings
