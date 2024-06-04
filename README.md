@@ -18,34 +18,38 @@ This project is very much in its early days. None of the hardware here is flight
 - Made of Aluminum 6061 with 304 / A2 stainless steel fasteners
 
 ## Fusion 360 Files
-As the Fusion 360 binary files are a bit large to host in a repo, please find them in this [Google Drive folder.](https://drive.google.com/drive/folders/121H3C5MyR6n7KIVES_ab2pRghvGFebbP?usp=sharing).
+As the Fusion 360 binary files are a bit large to host in a repo, please find them in this [Google Drive folder](https://drive.google.com/drive/folders/121H3C5MyR6n7KIVES_ab2pRghvGFebbP?usp=sharing). The "user parameters" for Fusion are stored separately in the bac_parameters_fusion360.csv file in this repo. They are made to be imported into Fusion using the ["Parameter I/O"](https://apps.autodesk.com/FUSION/en/Detail/Index?id=1801418194626000805) add in available on the Autodesk App Store.
+
+## Switch to FreeCAD / Ondsel NET July 2025
+All of the designs in this repo will be redone in Ondsel in the latter half of 2025. After this point, the Fusion 360 files will not be maintained any longer.
 
 ## Fasteners
-The idea here is to use as few tapped threads in aluminum as possible and use nuts and washers instead. For prototyping, any M3 hardware will do. For testing and flight, vibration resistant hardware like Bellevillle washers and Aerotight nuts are suggested as an alternative to thread locking adhesives.
+The idea here is to use as few tapped threads in aluminum as possible and use nuts and washers instead. For prototyping, any M3 hardware will do. For testing and flight, vibration resistant hardware like Bellevillle washers and Aerotight nuts are suggested as an alternative to thread locking adhesives. There will be a few spots that won't accomodate a nut; I work on figuring out how to mark them (this will probably be included in an improved version of this documentation further down the line).
 
 ## Recommended Hardware
 ### Socket Head Screws
 - Development: ISO 14579 or ISO 14580, M3, Torx or Hex
-- Flight: ISO 14580, M3, Torx, A2/304 Stainless Steel
+- Flight: ISO 14580, M3, Torx, A2/304 stainless steel
 
 ### Nuts
-- Development: ISO 4032
-- Flight: ISO 7042 or Aerotight Lock Nut, M3, A2/304 Stainless Steel
+- Development: ISO 4032, M3
+- Flight: ISO 7042 or Aerotight Lock Nut, M3, A1 stainless steel
 
 ### Washers
 - Development: ISO 7092
-- Flight: DIN EN 16983 6mm OD Disc Spring Washers (Belleville Washer), A2/304 Stainless Steel
+- Flight: DIN EN 16983 6mm OD Disc Spring Washers (Belleville Washer), A1 stainless steel
 
 ### Dowel Pins
 - Development: 2.5mm brass or stainless steel rod, cut to 14-16mm
-- Flight: ISO 2338 dowel pin, A2 stainless, 15mm
+- Flight: ISO 2338 dowel pin, A1 stainless steel, 15mm
 
 ### Alignment Shims
-- 1 mm x 3 to 5 mm brass flat stock, cut to about 20 mm length.
+- 1 mm x 3 to 5 mm brass flat stock, cut to about 20 mm length
 
 ## Fastener Lengths
 - Rail to board clamp: 18mm
 - Rail to EPS bolt: 14mm
+- EPS PCB: 30mm
 
 ## Recommended Threadlockers
 In some places, the use of nuts will not be possible. There, stacking the screws will be necessary for testing and flight. These are commonly used, low-outgassing thread adhesives:
@@ -53,4 +57,4 @@ In some places, the use of nuts will not be possible. There, stacking the screws
 - Loctite 271
 - 3M 2216
 
-Please consult <outgassing.nasa.gov> for more info on the topic.
+Please consult [outgassing.nasa.gov](https://outgassing.nasa.gov) for more info on the topic.
