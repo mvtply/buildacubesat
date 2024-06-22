@@ -14,7 +14,7 @@ Thanks to Snaptron for the contact dome samples.
 
 # Contact
 Get in touch: <https://buildacubesat.space>
-If you are looking for a way to support this channel, [leave a tip :)](https://ko-fi.com/buildacubesat)
+If you are looking for a way to support this channel, [leave a tip on KoFi](https://ko-fi.com/buildacubesat) or [PayPal](https://tinyurl.com/bac-donate) :)
 
 Need a friendly, non-corporate GitHub/Gitlab alternative? Check out <https://codeberg.org/>
 
