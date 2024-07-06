@@ -8,12 +8,12 @@ In this side note we explore how M.2 connectors could be used to connect the PCB
 04:30 Daughter Boards
 
 # Links
-[@SparkFun MicroMod]()
-[@Delock: The #M.2 Interface]()
-[@Phil's Lab: M.2 SOM Design]()
+[@SparkFun MicroMod](https://www.sparkfun.com/micromod)
+[@Delock: The #M.2 Interface](https://www.delock.de/infothek/M.2/M.2_e.html)
+[@Phil's Lab: M.2 SOM Design](https://www.youtube.com/watch?v=AA_ls_9YdYk)
 
 # Repo Links
-[MacroMod Notes](https://codeberg.org/buildacubesat-project/bac-structure/src/branch/main/eps-bay)
+[MacroMod notes](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/sn03/macromod-notes.md)
 [Upcoming content](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/content-plan.md)
 
 # Contact
