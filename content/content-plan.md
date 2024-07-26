@@ -14,12 +14,12 @@
 | Episode | s01e08 | Released | Battery Selection for a CubeSat EPS | 11 May 2024 |
 | Episode | s01e09 | Released | CubeSat Structure: EPS Bay | 03 Jun 2024 |
 | Side Note | sn03 | Released | Connecting the PCB Stack in my CubeSat with M.2 | 22 Jun 2024 |
-| Episode | s01e10 | Scheduled | Beginner CubeSat EPS: Block Diagram and Part Selection | 06 Jul 2024 |
-| Episode | s01e11 | Preproduction | EPS: Breadboarding | 20 Jul 2024 |
+| Episode | s01e10 | Released | Beginner CubeSat EPS: Block Diagram and Part Selection | 06 Jul 2024 |
+| Episode | s01e11 | Scheduled | CubeSat EPS Breadboard Prototype | 27 Jul 2024 |
 | Side Note | sn04 | Shot | What's the deal with uModules? | 27 Jul 2024 |
-| Episode | s01e12 | Idea | Structure Update | 03 Aug 2024 |
 | Side Note | sn05 | Idea | Switching from Fusion360 to Ondsel | 03 Aug 2024 |
-| Episode | s01e13 | Idea | EPS: Making Solar Cell Panels and Battery PCBs on my Carvera CNC | 17 Aug 2024 |
+| Episode | s01e12 | Idea | Structure Update | 10 Aug 2024 |
+| Episode | s01e13 | Idea | EPS: Making Solar Cell Panels and Battery PCBs on my Carvera CNC | 21 Aug 2024 |
 | Episode | s01e14 | Idea | EPS: Layout, Assembly and Testing | 31 Aug 2024 |
 | Episode | s01e15 | Idea | OBC: Adapting MicroMod for CubeSat Prototyping | 14 Sep 2024 |
 | Episode | s01e17 | Idea | Telemetry Dashboard with Python and Flet | 28 Sep 2024 |
