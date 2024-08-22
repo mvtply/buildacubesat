@@ -8,3 +8,6 @@
 - Not keeping it simple enough
 - Undersizing the main or RTC batteries
 - Underestimating temperature swings
+- 1-Indexing
+- Writing Xm/Yp instead of +X/-Y
+- Not designing inhibits to CDS specs
