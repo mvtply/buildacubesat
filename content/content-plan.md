@@ -17,4 +17,5 @@
 | Episode | s01e10 | Released | Beginner CubeSat EPS: Block Diagram and Part Selection | 06 Jul 2024 |
 | Episode | s01e11 | Released | CubeSat EPS Breadboard Prototype | 27 Jul 2024 |
 | Episode | s01e12 | Released | CubeSat EPS v1: KiCad 8 Schematic, Part 1/2 | 22 Aug 2024 |
-| Episode | s01e13 | Postproduction | CubeSat EPS v1: KiCad 8 Schematic, Part 2/2 | 05 Sep 2024 |
+| Episode | s01e13 | Released | CubeSat EPS v1: KiCad 8 Schematic, Part 2/2 | 06 Sep 2024 |
+| Episode | s01e14 | Scheduled | Structure Update: Panels, Connectors, Magnetorquer Ideas | 21 Sep 2024 |
