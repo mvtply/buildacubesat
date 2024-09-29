@@ -18,4 +18,8 @@
 | Episode | s01e11 | Released | CubeSat EPS Breadboard Prototype | 27 Jul 2024 |
 | Episode | s01e12 | Released | CubeSat EPS v1: KiCad 8 Schematic, Part 1/2 | 22 Aug 2024 |
 | Episode | s01e13 | Released | CubeSat EPS v1: KiCad 8 Schematic, Part 2/2 | 06 Sep 2024 |
-| Episode | s01e14 | Scheduled | Structure Update: Panels, Connectors, Magnetorquer Ideas | 21 Sep 2024 |
+| Episode | s01e14 | Released | Structure Update: Panels, Connectors, Magnetorquer Ideas | 21 Sep 2024 |
+| Episode | s01e15 | Development | CubeSat EPS v1: PCB Design Review and Challenges | 12 Oct 2024 |
+| Episode | s01e16 | Idea | CubeSat EPS v1: Solar Panels and DC Modules | 26 Oct 2024 |
+| Episode | s01e17 | Idea | CubeSat EPS v1: Assembly and Testing | 16 Nov 2024 |
+| Episode | s01e18 | Idea | Year One of Building a CubeSat | 30 Nov 2024 |
