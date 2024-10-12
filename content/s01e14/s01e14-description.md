@@ -1,4 +1,4 @@
-In today's video we talk about how my CubeSat's structure is coming along.
+In today's video we talk about how my CubeSat's structure is coming along: Solar and other panels, brackets, the EPS PCB, experimental connector stuff, and potential future magnetorquer ideas.
 
 # Timestamps
 00:00 Intro
@@ -7,8 +7,8 @@ In today's video we talk about how my CubeSat's structure is coming along.
 01:55 Experimental Receptacle Usage
 02:44 Center of Mass Adjustability
 03:32 Other EPS PCB stuff
-04:40 Experimental Coplanar Connections
-05:50 Panel Brackets
+04:40 Experimental Coplanar Connections with Mill-Max parts
+05:50 Panel Bracketsy
 07:35 Nut Plate
 08:21 Panel Variants
 09:05 Panel Magnetorquers?
