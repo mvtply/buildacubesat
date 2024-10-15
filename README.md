@@ -8,7 +8,7 @@ This project is very much in its early days. None of the hardware here is flight
 ## Structure Goals
 - [CDS 14.1](https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf) compliant
 - Modular kit
-- 1U, 1.5U, 2U and 3U sizes (_currently only working on 2U, other sizes will follow_)
+- 1U, 1.5U, 2U and 3U sizes (_currently only working on 1U and 2U, remaining sizes will follow with a potential 6U expansion in 2026_)
 - Easy, painfree assembly and disassembly
 - Minimize amount of tapped holes
 - Minimize use of threadlocker
