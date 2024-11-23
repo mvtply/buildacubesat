@@ -19,7 +19,7 @@
 | Episode | s01e12 | Released | CubeSat EPS v1: KiCad 8 Schematic, Part 1/2 | 22 Aug 2024 |
 | Episode | s01e13 | Released | CubeSat EPS v1: KiCad 8 Schematic, Part 2/2 | 06 Sep 2024 |
 | Episode | s01e14 | Released | Structure Update: Panels, Connectors, Magnetorquer Ideas | 21 Sep 2024 |
-| Episode | s01e15 | Development | CubeSat EPS v1: PCB Design Review and Challenges | 12 Oct 2024 |
-| Episode | s01e16 | Idea | CubeSat EPS v1: Solar Panels and DC Modules | 26 Oct 2024 |
-| Episode | s01e17 | Idea | CubeSat EPS v1: Assembly and Testing | 16 Nov 2024 |
-| Episode | s01e18 | Idea | Year One of Building a CubeSat | 30 Nov 2024 |
+| Episode | s01e15 | Released | CubeSat EPS v1: PCB Design Review and Challenges | 12 Oct 2024 |
+| Episode | s01e16 | Postproduction | CubeSat EPS v1: Assembly | 30 Nov 2024 |
+| Side Note | sn04 | Development | Year One of Building a CubeSat | 01 Jan 2025 |
+| Episode | s02e01 | Idea | I'm back and this is my plan for 2025 | 01 Feb 2025 |
