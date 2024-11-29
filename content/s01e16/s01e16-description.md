@@ -1,6 +1,7 @@
 #PCB #assembly is a tricky beast, but this one went reasonably well – right until the last second… It’s been a thrill, to say the least.
 
-Huge thanks to @PCBWay for sponsoring this video! <3
+Huge thanks to @PCBWay for sponsoring this video!
+Use my referral link to get $5 credit and support my quest to build a #cubesat :) https://pcbway.com/g/i2s1I5
 
 # PSA
 I am taking a break from uploading new content until February 1st, 2025! Thanks for sticking with the channel through the first year and hopefully see you next year!
