@@ -40,7 +40,7 @@ The idea here is to use as few tapped threads in aluminum as possible and use nu
 - Flight: DIN EN 16983 6mm OD Disc Spring Washers (Belleville Washer), A1 stainless steel
 
 ### Dowel Pins
-- Development: 2.5mm brass or stainless steel rod, cut to 14-16mm
+- Development: 2.5mm brass or stainless steel rod, cut to 14mm
 - Flight: ISO 2338 dowel pin, A1 stainless steel, 15mm
 
 ### Alignment Shims
