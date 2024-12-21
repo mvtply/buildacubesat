@@ -47,7 +47,7 @@ The idea here is to use as few tapped threads in aluminum as possible and use nu
 - 1 mm x 3 to 5 mm brass flat stock, cut to about 20 mm length
 
 ## Fastener Lengths
-- Rail to board clamp: 18mm
+- Rail to board clamp: 16mm (working on getting this down to 14)
 - Rail to EPS bolt: 14mm
 - EPS PCB: 30mm
 
