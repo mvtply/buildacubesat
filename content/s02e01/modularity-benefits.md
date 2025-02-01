@@ -1,0 +1,3 @@
+- Versatility:   Same PCB for various functions
+- Flexibility:   Iterate quickly on system configs
+- Extendability: Build the modules you need

@@ -1,0 +1,5 @@
+- Use more layers, if need be
+- Use footprints that are easy to assemble and debug
+- Leave ground planes intact
+- Use stitching vias and return vias
+- Use net classes and copious net labels

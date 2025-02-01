@@ -21,5 +21,5 @@
 | Episode | s01e14 | Released | Structure Update: Panels, Connectors, Magnetorquer Ideas | 21 Sep 2024 |
 | Episode | s01e15 | Released | CubeSat EPS v1: PCB Design Review and Challenges | 12 Oct 2024 |
 | Episode | s01e16 | Released | CubeSat EPS v1: Assembly | 29 Nov 2024 |
-| Side Note | sn04 | Development | Year One of Building a CubeSat | 01 Jan 2025 |
-| Episode | s02e01 | Idea | I'm back and this is my plan for 2025 | 01 Feb 2025 |
+| Auxiliary | 2025-update | Released | 2025 Is Going To Be Wild: Test Flight, Progress, Problems | 15 Jan 2025 |
+| Episode | s02e01 | Scheduled | CubeSat Microcontroller Main Board Development | 01 Feb 2025 |
