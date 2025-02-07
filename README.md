@@ -9,7 +9,7 @@ This project is very much in its early days. None of the hardware here is flight
 - [CDS 14.1](https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf) compliant
 - Modular kit
 - 1U, 1.5U, 2U and 3U sizes (_currently only working on 1U and 2U, remaining sizes will follow with a potential 6U expansion in 2026_)
-- Easy, painfree assembly and disassembly
+- Easy, pain free assembly and disassembly
 - Minimize amount of tapped holes
 - Minimize use of threadlocker
 - No thread inserts (Helicoils, etc.)
@@ -18,7 +18,7 @@ This project is very much in its early days. None of the hardware here is flight
 - Made of Aluminum 6061 with 304 / A2 stainless steel fasteners
 
 ## Fusion 360 File
-As the Fusion 360 binary files are a bit large to host in a repo, please find them in this [Google Drive folder](https://drive.google.com/drive/folders/121H3C5MyR6n7KIVES_ab2pRghvGFebbP?usp=sharing). I have switched to only uploading one Fusion 360 archive file since the exports are a bit tedious. This archive includes a mockup assembly of the CubeSat, that of coourse is not how it's meant to be put together, but serves as a way to show all available parts. This is a WIP though, so there may be things that don't make sense. Use with caution. The "user parameters" for Fusion are stored separately in the bac_parameters_fusion360.csv file in this repo. They are made to be imported into Fusion using the ["Parameter I/O"](https://apps.autodesk.com/FUSION/en/Detail/Index?id=1801418194626000805) add in available on the Autodesk App Store.
+As the Fusion 360 binary files are a bit large to host in a repo, ~~please find them in this Google Drive folder~~ (I have stopped sharing that folder because it turned out to be insecure. Please get in touch if you are interested in the Fusion360 files). I have switched to only uploading one Fusion 360 archive file since the exports are a bit tedious. This archive includes a mockup assembly of the CubeSat, that of course is not how it's meant to be put together, but serves as a way to show all available parts. This is a WIP though, so there may be things that don't make sense. Use with caution. The "user parameters" for Fusion are stored separately in the bac_parameters_fusion360.csv file in this repo. They are made to be imported into Fusion using the ["Parameter I/O"](https://apps.autodesk.com/FUSION/en/Detail/Index?id=1801418194626000805) add in available on the Autodesk App Store.
 
 ## Switch to FreeCAD / Ondsel NET July 2025
 All of the designs in this repo will be redone in FreeCAD in the latter half of 2025. After this point, the Fusion 360 files will not be maintained any longer.
