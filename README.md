@@ -48,9 +48,15 @@ The idea here is to use as few tapped threads in aluminum as possible and use nu
 - Flight: TBD
 
 ## Fastener Lengths
-- Rail to board clamp: 16mm (working on getting this down to 14)
-- Rail to EPS bolt: 14mm
-- EPS PCB: 30mm
+- Rail to Board Clamp: 16mm (working on getting this down to 14)
+- Rail to EPS Bay (nut): 14mm
+- EPS PCB to EPS Bay: 30mm
+- Panel to Nut Plate: 8mm
+- Panel to EPS Bay (threaded): 12mm (working on getting this up to 14)
+- Panel to EPS Bay (nut): 14mm
+
+## Note on PCB Module Fasteners
+For M.2 modules and Raspberry Pi Compute Modules, M2.5 is commonly used. This is unfortunate, because keeping everything in M3 would be simpler, but at the moment there is no reasonable way around it (boring out the CM5 holes from 2.7mm to 3.2mm seems like an unnecessary risk). So for mounting M.2 modules, M2.5 x 4mm is used and for mounting the CM5 through its carrier to a heat sink, M2.5 x 8mm.
 
 ## Recommended Threadlockers
 In some places, the use of nuts will not be possible. There, stacking the screws will be necessary for testing and flight. These are commonly used, low-outgassing thread adhesives:
