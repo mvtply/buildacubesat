@@ -22,4 +22,5 @@
 | Episode | s01e15 | Released | CubeSat EPS v1: PCB Design Review and Challenges | 12 Oct 2024 |
 | Episode | s01e16 | Released | CubeSat EPS v1: Assembly | 29 Nov 2024 |
 | Auxiliary | 2025-update | Released | 2025 Is Going To Be Wild: Test Flight, Progress, Problems | 15 Jan 2025 |
-| Episode | s02e01 | Scheduled | CubeSat Microcontroller Main Board Development | 01 Feb 2025 |
+| Episode | s02e01 | Released | CubeSat Microcontroller Main Board Development | 01 Feb 2025 |
+| Episode | s02e02 | Shooting | Solar Panel Assembly Struggles | 14 Mar 2025 |
