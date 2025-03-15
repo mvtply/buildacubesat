@@ -2,8 +2,6 @@
 
 Structural designs for the Build a CubeSat project. Includes CAD files and associated data like info on manufacturing, fastener selection, adhesive recommendations and the like.
 
-# Parametric Design Files and Fab Files
-
 ## Currently Designed in Fusion 360
 The Fusion360 files are too large to host here, but you are welcome to them. Send me a message to <hello@buildacubesat.space> and I will send you a WeTransfer link. Until I redo the whole design in FreeCAD, the latest exported `.STEP` files are available under the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section.
 
