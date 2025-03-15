@@ -2,6 +2,14 @@
 
 Structural designs for the Build a CubeSat project. Includes CAD files and associated data like info on manufacturing, fastener selection, adhesive recommendations and the like.
 
+# Parametric Design Files and Fab Files
+
+## Currently Designed in Fusion 360
+The Fusion360 files are too large to host here, but you are welcome to them. Send me a message to <hello@buildacubesat.space> and I will send you a WeTransfer link. Until I redo the whole design in FreeCAD, the latest exported `.STEP` files are available under the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section.
+
+## Switch to FreeCAD NET December 2025
+All of the designs in this repo will be redone in FreeCAD in late 2025. After this point, the Fusion 360 files will not be maintained any longer.
+
 ## State of Development
 This project is very much in its early days. None of the hardware here is flight-ready, tested or certified in any way. It is in active development and I share my progress on the [YouTube channel](https://youtube.com/@buildacubesat) and upload the CAD files here.
 
@@ -16,12 +24,6 @@ This project is very much in its early days. None of the hardware here is flight
 - No dead weight
 - Budget friendly
 - Made of Aluminum 6061 with 304 / A2 stainless steel fasteners
-
-## Fusion 360 File
-As the Fusion 360 binary files are a bit large to host in a repo, ~~please find them in this Google Drive folder~~ (I have stopped sharing that folder because it turned out to be insecure. Please get in touch if you are interested in the Fusion360 files). I have switched to only uploading one Fusion 360 archive file since the exports are a bit tedious. This archive includes a mockup assembly of the CubeSat, that of course is not how it's meant to be put together, but serves as a way to show all available parts. This is a WIP though, so there may be things that don't make sense. Use with caution. The "user parameters" for Fusion are stored separately in the bac_parameters_fusion360.csv file in this repo. They are made to be imported into Fusion using the ["Parameter I/O"](https://apps.autodesk.com/FUSION/en/Detail/Index?id=1801418194626000805) add in available on the Autodesk App Store.
-
-## Switch to FreeCAD NET December 2025
-All of the designs in this repo will be redone in FreeCAD in late 2025. After this point, the Fusion 360 files will not be maintained any longer.
 
 ## Fasteners
 The idea here is to use as few tapped threads in aluminum as possible and use nuts and washers instead. For prototyping, any M3 hardware will do. For testing and flight, vibration resistant hardware like Bellevillle washers and Aerotight nuts are suggested as an alternative to thread locking adhesives. There will be a few spots that won't accomodate a nut; I work on figuring out how to mark them (this will probably be included in an improved version of this documentation further down the line).
