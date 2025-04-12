@@ -21,6 +21,12 @@
 | Episode | s01e14 | Released | Structure Update: Panels, Connectors, Magnetorquer Ideas | 21 Sep 2024 |
 | Episode | s01e15 | Released | CubeSat EPS v1: PCB Design Review and Challenges | 12 Oct 2024 |
 | Episode | s01e16 | Released | CubeSat EPS v1: Assembly | 29 Nov 2024 |
-| Auxiliary | 2025-update | Released | 2025 Is Going To Be Wild: Test Flight, Progress, Problems | 15 Jan 2025 |
 | Episode | s02e01 | Released | CubeSat Microcontroller Main Board Development | 01 Feb 2025 |
-| Episode | s02e02 | Released | Solar Panel Assembly Struggles | 15 Mar 2025 |
+| Episode | s02e02 | Released | A First Go at Solar Panel Assembly | 15 Mar 2025 |
+| Episode | s02e03 | Scheduled | Speedrunning a CM5 Carrier Board Respin for CubeSat Payload Prototyping | 12 Apr 2025 |
+| Episode | s02e04 | Development | High Altitude Balloon Flight: Hardware and CONOPS | 26 Apr 2025 |
+| Episode | s02e05 | Idea | CubeSat Test Flight 1 Crunch 1/3: Minimal EPS | 10 May 2025 |
+| Episode | s02e06 | Idea | CubeSat Test Flight 1 Crunch 2/3: MicroMod Carrier | 17 May 2025 |
+| Episode | s02e07 | Idea | CubeSat Test Flight 1 Crunch 3/3: CM5 Carrier | 24 May 2025 |
+| Episode | s02e08 | Idea | Final Update Before Test Flight 1 | 07 Jun 2025 |
+| Live Stream | ls01 | Preproduction | CubeSat Prototype 1: Test Flight | 15 Jun 2025 |
