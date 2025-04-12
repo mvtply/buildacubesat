@@ -37,6 +37,7 @@ Special thanks to @piecol for his work on the CM5 MINIMA and his support with my
 [CM5 Carrier Board](https://codeberg.org/buildacubesat-project/bac-structure)  
 [Hardware Releases](https://codeberg.org/buildacubesat-project/bac-hardware/releases)  
 [Structure Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases)
+[Upcoming content](https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/content/content-plan.md)
 
 ## 🌐 External Links  
 [PCBWay KiCad 8 Export Guide](https://www.pcbway.com/helpcenter/generate_gerber/Generate_Gerber_file_from_Kicad.html)  
