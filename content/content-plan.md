@@ -23,10 +23,10 @@
 | Episode | s01e16 | Released | CubeSat EPS v1: Assembly | 29 Nov 2024 |
 | Episode | s02e01 | Released | CubeSat Microcontroller Main Board Development | 01 Feb 2025 |
 | Episode | s02e02 | Released | A First Go at Solar Panel Assembly | 15 Mar 2025 |
-| Episode | s02e03 | Scheduled | Speedrunning a CM5 Carrier Board Respin for CubeSat Payload Prototyping | 12 Apr 2025 |
-| Episode | s02e04 | Development | High Altitude Balloon Flight: Hardware and CONOPS | 26 Apr 2025 |
-| Episode | s02e05 | Idea | CubeSat Test Flight 1 Crunch 1/3: Minimal EPS | 10 May 2025 |
-| Episode | s02e06 | Idea | CubeSat Test Flight 1 Crunch 2/3: MicroMod Carrier | 17 May 2025 |
-| Episode | s02e07 | Idea | CubeSat Test Flight 1 Crunch 3/3: CM5 Carrier | 24 May 2025 |
-| Episode | s02e08 | Idea | Final Update Before Test Flight 1 | 07 Jun 2025 |
+| Episode | s02e03 | Released | Speedrunning a CM5 Carrier Board Respin for CubeSat Payload Prototyping | 12 Apr 2025 |
+| Episode | s02e04 | Released | CubeSat Test Flight Prep: Part 1, Balloon Basics | 26 Apr 2025 |
+| Episode | s02e05 | Postproduction | CubeSat Test Flight Prep: Part 2, Hardware and CONOPS | 10 May 2025 |
+| Episode | s02e06 | Preproduction | PCB Assembly Update: Minimal EPS, CM5 Carrier, MicroMod Carrier | 24 May 2025 |
+| Episode | s02e07 | Idea | Final Update Before Test Flight 1 | 07 May 2025 |
+| Episode | s02e08 | Idea | Let's Build a CubeSat: Prototype 1 | 13 Jun 2025 |
 | Live Stream | ls01 | Preproduction | CubeSat Prototype 1: Test Flight | 15 Jun 2025 |
