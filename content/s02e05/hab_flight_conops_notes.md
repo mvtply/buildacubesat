@@ -8,7 +8,7 @@
 - Run trajectory sims to ensure LZ in low population area
 - Ensure working APR-S transmitter
 
-# Regulations
+# Regulations (Switzerland)
 - Launch site more than 5 km away from Airport
 - Payload less than 2 kg
 - Use helium
@@ -42,7 +42,8 @@
 
 ## Recovery
 - 13:30 Payload lands, start driving in direction of most recent known location
-- TBD Arrival near recovery site. Determine feasibility, decide on recovery attempt.
+- TBD Arrival near recovery site. Determine feasibility, decide on recovery attempt
+- Do not attempt recovery if there is any danger!
 
 ### Recovery Packing List
 - Water, snacks
@@ -54,6 +55,7 @@
 - First aid kit
 - Knife
 - Bag for storing payload and debris
+- Swimwear
 
 # RF Notes
 ## Downlink From Payload
