@@ -50,6 +50,7 @@ The idea here is to use as few tapped threads in aluminum as possible and use nu
 ## Fastener Lengths
 - Rail to Board Clamp: 16mm (working on getting this down to 14)
 - Rail to EPS Bay (nut): 14mm
+- Rail to EPS Bay (threaded): 10mm
 - EPS PCB to EPS Bay: 30mm
 - Panel to Nut Plate: 8mm
 - Panel to EPS Bay (threaded): 12mm (working on getting this up to 14)
