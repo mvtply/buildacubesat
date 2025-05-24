@@ -35,6 +35,7 @@ If you are looking for a way to support this channel, leave a tip :)
 
 
 ## 📺 Relevant Episodes
+- [Flight Test Prep, Part 1](https://www.youtube.com/watch?v=qU6Iagl1-wc)
 - [CM5 Carrier Board](https://youtu.be/EpIjtnP0WAk)
 - [MicroMod Carrier Board](https://youtu.be/qRI9FKMDtNg)
 - [Solar Panels](https://youtu.be/xCkPyRj3rRA)
