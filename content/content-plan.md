@@ -25,8 +25,13 @@
 | Episode | s02e02 | Released | A First Go at Solar Panel Assembly | 15 Mar 2025 |
 | Episode | s02e03 | Released | Speedrunning a CM5 Carrier Board Respin for CubeSat Payload Prototyping | 12 Apr 2025 |
 | Episode | s02e04 | Released | CubeSat Test Flight Prep: Part 1, Balloon Basics | 26 Apr 2025 |
-| Episode | s02e05 | Postproduction | CubeSat Test Flight Prep: Part 2, Hardware and CONOPS | 10 May 2025 |
-| Episode | s02e06 | Preproduction | PCB Assembly Update: Minimal EPS, CM5 Carrier, MicroMod Carrier | 24 May 2025 |
-| Episode | s02e07 | Idea | Final Update Before Test Flight 1 | 07 May 2025 |
-| Episode | s02e08 | Idea | Let's Build a CubeSat: Prototype 1 | 13 Jun 2025 |
-| Live Stream | ls01 | Preproduction | CubeSat Prototype 1: Test Flight | 15 Jun 2025 |
+| Episode | s02e05 | Released | CubeSat Test Flight Prep: Part 2, Hardware and CONOPS | 10 May 2025 |
+| Episode | s02e06 | Release Prep | CubeSat Prototype PCB Assembly: CM5 Carrier, MCU Carrier, EPS | 31 May 2025 |
+| Episode | s02e07 | Development | Final Update Before Test Flight 1 | 14 Jun 2025 |
+| Live Stream | ls01 | Preproduction | Test Flight: CubeSat Prototype 1 | 15 Jun 2025 |
+| Episode | s02e09 | Idea | Test Flight 1: Debrief | 20 Jun 2025 |
+| Episode | s02e08 | Idea | Let's Build a CubeSat: Prototype 1 | 27 Jun 2025 |
+| Side Note | sn05 | Idea | FrontierSat: FrontierSat: Open Source CubeSat launching in a few days | 01 Oct 2025 |
+| Live Stream | ls01 | Development | TBA Customer Flight | 12 Oct 2025 |
+| Side Note | sn06 | Idea | Open Surce Release Mechanism by Brett Muir: Testing and Integrtion in my stack | 01 Nov 2025 |
+| Side Note | sn07 | Idea | Open Source CubeSat Roundup | 14 Jan 2026 |
