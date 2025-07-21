@@ -1,14 +1,14 @@
 # In This Video
 
 ## Structure
-: EPS Bay and Rails
-: Side Panels
-: Z-End Covers
+07:45 EPS Bay and Rails
+08:56 Side Panels
+09:52 Z-End Covers
 
 ## Power
-: Minimal EPS
-: Buck Module
-: Charging doesn't work
+10:31 Minimal EPS
+11:11 Buck Module
+11:57 Charging doesn't work
 
 # In the next video
 
