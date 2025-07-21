@@ -22,16 +22,14 @@
 | Episode | s01e15 | Released | CubeSat EPS v1: PCB Design Review and Challenges | 12 Oct 2024 |
 | Episode | s01e16 | Released | CubeSat EPS v1: Assembly | 29 Nov 2024 |
 | Episode | s02e01 | Released | CubeSat Microcontroller Main Board Development | 01 Feb 2025 |
-| Episode | s02e02 | Released | A First Go at Solar Panel Assembly | 15 Mar 2025 |
+| Episode | s02e02 | Released | CubeSat Solar Panel Prototyping | 15 Mar 2025 |
 | Episode | s02e03 | Released | Speedrunning a CM5 Carrier Board Respin for CubeSat Payload Prototyping | 12 Apr 2025 |
 | Episode | s02e04 | Released | CubeSat Test Flight Prep: Part 1, Balloon Basics | 26 Apr 2025 |
 | Episode | s02e05 | Released | CubeSat Test Flight Prep: Part 2, Hardware and CONOPS | 10 May 2025 |
-| Episode | s02e06 | Release Prep | CubeSat Prototype PCB Assembly: CM5 Carrier, MCU Carrier, EPS | 31 May 2025 |
-| Episode | s02e07 | Development | Final Update Before Test Flight 1 | 14 Jun 2025 |
-| Live Stream | ls01 | Preproduction | Test Flight: CubeSat Prototype 1 | 15 Jun 2025 |
-| Episode | s02e09 | Idea | Test Flight 1: Debrief | 20 Jun 2025 |
-| Episode | s02e08 | Idea | Let's Build a CubeSat: Prototype 1 | 27 Jun 2025 |
-| Side Note | sn05 | Idea | FrontierSat: FrontierSat: Open Source CubeSat launching in a few days | 01 Oct 2025 |
-| Live Stream | ls01 | Development | TBA Customer Flight | 12 Oct 2025 |
-| Side Note | sn06 | Idea | Open Surce Release Mechanism by Brett Muir: Testing and Integrtion in my stack | 01 Nov 2025 |
-| Side Note | sn07 | Idea | Open Source CubeSat Roundup | 14 Jan 2026 |
+| Episode | s02e06 | Released | CubeSat Prototype PCB Assembly: CM5 Carrier, MCU Carrier, EPS | 31 May 2025 |
+| Live Stream | ls01 | Released | Test Flight: CubeSat Prototype 1 SN1 | 06 Jul 2025 |
+| Episode | s02e07 | Scheduled | CubeSat Prototype SN1 Integration – Part 1 of 2 | 21 Jul 2025 |
+| Episode | s02e08 | Postproduction | CubeSat Prototype SN1 Integration – Part 2 of 2 | 03 Aug 2025 |
+| Episode | s02e09 | Development | Test Flight 1: Debrief | 17 Aug 2025 |
+| Episode | s02e10 | Idea | Let's Build a CubeSat: Prototype 1 | 31 Aug 2025 |
+| Live Stream | ls01 | Development | Test Flight: CubeSat Prototype 1 SN2 | 05 Oct 2025 |
