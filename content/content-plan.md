@@ -29,7 +29,6 @@
 | Episode | s02e06 | Released | CubeSat Prototype PCB Assembly: CM5 Carrier, MCU Carrier, EPS | 31 May 2025 |
 | Live Stream | ls01 | Released | Test Flight: CubeSat Prototype 1 SN1 | 06 Jul 2025 |
 | Episode | s02e07 | Released | CubeSat Prototype SN1 Integration – Part 1 of 2 | 21 Jul 2025 |
-| Episode | s02e08 | Release Prep | CubeSat Prototype SN1 Integration – Part 2 of 2 | 03 Aug 2025 |
-| Episode | s02e09 | Preproduction | Test Flight 1: Debrief | 17 Aug 2025 |
-| Episode | s02e10 | Idea | Let's Build a CubeSat: Prototype 1 | 31 Aug 2025 |
-| Live Stream | ls01 | Development | Test Flight: CubeSat Prototype 1 SN2 | 05 Oct 2025 |
+| Episode | s02e08 | Released | CubeSat Prototype SN1 Integration – Part 2 of 2 | 03 Aug 2025 |
+| Episode | s02e09 | Scheduled | CubeSat Prototype Test Flight 1 – Debrief & Next Steps | 24 Aug 2025 |
+| Episode | s02e10 | Preproduction | Let's Build a CubeSat: Prototype 1 | 07 Sep 2025 |
