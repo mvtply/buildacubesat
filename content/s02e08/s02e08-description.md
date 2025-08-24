@@ -3,7 +3,7 @@ Join the Discord: https://discord.gg/yeusgM75ys
 In part 2 of the SN1 prototype deep dive, I cover the remaining integration process, share what worked well, and highlight the bugs and hardware issues that showed up before the test flight. This is the nitty-gritty of pre-testflight crunch time, from flaky sensors to last-minute fixes, to bugs that just refuse to be solved.
 
 Thanks to @PCBWay for sponsoring this episode!
-Use my referral link to get $5 credit: pcbway.com/g/i2s1I5
+Use my referral link to get $5 credit: https://pcbway.com/g/i2s1I5
 
 ## 🛰️ Support This Project
 If you are looking for a way to support this channel, leave a tip :)  
