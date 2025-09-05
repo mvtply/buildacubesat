@@ -39,7 +39,7 @@ The idea here is to use as few tapped threads in aluminum as possible and use nu
 - Development: ISO 7092
 - Flight: DIN EN 16983 6mm OD Disc Spring Washers (Belleville Washer), A1 stainless steel
 
-### Dowel Pins
+### Alignment Pins
 - Development: 2.5mm brass or stainless steel rod, cut to 14mm
 - Flight: ISO 2338 (DIN 7 h8) dowel pin, A1 stainless steel, 14-15mm
 
@@ -49,6 +49,7 @@ The idea here is to use as few tapped threads in aluminum as possible and use nu
 
 ## Fastener Lengths
 - Rail to Board Clamp: 16mm (working on getting this down to 14)
+- Rail to Board Clip (FDM): 14mm
 - Rail to EPS Bay (nut): 14mm
 - Rail to EPS Bay (threaded): 10mm
 - EPS PCB to EPS Bay: 30mm
