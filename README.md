@@ -2,11 +2,8 @@
 
 Structural designs for the Build a CubeSat project. Includes CAD files and associated data like info on manufacturing, fastener selection, adhesive recommendations and the like.
 
-## Currently Designed in Fusion 360
-The Fusion360 files are too large to host here, but you are welcome to them. Send me a message to <hello@buildacubesat.space> and I will send you a WeTransfer link. Until I redo the whole design in FreeCAD, the latest exported `.STEP` files are available under the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section.
-
 ## Switch to FreeCAD NET December 2025
-All of the designs in this repo will be redone in FreeCAD in late 2025. After this point, the Fusion 360 files will not be maintained any longer.
+All of the designs in this repo will be redone in FreeCAD in late 2025 to early 2026. Currently, the structure is designed in Fusion360, but due to the imminent switch, I am only making the `.STEP` files available for the moment. These can be found in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section.
 
 ## State of Development
 This project is very much in its early days. None of the hardware here is flight-ready, tested or certified in any way. It is in active development and I share my progress on the [YouTube channel](https://youtube.com/@buildacubesat) and upload the CAD files here.
@@ -14,7 +11,7 @@ This project is very much in its early days. None of the hardware here is flight
 ## Structure Goals
 - [CDS 14.1](https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf) compliant
 - Modular kit
-- 1U, 1.5U, 2U and 3U sizes (potential 6U expansion in 2026)
+- 1U, 1.5U, 2U and 3U sizes (potential 6U expansion in 2027)
 - Easy, pain free assembly and disassembly
 - Minimize amount of tapped holes
 - Minimize use of threadlocker
