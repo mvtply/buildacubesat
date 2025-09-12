@@ -5,9 +5,9 @@ Prototype SN1 soared to the stratosphere and was recovered! But progress isn’t
 ## 🛰️ Support This Project
 If you are looking for a way to support this channel, leave a tip or become a member :)
 - [YouTube Memberships](https://www.youtube.com/channel/UCLf9aKlW-TbC8zbrl0OvKLQ/join) 
-- [Patreon](patreon.com/buildacubesat)  
-- [Ko-fi](ko-fi.com/buildacubesat)  
-- [PayPal](tinyurl.com/bac-donate)
+- [Patreon](https://patreon.com/buildacubesat)  
+- [Ko-fi](https://ko-fi.com/buildacubesat)  
+- [PayPal](https://tinyurl.com/bac-donate)
 
 ## ⏱️ Timestamps  
 00:00 Intro
@@ -45,7 +45,7 @@ If you are looking for a way to support this channel, leave a tip or become a me
 
 ---
 
-Dev kit shop will be up later in the year – [get pinged](forms.gle/5a2UZdfcyUmFjTZd8)
+Dev kit shop will be up later in the year – [get pinged](https://forms.gle/5a2UZdfcyUmFjTZd8)
 
 Need a friendly, non-corporate GitHub/GitLab alternative? Check out <codeberg.org/>
 
