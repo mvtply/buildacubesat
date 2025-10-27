@@ -31,5 +31,7 @@
 | Episode | s02e07 | Released | CubeSat Prototype SN1 Integration – Part 1 of 2 | 21 Jul 2025 |
 | Episode | s02e08 | Released | CubeSat Prototype SN1 Integration – Part 2 of 2 | 03 Aug 2025 |
 | Episode | s02e09 | Released | CubeSat Prototype Test Flight 1 – Debrief & Next Steps | 24 Aug 2025 |
-| Episode | s02e10 | Scheduled | Let's Build a CubeSat: Prototype SN1 Assembly Walkthrough | 12 Sep 2025 |
-| Episode | s02e11 | Idea | Debugging Progress Update | 03 Oct 2025 |
+| Episode | s02e10 | Released | Let's Build a CubeSat: Prototype SN1 Assembly Walkthrough | 12 Sep 2025 |
+| Episode | s02e11 | Development | Progress Update: Hardware Fixes & other News | 07 Nov 2025 |
+| Episode | s02e12 | Development | 2026 Preview: Plans for Next Year & Charting a Road to Orbit | 28 Nov 2025 |
+| Episode | s02e13 | Development | Winter Special: Quality Control with Mitutoyo | 12 Dec 2025 |
