@@ -21,13 +21,13 @@ If you are looking for a way to support this channel, leave a tip or become a me
 13:01 PCB Bug Fixes
 13:59 Maker Faire Rome
 14:48 FAQ: Why does this take so long?
-16:12 FAQ: Why not use standoffs?
-17:54 FAQ: How is Build a CubeSat funded?
-18:34 The Store
-19:13 2026 Plans
-22:06 Cubesource BurnWing
-22:49 Plans Beyond 2026
-23:54 Thanks and Outro
+16:23 FAQ: Why not use standoffs?
+18:07 FAQ: How is Build a CubeSat funded?
+18:44 The Store
+19:22 2026 Plans
+22:13 Cubesource BurnWing
+22:55 Plans Beyond 2026
+24:01 Thanks and Outro
 
 ## 🌐 External Links
 - [Brett Muir's Cubesource](https://www.cubesource.space/)
