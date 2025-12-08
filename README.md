@@ -8,10 +8,13 @@ All of the designs in this repo will be redone in FreeCAD in late 2025 to early 
 ## State of Development
 This project is very much in its early days. None of the hardware here is flight-ready, tested or certified in any way. It is in active development and I share my progress on the [YouTube channel](https://youtube.com/@buildacubesat) and upload the CAD files here.
 
+## Note on the Side Panels
+The current method of attaching the side panels has proven to be a major pain point during assembly. While the panel dimensions – and likely the pin/receptacle interface between them—will remain the same, a new mechanical interface with the rest of the structure is needed. Additionally, switching to pogo pins for the electrical connection with the EPS board is under evaluation. Given the number of pending design changes elsewhere in the architecture, this issue is expected to be resolved in Q4 2026.
+
 ## Structure Goals
 - [CDS 14.1](https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf) compliant
 - Modular kit
-- 1U, 1.5U, 2U and 3U sizes (potential 6U expansion in 2027)
+- 1U, 1.5U, 2U, 3U and 4U sizes (potential 6U expansion in 2027)
 - Easy, pain free assembly and disassembly
 - Minimize amount of tapped holes
 - Minimize use of threadlocker
