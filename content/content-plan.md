@@ -33,4 +33,4 @@
 | Episode | s02e09 | Released | CubeSat Prototype Test Flight 1 – Debrief & Next Steps | 24 Aug 2025 |
 | Episode | s02e10 | Released | Let's Build a CubeSat: Prototype SN1 Assembly Walkthrough | 12 Sep 2025 |
 | Episode | s02e11 | Released | Project Update: News Roundup and 2026 Plans | 06 Dec 2025 |
-| Episode | s02e12 | Preproduction | Dev Kit Quality Control, Powered by Mitutoyo | 19 Dec 2025 |
+| Episode | s02e12 | Released | CubeSat Dev Kit Quality Control, Powered by Mitutoyo | 19 Dec 2025 |
