@@ -2,7 +2,7 @@
 
 ## Overview
 
-This charger module is intended for use on the Build a CubeSat EPS v2 for development and testing. Its primary use is for external charging from a 12V source (e.g. USB-C PD from the EPS Main Board). It can be used with solar cell strings that have a max. power point voltage of around 11V for a 2s battery pack or 5.5V for 1s respectively, but it does not provide a programmable MPPT setpoint. Under input current limiting, the charger dynamically tracks battery voltage via VINDPM, which typically pulls the solar input below Vmpp.
+This charger module is intended for use on the Build a CubeSat EPS v2 with a 2s2p battery pack for development and testing. Its primary use is for external charging from a 12V source (e.g. USB-C PD from the EPS Main Board). It can be used with solar cell strings that have a max. power point voltage of around 11V for a 2s battery pack or 5.5V for 1s respectively, but it does not provide a programmable MPPT setpoint. Under input current limiting, the charger dynamically tracks battery voltage via VINDPM, which typically pulls the solar input below Vmpp.
 
 Please refer to the [datasheet](https://www.ti.com/lit/gpn/bq25306) for details on the IC.
 
@@ -19,7 +19,7 @@ The BQ25306 features "Input Voltage Dynamic Power Management (VINDPM) tracking":
 > – Battery overcharge protection
 > – Safety timer for precharge and fast charge
 > – Charge disabled if battery feedback pin FB is open or short
-> – Cold/hot battery temperature protection
+> – Cold/hot battery temperature protection (charges between 0°C and 45°C)
 > – Fault report on STAT pin
 > – Reverse discharge protection (automatic sleep mode when input voltage falls below battery voltage)
 > 
@@ -27,7 +27,7 @@ The BQ25306 features "Input Voltage Dynamic Power Management (VINDPM) tracking":
 
 ## Settings
 
-It is set up for use with a 2s2p battery pack and an input voltage of 12V from an external source , with which it will charge at 2A. It can easily be reconfigured for a 1s4p battery pack with a 5V input.
+This module is set up for use with a 2s2p battery pack and an input voltage of 12V from an external source, with which it will charge at 2A. It can easily be reconfigured for a 1s4p battery pack with a 5V input, and for lower or higher charging currents.
 
 The table below show currently implemented settings and alternative.
 
