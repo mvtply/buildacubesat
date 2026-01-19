@@ -24,12 +24,12 @@ This board can be tested using the [Butter.CubeSat.Utils](https://github.com/but
 
 ## Files
 - **Design files**: Located in the `kicad9/` folder  
-- **Schematics**: [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-buck-module-tpsm5d1806/bac-eps-tpsm5d1806-buck-module-v1r1-schematic.pdf)  
+- **Schematics**: [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-buck-module-tpsm5d1806-v1r2/bac-eps-tpsm5d1806-buck-module-v1r2-schematic.pdf)  
 - **3D Render**:  
-  ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-buck-module-tpsm5d1806/bac-eps-tpsm5d1806-buck-module-v1r1.webp)
+  ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-buck-module-tpsm5d1806-v1r2/bac-eps-tpsm5d1806-buck-module-v1r2.webp)
 
 ## Manufacturing
-- **Release**: [eps-buck-module-tpsm5d1806](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-buck-module-tpsm5d1806)  
+- **Release**: [eps-buck-module-tpsm5d1806-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-buck-module-tpsm5d1806-v1r2)  
 - **BOM**: Included  
 - **Instruction**:  
   - **Ordering**: Included (PCBWay)  
