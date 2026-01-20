@@ -98,14 +98,7 @@ Note: The STAT pin is open-drain only. “OPEN (Hi-Z)” indicates the internal 
 
 - This module is primarily intended for external charging from a regulated input source (e.g. 9V from the EPS main board). Solar charging is supported for development and testing purposes but is not optimized for maximum energy harvest.
 
-## Design Notes and Limitations
-- No programmable MPPT. Under current limiting, the charger dynamically regulates input voltage based on battery voltage (VINDPM behavior).
-- Solar charging is supported for **development and testing**, but energy harvest is not optimized.
-- STAT alone is insufficient to fully determine charger state without additional context (e.g. VBUS presence).
-- Intended primarily for **external charging** within the EPS architecture.
-
-## Notes
-Not flight-rated. For development and suborbital testing only.
+- Not flight-rated. For development and suborbital testing only.
 
 ## License
 [CC BY-SA 4.0](../../../LICENSE)
