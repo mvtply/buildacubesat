@@ -1,8 +1,17 @@
-# BQ25306 Charger Module
+<!-- ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r1/bac-eps-bq25306-charger-module-v1r1-render.webp) -->
+
+# EPS Charger Module – BQ25306
+
+**Subsystem**: EPS 
+**Status**: 🚧 In Development 
+
+**Latest Release**: 
+- **Version**: N/A 
+- **Date**: YYYY-MM-DD 
+- **KiCad**: v9 
 
 ## Overview
-
-This charger module is intended for use on the Build a CubeSat EPS v2 with a 2s2p battery pack for development and testing. Its primary use is for external charging from a 12V source (e.g. USB-C PD from the EPS Main Board). It can be used with solar cell strings that have a max. power point voltage of around 11V for a 2s battery pack or 5.5V for 1s respectively, but it does not provide a programmable MPPT setpoint. Under input current limiting, the charger dynamically tracks battery voltage via VINDPM, which typically pulls the solar input below Vmpp.
+This charger module is intended for use on the Build a CubeSat EPS v2 with a 2s2p battery pack for development and testing. Its primary use is for external charging from a 9V source (e.g. USB-C PD from the EPS Main Board). It can be used with solar cell strings that have a max. power point voltage of around 11V for a 2s battery pack or 5.5V for 1s respectively, but it does not provide a programmable MPPT setpoint. Under input current limiting, the charger dynamically tracks battery voltage via VINDPM, which typically pulls the solar input below Vmpp.
 
 Please refer to the [datasheet](https://www.ti.com/lit/gpn/bq25306) for details on the IC.
 
@@ -11,6 +20,29 @@ The BQ25306 features "Input Voltage Dynamic Power Management (VINDPM) tracking":
 > When the input current of the device exceeds the current capability of the power supply, the charger device regulates PMID voltage by reducing charge current to avoid crashing the input power supply. VINDPM dynamically tracks the battery voltage. The actual VINDPM is the higher of V INDPM\_MIN and (1.044\*VBAT + 125mV)."
 > 
 > — Datasheet Rev A, p. 18
+
+<!-- ![Pinout Diagram and Mechanical Drawing](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r1/bac-eps-bq25306-charger-module-v1r1-pinout.webp) -->
+
+## PCB Specifications
+- **Dimensions**: 23 mm × 23 mm 
+- **Layer Count**: 2 
+- **Panelization**: No 
+- **Mounting**: Castellated edges for modular integration 
+- **Stacking**: Not applicable 
+
+## Files
+- **Design files**: Located in the `kicad9/` folder 
+- **Schematics**: Work in progress ~~[PDF]()~~
+- **Pinout diagram**: Work in progress ~~[Webp]()~~ 
+- **3D Render**: Work in progress ~~[Webp]()~~ 
+
+## Manufacturing
+- **Release**: N/A <!-- `eps-charger-module-bq25306-v1r?` --> 
+- **BOM**: Work in progress ~~Included~~ 
+- **Instructions**: 
+  - **Ordering**: Work in progress ~~Included (PCBWay)~~ 
+  - **Sourcing**: Work in progress ~~Not Included~~ 
+  - **Assembly**: Work in progress ~~Not Included~~
 
 ## Safety
 
@@ -27,17 +59,17 @@ The BQ25306 features "Input Voltage Dynamic Power Management (VINDPM) tracking":
 
 ## Settings
 
-This module is set up for use with a 2s2p battery pack and an input voltage of 12V from an external source, with which it will charge at 2A. It can easily be reconfigured for a 1s4p battery pack with a 5V input, and for lower or higher charging currents.
+This module is set up for use with a 2s2p battery pack and an input voltage of 9V from an external source, with which it will charge at 2A. It can easily be reconfigured for a 1s4p battery pack with a 5V input, and for lower or higher charging currents.
 
 The table below show currently implemented settings and alternative.
 
 | Setting | Parameter | Formula | Resistor, resistor divider, or jumper | Default value | Alternative value/s |
 | --- | --- | --- | --- | --- | --- |
 | Charge voltage | VREG | VREG = 1.1(1+R1/R2) | Datasheet and schematic: R1 (top, BAT), FB (center), R2 (bottom, FB_GND) | 8.33V: R1 657k, R2: 100k | 8.17V: R1 634k, 8V: R1 626k (R2 fixed at 100k) |
-| Charge current | ICHG | ICHG = 40000 / RICHG | Datasheet: RICHG, schematic: R3 | 2A: R3 20k | 1A: R3 40k2, 3A: R3 13k3 |
-| Battery charge temperature range | TS | See datasheet rev A, p. 18 | Datasheet: RT1 (top, REGN), TS (center), RT2 (bottom, GND); schematic: R4, TS, R5 | 0°C–45°C: R4 4k53, R5 23k2 | See datasheet rev A, p. 17 |
+| Charge current | ICHG | ICHG = 40000 / RICHG | Datasheet: RICHG, schematic: R3, R4 | 2A: R3 10k R4 10k | 1A: R3 10k R4 30k2, 3A: R3 10k R4 3k3 |
+| Battery charge temperature range | TS | See datasheet rev A, p. 18 | Datasheet: RT1 (top, REGN), TS (center), RT2 (bottom, GND); schematic: R5, TS, R6 | 0°C–45°C: R5 4k53, R6 23k2 | See datasheet rev A, p. 17 |
 | Inductor selection | L | See datasheet rev A, p. 22 | | 2uH2 (VVBUS_MAX > 6.2V) | 1uH (VVBUS_MAX < 6.2V) |
-| nEN pin behavior | POL | Float: nEN, ground: EN | JP1 | Float: nEN | Ground: EN |
+| nEN pin behavior | POL | Float: nEN, ground: EN | R9 | DNP: nEN | 0: EN |
 
 
 ## NTC Thermistor notes
@@ -58,14 +90,22 @@ The datasheet specifies a Semitec 103AT-2 thermistor for monitoring of battery t
 
 Note: The STAT pin is open-drain only. “OPEN (Hi-Z)” indicates the internal transistor is off and the pin must be pulled up externally. The device never actively drives STAT high.
 
-## Drawing and Pinout
-
-Please refer to the release for the [schematic PDF](about:blank).
-
 ## Design Notes and Limitations
 
 - The BQ25306 does not provide a programmable MPPT setpoint. When the available input current is insufficient, the charger reduces charge current and dynamically regulates the input voltage (PMID) as a function of battery voltage (VINDPM). As a result, solar strings with a Vmpp significantly above the battery voltage may not operate at their maximum power point.
 
-- The STAT pin is open-drain only and cannot actively drive a logic-high level. A HIGH (open) state may indicate charge completion, charger idle, sleep mode, or the device being disabled. The STAT pin alone is therefore insufficient to distinguish between these states without additional context (e.g. VBUS presence or battery voltage).
+- The STAT pin is open-drain only and cannot actively drive a logic-high level. A HIGH (open) state may indicate charge completion, charger idle, sleep mode, or the device being disabled. The STAT pin alone is therefore insufficient to distinguish between these states without additional context (e.g. VBUS presence or battery voltage). R7 pulls STAT up to an external 3v3 supply (which also drives the LED).
 
-- This module is primarily intended for external charging from a regulated input source (e.g. 12 V from the EPS main board). Solar charging is supported for development and testing purposes but is not optimized for maximum energy harvest.
+- This module is primarily intended for external charging from a regulated input source (e.g. 9V from the EPS main board). Solar charging is supported for development and testing purposes but is not optimized for maximum energy harvest.
+
+## Design Notes and Limitations
+- No programmable MPPT. Under current limiting, the charger dynamically regulates input voltage based on battery voltage (VINDPM behavior).
+- Solar charging is supported for **development and testing**, but energy harvest is not optimized.
+- STAT alone is insufficient to fully determine charger state without additional context (e.g. VBUS presence).
+- Intended primarily for **external charging** within the EPS architecture.
+
+## Notes
+Not flight-rated. For development and suborbital testing only.
+
+## License
+[CC BY-SA 4.0](../../../LICENSE)
