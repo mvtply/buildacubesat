@@ -6,12 +6,12 @@
 **Status**: 🚧 In Development 
 
 **Latest Release**: 
-- **Version**: N/A 
-- **Date**: YYYY-MM-DD 
+- **Version**: v1r1
+- **Date**: 2026-01-21 
 - **KiCad**: v9 
 
 ## Overview
-This charger module is intended for use on the Build a CubeSat EPS v2 with a 2s2p battery pack for development and testing. Its primary use is for external charging from a 9V source (e.g. USB-C PD from the EPS Main Board). It can be used with solar cell strings that have a max. power point voltage of around 11V for a 2s battery pack or 5.5V for 1s respectively, but it does not provide a programmable MPPT setpoint. Under input current limiting, the charger dynamically tracks battery voltage via VINDPM, which typically pulls the solar input below Vmpp.
+This buck charger module is intended for use on the Build a CubeSat EPS v2 with a 2s2p battery pack for development and testing. Its primary use is for external charging from a 9V source (e.g. USB-C PD from the EPS Main Board). It can be used with solar cell strings that have a max. power point voltage of around 11V for a 2s battery pack or 5.5V for 1s respectively, but it does not provide a programmable MPPT setpoint. Under input current limiting, the charger dynamically tracks battery voltage via VINDPM, which typically pulls the solar input below Vmpp. The IC supports an input voltage range from 4.1V to 17V and a charge voltage range from 3.4V to 9V.
 
 Please refer to the [datasheet](https://www.ti.com/lit/gpn/bq25306) for details on the IC.
 
@@ -21,7 +21,7 @@ The BQ25306 features "Input Voltage Dynamic Power Management (VINDPM) tracking":
 > 
 > — Datasheet Rev A, p. 18
 
-<!-- ![Pinout Diagram and Mechanical Drawing](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r1/bac-eps-bq25306-charger-module-v1r1-pinout.webp) -->
+![Pinout Diagram and Mechanical Drawing](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r1/bac-eps-bq25306-charger-module-v1r1-pinout.webp)
 
 ## PCB Specifications
 - **Dimensions**: 23 mm × 23 mm 
@@ -30,32 +30,20 @@ The BQ25306 features "Input Voltage Dynamic Power Management (VINDPM) tracking":
 - **Mounting**: Castellated edges for modular integration 
 - **Stacking**: Not applicable 
 
-## Files
-- **Design files**: Located in the `kicad9/` folder 
-- **Schematics**: Work in progress ~~[PDF]()~~
-- **Pinout diagram**: Work in progress ~~[Webp]()~~ 
-- **3D Render**: Work in progress ~~[Webp]()~~ 
+## Design Files
+- **KiCad project**: Located in the `kicad9/` folder 
+- **Schematic**: [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r1/bac-eps-bq25306-charger-module-v1r1-schematic.pdf)
+- **Pinout diagram**: [WebP](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r1/bac-eps-bq25306-charger-module-v1r1-pinout.webp) 
+- **3D Render**: [WebP](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r1/bac-eps-bq25306-charger-module-v1r1-render.webp) 
 
-## Manufacturing
-- **Release**: N/A <!-- `eps-charger-module-bq25306-v1r?` --> 
-- **BOM**: Work in progress ~~Included~~ 
+## Manufacturing Files
+- **Release**: [`eps-charger-module-bq25306-v1r1`](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-charger-module-bq25306-v1r1) 
+- **BOM**: Included
+- **IBOM**: Included
 - **Instructions**: 
-  - **Ordering**: Work in progress ~~Included (PCBWay)~~ 
-  - **Sourcing**: Work in progress ~~Not Included~~ 
-  - **Assembly**: Work in progress ~~Not Included~~
-
-## Safety
-
-> – Thermal regulation and thermal shutdown
-> – Input Under-Voltage Lockout (UVLO) and Over-Voltage Protection (OVP)
-> – Battery overcharge protection
-> – Safety timer for precharge and fast charge
-> – Charge disabled if battery feedback pin FB is open or short
-> – Cold/hot battery temperature protection (charges between 0°C and 45°C)
-> – Fault report on STAT pin
-> – Reverse discharge protection (automatic sleep mode when input voltage falls below battery voltage)
-> 
-> — Datasheet Rev A, p. 18
+  - **Ordering**: Included (PCBWay) 
+  - **Sourcing**: Not included 
+  - **Assembly**: Not included
 
 ## Settings
 
@@ -71,10 +59,22 @@ The table below show currently implemented settings and alternative.
 | Inductor selection | L | See datasheet rev A, p. 22 | | 2uH2 (VVBUS_MAX > 6.2V) | 1uH (VVBUS_MAX < 6.2V) |
 | nEN pin behavior | POL | Float: nEN, ground: EN | R9 | DNP: nEN | 0: EN |
 
-
-## NTC Thermistor notes
+## NTC Thermistor Notes
 
 The datasheet specifies a Semitec 103AT-2 thermistor for monitoring of battery temperature, but other simlar devices (10K, B25/85: 3435K), that make better contact with the batteries, may be considered. For example [Semitec 103JT-025](https://www.digikey.ch/en/products/detail/semitec-usa-corp/103JT-100/16579042) or [TEWA TT6-10KC8-9-25](https://www.digikey.ch/en/products/detail/tewa-sensors-llc/TT6-10KC8-9-25/10264795).
+
+## Safety Features
+
+> – Thermal regulation and thermal shutdown
+> – Input Under-Voltage Lockout (UVLO) and Over-Voltage Protection (OVP)
+> – Battery overcharge protection
+> – Safety timer for precharge and fast charge
+> – Charge disabled if battery feedback pin FB is open or short
+> – Cold/hot battery temperature protection (charges between 0°C and 45°C)
+> – Fault report on STAT pin
+> – Reverse discharge protection (automatic sleep mode when input voltage falls below battery voltage)
+> 
+> — Datasheet Rev A, p. 18
 
 ## Status and Fault Reporting
 
