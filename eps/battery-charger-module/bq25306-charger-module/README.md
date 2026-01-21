@@ -1,9 +1,10 @@
-<!-- ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r1/bac-eps-bq25306-charger-module-v1r1-render.webp) -->
+![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r1/bac-eps-bq25306-charger-module-v1r1-render.webp)
 
 # EPS Charger Module – BQ25306
 
-**Subsystem**: EPS 
-**Status**: 🚧 In Development 
+**Subsystem**: EPS
+
+**Status**: 🧪 Testing
 
 **Latest Release**: 
 - **Version**: v1r1
@@ -21,7 +22,8 @@ The BQ25306 features "Input Voltage Dynamic Power Management (VINDPM) tracking":
 > 
 > — Datasheet Rev A, p. 18
 
-![Pinout Diagram and Mechanical Drawing](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r1/bac-eps-bq25306-charger-module-v1r1-pinout.webp)
+## Pinout Diagram
+![Pinout Diagram](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r1/bac-eps-bq25306-charger-module-v1r1-pinout.webp)
 
 ## PCB Specifications
 - **Dimensions**: 23 mm × 23 mm 
@@ -65,14 +67,14 @@ The datasheet specifies a Semitec 103AT-2 thermistor for monitoring of battery t
 
 ## Safety Features
 
-> – Thermal regulation and thermal shutdown
-> – Input Under-Voltage Lockout (UVLO) and Over-Voltage Protection (OVP)
-> – Battery overcharge protection
-> – Safety timer for precharge and fast charge
-> – Charge disabled if battery feedback pin FB is open or short
-> – Cold/hot battery temperature protection (charges between 0°C and 45°C)
-> – Fault report on STAT pin
-> – Reverse discharge protection (automatic sleep mode when input voltage falls below battery voltage)
+> - Thermal regulation and thermal shutdown
+> - Input Under-Voltage Lockout (UVLO) and Over-Voltage Protection (OVP)
+> - Battery overcharge protection
+> - Safety timer for precharge and fast charge
+> - Charge disabled if battery feedback pin FB is open or short
+> - Cold/hot battery temperature protection (charges between 0°C and 45°C)
+> - Fault report on STAT pin
+> - Reverse discharge protection (automatic sleep mode when input voltage falls below battery voltage)
 > 
 > — Datasheet Rev A, p. 18
 
