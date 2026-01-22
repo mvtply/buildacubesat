@@ -22,6 +22,8 @@ The BQ25306 features "Input Voltage Dynamic Power Management (VINDPM) tracking":
 > 
 > — Datasheet Rev A, p. 18
 
+This board can be tested using the [Butter.CubeSat.Utils](https://github.com/butter-robotics/Butter.CubeSat.Utils) test board developed by Butter Robotics.
+
 ## Pinout Diagram
 ![Pinout Diagram](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r1/bac-eps-bq25306-charger-module-v1r1-pinout.webp)
 
