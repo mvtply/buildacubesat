@@ -7,8 +7,8 @@
 **Status**: 🧪 Testing
 
 **Latest Release**: 
-- **Version**: v1r1
-- **Date**: 2026-01-21 
+- **Version**: v1r1.1
+- **Date**: 2026-01-24 
 - **KiCad**: v9 
 
 ## Overview
