@@ -1,4 +1,4 @@
-![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r1/bac-eps-bq25306-charger-module-v1r1-render.webp)
+![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r2/bac-eps-bq25306-charger-module-v1r2-render.webp)
 
 # EPS Charger Module – BQ25306
 
