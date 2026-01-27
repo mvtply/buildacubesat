@@ -7,8 +7,8 @@
 **Status**: 🧪 Testing
 
 **Latest Release**: 
-- **Version**: v1r1.1
-- **Date**: 2026-01-24 
+- **Version**: v1r1
+- **Date**: 2026-01-27 
 - **KiCad**: v9 
 
 ## Overview
@@ -25,7 +25,7 @@ The BQ25306 features "Input Voltage Dynamic Power Management (VINDPM) tracking":
 This board can be tested using the [Butter.CubeSat.Utils](https://github.com/butter-robotics/Butter.CubeSat.Utils) test board developed by Butter Robotics.
 
 ## Pinout Diagram
-![Pinout Diagram](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r1/bac-eps-bq25306-charger-module-v1r1-pinout.webp)
+![Pinout Diagram](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r2/bac-eps-bq25306-charger-module-v1r2-pinout.webp)
 
 ## PCB Specifications
 - **Dimensions**: 23 mm × 23 mm 
@@ -36,12 +36,12 @@ This board can be tested using the [Butter.CubeSat.Utils](https://github.com/but
 
 ## Design Files
 - **KiCad project**: Located in the `kicad9/` folder 
-- **Schematic**: [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r1/bac-eps-bq25306-charger-module-v1r1-schematic.pdf)
-- **Pinout diagram**: [WebP](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r1/bac-eps-bq25306-charger-module-v1r1-pinout.webp) 
-- **3D Render**: [WebP](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r1/bac-eps-bq25306-charger-module-v1r1-render.webp) 
+- **Schematic**: [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r2/bac-eps-bq25306-charger-module-v1r2-schematic.pdf)
+- **Pinout diagram**: [WebP](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r2/bac-eps-bq25306-charger-module-v1r2-pinout.webp) 
+- **3D Render**: [WebP](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r2/bac-eps-bq25306-charger-module-v1r2-render.webp) 
 
 ## Manufacturing Files
-- **Release**: [`eps-charger-module-bq25306-v1r1`](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-charger-module-bq25306-v1r1) 
+- **Release**: [`eps-charger-module-bq25306-v1r2`](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-charger-module-bq25306-v1r2) 
 - **BOM**: Included
 - **IBOM**: Included
 - **Instructions**: 
