@@ -26,26 +26,26 @@
         },
         "fab_line_width": 0.1,
         "fab_text_italic": false,
-        "fab_text_size_h": 1.0,
-        "fab_text_size_v": 1.0,
-        "fab_text_thickness": 0.15,
+        "fab_text_size_h": 0.8,
+        "fab_text_size_v": 0.8,
+        "fab_text_thickness": 0.1,
         "fab_text_upright": false,
         "other_line_width": 0.1,
         "other_text_italic": false,
-        "other_text_size_h": 1.0,
-        "other_text_size_v": 1.0,
-        "other_text_thickness": 0.15,
+        "other_text_size_h": 0.8,
+        "other_text_size_v": 0.8,
+        "other_text_thickness": 0.1,
         "other_text_upright": false,
         "pads": {
-          "drill": 2.7,
-          "height": 2.7,
-          "width": 2.7
+          "drill": 1.0,
+          "height": 2.0,
+          "width": 2.0
         },
-        "silk_line_width": 0.12,
+        "silk_line_width": 0.1,
         "silk_text_italic": false,
-        "silk_text_size_h": 1.0,
-        "silk_text_size_v": 1.0,
-        "silk_text_thickness": 0.15,
+        "silk_text_size_h": 0.8,
+        "silk_text_size_v": 0.8,
+        "silk_text_thickness": 0.1,
         "silk_text_upright": false,
         "zones": {
           "45_degree_only": true,
@@ -71,15 +71,11 @@
       ],
       "drc_exclusions": [
         [
-          "footprint_type_mismatch|150000000|100000000|531d589d-c91d-43e1-812a-7ceb329b1bc5|00000000-0000-0000-0000-000000000000",
+          "courtyards_overlap|141425000|104875000|2cf4f51e-f13e-407f-a3eb-4d608304792d|671e5cde-872c-43fb-b693-337474d0f705",
           ""
         ],
         [
-          "solder_mask_bridge|147300000|92575000|0c44537e-a8df-4bb9-a2a9-3a4617a5a98a|675da2c0-0c09-4ae5-a4ad-8f311a2c8cc7",
-          ""
-        ],
-        [
-          "solder_mask_bridge|148300000|92200000|0c44537e-a8df-4bb9-a2a9-3a4617a5a98a|7ec0f5fd-3549-40ac-8dd7-77910ff9b2b6",
+          "courtyards_overlap|158375000|104875000|6259a2fd-9393-49be-a91a-6db795a17a42|f41cc4fa-810c-4341-a34d-7ab9279c130e",
           ""
         ]
       ],
@@ -90,7 +86,7 @@
         "annular_width": "error",
         "clearance": "error",
         "connection_width": "warning",
-        "copper_edge_clearance": "ignore",
+        "copper_edge_clearance": "error",
         "copper_sliver": "warning",
         "courtyards_overlap": "error",
         "creepage": "error",
@@ -105,7 +101,7 @@
         "footprint_type_mismatch": "error",
         "hole_clearance": "error",
         "hole_near_hole": "error",
-        "hole_to_hole": "error",
+        "hole_to_hole": "warning",
         "holes_co_located": "warning",
         "invalid_outline": "error",
         "isolated_copper": "warning",
@@ -113,17 +109,17 @@
         "items_not_allowed": "error",
         "length_out_of_range": "error",
         "lib_footprint_issues": "warning",
-        "lib_footprint_mismatch": "warning",
+        "lib_footprint_mismatch": "ignore",
         "malformed_courtyard": "error",
         "microvia_drill_out_of_range": "error",
         "mirrored_text_on_front_layer": "warning",
-        "missing_courtyard": "warning",
+        "missing_courtyard": "error",
         "missing_footprint": "warning",
         "net_conflict": "warning",
         "nonmirrored_text_on_back_layer": "warning",
-        "npth_inside_courtyard": "ignore",
-        "padstack": "error",
-        "pth_inside_courtyard": "ignore",
+        "npth_inside_courtyard": "warning",
+        "padstack": "warning",
+        "pth_inside_courtyard": "warning",
         "shorting_items": "error",
         "silk_edge_clearance": "warning",
         "silk_over_copper": "warning",
@@ -132,6 +128,7 @@
         "solder_mask_bridge": "error",
         "starved_thermal": "error",
         "text_height": "warning",
+        "text_on_edge_cuts": "error",
         "text_thickness": "warning",
         "through_hole_pad_without_hole": "error",
         "too_many_vias": "error",
@@ -151,22 +148,22 @@
         "allow_microvias": false,
         "max_error": 0.005,
         "min_clearance": 0.15,
-        "min_connection": 0.15,
-        "min_copper_edge_clearance": 0.25,
+        "min_connection": 0.1,
+        "min_copper_edge_clearance": 0.3,
         "min_groove_width": 0.0,
-        "min_hole_clearance": 0.15,
-        "min_hole_to_hole": 0.4,
+        "min_hole_clearance": 0.3,
+        "min_hole_to_hole": 0.3,
         "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
         "min_resolved_spokes": 1,
-        "min_silk_clearance": 0.15,
+        "min_silk_clearance": 0.1,
         "min_text_height": 0.8,
-        "min_text_thickness": 0.1,
-        "min_through_hole_diameter": 0.3,
+        "min_text_thickness": 0.08,
+        "min_through_hole_diameter": 0.2,
         "min_track_width": 0.15,
         "min_via_annular_width": 0.15,
-        "min_via_diameter": 0.3,
-        "solder_mask_to_copper_clearance": 0.1,
+        "min_via_diameter": 0.5,
+        "solder_mask_to_copper_clearance": 0.0,
         "use_height_for_length_calcs": true
       },
       "teardrop_options": [
@@ -181,7 +178,7 @@
       "teardrop_parameters": [
         {
           "td_allow_use_two_tracks": true,
-          "td_curve_segcount": 1,
+          "td_curve_segcount": 0,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -192,7 +189,7 @@
         },
         {
           "td_allow_use_two_tracks": true,
-          "td_curve_segcount": 1,
+          "td_curve_segcount": 0,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -203,7 +200,7 @@
         },
         {
           "td_allow_use_two_tracks": true,
-          "td_curve_segcount": 1,
+          "td_curve_segcount": 0,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -217,6 +214,7 @@
         0.0,
         0.15,
         0.2,
+        0.25,
         0.3,
         0.5,
         0.75,
@@ -256,6 +254,10 @@
           "drill": 0.0
         },
         {
+          "diameter": 0.5,
+          "drill": 0.2
+        },
+        {
           "diameter": 0.6,
           "drill": 0.3
         },
@@ -291,7 +293,32 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [],
+    "erc_exclusions": [
+      [
+        "power_pin_not_driven|279400|1536700|b7321928-d172-46ac-80c3-960cc31f33a9|00000000-0000-0000-0000-000000000000|/5fd15a71-9cc4-4835-a35e-9dc958848e90|/5fd15a71-9cc4-4835-a35e-9dc958848e90|",
+        ""
+      ],
+      [
+        "power_pin_not_driven|279400|1549400|b7321928-d172-46ac-80c3-960cc31f33a9|00000000-0000-0000-0000-000000000000|/5fd15a71-9cc4-4835-a35e-9dc958848e90|/5fd15a71-9cc4-4835-a35e-9dc958848e90|",
+        ""
+      ],
+      [
+        "power_pin_not_driven|279400|1612900|b7321928-d172-46ac-80c3-960cc31f33a9|00000000-0000-0000-0000-000000000000|/5fd15a71-9cc4-4835-a35e-9dc958848e90|/5fd15a71-9cc4-4835-a35e-9dc958848e90|",
+        ""
+      ],
+      [
+        "power_pin_not_driven|279400|1892300|909e7f15-9b5b-441d-9f1a-33f795961ed8|00000000-0000-0000-0000-000000000000|/5fd15a71-9cc4-4835-a35e-9dc958848e90|/5fd15a71-9cc4-4835-a35e-9dc958848e90|",
+        ""
+      ],
+      [
+        "power_pin_not_driven|292100|1866900|909e7f15-9b5b-441d-9f1a-33f795961ed8|00000000-0000-0000-0000-000000000000|/5fd15a71-9cc4-4835-a35e-9dc958848e90|/5fd15a71-9cc4-4835-a35e-9dc958848e90|",
+        ""
+      ],
+      [
+        "power_pin_not_driven|292100|1879600|909e7f15-9b5b-441d-9f1a-33f795961ed8|00000000-0000-0000-0000-000000000000|/5fd15a71-9cc4-4835-a35e-9dc958848e90|/5fd15a71-9cc4-4835-a35e-9dc958848e90|",
+        ""
+      ]
+    ],
     "meta": {
       "version": 0
     },
@@ -503,9 +530,10 @@
       "similar_labels": "warning",
       "similar_power": "warning",
       "simulation_model_issue": "warning",
-      "single_global_label": "ignore",
+      "single_global_label": "warning",
       "unannotated": "error",
       "unconnected_wire_endpoint": "warning",
+      "undefined_netclass": "error",
       "unit_value_mismatch": "error",
       "unresolved_variable": "error",
       "wire_dangling": "error"
@@ -518,53 +546,51 @@
     ]
   },
   "meta": {
-    "filename": "tpsm5d1806-buck-module-v1.kicad_pro",
+    "filename": "tpsm5d1806-buck-module-v2.kicad_pro",
     "version": 3
   },
   "net_settings": {
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.2,
-        "diff_pair_gap": 0.15,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.0,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.15,
+        "diff_pair_width": 0.0,
         "line_style": 0,
-        "microvia_diameter": 0.5,
-        "microvia_drill": 0.2,
+        "microvia_diameter": 0.6,
+        "microvia_drill": 0.3,
         "name": "Default",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
-        "via_diameter": 0.8,
-        "via_drill": 0.4,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.2,
-        "diff_pair_gap": 0.2,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
+        "clearance": 0.5,
+        "diff_pair_gap": 0.5,
+        "diff_pair_width": 0.18,
         "line_style": 0,
         "microvia_diameter": 0.4,
         "microvia_drill": 0.2,
-        "name": "CAN DP",
+        "name": "CAN FD",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
-        "via_diameter": 0.8,
-        "via_drill": 0.4,
+        "track_width": 0.18,
+        "via_diameter": 0.5,
+        "via_drill": 0.2,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.15,
-        "diff_pair_gap": 0.2,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
+        "clearance": 0.5,
+        "diff_pair_gap": 0.0,
+        "diff_pair_width": 0.0,
         "line_style": 0,
         "microvia_diameter": 0.4,
         "microvia_drill": 0.2,
@@ -572,16 +598,15 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.15,
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "track_width": 0.2,
+        "via_diameter": 0.5,
+        "via_drill": 0.2,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.3,
+        "clearance": 0.2,
         "diff_pair_gap": 0.0,
-        "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.0,
         "line_style": 0,
         "microvia_diameter": 0.0,
@@ -591,15 +616,14 @@
         "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.5,
-        "via_diameter": 1.5,
-        "via_drill": 1.0,
+        "via_diameter": 1.0,
+        "via_drill": 0.5,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.3,
+        "clearance": 0.5,
         "diff_pair_gap": 0.0,
-        "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.0,
         "line_style": 0,
         "microvia_diameter": 0.0,
@@ -615,9 +639,8 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.2,
+        "clearance": 0.5,
         "diff_pair_gap": 0.2,
-        "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
         "line_style": 0,
         "microvia_diameter": 0.4,
@@ -627,15 +650,14 @@
         "priority": 4,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
-        "via_diameter": 0.8,
-        "via_drill": 0.4,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.15,
+        "clearance": 0.5,
         "diff_pair_gap": 0.0,
-        "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.0,
         "line_style": 0,
         "microvia_diameter": 0.0,
@@ -645,16 +667,15 @@
         "priority": 5,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
-        "via_diameter": 0.8,
-        "via_drill": 0.4,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.2,
-        "diff_pair_gap": 0.15,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.15,
+        "clearance": 0.5,
+        "diff_pair_gap": 0.2,
+        "diff_pair_width": 0.25,
         "line_style": 0,
         "microvia_diameter": 0.4,
         "microvia_drill": 0.2,
@@ -662,7 +683,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 6,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.15,
+        "track_width": 0.25,
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
@@ -673,7 +694,24 @@
     },
     "net_colors": null,
     "netclass_assignments": null,
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "USB 2.0 DP",
+        "pattern": "/USB_D*"
+      },
+      {
+        "netclass": "CAN FD",
+        "pattern": "/BACBUS_*_CAN_*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*+5V*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*+3V3*"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {
@@ -734,13 +772,13 @@
           "group_by": false,
           "label": "Qty",
           "name": "${QUANTITY}",
-          "show": true
+          "show": false
         },
         {
           "group_by": true,
           "label": "DNP",
           "name": "${DNP}",
-          "show": true
+          "show": false
         },
         {
           "group_by": false,
@@ -755,7 +793,7 @@
           "show": true
         },
         {
-          "group_by": false,
+          "group_by": true,
           "label": "Tolerance",
           "name": "Tolerance",
           "show": true
@@ -770,7 +808,7 @@
           "group_by": false,
           "label": "C/D Rated Voltage",
           "name": "C/D Rated Voltage",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
@@ -779,27 +817,45 @@
           "show": false
         },
         {
-          "group_by": false,
+          "group_by": true,
           "label": "C Class",
           "name": "C Class",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
           "label": "Manufacturer",
           "name": "Manufacturer",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
           "label": "Manufacturer PN",
           "name": "Manufacturer PN",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
           "label": "Rating Notes",
           "name": "Rating Notes",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Size",
+          "name": "Size",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Max Height",
+          "name": "Max Height",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "C Rated Voltage",
+          "name": "C Rated Voltage",
           "show": false
         }
       ],
@@ -808,7 +864,7 @@
       "include_excluded_from_bom": false,
       "name": "",
       "sort_asc": true,
-      "sort_field": "Reference"
+      "sort_field": "Max Height"
     },
     "connection_grid_size": 50.0,
     "drawing": {
