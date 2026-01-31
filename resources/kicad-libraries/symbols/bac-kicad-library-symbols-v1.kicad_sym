@@ -24074,7 +24074,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:TI-TPSM5D1806RDBR"
-			(at -0.254 -59.436 0)
+			(at 0 -36.068 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24084,7 +24084,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpsm5d1806.pdf"
-			(at 0.508 -65.024 0)
+			(at 0.762 -41.656 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24094,7 +24094,7 @@
 			)
 		)
 		(property "Description" "Non-Isolated PoL Module DC DC Converter 1 Output 0.5 ~ 5.5V 12A 4.5V - 15V Input"
-			(at 0 -62.23 0)
+			(at 0.254 -38.862 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -24123,13 +24123,70 @@
 		(symbol "TI TPSM5D1806RDBR_0_1"
 			(rectangle
 				(start -22.86 64.77)
-				(end 22.86 -57.15)
+				(end 22.86 -33.02)
 				(stroke
 					(width 0)
 					(type default)
 				)
 				(fill
 					(type background)
+				)
+			)
+			(pin passive line
+				(at -27.94 59.69 0)
+				(length 5.08)
+				(hide yes)
+				(name "VIN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "33"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -27.94 59.69 0)
+				(length 5.08)
+				(hide yes)
+				(name "VIN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "34"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -27.94 59.69 0)
+				(length 5.08)
+				(hide yes)
+				(name "VIN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "35"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
 				)
 			)
 			(pin power_in line
@@ -24150,9 +24207,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at -27.94 57.15 0)
+			(pin passive line
+				(at -27.94 59.69 0)
 				(length 5.08)
+				(hide yes)
 				(name "VIN"
 					(effects
 						(font
@@ -24168,9 +24226,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at -27.94 54.61 0)
+			(pin passive line
+				(at -27.94 59.69 0)
 				(length 5.08)
+				(hide yes)
 				(name "VIN"
 					(effects
 						(font
@@ -24179,60 +24238,6 @@
 					)
 				)
 				(number "6"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -27.94 52.07 0)
-				(length 5.08)
-				(name "VIN"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "33"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -27.94 49.53 0)
-				(length 5.08)
-				(name "VIN"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "34"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -27.94 46.99 0)
-				(length 5.08)
-				(name "VIN"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "35"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -24294,7 +24299,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin passive line
 				(at -27.94 26.67 0)
 				(length 5.08)
 				(name "SS"
@@ -24312,7 +24317,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin passive line
 				(at -27.94 21.59 0)
 				(length 5.08)
 				(name "MODE1"
@@ -24330,7 +24335,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin passive line
 				(at -27.94 16.51 0)
 				(length 5.08)
 				(name "MODE2"
@@ -24348,9 +24353,10 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin no_connect line
 				(at -27.94 -2.54 0)
 				(length 5.08)
+				(hide yes)
 				(name "NC"
 					(effects
 						(font
@@ -24366,9 +24372,10 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin no_connect line
 				(at -27.94 -5.08 0)
 				(length 5.08)
+				(hide yes)
 				(name "NC"
 					(effects
 						(font
@@ -24384,9 +24391,10 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin no_connect line
 				(at -27.94 -7.62 0)
 				(length 5.08)
+				(hide yes)
 				(name "NC"
 					(effects
 						(font
@@ -24402,9 +24410,10 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin no_connect line
 				(at -27.94 -10.16 0)
 				(length 5.08)
+				(hide yes)
 				(name "NC"
 					(effects
 						(font
@@ -24413,6 +24422,120 @@
 					)
 				)
 				(number "32"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -27.94 -29.21 0)
+				(length 5.08)
+				(hide yes)
+				(name "PGND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "52"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -27.94 -29.21 0)
+				(length 5.08)
+				(hide yes)
+				(name "PGND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "53"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -27.94 -29.21 0)
+				(length 5.08)
+				(hide yes)
+				(name "PGND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "54"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -27.94 -29.21 0)
+				(length 5.08)
+				(hide yes)
+				(name "PGND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "55"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -27.94 -29.21 0)
+				(length 5.08)
+				(hide yes)
+				(name "PGND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "56"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -27.94 -29.21 0)
+				(length 5.08)
+				(hide yes)
+				(name "PGND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "57"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -24438,135 +24561,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at -27.94 -31.75 0)
+			(pin passive line
+				(at -27.94 -29.21 0)
 				(length 5.08)
-				(name "PGND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "63"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -27.94 -34.29 0)
-				(length 5.08)
-				(name "PGND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "55"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -27.94 -36.83 0)
-				(length 5.08)
-				(name "PGND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "54"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -27.94 -39.37 0)
-				(length 5.08)
-				(name "PGND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "53"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -27.94 -41.91 0)
-				(length 5.08)
-				(name "PGND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "52"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -27.94 -44.45 0)
-				(length 5.08)
-				(name "PGND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "60"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -27.94 -46.99 0)
-				(length 5.08)
-				(name "PGND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "61"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -27.94 -49.53 0)
-				(length 5.08)
+				(hide yes)
 				(name "PGND"
 					(effects
 						(font
@@ -24582,9 +24580,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at -27.94 -52.07 0)
+			(pin passive line
+				(at -27.94 -29.21 0)
 				(length 5.08)
+				(hide yes)
 				(name "PGND"
 					(effects
 						(font
@@ -24592,7 +24591,7 @@
 						)
 					)
 				)
-				(number "57"
+				(number "60"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -24600,9 +24599,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at -27.94 -54.61 0)
+			(pin passive line
+				(at -27.94 -29.21 0)
 				(length 5.08)
+				(hide yes)
 				(name "PGND"
 					(effects
 						(font
@@ -24610,7 +24610,26 @@
 						)
 					)
 				)
-				(number "56"
+				(number "61"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -27.94 -29.21 0)
+				(length 5.08)
+				(hide yes)
+				(name "PGND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "63"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -24636,7 +24655,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin passive line
 				(at 27.94 54.61 180)
 				(length 5.08)
 				(name "SW1"
@@ -24654,7 +24673,7 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin power_out line
 				(at 27.94 49.53 180)
 				(length 5.08)
 				(name "VOUT1"
@@ -24672,9 +24691,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 46.99 180)
+			(pin passive line
+				(at 27.94 49.53 180)
 				(length 5.08)
+				(hide yes)
 				(name "VOUT1"
 					(effects
 						(font
@@ -24690,9 +24710,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 44.45 180)
+			(pin passive line
+				(at 27.94 49.53 180)
 				(length 5.08)
+				(hide yes)
 				(name "VOUT1"
 					(effects
 						(font
@@ -24708,9 +24729,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 41.91 180)
+			(pin passive line
+				(at 27.94 49.53 180)
 				(length 5.08)
+				(hide yes)
 				(name "VOUT1"
 					(effects
 						(font
@@ -24726,9 +24748,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 39.37 180)
+			(pin passive line
+				(at 27.94 49.53 180)
 				(length 5.08)
+				(hide yes)
 				(name "VOUT1"
 					(effects
 						(font
@@ -24744,9 +24767,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 36.83 180)
+			(pin passive line
+				(at 27.94 49.53 180)
 				(length 5.08)
+				(hide yes)
 				(name "VOUT1"
 					(effects
 						(font
@@ -24762,9 +24786,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 34.29 180)
+			(pin passive line
+				(at 27.94 49.53 180)
 				(length 5.08)
+				(hide yes)
 				(name "VOUT1"
 					(effects
 						(font
@@ -24780,7 +24805,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin passive line
 				(at 27.94 29.21 180)
 				(length 5.08)
 				(name "FB1"
@@ -24816,7 +24841,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin passive line
 				(at 27.94 19.05 180)
 				(length 5.08)
 				(name "SW2"
@@ -24834,7 +24859,7 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin power_out line
 				(at 27.94 13.97 180)
 				(length 5.08)
 				(name "VOUT2"
@@ -24852,9 +24877,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 11.43 180)
+			(pin passive line
+				(at 27.94 13.97 180)
 				(length 5.08)
+				(hide yes)
 				(name "VOUT2"
 					(effects
 						(font
@@ -24870,9 +24896,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 8.89 180)
+			(pin passive line
+				(at 27.94 13.97 180)
 				(length 5.08)
+				(hide yes)
 				(name "VOUT2"
 					(effects
 						(font
@@ -24888,9 +24915,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 6.35 180)
+			(pin passive line
+				(at 27.94 13.97 180)
 				(length 5.08)
+				(hide yes)
 				(name "VOUT2"
 					(effects
 						(font
@@ -24906,9 +24934,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 3.81 180)
+			(pin passive line
+				(at 27.94 13.97 180)
 				(length 5.08)
+				(hide yes)
 				(name "VOUT2"
 					(effects
 						(font
@@ -24924,9 +24953,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 1.27 180)
+			(pin passive line
+				(at 27.94 13.97 180)
 				(length 5.08)
+				(hide yes)
 				(name "VOUT2"
 					(effects
 						(font
@@ -24942,9 +24972,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 -1.27 180)
+			(pin passive line
+				(at 27.94 13.97 180)
 				(length 5.08)
+				(hide yes)
 				(name "VOUT2"
 					(effects
 						(font
@@ -24960,7 +24991,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin passive line
 				(at 27.94 -6.35 180)
 				(length 5.08)
 				(name "FB2_VSHARE"
@@ -24996,7 +25027,7 @@
 					)
 				)
 			)
-			(pin unspecified line
+			(pin passive line
 				(at 27.94 -16.51 180)
 				(length 5.08)
 				(name "RS-"
@@ -25032,9 +25063,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 -24.13 180)
+			(pin passive line
+				(at 27.94 -21.59 180)
 				(length 5.08)
+				(hide yes)
 				(name "AGND"
 					(effects
 						(font
@@ -25068,9 +25100,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 -31.75 180)
+			(pin passive line
+				(at 27.94 -29.21 180)
 				(length 5.08)
+				(hide yes)
 				(name "PGND"
 					(effects
 						(font
@@ -25086,9 +25119,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 -34.29 180)
+			(pin passive line
+				(at 27.94 -29.21 180)
 				(length 5.08)
+				(hide yes)
 				(name "PGND"
 					(effects
 						(font
@@ -25104,9 +25138,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 -36.83 180)
+			(pin passive line
+				(at 27.94 -29.21 180)
 				(length 5.08)
+				(hide yes)
 				(name "PGND"
 					(effects
 						(font
@@ -25122,9 +25157,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 -39.37 180)
+			(pin passive line
+				(at 27.94 -29.21 180)
 				(length 5.08)
+				(hide yes)
 				(name "PGND"
 					(effects
 						(font
@@ -25140,9 +25176,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 -41.91 180)
+			(pin passive line
+				(at 27.94 -29.21 180)
 				(length 5.08)
+				(hide yes)
 				(name "PGND"
 					(effects
 						(font
@@ -25158,9 +25195,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 -44.45 180)
+			(pin passive line
+				(at 27.94 -29.21 180)
 				(length 5.08)
+				(hide yes)
 				(name "PGND"
 					(effects
 						(font
@@ -25176,9 +25214,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 27.94 -46.99 180)
+			(pin passive line
+				(at 27.94 -29.21 180)
 				(length 5.08)
+				(hide yes)
 				(name "PGND"
 					(effects
 						(font
@@ -25472,7 +25511,7 @@
 			(hide yes)
 		)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(property "Reference" "TP"
 			(at 0 6.858 0)
@@ -25579,7 +25618,7 @@
 			(hide yes)
 		)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(property "Reference" "TP"
 			(at 0 6.858 0)
@@ -28111,10 +28150,10 @@
 			)
 		)
 		(property "Description" "Capacitor"
-			(at 0 -9.398 0)
+			(at 0 -9.652 0)
 			(effects
 				(font
-					(size 0.635 0.635)
+					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
@@ -28204,6 +28243,24 @@
 			(effects
 				(font
 					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" ""
+			(at 0 -11.938 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" ""
+			(at 0.254 -13.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
@@ -28340,10 +28397,10 @@
 			)
 		)
 		(property "Description" "Polarized capacitor"
-			(at 0 -9.398 0)
+			(at 0 -9.906 0)
 			(effects
 				(font
-					(size 0.635 0.635)
+					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
@@ -28433,6 +28490,24 @@
 			(effects
 				(font
 					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" ""
+			(at 0.254 -13.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" ""
+			(at 0 -11.938 0)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
@@ -28587,6 +28662,24 @@
 		)
 		(property "Description" "2 position pin array for soldering in coplanar pins. Mill-Max 3320-0-00-15-00-00-03-0."
 			(at 0.254 -7.112 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" ""
+			(at 0 -16.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" ""
+			(at 0 -14.478 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28749,6 +28842,24 @@
 				(hide yes)
 			)
 		)
+		(property "DNP" ""
+			(at 0.254 -14.478 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" ""
+			(at 0.508 -16.764 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "ki_keywords" "bac"
 			(at 0 0 0)
 			(effects
@@ -28858,8 +28969,8 @@
 			(offset 1.016)
 			(hide yes)
 		)
-		(exclude_from_sim no)
-		(in_bom yes)
+		(exclude_from_sim yes)
+		(in_bom no)
 		(on_board yes)
 		(property "Reference" "J"
 			(at 0 10.16 0)
@@ -28897,6 +29008,24 @@
 		)
 		(property "Description" "Four of these are used around a 25x25mm PCB to make a solderable EPS module. Based on Solder Party RP2040 Stamp Footprint (CC0). Edge cut positioning guide is included on F.Fab layer."
 			(at 0 -16.764 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" "False"
+			(at 0.508 -21.082 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "True"
+			(at -0.254 -19.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29263,8 +29392,8 @@
 		(embedded_fonts no)
 	)
 	(symbol "bac EPS v1 Module Landing Pad"
-		(exclude_from_sim no)
-		(in_bom yes)
+		(exclude_from_sim yes)
+		(in_bom no)
 		(on_board yes)
 		(property "Reference" "J"
 			(at -16.002 17.78 0)
@@ -29302,6 +29431,24 @@
 		)
 		(property "Description" "Pad array on the EPS main board to which 25x25mm modules can be soldered."
 			(at 0.762 -26.924 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
+			(at 0 -32.258 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" "True"
+			(at 0.254 -34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29916,8 +30063,8 @@
 			(offset 1.016)
 			(hide yes)
 		)
-		(exclude_from_sim no)
-		(in_bom yes)
+		(exclude_from_sim yes)
+		(in_bom no)
 		(on_board yes)
 		(property "Reference" "J"
 			(at -0.254 0 0)
@@ -29955,6 +30102,24 @@
 		)
 		(property "Description" "Used around a 25x25mm PCB to make a solderable EPS module."
 			(at 0 -32.004 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
+			(at -0.254 -34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" "True"
+			(at 0.254 -36.322 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31333,8 +31498,8 @@
 			(offset 1.016)
 			(hide yes)
 		)
-		(exclude_from_sim no)
-		(in_bom yes)
+		(exclude_from_sim yes)
+		(in_bom no)
 		(on_board yes)
 		(property "Reference" "J"
 			(at -0.254 76.962 0)
@@ -31372,6 +31537,24 @@
 		)
 		(property "Description" "M.2 Card Edge Pad Array for M-Key, Z minus side"
 			(at -0.254 -105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
+			(at 0 -107.696 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" "True"
+			(at 0.508 -109.728 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -34153,8 +34336,8 @@
 			(offset 1.016)
 			(hide yes)
 		)
-		(exclude_from_sim no)
-		(in_bom yes)
+		(exclude_from_sim yes)
+		(in_bom no)
 		(on_board yes)
 		(property "Reference" "J"
 			(at 0 76.454 0)
@@ -34192,6 +34375,24 @@
 		)
 		(property "Description" "M.2 Card Edge Pad Array for M-Key, Z plus side"
 			(at 0.254 -105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
+			(at -0.254 -107.696 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" "True"
+			(at 0 -109.728 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -37018,6 +37219,24 @@
 				(hide yes)
 			)
 		)
+		(property "BOM" ""
+			(at 0 -62.738 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" ""
+			(at 0 -65.024 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(property "ki_keywords" "bac"
 			(at 0 0 0)
 			(effects
@@ -38285,11 +38504,15 @@
 		(embedded_fonts no)
 	)
 	(symbol "bac PCB Rail Pad"
+		(pin_numbers
+			(hide yes)
+		)
 		(pin_names
 			(offset 0)
+			(hide yes)
 		)
-		(exclude_from_sim no)
-		(in_bom yes)
+		(exclude_from_sim yes)
+		(in_bom no)
 		(on_board yes)
 		(property "Reference" "HS"
 			(at 0 5.715 0)
@@ -38327,6 +38550,24 @@
 		)
 		(property "Description" "Pad for grounding and heatsinking of main or daughter pcbs with rail mount when using PCB clamps in the Build a CubeSat stack."
 			(at 0 -9.906 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
+			(at -0.254 -14.224 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" "True"
+			(at 0.254 -16.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -38447,6 +38688,24 @@
 		)
 		(property "Description" "14 position pad array for soldering in coplanar pins. Mill-Max 3320-0-00-15-00-00-03-0. Edge cut positioning guide is included on F.Fab layer."
 			(at 0.254 -22.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" ""
+			(at 0 -29.972 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" ""
+			(at 0.508 -32.258 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -39094,6 +39353,24 @@
 		)
 		(property "Description" "14 position pad array for soldering in coplanar receptacles. Mill-Max 0630-0-15-15-30-27-10-0. Edge cut positioning guide is included on F.Fab layer."
 			(at 0.508 -24.892 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" ""
+			(at -0.254 -29.464 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" ""
+			(at 0 -31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -39762,7 +40039,7 @@
 			(at 0 -4.064 0)
 			(effects
 				(font
-					(size 0.635 0.635)
+					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
@@ -39852,6 +40129,24 @@
 			(effects
 				(font
 					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" ""
+			(at 0 -8.382 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" ""
+			(at 0 -6.096 0)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
