@@ -10,7 +10,7 @@
 	(title_block
 		(title "bac EPS BQ25306 Battery Charger Module v1")
 		(date "2026-01-27")
-		(rev "2")
+		(rev "2.2")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
 		(comment 2 "CC BY-SA 4.0")
@@ -135,7 +135,7 @@
 			(mirror no)
 			(drillshape 0)
 			(scaleselection 1)
-			(outputdirectory "./gerber/")
+			(outputdirectory "./drill/")
 		)
 	)
 	(net 0 "")
@@ -9533,6 +9533,18 @@
 			(justify mirror)
 		)
 	)
+	(gr_text "Build a CubeSat"
+		(at 144.575 99.875 90)
+		(layer "B.SilkS")
+		(uuid "a4527195-0edd-462e-aa41-c69e12427a04")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+			(justify mirror)
+		)
+	)
 	(gr_text "VBAT"
 		(at 141.6 93.6 0)
 		(layer "B.SilkS")
@@ -9549,6 +9561,18 @@
 		(at 156.25 107.6 0)
 		(layer "B.SilkS")
 		(uuid "c83655ac-369c-42f8-b99e-c067977579c9")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "BQ25306 Charger v1r2.2"
+		(at 146 100 90)
+		(layer "B.SilkS")
+		(uuid "dd722a77-ad16-4875-8315-a9df49179ce6")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -9648,7 +9672,7 @@
 		(uuid "08907624-7d4b-4b2e-9c90-c5d765a86506")
 	)
 	(via
-		(at 142.9 98.35)
+		(at 143.225 98.1)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -9837,7 +9861,7 @@
 		(uuid "854248c2-9858-4dcb-a75c-8d4e0464706c")
 	)
 	(via
-		(at 143.7 101.9)
+		(at 143.1 102.125)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -9945,7 +9969,7 @@
 		(uuid "f986d1d6-6349-4e17-ae2d-77f7f3a064a6")
 	)
 	(via
-		(at 143.3 104.6)
+		(at 143.475 104.675)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
