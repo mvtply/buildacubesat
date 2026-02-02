@@ -41,6 +41,7 @@ This repo includes all major hardware components of the CubeSat platform:
 *   ⛔ Do Not Use: Non-functional, fixes pending
 *   🪦 Deprecated: End of life, will not be updated or fixed
 *   📁 Archived: Moved to https://codeberg.org/buildacubesat-archive/bac-hardware
+*   📦 External: Third party contributions
 
 Manufacturing files (Gerbers, BOMs, ordering instructions for PCBWay) are provided in the [Codeberg release section](https://codeberg.org/buildacubesat-project/bac-hardware/releases).
 
@@ -58,9 +59,9 @@ On January 15 2026, the repo was pruned to prevent bloat. Before that, a snapsho
 
 | Render | Board Name | Status | Latest Release | Version | Date | Schematic | BOM | Ordering Info |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-minimal-v1r1/bac-eps-main-board-minimal-v1r1.webp) | [Main Board (Minimal)](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/eps/main-board/minimal) | 🧪 Testing | [eps-main-board-minimal-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-main-board-minimal-v1r1) | v1r1 | 2025-04-03 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-minimal-v1r1/bac-eps-main-board-minimal-v1r1-schematic.pdf) | Yes | Yes (PCBWay) |
-| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-buck-module-tpsm5d1806-v1r2/bac-eps-tpsm5d1806-buck-module-v1r2.webp) | [Buck Module TPSM5D1806](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/eps/voltage-regulator-module/tpsm5d1806-buck-module) | ✅ Released | [eps-buck-module-tpsm5d1806](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-buck-module-tpsm5d1806) | v1r2 | 2025-04-03 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-buck-module-tpsm5d1806-v1r2/bac-eps-tpsm5d1806-buck-module-v1r2-schematic.pdf) | Yes | Yes (PCBWay) |
-| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r2/bac-eps-bq25306-charger-module-v1r2-render.webp) | [Charger Module BQ25306](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/eps/battery-charger-module/bq25306-charger-module) | 🧪 Testing | [eps-charger-module-bq25306-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-charger-module-bq25306-v1r2) | v1r2 | 2026-01-27 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r2/bac-eps-bq25306-charger-module-v1r2-schematic.pdf) | Yes | Yes |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-minimal-v1r1/bac-eps-main-board-minimal-v1r1.webp) | [Main Board (Minimal)](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/eps/main-board/minimal) | ⛔ Do Not Use | [eps-main-board-minimal-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-main-board-minimal-v1r1) | v1r1 | 2025-04-03 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-minimal-v1r1/bac-eps-main-board-minimal-v1r1-schematic.pdf) | Yes | Yes (PCBWay) |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-buck-module-tpsm5d1806-v2r1/bac-eps-tpsm5d1806-buck-module-v2r1-render.webp) | [Buck Module TPSM5D1806](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/eps/voltage-regulator-module/tpsm5d1806-buck-module) | 🧪 Testing | [eps-buck-module-tpsm5d1806-v2r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-buck-module-tpsm5d1806-v2r1) | v2r1| 2026-01-29 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-buck-module-tpsm5d1806-v2r1/bac-eps-tpsm5d1806-buck-module-v2r1-schematic.pdf) | Yes | Yes (PCBWay) |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r2/bac-eps-bq25306-charger-module-v1r2-render.webp) | [Charger Module BQ25306](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/eps/battery-charger-module/bq25306-charger-module) | 🧪 Testing | [eps-charger-module-bq25306-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-charger-module-bq25306-v1r2) | v1r2.2 | 2026-01-29 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r2/bac-eps-bq25306-charger-module-v1r2-schematic.pdf) | Yes | Yes (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-battery-contact-18650-2s2p-v1r2/bac-eps-battery-contact-18650-2s2p-v1r2.webp) | [Battery Contact 18650 2s2p](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/eps/battery-contact/18650-2s2p) | ✅ Released | [eps-battery-contact-18650-2s2p-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-battery-contact-18650-2s2p-v1r2) | v1r2 | 2025-04-03 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-battery-contact-18650-2s2p-v1r2/bac-eps-battery-contact-18650-2s2p-v1r2-schematic.pdf) | No | Yes (PCBWay) |
 
 ### MCU
@@ -73,7 +74,7 @@ On January 15 2026, the repo was pruned to prevent bloat. Before that, a snapsho
 
 | Render | Board Name | Status | Latest Release | Version | Date | Schematic | BOM | Ordering Info |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/sbc-cm5-carrier-board-v1r1/bac-sbc-cm5-carrier-board-v1r1.webp) | [CM5 Carrier Board](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/sbc/cm5-carrier-board) | 🧪 Testing | [sbc-cm5-carrier-board-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/sbc-cm5-carrier-board-v1r1) | v1r1 | 2025-04-03 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/sbc-cm5-carrier-board-v1r1/bac-sbc-cm5-carrier-board-v1r1-schematic.pdf) | Yes | Yes (PCBWay) |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/sbc-cm5-carrier-board-v1r1/bac-sbc-cm5-carrier-board-v1r1.webp) | [CM5 Carrier Board](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/sbc/cm5-carrier-board) | ⛔ Do Not Use | [sbc-cm5-carrier-board-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/sbc-cm5-carrier-board-v1r1) | v1r1 | 2025-04-03 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/sbc-cm5-carrier-board-v1r1/bac-sbc-cm5-carrier-board-v1r1-schematic.pdf) | Yes | Yes (PCBWay) |
 
 ### Panels
 
@@ -90,14 +91,14 @@ On January 15 2026, the repo was pruned to prevent bloat. Before that, a snapsho
 
 | Render | Board Name | Status | Latest Release | Version | Date | Schematic | BOM | Ordering Info |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/bacbus-interconnect-17.5mm-v1r1/bac-bacbus-interconnect-17.5mm-v1r1.webp) | [Interconnect 17.5mm](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/bacbus/interconnect/17mm) | 🧪 Experimental | [bacbus-interconnect-17.5mm-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/bacbus-interconnect-17.5mm-v1r1) | v1r1 | 2025-12-08 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/bacbus-interconnect-17.5mm-v1r1/bac-bacbus-interconnect-17.5mm-v1r1-schematic.pdf) | No | Yes, panelized (PCBWay) |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/bacbus-interconnect-17.5mm-v1r1/bac-bacbus-interconnect-17.5mm-v1r1.webp) | [Interconnect 17.5mm](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/bacbus/interconnect/17mm) | 🧪 Testing | [bacbus-interconnect-17.5mm-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/bacbus-interconnect-17.5mm-v1r1) | v1r1 | 2025-12-08 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/bacbus-interconnect-17.5mm-v1r1/bac-bacbus-interconnect-17.5mm-v1r1-schematic.pdf) | No | Yes, panelized (PCBWay) |
 
 ### Utilities
 
 | Render | Board Name | Status | Latest Release | Version | Date | Schematic | BOM | Ordering Info |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-breadboard-pcb-v1r1/bac-utilities-breadboard-v1r1.webp) | [Breadboard](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/utilities/breadboard) | ✅ Released | [utilities-breadboard-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-breadboard-pcb-v1r1) | v1r1 | 2025-05-21 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-breadboard-pcb-v1r1/bac-utilities-breadboard-v1r1-schematic.pdf) | Yes | Yes (PCBWay) |
-|   | [EPS Module Tester (Butter Robotics)](https://github.com/butter-robotics/Butter.CubeSat.Utils/tree/master/eps-module-tester) | 🧪 External | – | v1r1 | – | [PDF (GitHub)](https://github.com/butter-robotics/Butter.CubeSat.Utils/blob/master/eps-module-tester/assets/drawing.pdf) | No | No |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-breadboard-pcb-v1r1/bac-utilities-breadboard-v1r1.webp) | [Breadboard](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/utilities/breadboard) | ⛔ Do Not Use | [utilities-breadboard-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-breadboard-pcb-v1r1) | v1r1 | 2025-05-21 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-breadboard-pcb-v1r1/bac-utilities-breadboard-v1r1-schematic.pdf) | Yes | Yes (PCBWay) |
+|   | [EPS Module Tester (Butter Robotics)](https://github.com/butter-robotics/Butter.CubeSat.Utils/tree/master/eps-module-tester) | 📦 External | – | v1r1 | – | [PDF (GitHub)](https://github.com/butter-robotics/Butter.CubeSat.Utils/blob/master/eps-module-tester/assets/drawing.pdf) | No | No |
 
 
 ## File Structure
@@ -115,9 +116,9 @@ Each board subfolder is structured like this:
 
 ## Usage
 
-*   Use KiCad 8+ to open and edit the designs.
+*   Use KiCad 9+ to open and edit the designs.
 *   Releases with manufacturing files are hosted on Codeberg as tagged versions and ready for ordering from a fab house (PCBWay is recommended)
-*   Boards follow a versioning scheme: `v<board version>r<revision>` (e.g. `v1r2`).
+*   Boards follow a versioning scheme: `v<version>r<revision>[.<patch>]` (e.g. `v1r2` or `v3r4.1`).
 
 ## Licensing
 
