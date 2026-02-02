@@ -7,8 +7,8 @@
 **Status**: 🧪 Testing
 
 **Latest Release**: 
-- **Version**: v1r1
-- **Date**: 2026-01-27 
+- **Version**: v1r2.2
+- **Date**: 2026-01-2 
 - **KiCad**: v9 
 
 ## Overview
@@ -50,7 +50,6 @@ This board can be tested using the [Butter.CubeSat.Utils](https://github.com/but
   - **Assembly**: Not included
 
 ## Settings
-
 This module is set up for use with a 2s2p battery pack and an input voltage of 9V from an external source, with which it will charge at 2A. It can easily be reconfigured for a 1s4p battery pack with a 5V input, and for lower or higher charging currents.
 
 The table below show currently implemented settings and alternative.
@@ -64,11 +63,9 @@ The table below show currently implemented settings and alternative.
 | nEN pin behavior | POL | Float: nEN, ground: EN | R9 | DNP: nEN | 0: EN |
 
 ## NTC Thermistor Notes
-
 The datasheet specifies a Semitec 103AT-2 thermistor for monitoring of battery temperature, but other simlar devices (10K, B25/85: 3435K), that make better contact with the batteries, may be considered. For example [Semitec 103JT-025](https://www.digikey.ch/en/products/detail/semitec-usa-corp/103JT-100/16579042) or [TEWA TT6-10KC8-9-25](https://www.digikey.ch/en/products/detail/tewa-sensors-llc/TT6-10KC8-9-25/10264795).
 
 ## Safety Features
-
 > - Thermal regulation and thermal shutdown
 > - Input Under-Voltage Lockout (UVLO) and Over-Voltage Protection (OVP)
 > - Battery overcharge protection
@@ -81,7 +78,6 @@ The datasheet specifies a Semitec 103AT-2 thermistor for monitoring of battery t
 > — Datasheet Rev A, p. 18
 
 ## Status and Fault Reporting
-
 | Mode / State | Conditions | REGN LDO | Charging Enabled | STAT Pin Behavior |
 | --- | --- | --- | --- | --- |
 | Disable Mode | Device disabled (EN = 1, POL floating) | OFF | NO | OPEN (Hi-Z) |
@@ -95,7 +91,6 @@ The datasheet specifies a Semitec 103AT-2 thermistor for monitoring of battery t
 Note: The STAT pin is open-drain only. “OPEN (Hi-Z)” indicates the internal transistor is off and the pin must be pulled up externally. The device never actively drives STAT high.
 
 ## Design Notes and Limitations
-
 - The BQ25306 does not provide a programmable MPPT setpoint. When the available input current is insufficient, the charger reduces charge current and dynamically regulates the input voltage (PMID) as a function of battery voltage (VINDPM). As a result, solar strings with a Vmpp significantly above the battery voltage may not operate at their maximum power point.
 
 - The STAT pin is open-drain only and cannot actively drive a logic-high level. A HIGH (open) state may indicate charge completion, charger idle, sleep mode, or the device being disabled. The STAT pin alone is therefore insufficient to distinguish between these states without additional context (e.g. VBUS presence or battery voltage). R7 pulls STAT up to an external 3v3 supply (which also drives the LED).
