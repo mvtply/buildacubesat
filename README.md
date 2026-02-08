@@ -77,8 +77,8 @@ The idea is to use as few tapped threads in aluminium as possible and instead re
 
 ## Fastener Lengths
 * Rail to Board Clamp:
-  * Regular hardware: 14 mm
-  * Vibration-resistant hardware: 16 mm
+  * Development: 14 mm
+  * Flight: 16 mm
 * Rail to Board Holder (FDM): 14 mm
 * Rail to EPS Bay (nut): 14 mm
 * Rail to EPS Bay (threaded): 10 mm
