@@ -34,7 +34,6 @@
 | Episode | s02e10 | Released | Let's Build a CubeSat: Prototype SN1 Assembly Walkthrough | 12 Sep 2025 |
 | Episode | s02e11 | Released | Project Update: News Roundup and 2026 Plans | 06 Dec 2025 |
 | Episode | s02e12 | Released | CubeSat Dev Kit Quality Control, Powered by Mitutoyo | 19 Dec 2025 |
-| Episode | s03e01 | Preproduction | CubeSat Development Kit Preview | 13 Feb 2026 |
-| Episode | s03e02 | Development | Flight Software: The Iceberg That Could Sink My CubeSat | 27 Feb 2026 |
-| Episode | s03e03 | Development | Build a CubeSat EPS v2 | 13 Mar 2026 |
-| Episode | s03e04 | Development | ADCS: The CubeSat knows where it is, because it knows, where it isn't | 27 Mar 2026 |
+| Episode | s03e01 | Scheduled | Development Kit v1 Preview: Structure (Part 1 of 2) | 18 Feb 2026 |
+| Episode | s03e03 | Development | Flight Software: The Iceberg That Could Sink My CubeSat | 27 Feb 2026 |
+| Episode | s03e04 | Idea | Build a CubeSat EPS v2 | 13 Mar 2026 |
