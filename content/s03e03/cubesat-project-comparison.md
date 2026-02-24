@@ -9,7 +9,7 @@
 | EQUiSat | Brown University | SAMD21 | – | FreeRTOS | C | – | – | – | – | – | Modular “satellite OS” on FreeRTOS |
 | FOSSASAT | FOSSA Systems | ATmega328P | – | Arduino state machine | C/C++ | I2C | Simple register protocol | I2C star | Direct MCU IO | – | Low-cost IoT-style CubeSat |
 | ORCASat | ORCASat team | TMS570LS0714 | – | FreeRTOS | C | I2C | – | – | – | – | ADCS noted to disturb I2C |
-| OreSat | OreSat project | STM32F091 | – | ChibiOS | C | Dual CAN | SpaceCAN (ECSS-CAN-like) | Multi-node CAN | External CAN PHYs | CAN time master | Strong ECSS-aligned CAN design |
+| OreSat | OreSat project | STM32F091 | Octavo OSD335x-SM | ChibiOS / Debian | C | Dual CAN | CANOopen / OLAF | Multi-node CAN | External CAN PHYs | CAN time master | Strong ECSS-aligned CAN design |
 | Project Shadow | bytecod3 | STM32F401 | – | FreeRTOS | C | UART, SPI, I2C, PC/104 | CCSDS-like framing | PC/104 stack | Mixed IO + glue logic | – | 1U EO CubeSat prototype |
 | PyCubed | PyCubed project | ATSAMD51 | – | State machine | CircuitPython | UART, SPI, I2C | Simple framing | Star from main board | Direct MCU IO | – | Rapid-development platform |
 | SUCHAI | University of Chile (SPEL) | NanoMind A3200 | Linux-capable OBC | FreeRTOS (flight) | C | – | – | – | – | – | Service-oriented FSW |
