@@ -33,6 +33,9 @@ Join the Discord: https://discord.gg/yeusgM75ys
 - [Development Kit v1 Preview: Structure (Part 1 of 2)](https://youtu.be/M6nra-VjjOM)
 - [Let's Build a CubeSat: Prototype SN1 Assembly Walkthrough](https://youtu.be/JIcb1CAOUYA)
 
+## 📦 CubeSat Resources
+I'm maintaining a community-driven resource collection about CubeSat Development: https://cubesat-resources.space
+
 ## 🛰️ Support This Project
 If you are looking for a way to support this channel, leave a tip or become a member :)
 - [Channel Memberships](https://www.youtube.com/channel/UCLf9aKlW-TbC8zbrl0OvKLQ/join) 
