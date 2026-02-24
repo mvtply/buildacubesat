@@ -44,6 +44,9 @@ Join the Discord: https://discord.gg/yeusgM75ys
 - [@Rhode-Schwarz Understanding SpaceWire](https://www.youtube.com/watch?v=LW_dWKDUQrc)
 - [Books about Flight Software](https://cubesat-resources.space/references/books/)
 
+## 📦 CubeSat Resources
+I'm maintaining a community-driven [resource collection about CubeSat Development](https://cubesat-resources.space)
+
 ## 🛰️ Support This Project
 If you are looking for a way to support this channel, leave a tip or become a member :)
 - [Channel Memberships](https://www.youtube.com/channel/UCLf9aKlW-TbC8zbrl0OvKLQ/join) 
