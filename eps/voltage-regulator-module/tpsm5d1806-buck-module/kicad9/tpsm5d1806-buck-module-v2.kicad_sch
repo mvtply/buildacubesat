@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "bac EPS TPSM5D1806 Buck Module v2")
-		(date "2026-01-31")
-		(rev "1")
+		(date "2026-02-03")
+		(rev "2")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
 		(comment 2 "CC BY-SA 4.0")
@@ -4090,7 +4090,7 @@
 		)
 		(uuid "158cb0d6-d276-446a-bdc6-01b218e799e2")
 	)
-	(text_box "Status LEDs, PGOOD PU"
+	(text_box "Status LEDs, PGOOD P/U"
 		(exclude_from_sim no)
 		(at 49.53 166.37 0)
 		(size 53.34 29.21)
@@ -4177,6 +4177,27 @@
 		(uuid "656c169c-a169-4e84-878f-73fac8a6e41a")
 	)
 	(text_box "GND Tie"
+		(exclude_from_sim no)
+		(at 125.73 166.37 0)
+		(size 20.32 29.21)
+		(margins 1.905 1.905 1.905 1.905)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.3175)
+			)
+			(justify left top)
+		)
+		(uuid "689b676a-38a0-4932-b67d-bc696933a49d")
+	)
+	(text_box "EN P/D"
 		(exclude_from_sim no)
 		(at 104.14 166.37 0)
 		(size 20.32 29.21)
@@ -4561,6 +4582,16 @@
 	)
 	(wire
 		(pts
+			(xy 120.65 182.88) (xy 120.65 184.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0487c81c-7cfc-4143-b7b7-814da9030e3a")
+	)
+	(wire
+		(pts
 			(xy 132.08 99.06) (xy 133.35 99.06)
 		)
 		(stroke
@@ -4621,7 +4652,7 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 182.88) (xy 118.11 182.88)
+			(xy 138.43 182.88) (xy 139.7 182.88)
 		)
 		(stroke
 			(width 0)
@@ -4831,6 +4862,16 @@
 	)
 	(wire
 		(pts
+			(xy 120.65 176.53) (xy 120.65 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ebc207e-d173-4d58-921f-1b3e2cdc61f6")
+	)
+	(wire
+		(pts
 			(xy 132.08 63.5) (xy 133.35 63.5)
 		)
 		(stroke
@@ -5008,6 +5049,16 @@
 			(type default)
 		)
 		(uuid "42d410a7-a726-4970-bb43-f63c3bdb906f")
+	)
+	(wire
+		(pts
+			(xy 111.76 176.53) (xy 111.76 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "439982f3-0f4b-4c93-9985-02d5e3af41ca")
 	)
 	(wire
 		(pts
@@ -5461,6 +5512,16 @@
 	)
 	(wire
 		(pts
+			(xy 111.76 182.88) (xy 111.76 184.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85697558-4245-4706-8a4b-f0cc0ea96bf4")
+	)
+	(wire
+		(pts
 			(xy 231.14 48.26) (xy 231.14 49.53)
 		)
 		(stroke
@@ -5731,7 +5792,7 @@
 	)
 	(wire
 		(pts
-			(xy 110.49 182.88) (xy 111.76 182.88)
+			(xy 132.08 182.88) (xy 133.35 182.88)
 		)
 		(stroke
 			(width 0)
@@ -5791,7 +5852,7 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 182.88) (xy 118.11 184.15)
+			(xy 139.7 182.88) (xy 139.7 184.15)
 		)
 		(stroke
 			(width 0)
@@ -5981,7 +6042,7 @@
 	)
 	(wire
 		(pts
-			(xy 110.49 184.15) (xy 110.49 182.88)
+			(xy 132.08 184.15) (xy 132.08 182.88)
 		)
 		(stroke
 			(width 0)
@@ -6460,6 +6521,16 @@
 		(uuid "9ac2ef5f-1de7-48b0-b060-a4ed5e990123")
 	)
 	(label "EN2"
+		(at 120.65 176.53 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a5e30400-a192-4aec-92ff-4b12d486909c")
+	)
+	(label "EN2"
 		(at 74.93 71.12 180)
 		(effects
 			(font
@@ -6528,6 +6599,16 @@
 			(justify right bottom)
 		)
 		(uuid "e4047d26-8bff-43e1-83cd-2417d86b435e")
+	)
+	(label "EN1"
+		(at 111.76 176.53 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e99201d4-43e7-4567-9ae5-2ff25cc93f32")
 	)
 	(label "PGOOD1"
 		(at 223.52 157.48 0)
@@ -7894,6 +7975,176 @@
 		)
 	)
 	(symbol
+		(lib_id "bac Library Symbols v1:bac R")
+		(at 111.76 180.34 90)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "32b44a1d-05ab-4a6c-805a-c06af6765007")
+		(property "Reference" "R14"
+			(at 110.744 178.816 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "90k"
+			(at 110.49 180.594 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 113.538 180.848 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 116.84 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 115.824 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+			(at 111.76 182.118 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Tolerance" "1%"
+			(at 117.856 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "C Class" ""
+			(at 118.872 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "C Rated Voltage" ""
+			(at 119.888 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "R Rated Power" "0.25W"
+			(at 120.904 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Rating Notes" ""
+			(at 121.92 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Max Height" ""
+			(at 122.936 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 123.952 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer PN" ""
+			(at 124.968 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Size" "0603"
+			(at 111.76 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C/D Rated Voltage" ""
+			(at 120.904 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f9ec28a1-8543-4553-a7df-47a8a1f6cbe2")
+		)
+		(pin "2"
+			(uuid "1b06ef96-3170-4959-9513-d86f77d6ba32")
+		)
+		(instances
+			(project "tpsm5d1806-buck-module-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
+					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "bac Library Symbols v1:WE 150060VS55040 LED G")
 		(at 66.04 179.07 0)
 		(unit 1)
@@ -8858,6 +9109,72 @@
 	)
 	(symbol
 		(lib_id "power:GND")
+		(at 120.65 184.15 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "5f78ea59-d687-47c6-9f6e-83c08402d765")
+		(property "Reference" "#PWR021"
+			(at 120.65 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 120.65 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 120.65 184.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 120.65 184.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 120.65 184.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "359f6b92-863b-496a-b882-bac0e763e808")
+		)
+		(instances
+			(project "tpsm5d1806-buck-module-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
+					(reference "#PWR021")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
 		(at 234.95 74.93 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9582,6 +9899,176 @@
 			(project ""
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
 					(reference "#PWR012")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "bac Library Symbols v1:bac R")
+		(at 120.65 180.34 90)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "81275aca-c282-49da-b37e-c7dbc2b7f37e")
+		(property "Reference" "R15"
+			(at 119.634 178.816 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "90k"
+			(at 119.38 180.594 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 122.428 180.848 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 125.73 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 124.714 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+			(at 120.65 182.118 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Tolerance" "1%"
+			(at 126.746 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "C Class" ""
+			(at 127.762 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "C Rated Voltage" ""
+			(at 128.778 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "R Rated Power" "0.25W"
+			(at 129.794 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Rating Notes" ""
+			(at 130.81 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Max Height" ""
+			(at 131.826 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 132.842 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer PN" ""
+			(at 133.858 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Size" "0603"
+			(at 120.65 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C/D Rated Voltage" ""
+			(at 129.794 180.34 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c60cc703-48b8-4f6d-9365-d7e26ef114de")
+		)
+		(pin "2"
+			(uuid "bf2dfd76-1438-435c-9724-4ecc011bb6ad")
+		)
+		(instances
+			(project "tpsm5d1806-buck-module-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
+					(reference "R15")
 					(unit 1)
 				)
 			)
@@ -10331,6 +10818,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 111.76 184.15 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "9245d4c4-6588-4fb2-b67a-a7abae4670f5")
+		(property "Reference" "#PWR022"
+			(at 111.76 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 111.76 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 111.76 184.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 184.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 111.76 184.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d4c0a005-55fc-428b-85ce-023dd9bdb95e")
+		)
+		(instances
+			(project "tpsm5d1806-buck-module-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
+					(reference "#PWR022")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 220.98 152.4 90)
 		(mirror x)
@@ -10827,7 +11380,7 @@
 	)
 	(symbol
 		(lib_id "Device:NetTie_2")
-		(at 114.3 182.88 0)
+		(at 135.89 182.88 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10836,7 +11389,7 @@
 		(fields_autoplaced yes)
 		(uuid "a38e5f70-2947-4e07-9e07-f26916f10990")
 		(property "Reference" "NT1"
-			(at 114.3 177.8 0)
+			(at 135.89 177.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10844,7 +11397,7 @@
 			)
 		)
 		(property "Value" "NetTie_2"
-			(at 114.3 180.34 0)
+			(at 135.89 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10852,7 +11405,7 @@
 			)
 		)
 		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
-			(at 114.3 182.88 0)
+			(at 135.89 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10861,7 +11414,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 114.3 182.88 0)
+			(at 135.89 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10870,7 +11423,7 @@
 			)
 		)
 		(property "Description" "Net tie, 2 pins"
-			(at 114.3 182.88 0)
+			(at 135.89 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10879,7 +11432,7 @@
 			)
 		)
 		(property "C Class" ""
-			(at 114.3 182.88 0)
+			(at 135.89 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10887,7 +11440,7 @@
 			)
 		)
 		(property "C/D Rated Voltage" ""
-			(at 114.3 182.88 0)
+			(at 135.89 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10895,7 +11448,7 @@
 			)
 		)
 		(property "Manufacturer" ""
-			(at 114.3 182.88 0)
+			(at 135.89 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10903,7 +11456,7 @@
 			)
 		)
 		(property "Manufacturer PN" ""
-			(at 114.3 182.88 0)
+			(at 135.89 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10911,7 +11464,7 @@
 			)
 		)
 		(property "R Rated Power" ""
-			(at 114.3 182.88 0)
+			(at 135.89 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10919,7 +11472,7 @@
 			)
 		)
 		(property "Rating" ""
-			(at 114.3 182.88 0)
+			(at 135.89 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10927,7 +11480,7 @@
 			)
 		)
 		(property "Rating Notes" ""
-			(at 114.3 182.88 0)
+			(at 135.89 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12217,7 +12770,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 118.11 184.15 0)
+		(at 139.7 184.15 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12226,7 +12779,7 @@
 		(dnp no)
 		(uuid "d0656dcc-a7f4-4726-aae8-9c2938254d55")
 		(property "Reference" "#PWR010"
-			(at 118.11 190.5 0)
+			(at 139.7 190.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12235,7 +12788,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 118.11 187.96 0)
+			(at 139.7 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12243,7 +12796,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 118.11 184.15 0)
+			(at 139.7 184.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12252,7 +12805,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 118.11 184.15 0)
+			(at 139.7 184.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12261,7 +12814,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 118.11 184.15 0)
+			(at 139.7 184.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12663,7 +13216,7 @@
 	)
 	(symbol
 		(lib_id "power:GNDA")
-		(at 110.49 184.15 0)
+		(at 132.08 184.15 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12671,7 +13224,7 @@
 		(dnp no)
 		(uuid "e0068dea-8b70-4b9a-8a08-ce872c742c85")
 		(property "Reference" "#PWR09"
-			(at 110.49 190.5 0)
+			(at 132.08 190.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12680,7 +13233,7 @@
 			)
 		)
 		(property "Value" "GNDA"
-			(at 110.49 187.96 0)
+			(at 132.08 187.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12688,7 +13241,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 110.49 184.15 0)
+			(at 132.08 184.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12697,7 +13250,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 110.49 184.15 0)
+			(at 132.08 184.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12706,7 +13259,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GNDA\" , analog ground"
-			(at 110.49 184.15 0)
+			(at 132.08 184.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
