@@ -1,8 +1,26 @@
-# bac-structure
+# Build a CubeSat – Structure
 
 Structural designs for the Build a CubeSat project. Includes CAD files and associated data such as information on manufacturing, fastener selection, adhesive recommendations, and the like.
 
 ## Overview
+
+## State of Development
+This project is in its early days. None of the hardware here is flight-ready. Subscribe to the [YouTube channel](https://www.youtube.com/@buildacubesat) for regular updates and [join the Discord](https://discord.gg/yeusgM75ys) for current discussions in the `#structure` channel.
+
+## Note on the Side Panels
+The current method of attaching the side panels has proven to be a major pain point during assembly. While the panel dimensions – and likely the pin/receptacle interface between them – will remain the same, a new mechanical interface with the rest of the structure is needed. Additionally, switching to pogo pins for the electrical connection to the EPS board is under evaluation. Given the number of pending design changes elsewhere in the architecture, this issue is expected to be resolved in Q4 2026.
+
+## Structure Goals
+* [CDS 14.1](https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf) compliant
+* Modular kit
+* 1U, 1.5U, 2U, 3U, and 4U sizes (potential 6U expansion in 2027)
+* Easy, pain-free assembly and disassembly
+* Minimise the number of tapped holes
+* Minimise the use of threadlocker
+* No thread inserts (Helicoils, etc.)
+* No dead weight
+* Budget-friendly
+* Made of Aluminium 6061 with 304 / A2 stainless steel fasteners
 
 ### Files
 For manufacturing, `.STEP` files can be found in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section. See [Switch to FreeCAD](#Switch-to-FreeCAD-–-Q3-2026) for information on design files.
@@ -31,28 +49,6 @@ This graphic illustrates the taxonomy of the various structural parts.
 
 ## Switch to FreeCAD – Q3 2026
 All designs in this repo will be redone in FreeCAD in the third quarter of 2026. Currently, the structure is designed in Fusion 360, but due to the imminent switch, only `.STEP` files are provided for the moment. These can be found in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section.
-
-## State of Development
-<<<<<<< Updated upstream
-This project is very much in its early days. None of the hardware here is flight-ready, tested, or certified in any way. It is in active development, and I share my progress on the [YouTube channel](https://youtube.com/@buildacubesat) and upload the CAD files here.
-
-## Note on the Side Panels
-The current method of attaching the side panels has proven to be a major pain point during assembly. While the panel dimensions – and likely the pin/receptacle interface between them – will remain the same, a new mechanical interface with the rest of the structure is needed. Additionally, switching to pogo pins for the electrical connection to the EPS board is under evaluation. Given the number of pending design changes elsewhere in the architecture, this issue is expected to be resolved in Q4 2026.
-=======
-This project is in its early days. None of the hardware here is flight-ready. Subscribe to the [YouTube channel](https://www.youtube.com/@buildacubesat) for regular updates and [join the Discord](https://discord.gg/yeusgM75ys) for current discussions in the #structure channel.
->>>>>>> Stashed changes
-
-## Structure Goals
-* [CDS 14.1](https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf) compliant
-* Modular kit
-* 1U, 1.5U, 2U, 3U, and 4U sizes (potential 6U expansion in 2027)
-* Easy, pain-free assembly and disassembly
-* Minimise the number of tapped holes
-* Minimise the use of threadlocker
-* No thread inserts (Helicoils, etc.)
-* No dead weight
-* Budget-friendly
-* Made of Aluminium 6061 with 304 / A2 stainless steel fasteners
 
 ## Fasteners
 The idea is to use as few tapped threads in aluminium as possible and instead rely on nuts and washers. For prototyping, any M3 hardware will do. For testing and flight, vibration-resistant hardware such as Belleville washers and Aerotight nuts is suggested as an alternative to thread-locking adhesives. There will be a few locations that will not accommodate a nut; work is ongoing to determine how to mark them (this will likely be included in an improved version of this documentation later on).
