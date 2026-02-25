@@ -103,4 +103,23 @@ In some locations, the use of nuts will not be possible. In those cases, threadl
 * Loctite 271
 * 3M 2216
 
+## Recommended Strain Relief Materials
+
+### Zip Ties
+* Tefzel (ETFE)
+* Halar (ECTFE)
+
+### Yarn
+* GORE Tenera (ePTFE)
+
+### Adhesives
+* Epoxy: 3M 2216
+* Silicone: Momentive RTV162Q (outgassing to be confirmed)
+
+## Recommended Thermal Compounds
+* Grease: Apiezon H
+* Epoxy: 3M 2707 or 2810
+* Silicone: Momentive TSE3281
+
+## Outgassing Data
 Please consult [outgassing.nasa.gov](https://outgassing.nasa.gov) for more information on the topic.
