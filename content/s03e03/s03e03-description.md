@@ -1,5 +1,5 @@
 Today, we talk about flight software options for my #opensource #cubesat.
-Thanks to @Brilliant for their support! Get a free 30-day trial and 20% discount on an annual plan: https://brilliant.org/[BuildaCubeSat]/
+Thanks to @Brilliant for their support! Get a free 30-day trial and 20% discount on an annual plan: https://brilliant.org/BuildaCubeSat/
 
 Join the Discord: https://discord.gg/yeusgM75ys
 
@@ -42,7 +42,6 @@ Join the Discord: https://discord.gg/yeusgM75ys
 - [@ESA SpaceWire](https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Onboard_Computers_and_Data_Handling/SpaceWire)
 - [OpenCyphal](https://opencyphal.org/)
 - [@Rhode-Schwarz Understanding SpaceWire](https://www.youtube.com/watch?v=LW_dWKDUQrc)
-- [Books about Flight Software](https://cubesat-resources.space/references/books/)
 
 ## 📦 CubeSat Resources
 I'm maintaining a community-driven [resource collection about CubeSat Development](https://cubesat-resources.space)
