@@ -109,7 +109,7 @@ The following files are provided to simplify hardware design using bacBus.
 
 ### Pinout definition
 
-- [bacBus-v4r1-pinout.psd](./bacBus-v4r1-pinout.pdf)
+- [bacBus-v4r1-pinout.pdf](./bacBus-v4r1-pinout.pdf)
 - [bacBus-v4r1-pinout.csv](./bacBus-v4r1-pinout.csv)
 
 Contains the full pin definition including signal descriptions and electrical constraints.
