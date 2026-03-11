@@ -1,6 +1,6 @@
 # Build a CubeSat – Hardware
 
-This repository contains the open hardware designs for the CubeSat system developed as part of the _Build a CubeSat_ project. It includes power systems, SBC and MCU carrier boards, mechanical panels, interconnect standards, and various utility PCBs — all created using KiCad 8+ (some boards use KiCad 9).
+This repository contains the open hardware designs for the CubeSat architecture developed as part of the Build a CubeSat (BAC) project. It includes power systems, SBC and MCU carrier boards, mechanical panels, interconnect standards, and various utility PCBs — all created using KiCad.
 
 The _Build a CubeSat_ project is an effort to design an affordable and accessible open-source CubeSat ecosystem. The goal is to enable modular, reproducible hardware for educational, experimental, and research purposes — both on the bench and in near-space environments.
 
