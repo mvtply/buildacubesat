@@ -1,7 +1,7 @@
 (kicad_sch
-	(version 20231120)
+	(version 20250114)
 	(generator "eeschema")
-	(generator_version "8.0")
+	(generator_version "9.0")
 	(uuid "160f842e-cf44-4c8f-9b08-ea07678a2489")
 	(paper "A4")
 	(title_block
@@ -15,7 +15,9 @@
 	)
 	(lib_symbols
 		(symbol "Device:R"
-			(pin_numbers hide)
+			(pin_numbers
+				(hide yes)
+			)
 			(pin_names
 				(offset 0)
 			)
@@ -134,11 +136,16 @@
 					)
 				)
 			)
+			(embedded_fonts no)
 		)
 		(symbol "Jumper:Jumper_2_Small_Open"
-			(pin_numbers hide)
+			(pin_numbers
+				(hide yes)
+			)
 			(pin_names
-				(offset 0) hide)
+				(offset 0)
+				(hide yes)
+			)
 			(exclude_from_sim yes)
 			(in_bom yes)
 			(on_board yes)
@@ -229,9 +236,9 @@
 			)
 			(symbol "Jumper_2_Small_Open_0_1"
 				(arc
-					(start 0.762 1.0196)
+					(start -0.762 1.0196)
 					(mid 0 1.2729)
-					(end -0.762 1.0196)
+					(end 0.762 1.0196)
 					(stroke
 						(width 0)
 						(type default)
@@ -279,6 +286,7 @@
 					)
 				)
 			)
+			(embedded_fonts no)
 		)
 		(symbol "bac EPS v1:bac EPS v1 Module"
 			(exclude_from_sim no)
@@ -342,6 +350,150 @@
 			)
 			(symbol "bac EPS v1 Module_1_1"
 				(pin passive line
+					(at -16.51 8.89 0)
+					(length 3.81)
+					(name "32"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "32"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -16.51 6.35 0)
+					(length 3.81)
+					(name "31"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "31"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -16.51 3.81 0)
+					(length 3.81)
+					(name "30"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "30"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -16.51 1.27 0)
+					(length 3.81)
+					(name "29"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "29"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -16.51 -1.27 0)
+					(length 3.81)
+					(name "28"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "28"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -16.51 -3.81 0)
+					(length 3.81)
+					(name "27"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "27"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -16.51 -6.35 0)
+					(length 3.81)
+					(name "26"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "26"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -16.51 -8.89 0)
+					(length 3.81)
+					(name "25"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "25"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
 					(at -8.89 16.51 270)
 					(length 3.81)
 					(name "1"
@@ -352,6 +504,294 @@
 						)
 					)
 					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -8.89 -16.51 90)
+					(length 3.81)
+					(name "24"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "24"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -6.35 16.51 270)
+					(length 3.81)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -6.35 -16.51 90)
+					(length 3.81)
+					(name "23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -3.81 16.51 270)
+					(length 3.81)
+					(name "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -3.81 -16.51 90)
+					(length 3.81)
+					(name "22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -1.27 16.51 270)
+					(length 3.81)
+					(name "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -1.27 -16.51 90)
+					(length 3.81)
+					(name "21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 1.27 16.51 270)
+					(length 3.81)
+					(name "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 1.27 -16.51 90)
+					(length 3.81)
+					(name "20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 16.51 270)
+					(length 3.81)
+					(name "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 -16.51 90)
+					(length 3.81)
+					(name "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 6.35 16.51 270)
+					(length 3.81)
+					(name "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 6.35 -16.51 90)
+					(length 3.81)
+					(name "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 8.89 16.51 270)
+					(length 3.81)
+					(name "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 8.89 -16.51 90)
+					(length 3.81)
+					(name "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 16.51 8.89 180)
+					(length 3.81)
+					(name "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -485,445 +925,18 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 8.89 -16.51 90)
-					(length 3.81)
-					(name "17"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "17"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 6.35 -16.51 90)
-					(length 3.81)
-					(name "18"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "18"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 -16.51 90)
-					(length 3.81)
-					(name "19"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "19"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -6.35 16.51 270)
-					(length 3.81)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 1.27 -16.51 90)
-					(length 3.81)
-					(name "20"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "20"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -1.27 -16.51 90)
-					(length 3.81)
-					(name "21"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "21"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -3.81 -16.51 90)
-					(length 3.81)
-					(name "22"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "22"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -6.35 -16.51 90)
-					(length 3.81)
-					(name "23"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "23"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -8.89 -16.51 90)
-					(length 3.81)
-					(name "24"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "24"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -16.51 -8.89 0)
-					(length 3.81)
-					(name "25"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "25"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -16.51 -6.35 0)
-					(length 3.81)
-					(name "26"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "26"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -16.51 -3.81 0)
-					(length 3.81)
-					(name "27"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "27"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -16.51 -1.27 0)
-					(length 3.81)
-					(name "28"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "28"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -16.51 1.27 0)
-					(length 3.81)
-					(name "29"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "29"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -3.81 16.51 270)
-					(length 3.81)
-					(name "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -16.51 3.81 0)
-					(length 3.81)
-					(name "30"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "30"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -16.51 6.35 0)
-					(length 3.81)
-					(name "31"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "31"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -16.51 8.89 0)
-					(length 3.81)
-					(name "32"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "32"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -1.27 16.51 270)
-					(length 3.81)
-					(name "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 1.27 16.51 270)
-					(length 3.81)
-					(name "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 16.51 270)
-					(length 3.81)
-					(name "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 6.35 16.51 270)
-					(length 3.81)
-					(name "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 8.89 16.51 270)
-					(length 3.81)
-					(name "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 16.51 8.89 180)
-					(length 3.81)
-					(name "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 			)
+			(embedded_fonts no)
 		)
 		(symbol "power:+3V3"
 			(power)
-			(pin_numbers hide)
+			(pin_numbers
+				(hide yes)
+			)
 			(pin_names
-				(offset 0) hide)
+				(offset 0)
+				(hide yes)
+			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -995,7 +1008,7 @@
 				)
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 2.54)
+						(xy 0 2.54) (xy 0.762 1.27)
 					)
 					(stroke
 						(width 0)
@@ -1007,7 +1020,7 @@
 				)
 				(polyline
 					(pts
-						(xy 0 2.54) (xy 0.762 1.27)
+						(xy 0 0) (xy 0 2.54)
 					)
 					(stroke
 						(width 0)
@@ -1038,12 +1051,17 @@
 					)
 				)
 			)
+			(embedded_fonts no)
 		)
 		(symbol "power:GND"
 			(power)
-			(pin_numbers hide)
+			(pin_numbers
+				(hide yes)
+			)
 			(pin_names
-				(offset 0) hide)
+				(offset 0)
+				(hide yes)
+			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1134,7 +1152,90 @@
 					)
 				)
 			)
+			(embedded_fonts no)
 		)
+	)
+	(text "These are 1x8 rows of 2.54mm spaced landing pads\nfor a 25x25 mm \"stamp\" module."
+		(exclude_from_sim no)
+		(at 149.86 153.67 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+		)
+		(uuid "275174e7-e413-4491-ba6d-2ddafef5c6cf")
+	)
+	(text "Ym"
+		(exclude_from_sim no)
+		(at 152.4 135.89 0)
+		(effects
+			(font
+				(size 3.81 3.81)
+				(thickness 0.762)
+				(bold yes)
+			)
+		)
+		(uuid "2e45258f-1737-4fa6-beee-b5f29cd4524a")
+	)
+	(text "Xp"
+		(exclude_from_sim no)
+		(at 181.61 97.79 0)
+		(effects
+			(font
+				(size 3.81 3.81)
+				(thickness 0.762)
+				(bold yes)
+			)
+		)
+		(uuid "54481ba0-827a-4fe3-a2a3-98ae4894f3af")
+	)
+	(text "Xm"
+		(exclude_from_sim no)
+		(at 118.11 97.79 0)
+		(effects
+			(font
+				(size 3.81 3.81)
+				(thickness 0.762)
+				(bold yes)
+			)
+		)
+		(uuid "677d9ff7-f139-4d39-96ad-30e687c84abc")
+	)
+	(text "Xm, Yp etc. denote the location.\nX or Y side and m = minus, p = plus"
+		(exclude_from_sim no)
+		(at 16.51 27.94 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+			)
+			(justify left)
+		)
+		(uuid "77daae9c-2180-4b98-822f-67242356809f")
+	)
+	(text "Yp"
+		(exclude_from_sim no)
+		(at 151.13 71.12 0)
+		(effects
+			(font
+				(size 3.81 3.81)
+				(thickness 0.762)
+				(bold yes)
+			)
+		)
+		(uuid "be84f66f-d3fa-4522-9183-da15b0c652ce")
+	)
+	(text "Voltage Regulator Module Pads"
+		(exclude_from_sim no)
+		(at 15.24 20.32 0)
+		(effects
+			(font
+				(size 5.08 5.08)
+				(thickness 1.016)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "f9d4ef40-62e1-4171-992c-908a8c6f1be7")
 	)
 	(junction
 		(at 157.48 116.84)
@@ -1996,88 +2097,6 @@
 		)
 		(uuid "f940872c-3679-42e7-96f8-87b889c6ca3a")
 	)
-	(text "These are 1x8 rows of 2.54mm spaced landing pads\nfor a 25x25 mm \"stamp\" module."
-		(exclude_from_sim no)
-		(at 149.86 153.67 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-		)
-		(uuid "275174e7-e413-4491-ba6d-2ddafef5c6cf")
-	)
-	(text "Ym"
-		(exclude_from_sim no)
-		(at 152.4 135.89 0)
-		(effects
-			(font
-				(size 3.81 3.81)
-				(thickness 0.762)
-				(bold yes)
-			)
-		)
-		(uuid "2e45258f-1737-4fa6-beee-b5f29cd4524a")
-	)
-	(text "Xp"
-		(exclude_from_sim no)
-		(at 181.61 97.79 0)
-		(effects
-			(font
-				(size 3.81 3.81)
-				(thickness 0.762)
-				(bold yes)
-			)
-		)
-		(uuid "54481ba0-827a-4fe3-a2a3-98ae4894f3af")
-	)
-	(text "Xm"
-		(exclude_from_sim no)
-		(at 118.11 97.79 0)
-		(effects
-			(font
-				(size 3.81 3.81)
-				(thickness 0.762)
-				(bold yes)
-			)
-		)
-		(uuid "677d9ff7-f139-4d39-96ad-30e687c84abc")
-	)
-	(text "Xm, Yp etc. denote the location.\nX or Y side and m = minus, p = plus"
-		(exclude_from_sim no)
-		(at 16.51 27.94 0)
-		(effects
-			(font
-				(size 1.778 1.778)
-			)
-			(justify left)
-		)
-		(uuid "77daae9c-2180-4b98-822f-67242356809f")
-	)
-	(text "Yp"
-		(exclude_from_sim no)
-		(at 151.13 71.12 0)
-		(effects
-			(font
-				(size 3.81 3.81)
-				(thickness 0.762)
-				(bold yes)
-			)
-		)
-		(uuid "be84f66f-d3fa-4522-9183-da15b0c652ce")
-	)
-	(text "Voltage Regulator Module Pads"
-		(exclude_from_sim no)
-		(at 15.24 20.32 0)
-		(effects
-			(font
-				(size 5.08 5.08)
-				(thickness 1.016)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "f9d4ef40-62e1-4171-992c-908a8c6f1be7")
-	)
 	(hierarchical_label "~{FAULT}"
 		(shape output)
 		(at 132.08 88.9 180)
@@ -2197,7 +2216,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "0922ad82-c496-473c-9de9-84098fffd96d")
-		(property "Reference" "R702"
+		(property "Reference" "R36"
 			(at 182.88 119.38 0)
 			(effects
 				(font
@@ -2297,19 +2316,19 @@
 			)
 		)
 		(pin "2"
-			(uuid "99f26336-a775-4148-af1d-e00b9322032d")
+			(uuid "a1792329-fc42-42c3-97db-7aa56ab34dbd")
 		)
 		(pin "1"
-			(uuid "542c6ba5-73f3-4bc4-9bd6-17151a457d52")
+			(uuid "08ab312a-9872-42a4-94df-1f9e25e9fdd9")
 		)
 		(instances
-			(project "bac-eps-main-board-minimal-v1"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/03ab862c-9c8d-4e20-81af-399767c84ad3"
-					(reference "R702")
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/1b587e83-50c5-45b6-8ea3-33c95c496e69"
+					(reference "R38")
 					(unit 1)
 				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/a3b4ba6b-7a39-4ba3-a7ef-abb1437ec5b5"
-					(reference "R602")
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/77802765-cd32-4bf7-a962-03400f7f885b"
+					(reference "R36")
 					(unit 1)
 				)
 			)
@@ -2324,7 +2343,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "1fe6f407-ca79-4be6-8565-704bcfc19b82")
-		(property "Reference" "J701"
+		(property "Reference" "J11"
 			(at 151.13 97.79 0)
 			(effects
 				(font
@@ -2422,109 +2441,109 @@
 			)
 		)
 		(pin "8"
-			(uuid "84291973-7362-4e32-84b4-df25ff442bd9")
+			(uuid "ad193659-7825-45ca-83cb-a72b1d0595eb")
 		)
 		(pin "29"
-			(uuid "56cd1954-7c82-4927-9973-289f282d5caf")
+			(uuid "14f5ed33-6166-47b1-ae9b-fef1ce0afd05")
 		)
 		(pin "16"
-			(uuid "01e9c956-2b5a-4dc1-bf36-4a775812b7d0")
+			(uuid "32190c93-a040-4de3-8497-68f4fc4c48c5")
 		)
 		(pin "26"
-			(uuid "de8320ac-fcf4-4e8c-94ec-a0827c4f3d98")
+			(uuid "ec498c6d-8a09-415b-ba88-e7ce4f0a4567")
 		)
 		(pin "25"
-			(uuid "1c1632ce-abb0-4c6a-8df7-bc4153a2df97")
+			(uuid "d151d69f-d243-461c-8782-844421dd0931")
 		)
 		(pin "9"
-			(uuid "a7aadcc4-7386-49cd-8582-278b8e23d6bb")
+			(uuid "55b6c8a1-6f70-4902-b9e8-fc014f2fd0db")
 		)
 		(pin "5"
-			(uuid "43f23c75-1625-4e80-acbc-bb7204493ab7")
+			(uuid "0d132498-1d07-45fd-a19f-0b6cb791c2ed")
 		)
 		(pin "27"
-			(uuid "a2fd90aa-022e-47ca-99a7-bb16d3cceadb")
+			(uuid "43347a51-2d86-411c-9a45-1bcca9c71d34")
 		)
 		(pin "24"
-			(uuid "37146623-56c5-4f7c-9dd4-d1c9fd296c8b")
+			(uuid "f682ab8a-52c2-4c2b-9d7d-a61d106ff0b9")
 		)
 		(pin "22"
-			(uuid "e59fba92-fbdf-473b-bc26-d9563e7b64ae")
+			(uuid "96ca8773-4ca6-4399-9834-c4d51dea5269")
 		)
 		(pin "14"
-			(uuid "4560864d-a475-4da9-b110-4f0ccf6ffc95")
+			(uuid "82d7e78b-2304-4043-8756-518c23534f93")
 		)
 		(pin "7"
-			(uuid "49724f9e-d8aa-4e06-b629-0ba32acf88c7")
+			(uuid "ba55347d-8623-4b6d-8c30-a105af39fda1")
 		)
 		(pin "28"
-			(uuid "93173997-a2ce-4b8e-a357-e532ea21fe69")
+			(uuid "5d190877-2ddb-4ea1-ad53-087e855571ff")
 		)
 		(pin "6"
-			(uuid "482310d2-79ac-40d2-a040-cb1811365d19")
+			(uuid "3f679f3b-92a1-4b76-b8f0-ec6b9dccf9b5")
 		)
 		(pin "17"
-			(uuid "ac25f27b-f80f-4878-a26b-eaa7f2e6b9b5")
+			(uuid "13cdaf4f-6dae-4be8-95b3-10b089dd54e6")
 		)
 		(pin "30"
-			(uuid "427d63e1-59d2-446f-afc1-5858fc254a84")
+			(uuid "c2a17d8b-76cc-4deb-83ce-4b2562b510a8")
 		)
 		(pin "21"
-			(uuid "8994f622-b29b-485e-a952-0c82cd2bb312")
+			(uuid "29eddbcc-05d3-46a2-a9bd-44d7d5a26232")
 		)
 		(pin "1"
-			(uuid "61267461-4806-4a2e-975f-317c67ce451f")
+			(uuid "2b4a30f3-f631-4ef8-872e-77fb34fbe8ca")
 		)
 		(pin "10"
-			(uuid "3cdcb92e-14e2-4006-bc8c-bded99924de6")
+			(uuid "dbbc412b-e310-4062-b741-504225042fa9")
 		)
 		(pin "13"
-			(uuid "7af63851-4608-4c76-b1cc-a04a786825b2")
+			(uuid "ab15fb64-77e7-46d5-82f9-906639797730")
 		)
 		(pin "12"
-			(uuid "5521b15f-ac9f-4a94-8cbd-4c976e3f06f9")
+			(uuid "526a5163-9ff1-45c0-91c5-a0b8b93579e1")
 		)
 		(pin "11"
-			(uuid "1858d40b-362f-4bad-ad7f-db3a98f95788")
+			(uuid "f870ed21-40d1-4e0e-be16-dca1c6614035")
 		)
 		(pin "3"
-			(uuid "4aafca1e-fae1-4ca3-a1b4-bb059302fe40")
+			(uuid "64407a99-c48e-4e11-ad78-b47d4defc2d1")
 		)
 		(pin "19"
-			(uuid "e44195d3-fbd4-45e3-8a68-c605a81591f2")
+			(uuid "1ab8a9f2-47a3-42c7-b7e2-c40be71e96c3")
 		)
 		(pin "32"
-			(uuid "27e73821-278a-42d5-9532-4b7ae64eef0a")
+			(uuid "a65ddc53-f9b8-423b-838b-df7695720070")
 		)
 		(pin "18"
-			(uuid "4fb40b0b-d174-409c-9d04-ab741251eec2")
+			(uuid "ad070acd-44c9-4741-b44b-5308b49f4529")
 		)
 		(pin "4"
-			(uuid "4e79cd06-9541-4b1f-af38-42c4fbdf1f3a")
+			(uuid "e52d699c-f3e7-4116-94a9-eb8f1551b950")
 		)
 		(pin "23"
-			(uuid "32e7c238-4526-457b-8499-c1400b6e7a8d")
+			(uuid "3d6ae74b-e675-4204-891f-0df4d207ea9a")
 		)
 		(pin "31"
-			(uuid "1b6a511a-d0e3-419c-8621-188c3c5bb5e3")
+			(uuid "d808ea39-0c8e-4dd8-a31b-2a719d562c94")
 		)
 		(pin "20"
-			(uuid "b455f532-cd6e-497d-add8-421c38b9958e")
+			(uuid "b697184a-359b-47bc-9af4-7a9ea94bc3a3")
 		)
 		(pin "2"
-			(uuid "51c332fa-9c73-4394-b69d-ee39bbc01d24")
+			(uuid "f0b12c4a-ca7e-481e-9580-3a4092ecbc51")
 		)
 		(pin "15"
-			(uuid "a7deb817-21db-4c41-abb8-579bc354ca94")
+			(uuid "f883861b-6ec9-4fa8-b729-386d8ca557ef")
 		)
 		(instances
-			(project "bac-eps-v1"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/03ab862c-9c8d-4e20-81af-399767c84ad3"
-					(reference "J701")
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/1b587e83-50c5-45b6-8ea3-33c95c496e69"
+					(reference "J12")
 					(unit 1)
 				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/a3b4ba6b-7a39-4ba3-a7ef-abb1437ec5b5"
-					(reference "J601")
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/77802765-cd32-4bf7-a962-03400f7f885b"
+					(reference "J11")
 					(unit 1)
 				)
 			)
@@ -2540,7 +2559,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "66c115ae-3e11-434e-b695-377cc30bdada")
-		(property "Reference" "#PWR0702"
+		(property "Reference" "#PWR060"
 			(at 170.18 91.44 0)
 			(effects
 				(font
@@ -2585,16 +2604,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "282ebb47-ec5b-407d-a94d-e9405e08190e")
+			(uuid "4588d734-d760-4246-8878-cc0d79b43a44")
 		)
 		(instances
-			(project "bac-eps-main-board-minimal-v1"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/03ab862c-9c8d-4e20-81af-399767c84ad3"
-					(reference "#PWR0702")
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/1b587e83-50c5-45b6-8ea3-33c95c496e69"
+					(reference "#PWR064")
 					(unit 1)
 				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/a3b4ba6b-7a39-4ba3-a7ef-abb1437ec5b5"
-					(reference "#PWR0602")
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/77802765-cd32-4bf7-a962-03400f7f885b"
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)
@@ -2610,7 +2629,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "75fb54d7-d117-4344-b960-231fef7b3567")
-		(property "Reference" "JP702"
+		(property "Reference" "JP4"
 			(at 191.77 100.33 0)
 			(effects
 				(font
@@ -2708,19 +2727,19 @@
 			)
 		)
 		(pin "2"
-			(uuid "8037fb33-d51b-405f-a9a0-11bdae3ccfe5")
+			(uuid "9ea52d2c-785d-4b99-9bf4-96caf57fb5f7")
 		)
 		(pin "1"
-			(uuid "20eb0e28-c6ec-42b7-b91b-21cb7b300a49")
+			(uuid "951a4ffe-172a-4d5a-8da3-8e5204d73afb")
 		)
 		(instances
-			(project "bac-eps-main-board-minimal-v1"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/03ab862c-9c8d-4e20-81af-399767c84ad3"
-					(reference "JP702")
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/1b587e83-50c5-45b6-8ea3-33c95c496e69"
+					(reference "JP6")
 					(unit 1)
 				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/a3b4ba6b-7a39-4ba3-a7ef-abb1437ec5b5"
-					(reference "JP602")
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/77802765-cd32-4bf7-a962-03400f7f885b"
+					(reference "JP4")
 					(unit 1)
 				)
 			)
@@ -2735,7 +2754,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "a6e99c04-c522-46c0-96e2-0e46fe971170")
-		(property "Reference" "#PWR0701"
+		(property "Reference" "#PWR059"
 			(at 124.46 106.68 0)
 			(effects
 				(font
@@ -2780,16 +2799,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "a79ea588-b33b-4747-8b85-8870144f3ebe")
+			(uuid "904488fe-3b14-4b56-bfab-19daa7e2fbff")
 		)
 		(instances
-			(project "bac-eps-v1"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/03ab862c-9c8d-4e20-81af-399767c84ad3"
-					(reference "#PWR0701")
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/1b587e83-50c5-45b6-8ea3-33c95c496e69"
+					(reference "#PWR063")
 					(unit 1)
 				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/a3b4ba6b-7a39-4ba3-a7ef-abb1437ec5b5"
-					(reference "#PWR0601")
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/77802765-cd32-4bf7-a962-03400f7f885b"
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -2805,7 +2824,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "c14e7c8b-50e7-47a4-abba-dccfbb1f7ef6")
-		(property "Reference" "#PWR0703"
+		(property "Reference" "#PWR061"
 			(at 173.99 109.22 0)
 			(effects
 				(font
@@ -2850,16 +2869,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "f25a7c3d-56f3-4a21-bdc0-7ecce65f8d2e")
+			(uuid "21ea13c1-2f0c-4d6e-b771-e01e81463fcf")
 		)
 		(instances
-			(project "bac-eps-v1"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/03ab862c-9c8d-4e20-81af-399767c84ad3"
-					(reference "#PWR0703")
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/1b587e83-50c5-45b6-8ea3-33c95c496e69"
+					(reference "#PWR065")
 					(unit 1)
 				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/a3b4ba6b-7a39-4ba3-a7ef-abb1437ec5b5"
-					(reference "#PWR0603")
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/77802765-cd32-4bf7-a962-03400f7f885b"
+					(reference "#PWR061")
 					(unit 1)
 				)
 			)
@@ -2875,7 +2894,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "c9983167-7f1d-4a52-ac79-02130ec7974c")
-		(property "Reference" "#PWR0704"
+		(property "Reference" "#PWR062"
 			(at 179.07 133.35 0)
 			(effects
 				(font
@@ -2920,16 +2939,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "9c733b1c-c944-408c-8969-5a8b3bcbc228")
+			(uuid "ff518a42-2870-43ad-99f9-f43fbc382022")
 		)
 		(instances
-			(project "bac-eps-main-board-minimal-v1"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/03ab862c-9c8d-4e20-81af-399767c84ad3"
-					(reference "#PWR0704")
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/1b587e83-50c5-45b6-8ea3-33c95c496e69"
+					(reference "#PWR066")
 					(unit 1)
 				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/a3b4ba6b-7a39-4ba3-a7ef-abb1437ec5b5"
-					(reference "#PWR0604")
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/77802765-cd32-4bf7-a962-03400f7f885b"
+					(reference "#PWR062")
 					(unit 1)
 				)
 			)
@@ -2945,7 +2964,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f18b137a-ec21-461b-87e2-0a6f1df75407")
-		(property "Reference" "JP701"
+		(property "Reference" "JP3"
 			(at 191.77 85.09 0)
 			(effects
 				(font
@@ -3043,19 +3062,19 @@
 			)
 		)
 		(pin "2"
-			(uuid "aac38971-fbf2-4074-afa9-6085edd5eecd")
+			(uuid "0966cbeb-9a03-4516-a006-ec66c3e7dde6")
 		)
 		(pin "1"
-			(uuid "56e62826-cae0-478d-b333-fac6b3ab5173")
+			(uuid "e5276611-3dc1-4699-b3e8-bdb5f4e6363d")
 		)
 		(instances
-			(project ""
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/03ab862c-9c8d-4e20-81af-399767c84ad3"
-					(reference "JP701")
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/1b587e83-50c5-45b6-8ea3-33c95c496e69"
+					(reference "JP5")
 					(unit 1)
 				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/a3b4ba6b-7a39-4ba3-a7ef-abb1437ec5b5"
-					(reference "JP601")
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/77802765-cd32-4bf7-a962-03400f7f885b"
+					(reference "JP3")
 					(unit 1)
 				)
 			)
@@ -3070,7 +3089,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "f50d1b79-11f2-4141-9c6a-54d49f8beffe")
-		(property "Reference" "R701"
+		(property "Reference" "R35"
 			(at 175.26 119.38 0)
 			(effects
 				(font
@@ -3170,19 +3189,19 @@
 			)
 		)
 		(pin "2"
-			(uuid "f03d6218-e0a4-4e7c-baae-3169a2962b37")
+			(uuid "7ba9cbee-49a3-4b67-93ed-56c0f4d57e76")
 		)
 		(pin "1"
-			(uuid "bc1ca623-d769-400f-a742-1be4de513303")
+			(uuid "200d4fd7-7f3b-4fab-aec5-3b5d469b6a93")
 		)
 		(instances
-			(project "bac-eps-main-board-minimal-v1"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/03ab862c-9c8d-4e20-81af-399767c84ad3"
-					(reference "R701")
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/1b587e83-50c5-45b6-8ea3-33c95c496e69"
+					(reference "R37")
 					(unit 1)
 				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/a3b4ba6b-7a39-4ba3-a7ef-abb1437ec5b5"
-					(reference "R601")
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/77802765-cd32-4bf7-a962-03400f7f885b"
+					(reference "R35")
 					(unit 1)
 				)
 			)
