@@ -11,6 +11,7 @@
 | ORCASat | ORCASat team | TMS570LS0714 | – | FreeRTOS | C | I2C | – | – | – | – | ADCS noted to disturb I2C |
 | OreSat | OreSat project | STM32F091 | Octavo OSD335x-SM | ChibiOS / Debian | C | Dual CAN | CANOopen / OLAF | Multi-node CAN | External CAN PHYs | CAN time master | Strong ECSS-aligned CAN design |
 | Project Shadow | bytecod3 | STM32F401 | – | FreeRTOS | C | UART, SPI, I2C, PC/104 | CCSDS-like framing | PC/104 stack | Mixed IO + glue logic | – | 1U EO CubeSat prototype |
+| PROVES  | Bronco Space / Cal Poly Pomona; Open Source Space Foundation | RP2350A | – | Zephyr RTOS + F´ | C/C++, Python (tools) | I2C, SPI, UART, USB | F´ component framework + GDS | Central flight computer with peripheral boards | Radio modules via SPI; sensors via I²C mux / expanders | RTC (RV-3028) | V5d Pro FC board; integrated sensors, dual radios (UHF + S-band), rad-tolerant watchdog |
 | PyCubed | PyCubed project | ATSAMD51 | – | State machine | CircuitPython | UART, SPI, I2C | Simple framing | Star from main board | Direct MCU IO | – | Rapid-development platform |
 | SUCHAI | University of Chile (SPEL) | NanoMind A3200 | Linux-capable OBC | FreeRTOS (flight) | C | – | – | – | – | – | Service-oriented FSW |
 | UPSat | LibreCube / UPSat | STM32F405R | – | FreeRTOS | C | CAN, I2C, SPI, UART | ECSS-inspired SpaceCAN, CCSDS TM/TC | Distributed CAN, OBC master | Dedicated CAN PHYs | OBC broadcast over CAN | Open-source ECSS-style CubeSat reference |
