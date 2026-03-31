@@ -6,11 +6,11 @@
 	(paper "A4")
 	(title_block
 		(title "bac EPS Main Board Minimal v1")
-		(date "2025-02-25")
+		(date "2026-03-25")
 		(rev "1")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
-		(comment 2 "CC BY-SA 4.0")
+		(comment 2 "CERN-OHL-S 2.0")
 		(comment 3 "https://buildacubesat.space")
 	)
 	(lib_symbols
@@ -829,6 +829,607 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "bac Library Symbols v1:STM LDO40LPU33RY"
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 13.462 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "STM LDO40LPU33RY"
+				(at 0.508 10.922 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "bac KiCad Library Footprints v1:#unused-STM-LDO40LPU33RY"
+				(at -1.016 -19.812 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.st.com/resource/en/datasheet/ldo40l.pdf"
+				(at -1.016 -22.098 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Linear Voltage Regulator IC Positive Fixed 1 Output 400mA 6-DFN (3x3)"
+				(at 0 -24.638 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "LDO40LPU33RY"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "DFN6_3X3_STM DFN6_3X3_STM-M DFN6_3X3_STM-L"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "STM LDO40LPU33RY_0_1"
+				(rectangle
+					(start -8.89 10.16)
+					(end 8.89 -7.62)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin power_in line
+					(at -2.54 -8.89 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "STM LDO40LPU33RY_1_1"
+				(pin input line
+					(at -8.89 3.81 0)
+					(length 2.54)
+					(name "EN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "VIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 2.54 -8.89 90)
+					(length 2.54)
+					(name "EPAD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at 8.89 6.35 180)
+					(length 2.54)
+					(name "ADJ/NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 8.89 3.81 180)
+					(length 2.54)
+					(name "SENSE"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "VOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "bac Library Symbols v1:TI TMP1075NDRLR"
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0.254 9.398 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TI TMP1075NDRLR"
+				(at 0.254 6.604 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "bac KiCad Library Footprints v1:TI-TMP1075NDRLR"
+				(at 0.508 -7.366 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tmp1075.pdf"
+				(at 0 -12.446 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Temperature Sensor Digital, Local -40°C ~ 125°C 12 b SOT-563"
+				(at 0.508 -9.906 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "TMP1075NDRLR"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SOT5X3-6_DRL_TEX SOT5X3-6_DRL_TEX-M SOT5X3-6_DRL_TEX-L"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "TI TMP1075NDRLR_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -12.7 2.54 0)
+					(length 5.08)
+					(name "SCL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at -12.7 0 0)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -12.7 -2.54 0)
+					(length 5.08)
+					(name "ALERT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 2.54 180)
+					(length 5.08)
+					(name "SDA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 12.7 0 180)
+					(length 5.08)
+					(name "V+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 12.7 -2.54 180)
+					(length 5.08)
+					(name "A0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "bac Library Symbols v1:TI TPS3842"
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 12.7 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TI TPS3842"
+				(at 0 10.16 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "bac KiCad Library Footprints v1:TI-TPS3842"
+				(at 0 -14.986 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps3842.pdf?ts=1740301052360"
+				(at 0.254 -20.32 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Supervisor Open Drain or Open Collector 1 Channel SOT-563"
+				(at 0 -17.526 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "TI TPS3842"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SOT-5X3-6_DRL_TEX SOT-5X3-6_DRL_TEX-M SOT-5X3-6_DRL_TEX-L"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "TI TPS3842_0_1"
+				(rectangle
+					(start -8.89 7.62)
+					(end 8.89 -7.62)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -13.97 2.54 0)
+					(length 5.08)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -13.97 0 0)
+					(length 5.08)
+					(name "SENSE"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 0 -12.7 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 13.97 1.27 180)
+					(length 5.08)
+					(name "CTR"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 13.97 -1.27 180)
+					(length 5.08)
+					(name "CTS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "TI TPS3842_1_1"
+				(pin output line
+					(at -13.97 -2.54 0)
+					(length 5.08)
+					(name "~{RESET}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:GND"
 			(power)
 			(pin_numbers
@@ -931,16 +1532,15 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "TPS3842A010DRLR\nThreshold Voltage (Vsense): 0.7V\nHysteresis: 10%\n\nUVLO for 2S2P Battery Pack:\n\nVmon = Vsense * (R1 + R2) / R2\nVmon = 0.7V * (100k + 11k) / 11k\nVmon = 7.06V\n\nTurns on at ~7V and off at 7.06*0.9 = ~6.35V\n"
+	(text "In future revisions, I/V/T monitoring via INA701"
 		(exclude_from_sim no)
-		(at 176.53 142.24 0)
+		(at 151.638 75.946 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left top)
 		)
-		(uuid "1df36295-49ca-4a70-8e72-f0c282671488")
+		(uuid "2d512dc4-6ae0-42a1-a8e3-9a7b5411ca60")
 	)
 	(text "LDOs"
 		(exclude_from_sim no)
@@ -954,14 +1554,25 @@
 		)
 		(uuid "4f39a429-8b9d-4462-bc58-1970b1a02a2e")
 	)
-	(text_box "UVLO 1, TPS3842A650DRLRQ1"
+	(text "UVLO (TPS3842A010, 10% hysteresis)\n\nR_top = 90k, R_bottom = 10k → divider ratio = 0.1\n\nThresholds (2S Li-ion):\n- Turn-off (falling): 0.7 V / 0.1 = 7.0 V  (~3.50 V/cell)\n- Turn-on (rising): 0.77 V / 0.1 = 7.7 V (~3.85 V/cell)\n\nNotes:\n- TPS3842 RESET (open-drain) pulls LDO EN/UV\n  low on undervoltage\n- R404 provides pull-up to VBAT for EN/UV\n- 10% hysteresis provides stable recovery and\n  prevents chatter near cutoff\n- CTS sets undervoltage deglitch time,\n  CTR sets reset-release delay.\n  Currently, both are set to 2.86s,"
+		(exclude_from_sim no)
+		(at 43.434 170.434 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left)
+		)
+		(uuid "8e515805-d1bb-46ab-9d38-341be561eb45")
+	)
+	(text_box "UVLO 1, TPS3842A010DRLRQ1"
 		(exclude_from_sim no)
 		(at 17.78 110.49 0)
 		(size 72.39 80.645)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
-			(type default)
+			(type solid)
 		)
 		(fill
 			(type color)
@@ -1017,7 +1628,7 @@
 		(uuid "37a0169f-2ebd-4d53-b0ae-181182cfa830")
 	)
 	(junction
-		(at 29.21 134.62)
+		(at 30.48 134.62)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "40285eb7-7434-4876-9331-275b54b454dd")
@@ -1071,13 +1682,7 @@
 		(uuid "ba2b4da9-75c8-4a4a-b271-8ce6b204d0f6")
 	)
 	(junction
-		(at 40.64 134.62)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bc6e72ce-7d37-490b-861b-d3ce8594ef37")
-	)
-	(junction
-		(at 29.21 129.54)
+		(at 30.48 129.54)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "dc8ad950-f430-48ef-bb89-febef4fecc39")
@@ -1089,7 +1694,7 @@
 		(uuid "ddcf7950-eeab-4774-a60d-a87c6b560996")
 	)
 	(junction
-		(at 55.88 165.1)
+		(at 30.48 170.18)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e02bcb39-226a-4c7f-9c41-c62a57027a8d")
@@ -1101,7 +1706,7 @@
 		(uuid "e60607b9-5294-4bb9-a19d-eae6dd774ef3")
 	)
 	(junction
-		(at 74.93 143.51)
+		(at 73.66 143.51)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "eab9f287-cdf0-4878-aa93-b6208e4779c8")
@@ -1146,7 +1751,7 @@
 	)
 	(wire
 		(pts
-			(xy 29.21 134.62) (xy 31.75 134.62)
+			(xy 30.48 134.62) (xy 33.02 134.62)
 		)
 		(stroke
 			(width 0)
@@ -1156,13 +1761,23 @@
 	)
 	(wire
 		(pts
-			(xy 74.93 143.51) (xy 74.93 146.05)
+			(xy 73.66 143.51) (xy 73.66 146.05)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "0e68634e-9b51-4f01-9ce8-75af8108e210")
+	)
+	(wire
+		(pts
+			(xy 69.85 130.81) (xy 76.2 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ff266fb-dffa-404d-8f58-1d602ca064ea")
 	)
 	(wire
 		(pts
@@ -1176,7 +1791,7 @@
 	)
 	(wire
 		(pts
-			(xy 29.21 143.51) (xy 29.21 146.05)
+			(xy 30.48 143.51) (xy 30.48 146.05)
 		)
 		(stroke
 			(width 0)
@@ -1186,7 +1801,7 @@
 	)
 	(wire
 		(pts
-			(xy 77.47 143.51) (xy 77.47 142.24)
+			(xy 76.2 143.51) (xy 76.2 142.24)
 		)
 		(stroke
 			(width 0)
@@ -1203,16 +1818,6 @@
 			(type default)
 		)
 		(uuid "21238adc-1b69-43d6-a58e-824d9431ba72")
-	)
-	(wire
-		(pts
-			(xy 39.37 143.51) (xy 40.64 143.51)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2a273e78-4f55-42cf-be5e-d180f7d2af15")
 	)
 	(wire
 		(pts
@@ -1276,7 +1881,7 @@
 	)
 	(wire
 		(pts
-			(xy 29.21 129.54) (xy 41.91 129.54)
+			(xy 30.48 129.54) (xy 41.91 129.54)
 		)
 		(stroke
 			(width 0)
@@ -1326,7 +1931,7 @@
 	)
 	(wire
 		(pts
-			(xy 77.47 130.81) (xy 77.47 134.62)
+			(xy 76.2 130.81) (xy 76.2 134.62)
 		)
 		(stroke
 			(width 0)
@@ -1346,7 +1951,7 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 165.1) (xy 55.88 165.1)
+			(xy 29.21 170.18) (xy 30.48 170.18)
 		)
 		(stroke
 			(width 0)
@@ -1366,7 +1971,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 165.1) (xy 55.88 162.56)
+			(xy 30.48 170.18) (xy 30.48 167.64)
 		)
 		(stroke
 			(width 0)
@@ -1396,7 +2001,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 173.99) (xy 55.88 175.26)
+			(xy 30.48 179.07) (xy 30.48 180.34)
 		)
 		(stroke
 			(width 0)
@@ -1416,7 +2021,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 142.24) (xy 72.39 143.51)
+			(xy 71.12 142.24) (xy 71.12 143.51)
 		)
 		(stroke
 			(width 0)
@@ -1436,23 +2041,13 @@
 	)
 	(wire
 		(pts
-			(xy 29.21 135.89) (xy 29.21 134.62)
+			(xy 30.48 135.89) (xy 30.48 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "783b2190-74dd-4baf-affe-377aa2d2cc6e")
-	)
-	(wire
-		(pts
-			(xy 69.85 130.81) (xy 77.47 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7840aa3f-ab1f-4676-93ac-0e264a9e7979")
 	)
 	(wire
 		(pts
@@ -1466,7 +2061,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 153.67) (xy 55.88 154.94)
+			(xy 30.48 158.75) (xy 30.48 160.02)
 		)
 		(stroke
 			(width 0)
@@ -1516,7 +2111,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 165.1) (xy 55.88 166.37)
+			(xy 30.48 170.18) (xy 30.48 171.45)
 		)
 		(stroke
 			(width 0)
@@ -1536,7 +2131,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 143.51) (xy 74.93 143.51)
+			(xy 71.12 143.51) (xy 73.66 143.51)
 		)
 		(stroke
 			(width 0)
@@ -1576,13 +2171,13 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 134.62) (xy 40.64 143.51)
+			(xy 69.85 133.35) (xy 71.12 133.35)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b156d691-b604-441e-89d3-218514c1e2f4")
+		(uuid "b6d6b146-4c0c-4dc3-abed-da4fde2127ca")
 	)
 	(wire
 		(pts
@@ -1666,16 +2261,6 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 134.62) (xy 40.64 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cb2df65a-3a32-4a59-b872-28bfbd3fe8af")
-	)
-	(wire
-		(pts
 			(xy 67.31 48.26) (xy 67.31 50.8)
 		)
 		(stroke
@@ -1696,7 +2281,7 @@
 	)
 	(wire
 		(pts
-			(xy 26.67 129.54) (xy 29.21 129.54)
+			(xy 27.94 129.54) (xy 30.48 129.54)
 		)
 		(stroke
 			(width 0)
@@ -1706,7 +2291,7 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 132.08) (xy 41.91 132.08)
+			(xy 40.64 132.08) (xy 41.91 132.08)
 		)
 		(stroke
 			(width 0)
@@ -1716,7 +2301,7 @@
 	)
 	(wire
 		(pts
-			(xy 29.21 129.54) (xy 29.21 134.62)
+			(xy 30.48 129.54) (xy 30.48 134.62)
 		)
 		(stroke
 			(width 0)
@@ -1726,23 +2311,13 @@
 	)
 	(wire
 		(pts
-			(xy 74.93 143.51) (xy 77.47 143.51)
+			(xy 73.66 143.51) (xy 76.2 143.51)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "d4acbeaf-1a91-4774-bace-9132a266559b")
-	)
-	(wire
-		(pts
-			(xy 69.85 133.35) (xy 72.39 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d7451556-660e-423e-b031-f4a7902eea3f")
 	)
 	(wire
 		(pts
@@ -1753,16 +2328,6 @@
 			(type default)
 		)
 		(uuid "d8afdc22-8682-401c-80b1-16fcc9f7bc95")
-	)
-	(wire
-		(pts
-			(xy 55.88 182.88) (xy 55.88 184.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "db60bbb6-ac10-4a5f-88e5-9c8672dd724a")
 	)
 	(wire
 		(pts
@@ -1786,7 +2351,17 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 153.67) (xy 55.88 153.67)
+			(xy 27.94 57.15) (xy 27.94 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e53aea64-3d8c-4348-874c-ad7963c3c439")
+	)
+	(wire
+		(pts
+			(xy 29.21 158.75) (xy 30.48 158.75)
 		)
 		(stroke
 			(width 0)
@@ -1826,7 +2401,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 133.35) (xy 72.39 134.62)
+			(xy 71.12 133.35) (xy 71.12 134.62)
 		)
 		(stroke
 			(width 0)
@@ -1844,7 +2419,7 @@
 		)
 		(uuid "f59d0996-e275-4d74-b600-de1b2eb6894c")
 	)
-	(label "EN_1"
+	(label "EN1"
 		(at 35.56 57.15 180)
 		(effects
 			(font
@@ -1865,7 +2440,7 @@
 		(uuid "343dc2f4-c78d-485c-aafe-a84509d4c16a")
 	)
 	(label "UV_SNS_1"
-		(at 54.61 165.1 180)
+		(at 29.21 170.18 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1874,7 +2449,7 @@
 		)
 		(uuid "7a4fe0fd-dbfc-4e72-bf57-67b67f3dedc4")
 	)
-	(label "VOUT_1"
+	(label "VOUT1"
 		(at 68.58 48.26 0)
 		(effects
 			(font
@@ -1885,7 +2460,7 @@
 		(uuid "890d55b9-825d-477b-ad33-53db016b1a15")
 	)
 	(label "UV_SNS_1"
-		(at 39.37 132.08 180)
+		(at 40.64 132.08 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1894,7 +2469,7 @@
 		)
 		(uuid "8c6e9d9a-874a-4a57-8ac4-a6383a707831")
 	)
-	(label "VIN_1"
+	(label "VIN1"
 		(at 35.56 44.45 180)
 		(effects
 			(font
@@ -1916,7 +2491,7 @@
 	)
 	(hierarchical_label "VBAT"
 		(shape input)
-		(at 26.67 129.54 180)
+		(at 27.94 129.54 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1927,7 +2502,7 @@
 	)
 	(hierarchical_label "VBAT"
 		(shape input)
-		(at 54.61 153.67 180)
+		(at 29.21 158.75 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1936,20 +2511,9 @@
 		)
 		(uuid "6b140b5f-0ad7-4ef4-8c17-3cb6de20140e")
 	)
-	(hierarchical_label "EN_LDO"
+	(hierarchical_label "REMOVE_BEFORE_FLIGHT"
 		(shape input)
-		(at 27.94 57.15 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "7ff7e180-8919-43b6-a7e8-4c0c6a2d4d6e")
-	)
-	(hierarchical_label "RBF"
-		(shape input)
-		(at 195.58 81.28 180)
+		(at 27.94 58.42 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1968,17 +2532,6 @@
 			(justify right)
 		)
 		(uuid "91b3c1cb-bfb6-4d64-b5c4-9dab3a8f555c")
-	)
-	(hierarchical_label "EN_LDO"
-		(shape input)
-		(at 39.37 143.51 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "bfac5492-fc75-494b-8653-2f217f9eee8b")
 	)
 	(hierarchical_label "3V3_AUX"
 		(shape output)
@@ -2001,7 +2554,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "0f71e016-0530-47d5-a88e-b47866fc2203")
-		(property "Reference" "R1"
+		(property "Reference" "R401"
 			(at 22.86 49.53 0)
 			(effects
 				(font
@@ -2019,7 +2572,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "bac EPS v1:bac-R-0603-100k"
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-100k"
 			(at 27.432 50.8 90)
 			(effects
 				(font
@@ -2109,7 +2662,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "R1")
+					(reference "R401")
 					(unit 1)
 				)
 			)
@@ -2117,15 +2670,15 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 55.88 184.15 0)
+		(at 30.48 180.34 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "10302cff-d0bd-4f91-9da5-069bac63c27f")
-		(property "Reference" "#PWR05"
-			(at 55.88 190.5 0)
+		(property "Reference" "#PWR0402"
+			(at 30.48 186.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2134,7 +2687,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 55.88 187.96 0)
+			(at 30.48 184.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2142,7 +2695,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 55.88 184.15 0)
+			(at 30.48 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2151,7 +2704,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 55.88 184.15 0)
+			(at 30.48 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2160,7 +2713,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 55.88 184.15 0)
+			(at 30.48 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2174,7 +2727,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "#PWR05")
+					(reference "#PWR0402")
 					(unit 1)
 				)
 			)
@@ -2182,7 +2735,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 55.88 158.75 0)
+		(at 30.48 163.83 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2190,8 +2743,8 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "19feecac-fdf1-4328-8266-1da8e1ec81b9")
-		(property "Reference" "R3"
-			(at 57.15 157.48 0)
+		(property "Reference" "R402"
+			(at 31.75 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2199,8 +2752,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
-			(at 57.15 160.02 0)
+		(property "Value" "90k"
+			(at 31.75 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2208,8 +2761,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "bac EPS v1:bac-R-0603-100k"
-			(at 54.102 158.75 90)
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603"
+			(at 28.702 163.83 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2218,7 +2771,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 55.88 158.75 0)
+			(at 30.48 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2227,7 +2780,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 55.88 158.75 0)
+			(at 30.48 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2236,7 +2789,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 55.88 158.75 0)
+			(at 30.48 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2245,7 +2798,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 62.23 162.56 0)
+			(at 36.83 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2253,7 +2806,7 @@
 			)
 		)
 		(property "R Rated Power" "0.25W"
-			(at 55.88 158.75 0)
+			(at 30.48 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2262,7 +2815,7 @@
 			)
 		)
 		(property "C Class" "‎"
-			(at 55.88 158.75 0)
+			(at 30.48 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2271,7 +2824,7 @@
 			)
 		)
 		(property "Rating Notes" "‎"
-			(at 55.88 158.75 0)
+			(at 30.48 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2280,7 +2833,7 @@
 			)
 		)
 		(property "C Rated Voltage" "‎"
-			(at 55.88 158.75 0)
+			(at 30.48 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2297,7 +2850,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "R3")
+					(reference "R402")
 					(unit 1)
 				)
 			)
@@ -2312,7 +2865,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "21da358b-a2b4-40ee-80d1-30b4f7399d71")
-		(property "Reference" "U1"
+		(property "Reference" "U401"
 			(at 52.07 36.83 0)
 			(effects
 				(font
@@ -2453,7 +3006,89 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "U1")
+					(reference "U401")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "bac Library Symbols v1:TI TPS3842")
+		(at 147.32 139.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "33c7fc47-e44c-4853-900b-5cf95d343b62")
+		(property "Reference" "U405"
+			(at 147.32 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TI TPS3842"
+			(at 147.32 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bac KiCad Library Footprints v1:TI-TPS3842"
+			(at 147.32 154.686 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps3842.pdf?ts=1740301052360"
+			(at 147.574 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Supervisor Open Drain or Open Collector 1 Channel SOT-563"
+			(at 147.32 157.226 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "85337a58-9cf2-4c87-94f5-ccce1284b603")
+		)
+		(pin "3"
+			(uuid "e06c5eac-06ea-400d-ace0-398faa93d50a")
+		)
+		(pin "4"
+			(uuid "229aadfb-6fdc-4129-8522-de1e391b45a7")
+		)
+		(pin "6"
+			(uuid "62d41214-df91-4539-bd59-c00027af181e")
+		)
+		(pin "5"
+			(uuid "e805d207-89a2-4c5b-aa88-c872033d9b02")
+		)
+		(pin "1"
+			(uuid "52a07916-2ec2-4c58-a526-09b68a205350")
+		)
+		(instances
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
+					(reference "U405")
 					(unit 1)
 				)
 			)
@@ -2468,7 +3103,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "3443133f-6272-4dd1-ad0e-945670136e1f")
-		(property "Reference" "#PWR08"
+		(property "Reference" "#PWR0408"
 			(at 78.74 71.12 0)
 			(effects
 				(font
@@ -2518,7 +3153,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "#PWR08")
+					(reference "#PWR0408")
 					(unit 1)
 				)
 			)
@@ -2526,15 +3161,15 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 29.21 139.7 0)
+		(at 30.48 139.7 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "48df55c7-c7b7-4b53-a078-75504481b586")
-		(property "Reference" "C1"
-			(at 25.4 138.43 0)
+		(property "Reference" "C401"
+			(at 26.67 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2543,7 +3178,7 @@
 			)
 		)
 		(property "Value" "1u"
-			(at 25.4 140.335 0)
+			(at 26.67 140.335 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2552,7 +3187,7 @@
 			)
 		)
 		(property "Footprint" "bac EPS v1:bac-C-0603-1u"
-			(at 30.1752 143.51 0)
+			(at 31.4452 143.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2561,7 +3196,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 29.21 139.7 0)
+			(at 30.48 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2570,7 +3205,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 29.21 139.7 0)
+			(at 30.48 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2579,7 +3214,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 29.21 139.7 0)
+			(at 30.48 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2588,7 +3223,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 24.13 142.24 0)
+			(at 25.4 142.24 0)
 			(effects
 				(font
 					(size 0.889 0.889)
@@ -2596,7 +3231,7 @@
 			)
 		)
 		(property "C Class" "X7R"
-			(at 29.21 139.7 0)
+			(at 30.48 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2605,7 +3240,7 @@
 			)
 		)
 		(property "C Rated Voltage" "25V"
-			(at 29.21 139.7 0)
+			(at 30.48 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2614,7 +3249,7 @@
 			)
 		)
 		(property "R Rated Power" "‎"
-			(at 29.21 139.7 0)
+			(at 30.48 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2623,7 +3258,7 @@
 			)
 		)
 		(property "Rating Notes" "‎"
-			(at 29.21 139.7 0)
+			(at 30.48 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2640,7 +3275,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "C1")
+					(reference "C401")
 					(unit 1)
 				)
 			)
@@ -2656,7 +3291,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "4b6de57f-b914-4a69-8b79-ed7b3a274160")
-		(property "Reference" "C4"
+		(property "Reference" "C404"
 			(at 65.405 86.995 0)
 			(effects
 				(font
@@ -2763,7 +3398,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "C4")
+					(reference "C404")
 					(unit 1)
 				)
 			)
@@ -2778,7 +3413,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "57b25a40-30ce-4fef-8142-69a17d0c53b3")
-		(property "Reference" "#PWR03"
+		(property "Reference" "#PWR0404"
 			(at 53.34 71.12 0)
 			(effects
 				(font
@@ -2828,7 +3463,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "#PWR03")
+					(reference "#PWR0404")
 					(unit 1)
 				)
 			)
@@ -2836,15 +3471,15 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 74.93 146.05 0)
+		(at 73.66 146.05 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "62867d2d-24f8-43fc-be1b-3f8bb9268133")
-		(property "Reference" "#PWR07"
-			(at 74.93 152.4 0)
+		(property "Reference" "#PWR0407"
+			(at 73.66 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2853,7 +3488,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 74.93 149.86 0)
+			(at 73.66 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2861,7 +3496,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 74.93 146.05 0)
+			(at 73.66 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2870,7 +3505,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 74.93 146.05 0)
+			(at 73.66 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2879,7 +3514,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 74.93 146.05 0)
+			(at 73.66 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2893,7 +3528,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "#PWR07")
+					(reference "#PWR0407")
 					(unit 1)
 				)
 			)
@@ -2901,7 +3536,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 55.88 170.18 0)
+		(at 30.48 175.26 0)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2909,8 +3544,8 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "73d03fb4-7e0f-425a-af8c-2f103e56438e")
-		(property "Reference" "R4"
-			(at 57.15 168.91 0)
+		(property "Reference" "R403"
+			(at 31.75 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2919,7 +3554,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 57.15 171.45 0)
+			(at 31.75 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2927,8 +3562,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "bac EPS v1:bac-R-0603-10k"
-			(at 54.102 170.18 90)
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-10k"
+			(at 28.702 175.26 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2937,7 +3572,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 55.88 170.18 0)
+			(at 30.48 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2946,7 +3581,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 55.88 170.18 0)
+			(at 30.48 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2955,7 +3590,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 55.88 170.18 0)
+			(at 30.48 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2964,7 +3599,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 62.23 173.99 0)
+			(at 36.83 179.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2972,7 +3607,7 @@
 			)
 		)
 		(property "R Rated Power" "0.25W"
-			(at 55.88 170.18 0)
+			(at 30.48 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2981,7 +3616,7 @@
 			)
 		)
 		(property "C Class" "‎"
-			(at 55.88 170.18 0)
+			(at 30.48 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2990,7 +3625,7 @@
 			)
 		)
 		(property "Rating Notes" "‎"
-			(at 55.88 170.18 0)
+			(at 30.48 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2999,7 +3634,7 @@
 			)
 		)
 		(property "C Rated Voltage" "‎"
-			(at 55.88 170.18 0)
+			(at 30.48 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3016,7 +3651,89 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "R4")
+					(reference "R403")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "bac Library Symbols v1:TI TMP1075NDRLR")
+		(at 123.19 91.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "775af916-3aa0-4181-a59b-946dcc27e1c7")
+		(property "Reference" "U403"
+			(at 123.19 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TI TMP1075NDRLR"
+			(at 123.19 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bac KiCad Library Footprints v1:TI-TMP1075NDRLR"
+			(at 123.698 98.806 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tmp1075.pdf"
+			(at 123.19 103.886 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Temperature Sensor Digital, Local -40°C ~ 125°C 12 b SOT-563"
+			(at 123.698 101.346 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "4"
+			(uuid "28296b1c-34bb-4632-b9e8-61b6db619b8a")
+		)
+		(pin "2"
+			(uuid "eda8bac4-091f-4e50-a475-e034ddd73815")
+		)
+		(pin "5"
+			(uuid "e1c854e8-5fc9-41fa-9833-3d376c256f1c")
+		)
+		(pin "3"
+			(uuid "7c8ff44f-6c91-4d23-8bc3-1cc7f9e7b580")
+		)
+		(pin "6"
+			(uuid "c6c9c329-b4b9-4ce4-b186-2a84fad2a8e0")
+		)
+		(pin "1"
+			(uuid "51d4d0e5-c016-430f-8da1-e40df176799b")
+		)
+		(instances
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
+					(reference "U403")
 					(unit 1)
 				)
 			)
@@ -3031,7 +3748,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8f686d20-0db5-4409-8bd3-6f66730221a4")
-		(property "Reference" "#PWR04"
+		(property "Reference" "#PWR0405"
 			(at 55.88 152.4 0)
 			(effects
 				(font
@@ -3081,7 +3798,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "#PWR04")
+					(reference "#PWR0405")
 					(unit 1)
 				)
 			)
@@ -3089,7 +3806,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 35.56 134.62 90)
+		(at 36.83 134.62 90)
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
@@ -3097,8 +3814,8 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "902c7a30-2898-4fd7-8f20-21f583b912be")
-		(property "Reference" "R2"
-			(at 38.1 137.16 90)
+		(property "Reference" "R404"
+			(at 39.37 137.16 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3107,7 +3824,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 38.1 139.7 90)
+			(at 39.37 139.7 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3115,8 +3832,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "bac EPS v1:bac-R-0603-100k"
-			(at 35.56 132.842 90)
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-100k"
+			(at 36.83 132.842 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3125,7 +3842,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 35.56 134.62 0)
+			(at 36.83 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3134,7 +3851,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 35.56 134.62 0)
+			(at 36.83 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3143,7 +3860,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 35.56 134.62 0)
+			(at 36.83 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3152,7 +3869,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 35.56 134.62 0)
+			(at 36.83 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3161,7 +3878,7 @@
 			)
 		)
 		(property "R Rated Power" "0.25W"
-			(at 35.56 134.62 0)
+			(at 36.83 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3170,7 +3887,7 @@
 			)
 		)
 		(property "C Class" "‎"
-			(at 35.56 134.62 0)
+			(at 36.83 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3179,7 +3896,7 @@
 			)
 		)
 		(property "Rating Notes" "‎"
-			(at 35.56 134.62 0)
+			(at 36.83 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3188,7 +3905,7 @@
 			)
 		)
 		(property "C Rated Voltage" "‎"
-			(at 35.56 134.62 0)
+			(at 36.83 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3205,7 +3922,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "R2")
+					(reference "R404")
 					(unit 1)
 				)
 			)
@@ -3220,7 +3937,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "92bcf040-3cdf-4a84-b624-8c0d7a865cbe")
-		(property "Reference" "C2"
+		(property "Reference" "C402"
 			(at 39.37 87.63 0)
 			(effects
 				(font
@@ -3327,7 +4044,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "C2")
+					(reference "C402")
 					(unit 1)
 				)
 			)
@@ -3342,7 +4059,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "9ae96e1f-f3d9-4e70-a01c-fdc096176077")
-		(property "Reference" "#PWR02"
+		(property "Reference" "#PWR0403"
 			(at 43.18 101.6 0)
 			(effects
 				(font
@@ -3392,7 +4109,92 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "#PWR02")
+					(reference "#PWR0403")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "bac Library Symbols v1:STM LDO40LPU33RY")
+		(at 116.84 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "af186a54-7bce-4c40-9eae-7bc8f895d8b8")
+		(property "Reference" "U404"
+			(at 116.84 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "STM LDO40LPU33RY"
+			(at 116.84 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bac KiCad Library Footprints v1:#unused-STM-LDO40LPU33RY"
+			(at 115.824 70.612 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/ldo40l.pdf"
+			(at 115.824 72.898 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Linear Voltage Regulator IC Positive Fixed 1 Output 400mA 6-DFN (3x3)"
+			(at 116.84 75.438 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "3f19cb34-2c21-4b50-be87-3c53f9c4f416")
+		)
+		(pin "1"
+			(uuid "8570c5f3-6444-4928-b43f-c8e6db6863a6")
+		)
+		(pin "4"
+			(uuid "b418df00-b9e8-4246-9124-2c77bc4939d6")
+		)
+		(pin "5"
+			(uuid "c9636241-b8e9-468e-8366-b417f5f0b70a")
+		)
+		(pin "6"
+			(uuid "d97fb386-912a-4eb3-95ca-428d0ee40180")
+		)
+		(pin "7"
+			(uuid "c4dd6a7e-1a27-424b-941e-6bfccb4ac16e")
+		)
+		(pin "3"
+			(uuid "4f860a35-f5f0-4d07-9f55-cc4768071fbb")
+		)
+		(instances
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
+					(reference "U404")
 					(unit 1)
 				)
 			)
@@ -3407,7 +4209,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c26a5ae2-313d-47d6-9404-7afe336fe406")
-		(property "Reference" "C7"
+		(property "Reference" "C407"
 			(at 81.28 57.785 0)
 			(effects
 				(font
@@ -3514,7 +4316,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "C7")
+					(reference "C407")
 					(unit 1)
 				)
 			)
@@ -3529,7 +4331,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c446bcbb-390b-43b0-a9e0-c08193048e6e")
-		(property "Reference" "C3"
+		(property "Reference" "C403"
 			(at 53.975 86.995 0)
 			(effects
 				(font
@@ -3636,7 +4438,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "C3")
+					(reference "C403")
 					(unit 1)
 				)
 			)
@@ -3644,15 +4446,15 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 72.39 138.43 0)
+		(at 71.12 138.43 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "d0ce7f48-4739-463c-9af1-79e67c55ab74")
-		(property "Reference" "C5"
-			(at 71.12 140.97 0)
+		(property "Reference" "C405"
+			(at 69.85 140.97 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3660,8 +4462,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10u"
-			(at 71.12 142.875 0)
+		(property "Value" "1u"
+			(at 69.85 142.875 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3670,7 +4472,7 @@
 			)
 		)
 		(property "Footprint" "bac EPS v1:bac-C-0805-10u"
-			(at 73.3552 142.24 0)
+			(at 72.0852 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3679,7 +4481,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 72.39 138.43 0)
+			(at 71.12 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3688,7 +4490,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 72.39 138.43 0)
+			(at 71.12 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3697,7 +4499,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 72.39 138.43 0)
+			(at 71.12 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3706,7 +4508,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 66.04 144.78 0)
+			(at 64.77 144.78 0)
 			(effects
 				(font
 					(size 0.889 0.889)
@@ -3714,7 +4516,7 @@
 			)
 		)
 		(property "C Class" "X7R"
-			(at 72.39 138.43 0)
+			(at 71.12 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3723,7 +4525,7 @@
 			)
 		)
 		(property "C Rated Voltage" "25V"
-			(at 72.39 138.43 0)
+			(at 71.12 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3732,7 +4534,7 @@
 			)
 		)
 		(property "R Rated Power" "‎"
-			(at 72.39 138.43 0)
+			(at 71.12 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3741,7 +4543,7 @@
 			)
 		)
 		(property "Rating Notes" "‎"
-			(at 72.39 138.43 0)
+			(at 71.12 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3758,130 +4560,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "C5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 55.88 179.07 0)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d26972f0-993a-4316-9069-14a5c754bbe2")
-		(property "Reference" "R5"
-			(at 57.15 177.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1k"
-			(at 57.15 180.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "bac EPS v1:bac-R-0603-1k"
-			(at 54.102 179.07 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 55.88 179.07 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 55.88 179.07 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Tolerance" "1%"
-			(at 55.88 179.07 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 62.23 182.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "R Rated Power" "0.25W"
-			(at 55.88 179.07 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Class" "‎"
-			(at 55.88 179.07 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Rating Notes" "‎"
-			(at 55.88 179.07 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Rated Voltage" "‎"
-			(at 55.88 179.07 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "2a5360e5-ea28-4a3b-9640-ad756ba7b425")
-		)
-		(pin "1"
-			(uuid "8542b497-07a6-4237-b4a2-29ec0d978757")
-		)
-		(instances
-			(project "bac-eps-main-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "R5")
+					(reference "C405")
 					(unit 1)
 				)
 			)
@@ -3896,7 +4575,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d56b3b91-5248-4f18-b7c8-b8243823cf62")
-		(property "Reference" "U2"
+		(property "Reference" "U402"
 			(at 55.88 119.38 0)
 			(effects
 				(font
@@ -3904,7 +4583,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS3842A650DRLRQ1"
+		(property "Value" "TPS3842A010DRLRQ1"
 			(at 55.88 121.92 0)
 			(effects
 				(font
@@ -4016,7 +4695,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "U2")
+					(reference "U402")
 					(unit 1)
 				)
 			)
@@ -4031,7 +4710,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d63e35f5-eafa-43b2-a2c9-542582e247ac")
-		(property "Reference" "#PWR06"
+		(property "Reference" "#PWR0406"
 			(at 59.69 101.6 0)
 			(effects
 				(font
@@ -4081,7 +4760,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "#PWR06")
+					(reference "#PWR0406")
 					(unit 1)
 				)
 			)
@@ -4097,7 +4776,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "ed63548c-d944-49a9-af8c-fb4830cc5498")
-		(property "Reference" "R6"
+		(property "Reference" "R405"
 			(at 71.755 57.785 0)
 			(effects
 				(font
@@ -4115,7 +4794,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603"
 			(at 75.438 58.42 90)
 			(effects
 				(font
@@ -4204,7 +4883,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "R6")
+					(reference "R405")
 					(unit 1)
 				)
 			)
@@ -4212,15 +4891,15 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 29.21 146.05 0)
+		(at 30.48 146.05 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "eed6cdeb-a93e-45ca-9db3-99384560bede")
-		(property "Reference" "#PWR01"
-			(at 29.21 152.4 0)
+		(property "Reference" "#PWR0401"
+			(at 30.48 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4229,7 +4908,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 29.21 149.86 0)
+			(at 30.48 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4237,7 +4916,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 29.21 146.05 0)
+			(at 30.48 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4246,7 +4925,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 29.21 146.05 0)
+			(at 30.48 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4255,7 +4934,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 29.21 146.05 0)
+			(at 30.48 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4269,7 +4948,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "#PWR01")
+					(reference "#PWR0401")
 					(unit 1)
 				)
 			)
@@ -4277,7 +4956,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 77.47 138.43 0)
+		(at 76.2 138.43 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4285,8 +4964,8 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "fe015e6a-fc9a-4401-b6bd-641cbdd65918")
-		(property "Reference" "C6"
-			(at 78.74 140.97 0)
+		(property "Reference" "C406"
+			(at 77.47 140.97 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4294,8 +4973,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10u"
-			(at 78.74 142.875 0)
+		(property "Value" "1u"
+			(at 77.47 142.875 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4304,7 +4983,7 @@
 			)
 		)
 		(property "Footprint" "bac EPS v1:bac-C-0805-10u"
-			(at 76.5048 142.24 0)
+			(at 75.2348 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4313,7 +4992,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 77.47 138.43 0)
+			(at 76.2 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4322,7 +5001,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 77.47 138.43 0)
+			(at 76.2 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4331,7 +5010,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 77.47 138.43 0)
+			(at 76.2 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4340,7 +5019,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 83.82 144.78 0)
+			(at 82.55 144.78 0)
 			(effects
 				(font
 					(size 0.889 0.889)
@@ -4348,7 +5027,7 @@
 			)
 		)
 		(property "C Class" "X7R"
-			(at 77.47 138.43 0)
+			(at 76.2 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4357,7 +5036,7 @@
 			)
 		)
 		(property "C Rated Voltage" "25V"
-			(at 77.47 138.43 0)
+			(at 76.2 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4366,7 +5045,7 @@
 			)
 		)
 		(property "R Rated Power" "‎"
-			(at 77.47 138.43 0)
+			(at 76.2 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4375,7 +5054,7 @@
 			)
 		)
 		(property "Rating Notes" "‎"
-			(at 77.47 138.43 0)
+			(at 76.2 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4392,7 +5071,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
-					(reference "C6")
+					(reference "C406")
 					(unit 1)
 				)
 			)
