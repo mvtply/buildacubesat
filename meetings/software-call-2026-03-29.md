@@ -41,4 +41,4 @@ Nate and Manuel briefly touched on the recent discussion in PR #14 about Fprime 
 
 ## Next meeting
 
-**Sunday March 15, 17:00 UTC**
+**Sunday April 5, 17:00 UTC**
