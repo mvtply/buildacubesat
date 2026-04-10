@@ -15,7 +15,7 @@ The goal was to set up a SatNOGS ground station using a Discovery Drive WiFi rot
 
 ## Attempt 1 – Ubuntu 24.04 with `satnogs-setup` Git Clone
 
-First try was cloning `satnogs-setup` from GitLab and running `install.sh`. This repo does not contain a working installer for Ubuntu and appears to be outdated or intended for a different deployment model.
+First try was cloning `satnogs-setup` from GitLab and running `install.sh`. This attempt was based on oudated information, that seems to be obsolete.
 
 **Result:** Dead end.
 
@@ -169,4 +169,4 @@ Scheduled a test observation via network.satnogs.org (station 4777, Future Passe
 
 4. **The Discovery Drive's native rotctl interface works well with SatNOGS.** No protocol translation or special drivers needed – `ROT_MODEL_NETROTCTL` connects directly. WiFi reliability is the main concern.
 
-5. **The old Ubuntu wiki guide (November 2022) is outdated.** It targets Ubuntu 20.04 with a manual from-source build. The May 2025 GitLab snippet is more current but still Debian 12 only.
+5. **The old[ Ubuntu wiki guide](https://wiki.satnogs.org/Ubuntu_-_Client_Installation) (November 2022) is outdated.** It targets Ubuntu 20.04 with a manual from-source build. The May 2025 GitLab snippet is more current but still Debian 12 only.
