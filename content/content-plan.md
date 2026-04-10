@@ -37,7 +37,7 @@
 | Episode | s03e01 | Released | Development Kit v1 Preview: Structure (Part 1 of 2) | 18 Feb 2026 |
 | Episode | s03e02 | Released | Development Kit v1 Preview: Hardware (Part 2 of 2) | 21 Feb 2026 |
 | Episode | s03e03 | Released | Flight Software: The Iceberg That Could Sink My CubeSat | 28 Feb 2026 |
-| Episode | s03e05 | Release Prep | CubeSat ADCS: The Basics | 28 Mar 2026 |
-| Episode | s03e04 | Development | Build a CubeSat EPS v2 | 11 Apr 2026 |
-| Product Review | pr1 | Development | Discovery Drive Preview | 11 Apr 2026 |
-| Episode | s03e06 | Idea | Flight Software: We're going all-in on F Prime and Zephyr | 01 May 2026 |
+| Episode | s03e05 | Released | CubeSat ADCS: The Basics | 28 Mar 2026 |
+| Product Review | pr01 | Scheduled | Discovery Drive Antenna Rotator Preview | 11 Apr 2026 |
+| Episode | s03e04 | Development | Build a CubeSat EPS v2 | 25 Apr 2026 |
+| Episode | s03e06 | Idea | Flight Software: We're going all-in on F Prime and Zephyr | 09 May 2026 |
