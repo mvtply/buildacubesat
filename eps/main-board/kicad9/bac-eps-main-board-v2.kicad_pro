@@ -278,7 +278,12 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [],
+    "erc_exclusions": [
+      [
+        "lib_symbol_mismatch|2006600|787400|f60dfd9b-d1ee-4d0a-ba08-116e365914c3|00000000-0000-0000-0000-000000000000|||",
+        "Edited for PWR Flag conflict"
+      ]
+    ],
     "meta": {
       "version": 0
     },
@@ -464,7 +469,7 @@
       "endpoint_off_grid": "warning",
       "extra_units": "error",
       "footprint_filter": "ignore",
-      "footprint_link_issues": "warning",
+      "footprint_link_issues": "error",
       "four_way_junction": "ignore",
       "global_label_dangling": "warning",
       "hier_label_mismatch": "error",
@@ -489,7 +494,7 @@
       "similar_labels": "warning",
       "similar_power": "warning",
       "simulation_model_issue": "ignore",
-      "single_global_label": "ignore",
+      "single_global_label": "warning",
       "unannotated": "error",
       "unconnected_wire_endpoint": "warning",
       "undefined_netclass": "error",
@@ -562,7 +567,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.3,
+        "clearance": 0.2,
         "diff_pair_gap": 0.0,
         "diff_pair_width": 0.0,
         "line_style": 0,
@@ -711,34 +716,46 @@
           "group_by": false,
           "label": "Qty",
           "name": "${QUANTITY}",
-          "show": true
+          "show": false
         },
         {
-          "group_by": true,
+          "group_by": false,
           "label": "Value",
           "name": "Value",
           "show": true
         },
         {
-          "group_by": true,
-          "label": "DNP",
-          "name": "${DNP}",
-          "show": true
-        },
-        {
-          "group_by": true,
-          "label": "Exclude from BOM",
-          "name": "${EXCLUDE_FROM_BOM}",
-          "show": true
-        },
-        {
-          "group_by": true,
+          "group_by": false,
           "label": "Exclude from Board",
           "name": "${EXCLUDE_FROM_BOARD}",
-          "show": true
+          "show": false
         },
         {
-          "group_by": true,
+          "group_by": false,
+          "label": "DNP",
+          "name": "${DNP}",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Exclude from BOM",
+          "name": "${EXCLUDE_FROM_BOM}",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "BOM",
+          "name": "BOM",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Package",
+          "name": "Package",
+          "show": false
+        },
+        {
+          "group_by": false,
           "label": "Footprint",
           "name": "Footprint",
           "show": true
@@ -747,7 +764,7 @@
           "group_by": false,
           "label": "Datasheet",
           "name": "Datasheet",
-          "show": true
+          "show": false
         },
         {
           "group_by": false,
@@ -756,16 +773,10 @@
           "show": false
         },
         {
-          "group_by": false,
-          "label": "C Rated Voltage",
-          "name": "C Rated Voltage",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "C/D Rated Voltage",
-          "name": "C/D Rated Voltage",
-          "show": false
+          "group_by": true,
+          "label": "C D Rated Voltage",
+          "name": "C D Rated Voltage",
+          "show": true
         },
         {
           "group_by": false,
@@ -793,12 +804,6 @@
         },
         {
           "group_by": false,
-          "label": "Package",
-          "name": "Package",
-          "show": false
-        },
-        {
-          "group_by": false,
           "label": "Position",
           "name": "Position",
           "show": false
@@ -810,16 +815,10 @@
           "show": false
         },
         {
-          "group_by": false,
-          "label": "REV",
-          "name": "REV",
-          "show": false
-        },
-        {
-          "group_by": false,
+          "group_by": true,
           "label": "Rating",
           "name": "Rating",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
@@ -835,12 +834,6 @@
         },
         {
           "group_by": false,
-          "label": "BOM",
-          "name": "BOM",
-          "show": false
-        },
-        {
-          "group_by": false,
           "label": "Description",
           "name": "Description",
           "show": false
@@ -849,6 +842,24 @@
           "group_by": false,
           "label": "#",
           "name": "${ITEM_NUMBER}",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Sim.Device",
+          "name": "Sim.Device",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Sim.Type",
+          "name": "Sim.Type",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Sim.Pins",
+          "name": "Sim.Pins",
           "show": false
         }
       ],
@@ -905,10 +916,6 @@
       "Root"
     ],
     [
-      "f8ac4dc2-3221-450d-b1fc-3f8aab760f81",
-      "MCU"
-    ],
-    [
       "293bbc9d-a517-48bd-82ad-7f7b77e4c9ff",
       "Battery Pack"
     ],
@@ -931,6 +938,18 @@
     [
       "1b587e83-50c5-45b6-8ea3-33c95c496e69",
       "Voltage Regulator Module B"
+    ],
+    [
+      "f8ac4dc2-3221-450d-b1fc-3f8aab760f81",
+      "MCU"
+    ],
+    [
+      "55b3892c-f55e-4770-8499-ee3292c7cc8d",
+      "CAN-1"
+    ],
+    [
+      "41d54fe5-da03-4871-a7ea-41503110679e",
+      "CAN-2"
     ],
     [
       "0558bf36-3c17-4556-a721-68f2659edd54",

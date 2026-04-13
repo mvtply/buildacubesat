@@ -8,21 +8,21 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "bac PCB Template Blank v1")
-		(date "2026-01-08")
-		(rev "3")
+		(title "bac EPS Main Board v2")
+		(date "2026-04-13")
+		(rev "1")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
-		(comment 2 "CC BY-SA 4.0")
+		(comment 2 "CERN-OHL-S 2.0")
 		(comment 3 "https://buildacubesat.space")
 	)
 	(layers
-		(0 "F.Cu" signal "F.Cu MIX")
+		(0 "F.Cu" signal "F.Cu SIG")
 		(4 "In1.Cu" power "In1.Cu GND")
 		(6 "In2.Cu" power "In2.Cu PWR")
-		(8 "In3.Cu" power "In3.Cu GND")
-		(10 "In4.Cu" signal "In4.Cu SIG")
-		(2 "B.Cu" mixed "B.Cu MIX")
+		(8 "In3.Cu" mixed "In3.Cu MIX")
+		(10 "In4.Cu" power "In4.Cu GND")
+		(2 "B.Cu" signal "B.Cu SIG")
 		(9 "F.Adhes" user "F.Adhesive")
 		(11 "B.Adhes" user "B.Adhesive")
 		(13 "F.Paste" user)
@@ -191,19 +191,7 @@
 		)
 	)
 	(net 0 "")
-	(gr_text "${TITLE}"
-		(at 150 25 0)
-		(layer "Cmts.User")
-		(uuid "095d6fac-2fca-449e-a4e8-20ed14f60d8e")
-		(effects
-			(font
-				(size 5 5)
-				(thickness 0.15)
-			)
-			(justify bottom)
-		)
-	)
-	(gr_text "PCBWay 6 Layer Stackup, 2 oz outer, 1 oz inner, 70% residual\n\n1. SIG\n2. GND\n3. PWR\n4. GND\n5. SIG\n6. MIX\n"
+	(gr_text "PCBWay 6 Layer Stackup, 2 oz outer, 1 oz inner, 70% residual\n\n1. SIG\n2. GND\n3. PWR\n4. MIX\n5. GND\n6. SIG\n"
 		(at 17.5 190.7 0)
 		(layer "Cmts.User")
 		(uuid "333949a7-3b42-4bb5-975c-90182e3de7c6")
@@ -226,6 +214,18 @@
 				(thickness 0.15)
 			)
 			(justify left bottom)
+		)
+	)
+	(gr_text "${TITLE}"
+		(at 150 25 0)
+		(layer "Cmts.User")
+		(uuid "095d6fac-2fca-449e-a4e8-20ed14f60d8e")
+		(effects
+			(font
+				(size 5 5)
+				(thickness 0.15)
+			)
+			(justify bottom)
 		)
 	)
 	(gr_text "r${REVISION}"
