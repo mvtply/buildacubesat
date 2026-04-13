@@ -1,14 +1,16 @@
-# EPS Main Board – Minimal
+# EPS Main Board
 
 **Subsystem**: EPS  
-**Status**: ✅ Released  
+**Status**: WIP  
 
 **Latest Release**:  
-- **Version**: v1r1  
-- **Date**: 2025-04-03  
+- **Version**: v2r1  
+- **Date**: UNRELEASED  
 - **KiCad**: v9
 
-## Overview
+WORK IN PROGRESS
+
+<!--## Overview
 The EPS main board is the central component of the _Build a CubeSat_ electrical power system. This minimal version offers some telemetry but is much easier to assemble than the fully instrumented variant, which is currently deprecated and in need of redesign.
 
 After adding two solar charging modules and two DC-DC converter modules, it serves as the hub for regulated power distribution to all connected subsystems—integrating charging control, bus protection, and routing of solar and battery power. The PCB sits atop the EPS bay and connects to the battery pack through a set of contact-dome PCBs, supporting modular configurations. Currently, only 2s2p is supported, but 4s and 4p configurations are feasible.
@@ -73,4 +75,4 @@ Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated
 If you’d like to support the _Build a CubeSat_ project further, consider these options:  
 - [Patreon](https://www.patreon.com/buildacubesat)  
 - [KoFi](https://ko-fi.com/buildacubesat)  
-- [PayPal](https://tinyurl.com/bac-donate)
+- [PayPal](https://tinyurl.com/bac-donate)-->
