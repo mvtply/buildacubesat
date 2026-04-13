@@ -1870,7 +1870,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "bac Library Symbols v1:USB C Receptacle USB2.0 16P"
+		(symbol "bac Library Symbols v1:USB-C Receptacle USB2.0 14P"
 			(pin_names
 				(offset 1.016)
 			)
@@ -1885,7 +1885,7 @@
 					)
 				)
 			)
-			(property "Value" "USB C Receptacle USB2.0 16P"
+			(property "Value" "USB-C Receptacle USB2.0 14P"
 				(at 0 19.685 0)
 				(effects
 					(font
@@ -1893,8 +1893,8 @@
 					)
 				)
 			)
-			(property "Footprint" "bac KiCad Library Footprints v1:JAE-DX07S016JA1R1500"
-				(at 0 -36.068 0)
+			(property "Footprint" "bac KiCad Library Footprints v1:SameSky-UJ20-C-R-G-TH-3-P14"
+				(at 0.254 -31.75 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1902,8 +1902,8 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7162/670_DX07S016JA1R1500.pdf"
-				(at 0.254 -31.242 0)
+			(property "Datasheet" "https://www.sameskydevices.com/product/resource/uj20-c-r-g-th-3-p14.pdf"
+				(at 0.254 -26.416 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1911,8 +1911,8 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
-				(at 0 -33.782 0)
+			(property "Description" "USB 2.0-only 14P Type-C Receptacle connector"
+				(at 0 -29.21 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1938,7 +1938,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "USB C Receptacle USB2.0 16P_0_0"
+			(symbol "USB-C Receptacle USB2.0 14P_0_0"
 				(rectangle
 					(start -0.254 -17.78)
 					(end 0.254 -16.764)
@@ -2027,30 +2027,8 @@
 						(type none)
 					)
 				)
-				(rectangle
-					(start 10.16 -12.446)
-					(end 9.144 -12.954)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 10.16 -14.986)
-					(end 9.144 -15.494)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
 			)
-			(symbol "USB C Receptacle USB2.0 16P_0_1"
+			(symbol "USB-C Receptacle USB2.0 14P_0_1"
 				(rectangle
 					(start -10.16 17.78)
 					(end 10.16 -17.78)
@@ -2251,7 +2229,7 @@
 					)
 				)
 			)
-			(symbol "USB C Receptacle USB2.0 16P_1_1"
+			(symbol "USB-C Receptacle USB2.0 14P_1_1"
 				(pin passive line
 					(at -7.62 -22.86 90)
 					(length 5.08)
@@ -2345,7 +2323,7 @@
 						)
 					)
 				)
-				(pin power_out line
+				(pin passive line
 					(at 15.24 15.24 180)
 					(length 5.08)
 					(name "VBUS"
@@ -2420,7 +2398,7 @@
 						)
 					)
 				)
-				(pin passive line
+				(pin bidirectional line
 					(at 15.24 10.16 180)
 					(length 5.08)
 					(name "CC1"
@@ -2438,7 +2416,7 @@
 						)
 					)
 				)
-				(pin passive line
+				(pin bidirectional line
 					(at 15.24 7.62 180)
 					(length 5.08)
 					(name "CC2"
@@ -2521,42 +2499,6 @@
 						)
 					)
 					(number "B6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 15.24 -12.7 180)
-					(length 5.08)
-					(name "SBU1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "A8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 15.24 -15.24 180)
-					(length 5.08)
-					(name "SBU2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "B8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3447,13 +3389,14 @@
 		)
 		(uuid "4c74528f-8981-4578-a59d-f31ff043ed5b")
 	)
-	(text "DMN3023L-7 could work here to save space, would limit to about 1.5A"
+	(text "DMN3023L-7 could work here to save space,\nwould limit to about 1.5A"
 		(exclude_from_sim no)
-		(at 107.95 154.94 0)
+		(at 131.445 128.27 0)
 		(effects
 			(font
 				(size 0.889 0.889)
 			)
+			(justify left)
 		)
 		(uuid "7279b827-a3b3-480b-9b76-f0c905119083")
 	)
@@ -3512,6 +3455,17 @@
 			(justify left top)
 		)
 		(uuid "d393a8f1-6604-4725-9bc2-d614537853f9")
+	)
+	(text "C1103 is 22u 35V in the ref implementation (Chemi-Con KTF350B226K55NHT00 2220).\nWas downsized to save board space."
+		(exclude_from_sim no)
+		(at 82.55 154.305 0)
+		(effects
+			(font
+				(size 0.889 0.889)
+			)
+			(justify left)
+		)
+		(uuid "f6b1bf5c-bf97-4c21-bdd6-e89030283ccd")
 	)
 	(text_box "Status LED"
 		(exclude_from_sim no)
@@ -3694,6 +3648,12 @@
 		(uuid "599129d1-81dc-408f-980f-8c5f57597f5f")
 	)
 	(junction
+		(at 220.98 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5fb01d20-fed3-42a9-9c46-f5f239932c5f")
+	)
+	(junction
 		(at 238.76 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3790,6 +3750,12 @@
 		(uuid "9aec49ad-bf6e-42c1-aa7b-16673a8bc205")
 	)
 	(junction
+		(at 220.98 60.96)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9c97a73c-5126-48b7-84ad-197dc6111bfa")
+	)
+	(junction
 		(at 219.71 110.49)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3850,20 +3816,8 @@
 		(uuid "fb9497d0-9078-4b87-b13f-4833af814130")
 	)
 	(no_connect
-		(at 222.25 73.66)
-		(uuid "2bf5aeb8-304b-48a9-a574-b079fde8918f")
-	)
-	(no_connect
-		(at 222.25 58.42)
-		(uuid "37b43f71-b664-4afb-91f3-fdada9b64859")
-	)
-	(no_connect
 		(at 93.98 66.04)
 		(uuid "40dab39c-d61a-4981-9d1a-1807ecb6aca5")
-	)
-	(no_connect
-		(at 222.25 76.2)
-		(uuid "9e15e2ea-13f7-4399-9664-524b8bfa8f3d")
 	)
 	(no_connect
 		(at 124.46 63.5)
@@ -3872,10 +3826,6 @@
 	(no_connect
 		(at 124.46 66.04)
 		(uuid "a4c617e9-fd06-431c-9d0e-788aa0a0b9ea")
-	)
-	(no_connect
-		(at 222.25 66.04)
-		(uuid "fee7a191-e1c8-4b2b-9305-84244b759442")
 	)
 	(wire
 		(pts
@@ -3956,6 +3906,16 @@
 			(type solid)
 		)
 		(uuid "0a207329-e40c-433e-bd8f-faf2256e99bd")
+	)
+	(wire
+		(pts
+			(xy 222.25 66.04) (xy 220.98 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0b4b1ad3-396c-4070-867b-9fc1ce443d53")
 	)
 	(wire
 		(pts
@@ -4139,6 +4099,16 @@
 	)
 	(wire
 		(pts
+			(xy 220.98 63.5) (xy 222.25 63.5)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "21dd028a-f44a-43b3-b9ac-3fcaf77ba41d")
+	)
+	(wire
+		(pts
 			(xy 184.15 53.34) (xy 184.15 54.61)
 		)
 		(stroke
@@ -4229,7 +4199,7 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 63.5) (xy 222.25 63.5)
+			(xy 198.12 63.5) (xy 220.98 63.5)
 		)
 		(stroke
 			(width 0.1524)
@@ -4379,7 +4349,7 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 60.96) (xy 222.25 60.96)
+			(xy 203.2 60.96) (xy 220.98 60.96)
 		)
 		(stroke
 			(width 0)
@@ -4839,6 +4809,16 @@
 	)
 	(wire
 		(pts
+			(xy 220.98 60.96) (xy 222.25 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9900373e-9634-40ed-a10a-2a9780c8051d")
+	)
+	(wire
+		(pts
 			(xy 72.39 105.41) (xy 72.39 106.68)
 		)
 		(stroke
@@ -4986,6 +4966,16 @@
 			(type default)
 		)
 		(uuid "b3d453d3-d747-4657-abb1-75b0d906755d")
+	)
+	(wire
+		(pts
+			(xy 220.98 66.04) (xy 220.98 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b407ab07-a42d-49c7-a440-a09e5f420e30")
 	)
 	(wire
 		(pts
@@ -5199,6 +5189,16 @@
 	)
 	(wire
 		(pts
+			(xy 222.25 58.42) (xy 220.98 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dce807fd-6545-49b6-8b0d-df4757f956c3")
+	)
+	(wire
+		(pts
 			(xy 62.23 142.24) (xy 62.23 149.86)
 		)
 		(stroke
@@ -5226,6 +5226,16 @@
 			(type default)
 		)
 		(uuid "dfceb2f5-83f6-4cea-912e-fb62defc2903")
+	)
+	(wire
+		(pts
+			(xy 220.98 58.42) (xy 220.98 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e14e1ab8-4889-415b-aedb-943f8acd10f8")
 	)
 	(wire
 		(pts
@@ -5488,7 +5498,7 @@
 		(uuid "fff4602e-fb87-4dd3-88c2-d808a3559aba")
 	)
 	(label "DP"
-		(at 220.98 63.5 180)
+		(at 219.71 63.5 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5548,7 +5558,7 @@
 		(uuid "3825303e-d454-4303-b8e7-ef522295f289")
 	)
 	(label "DN"
-		(at 220.98 60.96 180)
+		(at 219.71 60.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5588,7 +5598,7 @@
 		(uuid "42355779-d394-40eb-9202-d3076969f1e2")
 	)
 	(label "CC1"
-		(at 220.98 50.8 180)
+		(at 219.71 50.8 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5698,7 +5708,7 @@
 		(uuid "8e75f515-9980-43c1-8fbe-6f5547b451c2")
 	)
 	(label "CC2"
-		(at 220.98 53.34 180)
+		(at 219.71 53.34 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6753,183 +6763,6 @@
 		)
 	)
 	(symbol
-		(lib_id "bac Library Symbols v1:bac C")
-		(at 80.01 146.05 0)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "59baa592-5b4b-4568-8b9b-cb3addb5b08a")
-		(property "Reference" "C1103"
-			(at 81.915 146.05 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "22u"
-			(at 84.455 147.955 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_2220_5750Metric"
-			(at 80.01 135.382 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.chemi-con.co.jp/products/relatedfiles/capacitor/catalog/NTFNL-e.PDF"
-			(at 80.01 134.366 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Capacitor"
-			(at 80.01 136.398 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Package" "2220"
-			(at 86.36 147.955 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 81.915 149.86 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(justify left)
-			)
-		)
-		(property "Tolerance" "10%"
-			(at 80.01 133.35 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Class" "X7R"
-			(at 80.01 132.334 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "R Rated Power" ""
-			(at 80.01 130.302 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 80.01 129.286 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "Max Height" ""
-			(at 80.01 128.27 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Chemi-Con"
-			(at 80.01 127.254 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer PN" "KTF350B226K55NHT00"
-			(at 80.01 126.238 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "BOM" ""
-			(at 80.01 134.112 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DNP" ""
-			(at 80.264 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "C D Rated Voltage" "35V"
-			(at 80.01 146.05 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a44c208d-f63b-410e-8145-6f510ae5004d")
-		)
-		(pin "2"
-			(uuid "d66fd327-429b-4921-946b-72a48a0abe0b")
-		)
-		(instances
-			(project "bac-eps-main-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/0558bf36-3c17-4556-a721-68f2659edd54"
-					(reference "C1103")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "bac Library Symbols v1:bac R")
 		(at 137.16 147.32 90)
 		(unit 1)
@@ -7239,7 +7072,7 @@
 		)
 	)
 	(symbol
-		(lib_id "bac Library Symbols v1:USB C Receptacle USB2.0 16P")
+		(lib_id "bac Library Symbols v1:USB-C Receptacle USB2.0 14P")
 		(at 237.49 60.96 0)
 		(mirror y)
 		(unit 1)
@@ -7247,10 +7080,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "5eebd7c9-26d7-41a6-b35f-f2a65489f3c7")
 		(property "Reference" "J1101"
-			(at 237.49 38.1 0)
+			(at 237.49 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7258,24 +7090,15 @@
 			)
 		)
 		(property "Value" "USB C Receptacle USB2.0 16P"
-			(at 237.49 40.64 0)
+			(at 238.125 41.275 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" ""
-			(at 237.49 97.028 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 237.236 92.202 0)
+		(property "Footprint" "bac KiCad Library Footprints v1:SameSky-UJ20-C-R-G-TH-3-P14"
+			(at 237.236 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7283,8 +7106,17 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
-			(at 237.49 94.742 0)
+		(property "Datasheet" "https://www.sameskydevices.com/product/resource/uj20-c-r-g-th-3-p14.pdf"
+			(at 237.236 87.376 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "USB 2.0-only 14P Type-C Receptacle connector"
+			(at 237.49 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7301,17 +7133,11 @@
 		(pin "B4"
 			(uuid "96dd9e6c-9ebd-4c4d-9a13-33e921dfdbfa")
 		)
-		(pin "A8"
-			(uuid "2957e37e-a85a-4b10-a23b-456b2c14e5e0")
-		)
 		(pin "A12"
 			(uuid "b9944d65-9bf8-4e35-9196-d052385d09c2")
 		)
 		(pin "B1"
 			(uuid "4afc195d-c43d-4330-afef-cfe3f5227962")
-		)
-		(pin "B8"
-			(uuid "7e2e0905-25ff-4f7e-a656-0fb72570a04f")
 		)
 		(pin "B12"
 			(uuid "7cddf01e-feb8-4200-b6ed-347797283487")
@@ -8304,13 +8130,189 @@
 		)
 	)
 	(symbol
-		(lib_id "bac Library Symbols v1:TI ESD752")
-		(at 210.82 69.85 0)
+		(lib_id "bac Library Symbols v1:bac C")
+		(at 80.01 146.05 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
+		(uuid "7768cb6c-81e2-4dd0-814d-20b8fc449fc8")
+		(property "Reference" "C1103"
+			(at 88.265 146.685 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10u"
+			(at 86.36 148.59 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "bac KiCad Library Footprints v1:C-0805-10u"
+			(at 80.01 135.382 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM21BZ71E106KE15-01.pdf"
+			(at 80.01 134.366 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Capacitor"
+			(at 80.01 136.398 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Package" "0805"
+			(at 83.82 148.59 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+			(at 90.805 150.495 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 80.01 133.35 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "C Class" "X7R"
+			(at 80.01 132.334 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "R Rated Power" ""
+			(at 80.01 130.302 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Rating Notes" ""
+			(at 80.01 129.286 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Max Height" ""
+			(at 80.01 128.27 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata Electronics"
+			(at 80.01 127.254 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer PN" "GRM21BZ71E106KE15L"
+			(at 80.01 126.238 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" ""
+			(at 80.01 134.112 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" ""
+			(at 79.756 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C D Rated Voltage" "25V"
+			(at 80.01 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8019ab1f-93e1-4333-8c43-123fb4f2eb44")
+		)
+		(pin "2"
+			(uuid "41097208-acc9-40e0-b238-1e452fac6a61")
+		)
+		(instances
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/0558bf36-3c17-4556-a721-68f2659edd54"
+					(reference "C1103")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "bac Library Symbols v1:TI ESD752")
+		(at 210.82 69.85 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp yes)
 		(uuid "7824e11e-002f-4b0f-914f-66f4b49a76b3")
 		(property "Reference" "D1103"
 			(at 215.9 68.58 0)

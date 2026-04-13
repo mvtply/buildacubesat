@@ -371,6 +371,210 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:Battery_Cell"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "BT"
+				(at 2.54 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "Battery_Cell"
+				(at 2.54 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 1.524 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 1.524 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Single-cell battery"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Sim.Device" "V"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Sim.Type" "DC"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Sim.Pins" "1=+ 2=-"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "battery cell"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Battery_Cell_0_1"
+				(rectangle
+					(start -2.286 1.778)
+					(end 2.286 1.524)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start -1.524 1.016)
+					(end 1.524 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 1.778) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0.762) (xy 0 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 3.048) (xy 1.778 3.048)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 3.556) (xy 1.27 2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Battery_Cell_1_1"
+				(pin passive line
+					(at 0 5.08 270)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:Crystal_Small"
 			(pin_numbers
 				(hide yes)
@@ -2643,205 +2847,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "bac Library Symbols v1:Keystone 2899"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "BT"
-				(at -10.414 4.318 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left bottom)
-				)
-			)
-			(property "Value" "Keystone 2899"
-				(at -4.318 4.318 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left bottom)
-				)
-			)
-			(property "Footprint" "bac KiCad Library Footprints v1:Keystone-2899"
-				(at 0 -8.382 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "http://www.keystoneelectronics.net/ENG._DEPT/WEB_ORACLE/PDF/PDF%20CAT%20NO%20DRAWINGS/2000-2999/2899.PDF"
-				(at -0.508 -10.922 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Battery Retainer Coin, 20.0mm 1x 2032 cell"
-				(at 0.254 -4.826 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "Keystone 2899_0_0"
-				(polyline
-					(pts
-						(xy -1.27 2.54) (xy -1.27 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 0) (xy -2.54 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 0) (xy -1.27 -2.54)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 1.27) (xy 1.27 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 0) (xy 1.27 -1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 0) (xy 2.54 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Keystone 2899_0_1"
-				(polyline
-					(pts
-						(xy -2.54 -1.27) (xy -2.54 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Keystone 2899_1_0"
-				(pin passive line
-					(at -7.62 1.27 0)
-					(length 5.08)
-					(name "~"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "+1"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -7.62 -1.27 0)
-					(length 5.08)
-					(name "~"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "+2"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 0 180)
-					(length 5.08)
-					(name "~"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "-"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "bac Library Symbols v1:TI TPS3813K33"
 			(pin_names
 				(offset 0.254)
@@ -4022,7 +4027,7 @@
 	)
 	(text "cuben"
 		(exclude_from_sim no)
-		(at 134.62 82.55 0)
+		(at 138.43 82.55 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4113,7 +4118,7 @@
 	)
 	(text "cuben"
 		(exclude_from_sim no)
-		(at 58.42 92.71 0)
+		(at 57.785 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4194,13 +4199,14 @@
 		)
 		(uuid "8b1f1ec6-53ad-4ce2-b65b-55f68a12e93e")
 	)
-	(text "Populate 1k resistor\nto enable battery charging"
+	(text "Experimental: TDK CeraCharge lithium ceramic batteries.\nPopulate R805 with a 100k resistor for 33uA charging."
 		(exclude_from_sim no)
-		(at 271.78 124.46 0)
+		(at 249.555 129.54 0)
 		(effects
 			(font
-				(size 0.889 0.889)
+				(size 0.762 0.762)
 			)
+			(justify left)
 		)
 		(uuid "99318e7a-e1e8-4047-bdee-4757d77cd607")
 	)
@@ -4216,7 +4222,7 @@
 	)
 	(text "cuben"
 		(exclude_from_sim no)
-		(at 58.42 107.95 0)
+		(at 53.34 107.95 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4404,7 +4410,7 @@
 		)
 		(uuid "4e59b28c-aadc-4a5a-9b53-39e656e642ea")
 	)
-	(text_box "RTC Backup Battery (ML2032)"
+	(text_box "RTC Backup Battery (3V, 100 uAh)"
 		(exclude_from_sim no)
 		(at 248.92 102.235 0)
 		(size 35.56 29.21)
@@ -4418,7 +4424,7 @@
 		)
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 1.143 1.143)
 			)
 			(justify left top)
 		)
@@ -4547,12 +4553,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2f05696b-c4e3-4fdd-9040-4921955804c9")
-	)
-	(junction
-		(at 274.32 115.57)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3477e3b2-f31d-420a-8f27-bbddc886e2c9")
 	)
 	(junction
 		(at 101.6 53.34)
@@ -4697,6 +4697,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fa5773a7-1e72-42ec-8a13-0325f5f17da1")
+	)
+	(junction
+		(at 266.7 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fcf1f55f-6c99-4889-92b4-a72459cc40ed")
 	)
 	(junction
 		(at 220.98 139.7)
@@ -4944,6 +4950,16 @@
 	)
 	(wire
 		(pts
+			(xy 251.46 113.03) (xy 252.73 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26b2d118-ec16-4c1f-9a8c-9bf0f8a29b67")
+	)
+	(wire
+		(pts
 			(xy 74.93 62.23) (xy 76.2 62.23)
 		)
 		(stroke
@@ -4961,16 +4977,6 @@
 			(type default)
 		)
 		(uuid "2a3d816b-c212-4aac-a7f7-6cb0834bb82b")
-	)
-	(wire
-		(pts
-			(xy 269.24 115.57) (xy 274.32 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2bee0700-94a8-4340-b826-36ff1bfdecd4")
 	)
 	(wire
 		(pts
@@ -5004,6 +5010,16 @@
 	)
 	(wire
 		(pts
+			(xy 266.7 113.03) (xy 274.32 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3452b6b5-1fa9-410e-b50c-515e2fe19b72")
+	)
+	(wire
+		(pts
 			(xy 269.24 140.97) (xy 269.24 139.7)
 		)
 		(stroke
@@ -5014,13 +5030,13 @@
 	)
 	(wire
 		(pts
-			(xy 252.73 116.84) (xy 254 116.84)
+			(xy 260.35 113.03) (xy 266.7 113.03)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3d13d0e7-3d1b-40a7-9546-7d05c81a525f")
+		(uuid "37676fd8-c863-4fb2-9da7-3baaded5d45b")
 	)
 	(wire
 		(pts
@@ -5134,6 +5150,16 @@
 	)
 	(wire
 		(pts
+			(xy 251.46 113.03) (xy 251.46 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4fef9887-3703-4f0a-8042-87ef40a18d27")
+	)
+	(wire
+		(pts
 			(xy 222.25 116.84) (xy 220.98 116.84)
 		)
 		(stroke
@@ -5141,6 +5167,16 @@
 			(type default)
 		)
 		(uuid "5096bac3-52de-46a4-86a2-bcdb02491dd5")
+	)
+	(wire
+		(pts
+			(xy 251.46 118.11) (xy 252.73 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5158a8b5-4278-4267-846a-4ddc5bc6b2a7")
 	)
 	(wire
 		(pts
@@ -5214,6 +5250,16 @@
 	)
 	(wire
 		(pts
+			(xy 266.7 115.57) (xy 266.7 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5a670427-21b5-4937-8a07-292a2b8e2238")
+	)
+	(wire
+		(pts
 			(xy 74.93 80.01) (xy 76.2 80.01)
 		)
 		(stroke
@@ -5231,6 +5277,16 @@
 			(type default)
 		)
 		(uuid "5c9903cc-9779-47a5-ad4d-a5451db65ddf")
+	)
+	(wire
+		(pts
+			(xy 260.35 118.11) (xy 264.16 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d6d28b8-29b8-487f-9d2a-32a762a835ff")
 	)
 	(wire
 		(pts
@@ -5254,6 +5310,16 @@
 	)
 	(wire
 		(pts
+			(xy 267.97 115.57) (xy 266.7 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6113be2d-410f-4e79-9a71-5ed3dcfba04e")
+	)
+	(wire
+		(pts
 			(xy 203.2 146.05) (xy 203.2 147.32)
 		)
 		(stroke
@@ -5271,16 +5337,6 @@
 			(type default)
 		)
 		(uuid "63ea7ade-006b-400f-96c2-2e31612367fe")
-	)
-	(wire
-		(pts
-			(xy 274.32 115.57) (xy 275.59 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6481de78-251c-41d0-a7fb-4dd311faf11a")
 	)
 	(wire
 		(pts
@@ -5351,16 +5407,6 @@
 			(type default)
 		)
 		(uuid "736d7d73-d12a-4ad8-a5b1-978da41c18b4")
-	)
-	(wire
-		(pts
-			(xy 252.73 118.11) (xy 252.73 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "77a4416d-3c36-4e8d-950e-75a4a6bfd5ee")
 	)
 	(wire
 		(pts
@@ -5734,7 +5780,7 @@
 	)
 	(wire
 		(pts
-			(xy 274.32 118.11) (xy 275.59 118.11)
+			(xy 273.05 115.57) (xy 274.32 115.57)
 		)
 		(stroke
 			(width 0)
@@ -5904,7 +5950,7 @@
 	)
 	(wire
 		(pts
-			(xy 274.32 114.3) (xy 274.32 115.57)
+			(xy 266.7 111.76) (xy 266.7 113.03)
 		)
 		(stroke
 			(width 0)
@@ -6031,6 +6077,16 @@
 			(type default)
 		)
 		(uuid "e3a3cc88-8c7e-4e13-a620-888de117a90f")
+	)
+	(wire
+		(pts
+			(xy 264.16 118.11) (xy 264.16 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3b00860-b4f4-4ea4-bd3e-37d1c229c433")
 	)
 	(wire
 		(pts
@@ -6273,7 +6329,7 @@
 		(uuid "2d0095cc-a6f3-4747-ac4c-d090512c42d2")
 	)
 	(label "VDD"
-		(at 275.59 118.11 0)
+		(at 274.32 115.57 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6303,7 +6359,7 @@
 		(uuid "45a63822-da14-4b9b-aa2b-2fe858400b4a")
 	)
 	(label "VBAT_RTC"
-		(at 275.59 115.57 0)
+		(at 274.32 113.03 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6609,12 +6665,12 @@
 	)
 	(hierarchical_label "B_VREG_1_EN"
 		(shape output)
-		(at 116.84 82.55 0)
+		(at 74.93 102.87 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "19b472e1-8252-4c59-b593-ddb3c182e148")
 	)
@@ -6653,7 +6709,7 @@
 	)
 	(hierarchical_label "B_VREG_1_PGOOD"
 		(shape input)
-		(at 74.93 102.87 180)
+		(at 74.93 107.95 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6697,12 +6753,12 @@
 	)
 	(hierarchical_label "B_VREG_2_PGOOD"
 		(shape input)
-		(at 74.93 105.41 180)
+		(at 116.84 82.55 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "265e44f7-55b3-40a3-b146-2dac56c52b9e")
 	)
@@ -6719,7 +6775,7 @@
 	)
 	(hierarchical_label "SAFE_MODE"
 		(shape bidirectional)
-		(at 116.84 105.41 0)
+		(at 116.84 80.01 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6763,7 +6819,7 @@
 	)
 	(hierarchical_label "A_EPS_OK"
 		(shape output)
-		(at 116.84 77.47 0)
+		(at 116.84 74.93 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6774,7 +6830,7 @@
 	)
 	(hierarchical_label "A_3V3_AUX_EN"
 		(shape output)
-		(at 116.84 74.93 0)
+		(at 116.84 105.41 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6785,7 +6841,7 @@
 	)
 	(hierarchical_label "B_VREG_2_EN"
 		(shape output)
-		(at 74.93 107.95 180)
+		(at 74.93 105.41 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6917,12 +6973,12 @@
 	)
 	(hierarchical_label "A_PAYLOAD_EN"
 		(shape output)
-		(at 116.84 80.01 0)
+		(at 74.93 80.01 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "c06a3b53-0360-4e7f-a87f-531a03257b63")
 	)
@@ -6950,12 +7006,12 @@
 	)
 	(hierarchical_label "SYNC_PULSE"
 		(shape bidirectional)
-		(at 74.93 80.01 180)
+		(at 116.84 77.47 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "e6d2984a-3422-4657-9f37-481c4aab98c5")
 	)
@@ -7892,7 +7948,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 274.32 114.3 0)
+		(at 266.7 111.76 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7900,7 +7956,7 @@
 		(dnp no)
 		(uuid "1e6e15e4-e93b-4b98-b3ef-b9ba1b991eec")
 		(property "Reference" "#FLG0801"
-			(at 274.32 112.395 0)
+			(at 266.7 109.855 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7909,7 +7965,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 274.32 110.49 0)
+			(at 267.335 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7917,7 +7973,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 274.32 114.3 0)
+			(at 266.7 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7926,7 +7982,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 274.32 114.3 0)
+			(at 266.7 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7935,7 +7991,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 274.32 114.3 0)
+			(at 266.7 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7950,105 +8006,6 @@
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/f8ac4dc2-3221-450d-b1fc-3f8aab760f81"
 					(reference "#FLG0801")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "bac Library Symbols v1:Keystone 2899")
-		(at 261.62 116.84 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1fd83fba-47f1-43e2-8a41-ba2efbeb5593")
-		(property "Reference" "BT801"
-			(at 261.62 109.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Keystone 2899"
-			(at 261.62 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "bac KiCad Library Footprints v1:Keystone-2899"
-			(at 261.62 108.458 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.keystoneelectronics.net/ENG._DEPT/WEB_ORACLE/PDF/PDF%20CAT%20NO%20DRAWINGS/2000-2999/2899.PDF"
-			(at 262.128 105.918 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Battery Retainer Coin, 20.0mm 1x 2032 cell. Recommended: Maxell ML2032."
-			(at 261.366 112.014 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Keystone"
-			(at 261.62 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer PN" "2899"
-			(at 261.62 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Package" "2032"
-			(at 261.62 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "+1"
-			(uuid "675447c7-5939-49bf-a179-91f410e1e2f3")
-		)
-		(pin "+2"
-			(uuid "acb52f13-2c1e-4174-a5da-0b80ddfa08ed")
-		)
-		(pin "-"
-			(uuid "134f63a5-4638-4282-a332-aebdfd4e6864")
-		)
-		(instances
-			(project "bac-eps-main-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/f8ac4dc2-3221-450d-b1fc-3f8aab760f81"
-					(reference "BT801")
 					(unit 1)
 				)
 			)
@@ -8736,7 +8693,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 252.73 118.11 0)
+		(at 264.16 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8744,7 +8701,7 @@
 		(dnp no)
 		(uuid "35ee4cd3-e273-4d7f-bd31-df431c9fccb1")
 		(property "Reference" "#PWR0820"
-			(at 252.73 124.46 0)
+			(at 264.16 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8753,7 +8710,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 252.73 121.92 0)
+			(at 264.16 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8761,7 +8718,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 252.73 118.11 0)
+			(at 264.16 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8770,7 +8727,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 252.73 118.11 0)
+			(at 264.16 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8779,7 +8736,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 252.73 118.11 0)
+			(at 264.16 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9219,8 +9176,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
-		(on_board yes)
-		(dnp yes)
+		(on_board no)
+		(dnp no)
 		(uuid "56e035b0-9acf-4350-a65d-8bd4b10cecc7")
 		(property "Reference" "JP802"
 			(at 256.54 53.975 0)
@@ -10006,23 +9963,23 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac R")
-		(at 271.78 118.11 180)
+		(at 270.51 115.57 180)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "682785d2-11d5-45a8-8c86-cf0a3e690a12")
 		(property "Reference" "R805"
-			(at 271.78 120.65 0)
+			(at 270.51 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "1k"
-			(at 267.97 121.92 0)
+		(property "Value" "0"
+			(at 268.605 120.015 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -10030,7 +9987,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-1k"
-			(at 272.034 113.03 0)
+			(at 270.764 110.49 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10039,7 +9996,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
-			(at 271.78 112.014 0)
+			(at 270.51 109.474 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10048,7 +10005,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 271.78 114.046 0)
+			(at 270.51 111.506 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10057,7 +10014,7 @@
 			)
 		)
 		(property "Package" "0603"
-			(at 270.51 121.92 0)
+			(at 271.145 120.015 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -10065,7 +10022,7 @@
 			)
 		)
 		(property "Rating" ""
-			(at 275.59 121.92 0)
+			(at 274.32 119.38 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -10073,7 +10030,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 271.78 110.998 0)
+			(at 270.51 108.458 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10082,7 +10039,7 @@
 			)
 		)
 		(property "C Class" ""
-			(at 271.78 109.982 0)
+			(at 270.51 107.442 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10091,7 +10048,7 @@
 			)
 		)
 		(property "R Rated Power" "0.2W"
-			(at 271.78 107.95 0)
+			(at 270.51 105.41 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10100,7 +10057,7 @@
 			)
 		)
 		(property "Rating Notes" ""
-			(at 271.78 106.934 0)
+			(at 270.51 104.394 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10109,7 +10066,7 @@
 			)
 		)
 		(property "Max Height" ""
-			(at 271.78 105.918 0)
+			(at 270.51 103.378 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10118,7 +10075,7 @@
 			)
 		)
 		(property "Manufacturer" "Vishay Dale"
-			(at 271.78 104.902 0)
+			(at 270.51 102.362 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10127,7 +10084,7 @@
 			)
 		)
 		(property "Manufacturer PN" "TNPW06031K00FHEA"
-			(at 271.78 103.886 0)
+			(at 270.51 101.346 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10136,7 +10093,7 @@
 			)
 		)
 		(property "BOM" "Exclude"
-			(at 271.78 109.728 0)
+			(at 270.51 107.188 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10145,7 +10102,7 @@
 			)
 		)
 		(property "DNP" ""
-			(at 271.78 112.014 0)
+			(at 270.51 109.474 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10154,7 +10111,7 @@
 			)
 		)
 		(property "C D Rated Voltage" ""
-			(at 271.78 118.11 0)
+			(at 270.51 115.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11602,6 +11559,146 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:Battery_Cell")
+		(at 255.27 113.03 270)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "b54ab150-fde3-47b9-a2fb-500e1b2b0538")
+		(property "Reference" "BT801"
+			(at 256.54 107.95 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TDK B73180A0101M199"
+			(at 256.54 109.855 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Footprint" "bac KiCad Library Footprints v1:TDK-B73180A0101M199"
+			(at 256.794 113.03 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/694/B73180A0101M062_DS.pdf"
+			(at 256.794 113.03 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "EIA1812 1.5 V Lithium Ceramic Battery Rechargeable (Secondary) 100µAh"
+			(at 255.27 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Device" "V"
+			(at 255.27 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Type" "DC"
+			(at 255.27 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=+ 2=-"
+			(at 255.27 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "Exclude"
+			(at 255.27 113.03 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "TDK"
+			(at 255.27 113.03 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer PN" "B73180A0101M199"
+			(at 255.27 113.03 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Package" "4.4x3"
+			(at 255.27 113.03 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" "True"
+			(at 255.27 113.03 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6a12adee-7005-4a9a-b805-4c4934297641")
+		)
+		(pin "2"
+			(uuid "d7593e5f-1932-4002-9d68-7d6c886716f5")
+		)
+		(instances
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/f8ac4dc2-3221-450d-b1fc-3f8aab760f81"
+					(reference "BT801")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "bac Library Symbols v1:bac C")
 		(at 203.2 143.51 0)
 		(mirror y)
@@ -12779,6 +12876,146 @@
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/f8ac4dc2-3221-450d-b1fc-3f8aab760f81"
 					(reference "C812")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:Battery_Cell")
+		(at 257.81 118.11 90)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "cfa781dc-1fd0-4932-8ccf-85c98054cfda")
+		(property "Reference" "BT802"
+			(at 256.54 123.19 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TDK B73180A0101M199"
+			(at 256.54 121.285 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Footprint" "bac KiCad Library Footprints v1:TDK-B73180A0101M199"
+			(at 256.286 118.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/694/B73180A0101M062_DS.pdf"
+			(at 256.286 118.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "EIA1812 1.5 V Lithium Ceramic Battery Rechargeable (Secondary) 100µAh"
+			(at 257.81 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Device" "V"
+			(at 257.81 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Type" "DC"
+			(at 257.81 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=+ 2=-"
+			(at 257.81 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "Exclude"
+			(at 257.81 118.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "TDK"
+			(at 257.81 118.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer PN" "B73180A0101M199"
+			(at 257.81 118.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Package" "4.4x3"
+			(at 257.81 118.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" "True"
+			(at 257.81 118.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bdd80fbd-d296-4594-8e6c-22160fd66f24")
+		)
+		(pin "2"
+			(uuid "d6657a2b-7407-4435-9f67-af5857e76d59")
+		)
+		(instances
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/f8ac4dc2-3221-450d-b1fc-3f8aab760f81"
+					(reference "BT802")
 					(unit 1)
 				)
 			)

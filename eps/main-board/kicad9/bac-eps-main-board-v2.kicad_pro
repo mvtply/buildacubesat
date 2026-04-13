@@ -533,7 +533,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.5,
+        "clearance": 0.25,
         "diff_pair_gap": 0.5,
         "diff_pair_width": 0.18,
         "line_style": 0,
@@ -550,7 +550,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.5,
+        "clearance": 0.25,
         "diff_pair_gap": 0.0,
         "diff_pair_width": 0.0,
         "line_style": 0,
@@ -601,7 +601,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.5,
+        "clearance": 0.25,
         "diff_pair_gap": 0.2,
         "diff_pair_width": 0.2,
         "line_style": 0,
@@ -618,7 +618,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.5,
+        "clearance": 0.25,
         "diff_pair_gap": 0.0,
         "diff_pair_width": 0.0,
         "line_style": 0,
@@ -635,7 +635,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.5,
+        "clearance": 0.25,
         "diff_pair_gap": 0.2,
         "diff_pair_width": 0.25,
         "line_style": 0,
@@ -707,7 +707,7 @@
       "exclude_dnp": false,
       "fields_ordered": [
         {
-          "group_by": false,
+          "group_by": true,
           "label": "Reference",
           "name": "Reference",
           "show": true
@@ -728,25 +728,25 @@
           "group_by": false,
           "label": "Exclude from Board",
           "name": "${EXCLUDE_FROM_BOARD}",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
           "label": "DNP",
           "name": "${DNP}",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
           "label": "Exclude from BOM",
           "name": "${EXCLUDE_FROM_BOM}",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
           "label": "BOM",
           "name": "BOM",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
@@ -758,7 +758,7 @@
           "group_by": false,
           "label": "Footprint",
           "name": "Footprint",
-          "show": true
+          "show": false
         },
         {
           "group_by": false,
@@ -773,16 +773,16 @@
           "show": false
         },
         {
-          "group_by": true,
+          "group_by": false,
           "label": "C D Rated Voltage",
           "name": "C D Rated Voltage",
-          "show": true
+          "show": false
         },
         {
           "group_by": false,
           "label": "DNP",
           "name": "DNP",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
@@ -815,10 +815,10 @@
           "show": false
         },
         {
-          "group_by": true,
+          "group_by": false,
           "label": "Rating",
           "name": "Rating",
-          "show": true
+          "show": false
         },
         {
           "group_by": false,

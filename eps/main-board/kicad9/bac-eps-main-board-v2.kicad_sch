@@ -752,6 +752,17 @@
 		)
 		(uuid "ab0615b4-095b-496b-9bbb-5df40472f338")
 	)
+	(text "Currently, DSW_1 and 2 merge at\nthe load switch, so only one\nheader is needed."
+		(exclude_from_sim no)
+		(at 173.99 139.7 0)
+		(effects
+			(font
+				(size 0.762 0.762)
+			)
+			(justify right)
+		)
+		(uuid "b92fb23c-9dba-4b33-97ac-a11b1c1d278d")
+	)
 	(text "System Inhibit Logic: RBF needs to be floating or pulled high to arm LDOs.\nDSW_1 and DSW_2 need to be floating or pulled high to connect the battery pack\nand power the LDOs, which supply 3V3_AUX to boot the system.\nJumpers are provided to pull all three inhibits to low during development."
 		(exclude_from_sim no)
 		(at 109.22 160.02 0)
@@ -4565,7 +4576,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580_Pad_TopOnly"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO7380_Pad_TopBottom"
 			(at 170.18 173.99 0)
 			(effects
 				(font
@@ -5667,7 +5678,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580_Pad_TopOnly"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO7380_Pad_TopBottom"
 			(at 165.1 180.34 0)
 			(effects
 				(font
@@ -6838,7 +6849,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Horizontal"
+		(property "Footprint" "bac KiCad Library Footprints v1:PinHeader_2x01_P2.54mm_Horizontal"
 			(at 143.51 148.59 0)
 			(effects
 				(font
@@ -6969,7 +6980,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Horizontal"
+		(property "Footprint" "bac KiCad Library Footprints v1:PinHeader_2x01_P2.54mm_Horizontal"
 			(at 125.73 148.59 0)
 			(effects
 				(font
@@ -7231,7 +7242,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580_Pad_TopOnly"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO7380_Pad_TopBottom"
 			(at 165.1 175.26 0)
 			(effects
 				(font
@@ -8254,7 +8265,7 @@
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board no)
-		(dnp yes)
+		(dnp no)
 		(uuid "b248b60b-f38e-461c-a591-606dea73feb1")
 		(property "Reference" "TP105"
 			(at 115.57 187.96 90)
@@ -8382,9 +8393,9 @@
 		(at 161.29 148.59 180)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(in_bom no)
+		(on_board no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "b811b6bc-d09d-4c7f-9795-6f7cbd393f40")
 		(property "Reference" "JP103"
@@ -8485,6 +8496,24 @@
 			)
 		)
 		(property "Manufacturer PN" "61300211021"
+			(at 161.29 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "Exclude"
+			(at 161.29 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" "True"
 			(at 161.29 148.59 0)
 			(effects
 				(font
@@ -9506,7 +9535,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580_Pad_TopOnly"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO7380_Pad_TopBottom"
 			(at 170.18 179.07 0)
 			(effects
 				(font
