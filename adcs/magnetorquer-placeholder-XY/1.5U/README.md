@@ -64,4 +64,4 @@ Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated
 ## Supporting This Project
 - [Patreon](https://www.patreon.com/buildacubesat)  
 - [KoFi](https://ko-fi.com/buildacubesat)  
-- [PayPal](https://tinyurl.com/bac-donate)  
+- [PayPal](https://tinyurl.com/bac-paypal-donation)  
