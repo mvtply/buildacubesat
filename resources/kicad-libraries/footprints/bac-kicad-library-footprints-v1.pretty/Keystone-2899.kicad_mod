@@ -307,7 +307,14 @@
 		(layer "F.Fab")
 		(uuid "e943c059-d1e3-4edf-98a4-db2089472d62")
 	)
-	(pad "+1" thru_hole circle
+	(pad "N" smd circle
+		(at 0 0)
+		(size 4 4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.102)
+		(uuid "3d463df8-39e9-451e-bf51-8a47d693b43f")
+	)
+	(pad "P1" thru_hole circle
 		(at -10.535 0)
 		(size 2.775 2.775)
 		(drill 1.85)
@@ -316,7 +323,7 @@
 		(solder_mask_margin 0.102)
 		(uuid "9be04a44-75a3-48f6-a3c6-e796648606b8")
 	)
-	(pad "+2" thru_hole circle
+	(pad "P2" thru_hole circle
 		(at 10.535 0)
 		(size 2.775 2.775)
 		(drill 1.85)
@@ -324,13 +331,6 @@
 		(remove_unused_layers no)
 		(solder_mask_margin 0.102)
 		(uuid "562d73c7-d6e5-4103-8374-2e6341ea5b09")
-	)
-	(pad "-" smd circle
-		(at 0 0)
-		(size 4 4)
-		(layers "F.Cu" "F.Mask" "F.Paste")
-		(solder_mask_margin 0.102)
-		(uuid "3d463df8-39e9-451e-bf51-8a47d693b43f")
 	)
 	(embedded_fonts no)
 	(model "${BAC_LIB_DIR}/3d/Keystone-2899.step"
