@@ -762,7 +762,7 @@
 		)
 		(uuid "ce402d7e-cb06-425b-b9ba-565eea176e4b")
 	)
-	(text "INA219_1 (5v) I2C address: 0x46 (hex), 69 (dec)\nINA219_2 (3v3) I2C address: 0x40 (hex), 64 (dec)"
+	(text "INA219_1 (5v) I2C address: 0x45 (hex), 69 (dec)\nINA219_2 (3v3) I2C address: 0x40 (hex), 64 (dec)"
 		(exclude_from_sim no)
 		(at 121.92 118.11 0)
 		(effects
@@ -845,6 +845,44 @@
 			(justify left top)
 		)
 		(uuid "26c36f7c-765e-4d5e-9132-032a1f11ff7a")
+	)
+	(text_box "Charger Module B\nnot implemented\nin this version"
+		(exclude_from_sim no)
+		(at 176.53 30.48 0)
+		(size 25.4 25.4)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "4ce8e19b-44f6-401c-ae88-639121e40a59")
+	)
+	(text_box "Voltage Regulator Module B\nnot implemented\nin this version"
+		(exclude_from_sim no)
+		(at 176.53 89.535 0)
+		(size 25.4 25.4)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "53963a19-43df-4437-8fc7-78b3dd94c77e")
 	)
 	(text_box "2x Side Panel Connectors"
 		(exclude_from_sim no)
@@ -2890,7 +2928,7 @@
 		)
 		(uuid "0edd2537-9f07-4164-a507-1bbf22364988")
 	)
-	(label "A_CHG_~{EN}"
+	(label "A_CHG_STB"
 		(at 120.65 50.8 180)
 		(effects
 			(font
@@ -3102,7 +3140,7 @@
 		)
 		(uuid "51438804-9f05-45ec-bdf4-87613dbc10a3")
 	)
-	(label "A_CHG_~{EN}"
+	(label "A_CHG_STB"
 		(at 78.74 80.01 0)
 		(effects
 			(font
@@ -4230,7 +4268,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "05597585-7d94-4a5f-9da3-d01b61ef71c7")
-		(property "Reference" "#PWR0136"
+		(property "Reference" "#PWR0128"
 			(at 232.41 55.88 0)
 			(effects
 				(font
@@ -4280,7 +4318,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
-					(reference "#PWR0136")
+					(reference "#PWR0128")
 					(unit 1)
 				)
 			)
@@ -4487,7 +4525,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "18203460-01d3-478a-9655-4ad21ee78776")
-		(property "Reference" "#PWR0131"
+		(property "Reference" "#PWR0123"
 			(at 231.14 33.02 0)
 			(effects
 				(font
@@ -4537,7 +4575,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
-					(reference "#PWR0131")
+					(reference "#PWR0123")
 					(unit 1)
 				)
 			)
@@ -4617,7 +4655,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "1d8b86d3-b7e2-4236-af63-f4d793dfe482")
-		(property "Reference" "#PWR0135"
+		(property "Reference" "#PWR0127"
 			(at 232.41 30.48 0)
 			(effects
 				(font
@@ -4667,7 +4705,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
-					(reference "#PWR0135")
+					(reference "#PWR0127")
 					(unit 1)
 				)
 			)
@@ -4940,7 +4978,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "2e3b8089-bb24-4e73-9b49-3412ad6866c1")
-		(property "Reference" "#PWR0134"
+		(property "Reference" "#PWR0126"
 			(at 231.14 115.57 0)
 			(effects
 				(font
@@ -4990,7 +5028,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
-					(reference "#PWR0134")
+					(reference "#PWR0126")
 					(unit 1)
 				)
 			)
@@ -5592,7 +5630,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "5b2487ae-faa4-4874-88fa-e7302b6a8724")
-		(property "Reference" "#PWR0133"
+		(property "Reference" "#PWR0125"
 			(at 231.14 102.87 0)
 			(effects
 				(font
@@ -5642,7 +5680,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
-					(reference "#PWR0133")
+					(reference "#PWR0125")
 					(unit 1)
 				)
 			)
@@ -6307,7 +6345,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "7a41c26d-29fd-4757-b49e-dfe2e6ef9619")
-		(property "Reference" "#PWR0120"
+		(property "Reference" "#PWR0119"
 			(at 167.64 156.21 0)
 			(effects
 				(font
@@ -6357,7 +6395,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
-					(reference "#PWR0120")
+					(reference "#PWR0119")
 					(unit 1)
 				)
 			)
@@ -6502,7 +6540,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "85fe45b3-af9f-4a56-a2e5-40783f8895c2")
-		(property "Reference" "#PWR0132"
+		(property "Reference" "#PWR0124"
 			(at 231.14 58.42 0)
 			(effects
 				(font
@@ -6552,7 +6590,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
-					(reference "#PWR0132")
+					(reference "#PWR0124")
 					(unit 1)
 				)
 			)
@@ -6567,7 +6605,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8dcd4d34-9383-49c3-a228-31cb5693ec29")
-		(property "Reference" "#PWR0121"
+		(property "Reference" "#PWR0120"
 			(at 167.64 191.77 0)
 			(effects
 				(font
@@ -6617,7 +6655,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
-					(reference "#PWR0121")
+					(reference "#PWR0120")
 					(unit 1)
 				)
 			)
@@ -6697,7 +6735,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "97082686-7730-4340-9058-aa0f4a65872d")
-		(property "Reference" "#PWR0126"
+		(property "Reference" "#PWR0121"
 			(at 182.88 151.13 0)
 			(effects
 				(font
@@ -6747,7 +6785,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
-					(reference "#PWR0126")
+					(reference "#PWR0121")
 					(unit 1)
 				)
 			)
@@ -8016,7 +8054,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "e434ac09-4f6c-40f8-b048-b8eb42216a52")
-		(property "Reference" "#PWR0130"
+		(property "Reference" "#PWR0122"
 			(at 205.74 146.05 0)
 			(effects
 				(font
@@ -8066,7 +8104,7 @@
 		(instances
 			(project "bac-eps-main-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
-					(reference "#PWR0130")
+					(reference "#PWR0122")
 					(unit 1)
 				)
 			)
@@ -10208,16 +10246,6 @@
 				(justify left)
 			)
 		)
-		(pin "A_CHG_~{EN}" output
-			(at 77.47 80.01 0)
-			(uuid "d715a24f-a4de-43bd-a1bd-46fcff32422a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(pin "A_PAYLOAD_EN" output
 			(at 77.47 93.98 0)
 			(uuid "7d0a0bac-5b05-48f1-a680-4d8c9f1f5991")
@@ -10506,6 +10534,16 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(pin "A_CHG_STB" output
+			(at 77.47 80.01 0)
+			(uuid "80f291c3-2e51-48b5-ae70-66ab250ec6db")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(instances
