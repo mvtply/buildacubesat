@@ -342,8 +342,6 @@ All devices are on the local I2C buses (I2C1 and I2C2). No I2C devices are curre
 | TP111 | A_3V3_AUX_EN | 3V3_AUX rail enable |
 | TP112 | A_EPS_OK | EPS OK signal |
 | TP113 | A_PAYLOAD_EN | Payload enable |
-| H101–H104 | – | Mounting holes (M3) |
-| FID101–FID103 | – | Fiducials |
 
 ### Indicators
 
