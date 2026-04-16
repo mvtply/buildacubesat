@@ -80,7 +80,7 @@ flowchart TB
 - **bacBus A (Ym)**: 2x Amphenol MDT350M01001VT (M.2 connector), bacBus pinout v4r1. BacBus B (Yp) is a pass-through only. Minimal bacBus interconnect length to Zm side is 32.5mm, which limits component height on the first board below the EPS to ~5mm. 37.5mm is recommended if ~10mm max. component height is needed.
 - **Battery Pack**: 4x 2 Mill-Max 0630-0-15-15-30-27-10-0 press-fit receptacles for contact-dome PCBs  
 - **USB-C**: USB 2.0 receptacle with PD 3.1 sink controller (AP33771C). 12 V, 2.5 A default, adjustable.  
-- **SWD / JTAG**: ARM Cortex debug connector, 2x5 pin header (1.27mm pitch), unlegged Tag-Connect compatible  
+- **SWD / JTAG (J801)**: ARM Cortex debug connector, 2x5 pin, 1.27 mm pitch. Hybrid footprint also compatible with Tag-Connect (unlegged, TC2050-IDC-NL). Ships unpopulated in Dev Kit v1; a right-angle header is included in the box for user-soldered in-stack access. Straight headers work too, or the footprint can be used directly with Tag-Connect.
 - **Side Panels**: 4x 1x14 pogo pin pads (Xm, Xp, Ym, Yp). 2 pins per side reserved for magnetorquers. I2C available on side panels but currently unused.  
 - **Communication**: CAN FD on bacBus via 2x TCAN334 (redundant). Split termination via solder jumpers. 2 I2C buses used locally on-board.
 - **Special Functions**:  
@@ -324,7 +324,14 @@ All devices are on the local I2C buses (I2C1 and I2C2). No I2C devices are curre
 | D801 | Populated | User LED on MCU | Can be removed (DNP) for power saving |
 | R802 | 10k | User LED current limit | |
 
-## Test Points & Indicators
+### Reset Button and SWD Header
+
+| Ref | Default | Function | Notes |
+|---|---|---|---|
+| SW801 | Populated | Reset button | Horizontal side-actuated, accessible on Xp side when integrated. Can be DNP to reduce plastic parts on the board. |
+| J801 | Unpopulated | SWD / JTAG header | Ships with right-angle header included separately. Alternatives: straight header for lower cost and better availability, or left unpopulated for Tag-Connect use only (footprint is Tag-Connect TC2050-IDC-NL compatible). |
+
+## Test Points, Indicators & Buttons
 
 ### Test Points
 
@@ -347,6 +354,10 @@ All devices are on the local I2C buses (I2C1 and I2C2). No I2C devices are curre
 
 - **D1101**: Power LED on USB-C (active when VBUS present)
 - **D801**: User LED on MCU (PA15, active low)
+
+### Buttons
+
+- **SW801**: Reset button (CK KMS223GP LFG). Horizontal side-actuated SMD part, accessible on the Xp side even with the board integrated in the stack. Can be DNP – see Configurable Components.
 
 ### Jumpers
 
@@ -387,6 +398,7 @@ All devices are on the local I2C buses (I2C1 and I2C2). No I2C devices are curre
 - **ESD protection excluded from board space**: The CAN bus ESD diodes (ESD752) are noted in the schematic as "excluded to save board space, using IC's internal TVS." This reduces protection compared to a dedicated TVS on each line.
 - **USB-C limited to USB 2.0**: No high-speed data lines are routed. The USB-C connector is used for power delivery and basic USB 2.0 communication only.
 - **RTC backup battery**: The Keystone 2998 holder accepts 6.8 mm diameter coin cells (MS621T or equivalent). The charge circuit assumes a rechargeable cell by default – a non-rechargeable cell requires changing R805 to 0R, and omitting the battery requires DNP on R805.
+- **SWD header footprint** is hybrid Tag-Connect / 2x5 pin header compatible, allowing flexible population depending on assembly needs.
 - **Not flight-qualified**: This board is designed for development and suborbital test environments.
 
 ## Revision History
