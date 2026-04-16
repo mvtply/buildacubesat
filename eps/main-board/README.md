@@ -58,26 +58,26 @@ flowchart TB
 
 ## Key Components
 
-| Designator | Part | Function |
-|---|---|---|
-| U201 | TI TPS1HB08AQPWPRQ1 | Load switch (battery disconnect) |
-| U202 | TI ADS1113IRUGR | ADC, battery voltage/current sensing |
-| U301 | ST LDO40LPU33RY | 3.3 V LDO (3V3_AUX bootstrap) |
-| U302 | TI TMP1075NDRLR | Temperature sensor (LDO) |
-| U303 | TI TPS3842A010DRLRQ1 | Under-voltage lockout |
-| U401 | TI INA219AIDCN | Current sensor on charger module |
-| U601 | TI INA219AIDCN | Current sensor on regulator module (5 V rail) |
-| U602 | TI INA219AIDCN | Current sensor on regulator module (3.3 V rail) |
-| U801 | ST STM32F405RGT7 | MCU |
-| U802 | TI TPS3813K33 | External watchdog |
-| U901 | TI TCAN334G | CAN FD transceiver (CAN-1) |
-| U1001 | TI TCAN334G | CAN FD transceiver (CAN-2) |
-| U1101 | Diodes AP33771C | USB-C PD 3.1 sink controller |
-| U1102 | TI TPS2121 | Power mux (PV vs. USB-C) |
+| Designator | Part | Function | Grade | Upgrade Path |
+|---|---|---|---|---|
+| U201 | TI TPS1HB08AQPWPRQ1 | Load switch (battery disconnect) | Automotive | – |
+| U202 | TI ADS1113IRUG | ADC, battery voltage/current sensing | Industrial | ADS1113QNKSRQ1 (automotive, different footprint: UQFN) |
+| U301 | ST LDO40LPU33RY | 3.3 V LDO (3V3_AUX bootstrap) | Automotive | – |
+| U302 | TI TMP1075DSG | Temperature sensor (LDO) | Industrial | – |
+| U303 | TI TPS3842A010DRLR | Under-voltage lockout | Industrial | TPS3842A010DRLRQ1 (automotive) |
+| U401 | TI INA219BIDCN | Current sensor on charger module | Industrial | – |
+| U601 | TI INA219BIDCN | Current sensor on regulator module (5 V rail) | Industrial | – |
+| U602 | TI INA219BIDCN | Current sensor on regulator module (3.3 V rail) | Industrial | – |
+| U801 | ST STM32F405RGT7 | MCU | Industrial | – |
+| U802 | TI TPS3813K33DBV | External watchdog | Industrial | TPS3813K33QDBVRQ1 (automotive), TPS3813K33MDBVREP (high-rel/EP) |
+| U901 | TI TCAN334G | CAN FD transceiver (CAN-1) | Industrial | TCAN3403DDFRQ1 / TCAN3404DDFRQ1 (automotive, different footprint: TSOT 23-8) |
+| U1001 | TI TCAN334G | CAN FD transceiver (CAN-2) | Industrial | TCAN3403DDFRQ1 / TCAN3404DDFRQ1 (automotive, different footprint: TSOT 23-8) |
+| U1101 | Diodes AP33771CFBZ-13-FA01 | USB-C PD 3.1 sink controller | Industrial | – |
+| U1102 | TI TPS2121 | Power mux (PV vs. USB-C) | Industrial | – |
 
 ## Connectors and Interfaces
 
-- **bacBus A (Ym)**: 2x Amphenol MDT350M01001VT (M.2 connector), bacBus pinout v4r1. BacBus B (Yp) is a pass-through only. Minimal bacBus interconnect length to Zm side: 32.5mm.
+- **bacBus A (Ym)**: 2x Amphenol MDT350M01001VT (M.2 connector), bacBus pinout v4r1. BacBus B (Yp) is a pass-through only. Minimal bacBus interconnect length to Zm side is 32.5mm, which limits component height on the first board below the EPS to ~5mm. 37.5mm is recommended if ~10mm max. component height is needed.
 - **Battery Pack**: 4x 2 Mill-Max 0630-0-15-15-30-27-10-0 press-fit receptacles for contact-dome PCBs  
 - **USB-C**: USB 2.0 receptacle with PD 3.1 sink controller (AP33771C). 12 V, 2.5 A default, adjustable.  
 - **SWD / JTAG**: ARM Cortex debug connector, 2x5 pin header (1.27mm pitch), unlegged Tag-Connect compatible  
