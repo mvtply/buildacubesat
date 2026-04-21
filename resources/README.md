@@ -1,7 +1,7 @@
 # Build a CubeSat: Hardware Design Resources
 
 ## KiCad Library
-This contains a unified library of curated symbols, footprints, and 3D models.
+This contains a unified library of curated symbols, footprints, 3D models and KiCad blocks. Currently, there are only a few KiCad 9 schematic blocks available, but should become more populated with the switch to KiCad 10.
 It’s kept as up to date as possible, but if anything is wrong, obsolete, or missing, don’t hesitate to [let me know](mailto:hello@buildacubesat.space).
 
 ## KiCad Templates
