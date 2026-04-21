@@ -6,11 +6,11 @@
 	(paper "A4")
 	(title_block
 		(title "bac EPS BQ25306 Battery Charger Module v1")
-		(date "2026-01-27")
-		(rev "2")
+		(date "2026-04-17")
+		(rev "3")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
-		(comment 2 "CC BY-SA 4.0")
+		(comment 2 "CERN-OHL-S 2.0")
 		(comment 3 "https://buildacubesat.space")
 	)
 	(lib_symbols
@@ -3046,6 +3046,282 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "bac Library Symbols v1:bac R Solder Jumper 3 Open"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at -2.032 1.778 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "R"
+				(at 2.794 -1.778 0)
+				(effects
+					(font
+						(size 0.762 0.762)
+					)
+					(justify right)
+				)
+			)
+			(property "Footprint" "bac KiCad Library Footprints v1:R-0603-Solder-Jumper"
+				(at -0.254 -9.398 0)
+				(effects
+					(font
+						(size 0.635 0.635)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -6.096 0)
+				(effects
+					(font
+						(size 0.635 0.635)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Resistor Solder Jumper"
+				(at 0 -4.572 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Package" "0603"
+				(at 3.302 -1.778 0)
+				(effects
+					(font
+						(size 0.762 0.762)
+					)
+					(justify left)
+				)
+			)
+			(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+				(at 4.826 -3.048 0)
+				(effects
+					(font
+						(size 0.762 0.762)
+					)
+				)
+			)
+			(property "Tolerance" "1%"
+				(at 0 -6.35 0)
+				(effects
+					(font
+						(size 0.635 0.635)
+					)
+					(hide yes)
+				)
+			)
+			(property "C Class" ""
+				(at 0 -8.128 0)
+				(effects
+					(font
+						(size 0.635 0.635)
+					)
+					(hide yes)
+				)
+			)
+			(property "C/D Rated Voltage" ""
+				(at 0 -9.144 0)
+				(effects
+					(font
+						(size 0.635 0.635)
+					)
+					(hide yes)
+				)
+			)
+			(property "R Rated Power" "0.2W"
+				(at 0 -7.874 0)
+				(effects
+					(font
+						(size 0.635 0.635)
+					)
+					(hide yes)
+				)
+			)
+			(property "Rating Notes" ""
+				(at 0 -11.176 0)
+				(effects
+					(font
+						(size 0.635 0.635)
+					)
+					(hide yes)
+				)
+			)
+			(property "Max Height" ""
+				(at 0 -12.192 0)
+				(effects
+					(font
+						(size 0.635 0.635)
+					)
+					(hide yes)
+				)
+			)
+			(property "Manufacturer" ""
+				(at 0 -13.208 0)
+				(effects
+					(font
+						(size 0.635 0.635)
+					)
+					(hide yes)
+				)
+			)
+			(property "Manufacturer PN" ""
+				(at 0 -14.224 0)
+				(effects
+					(font
+						(size 0.635 0.635)
+					)
+					(hide yes)
+				)
+			)
+			(property "BOM" ""
+				(at 0 -8.382 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "DNP" ""
+				(at 0 -6.096 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "R resistor bac"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "CP_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "bac R Solder Jumper 3 Open_0_1"
+				(polyline
+					(pts
+						(xy 0 -0.635) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 1.778 0.762)
+					(end -1.778 -0.762)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 0) (xy 1.905 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "bac R Solder Jumper 3 Open_1_1"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 0.762)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 0.762)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 0.762)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:+3V3"
 			(power)
 			(pin_numbers
@@ -3444,6 +3720,17 @@
 			)
 		)
 		(uuid "75b77361-6e7f-4faf-9f15-b8fe8aa58a84")
+	)
+	(text "Optional ~{EN}\nbias resistor"
+		(exclude_from_sim no)
+		(at 123.825 71.12 0)
+		(effects
+			(font
+				(size 0.889 0.889)
+			)
+			(justify left)
+		)
+		(uuid "c1dc9de7-11a7-4f1f-acfb-1492200e3a98")
 	)
 	(text "Please refer to the repo and the datasheet for details:\n\nRepo on Codeberg:\nhttps://codeberg.org/buildacubesat-project/bac-hardware/\nsrc/branch/main/eps/battery-charger-module/bq25306-charger-module\n\nTI datasheet:\nhttps://www.ti.com/lit/gpn/bq25306"
 		(exclude_from_sim no)
@@ -4009,6 +4296,16 @@
 	)
 	(wire
 		(pts
+			(xy 127 68.58) (xy 127 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a5005bf-e1f1-4e7f-acca-62988644531b")
+	)
+	(wire
+		(pts
 			(xy 60.96 133.35) (xy 60.96 134.62)
 		)
 		(stroke
@@ -4166,6 +4463,16 @@
 			(type default)
 		)
 		(uuid "34b3cc79-7f52-4c58-abce-37a7d74cc7f5")
+	)
+	(wire
+		(pts
+			(xy 121.92 71.12) (xy 121.92 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36f70154-58e9-443f-b74f-7bb974510122")
 	)
 	(wire
 		(pts
@@ -4429,7 +4736,17 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 68.58) (xy 115.57 68.58)
+			(xy 125.73 68.58) (xy 127 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62524d9c-d160-4dce-a286-d47083cb3854")
+	)
+	(wire
+		(pts
+			(xy 114.3 68.58) (xy 119.38 68.58)
 		)
 		(stroke
 			(width 0)
@@ -7571,6 +7888,71 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 127 67.31 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2c094fec-9b10-44aa-9931-167e947c07a5")
+		(property "Reference" "#PWR0102"
+			(at 127 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 127 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 127 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 127 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bd1a5033-ed7d-45ee-9d2f-2ffd6e556823")
+		)
+		(instances
+			(project "bq25306-charger-module-v1"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
+					(reference "#PWR0102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "bac Library Symbols v1:WE 150060AS55040 LED A")
 		(at 107.95 133.35 0)
 		(unit 1)
@@ -9067,7 +9449,7 @@
 		(dnp no)
 		(uuid "82beda68-ce1a-4cf4-ae8b-fc6ac2fc19d9")
 		(property "Reference" "J1"
-			(at 180.34 50.038 0)
+			(at 185.42 56.515 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9082,7 +9464,7 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:bac-EPS-v1-Module-32P-Pad-Array"
+		(property "Footprint" "bac KiCad Library Footprints v1:bac-EPS-v2-Module-32P-Pad-Array"
 			(at 204.724 103.632 0)
 			(effects
 				(font
@@ -9906,6 +10288,71 @@
 			(project "bq25306-charger-module-v1"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
 					(reference "#PWR03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 121.92 72.39 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "afb9a378-aa64-4437-9df8-56484262c4a1")
+		(property "Reference" "#PWR0101"
+			(at 121.92 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 121.92 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 121.92 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 121.92 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 121.92 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ee629aed-5ee7-4c26-9d65-ed04abf37f11")
+		)
+		(instances
+			(project "bq25306-charger-module-v1"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
+					(reference "#PWR0101")
 					(unit 1)
 				)
 			)
@@ -11296,6 +11743,182 @@
 			(project "bq25306-charger-module-v1"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
 					(reference "TH1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "bac Library Symbols v1:bac R Solder Jumper 3 Open")
+		(at 121.92 68.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "e3576be9-d047-4769-8f0a-81b3693423bc")
+		(property "Reference" "R101"
+			(at 121.92 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100K"
+			(at 120.015 65.405 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-Solder-Jumper"
+			(at 121.666 73.66 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 121.92 74.676 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor Solder Jumper"
+			(at 121.92 73.152 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Package" "0603"
+			(at 123.825 65.405 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+			(at 122.555 66.675 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Tolerance" "1%"
+			(at 121.92 74.93 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "C Class" ""
+			(at 121.92 76.708 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "C/D Rated Voltage" ""
+			(at 121.92 77.724 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "R Rated Power" "0.2W"
+			(at 121.92 76.454 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Rating Notes" ""
+			(at 121.92 79.756 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Max Height" ""
+			(at 121.92 80.772 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 121.92 81.788 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer PN" ""
+			(at 121.92 82.804 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" ""
+			(at 121.92 76.962 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" ""
+			(at 121.92 74.676 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "3"
+			(uuid "401d10d3-ae06-43e2-ba4f-9f8da633a193")
+		)
+		(pin "1"
+			(uuid "58c8d3d9-0ec5-492e-969f-e2ffc7f48a4a")
+		)
+		(pin "2"
+			(uuid "682e9c18-668f-498a-81a7-7262fc3c07cb")
+		)
+		(instances
+			(project "bq25306-charger-module-v1"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
+					(reference "R101")
 					(unit 1)
 				)
 			)
