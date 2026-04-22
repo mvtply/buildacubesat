@@ -960,7 +960,7 @@
 				)
 			)
 			(property "Value" "R"
-				(at -0.254 -1.524 0)
+				(at -1.27 -1.778 0)
 				(effects
 					(font
 						(size 0.762 0.762)
@@ -987,7 +987,7 @@
 				)
 			)
 			(property "Description" "Resistor"
-				(at 0 -4.064 0)
+				(at 0 -4.572 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -996,7 +996,7 @@
 				)
 			)
 			(property "Package" "0603"
-				(at 0.254 -1.524 0)
+				(at -0.762 -1.778 0)
 				(effects
 					(font
 						(size 0.762 0.762)
@@ -1005,7 +1005,7 @@
 				)
 			)
 			(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-				(at 0.508 -2.794 0)
+				(at 0.762 -3.048 0)
 				(effects
 					(font
 						(size 0.762 0.762)
@@ -1013,7 +1013,7 @@
 				)
 			)
 			(property "Tolerance" "1%"
-				(at 0 -7.112 0)
+				(at 0 -6.35 0)
 				(effects
 					(font
 						(size 0.635 0.635)
@@ -1040,7 +1040,7 @@
 				)
 			)
 			(property "R Rated Power" "0.2W"
-				(at 0 -10.16 0)
+				(at 0 -7.874 0)
 				(effects
 					(font
 						(size 0.635 0.635)
@@ -1424,20 +1424,9 @@
 		)
 		(uuid "889eda9d-6f2d-4eba-a8ee-6aab62191b40")
 	)
-	(text "Excluded to save board space.\nUsing the IC's internal TVS."
-		(exclude_from_sim no)
-		(at 166.37 97.155 0)
-		(effects
-			(font
-				(size 0.762 0.762)
-			)
-			(justify left)
-		)
-		(uuid "8e6a8c09-d9b2-403c-8900-460cc9487b6c")
-	)
 	(text "Nonstandard N/P naming forKiCad\ndifferential pair recognition."
 		(exclude_from_sim no)
-		(at 168.91 77.47 0)
+		(at 173.355 97.155 0)
 		(effects
 			(font
 				(size 0.889 0.889)
@@ -1507,16 +1496,28 @@
 		(uuid "a6f0e9ba-1192-456f-be00-25df76de32aa")
 	)
 	(junction
+		(at 120.65 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "12dc15e0-88b3-4cc4-9e8c-f221f5b665cf")
+	)
+	(junction
+		(at 160.02 86.36)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4eb91128-8ae6-41c7-97b7-daeda2f6d814")
+	)
+	(junction
+		(at 162.56 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "58c34aa9-cc34-48f1-bf2d-37aaa6245826")
+	)
+	(junction
 		(at 167.64 111.76)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6d15f75b-4af8-4a39-826d-2e49d54f7775")
-	)
-	(junction
-		(at 157.48 86.36)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "73b9dc7a-2aa7-49a3-bd34-c44ada7e1aa0")
 	)
 	(junction
 		(at 172.72 111.76)
@@ -1531,10 +1532,16 @@
 		(uuid "859e2d68-75d4-4a88-ba92-223fcba839fa")
 	)
 	(junction
-		(at 162.56 81.28)
+		(at 157.48 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "882123ee-ca5a-452f-abb0-7c3dee7ad314")
+		(uuid "98e76d82-dc5f-48be-845f-1159fd56aeca")
+	)
+	(junction
+		(at 119.38 78.74)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "996be38e-61c4-4516-afc8-42a01ffed040")
 	)
 	(junction
 		(at 170.18 119.38)
@@ -1542,25 +1549,31 @@
 		(color 0 0 0 0)
 		(uuid "e82b0f16-414c-4973-839e-00bc8468a23d")
 	)
-	(wire
-		(pts
-			(xy 162.56 81.28) (xy 162.56 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "061c1e03-fb4f-423a-865b-1058699bb5e8")
+	(junction
+		(at 157.48 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fe0d1c73-460f-43d4-ab7f-c618c9eea658")
 	)
 	(wire
 		(pts
-			(xy 157.48 86.36) (xy 157.48 87.63)
+			(xy 160.02 71.12) (xy 160.02 86.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0c8c59e0-7668-4527-a2b1-93f69b5e8cb1")
+		(uuid "045682d9-d235-4385-b922-0b027973430c")
+	)
+	(wire
+		(pts
+			(xy 120.65 71.12) (xy 120.65 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0506e126-8f1c-4277-b242-56396e22c92f")
 	)
 	(wire
 		(pts
@@ -1594,7 +1607,17 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 81.28) (xy 162.56 81.28)
+			(xy 157.48 68.58) (xy 157.48 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1bb744ac-b782-4030-bec3-0a6aaabbb1d0")
+	)
+	(wire
+		(pts
+			(xy 151.13 81.28) (xy 157.48 81.28)
 		)
 		(stroke
 			(width 0)
@@ -1611,6 +1634,16 @@
 			(type default)
 		)
 		(uuid "2ae2a904-026a-4b12-887e-8dbf70007cce")
+	)
+	(wire
+		(pts
+			(xy 157.48 81.28) (xy 162.56 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31af0b1b-cdfb-4103-9161-ec72118c0e4e")
 	)
 	(wire
 		(pts
@@ -1634,13 +1667,13 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 86.36) (xy 157.48 86.36)
+			(xy 120.65 81.28) (xy 125.73 81.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "437e39ab-b9e9-401b-b111-dfcacd16b1c1")
+		(uuid "46fe1417-ebae-4a1d-9997-e8600f8c8e7d")
 	)
 	(wire
 		(pts
@@ -1674,16 +1707,6 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 86.36) (xy 163.83 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5b796598-9c89-4a9b-9f90-3097289fe519")
-	)
-	(wire
-		(pts
 			(xy 172.72 118.11) (xy 172.72 119.38)
 		)
 		(stroke
@@ -1691,6 +1714,36 @@
 			(type default)
 		)
 		(uuid "6335e995-08fb-4fe0-93c1-f186560a8c5e")
+	)
+	(wire
+		(pts
+			(xy 119.38 69.85) (xy 119.38 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d36487e-102c-42a8-acf4-ee6dcb9dc2f9")
+	)
+	(wire
+		(pts
+			(xy 151.13 86.36) (xy 157.48 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6dd5f46b-f74f-4559-9df0-5eac99fcaa77")
+	)
+	(wire
+		(pts
+			(xy 160.02 86.36) (xy 163.83 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "717f6025-f071-404a-a055-df471ed45525")
 	)
 	(wire
 		(pts
@@ -1704,13 +1757,33 @@
 	)
 	(wire
 		(pts
+			(xy 119.38 78.74) (xy 125.73 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7233481c-aa0b-4bb3-81c4-1ddcc909d518")
+	)
+	(wire
+		(pts
+			(xy 162.56 81.28) (xy 162.56 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "728188df-9289-48f9-a9e2-30c7ecfdddf0")
+	)
+	(wire
+		(pts
 			(xy 162.56 81.28) (xy 163.83 81.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7f3bb392-a9d4-44e0-bd94-5e5b2975f3b2")
+		(uuid "85339686-3144-40fc-8668-dac043668a79")
 	)
 	(wire
 		(pts
@@ -1744,7 +1817,7 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 78.74) (xy 125.73 78.74)
+			(xy 116.84 78.74) (xy 119.38 78.74)
 		)
 		(stroke
 			(width 0)
@@ -1834,7 +1907,7 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 81.28) (xy 125.73 81.28)
+			(xy 116.84 81.28) (xy 120.65 81.28)
 		)
 		(stroke
 			(width 0)
@@ -1871,6 +1944,26 @@
 			(type default)
 		)
 		(uuid "e2bceaae-ab45-4ae5-9e9f-6f58ed0e8e67")
+	)
+	(wire
+		(pts
+			(xy 157.48 86.36) (xy 160.02 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f2422221-6fa3-4550-a2b2-394bbcbc8dda")
+	)
+	(wire
+		(pts
+			(xy 157.48 86.36) (xy 157.48 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7bf0696-ba39-43a9-a232-548a8465fc50")
 	)
 	(wire
 		(pts
@@ -2008,6 +2101,128 @@
 		)
 		(uuid "d8b09807-e5ec-4fb5-b316-edf450077358")
 	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 160.02 71.12 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "009631a3-ca04-4d93-b1f8-833b5ee8ffe6")
+		(property "Netclass" "CAN FD"
+			(at 160.7185 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at -63.5 13.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 119.38 69.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "214c4fd3-d641-436b-90df-2bf7ecbfcd84")
+		(property "Netclass" "Signal (High Speed)"
+			(at 120.015 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at -85.09 3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 120.65 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d335bc4c-c5ab-4559-b823-1e7ccf956fbb")
+		(property "Netclass" "Signal (High Speed)"
+			(at 121.285 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at -83.82 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 157.48 68.58 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "da8e7471-c0a9-4081-b1ed-5146d3d54880")
+		(property "Netclass" "CAN FD"
+			(at 158.1785 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at -66.04 11.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac R")
 		(at 114.3 78.74 0)
@@ -2018,7 +2233,7 @@
 		(dnp no)
 		(uuid "0d60daed-43f2-45dd-b29d-06ec882ce49e")
 		(property "Reference" "R901"
-			(at 114.935 75.565 0)
+			(at 114.3 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2068,8 +2283,8 @@
 				)
 			)
 		)
-		(property "Rating" ""
-			(at 114.3 76.2 0)
+		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+			(at 114.935 75.565 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -2162,6 +2377,15 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C/D Rated Voltage" ""
+			(at 114.3 87.884 0)
+			(effects
+				(font
+					(size 0.635 0.635)
 				)
 				(hide yes)
 			)
@@ -2498,8 +2722,8 @@
 				)
 			)
 		)
-		(property "Rating" ""
-			(at 114.3 83.82 0)
+		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+			(at 114.935 87.63 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -2596,6 +2820,15 @@
 				(hide yes)
 			)
 		)
+		(property "C/D Rated Voltage" ""
+			(at 114.3 72.136 0)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "34ad8b58-1e2c-43a2-93f0-ade3973b5905")
 		)
@@ -2625,7 +2858,7 @@
 		(dnp no)
 		(uuid "302569e2-d8e1-496c-af92-e04ad37e830c")
 		(property "Reference" "R904"
-			(at 125.73 113.665 0)
+			(at 125.73 112.395 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2675,8 +2908,8 @@
 				)
 			)
 		)
-		(property "Rating" ""
-			(at 125.73 114.3 0)
+		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+			(at 125.73 113.665 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -2769,6 +3002,15 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C/D Rated Voltage" ""
+			(at 125.73 125.984 0)
+			(effects
+				(font
+					(size 0.635 0.635)
 				)
 				(hide yes)
 			)
@@ -2866,9 +3108,9 @@
 		(at 160.02 92.71 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp yes)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4f3ae7b0-78c3-4ada-b181-2fa58439a809")
 		(property "Reference" "D901"
@@ -3053,7 +3295,7 @@
 		(dnp no)
 		(uuid "91621b8a-2237-4100-ad0a-ecadb13dcf53")
 		(property "Reference" "R903"
-			(at 115.57 113.665 0)
+			(at 115.57 112.395 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3103,8 +3345,8 @@
 				)
 			)
 		)
-		(property "Rating" ""
-			(at 115.57 114.3 0)
+		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+			(at 115.57 113.665 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -3197,6 +3439,15 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C/D Rated Voltage" ""
+			(at 115.57 125.984 0)
+			(effects
+				(font
+					(size 0.635 0.635)
 				)
 				(hide yes)
 			)

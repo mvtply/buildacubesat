@@ -1798,7 +1798,7 @@
 	)
 	(text "R shunt"
 		(exclude_from_sim no)
-		(at 130.81 86.36 0)
+		(at 130.81 82.55 0)
 		(effects
 			(font
 				(size 0.889 0.889)
@@ -1820,7 +1820,7 @@
 	)
 	(text "R shunt"
 		(exclude_from_sim no)
-		(at 191.77 86.36 0)
+		(at 191.77 81.915 0)
 		(effects
 			(font
 				(size 0.889 0.889)
@@ -2164,16 +2164,6 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 68.58) (xy 135.89 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "097df356-1058-442b-83e9-f5e04bce722e")
-	)
-	(wire
-		(pts
 			(xy 76.2 118.11) (xy 83.82 118.11)
 		)
 		(stroke
@@ -2231,6 +2221,16 @@
 			(type default)
 		)
 		(uuid "1c750b1f-1497-4d9a-aa80-3afef5482421")
+	)
+	(wire
+		(pts
+			(xy 135.89 67.31) (xy 135.89 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e871894-b13d-4a92-92b7-2712951ad670")
 	)
 	(wire
 		(pts
@@ -2914,6 +2914,16 @@
 	)
 	(wire
 		(pts
+			(xy 196.85 67.31) (xy 196.85 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dae74b89-b1a3-4aca-978e-02436e138b61")
+	)
+	(wire
+		(pts
 			(xy 233.68 83.82) (xy 233.68 85.09)
 		)
 		(stroke
@@ -3011,16 +3021,6 @@
 			(type default)
 		)
 		(uuid "f06ed9c8-3345-48b4-b3be-0e092e53bcfe")
-	)
-	(wire
-		(pts
-			(xy 196.85 68.58) (xy 196.85 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f0913173-553b-41c3-a555-5f6290e5467c")
 	)
 	(wire
 		(pts
@@ -6014,7 +6014,7 @@
 			)
 		)
 	)
-	(label "IN-"
+	(label "IN2-"
 		(at 204.47 78.74 180)
 		(effects
 			(font
@@ -6024,7 +6024,7 @@
 		)
 		(uuid "0ae197b7-da71-41e4-abae-cfe271836284")
 	)
-	(label "IN+"
+	(label "IN1+"
 		(at 143.51 73.66 180)
 		(effects
 			(font
@@ -6154,7 +6154,7 @@
 		)
 		(uuid "9baf7df7-2735-42c8-a7de-a6bb6d393945")
 	)
-	(label "IN+"
+	(label "IN2+"
 		(at 204.47 73.66 180)
 		(effects
 			(font
@@ -6184,7 +6184,7 @@
 		)
 		(uuid "b5826dbb-86b3-4124-8f6a-70aab26da561")
 	)
-	(label "IN-"
+	(label "IN1-"
 		(at 143.51 78.74 180)
 		(effects
 			(font
@@ -6378,6 +6378,98 @@
 			(justify right)
 		)
 		(uuid "f4f98910-8b55-4da7-bb3f-5431eef29b2a")
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 91.44 124.46 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "354f5d9c-05a3-40dc-a9ef-9263ee8dc873")
+		(property "Netclass" "Main Power"
+			(at 90.7415 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Component Class" ""
+			(at 227.33 12.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 196.85 67.31 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3f91ffa9-f19f-479a-bf33-56d3fe1d41c3")
+		(property "Netclass" "Main Power"
+			(at 190.5 62.865 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at 60.96 -44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape round)
+		(at 135.89 67.31 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6bd533ad-6dca-4c4c-b249-c3a1fdc4e56b")
+		(property "Netclass" "Main Power"
+			(at 129.54 62.865 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at 0 -44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac C")
@@ -6581,7 +6673,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:bac-EPS-v2-Module-32P-Landing-Pad"
+		(property "Footprint" "bac KiCad Library Footprints v1:bac-EPS-v2-Module-32P-Module-Socket"
 			(at 93.472 130.048 0)
 			(effects
 				(font
@@ -6853,6 +6945,7 @@
 	(symbol
 		(lib_id "bac Library Symbols v1:Thin Film Tech D1CPA0612RR002FF-T50")
 		(at 135.89 76.2 0)
+		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6860,7 +6953,7 @@
 		(dnp no)
 		(uuid "304fd93c-bd42-4d2c-bdd7-81865ed15a0e")
 		(property "Reference" "R601"
-			(at 133.35 74.9299 0)
+			(at 131.445 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6869,7 +6962,7 @@
 			)
 		)
 		(property "Value" "2m"
-			(at 133.35 77.4699 0)
+			(at 135.255 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6878,7 +6971,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:Thin-Film-Tech-D1CPA0612RR002FF-T50"
-			(at 135.636 85.598 0)
+			(at 135.636 66.802 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6887,7 +6980,7 @@
 			)
 		)
 		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6239/D1CPA0612%20Series%20TFT-DMS-398-1.pdf"
-			(at 135.636 87.63 0)
+			(at 135.636 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6896,7 +6989,7 @@
 			)
 		)
 		(property "Description" "2 mOhms ±1% 1W Chip Resistor Wide 1206 (3216 Metric), 0612 Anti-Sulfur, Current Sense, Moisture Resistant Metal Foil"
-			(at 135.89 83.566 0)
+			(at 135.89 68.834 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6905,7 +6998,7 @@
 			)
 		)
 		(property "Package" "Wide 1206 (0612)"
-			(at 152.908 78.232 0)
+			(at 152.908 74.168 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6915,7 +7008,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 128.016 89.154 0)
+			(at 128.905 85.725 0)
 			(effects
 				(font
 					(size 0.889 0.889)
@@ -6924,7 +7017,7 @@
 			)
 		)
 		(property "R Rated Power" "1W"
-			(at 130.556 89.154 0)
+			(at 131.445 85.725 0)
 			(effects
 				(font
 					(size 0.889 0.889)
@@ -6933,7 +7026,7 @@
 			)
 		)
 		(property "Manufacturer" "Thin Film Technology Corp."
-			(at 146.304 74.168 0)
+			(at 146.304 78.232 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6943,7 +7036,7 @@
 			)
 		)
 		(property "Manufacturer PN" "D1CPA0612RR002FF-T50"
-			(at 127.762 87.63 0)
+			(at 126.365 86.995 0)
 			(effects
 				(font
 					(size 0.889 0.889)
@@ -7009,7 +7102,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TI INA219AIDCN"
+		(property "Value" "TI INA219BIDCN"
 			(at 216.7733 66.04 0)
 			(effects
 				(font
@@ -7548,6 +7641,7 @@
 	(symbol
 		(lib_id "bac Library Symbols v1:Thin Film Tech D1CPA0612RR002FF-T50")
 		(at 196.85 76.2 0)
+		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7555,7 +7649,7 @@
 		(dnp no)
 		(uuid "69e2113c-b89b-4164-9d4e-f9b18269c5b7")
 		(property "Reference" "R602"
-			(at 194.31 74.9299 0)
+			(at 192.405 83.1851 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7564,7 +7658,7 @@
 			)
 		)
 		(property "Value" "2m"
-			(at 194.31 77.4699 0)
+			(at 196.85 83.1851 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7573,7 +7667,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:Thin-Film-Tech-D1CPA0612RR002FF-T50"
-			(at 196.596 85.598 0)
+			(at 196.596 66.802 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7582,7 +7676,7 @@
 			)
 		)
 		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6239/D1CPA0612%20Series%20TFT-DMS-398-1.pdf"
-			(at 196.596 87.63 0)
+			(at 196.596 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7591,7 +7685,7 @@
 			)
 		)
 		(property "Description" "2 mOhms ±1% 1W Chip Resistor Wide 1206 (3216 Metric), 0612 Anti-Sulfur, Current Sense, Moisture Resistant Metal Foil"
-			(at 196.85 83.566 0)
+			(at 196.85 68.834 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7600,7 +7694,7 @@
 			)
 		)
 		(property "Package" "Wide 1206 (0612)"
-			(at 213.868 78.232 0)
+			(at 213.868 74.168 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7610,7 +7704,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 188.976 89.154 0)
+			(at 189.865 85.0901 0)
 			(effects
 				(font
 					(size 0.889 0.889)
@@ -7619,7 +7713,7 @@
 			)
 		)
 		(property "R Rated Power" "1W"
-			(at 191.516 89.154 0)
+			(at 192.405 85.0901 0)
 			(effects
 				(font
 					(size 0.889 0.889)
@@ -7628,7 +7722,7 @@
 			)
 		)
 		(property "Manufacturer" "Thin Film Technology Corp."
-			(at 207.264 74.168 0)
+			(at 207.264 78.232 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7638,7 +7732,7 @@
 			)
 		)
 		(property "Manufacturer PN" "D1CPA0612RR002FF-T50"
-			(at 188.722 87.63 0)
+			(at 187.325 86.995 0)
 			(effects
 				(font
 					(size 0.889 0.889)
@@ -7966,7 +8060,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TI INA219AIDCN"
+		(property "Value" "TI INA219BIDCN"
 			(at 155.8133 66.04 0)
 			(effects
 				(font
