@@ -53,6 +53,18 @@
 			)
 		)
 	)
+	(property "Heigh" "0.75mm"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "cb833282-bbea-4129-a578-75b59f309277")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
 	(attr smd)
 	(fp_line
 		(start -2.250001 -2.42951)
@@ -348,6 +360,14 @@
 			)
 		)
 	)
+	(pad "" smd roundrect
+		(at -3.75 -0.529511 90)
+		(size 0.9906 0.9906)
+		(property pad_prop_mechanical)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "ceb9ed4e-9d3b-4199-a301-cca99e1c4fa5")
+	)
 	(pad "" np_thru_hole circle
 		(at -2.000001 -0.349509 90)
 		(size 0.9906 0.9906)
@@ -362,6 +382,22 @@
 		(layers "*.Cu" "*.Mask")
 		(uuid "7cff9674-f5ed-4ded-bcd0-bb975cc0ac88")
 	)
+	(pad "" smd roundrect
+		(at 2.250001 -2.42951)
+		(size 0.8128 0.8128)
+		(property pad_prop_mechanical)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "a29edaf2-2ef3-4db5-958e-63a70740ac22")
+	)
+	(pad "" smd roundrect
+		(at 3.75 -0.529511 90)
+		(size 0.9906 0.9906)
+		(property pad_prop_mechanical)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "1e70d750-9ba6-4f7e-b682-a9646e81a5d5")
+	)
 	(pad "1" smd roundrect
 		(at -2.250001 -2.42951)
 		(size 0.8128 0.8128)
@@ -375,27 +411,6 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "42fb338b-e337-443d-9a8e-8f2601adcc02")
-	)
-	(pad "3" smd roundrect
-		(at 2.250001 -2.42951)
-		(size 0.8128 0.8128)
-		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
-		(uuid "a29edaf2-2ef3-4db5-958e-63a70740ac22")
-	)
-	(pad "4" smd roundrect
-		(at -3.75 -0.529511 90)
-		(size 0.9906 0.9906)
-		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
-		(uuid "ceb9ed4e-9d3b-4199-a301-cca99e1c4fa5")
-	)
-	(pad "5" smd roundrect
-		(at 3.75 -0.529511 90)
-		(size 0.9906 0.9906)
-		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
-		(uuid "1e70d750-9ba6-4f7e-b682-a9646e81a5d5")
 	)
 	(embedded_fonts no)
 	(model "${BAC_LIB_DIR}/3d/CK-JS102000SAQN.step"

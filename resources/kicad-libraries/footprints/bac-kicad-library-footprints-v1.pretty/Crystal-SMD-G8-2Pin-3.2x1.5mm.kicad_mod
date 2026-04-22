@@ -1,0 +1,155 @@
+(footprint "Crystal-SMD-G8-2Pin-3.2x1.5mm"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Diodes Inc. G8, Crystal, 3.2x1.5mm package, SMD, generated with kicad-footprint-generator make_crystal.py, https://www.diodes.com/datasheet/download/g8.pdf")
+	(property "Reference" "REF**"
+		(at 0 -1.95 0)
+		(layer "F.SilkS")
+		(uuid "72bd6ed7-b2d8-4c23-a10b-78118c434f29")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "Crystal SMD G8 2Pin 3.2x1.5mm"
+		(at 0 1.95 0)
+		(layer "F.Fab")
+		(uuid "0109b024-42b8-488c-9e3d-1205d3954e2d")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9503f829-7939-4f35-a027-0b58cbff3718")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "14802ddc-bbc2-47bd-8709-9511dedb294a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -2.01 -0.9)
+		(end -2.01 0.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "eefc32ee-c8f0-4d8a-958a-597396c51bb6")
+	)
+	(fp_line
+		(start -0.49 -1.01)
+		(end 0.49 -1.01)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4a1504aa-6992-42b5-8783-3472fb32159a")
+	)
+	(fp_line
+		(start -0.49 1.01)
+		(end 0.49 1.01)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7b1e1578-52cb-43ae-b5ff-4ee6ce38fed5")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0.25 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Adhes")
+		(uuid "ea84d491-7d16-46c3-a0f4-400bf4f92c11")
+	)
+	(fp_rect
+		(start -2.1 -1.25)
+		(end 2.1 1.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "db847e34-dc0a-4cec-89be-52a4da8250c3")
+	)
+	(fp_poly
+		(pts
+			(xy 1.6 -0.75) (xy 1.6 0.75) (xy -1.225 0.75) (xy -1.6 0.375) (xy -1.6 -0.75)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "265fc3db-59b1-4cfa-91fa-4a0ddda69df6")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "693070c0-b3ee-4b49-8fbd-62bb36d2ae04")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -1.25 0)
+		(size 1 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "b555d6b6-7081-4188-aa8d-d323127c4d49")
+	)
+	(pad "2" smd roundrect
+		(at 1.25 0)
+		(size 1 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "a130ca73-c6d1-4093-ac8b-a085af01ea19")
+	)
+	(embedded_fonts no)
+	(model "${BAC_LIB_DIR}/3d/Crystal-SMD-3215-2Pin-3.2x1.5mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
