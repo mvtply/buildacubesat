@@ -13,19 +13,66 @@
 - **Date**: UNRELEASED  
 - **KiCad**: v10-->
 
-## Overview
+## Table of Contents
 
-The EPS main board is the central component of the _Build a CubeSat_ electrical power system. Version 2 introduces an STM32F405 MCU and uses the updated bacBus pinout v4r1.
+1. [Overview](#1-overview)
+2. [Block Diagram](#2-block-diagram)
+3. [Specifications](#3-specifications)
+4. [Key Components](#4-key-components)
+5. [Connectors and Interfaces](#5-connectors-and-interfaces)
+6. [Side Panel Connectors](#6-side-panel-connectors)
+7. [On-Board Functions](#7-on-board-functions)
+8. [Inhibit Logic](#8-inhibit-logic)
+    - 8.1 [Lines](#81-lines)
+    - 8.2 [Pull-Up and Pull-Down Logic](#82-pull-up-and-pull-down-logic)
+    - 8.3 [Power-Up Sequence](#83-power-up-sequence)
+9. [MCU Pinout](#9-mcu-pinout)
+10. [MCU Watchdog Behavior](#10-mcu-watchdog-behavior)
+    - 10.1 [Default Configuration: Simple Timeout Mode](#101-default-configuration-simple-timeout-mode)
+    - 10.2 [Optional: Windowed Mode](#102-optional-windowed-mode)
+11. [I2C Address Table](#11-i2c-address-table)
+    - 11.1 [I2C Bus 1](#111-i2c-bus-1)
+    - 11.2 [I2C Bus 2](#112-i2c-bus-2)
+12. [Configurable Components](#12-configurable-components)
+    - 12.1 [Load Switch (U201, TPS1HB08)](#121-load-switch-u201-tps1hb08)
+    - 12.2 [ADC (U202, ADS1113)](#122-adc-u202-ads1113)
+    - 12.3 [LDO Temperature Sensor (U302, TMP1075)](#123-ldo-temperature-sensor-u302-tmp1075)
+    - 12.4 [UVLO (U303, TPS3842A010)](#124-uvlo-u303-tps3842a010)
+    - 12.5 [Charger Module INA219 (U401)](#125-charger-module-ina219-u401)
+    - 12.6 [Regulator Module INA219 (U601, U602)](#126-regulator-module-ina219-u601-u602)
+    - 12.7 [Watchdog (U802, TPS3813K33)](#127-watchdog-u802-tps3813k33)
+    - 12.8 [RTC Backup Battery (BT801)](#128-rtc-backup-battery-bt801)
+    - 12.9 [CAN Bus Termination](#129-can-bus-termination)
+    - 12.10 [USB-C PD (U1101, AP33771C)](#1210-usb-c-pd-u1101-ap33771c)
+    - 12.11 [USB Power Mux (U1102, TPS2121)](#1211-usb-power-mux-u1102-tps2121)
+    - 12.12 [Battery Bypass (JP401)](#1212-battery-bypass-jp401)
+    - 12.13 [User LED](#1213-user-led)
+    - 12.14 [Debug and Mechanical](#1214-debug-and-mechanical)
+13. [Test Points, Indicators & Buttons](#13-test-points-indicators--buttons)
+    - 13.1 [Test Points](#131-test-points)
+    - 13.2 [Indicators](#132-indicators)
+    - 13.3 [Buttons](#133-buttons)
+    - 13.4 [Jumpers](#134-jumpers)
+14. [Known Limitations & Design Decisions](#14-known-limitations--design-decisions)
+15. [Revision History](#15-revision-history)
+16. [Notes](#16-notes)
+17. [License](#17-license)
+18. [Contributing](#18-contributing)
+19. [Supporting This Project](#19-supporting-this-project)
 
-This version comes with one position for a DC-DC converter module and one position for a solar charging module. Apart from CANbus, the board does not currently feature full component-level redundancy. USB-C PD input is available, set to 12V, 2.5A by default but adjustable.
+## 1. Overview
 
-The board connects to bacBus on the Ym side (bacBus A). BacBus B on the Yp side is a pass-through only. Side panel connectors are now pads designed for pogo pins on the upcoming side panels (in development), with 14 pins per side – of which 2 per side are reserved for magnetorquers (in development).
+The EPS main board is the central component of the _Build a CubeSat_ electrical power system. Version 2 introduces an STM32F405 MCU and uses the updated bacBus pinout v4r2.
+
+This version comes with one position for a DC-DC converter module and one position for a solar charging module. Apart from CANbus, the board does not currently feature full component-level redundancy (see 14.). USB-C PD input is available, set to 12V, 2.5A by default but adjustable (see 12.10).
+
+The board connects to bacBus on the Ym side (bacBus A). BacBus B on the Yp side is a pass-through only. Side panel connectors are now pads designed for pogo pins on the upcoming side panels (in development), with 14 pins per side – of which 2 per side are reserved for magnetorquers (in development). See 6. for the side panel pinout.
 
 The battery pack connects through a pair of battery contact PCBs (unchanged from v1), supporting flexible battery pack configuration. The development kit uses 2s2p, but the design has no roadblocks to 4s or 4p configurations.
 
-Since RBF and deployment switch features are not yet present in the current prototype, this board exposes the related lines via jumpers for manual pull-down during development.
+Since RBF and deployment switch features are not yet present in the current prototype, this board exposes the related lines via jumpers for manual pull-down during development. See 8. for inhibit logic details.
 
-## Block Diagram
+## 2. Block Diagram
 
 ```mermaid
 flowchart TB
@@ -45,7 +92,7 @@ flowchart TB
     USB -- "USB 2.0" --> MCU
 ```
 
-## Specifications
+## 3. Specifications
 
 - **Dimensions**: 91.5mm × 91.5mm  
 - **Layer Count**: 4  
@@ -54,10 +101,10 @@ flowchart TB
 - **Impedance Targets**: TBD  
 - **Panelization**: No  
 - **Mounting**: Top of EPS bay with standoffs and M3x30 bolts and nuts  
-- **Stacking**: bacBus connection on Ym using bacBus pinout v4r1  
+- **Stacking**: bacBus connection on Ym using bacBus pinout v4r2  
 - **KiCad**: Schematic created in KiCad 9.0.8. Layout will be migrated to KiCad 10 before release.  
 
-## Key Components
+## 4. Key Components
 
 | Designator | Part | Function | Grade | Upgrade Path |
 |---|---|---|---|---|
@@ -76,18 +123,18 @@ flowchart TB
 | U1101 | Diodes AP33771CFBZ-13-FA01 | USB-C PD 3.1 sink controller | Industrial | – |
 | U1102 | TI TPS2121 | Power mux (PV vs. USB-C) | Industrial | – |
 
-## Connectors and Interfaces
+## 5. Connectors and Interfaces
 
-- **bacBus A (Ym)**: 2x Amphenol MDT350M01001VT (M.2 connector), [bacBus pinout v4r1](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/bacbus). BacBus B (Yp) is a pass-through only. Minimal bacBus interconnect length to Zm side is 32.5mm, which limits component height on the first board below the EPS to ~5mm. 37.5mm is recommended if ~10mm max. component height is needed.
+- **bacBus A (Ym)**: 2x Amphenol MDT350M01001VT (M.2 connector), [bacBus pinout v4r2](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/bacbus). BacBus B (Yp) is a pass-through only. Minimal bacBus interconnect length to Zm side is 32.5mm, which limits component height on the first board below the EPS to ~5mm. 37.5mm is recommended if ~10mm max. component height is needed.
 - **Battery Pack**: 4x 2 Mill-Max 0630-0-15-15-30-27-10-0 press-fit receptacles for battery contact PCBs  
-- **USB-C**: USB 2.0 receptacle with PD 3.1 sink controller (AP33771C). 12 V, 2.5 A default, adjustable.  
-- **SWD / JTAG (J801)**: ARM Cortex debug connector, 2x5 pin, 1.27 mm pitch. Hybrid footprint also compatible with Tag-Connect (unlegged, TC2050-IDC-NL). Ships unpopulated in Dev Kit v1; a right-angle header is included in the box for user-soldered in-stack access. Straight headers work too, or the footprint can be used directly with Tag-Connect.
+- **USB-C**: USB 2.0 receptacle with PD 3.1 sink controller (AP33771C). 12 V, 2.5 A default, adjustable (see 12.10).
+- **SWD / JTAG (J801)**: ARM Cortex debug connector, 2x5 pin, 1.27 mm pitch. Hybrid footprint also compatible with Tag-Connect (unlegged, TC2050-IDC-NL). Ships unpopulated in Dev Kit v1; a right-angle header is included in the box for user-soldered in-stack access. Straight headers work too, or the footprint can be used directly with Tag-Connect. See 12.14 for population options.
 - **UART Debug (J803)**: 1x4 pin header footprint, 2.54 mm pitch, unpopulated. Pin 1: +3V3, Pin 2: GND, Pin 3: UART_RX, Pin 4: UART_TX. UART4 on PC10 (TX) / PC11 (RX). Intended as a secondary debug console alongside USB CDC.
-- **Communication**: CAN FD on bacBus via 2x TCAN334 (redundant). Split termination via solder jumpers. 2 I2C buses used locally on-board.
+- **Communication**: CAN FD on bacBus via 2x TCAN334 (redundant). Split termination via solder jumpers (see 12.9). 2 I2C buses used locally on-board (see 11.).
 
-## Side Panel Connectors
+## 6. Side Panel Connectors
 
-Each side of the EPS main board (Xm, Xp, Ym, Yp) has a 1x14 pad array (J1201–J1204) intended as pogo pin targets for the upcoming side panels and magnetorquers (both in development). The pinout is identical across all four sides, with net names prefixed by side (e.g. MTQ_Xp_A, VPV_Xp). Two pins per side reserved for magnetorquers. I2C is planned but currently not implemented. PANEL_EN has been removed in this version.
+Each side of the EPS main board (Xm, Xp, Ym, Yp) has a 1x14 pad array (J1201–J1204) intended as pogo pin targets for the upcoming side panels and magnetorquers (both in development). The pinout is identical across all four sides, with net names prefixed by side (e.g. MTQ_Xp_A, VPV_Xp). Two pins per side reserved for magnetorquers. In this version of the board, not all connections are routed (please refer to the table below), but each pad has a THT test point that can be used for experimentation. Pad numbering is on the back silkscreen.
 
 | Pin | Net | Function | Notes |
 |---|---|---|---|
@@ -97,20 +144,20 @@ Each side of the EPS main board (Xm, Xp, Ym, Yp) has a 1x14 pad array (J1201–J
 | 4 | VPV | Solar panel voltage input | Connected to power mux via ESD protection (ESD751) |
 | 5 | PANEL_x_SDA | I2C data | Future use, currently NC |
 | 6 | PANEL_x_SCL | I2C clock | Future use, currently NC |
-| 7 | VPV | Solar panel voltage input | Second VPV pin for redundancy |
+| 7 | VPV | Solar panel voltage input | Second VPV pin for redundancy, currently merged with pin 4 |
 | 8 | GND | System ground |  |
-| 9 | RBF | Remove before flight | Directly connected to inhibit logic |
+| 9 | RBF | Remove before flight | Directly connected to inhibit logic (see 8.) |
 | 10 | DEPLOY_SW_1 | Deployment switch 1 | DSW_1 and DSW_2 are functionally coupled in this revision but may be separated for redundancy in future revisions |
 | 11 | DEPLOY_SW_2 | Deployment switch 2 | See pin 10 |
 | 12 | NC | – | Future use, currently excluded |
 | 13 | NC | – | Future use, currently excluded |
 | 14 | MTQ_x_B | Magnetorquer B | Future use, currently NC |
  
-## On-Board Functions
+## 7. On-Board Functions
 
 - Main battery pack disconnect load switch
 - Local 3V3 LDO for system bootstrapping, with under-voltage protection
-- RBF and deployment switch simulation (pull-down via jumpers), implemented via load switch and LDO
+- RBF and deployment switch simulation (pull-down via jumpers), implemented via load switch and LDO (see 8.)
 - Power routing between inputs (battery, solar or USB-C), charger module, voltage regulator module and bacBus A
 - Power sequencing and measurement via the MCU and peripherals (load switch, ADS1113 ADC, INA219 sensors)
 - Monitoring and control of system-wide signals:
@@ -123,18 +170,18 @@ Each side of the EPS main board (Xm, Xp, Ym, Yp) has a 1x14 pad array (J1201–J
   - A_PAYLOAD_EN
 - Inter-board communication via redundant CAN FD controllers (TCAN334). A_CAN_1 and A_CAN_2 on bacBus A
 - Load switch and LDO temperature measurement (load switch: SNS output, LDO: via TMP1075)
-- MCU reliability enhancement via external watchdog (TPS3813K33) and rechargeable RTC backup battery for timekeeping continuity (6.8x2.1-2.6mm, Seiko MS621T recommended)
+- MCU reliability enhancement via external watchdog (TPS3813K33, see 10.) and rechargeable RTC backup battery for timekeeping continuity (6.8x2.1-2.6mm, Seiko MS621T recommended)
 
-## Inhibit Logic
+## 8. Inhibit Logic
 
 The EPS implements a two-stage inhibit system to prevent the satellite from powering up before deployment. Three inhibit lines are exposed via jumpers for development use.
 
-### Lines
+### 8.1. Lines
 
 - **RBF** (Remove Before Flight): Controls the LDO enable path. When pulled low, the LDO is disabled, 3V3_AUX is not generated, and the system cannot bootstrap. During development, this line can be held low by a physical jumper (JP101) that is removed before launch.
 - **DSW_1 / DSW_2** (Deployment Switches): Control the load switch enable path. When pulled low, the load switch disconnects the battery pack from VBAT. During development, these lines can be held low by physical jumpers (JP102, JP103) that are removed before launch. When the system is integrated in a deployer, these lines are held low by the deployment switches and released after separation. Note: Currently, DSW_1 and DSW_2 merge at the load switch input, so only one header position is needed. This is subject to change in future revisions.
 
-### Pull-Up and Pull-Down Logic
+### 8.2. Pull-Up and Pull-Down Logic
 
 All three inhibit lines are pulled up to battery voltage via redundant 100k resistor pairs:
 
@@ -143,13 +190,13 @@ All three inhibit lines are pulled up to battery voltage via redundant 100k resi
 
 With no jumpers populated, all lines float high and the system powers up normally. During development, all three jumpers are populated to keep the system inhibited. Removing them simulates the flight power-up sequence.
 
-### Power-Up Sequence
+### 8.3. Power-Up Sequence
 
 1. **RBF released** – LDO is armed but not yet powered
 2. **DSW_1 / DSW_2 released** – Load switch connects battery pack to VBAT, LDO is powered
 3. **3V3_AUX available** – MCU boots, firmware takes over power sequencing
 
-## MCU Pinout
+## 9. MCU Pinout
 
 MCU: ST STM32F405RGT7 (LQFP-64)
 
@@ -222,11 +269,11 @@ Some system signal pins change direction depending on the assigned system role (
 | 63 | VSS | GND | – | – | Ground | |
 | 64 | VDD | VDD | – | – | Digital supply | |
 
-## MCU Watchdog Behavior
+## 10. MCU Watchdog Behavior
 
-The external watchdog (TPS3813K33, U802) monitors the MCU and issues a hardware reset if the firmware stops responding.
+The external watchdog (TPS3813K33, U802) monitors the MCU and issues a hardware reset if the firmware stops responding. See 12.7 for jumper configuration.
 
-### Default Configuration: Simple Timeout Mode
+### 10.1. Default Configuration: Simple Timeout Mode
 
 Solder jumper JP802 connects WDR to GND (factory default). WDT is tied to GND, setting a 2.5 s timeout.
 
@@ -236,24 +283,24 @@ WDI is held low by a pull-down when the GPIO (PC13) is not driven. The watchdog 
 
 In timeout mode there is no lower time limit. The firmware should configure the GPIO and begin toggling early in startup, before the 2.5 s window expires.
 
-### Optional: Windowed Mode
+### 10.2. Optional: Windowed Mode
 
 Moving solder jumper JP802 to connect WDR to VDD enables the lower window boundary. With the default timeout (WDT to GND, 2.5 s), the window ratio is 1:124.9 – the firmware must pet WDI between approximately 20 ms and 2.5 s after the previous kick. A pet that arrives too early or too late both trigger a reset.
 
 The lower boundary is disabled for the first pet after reset deasserts, but fully enforced from the second kick onward. If a capacitor is fitted on WDT for a custom timeout, the window ratio changes to 1:64.5.
 
-## I2C Address Table
+## 11. I2C Address Table
 
 All devices are on the local I2C buses (I2C1 and I2C2). No I2C devices are currently addressed via bacBus or side panel connectors.
 
-### I2C Bus 1
+### 11.1. I2C Bus 1
 
 | Device | Designator | Function | Binary | Hex | Dec |
 |---|---|---|---|---|---|
 | ADS1113 | U202 | ADC, battery sensing | 1001000 | 0x48 | 72 |
 | TMP1075 | U302 | LDO temperature sensor | 1001001 | 0x49 | 73 |
 
-### I2C Bus 2
+### 11.2. I2C Bus 2
 
 | Device | Designator | Function | Binary | Hex | Dec |
 |---|---|---|---|---|---|
@@ -261,68 +308,68 @@ All devices are on the local I2C buses (I2C1 and I2C2). No I2C devices are curre
 | INA219 | U601 | Current sensor, regulator 5 V rail | 1000101 | 0x45 | 69 |
 | INA219 | U602 | Current sensor, regulator 3.3 V rail | 1000000 | 0x40 | 64 |
 
-## Configurable Components
+## 12. Configurable Components
 
-### Load Switch (U201, TPS1HB08)
+### 12.1. Load Switch (U201, TPS1HB08)
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
 | R205 | See schematic | Current limit (ILIM) | Sets overcurrent trip point |
 | R206 | See schematic | Sensing range | Sets voltage sensing range for diagnostics |
 
-### ADC (U202, ADS1113)
+### 12.2. ADC (U202, ADS1113)
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
 | ADDR pin | GND (0x48) | I2C address | GND = 0x48, VDD = 0x49, SDA = 0x4A, SCL = 0x4B |
 | R207/R208 | See schematic | Input voltage divider | Sized for up to 4s battery pack as-is |
 
-### LDO Temperature Sensor (U302, TMP1075)
+### 12.3. LDO Temperature Sensor (U302, TMP1075)
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
 | A0 pin | VDD (0x49) | I2C address | GND = 0x48, VDD = 0x49, SDA = 0x4A, SCL = 0x4B |
 
-### UVLO (U303, TPS3842A010)
+### 12.4. UVLO (U303, TPS3842A010)
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
 | R303 | 90k | UVLO threshold, upper resistor | R_top / R_bottom sets threshold. Default: turn-off 7.0 V, turn-on 7.7 V (2s Li-ion, 3.50 V/cell off, 3.85 V/cell on) |
 | R304 | 10k | UVLO threshold, lower resistor | 10% hysteresis with current divider ratio of 0.1 |
 
-### Charger Module INA219 (U401)
+### 12.5. Charger Module INA219 (U401)
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
 | A0/A1 pins | SDA/GND (0x42) | I2C address | See INA219 address selection table in datasheet |
 
-### Regulator Module INA219 (U601, U602)
+### 12.6. Regulator Module INA219 (U601, U602)
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
 | U601 A0/A1 | VS+/VS+ (0x45, dec 69) | I2C address, 5 V rail | See INA219 address selection table in datasheet |
 | U602 A0/A1 | GND/GND (0x40, dec 64) | I2C address, 3.3 V rail | See INA219 address selection table in datasheet |
 
-### Watchdog (U802, TPS3813K33)
+### 12.7. Watchdog (U802, TPS3813K33)
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
-| JP802 | WDR to GND | Watchdog mode | GND = simple timeout, VDD = windowed mode |
+| JP802 | WDR to GND | Watchdog mode | GND = simple timeout, VDD = windowed mode (see 10.) |
 
-### RTC Backup Battery (BT801)
+### 12.8. RTC Backup Battery (BT801)
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
 | R805 | 1k | Charge resistor | 1k for rechargeable (Seiko MS621T), 0R for non-rechargeable, DNP if no battery |
 
-### CAN Bus Termination
+### 12.9. CAN Bus Termination
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
 | JP901 | Open | CAN-1 split termination | Close to enable 2x 59R + 4.7 nF split termination |
 | JP1001 | Open | CAN-2 split termination | Close to enable 2x 59R + 4.7 nF split termination |
 
-### USB-C PD (U1101, AP33771C)
+### 12.10. USB-C PD (U1101, AP33771C)
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
@@ -331,28 +378,27 @@ All devices are on the local I2C buses (I2C1 and I2C2). No I2C devices are curre
 | D1101 | Populated | USB power LED | Can be removed (DNP) for power saving |
 | R1107 | 10k | Power LED current limit | |
 
-### USB Power Mux (U1102, TPS2121)
+### 12.11. USB Power Mux (U1102, TPS2121)
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
 | R1110 | 39k | Output current limit (ILIM) | Sets current limit to approximately 3.2 A. DS rev F, p. 8 |
 | R1111–R1118 | See schematic | PR1/CP2/OV1/OV2 dividers | XCOMP mode. Switchover to PV when USB drops below approximately 7.6 V. OVP set to approximately 14.8 V for both inputs. Use 100k R_top for approximately 21.8 V. DS rev F, p. 25 |
 
-### Battery Bypass (JP401)
+### 12.12. Battery Bypass (JP401)
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
-| JP401 | Open | Battery bypass | Close to connect VBAT directly to VIN (solar or USB-C), allowing operation without a battery pack. Located next to the charger module socket. |
+| JP401 | Open | Battery bypass | Close to connect VBAT directly to VIN (solar or USB-C), allowing operation without a battery pack. Located next to the charger module socket. See 14. for caveats. |
 
-
-### User LED
+### 12.13. User LED
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
 | D801 | Populated | User LED on MCU | Can be removed (DNP) for power saving |
 | R802 | 10k | User LED current limit | |
 
-### Debug and Mechanical
+### 12.14. Debug and Mechanical
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
@@ -360,9 +406,9 @@ All devices are on the local I2C buses (I2C1 and I2C2). No I2C devices are curre
 | J801 | Unpopulated | SWD / JTAG header | Ships with right-angle header included separately. Alternatives: straight header for lower cost and better availability, or left unpopulated for Tag-Connect use only (footprint is Tag-Connect TC2050-IDC-NL compatible). |
 | J803 | Unpopulated | UART debug header | 1x4, 2.54 mm pitch. Can be populated with standard pin header for debug console access. |
 
-## Test Points, Indicators & Buttons
+## 13. Test Points, Indicators & Buttons
 
-### Test Points
+### 13.1. Test Points
 
 | Ref | Net | Function |
 |---|---|---|
@@ -379,16 +425,18 @@ All devices are on the local I2C buses (I2C1 and I2C2). No I2C devices are curre
 | TP112 | A_EPS_OK | EPS OK signal |
 | TP113 | A_PAYLOAD_EN | Payload enable |
 
-### Indicators
+*Note: Each side panel connector pad has a test point integrated in the footprints (J1201-J1204). See 6.*
+
+### 13.2. Indicators
 
 - **D1101**: Power LED on USB-C (active when VBUS present)
 - **D801**: User LED on MCU (PA15, active low)
 
-### Buttons
+### 13.3. Buttons
 
-- **SW801**: Reset button (CK KMS223GP LFG). Horizontal side-actuated SMD part, accessible on the Xp side even with the board integrated in the stack. Can be DNP – see Configurable Components.
+- **SW801**: Reset button (CK KMS223GP LFG). Horizontal side-actuated SMD part, accessible on the Xp side even with the board integrated in the stack. Can be DNP – see 12.14.
 
-### Jumpers
+### 13.4. Jumpers
 
 | Ref | Function | Default |
 |---|---|---|
@@ -414,41 +462,42 @@ All devices are on the local I2C buses (I2C1 and I2C2). No I2C devices are curre
   - **Sourcing**: Not Included  
   - **Assembly**: Not Included-->  
 
-## Known Limitations & Design Decisions
+## 14. Known Limitations & Design Decisions
 
 - **Single charger and regulator module**: Only one position each for charger and voltage regulator modules. No hot-redundancy for power conversion.
+- **Limited side panel connectivity**: Not all side panel lines are routed (see 6.), but THT test points are supplied in the side panel pad footprints for experimentation (J1201-J1204).
 - **No cell balancing**: The modular nature does not accommodate for cell balancing cleanly. In future versions which will be intended for qualification and flight, cell balancing will be implemented.
 - **No component-level redundancy** (except CAN): The load switch, LDO, UVLO, MCU, and USB-C PD controller are all single points of failure. The two CAN FD transceivers (TCAN334) are the only redundant on-board components.
 - **bacBus B is pass-through only**: The Yp side M.2 connector carries power and signals through but is not actively managed by the EPS MCU. No CAN transceiver or sensing on this side.
-- **DSW_1 and DSW_2 merge at load switch**: Currently both deployment switch lines connect to the same load switch enable input. Only one jumper header position is needed. This may change in future revisions.
+- **DSW_1 and DSW_2 merge at load switch**: Currently both deployment switch lines connect to the same load switch enable input. Only one jumper header position is needed. This may change in future revisions. See 8.1.
+- **Only one VPV line**: Solar input is merged into one line (VPV). Four pins are reserved for power input at the charger module, with the idea of having a separate line for each side in the future for per-side MPPT.
 - **No LDO current limiting**: The LDO40LPU33RY (U301) does not have built-in current limiting. The 3V3_AUX rail is protected by the UVLO only.
-- **Side panel I2C unused**: The I2C lines routed to the side panel pogo pin pads are present but not connected to any peripheral in the current design.
-- **PA4 reserved**: PA4 on the MCU is reserved for LDO_MUX_STAT in v3 and is currently unconnected.
-- **INA219 shunt resistors fixed at 2 mOhm**: The current sensing shunt resistors on the charger and regulator modules are not listed as configurable. Changing them would require recalibrating the INA219 full-scale range in firmware.
-- **ESD protection excluded from board space**: The CAN bus ESD diodes (ESD752) are noted in the schematic as "excluded to save board space, using IC's internal TVS." This reduces protection compared to a dedicated TVS on each line.
+- **Side panel I2C unused**: The I2C lines routed to the side panel pogo pin pads are present but not connected to any peripheral in the current design. See 6.
+- **PA4 reserved**: PA4 on the MCU is reserved for LDO_MUX_STAT in v3 and is currently unconnected. See 9.
+- **INA219 shunt resistors fixed at 2 mOhm**: The current sensing shunt resistors on the charger and regulator modules are not routed for easy swapping. Changing them would require recalibrating the INA219 full-scale range in firmware.
 - **USB-C limited to USB 2.0**: No high-speed data lines are routed. The USB-C connector is used for power delivery and basic USB 2.0 communication only.
-- **RTC backup battery**: The Keystone 2998 holder accepts 6.8 mm diameter coin cells (MS621T or equivalent). The charge circuit assumes a rechargeable cell by default – a non-rechargeable cell requires changing R805 to 0R, and omitting the battery requires DNP on R805.
-- **SWD header footprint** is hybrid Tag-Connect / 2x5 pin header compatible, allowing flexible population depending on assembly needs.
-- **Battery bypass jumper (JP401)**: When closed, VBAT is connected directly to VIN, bypassing the charger module and battery pack. The UVLO threshold and load switch behavior may not be appropriate for all input voltages in this configuration. Use with caution.
+- **RTC backup battery**: The Keystone 2998 holder accepts 6.8 mm diameter coin cells (MS621T or equivalent). The charge circuit assumes a rechargeable cell by default – a non-rechargeable cell requires changing R805 to 0R, and omitting the battery requires DNP on R805. See 12.8.
+- **SWD header footprint** is hybrid Tag-Connect / 2x5 pin header compatible, allowing flexible population depending on assembly needs. See 12.14.
+- **Battery bypass jumper (JP401)**: When closed, VBAT is connected directly to VIN, bypassing the charger module and battery pack. The UVLO threshold and load switch behavior may not be appropriate for all input voltages in this configuration. Use with caution. See 12.12.
 - **Not flight-qualified**: This board is designed for development and suborbital test environments.
 
-## Revision History
+## 15. Revision History
 
 | Version | Date | Summary |
 |---|---|---|
-| v2r1 | Unreleased | Complete redesign. Added STM32F405 MCU, USB-C PD, CAN FD, power muxing, load switch current and temp sensing, UVLO, external watchdog, and I2C current and temp sensing for LDO, charger and regulator. Reduced to one charger and one regulator module position for Dev Kit 1 release. Side panel connectors changed to pogo pin pads (14 pins). bacBus pinout v4r1. CERN OHL-S 2.0 license. |
+| v2r1 | Unreleased | Complete redesign. Added STM32F405 MCU, USB-C PD, CAN FD, power muxing, load switch current and temp sensing, UVLO, external watchdog, and I2C current and temp sensing for LDO, charger and regulator. Reduced to one charger and one regulator module position for Dev Kit 1 release. Side panel connectors changed to pogo pin pads (14 pins). bacBus pinout v4r2. CERN OHL-S 2.0 license. |
 | v1r1 minimal | 2025-04-03 | Simplified variant of v1r1. Reduced to two charger and two regulator module positions with no telemetry. Easier to assemble. No MCU. CC BY-SA 4.0 license. |
 | v1r1 | 2024-10-06 | Initial EPS main board. No MCU. Passive power routing with two charger and two regulator module positions. Redundant side panel and bacBus connections. All telemetry routed to bacBus. |
 
-## Notes
+## 16. Notes
 
 Designed for development and suborbital test environments. Not flight-qualified.
 
-## License
+## 17. License
 
 [CERN OHL-S 2.0](../../../LICENSE)
 
-## Contributing
+## 18. Contributing
 
 Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated! To keep things structured, here's how you can contribute:
 
@@ -463,7 +512,7 @@ Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated
 - Share a link in community discussions or open an issue  
 - If relevant, it will be referenced in the docs 🙌  
 
-## Supporting This Project
+## 19. Supporting This Project
 
 If you'd like to support the _Build a CubeSat_ project further, consider these options:  
 - [Patreon](https://www.patreon.com/buildacubesat)  
