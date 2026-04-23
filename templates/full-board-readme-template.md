@@ -12,7 +12,7 @@
 ## Overview
 [High-level description of what the board does and how it fits into the CubeSat system.]
 
-## Functional Diagram
+## Block Diagram
 [Optional: describe the logical structure of the board. Replace with a Mermaid.js block diagram if desired.]
 
 ```mermaid
@@ -88,4 +88,4 @@ I am truly grateful for your insights about how this PCB could be improved.
 If you’d like to support the _Build a CubeSat_ project further, consider these options:  
 - [Patreon](https://www.patreon.com/buildacubesat)  
 - [KoFi](https://ko-fi.com/buildacubesat)  
-- [PayPal](https://tinyurl.com/bac-donate)  
+- [PayPal](https://tinyurl.com/bac-paypal-donation)  
