@@ -56,6 +56,18 @@
 		)
 	)
 	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(fp_poly
+		(pts
+			(xy -1.349999 -20.6) (xy -1.349844 -20.600155) (xy -1.348275 -20.600167)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.Cu")
+		(uuid "c17f90ac-4e94-4868-84cc-95425a1fb029")
+	)
 	(fp_rect
 		(start -3 -20.7)
 		(end -0.7 -19.3)
@@ -989,11 +1001,13 @@
 		)
 	)
 	(pad "1" thru_hole custom
-		(at -2.450142 20.006125)
+		(at -2.45 20.01)
 		(size 1 1)
 		(drill 0.6)
 		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
+		(remove_unused_layers yes)
+		(keep_end_layers yes)
+		(thermal_bridge_angle 90)
 		(options
 			(clearance outline)
 			(anchor circle)
@@ -1001,78 +1015,24 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0 0.5) (xy 0.350298 0.23628) (xy 0.450298 -0.03628) (xy 0.550298 -0.075289) (xy 1.067303 0.593215)
-				)
-				(width 0)
-				(fill yes)
-			)
-			(gr_poly
-				(pts
-					(xy 1.100298 -0.60628) (xy 0 -0.5) (xy 0.350298 -0.23628) (xy 0.450298 -0.01256) (xy 0.5 -0.01256)
-					(xy 1.098729 -0.606268)
+					(xy 1.492488 -0.606108) (xy 1.566223 -0.575566) (xy 1.65785 -0.48394) (xy 1.698573 -0.385628) (xy 1.698573 0.359116)
+					(xy 1.655201 0.463689) (xy 1.557612 0.561098) (xy 1.479122 0.593482) (xy 1.048573 0.592721) (xy 0 0.5)
+					(xy 0.350298 0.23628) (xy 0.350298 -0.23628) (xy 0 -0.5) (xy 1.048573 -0.606113)
 				)
 				(width 0)
 				(fill yes)
 			)
 		)
-		(uuid "6ddb1cc4-ee97-4779-b262-eb13ed08247a")
-	)
-	(pad "1" smd custom
-		(at -1.3 20.07)
-		(size 0.1 0.1)
-		(layers "F.Cu" "F.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(uuid "6d8b145f-ce5f-4cd7-95c5-72d2d9851685")
-	)
-	(pad "1" smd custom
-		(at -1.3 20.07)
-		(size 0.1 0.1)
-		(layers "B.Cu" "B.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(uuid "6f94b98c-7d63-472a-a48d-b64f05ffa746")
+		(uuid "48bddd6b-2d1a-48fe-a2c4-5ac3f7371775")
 	)
 	(pad "2" thru_hole custom
-		(at -0.850142 13.976125)
+		(at -0.85 13.975)
 		(size 1 1)
 		(drill 0.6)
 		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
+		(remove_unused_layers yes)
+		(keep_end_layers yes)
+		(thermal_bridge_angle 90)
 		(options
 			(clearance outline)
 			(anchor circle)
@@ -1080,100 +1040,24 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0 0.5) (xy 0.350298 0.23628) (xy 0.450298 -0.03628) (xy 0.550298 -0.075289) (xy 1.067303 0.593215)
-				)
-				(width 0)
-				(fill yes)
-			)
-			(gr_poly
-				(pts
-					(xy 1.100298 -0.60628) (xy 0 -0.5) (xy 0.350298 -0.23628) (xy 0.450298 -0.01256) (xy 0.5 -0.01256)
-					(xy 1.098729 -0.606268)
+					(xy 1.492488 -0.606108) (xy 1.566223 -0.575566) (xy 1.65785 -0.48394) (xy 1.698573 -0.385628) (xy 1.698573 0.359116)
+					(xy 1.655201 0.463689) (xy 1.557612 0.561098) (xy 1.479122 0.593482) (xy 1.048573 0.592721) (xy 0 0.5)
+					(xy 0.350298 0.23628) (xy 0.350298 -0.23628) (xy 0 -0.5) (xy 1.048573 -0.606113)
 				)
 				(width 0)
 				(fill yes)
 			)
 		)
-		(uuid "359087e3-5ac9-4136-ae8c-4f3568df840a")
-	)
-	(pad "2" smd custom
-		(at 0.3 14.04)
-		(size 0.1 0.1)
-		(layers "F.Cu" "F.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "bea8c5e7-975f-4fea-baf2-c7aabd16ff26")
-	)
-	(pad "2" smd custom
-		(at 0.3 14.04)
-		(size 0.1 0.1)
-		(layers "B.Cu" "B.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "dce9f242-4747-4c70-8103-e5f8bb800bf2")
+		(uuid "f182952d-43b2-4343-8bf8-90944299333d")
 	)
 	(pad "3" thru_hole custom
-		(at -0.848573 11.436113)
+		(at -0.85 11.435)
 		(size 1 1)
 		(drill 0.6)
 		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
+		(remove_unused_layers yes)
+		(keep_end_layers yes)
+		(thermal_bridge_angle 90)
 		(options
 			(clearance outline)
 			(anchor circle)
@@ -1181,100 +1065,24 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0 0.5) (xy 0.350298 0.23628) (xy 0.450298 -0.03628) (xy 0.550298 -0.075289) (xy 1.067303 0.593215)
-				)
-				(width 0)
-				(fill yes)
-			)
-			(gr_poly
-				(pts
-					(xy 1.100298 -0.60628) (xy 0 -0.5) (xy 0.350298 -0.23628) (xy 0.450298 -0.01256) (xy 0.5 -0.01256)
-					(xy 1.098729 -0.606268)
+					(xy 1.492488 -0.606108) (xy 1.566223 -0.575566) (xy 1.65785 -0.48394) (xy 1.698573 -0.385628) (xy 1.698573 0.359116)
+					(xy 1.655201 0.463689) (xy 1.557612 0.561098) (xy 1.479122 0.593482) (xy 1.048573 0.592721) (xy 0 0.5)
+					(xy 0.350298 0.23628) (xy 0.350298 -0.23628) (xy 0 -0.5) (xy 1.048573 -0.606113)
 				)
 				(width 0)
 				(fill yes)
 			)
 		)
-		(uuid "31ba5b73-2d8f-4265-91fc-67249651eb53")
-	)
-	(pad "3" smd custom
-		(at 0.3 11.5)
-		(size 0.1 0.1)
-		(layers "F.Cu" "F.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "0abfbaad-8646-4d3e-a285-1e9d2d25f82b")
-	)
-	(pad "3" smd custom
-		(at 0.3 11.5)
-		(size 0.1 0.1)
-		(layers "B.Cu" "B.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "6abcea18-887e-4666-ad52-741a65092077")
+		(uuid "29b1e86c-a09c-44cd-81da-f556ba9a5628")
 	)
 	(pad "4" thru_hole custom
-		(at -0.848573 8.896113)
+		(at -0.85 8.895)
 		(size 1 1)
 		(drill 0.6)
 		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
+		(remove_unused_layers yes)
+		(keep_end_layers yes)
+		(thermal_bridge_angle 90)
 		(options
 			(clearance outline)
 			(anchor circle)
@@ -1282,100 +1090,24 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0 0.5) (xy 0.350298 0.23628) (xy 0.450298 -0.03628) (xy 0.550298 -0.075289) (xy 1.067303 0.593215)
-				)
-				(width 0)
-				(fill yes)
-			)
-			(gr_poly
-				(pts
-					(xy 1.100298 -0.60628) (xy 0 -0.5) (xy 0.350298 -0.23628) (xy 0.450298 -0.01256) (xy 0.5 -0.01256)
-					(xy 1.098729 -0.606268)
+					(xy 1.492488 -0.606108) (xy 1.566223 -0.575566) (xy 1.65785 -0.48394) (xy 1.698573 -0.385628) (xy 1.698573 0.359116)
+					(xy 1.655201 0.463689) (xy 1.557612 0.561098) (xy 1.479122 0.593482) (xy 1.048573 0.592721) (xy 0 0.5)
+					(xy 0.350298 0.23628) (xy 0.350298 -0.23628) (xy 0 -0.5) (xy 1.048573 -0.606113)
 				)
 				(width 0)
 				(fill yes)
 			)
 		)
-		(uuid "c557ecfb-df9d-4546-ab71-eb3569e13cef")
-	)
-	(pad "4" smd custom
-		(at 0.3 8.96)
-		(size 0.1 0.1)
-		(layers "F.Cu" "F.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "b61db05c-ca64-4944-be46-f450b5f283ae")
-	)
-	(pad "4" smd custom
-		(at 0.3 8.96)
-		(size 0.1 0.1)
-		(layers "B.Cu" "B.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "11a2c90a-bb15-4b75-a39a-62a24f1accc8")
+		(uuid "b67dd1c7-7f2e-45f2-b295-759247d25ee2")
 	)
 	(pad "5" thru_hole custom
-		(at -0.848573 6.356113)
+		(at -0.85 6.355)
 		(size 1 1)
 		(drill 0.6)
 		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
+		(remove_unused_layers yes)
+		(keep_end_layers yes)
+		(thermal_bridge_angle 90)
 		(options
 			(clearance outline)
 			(anchor circle)
@@ -1383,100 +1115,24 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0 0.5) (xy 0.350298 0.23628) (xy 0.450298 -0.03628) (xy 0.550298 -0.075289) (xy 1.067303 0.593215)
-				)
-				(width 0)
-				(fill yes)
-			)
-			(gr_poly
-				(pts
-					(xy 1.100298 -0.60628) (xy 0 -0.5) (xy 0.350298 -0.23628) (xy 0.450298 -0.01256) (xy 0.5 -0.01256)
-					(xy 1.098729 -0.606268)
+					(xy 1.492488 -0.606108) (xy 1.566223 -0.575566) (xy 1.65785 -0.48394) (xy 1.698573 -0.385628) (xy 1.698573 0.359116)
+					(xy 1.655201 0.463689) (xy 1.557612 0.561098) (xy 1.479122 0.593482) (xy 1.048573 0.592721) (xy 0 0.5)
+					(xy 0.350298 0.23628) (xy 0.350298 -0.23628) (xy 0 -0.5) (xy 1.048573 -0.606113)
 				)
 				(width 0)
 				(fill yes)
 			)
 		)
-		(uuid "f0de0cd6-6504-44ad-a5a8-58d964d74b9e")
-	)
-	(pad "5" smd custom
-		(at 0.3 6.42)
-		(size 0.1 0.1)
-		(layers "F.Cu" "F.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "1aee6661-dda3-43ed-a4e2-70f0781889ba")
-	)
-	(pad "5" smd custom
-		(at 0.3 6.42)
-		(size 0.1 0.1)
-		(layers "B.Cu" "B.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "aaf0d32d-0d36-4348-9237-f9222a8a8921")
+		(uuid "1256f31c-8a1e-4b06-b457-2f762250fb58")
 	)
 	(pad "6" thru_hole custom
-		(at -0.848573 3.816113)
+		(at -0.85 3.815)
 		(size 1 1)
 		(drill 0.6)
 		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
+		(remove_unused_layers yes)
+		(keep_end_layers yes)
+		(thermal_bridge_angle 90)
 		(options
 			(clearance outline)
 			(anchor circle)
@@ -1484,100 +1140,24 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0 0.5) (xy 0.350298 0.23628) (xy 0.450298 -0.03628) (xy 0.550298 -0.075289) (xy 1.067303 0.593215)
-				)
-				(width 0)
-				(fill yes)
-			)
-			(gr_poly
-				(pts
-					(xy 1.100298 -0.60628) (xy 0 -0.5) (xy 0.350298 -0.23628) (xy 0.450298 -0.01256) (xy 0.5 -0.01256)
-					(xy 1.098729 -0.606268)
+					(xy 1.492488 -0.606108) (xy 1.566223 -0.575566) (xy 1.65785 -0.48394) (xy 1.698573 -0.385628) (xy 1.698573 0.359116)
+					(xy 1.655201 0.463689) (xy 1.557612 0.561098) (xy 1.479122 0.593482) (xy 1.048573 0.592721) (xy 0 0.5)
+					(xy 0.350298 0.23628) (xy 0.350298 -0.23628) (xy 0 -0.5) (xy 1.048573 -0.606113)
 				)
 				(width 0)
 				(fill yes)
 			)
 		)
-		(uuid "27c3b3e6-c631-4e27-8cfe-a3990defc59d")
-	)
-	(pad "6" smd custom
-		(at 0.3 3.88)
-		(size 0.1 0.1)
-		(layers "F.Cu" "F.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "994c0b0c-afcb-4382-8326-311022e66394")
-	)
-	(pad "6" smd custom
-		(at 0.3 3.88)
-		(size 0.1 0.1)
-		(layers "B.Cu" "B.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "0586f369-bed8-4fa1-8a0d-ddce3f180cab")
+		(uuid "d84988b3-f343-4fbc-a0bd-36452e3d0e86")
 	)
 	(pad "7" thru_hole custom
-		(at -0.848573 1.276113)
+		(at -0.85 1.275)
 		(size 1 1)
 		(drill 0.6)
 		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
+		(remove_unused_layers yes)
+		(keep_end_layers yes)
+		(thermal_bridge_angle 90)
 		(options
 			(clearance outline)
 			(anchor circle)
@@ -1585,100 +1165,24 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0 0.5) (xy 0.350298 0.23628) (xy 0.450298 -0.03628) (xy 0.550298 -0.075289) (xy 1.067303 0.593215)
-				)
-				(width 0)
-				(fill yes)
-			)
-			(gr_poly
-				(pts
-					(xy 1.100298 -0.60628) (xy 0 -0.5) (xy 0.350298 -0.23628) (xy 0.450298 -0.01256) (xy 0.5 -0.01256)
-					(xy 1.098729 -0.606268)
+					(xy 1.492488 -0.606108) (xy 1.566223 -0.575566) (xy 1.65785 -0.48394) (xy 1.698573 -0.385628) (xy 1.698573 0.359116)
+					(xy 1.655201 0.463689) (xy 1.557612 0.561098) (xy 1.479122 0.593482) (xy 1.048573 0.592721) (xy 0 0.5)
+					(xy 0.350298 0.23628) (xy 0.350298 -0.23628) (xy 0 -0.5) (xy 1.048573 -0.606113)
 				)
 				(width 0)
 				(fill yes)
 			)
 		)
-		(uuid "5bfee9a4-733d-4266-a2cd-fdd11b842e27")
-	)
-	(pad "7" smd custom
-		(at 0.3 1.34)
-		(size 0.1 0.1)
-		(layers "F.Cu" "F.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "cea40210-941d-4f5f-8bfb-08ce83dd83b2")
-	)
-	(pad "7" smd custom
-		(at 0.3 1.34)
-		(size 0.1 0.1)
-		(layers "B.Cu" "B.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "fa249298-5acd-499b-8ca1-0fcbaae0df0e")
+		(uuid "8821a8ff-c817-41e3-a9d0-d90a9d30f847")
 	)
 	(pad "8" thru_hole custom
-		(at -0.848573 -1.263887)
+		(at -0.85 -1.265)
 		(size 1 1)
 		(drill 0.6)
 		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
+		(remove_unused_layers yes)
+		(keep_end_layers yes)
+		(thermal_bridge_angle 90)
 		(options
 			(clearance outline)
 			(anchor circle)
@@ -1686,100 +1190,24 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0 0.5) (xy 0.350298 0.23628) (xy 0.450298 -0.03628) (xy 0.550298 -0.075289) (xy 1.067303 0.593215)
-				)
-				(width 0)
-				(fill yes)
-			)
-			(gr_poly
-				(pts
-					(xy 1.100298 -0.60628) (xy 0 -0.5) (xy 0.350298 -0.23628) (xy 0.450298 -0.01256) (xy 0.5 -0.01256)
-					(xy 1.098729 -0.606268)
+					(xy 1.492488 -0.606108) (xy 1.566223 -0.575566) (xy 1.65785 -0.48394) (xy 1.698573 -0.385628) (xy 1.698573 0.359116)
+					(xy 1.655201 0.463689) (xy 1.557612 0.561098) (xy 1.479122 0.593482) (xy 1.048573 0.592721) (xy 0 0.5)
+					(xy 0.350298 0.23628) (xy 0.350298 -0.23628) (xy 0 -0.5) (xy 1.048573 -0.606113)
 				)
 				(width 0)
 				(fill yes)
 			)
 		)
-		(uuid "f6d545bd-64ce-438f-a5a0-5ed97e92dfe0")
-	)
-	(pad "8" smd custom
-		(at 0.3 -1.2)
-		(size 0.1 0.1)
-		(layers "F.Cu" "F.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "45195d07-1de3-4333-9a5e-c3b7e685f6a5")
-	)
-	(pad "8" smd custom
-		(at 0.3 -1.2)
-		(size 0.1 0.1)
-		(layers "B.Cu" "B.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "b4260a07-4ae4-4b5f-998d-ea404946799f")
+		(uuid "b3f54cb3-0430-498e-b0c8-137932782475")
 	)
 	(pad "9" thru_hole custom
-		(at -0.848573 -3.803887)
+		(at -0.85 -3.805)
 		(size 1 1)
 		(drill 0.6)
 		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
+		(remove_unused_layers yes)
+		(keep_end_layers yes)
+		(thermal_bridge_angle 90)
 		(options
 			(clearance outline)
 			(anchor circle)
@@ -1787,100 +1215,24 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0 0.5) (xy 0.350298 0.23628) (xy 0.450298 -0.03628) (xy 0.550298 -0.075289) (xy 1.067303 0.593215)
-				)
-				(width 0)
-				(fill yes)
-			)
-			(gr_poly
-				(pts
-					(xy 1.100298 -0.60628) (xy 0 -0.5) (xy 0.350298 -0.23628) (xy 0.450298 -0.01256) (xy 0.5 -0.01256)
-					(xy 1.098729 -0.606268)
+					(xy 1.492488 -0.606108) (xy 1.566223 -0.575566) (xy 1.65785 -0.48394) (xy 1.698573 -0.385628) (xy 1.698573 0.359116)
+					(xy 1.655201 0.463689) (xy 1.557612 0.561098) (xy 1.479122 0.593482) (xy 1.048573 0.592721) (xy 0 0.5)
+					(xy 0.350298 0.23628) (xy 0.350298 -0.23628) (xy 0 -0.5) (xy 1.048573 -0.606113)
 				)
 				(width 0)
 				(fill yes)
 			)
 		)
-		(uuid "b434b171-ffcb-41eb-b2ee-daeac75cf9f1")
-	)
-	(pad "9" smd custom
-		(at 0.3 -3.74)
-		(size 0.1 0.1)
-		(layers "F.Cu" "F.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "95fc9b59-b343-4991-ac20-6fa95fa47897")
-	)
-	(pad "9" smd custom
-		(at 0.3 -3.74)
-		(size 0.1 0.1)
-		(layers "B.Cu" "B.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "93da84a7-58d4-4220-80d3-42c98ebbb9e2")
+		(uuid "7ac05d13-8869-4d71-9d29-af46118e8a4f")
 	)
 	(pad "10" thru_hole custom
-		(at -0.848573 -6.343887)
+		(at -0.85 -6.345)
 		(size 1 1)
 		(drill 0.6)
 		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
+		(remove_unused_layers yes)
+		(keep_end_layers yes)
+		(thermal_bridge_angle 90)
 		(options
 			(clearance outline)
 			(anchor circle)
@@ -1888,100 +1240,24 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0 0.5) (xy 0.350298 0.23628) (xy 0.450298 -0.03628) (xy 0.550298 -0.075289) (xy 1.067303 0.593215)
-				)
-				(width 0)
-				(fill yes)
-			)
-			(gr_poly
-				(pts
-					(xy 1.100298 -0.60628) (xy 0 -0.5) (xy 0.350298 -0.23628) (xy 0.450298 -0.01256) (xy 0.5 -0.01256)
-					(xy 1.098729 -0.606268)
+					(xy 1.492488 -0.606108) (xy 1.566223 -0.575566) (xy 1.65785 -0.48394) (xy 1.698573 -0.385628) (xy 1.698573 0.359116)
+					(xy 1.655201 0.463689) (xy 1.557612 0.561098) (xy 1.479122 0.593482) (xy 1.048573 0.592721) (xy 0 0.5)
+					(xy 0.350298 0.23628) (xy 0.350298 -0.23628) (xy 0 -0.5) (xy 1.048573 -0.606113)
 				)
 				(width 0)
 				(fill yes)
 			)
 		)
-		(uuid "298a3f08-de81-49e0-ad93-0a1253c59ebc")
-	)
-	(pad "10" smd custom
-		(at 0.3 -6.28)
-		(size 0.1 0.1)
-		(layers "F.Cu" "F.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "cc265c1e-2082-4ee1-b47e-b3af678fed06")
-	)
-	(pad "10" smd custom
-		(at 0.3 -6.28)
-		(size 0.1 0.1)
-		(layers "B.Cu" "B.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "47daa5c8-4493-4f53-a91f-fbb482954671")
+		(uuid "14a232e0-74f3-487c-b8c3-3e5ed21b83d6")
 	)
 	(pad "11" thru_hole custom
-		(at -0.850298 -8.88372)
+		(at -0.85 -8.885)
 		(size 1 1)
 		(drill 0.6)
 		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
+		(remove_unused_layers yes)
+		(keep_end_layers yes)
+		(thermal_bridge_angle 90)
 		(options
 			(clearance outline)
 			(anchor circle)
@@ -1989,100 +1265,24 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0 0.5) (xy 0.350298 0.23628) (xy 0.450298 -0.03628) (xy 0.550298 -0.075289) (xy 1.067303 0.593215)
-				)
-				(width 0)
-				(fill yes)
-			)
-			(gr_poly
-				(pts
-					(xy 1.100298 -0.60628) (xy 0 -0.5) (xy 0.350298 -0.23628) (xy 0.450298 -0.01256) (xy 0.5 -0.01256)
-					(xy 1.098729 -0.606268)
+					(xy 1.492488 -0.606108) (xy 1.566223 -0.575566) (xy 1.65785 -0.48394) (xy 1.698573 -0.385628) (xy 1.698573 0.359116)
+					(xy 1.655201 0.463689) (xy 1.557612 0.561098) (xy 1.479122 0.593482) (xy 1.048573 0.592721) (xy 0 0.5)
+					(xy 0.350298 0.23628) (xy 0.350298 -0.23628) (xy 0 -0.5) (xy 1.048573 -0.606113)
 				)
 				(width 0)
 				(fill yes)
 			)
 		)
-		(uuid "e7c376c8-7aeb-4018-9b03-04da29fe48d8")
-	)
-	(pad "11" smd custom
-		(at 0.3 -8.82)
-		(size 0.1 0.1)
-		(layers "F.Cu" "F.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "7f9b0765-2ec7-42c1-805a-3ff075fc6b8c")
-	)
-	(pad "11" smd custom
-		(at 0.3 -8.82)
-		(size 0.1 0.1)
-		(layers "B.Cu" "B.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "b3276144-8b73-431d-bcb0-d63284a72758")
+		(uuid "5008ce12-0697-4f01-b7b6-569dfb9b97f6")
 	)
 	(pad "14" thru_hole custom
-		(at -2.448573 -19.993887)
+		(at -2.455 -19.995)
 		(size 1 1)
 		(drill 0.6)
 		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
+		(remove_unused_layers yes)
+		(keep_end_layers yes)
+		(thermal_bridge_angle 90)
 		(options
 			(clearance outline)
 			(anchor circle)
@@ -2090,93 +1290,15 @@
 		(primitives
 			(gr_poly
 				(pts
-					(xy 0 0.5) (xy 0.350298 0.23628) (xy 0.450298 -0.03628) (xy 0.550298 -0.075289) (xy 1.067303 0.593215)
-				)
-				(width 0)
-				(fill yes)
-			)
-			(gr_poly
-				(pts
-					(xy 1.100298 -0.60628) (xy 0 -0.5) (xy 0.350298 -0.23628) (xy 0.450298 -0.01256) (xy 0.5 -0.01256)
-					(xy 1.098729 -0.606268)
+					(xy 1.492488 -0.606108) (xy 1.566223 -0.575566) (xy 1.65785 -0.48394) (xy 1.698573 -0.385628) (xy 1.698573 0.359116)
+					(xy 1.655201 0.463689) (xy 1.557612 0.561098) (xy 1.479122 0.593482) (xy 1.048573 0.592721) (xy 0 0.5)
+					(xy 0.350298 0.23628) (xy 0.350298 -0.23628) (xy 0 -0.5) (xy 1.048573 -0.606113)
 				)
 				(width 0)
 				(fill yes)
 			)
 		)
-		(uuid "dab08f8e-2e5f-4dc1-a517-572cc0fe87e7")
-	)
-	(pad "14" smd custom
-		(at -1.3 -19.93)
-		(size 0.5 0.5)
-		(layers "F.Cu" "F.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "751d2888-c4a5-44a8-8e75-f7072394651c")
-	)
-	(pad "14" smd custom
-		(at -1.3 -19.93)
-		(size 0.5 0.5)
-		(layers "B.Cu" "B.Mask")
-		(zone_connect 2)
-		(options
-			(clearance outline)
-			(anchor circle)
-		)
-		(primitives
-			(gr_poly
-				(pts
-					(xy 0.45 -0.57) (xy 0.45 0.43)
-					(arc
-						(start -0.05 0.43)
-						(mid -0.55 -0.07)
-						(end -0.05 -0.57)
-					)
-				)
-				(width 0.2)
-				(fill yes)
-			)
-		)
-		(teardrops
-			(best_length_ratio 0.5)
-			(max_length 1)
-			(best_width_ratio 1)
-			(max_width 2)
-			(curved_edges no)
-			(filter_ratio 0.9)
-			(enabled yes)
-			(allow_two_segments yes)
-			(prefer_zone_connections yes)
-		)
-		(uuid "609081b3-2911-4070-88a5-bf5644346feb")
+		(uuid "4e63abb9-127d-42d4-829d-7dc30b37b6a4")
 	)
 	(embedded_fonts no)
 )
