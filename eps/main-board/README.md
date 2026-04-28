@@ -1,16 +1,16 @@
 # EPS Main Board
 
-**Subsystem**: EPS  
+**Subsystem**: EPS
 **Status**: In Development. Layout done, community review in progress.
 
-**Development Files**:  
-- **Version**: v2r1.1  
+**Development Files**:
+- **Version**: v2r1.1
 - **KiCad 9**: [`kicad9/`](kicad9/)
 - **STM32CubeMX**: [`stm32cubemx/`](stm32cubemx/)
 
-<!--**Latest Release**:  
-- **Version**: v2r1  
-- **Date**: UNRELEASED  
+<!--**Latest Release**:
+- **Version**: v2r1
+- **Date**: UNRELEASED
 - **KiCad**: v10-->
 
 ## Table of Contents
@@ -95,15 +95,22 @@ flowchart TB
 
 ## 3. Specifications
 
-- **Dimensions**: 91.5mm × 91.5mm  
-- **Layer Count**: 4  
-- **Copper Weight**: TBD  
-- **Stackup**: TBD  
-- **Impedance Targets**: TBD  
-- **Panelization**: No  
-- **Mounting**: Top of EPS bay with standoffs and M3x30 bolts and nuts  
-- **Stacking**: bacBus connection on Ym using bacBus pinout v4r2  
-- **KiCad**: Schematic created in KiCad 9.0.8. Layout will be migrated to KiCad 10 before release.  
+- **Dimensions**: 91.5mm × 91.5mm
+- **Thickness**: 1.6mm
+- **Layer Count**: 4
+- **Copper Weight**: 1oz outer, 1oz inner, 70% residual
+- **Stackup**: [PCBWay standard 4L](../../resources/pcbway-stackups/PCBWay-4L-O1oz-I1oz-stackup.pdf).
+    1. F.Cu-SIG
+    2. In1.Cu-GND
+    3. In2.Cu-PWR
+    4. B.Cu-MIX
+- **Impedance Targets**: Not controlled.
+    - USB 2.0 FS differential pair: 0.25 mm trace / 0.2 mm gap
+    - CAN differential pairs: 0.14 mm trace / 0.14 mm gap.
+- **Panelization**: No
+- **Mounting**: Top of EPS bay with standoffs and M3x30 bolts and nuts
+- **Stacking**: bacBus connection on Ym using bacBus pinout v4r2
+- **KiCad**: Schematic created in KiCad 9.0.8. Layout will be migrated to KiCad 10 before release.
 
 ## 4. Key Components
 
@@ -127,7 +134,7 @@ flowchart TB
 ## 5. Connectors and Interfaces
 
 - **bacBus A (Ym)**: 2x Amphenol MDT350M01001VT (M.2 connector), [bacBus pinout v4r2](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/bacbus). BacBus B (Yp) is a pass-through only. Minimal bacBus interconnect length to Zm side is 32.5mm, which limits component height on the first board below the EPS to ~5mm. 37.5mm is recommended if ~10mm max. component height is needed.
-- **Battery Pack**: 4x 2 Mill-Max 0630-0-15-15-30-27-10-0 press-fit receptacles for battery contact PCBs  
+- **Battery Pack**: 4x 2 Mill-Max 0630-0-15-15-30-27-10-0 press-fit receptacles for battery contact PCBs
 - **USB-C**: USB 2.0 receptacle with PD 3.1 sink controller (AP33771C). 12 V, 2.5 A default, adjustable (see 12.10).
 - **SWD / JTAG (J801)**: ARM Cortex debug connector, 2x5 pin, 1.27 mm pitch. Hybrid footprint also compatible with Tag-Connect (unlegged, TC2050-IDC-NL). Ships unpopulated in Dev Kit v1; a right-angle header is included in the box for user-soldered in-stack access. Straight headers work too, or the footprint can be used directly with Tag-Connect. See 12.14 for population options.
 - **UART Debug (J803)**: 1x4 pin header footprint, 2.54 mm pitch, unpopulated. Pin 1: +3V3, Pin 2: GND, Pin 3: UART_RX, Pin 4: UART_TX. UART4 on PC10 (TX) / PC11 (RX). Intended as a secondary debug console alongside USB CDC.
@@ -457,18 +464,18 @@ Test points are arranged in a 2.54mm grid from the center (KiCad parlance: grid 
 | JP1001 | CAN-2 split termination | Open (no termination) |
 
 <!--## Files
-- **Design files**: Located in the `kicad9/` folder  
-- **Schematics**: [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-minimal-v1r1/bac-eps-main-board-minimal-v1r1-schematic.pdf)  
-- **3D Render**:  
+- **Design files**: Located in the `kicad9/` folder
+- **Schematics**: [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-minimal-v1r1/bac-eps-main-board-minimal-v1r1-schematic.pdf)
+- **3D Render**:
   ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-minimal-v1r1/bac-eps-main-board-minimal-v1r1.webp)
 
 ## Manufacturing
-- **Release**: [eps-main-board-minimal-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-main-board-minimal-v1r1)  
-- **BOM**: Included  
-- **Instruction**:  
-  - **Ordering**: Included (PCBWay)  
-  - **Sourcing**: Not Included  
-  - **Assembly**: Not Included-->  
+- **Release**: [eps-main-board-minimal-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-main-board-minimal-v1r1)
+- **BOM**: Included
+- **Instruction**:
+  - **Ordering**: Included (PCBWay)
+  - **Sourcing**: Not Included
+  - **Assembly**: Not Included-->
 
 ## 13. Known Limitations & Design Decisions
 
@@ -483,7 +490,7 @@ Test points are arranged in a 2.54mm grid from the center (KiCad parlance: grid 
 - **Side panel I2C unused**: The I2C lines routed to the side panel pogo pin pads are present but not connected to any peripheral in the current design. See 6.
 - **PA4 reserved**: PA4 on the MCU is reserved for LDO_MUX_STAT in v3 and is currently unconnected. See 9.
 - **INA219 shunt resistors fixed at 2 mOhm**: The current sensing shunt resistors on the charger and regulator modules are not routed for easy swapping. Changing them would require recalibrating the INA219 full-scale range in firmware.
-- **USB-C limited to USB 2.0**: No high-speed data lines are routed. The USB-C connector is used for power delivery and basic USB 2.0 communication only.
+- **USB-C limited to USB 2.0 FS**: No high-speed data lines are routed. The USB-C connector is used for power delivery and basic USB 2.0 FS communication only.
 - **RTC backup battery**: The Keystone 2998 holder accepts 6.8 mm diameter coin cells (MS621T or equivalent). The charge circuit assumes a rechargeable cell by default – a non-rechargeable cell requires changing R805 to 0R, and omitting the battery requires DNP on R805. See 12.8.
 - **SWD header footprint** is hybrid Tag-Connect / 2x5 pin header compatible, allowing flexible population depending on assembly needs. See 12.14.
 - **Battery bypass jumper (JP401)**: When closed, VBAT is connected directly to VIN, bypassing the charger module and battery pack. The UVLO threshold and load switch behavior may not be appropriate for all input voltages in this configuration. Use with caution. See 12.12.
@@ -509,20 +516,20 @@ Designed for development and suborbital test environments. Not flight-qualified.
 
 Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated! To keep things structured, here's how you can contribute:
 
-### Fixes & Improvements to Existing Designs  
-1. Create a **new feature branch** (`git checkout -b feature/your-feature-name`)  
-2. **Commit** your changes (`git commit -m 'Brief description of change'`)  
-3. **Push** to the branch (`git push origin feature/your-feature-name`)  
-4. Submit a **Pull Request (PR)** with a clear description of the changes  
+### Fixes & Improvements to Existing Designs
+1. Create a **new feature branch** (`git checkout -b feature/your-feature-name`)
+2. **Commit** your changes (`git commit -m 'Brief description of change'`)
+3. **Push** to the branch (`git push origin feature/your-feature-name`)
+4. Submit a **Pull Request (PR)** with a clear description of the changes
 
-### New Designs & Community Contributions  
-- Create your own repository  
-- Share a link in community discussions or open an issue  
-- If relevant, it will be referenced in the docs 🙌  
+### New Designs & Community Contributions
+- Create your own repository
+- Share a link in community discussions or open an issue
+- If relevant, it will be referenced in the docs 🙌
 
 ## 18. Supporting This Project
 
-If you'd like to support the _Build a CubeSat_ project further, consider these options:  
-- [Patreon](https://www.patreon.com/buildacubesat)  
-- [KoFi](https://ko-fi.com/buildacubesat)  
+If you'd like to support the _Build a CubeSat_ project further, consider these options:
+- [Patreon](https://www.patreon.com/buildacubesat)
+- [KoFi](https://ko-fi.com/buildacubesat)
 - [PayPal](https://tinyurl.com/bac-paypal-donation)
