@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "bac EPS Main Board v2")
-		(date "2026-04-27")
-		(rev "1")
+		(date "2026-04-28")
+		(rev "1.2")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
 		(comment 2 "CERN-OHL-S 2.0")
@@ -4904,7 +4904,7 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" "Thin Film Technology Corp."
+		(property "Manufacturer" "Thin Film Technology"
 			(at 185.674 75.438 0)
 			(effects
 				(font
@@ -5007,6 +5007,15 @@
 			)
 		)
 		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 147.32 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
 			(at 147.32 144.78 0)
 			(effects
 				(font
@@ -5408,7 +5417,7 @@
 		(at 123.19 104.14 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "cc0081ec-5603-4520-9421-c814335bc6c4")
@@ -5420,7 +5429,7 @@
 				)
 			)
 		)
-		(property "Value" "~"
+		(property "Value" "bac EPS Module"
 			(at 143.51 92.1065 0)
 			(effects
 				(font
@@ -5447,7 +5456,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Pad array on the EPS main board to which 25x25mm modules can be soldered."
+		(property "Description" "Pad array on the EPS main board to which 25x25mm modules can be soldered. Accepts 4x 1x08 2.54mm pin receptacles."
 			(at 123.952 131.064 0)
 			(effects
 				(font
@@ -5510,7 +5519,7 @@
 				(hide yes)
 			)
 		)
-		(property "BOM" ""
+		(property "BOM" "False"
 			(at 123.19 136.398 0)
 			(effects
 				(font
@@ -5521,6 +5530,24 @@
 		)
 		(property "DNP" ""
 			(at 123.444 138.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 123.19 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer PN" "61300811821"
+			(at 123.19 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)

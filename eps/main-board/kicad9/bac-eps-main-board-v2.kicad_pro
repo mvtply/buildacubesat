@@ -194,10 +194,6 @@
           "Intentional modification"
         ],
         [
-          "lib_footprint_mismatch|120810001|66369999|499ba0fe-d6e3-40c1-8018-ca7fb866cf86|00000000-0000-0000-0000-000000000000",
-          "Intentional modification"
-        ],
-        [
           "lib_footprint_mismatch|130000000|136950000|b888e1e2-83f6-47fb-8f34-ff9781d1f232|00000000-0000-0000-0000-000000000000",
           "Intentional modification"
         ],
@@ -256,6 +252,10 @@
         [
           "lib_footprint_mismatch|190250000|105072500|4645084e-5960-4e69-804b-6c2bc5cc9c28|00000000-0000-0000-0000-000000000000",
           "Intentional modification"
+        ],
+        [
+          "missing_courtyard|171500000|72800000|b5ea7edd-a71a-4e74-8f66-e7c87aac5e81|00000000-0000-0000-0000-000000000000",
+          "It's just a logo"
         ],
         [
           "npth_inside_courtyard|140000000|138000000|987eb757-02ca-48cf-9679-08ccb06cb113|5d4e3f26-1d61-419c-85d0-5d3317db3c3b",
@@ -1086,7 +1086,7 @@
       "idf": "",
       "netlist": "",
       "plot": "./gerber/",
-      "pos_files": "",
+      "pos_files": "./centroid",
       "specctra_dsn": "",
       "step": "",
       "svg": "",
@@ -1112,7 +1112,7 @@
       "exclude_dnp": false,
       "fields_ordered": [
         {
-          "group_by": true,
+          "group_by": false,
           "label": "Reference",
           "name": "Reference",
           "show": true
@@ -1121,7 +1121,7 @@
           "group_by": false,
           "label": "Qty",
           "name": "${QUANTITY}",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
@@ -1136,7 +1136,7 @@
           "show": true
         },
         {
-          "group_by": false,
+          "group_by": true,
           "label": "DNP",
           "name": "${DNP}",
           "show": true
@@ -1157,7 +1157,7 @@
           "group_by": false,
           "label": "Package",
           "name": "Package",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
@@ -1175,16 +1175,10 @@
           "group_by": false,
           "label": "C Class",
           "name": "C Class",
-          "show": false
+          "show": true
         },
         {
-          "group_by": false,
-          "label": "C D Rated Voltage",
-          "name": "C D Rated Voltage",
-          "show": false
-        },
-        {
-          "group_by": false,
+          "group_by": true,
           "label": "DNP",
           "name": "DNP",
           "show": true
@@ -1193,13 +1187,13 @@
           "group_by": false,
           "label": "Manufacturer",
           "name": "Manufacturer",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
           "label": "Manufacturer PN",
           "name": "Manufacturer PN",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
@@ -1217,7 +1211,7 @@
           "group_by": false,
           "label": "R Rated Power",
           "name": "R Rated Power",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
@@ -1235,7 +1229,7 @@
           "group_by": false,
           "label": "Tolerance",
           "name": "Tolerance",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
@@ -1247,25 +1241,19 @@
           "group_by": false,
           "label": "#",
           "name": "${ITEM_NUMBER}",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Height",
+          "name": "Height",
           "show": false
         },
         {
           "group_by": false,
-          "label": "Sim.Device",
-          "name": "Sim.Device",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Sim.Type",
-          "name": "Sim.Type",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Sim.Pins",
-          "name": "Sim.Pins",
-          "show": false
+          "label": "C D Rated Voltage",
+          "name": "C D Rated Voltage",
+          "show": true
         }
       ],
       "filter_string": "",
@@ -1273,7 +1261,7 @@
       "include_excluded_from_bom": true,
       "name": "",
       "sort_asc": true,
-      "sort_field": "Reference"
+      "sort_field": "DNP"
     },
     "connection_grid_size": 50.0,
     "drawing": {

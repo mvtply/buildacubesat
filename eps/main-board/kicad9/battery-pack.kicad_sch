@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "bac EPS Main Board v2")
-		(date "2026-04-27")
-		(rev "1")
+		(date "2026-04-28")
+		(rev "1.2")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
 		(comment 2 "CERN-OHL-S 2.0")
@@ -4213,7 +4213,7 @@
 		(at 31.75 68.58 270)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "089ce4c1-98e0-4736-9b8e-880c60ce783f")
@@ -4326,6 +4326,15 @@
 			)
 		)
 		(property "C D Rated Voltage" ""
+			(at 31.75 68.58 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
 			(at 31.75 68.58 90)
 			(effects
 				(font
@@ -4609,7 +4618,7 @@
 				(justify right)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 232.41 71.12 0)
 			(effects
 				(font
@@ -4704,15 +4713,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "C/D Rated Voltage" ""
-			(at 228.6 67.056 0)
-			(effects
-				(font
-					(size 0.635 0.635)
 				)
 				(hide yes)
 			)
@@ -4927,7 +4927,7 @@
 				(justify right)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 226.314 94.742 0)
 			(effects
 				(font
@@ -5026,15 +5026,6 @@
 				(hide yes)
 			)
 		)
-		(property "C/D Rated Voltage" ""
-			(at 228.6 87.376 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
 		(pin "2"
 			(uuid "157a64bb-d51b-4e31-be98-ddad2dafd361")
 		)
@@ -5114,7 +5105,7 @@
 				(justify right)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 198.12 133.35 0)
 			(effects
 				(font
@@ -5209,15 +5200,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "C/D Rated Voltage" ""
-			(at 194.31 119.126 0)
-			(effects
-				(font
-					(size 0.635 0.635)
 				)
 				(hide yes)
 			)
@@ -5608,7 +5590,7 @@
 				(justify right)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 219.71 74.93 90)
 			(effects
 				(font
@@ -5703,15 +5685,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "C/D Rated Voltage" ""
-			(at 210.566 72.39 0)
-			(effects
-				(font
-					(size 0.635 0.635)
 				)
 				(hide yes)
 			)
@@ -6298,7 +6271,7 @@
 				(justify right)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 135.89 90.17 0)
 			(effects
 				(font
@@ -6393,15 +6366,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "C/D Rated Voltage" ""
-			(at 132.08 75.946 0)
-			(effects
-				(font
-					(size 0.635 0.635)
 				)
 				(hide yes)
 			)
@@ -6577,7 +6541,7 @@
 				(hide yes)
 			)
 		)
-		(property "BOM" "Exclude"
+		(property "BOM" "False"
 			(at 78.74 93.98 0)
 			(effects
 				(font
@@ -6605,33 +6569,6 @@
 			)
 		)
 		(property "Package" "18650"
-			(at 78.74 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" "V"
-			(at 78.74 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Type" "DC"
-			(at 78.74 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" "1=+ 2=-"
 			(at 78.74 93.98 0)
 			(effects
 				(font
@@ -6916,6 +6853,156 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:Conn_01x02_Pin")
+		(at 31.75 111.76 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "78186c92-96f2-4532-964f-6f0ab771aee6")
+		(property "Reference" "J203"
+			(at 33.02 112.395 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Conn_01x02_Pin"
+			(at 33.02 114.935 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "bac KiCad Library Footprints v1:bac-EPS-v2-Battery-Contact-Receptacle"
+			(at 31.75 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7161/54_Mill%20Max%20catalog.pdf"
+			(at 31.75 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Pin Receptacle Connector 0.015\" ~ 0.025\" (0.38mm ~ 0.64mm) No Tail Press-Fit"
+			(at 31.75 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Rating" ""
+			(at 31.75 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C Class" "‎"
+			(at 31.75 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "R Rated Power" "‎"
+			(at 31.75 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Rating Notes" "‎"
+			(at 31.75 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Tolerance" "‎"
+			(at 31.75 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Mill-Max Manufacturing Corp."
+			(at 31.75 111.76 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer PN" "0630-0-15-15-30-27-10-0"
+			(at 31.75 111.76 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C D Rated Voltage" ""
+			(at 31.75 111.76 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
+			(at 31.75 111.76 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "f86795a2-0ba8-48ad-a70b-fd4d207eb231")
+		)
+		(pin "1"
+			(uuid "63af627f-3888-435b-8760-30fee4deb8b9")
+		)
+		(instances
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/293bbc9d-a517-48bd-82ad-7f7b77e4c9ff"
+					(reference "J203")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:Battery_Cell")
 		(at 59.69 93.98 0)
 		(unit 1)
@@ -7005,7 +7092,7 @@
 				(hide yes)
 			)
 		)
-		(property "BOM" "Exclude"
+		(property "BOM" "False"
 			(at 59.69 93.98 0)
 			(effects
 				(font
@@ -7033,33 +7120,6 @@
 			)
 		)
 		(property "Package" "18650"
-			(at 59.69 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" "V"
-			(at 59.69 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Type" "DC"
-			(at 59.69 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" "1=+ 2=-"
 			(at 59.69 93.98 0)
 			(effects
 				(font
@@ -7274,7 +7334,7 @@
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "80af55ba-a875-4920-8f40-93f6c7e97c49")
@@ -7387,6 +7447,15 @@
 			)
 		)
 		(property "C D Rated Voltage" ""
+			(at 31.75 85.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
 			(at 31.75 85.09 90)
 			(effects
 				(font
@@ -7757,7 +7826,7 @@
 				(justify right)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 219.71 82.55 90)
 			(effects
 				(font
@@ -7852,15 +7921,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "C/D Rated Voltage" ""
-			(at 210.566 80.01 0)
-			(effects
-				(font
-					(size 0.635 0.635)
 				)
 				(hide yes)
 			)
@@ -8010,7 +8070,7 @@
 				(justify right)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 198.12 118.11 0)
 			(effects
 				(font
@@ -8105,15 +8165,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "C/D Rated Voltage" ""
-			(at 194.31 103.886 0)
-			(effects
-				(font
-					(size 0.635 0.635)
 				)
 				(hide yes)
 			)
@@ -8265,147 +8316,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_01x02_Pin")
-		(at 31.75 111.76 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "abf9da89-b8c6-4c22-ac82-21221216b765")
-		(property "Reference" "J203"
-			(at 33.02 112.395 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Conn_01x02_Pin"
-			(at 33.02 114.935 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_1.00mm:PinHeader_1x02_P1.00mm_Horizontal"
-			(at 31.75 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7161/54_Mill%20Max%20catalog.pdf"
-			(at 31.75 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Pin Receptacle Connector 0.015\" ~ 0.025\" (0.38mm ~ 0.64mm) No Tail Press-Fit"
-			(at 31.75 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Rating" ""
-			(at 31.75 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Class" "‎"
-			(at 31.75 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "R Rated Power" "‎"
-			(at 31.75 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Rating Notes" "‎"
-			(at 31.75 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Tolerance" "‎"
-			(at 31.75 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Mill-Max Manufacturing Corp."
-			(at 31.75 111.76 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer PN" "0630-0-15-15-30-27-10-0"
-			(at 31.75 111.76 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "C D Rated Voltage" ""
-			(at 31.75 111.76 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "97653e4f-7ef2-4203-b29e-c18f952a47d5")
-		)
-		(pin "1"
-			(uuid "8c541452-e145-4cde-a8ff-dcd95f1c5c19")
-		)
-		(instances
-			(project "bac-eps-main-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/293bbc9d-a517-48bd-82ad-7f7b77e4c9ff"
-					(reference "J203")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "bac Library Symbols v1:bac R")
 		(at 125.73 92.71 0)
 		(unit 1)
@@ -8468,7 +8378,7 @@
 				(justify left)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 123.19 97.155 0)
 			(effects
 				(font
@@ -8563,15 +8473,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "C/D Rated Voltage" ""
-			(at 125.73 101.854 0)
-			(effects
-				(font
-					(size 0.635 0.635)
 				)
 				(hide yes)
 			)
@@ -8682,7 +8583,7 @@
 				(hide yes)
 			)
 		)
-		(property "BOM" "Exclude"
+		(property "BOM" "False"
 			(at 59.69 104.14 0)
 			(effects
 				(font
@@ -8710,33 +8611,6 @@
 			)
 		)
 		(property "Package" "18650"
-			(at 59.69 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" "V"
-			(at 59.69 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Type" "DC"
-			(at 59.69 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" "1=+ 2=-"
 			(at 59.69 104.14 0)
 			(effects
 				(font
@@ -8775,7 +8649,7 @@
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "b5a17988-42a3-4657-8640-fe55059947f8")
@@ -8888,6 +8762,15 @@
 			)
 		)
 		(property "C D Rated Voltage" ""
+			(at 31.75 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
 			(at 31.75 127 90)
 			(effects
 				(font
@@ -9550,7 +9433,7 @@
 				(hide yes)
 			)
 		)
-		(property "BOM" "Exclude"
+		(property "BOM" "False"
 			(at 78.74 104.14 0)
 			(effects
 				(font
@@ -9578,33 +9461,6 @@
 			)
 		)
 		(property "Package" "18650"
-			(at 78.74 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" "V"
-			(at 78.74 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Type" "DC"
-			(at 78.74 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" "1=+ 2=-"
 			(at 78.74 104.14 0)
 			(effects
 				(font
