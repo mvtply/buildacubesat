@@ -1,10 +1,10 @@
 # EPS Main Board
 
 **Subsystem**: EPS  
-**Status**: In Development. First schematic pass done; layout in progress.
+**Status**: In Development. Layout done, community review in progress.
 
 **Development Files**:  
-- **Version**: v2r1  
+- **Version**: v2r1.1  
 - **KiCad 9**: [`kicad9/`](kicad9/)
 - **STM32CubeMX**: [`stm32cubemx/`](stm32cubemx/)
 
@@ -418,6 +418,8 @@ All devices are on the local I2C buses (I2C1 and I2C2). No I2C devices are curre
 
 ### 12.1. Test Points
 
+Test points are arranged in a 2.54mm grid from the center (KiCad parlance: grid origin) of the board, so a perf board with pogo pins can be used to create a testing jig. Each side panel connector pad has a PTH integrated in the footprints for testing and experimentation (J1201-J1204, see 6); these do not align with the 2.54mm grid.
+
 | Ref | Net | Function |
 |---|---|---|
 | TP101 | VBAT | Battery voltage |
@@ -432,8 +434,6 @@ All devices are on the local I2C buses (I2C1 and I2C2). No I2C devices are curre
 | TP111 | A_3V3_AUX_EN | 3V3_AUX rail enable |
 | TP112 | A_EPS_OK | EPS OK signal |
 | TP113 | A_PAYLOAD_EN | Payload enable |
-
-*Note: Each side panel connector pad has a test point integrated in the footprints (J1201-J1204). See 6.*
 
 ### 12.2. Indicators
 
