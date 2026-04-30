@@ -110,7 +110,7 @@ flowchart TB
 - **Panelization**: No
 - **Mounting**: Top of EPS bay with standoffs and M3x30 bolts and nuts
 - **Stacking**: bacBus connection on Ym using bacBus pinout v4r2
-- **KiCad**: Schematic created in KiCad 9.0.8. Layout will be migrated to KiCad 10 before release.
+- **ECAD**: Schematic and layout created in KiCad 9.0.8. Project will be migrated to KiCad 10 before release.
 
 ## 4. Key Components
 
