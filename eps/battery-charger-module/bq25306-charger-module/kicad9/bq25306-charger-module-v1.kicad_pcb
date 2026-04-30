@@ -9,7 +9,7 @@
 	(paper "A4")
 	(title_block
 		(title "bac EPS BQ25306 Battery Charger Module v1")
-		(date "2026-04-17")
+		(date "2026-04-30")
 		(rev "3")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
@@ -154,7 +154,7 @@
 	(net 12 "/POL")
 	(net 13 "unconnected-(J1-Pin_9-Pad9)")
 	(net 14 "unconnected-(J1-Pin_22-Pad22)")
-	(net 15 "/~{EN}")
+	(net 15 "/STB")
 	(net 16 "unconnected-(J1-Pin_20-Pad20)")
 	(net 17 "+3V3")
 	(net 18 "/FB_GND")
@@ -165,6 +165,14 @@
 	(net 23 "unconnected-(J1-Pin_10-Pad10)")
 	(net 24 "/VIN")
 	(net 25 "unconnected-(J1-Pin_8-Pad8)")
+	(net 26 "unconnected-(J1-Pin_9-Pad9)_1")
+	(net 27 "unconnected-(J1-Pin_21-Pad21)_1")
+	(net 28 "unconnected-(J1-Pin_22-Pad22)_1")
+	(net 29 "unconnected-(J1-Pin_20-Pad20)_1")
+	(net 30 "unconnected-(J1-Pin_25-Pad25)_1")
+	(net 31 "unconnected-(J1-Pin_10-Pad10)_1")
+	(net 32 "unconnected-(J1-Pin_8-Pad8)_1")
+	(net 33 "unconnected-(J1-Pin_26-Pad26)_1")
 	(footprint "bac KiCad Library Footprints v1:TI-BQ25306RTER"
 		(layer "F.Cu")
 		(uuid "041aff48-c952-4535-94ec-9214672fc852")
@@ -1789,7 +1797,7 @@
 			(at -0.25 1.4 180)
 			(size 0.1 0.1)
 			(layers "F.Cu")
-			(net 15 "/~{EN}")
+			(net 15 "/STB")
 			(pinfunction "~{EN}")
 			(pintype "input")
 			(options
@@ -5970,7 +5978,7 @@
 			(property pad_prop_castellated)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 25 "unconnected-(J1-Pin_8-Pad8)")
+			(net 32 "unconnected-(J1-Pin_8-Pad8)_1")
 			(pinfunction "Pin_8")
 			(pintype "passive+no_connect")
 			(teardrops
@@ -6035,7 +6043,7 @@
 			(drill 0.9)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 13 "unconnected-(J1-Pin_9-Pad9)")
+			(net 26 "unconnected-(J1-Pin_9-Pad9)_1")
 			(pinfunction "Pin_9")
 			(pintype "passive+no_connect")
 			(options
@@ -6101,7 +6109,7 @@
 			(property pad_prop_castellated)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 23 "unconnected-(J1-Pin_10-Pad10)")
+			(net 31 "unconnected-(J1-Pin_10-Pad10)_1")
 			(pinfunction "Pin_10")
 			(pintype "passive+no_connect")
 			(options
@@ -6695,7 +6703,7 @@
 			(property pad_prop_castellated)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 15 "/~{EN}")
+			(net 15 "/STB")
 			(pinfunction "Pin_19")
 			(pintype "passive")
 			(options
@@ -6738,7 +6746,7 @@
 			(property pad_prop_castellated)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 15 "/~{EN}")
+			(net 15 "/STB")
 			(pinfunction "Pin_19")
 			(pintype "passive")
 			(teardrops
@@ -6761,7 +6769,7 @@
 			(property pad_prop_castellated)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 16 "unconnected-(J1-Pin_20-Pad20)")
+			(net 29 "unconnected-(J1-Pin_20-Pad20)_1")
 			(pinfunction "Pin_20")
 			(pintype "passive+no_connect")
 			(options
@@ -6870,7 +6878,7 @@
 			(property pad_prop_castellated)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 11 "unconnected-(J1-Pin_21-Pad21)")
+			(net 27 "unconnected-(J1-Pin_21-Pad21)_1")
 			(pinfunction "Pin_21")
 			(pintype "passive+no_connect")
 			(teardrops
@@ -6893,7 +6901,7 @@
 			(property pad_prop_castellated)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 14 "unconnected-(J1-Pin_22-Pad22)")
+			(net 28 "unconnected-(J1-Pin_22-Pad22)_1")
 			(pinfunction "Pin_22")
 			(pintype "passive+no_connect")
 			(options
@@ -7091,7 +7099,7 @@
 			(property pad_prop_castellated)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 22 "unconnected-(J1-Pin_25-Pad25)")
+			(net 30 "unconnected-(J1-Pin_25-Pad25)_1")
 			(pinfunction "Pin_25")
 			(pintype "passive+no_connect")
 			(teardrops
@@ -7180,7 +7188,7 @@
 			(property pad_prop_castellated)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 10 "unconnected-(J1-Pin_26-Pad26)")
+			(net 33 "unconnected-(J1-Pin_26-Pad26)_1")
 			(pinfunction "Pin_26")
 			(pintype "passive+no_connect")
 			(options
@@ -12135,7 +12143,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal."
+		(property "Description" "Resistor Solder Jumper"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -12149,11 +12157,179 @@
 				(justify mirror)
 			)
 		)
+		(property "Package" "0603"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b4ee901b-4c2f-4c64-b281-1c303761e3c2")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Rating" "1% 0.2W  "
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "45df3488-b7aa-43d5-a922-0dd32f5346ad")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Tolerance" "1%"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "4a1b660b-6a70-4fac-ac61-b0dd5d0ff2b4")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
+		(property "C Class" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1a96ea87-ab54-420c-99f9-c00314da5f3d")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
+		(property "C/D Rated Voltage" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e22f09ac-58e7-439b-9118-2bd93cefee45")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
+		(property "R Rated Power" "0.2W"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1f838a78-004f-41f5-a8d6-f7296ec34da5")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Rating Notes" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1b4e5e0a-df58-4d71-967d-ffdb3a90dfda")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Max Height" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "eb2a06f0-8451-45cd-954b-903af3fb9270")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "97271ed4-9e14-4805-8d5a-2ba9cb115e3c")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer PN" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "acd8f1a3-83c6-409a-b756-846aabe08849")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
+		(property "BOM" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d86c9614-b211-4c80-be1f-94863246d574")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
+		(property "DNP" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f8a4645f-d23e-4005-a9f3-4f6d194e95a2")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.1)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "CP_*")
 		(path "/e3576be9-d047-4769-8f0a-81b3693423bc")
 		(sheetname "/")
 		(sheetfile "bq25306-charger-module-v1.kicad_sch")
-		(attr smd)
+		(attr smd exclude_from_bom dnp)
 		(fp_line
 			(start -0.17 -1.082258)
 			(end -0.17 -0.65)
@@ -12282,7 +12458,7 @@
 			(size 0.95 0.95)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net 15 "/~{EN}")
+			(net 15 "/STB")
 			(pintype "passive")
 			(uuid "f480c590-2e34-4d28-b038-3d49bfe64560")
 		)
@@ -12494,7 +12670,7 @@
 			(drill 0.6)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 15 "/~{EN}")
+			(net 15 "/STB")
 			(pinfunction "1")
 			(pintype "passive")
 			(uuid "4ae2d27b-e5af-4976-8fec-52daf238265a")
@@ -13093,7 +13269,7 @@
 			(justify right)
 		)
 	)
-	(gr_text "~{EN}"
+	(gr_text "STB"
 		(at 152.7 108.7 0)
 		(layer "F.SilkS")
 		(uuid "7e62414f-b5d6-4df2-8ffa-193bcc06fa29")
@@ -14805,10 +14981,7 @@
 		(filled_polygon
 			(layer "F.Cu")
 			(pts
-				(xy 159.952334 98.359059) (xy 161.4 99.446106) (xy 161.401234 99.448577) (xy 161.400753 99.448817)
-				(xy 161.40303 99.452669) (xy 161.402994 99.456192) (xy 161.401894 99.462955) (xy 161.4 99.462481)
-				(xy 160.699 99.286808) (xy 160.698999 99.286807) (xy 159.942467 99.097219) (xy 159.935275 99.091884)
-				(xy 159.933611 99.08587) (xy 159.933611 98.368416) (xy 159.937038 98.360143) (xy 159.945311 98.356716)
+				(xy 159.933611 98.345) (xy 159.933611 99.095) (xy 161.43 99.47) (xy 161.431 98.72) (xy 161.431 99.469384)
 			)
 		)
 	)
@@ -15959,7 +16132,7 @@
 	)
 	(zone
 		(net 15)
-		(net_name "/~{EN}")
+		(net_name "/STB")
 		(layer "B.Cu")
 		(uuid "27c44b3b-51a9-039f-10d1-ff7acf506801")
 		(name "$teardrop_padvia$")
@@ -15989,51 +16162,7 @@
 		(filled_polygon
 			(layer "B.Cu")
 			(pts
-				(xy 153.950811 109.937038) (xy 153.953146 109.940377) (xy 154.285926 110.656006) (xy 154.47678 111.066429)
-				(xy 154.477161 111.075375) (xy 154.471698 111.081674) (xy 153.825527 111.428037) (xy 153.816617 111.428925)
-				(xy 153.814473 111.428037) (xy 153.16802 111.081523) (xy 153.162347 111.074594) (xy 153.162798 111.066592)
-				(xy 153.646956 109.940688) (xy 153.653372 109.934443) (xy 153.657704 109.933611) (xy 153.942538 109.933611)
-			)
-		)
-	)
-	(zone
-		(net 17)
-		(net_name "+3V3")
-		(layer "B.Cu")
-		(uuid "2cb255a8-dfd3-0d76-02ca-e4e98d1dc7ab")
-		(name "$teardrop_padvia$")
-		(hatch none 0.1)
-		(priority 30003)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(filled_areas_thickness no)
-		(fill yes
-			(thermal_gap 0.5)
-			(thermal_bridge_width 0.5)
-			(island_removal_mode 1)
-			(island_area_min 10)
-		)
-		(polygon
-			(pts
-				(xy 155.805153 89.782715) (xy 156.017285 89.994847) (xy 156.919758 89.045795) (xy 156.340707 88.569293)
-				(xy 155.593611 88.643513)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 156.34444 88.572365) (xy 156.910051 89.037807) (xy 156.914262 89.04571) (xy 156.911651 89.054275)
-				(xy 156.911096 89.054903) (xy 156.025553 89.986152) (xy 156.017368 89.989786) (xy 156.009012 89.986569)
-				(xy 156.008801 89.986363) (xy 155.80772 89.785282) (xy 155.80449 89.779145) (xy 155.670003 89.054903)
-				(xy 155.595935 88.65603) (xy 155.597793 88.647273) (xy 155.605302 88.642394) (xy 155.606274 88.642254)
-				(xy 156.335871 88.569773)
+				(xy 153.95 109.933611) (xy 153.65 109.933611) (xy 153.158559 111.076452) (xy 153.82 111.431) (xy 154.481441 111.076452)
 			)
 		)
 	)
@@ -16069,11 +16198,45 @@
 		(filled_polygon
 			(layer "B.Cu")
 			(pts
-				(xy 158.951279 109.942307) (xy 158.95331 109.945038) (xy 159.210847 110.42418) (xy 159.555895 111.066135)
-				(xy 159.556793 111.075044) (xy 159.551128 111.08198) (xy 159.551116 111.081986) (xy 158.904286 111.428702)
-				(xy 158.895376 111.42959) (xy 158.895348 111.429582) (xy 158.194134 111.215893) (xy 158.187219 111.210203)
-				(xy 158.186353 111.20129) (xy 158.186556 111.200682) (xy 158.647184 109.946545) (xy 158.653253 109.939962)
-				(xy 158.658167 109.93888) (xy 158.943006 109.93888)
+				(xy 158.95 109.93888) (xy 158.65 109.93888) (xy 158.182295 111.212286) (xy 158.9 111.431) (xy 159.561441 111.076452)
+			)
+		)
+	)
+	(zone
+		(net 17)
+		(net_name "+3V3")
+		(layer "B.Cu")
+		(uuid "5ffa3b29-6c3e-0495-067a-a0a2eb9096c9")
+		(name "$teardrop_padvia$")
+		(hatch none 0.1)
+		(priority 30003)
+		(attr
+			(teardrop
+				(type padvia)
+			)
+		)
+		(connect_pads yes
+			(clearance 0)
+		)
+		(min_thickness 0.0254)
+		(filled_areas_thickness no)
+		(fill yes
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 1)
+			(island_area_min 10)
+		)
+		(polygon
+			(pts
+				(xy 155.805153 89.782715) (xy 156.017285 89.994847) (xy 156.919758 89.045795) (xy 156.340707 88.569293)
+				(xy 155.593611 88.643513)
+			)
+		)
+		(filled_polygon
+			(layer "B.Cu")
+			(pts
+				(xy 155.805153 89.782715) (xy 156.017285 89.994847) (xy 156.919758 89.045795) (xy 156.340707 88.569293)
+				(xy 155.593611 88.643513)
 			)
 		)
 	)
@@ -16109,9 +16272,7 @@
 		(filled_polygon
 			(layer "B.Cu")
 			(pts
-				(xy 156.497597 109.937038) (xy 156.501024 109.945311) (xy 156.499354 109.951335) (xy 155.682918 111.31062)
-				(xy 155.67572 111.315948) (xy 155.666864 111.314626) (xy 155.661536 111.307428) (xy 155.662028 111.300242)
-				(xy 156.207055 109.940957) (xy 156.213315 109.934553) (xy 156.217915 109.933611) (xy 156.489324 109.933611)
+				(xy 156.51 109.933611) (xy 156.21 109.933611) (xy 155.61 111.43) (xy 156.36 111.431) (xy 155.610615 111.431)
 			)
 		)
 	)
@@ -16147,10 +16308,7 @@
 		(filled_polygon
 			(layer "B.Cu")
 			(pts
-				(xy 161.4 106.282166) (xy 161.428037 106.334472) (xy 161.428925 106.343382) (xy 161.428037 106.345526)
-				(xy 161.081561 106.991908) (xy 161.074632 106.997581) (xy 161.066548 106.997095) (xy 159.94061 106.50307)
-				(xy 159.934411 106.496608) (xy 159.933611 106.492356) (xy 159.933611 106.207521) (xy 159.937038 106.199248)
-				(xy 159.94045 106.196879) (xy 160.699 105.850778) (xy 161.076452 105.678559)
+				(xy 159.933611 106.2) (xy 159.933611 106.5) (xy 161.076452 107.001441) (xy 161.431 106.34) (xy 161.076452 105.678559)
 			)
 		)
 	)

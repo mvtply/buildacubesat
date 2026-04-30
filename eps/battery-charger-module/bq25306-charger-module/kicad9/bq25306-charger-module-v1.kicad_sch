@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "bac EPS BQ25306 Battery Charger Module v1")
-		(date "2026-04-17")
+		(date "2026-04-30")
 		(rev "3")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
@@ -3663,9 +3663,9 @@
 		)
 		(uuid "00d35517-d2d6-4e3f-8f2e-c556766905bf")
 	)
-	(text "With POL pin floating, the device is\nenabled with EN pin floating or pulled\nlow, and the device is disabled if EN\npin is pulled high. With POL pin\ngrounded, the device is enabled with EN\npin pulled high, and the device is\ndisabled with EN pin pulled\nlow or floating. DS p. 6."
+	(text "With POL pin floating, the device is\nenabled with STB pin floating or pulled\nlow, and the device is disabled if STB\npin is pulled high. With POL pin\ngrounded, the device is enabled with STB\npin pulled high, and the device is\ndisabled with STB pin pulled\nlow or floating. DS p. 6."
 		(exclude_from_sim no)
-		(at 127 142.24 0)
+		(at 126.365 142.24 0)
 		(effects
 			(font
 				(size 0.762 0.762)
@@ -3914,7 +3914,7 @@
 		)
 		(uuid "841fa8fe-fd78-47bf-897b-ff014ded934e")
 	)
-	(text_box "~{EN} Pin Logic Inverter"
+	(text_box "Standby Pin Logic Inverter"
 		(exclude_from_sim no)
 		(at 125.73 118.11 0)
 		(size 25.4 29.21)
@@ -3928,7 +3928,7 @@
 		)
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 1.016 1.016)
 			)
 			(justify left top)
 		)
@@ -5644,7 +5644,7 @@
 		)
 		(uuid "5640fa00-01f7-4079-a1bf-d5fb2ca9f800")
 	)
-	(label "~{EN}"
+	(label "STB"
 		(at 115.57 68.58 0)
 		(effects
 			(font
@@ -5714,7 +5714,7 @@
 		)
 		(uuid "aa927f55-59c5-4988-a3fa-3447ffd8405f")
 	)
-	(label "~{EN}"
+	(label "STB"
 		(at 208.28 86.36 0)
 		(effects
 			(font
@@ -5774,7 +5774,7 @@
 		)
 		(uuid "beceb9b0-521c-4cd7-a9c0-b41b1f391a0a")
 	)
-	(label "~{EN}"
+	(label "STB"
 		(at 196.85 124.46 0)
 		(effects
 			(font
