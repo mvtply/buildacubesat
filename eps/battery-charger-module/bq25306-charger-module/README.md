@@ -1,4 +1,4 @@
-![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r2/bac-eps-bq25306-charger-module-v1r2-render.webp)
+![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r3/bac-eps-bq25306-charger-module-v1r3-render.webp)
 
 # EPS Charger Module – BQ25306
 
@@ -7,8 +7,8 @@
 **Status**: 🧪 Testing
 
 **Latest Release**: 
-- **Version**: v1r2.2
-- **Date**: 2026-01-2 
+- **Version**: v1r3
+- **Date**: 2026-04-30 
 - **KiCad**: v9 
 
 ## Overview
@@ -22,26 +22,24 @@ The BQ25306 features "Input Voltage Dynamic Power Management (VINDPM) tracking":
 > 
 > — Datasheet Rev A, p. 18
 
-This board can be tested using the [Butter.CubeSat.Utils](https://github.com/butter-robotics/Butter.CubeSat.Utils) test board developed by Butter Robotics.
-
 ## Pinout Diagram
-![Pinout Diagram](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r2/bac-eps-bq25306-charger-module-v1r2-pinout.webp)
+![Pinout Diagram](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r3/bac-eps-bq25306-charger-module-v1r3-pinout.webp)
 
 ## PCB Specifications
-- **Dimensions**: 23 mm × 23 mm 
+- **Dimensions**: 25.4 mm × 25.4 mm 
 - **Layer Count**: 2 
 - **Panelization**: No 
-- **Mounting**: Castellated edges for modular integration 
+- **Mounting**: Castellated edges or THT pin headers for modular integration 
 - **Stacking**: Not applicable 
 
 ## Design Files
 - **KiCad project**: Located in the `kicad9/` folder 
-- **Schematic**: [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r2/bac-eps-bq25306-charger-module-v1r2-schematic.pdf)
-- **Pinout diagram**: [WebP](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r2/bac-eps-bq25306-charger-module-v1r2-pinout.webp) 
-- **3D Render**: [WebP](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r2/bac-eps-bq25306-charger-module-v1r2-render.webp) 
+- **Schematic**: [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r3/bac-eps-bq25306-charger-module-v1r3-schematic.pdf)
+- **Pinout diagram**: [WebP](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r3/bac-eps-bq25306-charger-module-v1r3-pinout.webp) 
+- **3D Render**: [WebP](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-charger-module-bq25306-v1r3/bac-eps-bq25306-charger-module-v1r3-render.webp) 
 
 ## Manufacturing Files
-- **Release**: [`eps-charger-module-bq25306-v1r2`](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-charger-module-bq25306-v1r2) 
+- **Release**: [`eps-charger-module-bq25306-v1r3`](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-charger-module-bq25306-v1r3) 
 - **BOM**: Included
 - **IBOM**: Included
 - **Instructions**: 
@@ -60,7 +58,7 @@ The table below show currently implemented settings and alternative.
 | Charge current | ICHG | ICHG = 40000 / RICHG | Datasheet: RICHG, schematic: R3, R4 | 2A: R3 10k R4 10k | 1A: R3 10k R4 30k2, 3A: R3 10k R4 3k3 |
 | Battery charge temperature range | TS | See datasheet rev A, p. 18 | Datasheet: RT1 (top, REGN), TS (center), RT2 (bottom, GND); schematic: R5, TS, R6 | 0°C–45°C: R5 4k53, R6 23k2 | See datasheet rev A, p. 17 |
 | Inductor selection | L | See datasheet rev A, p. 22 | | 2uH2 (VVBUS_MAX > 6.2V) | 1uH (VVBUS_MAX < 6.2V) |
-| nEN pin behavior | POL | Float: nEN, ground: EN | R9 | DNP: nEN | 0: EN |
+| STB pin behavior | POL | Float: STB, ground: EN | R9 | DNP: STB | 0: EN |
 
 ## NTC Thermistor Notes
 The datasheet specifies a Semitec 103AT-2 thermistor for monitoring of battery temperature, but other simlar devices (10K, B25/85: 3435K), that make better contact with the batteries, may be considered. For example [Semitec 103JT-025](https://www.digikey.ch/en/products/detail/semitec-usa-corp/103JT-100/16579042) or [TEWA TT6-10KC8-9-25](https://www.digikey.ch/en/products/detail/tewa-sensors-llc/TT6-10KC8-9-25/10264795).
@@ -80,7 +78,7 @@ The datasheet specifies a Semitec 103AT-2 thermistor for monitoring of battery t
 ## Status and Fault Reporting
 | Mode / State | Conditions | REGN LDO | Charging Enabled | STAT Pin Behavior |
 | --- | --- | --- | --- | --- |
-| Disable Mode | Device disabled (EN = 1, POL floating) | OFF | NO | OPEN (Hi-Z) |
+| Disable Mode | Device disabled (STB = 1, POL floating) | OFF | NO | OPEN (Hi-Z) |
 | HiZ Mode | Device enabled, VBUS < VBUS_UVLOZ | OFF | NO | OPEN (Hi-Z) |
 | Sleep Mode | VBUS > VBUS_UVLOZ and VBUS < VBAT + VSLEEPZ () | OFF | NO | OPEN (Hi-Z) |
 | Charge Mode | VBUS > VBUS_LOW and VBUS > VBAT + VSLEEPZ; no faults; charge not terminated | ON | YES | LOW (short to GND) |
@@ -100,4 +98,4 @@ Note: The STAT pin is open-drain only. “OPEN (Hi-Z)” indicates the internal 
 - Not flight-rated. For development and suborbital testing only.
 
 ## License
-[CC BY-SA 4.0](../../../LICENSE)
+[CERN OHL-S 2.0](../../../LICENSE)
