@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "bac EPS Main Board v2")
-		(date "2026-04-28")
+		(date "2026-05-04")
 		(rev "1.2")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
@@ -685,6 +685,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "Resistors can have 1% tolerance\nNon-shunt resistors can have 0.1W power rating\nCapacitors should be X7R for flight, but X5R is ok for dev\nCapacitor voltage ratings should be kept for flight, but less margin is ok for dev"
+		(exclude_from_sim no)
+		(at 26.035 38.1 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+			)
+			(justify left top)
+		)
+		(uuid "0d4226d7-4e26-4030-bc6a-55ec34b4a5b4")
+	)
 	(text "Build a CubeSat EPS Main Board v2r${REVISION}"
 		(exclude_from_sim no)
 		(at 149.86 5.08 0)
@@ -698,34 +709,37 @@
 	)
 	(text "See README.md on the Codeberg repo"
 		(exclude_from_sim no)
-		(at 58.42 30.48 0)
+		(at 26.035 27.305 0)
 		(effects
 			(font
 				(size 1.905 1.905)
 				(thickness 0.254)
 				(bold yes)
 			)
+			(justify left)
 		)
 		(uuid "275342ad-115b-487a-a706-627ba2a10cd5")
 	)
-	(text "https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/eps-v2/eps/main-board"
+	(text "https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/eps/main-board"
 		(exclude_from_sim no)
-		(at 59.055 33.02 0)
+		(at 26.035 29.845 0)
 		(effects
 			(font
 				(size 0.889 0.889)
 			)
+			(justify left)
 			(href "https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/eps-v2/eps/main-board")
 		)
 		(uuid "58eaec3d-8352-4939-ba9b-282d682ebf7f")
 	)
 	(text "This is a single-bacBus version of the EPS.\nSee commit 5734dd42be for bacBus B implementation schematic."
 		(exclude_from_sim no)
-		(at 58.42 41.91 0)
+		(at 26.035 33.02 0)
 		(effects
 			(font
 				(size 1.143 1.143)
 			)
+			(justify left top)
 		)
 		(uuid "5f8fac56-de6c-43dd-b791-0d3278fc3524")
 	)
@@ -815,7 +829,7 @@
 		)
 		(uuid "07280f6a-e125-471d-a309-2691a3f40334")
 	)
-	(text_box "Docs"
+	(text_box "Docs and Notes"
 		(exclude_from_sim no)
 		(at 13.97 13.97 0)
 		(size 92.71 40.64)
