@@ -40,7 +40,7 @@ Build a CubeSat Docs
 │
 ├── Support
 │   ├── FAQ                         ← common questions
-│   └── Customer Support            ← bought a kit? contact info, store link, Discord #support
+│   └── Customer Support            ← bought a kit? contact info, store link, Discord #devkit-support
 │
 ├── Support the Project             ← Patreon, KoFi, PayPal, invest, contribute code.
 │
