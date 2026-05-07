@@ -94,7 +94,7 @@
         "hole_near_hole": "error",
         "hole_to_hole": "error",
         "holes_co_located": "warning",
-        "invalid_outline": "error",
+        "invalid_outline": "ignore",
         "isolated_copper": "warning",
         "item_on_disabled_layer": "error",
         "items_not_allowed": "error",
@@ -279,7 +279,16 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [],
+    "erc_exclusions": [
+      [
+        "pin_to_pin|1117600|812800|0685f8e9-c57b-4499-9524-d813b914f6cb|e1a56793-3fad-476c-a7d5-9bafb7184a37|/5fd15a71-9cc4-4835-a35e-9dc958848e90|/5fd15a71-9cc4-4835-a35e-9dc958848e90|/5fd15a71-9cc4-4835-a35e-9dc958848e90",
+        "Same net"
+      ],
+      [
+        "pin_to_pin|1447800|812800|77392df6-d745-403c-bcf9-096b4ee1caa5|12e560df-8965-49ee-a149-c0ec5608cd37|/5fd15a71-9cc4-4835-a35e-9dc958848e90|/5fd15a71-9cc4-4835-a35e-9dc958848e90|/5fd15a71-9cc4-4835-a35e-9dc958848e90",
+        "Same net"
+      ]
+    ],
     "meta": {
       "version": 0
     },
@@ -465,10 +474,15 @@
       "duplicate_sheet_names": "error",
       "endpoint_off_grid": "warning",
       "extra_units": "error",
+      "footprint_filter": "ignore",
+      "footprint_link_issues": "warning",
+      "four_way_junction": "ignore",
       "global_label_dangling": "warning",
       "hier_label_mismatch": "error",
       "label_dangling": "error",
+      "label_multiple_wires": "warning",
       "lib_symbol_issues": "warning",
+      "lib_symbol_mismatch": "warning",
       "missing_bidi_pin": "warning",
       "missing_input_pin": "warning",
       "missing_power_pin": "error",
@@ -481,9 +495,15 @@
       "pin_not_driven": "warning",
       "pin_to_pin": "error",
       "power_pin_not_driven": "warning",
+      "same_local_global_label": "warning",
+      "similar_label_and_power": "warning",
       "similar_labels": "warning",
+      "similar_power": "warning",
       "simulation_model_issue": "warning",
+      "single_global_label": "ignore",
       "unannotated": "error",
+      "unconnected_wire_endpoint": "warning",
+      "undefined_netclass": "error",
       "unit_value_mismatch": "error",
       "unresolved_variable": "error",
       "wire_dangling": "error"
@@ -494,7 +514,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "bac-eps-battery-contact-18650-2s2p-v1.kicad_pro",
+    "filename": "bac-eps-battery-contact-18650-2s2p-v2.kicad_pro.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -656,14 +676,14 @@
       "gencad": "",
       "idf": "",
       "netlist": "",
-      "plot": "../fabrication/v1r2/gerber/",
+      "plot": "../../../../../../Desktop/ddsada/",
       "pos_files": "",
       "specctra_dsn": "",
-      "step": "",
+      "step": "../../../../../../Desktop/18650-2s2p-v2r1/bac-eps-18650-2s2p-v2r1-model.step",
       "svg": "",
       "vrml": ""
     },
-    "page_layout_descr_file": "bac-v1.kicad_wks"
+    "page_layout_descr_file": "kicad-embed://bac-kicad-template-blank-v1.kicad_wks"
   },
   "schematic": {
     "annotate_start_num": 0,
@@ -689,7 +709,7 @@
           "show": true
         },
         {
-          "group_by": true,
+          "group_by": false,
           "label": "Value",
           "name": "Value",
           "show": true
@@ -713,7 +733,7 @@
           "show": true
         },
         {
-          "group_by": true,
+          "group_by": false,
           "label": "DNP",
           "name": "${DNP}",
           "show": true
@@ -729,10 +749,89 @@
           "label": "Description",
           "name": "Description",
           "show": false
+        },
+        {
+          "group_by": false,
+          "label": "C Class",
+          "name": "C Class",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "C D Rated Voltage",
+          "name": "C D Rated Voltage",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "DNP",
+          "name": "DNP",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Manufacturer",
+          "name": "Manufacturer",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Manufacturer PN",
+          "name": "Manufacturer PN",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Max Height",
+          "name": "Max Height",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Package",
+          "name": "Package",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "R Rated Power",
+          "name": "R Rated Power",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Rating",
+          "name": "Rating",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Rating Notes",
+          "name": "Rating Notes",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Tolerance",
+          "name": "Tolerance",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "BOM",
+          "name": "BOM",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Notes",
+          "name": "Notes",
+          "show": true
         }
       ],
       "filter_string": "",
       "group_symbols": true,
+      "include_excluded_from_bom": false,
       "name": "",
       "sort_asc": true,
       "sort_field": "Reference"
@@ -777,8 +876,9 @@
       "model_mode": 0,
       "workbook_filename": ""
     },
-    "page_layout_descr_file": "bac-v1.kicad_wks",
+    "page_layout_descr_file": "kicad-embed://bac-kicad-template-blank-v1.kicad_wks",
     "plot_directory": "",
+    "space_save_all_events": true,
     "spice_adjust_passive_values": false,
     "spice_current_sheet_as_root": false,
     "spice_external_command": "spice \"%I\"",

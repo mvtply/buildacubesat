@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "bac EPS Main Board v2")
-		(date "2026-05-04")
-		(rev "1.2")
+		(date "2026-05-06")
+		(rev "2")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
 		(comment 2 "CERN-OHL-S 2.0")
@@ -4485,6 +4485,17 @@
 		)
 		(uuid "e45ff070-8484-4a0b-8f1c-3bc27ffad7ad")
 	)
+	(text "Crystal Load Capacitor Formula: CL = 2 × (CLO − Cs)\n\nCL  = External load capacitor value (each capacitor)\nCLO = Crystal specified load capacitance (from datasheet)\nCs  = Stray capacitance of PCB + MCU pins + traces"
+		(exclude_from_sim no)
+		(at 177.8 58.42 0)
+		(effects
+			(font
+				(size 0.762 0.762)
+			)
+			(justify left bottom)
+		)
+		(uuid "f4b8f7d1-cc5a-4948-99f4-5b61a6042423")
+	)
 	(text_box "User LED"
 		(exclude_from_sim no)
 		(at 177.165 154.94 0)
@@ -4838,7 +4849,7 @@
 		(uuid "4d44bc9d-8ab6-465d-b5a0-4a282aaf7670")
 	)
 	(junction
-		(at 201.93 22.86)
+		(at 201.93 21.59)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5925332b-b86f-4eac-aa72-044621810569")
@@ -4868,7 +4879,7 @@
 		(uuid "734f5629-edfe-4122-958b-63dee1ffce69")
 	)
 	(junction
-		(at 201.93 44.45)
+		(at 201.93 40.64)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "77f5041f-d7a9-4706-941e-a63dedbf63b1")
@@ -5131,7 +5142,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 22.86) (xy 201.93 24.13)
+			(xy 201.93 21.59) (xy 201.93 22.86)
 		)
 		(stroke
 			(width 0)
@@ -5161,7 +5172,7 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 45.72) (xy 194.31 44.45)
+			(xy 194.31 41.91) (xy 194.31 40.64)
 		)
 		(stroke
 			(width 0)
@@ -5361,7 +5372,7 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 24.13) (xy 194.31 22.86)
+			(xy 194.31 22.86) (xy 194.31 21.59)
 		)
 		(stroke
 			(width 0)
@@ -5621,16 +5632,6 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 29.21) (xy 194.31 30.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "40d18d28-361a-4b69-87d0-80cc62315ebe")
-	)
-	(wire
-		(pts
 			(xy 101.6 45.72) (xy 101.6 46.99)
 		)
 		(stroke
@@ -5671,7 +5672,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 22.86) (xy 201.93 22.86)
+			(xy 200.66 21.59) (xy 201.93 21.59)
 		)
 		(stroke
 			(width 0)
@@ -5688,16 +5689,6 @@
 			(type default)
 		)
 		(uuid "4955ae6b-d01c-4739-b03f-4dd3f5dd84b2")
-	)
-	(wire
-		(pts
-			(xy 201.93 29.21) (xy 201.93 30.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4aff3c18-d782-42d9-9d1b-b938330b9b64")
 	)
 	(wire
 		(pts
@@ -5751,7 +5742,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 22.86) (xy 203.2 22.86)
+			(xy 201.93 21.59) (xy 203.2 21.59)
 		)
 		(stroke
 			(width 0)
@@ -6041,7 +6032,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 44.45) (xy 201.93 44.45)
+			(xy 200.66 40.64) (xy 201.93 40.64)
 		)
 		(stroke
 			(width 0)
@@ -6051,7 +6042,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 44.45) (xy 203.2 44.45)
+			(xy 201.93 40.64) (xy 203.2 40.64)
 		)
 		(stroke
 			(width 0)
@@ -6311,7 +6302,7 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 44.45) (xy 195.58 44.45)
+			(xy 194.31 40.64) (xy 195.58 40.64)
 		)
 		(stroke
 			(width 0)
@@ -6351,7 +6342,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 44.45) (xy 201.93 45.72)
+			(xy 201.93 40.64) (xy 201.93 41.91)
 		)
 		(stroke
 			(width 0)
@@ -6458,16 +6449,6 @@
 			(type default)
 		)
 		(uuid "a6de04e9-9aff-4473-bcf3-4c39cc5e5b5b")
-	)
-	(wire
-		(pts
-			(xy 194.31 50.8) (xy 194.31 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a8f3eb62-db26-47c7-8561-48962ccc18c9")
 	)
 	(wire
 		(pts
@@ -6881,16 +6862,6 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 50.8) (xy 201.93 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dd7a6401-bd54-49ad-b6ed-c7548aa1ab7c")
-	)
-	(wire
-		(pts
 			(xy 250.19 109.22) (xy 259.08 109.22)
 		)
 		(stroke
@@ -6981,7 +6952,7 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 22.86) (xy 195.58 22.86)
+			(xy 194.31 21.59) (xy 195.58 21.59)
 		)
 		(stroke
 			(width 0)
@@ -7270,7 +7241,7 @@
 		(uuid "09f48871-a329-42fb-95b8-bfd056dd1a41")
 	)
 	(label "32KHZ_OUT"
-		(at 203.2 44.45 0)
+		(at 203.2 40.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7610,7 +7581,7 @@
 		(uuid "a42189ee-55a7-4c7d-ae68-a24d3b794870")
 	)
 	(label "20MHZ_OUT"
-		(at 194.31 22.86 180)
+		(at 194.31 21.59 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7650,7 +7621,7 @@
 		(uuid "b61ea97f-98df-4164-8ae9-bf6cb02a99e2")
 	)
 	(label "32KHZ_IN"
-		(at 194.31 44.45 180)
+		(at 194.31 40.64 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7700,7 +7671,7 @@
 		(uuid "dc2cca86-0502-4796-bb12-4b0eab79bf73")
 	)
 	(label "20MHZ_IN"
-		(at 203.2 22.86 0)
+		(at 203.2 21.59 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8451,6 +8422,15 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" ""
+			(at 278.13 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "b9c7471f-000a-4b68-a9e8-0f94d653016f")
 		)
@@ -8628,6 +8608,15 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" ""
+			(at 229.87 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "b7a42881-4241-47ca-b8f8-3d0178fccc94")
 		)
@@ -8645,7 +8634,7 @@
 	)
 	(symbol
 		(lib_id "Device:Crystal_Small")
-		(at 198.12 44.45 0)
+		(at 198.12 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8654,7 +8643,7 @@
 		(fields_autoplaced yes)
 		(uuid "0fa19fa4-dcd9-4446-9a3e-2c4e8d4c0504")
 		(property "Reference" "Y802"
-			(at 198.12 38.1 0)
+			(at 198.12 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8662,7 +8651,7 @@
 			)
 		)
 		(property "Value" "32.768 kHz"
-			(at 198.12 40.64 0)
+			(at 198.12 36.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8670,7 +8659,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:Crystal-SMD-G8-2Pin-3.2x1.5mm"
-			(at 198.12 44.45 0)
+			(at 198.12 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8679,7 +8668,7 @@
 			)
 		)
 		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4360/12.87180.pdf"
-			(at 198.12 44.45 0)
+			(at 198.12 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8688,7 +8677,7 @@
 			)
 		)
 		(property "Description" "32.768 kHz ±20ppm Crystal 9pF 70 kOhms 2-SMD, No Lead."
-			(at 198.12 44.45 0)
+			(at 198.12 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8697,7 +8686,7 @@
 			)
 		)
 		(property "Package" "3.2x1.5"
-			(at 198.12 44.45 0)
+			(at 198.12 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8706,7 +8695,7 @@
 			)
 		)
 		(property "Manufacturer" "Geyer Electronic America"
-			(at 198.12 44.45 0)
+			(at 198.12 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8715,7 +8704,16 @@
 			)
 		)
 		(property "Manufacturer PN" "12.87180"
-			(at 198.12 44.45 0)
+			(at 198.12 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
+			(at 198.12 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8956,7 +8954,7 @@
 				(hide yes)
 			)
 		)
-		(property "R Rated Power" "0.125W"
+		(property "R Rated Power" "0.2W"
 			(at 110.49 184.15 0)
 			(effects
 				(font
@@ -9020,6 +9018,15 @@
 			)
 		)
 		(property "C D Rated Voltage" ""
+			(at 120.65 184.15 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "Indicated part number is 0.125W, which is ok"
 			(at 120.65 184.15 90)
 			(effects
 				(font
@@ -9205,6 +9212,15 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" ""
+			(at 250.19 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "374626e3-f4e7-4662-8311-34996c150609")
 		)
@@ -9222,7 +9238,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 201.93 30.48 0)
+		(at 201.93 27.94 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9230,7 +9246,7 @@
 		(dnp no)
 		(uuid "1d0a4171-ebc2-42e8-b6a6-4d3aae4551aa")
 		(property "Reference" "#PWR0811"
-			(at 201.93 36.83 0)
+			(at 201.93 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9239,7 +9255,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 201.93 34.29 0)
+			(at 201.93 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9247,7 +9263,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 201.93 30.48 0)
+			(at 201.93 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9256,7 +9272,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 201.93 30.48 0)
+			(at 201.93 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9265,7 +9281,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 201.93 30.48 0)
+			(at 201.93 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9372,7 +9388,7 @@
 				(hide yes)
 			)
 		)
-		(property "R Rated Power" "0.125W"
+		(property "R Rated Power" "0.2W"
 			(at 113.03 177.8 0)
 			(effects
 				(font
@@ -9436,6 +9452,15 @@
 			)
 		)
 		(property "C D Rated Voltage" ""
+			(at 123.19 177.8 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "Indicated part number is 0.125W, which is ok"
 			(at 123.19 177.8 90)
 			(effects
 				(font
@@ -9881,6 +9906,15 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" ""
+			(at 220.98 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "5d3157a7-b420-4933-b3e9-5c6ded40a78d")
 		)
@@ -10052,7 +10086,7 @@
 				(hide yes)
 			)
 		)
-		(property "R Rated Power" "0.125W"
+		(property "R Rated Power" "0.2W"
 			(at 185.42 134.62 0)
 			(effects
 				(font
@@ -10116,6 +10150,15 @@
 			)
 		)
 		(property "C D Rated Voltage" ""
+			(at 195.58 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "Indicated part number is 0.125W, which is ok"
 			(at 195.58 134.62 90)
 			(effects
 				(font
@@ -10351,6 +10394,15 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" ""
+			(at 254 34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "6"
 			(uuid "808933c6-c6da-4c55-af46-a3a7fde28e69")
 		)
@@ -10464,7 +10516,7 @@
 				(hide yes)
 			)
 		)
-		(property "R Rated Power" "0.125W"
+		(property "R Rated Power" "0.2W"
 			(at 199.39 148.59 0)
 			(effects
 				(font
@@ -10536,6 +10588,15 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" "Indicated part number is 0.125W, which is ok"
+			(at 199.39 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "e8cde1c0-4756-435c-918c-3269a0a3981a")
 		)
@@ -10553,7 +10614,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 194.31 30.48 0)
+		(at 194.31 27.94 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10561,7 +10622,7 @@
 		(dnp no)
 		(uuid "48a4a09a-f956-4e8a-8d72-c18eeae2dd64")
 		(property "Reference" "#PWR0803"
-			(at 194.31 36.83 0)
+			(at 194.31 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10570,7 +10631,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 194.31 34.29 0)
+			(at 194.31 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10578,7 +10639,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 194.31 30.48 0)
+			(at 194.31 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10587,7 +10648,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 194.31 30.48 0)
+			(at 194.31 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10596,7 +10657,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 194.31 30.48 0)
+			(at 194.31 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10618,7 +10679,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac C")
-		(at 194.31 48.26 0)
+		(at 194.31 44.45 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10626,7 +10687,7 @@
 		(dnp no)
 		(uuid "566a81de-d8a4-4aea-ab00-6ea5dd4d38f2")
 		(property "Reference" "C804"
-			(at 187.325 46.355 0)
+			(at 187.325 42.545 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10635,7 +10696,7 @@
 			)
 		)
 		(property "Value" "10p"
-			(at 188.595 48.26 0)
+			(at 188.595 44.45 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -10644,7 +10705,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0603"
-			(at 194.31 58.928 0)
+			(at 194.31 55.118 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10653,7 +10714,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheets.kyocera-avx.com/X7RDielectric.pdf"
-			(at 194.31 59.944 0)
+			(at 194.31 56.134 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10662,7 +10723,7 @@
 			)
 		)
 		(property "Description" "Capacitor"
-			(at 194.31 57.912 0)
+			(at 194.31 54.102 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10671,7 +10732,7 @@
 			)
 		)
 		(property "Package" "0603"
-			(at 190.5 48.26 0)
+			(at 190.5 44.45 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -10679,7 +10740,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 185.42 50.165 0)
+			(at 185.42 46.355 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -10688,7 +10749,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 194.31 60.96 0)
+			(at 194.31 57.15 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10697,7 +10758,7 @@
 			)
 		)
 		(property "C Class" "X7R"
-			(at 194.31 61.976 0)
+			(at 194.31 58.166 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10706,7 +10767,7 @@
 			)
 		)
 		(property "R Rated Power" ""
-			(at 194.31 64.008 0)
+			(at 194.31 60.198 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10715,7 +10776,7 @@
 			)
 		)
 		(property "Rating Notes" ""
-			(at 194.31 65.024 0)
+			(at 194.31 61.214 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10724,7 +10785,7 @@
 			)
 		)
 		(property "Max Height" ""
-			(at 194.31 66.04 0)
+			(at 194.31 62.23 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10733,7 +10794,7 @@
 			)
 		)
 		(property "Manufacturer" "KYOCERA AVX"
-			(at 194.31 67.056 0)
+			(at 194.31 63.246 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10742,7 +10803,7 @@
 			)
 		)
 		(property "Manufacturer PN" "06033C100KAT2A"
-			(at 194.31 68.072 0)
+			(at 194.31 64.262 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10751,7 +10812,7 @@
 			)
 		)
 		(property "BOM" ""
-			(at 194.31 60.198 0)
+			(at 194.31 56.388 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10760,7 +10821,7 @@
 			)
 		)
 		(property "DNP" ""
-			(at 194.564 62.23 0)
+			(at 194.564 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10769,7 +10830,16 @@
 			)
 		)
 		(property "C D Rated Voltage" "25V"
-			(at 194.31 48.26 0)
+			(at 194.31 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
+			(at 194.31 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10853,6 +10923,15 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" ""
+			(at 256.54 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "3"
 			(uuid "42f5b5b0-6354-45fc-a90a-107318a44cc0")
 		)
@@ -10873,7 +10952,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac C")
-		(at 201.93 48.26 0)
+		(at 201.93 44.45 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10882,7 +10961,7 @@
 		(dnp no)
 		(uuid "5709327d-2507-4dbf-b14f-bfeec5a71fc8")
 		(property "Reference" "C808"
-			(at 208.28 46.355 0)
+			(at 208.28 42.545 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10891,7 +10970,7 @@
 			)
 		)
 		(property "Value" "10p"
-			(at 203.835 48.26 0)
+			(at 203.835 44.45 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -10900,7 +10979,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0603"
-			(at 201.93 58.928 0)
+			(at 201.93 55.118 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10909,7 +10988,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheets.kyocera-avx.com/X7RDielectric.pdf"
-			(at 201.93 59.944 0)
+			(at 201.93 56.134 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10918,7 +10997,7 @@
 			)
 		)
 		(property "Description" "Capacitor"
-			(at 201.93 57.912 0)
+			(at 201.93 54.102 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10927,7 +11006,7 @@
 			)
 		)
 		(property "Package" "0603"
-			(at 208.28 48.26 0)
+			(at 208.28 44.45 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -10935,7 +11014,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 211.455 50.165 0)
+			(at 211.455 46.355 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -10944,7 +11023,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 201.93 60.96 0)
+			(at 201.93 57.15 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10953,7 +11032,7 @@
 			)
 		)
 		(property "C Class" "X7R"
-			(at 201.93 61.976 0)
+			(at 201.93 58.166 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10962,7 +11041,7 @@
 			)
 		)
 		(property "R Rated Power" ""
-			(at 201.93 64.008 0)
+			(at 201.93 60.198 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10971,7 +11050,7 @@
 			)
 		)
 		(property "Rating Notes" ""
-			(at 201.93 65.024 0)
+			(at 201.93 61.214 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10980,7 +11059,7 @@
 			)
 		)
 		(property "Max Height" ""
-			(at 201.93 66.04 0)
+			(at 201.93 62.23 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10989,7 +11068,7 @@
 			)
 		)
 		(property "Manufacturer" "KYOCERA AVX"
-			(at 201.93 67.056 0)
+			(at 201.93 63.246 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10998,7 +11077,7 @@
 			)
 		)
 		(property "Manufacturer PN" "06033C100KAT2A"
-			(at 201.93 68.072 0)
+			(at 201.93 64.262 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -11007,7 +11086,7 @@
 			)
 		)
 		(property "BOM" ""
-			(at 201.93 60.198 0)
+			(at 201.93 56.388 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11016,7 +11095,7 @@
 			)
 		)
 		(property "DNP" ""
-			(at 201.676 62.23 0)
+			(at 201.676 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11025,7 +11104,16 @@
 			)
 		)
 		(property "C D Rated Voltage" "25V"
-			(at 201.93 48.26 0)
+			(at 201.93 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
+			(at 201.93 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11050,7 +11138,7 @@
 	)
 	(symbol
 		(lib_id "Device:Crystal_Small")
-		(at 198.12 22.86 0)
+		(at 198.12 21.59 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11059,7 +11147,7 @@
 		(fields_autoplaced yes)
 		(uuid "5a77d711-ca70-4a74-b123-d4dfd55616d8")
 		(property "Reference" "Y801"
-			(at 198.12 16.51 0)
+			(at 198.12 15.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11067,7 +11155,7 @@
 			)
 		)
 		(property "Value" "20 MHz"
-			(at 198.12 19.05 0)
+			(at 198.12 17.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11075,7 +11163,7 @@
 			)
 		)
 		(property "Footprint" "Crystal:Crystal_SMD_WE_CFPX-180-4Pin_3.2x2.5mm"
-			(at 198.12 22.86 0)
+			(at 198.12 21.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11084,7 +11172,7 @@
 			)
 		)
 		(property "Datasheet" "https://ecsxtal.com/store/pdf/ECS-33B.pdf"
-			(at 198.12 22.86 0)
+			(at 198.12 21.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11093,7 +11181,7 @@
 			)
 		)
 		(property "Description" "20 MHz ±10ppm Crystal 9pF 60 Ohms 4-SMD, No Lead"
-			(at 198.12 22.86 0)
+			(at 198.12 21.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11102,7 +11190,7 @@
 			)
 		)
 		(property "Package" "3.2x2.5"
-			(at 198.12 22.86 0)
+			(at 198.12 21.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11111,7 +11199,7 @@
 			)
 		)
 		(property "Manufacturer" "ECS"
-			(at 198.12 22.86 0)
+			(at 198.12 21.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11120,7 +11208,16 @@
 			)
 		)
 		(property "Manufacturer PN" "ECS-200-9-33B-CTP-TR"
-			(at 198.12 22.86 0)
+			(at 198.12 21.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
+			(at 198.12 21.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11224,6 +11321,15 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" ""
+			(at 207.01 138.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "5"
 			(uuid "870af576-d23f-4812-bc97-fe672a480cbb")
 		)
@@ -11250,7 +11356,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac C")
-		(at 194.31 26.67 0)
+		(at 194.31 25.4 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11258,7 +11364,7 @@
 		(dnp no)
 		(uuid "5efa504c-a31b-47e0-8470-6d487936b30b")
 		(property "Reference" "C803"
-			(at 187.325 24.765 0)
+			(at 187.325 23.495 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11267,7 +11373,7 @@
 			)
 		)
 		(property "Value" "10p"
-			(at 188.595 26.67 0)
+			(at 188.595 25.4 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -11276,7 +11382,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0603"
-			(at 194.31 37.338 0)
+			(at 194.31 36.068 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -11285,7 +11391,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheets.kyocera-avx.com/X7RDielectric.pdf"
-			(at 194.31 38.354 0)
+			(at 194.31 37.084 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -11294,7 +11400,7 @@
 			)
 		)
 		(property "Description" "Capacitor"
-			(at 194.31 36.322 0)
+			(at 194.31 35.052 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11303,7 +11409,7 @@
 			)
 		)
 		(property "Package" "0603"
-			(at 190.881 26.797 0)
+			(at 190.881 25.527 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -11311,7 +11417,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 185.42 28.575 0)
+			(at 185.42 27.305 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -11320,7 +11426,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 194.31 39.37 0)
+			(at 194.31 38.1 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -11329,7 +11435,7 @@
 			)
 		)
 		(property "C Class" "X7R"
-			(at 194.31 40.386 0)
+			(at 194.31 39.116 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -11338,7 +11444,7 @@
 			)
 		)
 		(property "R Rated Power" ""
-			(at 194.31 42.418 0)
+			(at 194.31 41.148 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -11347,7 +11453,7 @@
 			)
 		)
 		(property "Rating Notes" ""
-			(at 194.31 43.434 0)
+			(at 194.31 42.164 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -11356,7 +11462,7 @@
 			)
 		)
 		(property "Max Height" ""
-			(at 194.31 44.45 0)
+			(at 194.31 43.18 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -11365,7 +11471,7 @@
 			)
 		)
 		(property "Manufacturer" "KYOCERA AVX"
-			(at 194.31 45.466 0)
+			(at 194.31 44.196 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -11374,7 +11480,7 @@
 			)
 		)
 		(property "Manufacturer PN" "06033C100KAT2A"
-			(at 194.31 46.482 0)
+			(at 194.31 45.212 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -11383,7 +11489,7 @@
 			)
 		)
 		(property "BOM" ""
-			(at 194.31 38.608 0)
+			(at 194.31 37.338 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11392,7 +11498,7 @@
 			)
 		)
 		(property "DNP" ""
-			(at 194.564 40.64 0)
+			(at 194.564 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11401,7 +11507,16 @@
 			)
 		)
 		(property "C D Rated Voltage" "25V"
-			(at 194.31 26.67 0)
+			(at 194.31 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
+			(at 194.31 25.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11586,6 +11701,15 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" ""
+			(at 195.58 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "5750881d-4036-4442-8716-a10423c8b605")
 		)
@@ -11753,7 +11877,7 @@
 				(hide yes)
 			)
 		)
-		(property "R Rated Power" "0.21W"
+		(property "R Rated Power" "0.2W"
 			(at 269.24 124.46 0)
 			(effects
 				(font
@@ -11817,6 +11941,15 @@
 			)
 		)
 		(property "C D Rated Voltage" ""
+			(at 269.24 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 269.24 134.62 0)
 			(effects
 				(font
@@ -11994,6 +12127,15 @@
 			)
 		)
 		(property "C D Rated Voltage" "25V"
+			(at 259.08 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 259.08 113.03 0)
 			(effects
 				(font
@@ -12244,6 +12386,15 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" ""
+			(at 93.98 181.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "207680ee-ca3a-4e25-a767-d328e3de4b1f")
 		)
@@ -12261,7 +12412,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 194.31 52.07 0)
+		(at 194.31 46.99 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12269,7 +12420,7 @@
 		(dnp no)
 		(uuid "77c97fe3-3e3a-437e-9afe-85d0c67cc82c")
 		(property "Reference" "#PWR0804"
-			(at 194.31 58.42 0)
+			(at 194.31 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12278,7 +12429,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 194.31 55.88 0)
+			(at 194.31 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12286,7 +12437,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 194.31 52.07 0)
+			(at 194.31 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12295,7 +12446,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 194.31 52.07 0)
+			(at 194.31 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12304,7 +12455,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 194.31 52.07 0)
+			(at 194.31 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12387,6 +12538,15 @@
 			)
 		)
 		(property "DNP" "True"
+			(at 187.96 110.49 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 187.96 110.49 90)
 			(effects
 				(font
@@ -12560,6 +12720,15 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" ""
+			(at 232.41 138.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "76a0e86b-b8a8-49fd-a419-65cba32c3999")
 		)
@@ -12661,7 +12830,7 @@
 				(hide yes)
 			)
 		)
-		(property "R Rated Power" "0.125W"
+		(property "R Rated Power" "0.2W"
 			(at 138.43 184.15 0)
 			(effects
 				(font
@@ -12725,6 +12894,15 @@
 			)
 		)
 		(property "C D Rated Voltage" ""
+			(at 128.27 184.15 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "Indicated part number is 0.125W, which is ok"
 			(at 128.27 184.15 90)
 			(effects
 				(font
@@ -12839,7 +13017,7 @@
 				(hide yes)
 			)
 		)
-		(property "R Rated Power" "0.21W"
+		(property "R Rated Power" "0.2W"
 			(at 218.44 142.24 0)
 			(effects
 				(font
@@ -12903,6 +13081,15 @@
 			)
 		)
 		(property "C D Rated Voltage" ""
+			(at 228.6 142.24 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 228.6 142.24 90)
 			(effects
 				(font
@@ -13012,7 +13199,7 @@
 				(hide yes)
 			)
 		)
-		(property "R Rated Power" "0.125W"
+		(property "R Rated Power" "0.2W"
 			(at 135.89 177.8 0)
 			(effects
 				(font
@@ -13076,6 +13263,15 @@
 			)
 		)
 		(property "C D Rated Voltage" ""
+			(at 125.73 177.8 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "Indicated part number is 0.125W, which is ok"
 			(at 125.73 177.8 90)
 			(effects
 				(font
@@ -13252,6 +13448,15 @@
 			)
 		)
 		(property "C D Rated Voltage" "25V"
+			(at 231.14 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 231.14 60.96 0)
 			(effects
 				(font
@@ -13437,6 +13642,15 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" ""
+			(at 269.24 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "8b009dfa-d0a5-4012-abcf-561554425e67")
 		)
@@ -13523,6 +13737,15 @@
 			)
 		)
 		(property "Manufacturer PN" "BAT60A"
+			(at 260.35 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 260.35 129.54 0)
 			(effects
 				(font
@@ -13741,6 +13964,15 @@
 			)
 		)
 		(property "Manufacturer PN" "2998"
+			(at 252.73 135.89 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 252.73 135.89 90)
 			(effects
 				(font
@@ -14189,6 +14421,15 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" ""
+			(at 212.09 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "826d8df7-1ccd-432e-886f-798564fba82f")
 		)
@@ -14284,6 +14525,15 @@
 			)
 		)
 		(property "C D Rated Voltage" "2.8V"
+			(at 207.01 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 207.01 158.75 0)
 			(effects
 				(font
@@ -14459,7 +14709,7 @@
 				(hide yes)
 			)
 		)
-		(property "R Rated Power" "0.21W"
+		(property "R Rated Power" "0.2W"
 			(at 260.35 168.91 0)
 			(effects
 				(font
@@ -14523,6 +14773,15 @@
 			)
 		)
 		(property "C D Rated Voltage" ""
+			(at 260.35 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 260.35 158.75 0)
 			(effects
 				(font
@@ -14708,6 +14967,15 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" ""
+			(at 267.97 158.75 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "c10549ff-46d5-4455-9bee-7fca144669c2")
 		)
@@ -14791,7 +15059,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac C")
-		(at 201.93 26.67 0)
+		(at 201.93 25.4 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14800,7 +15068,7 @@
 		(dnp no)
 		(uuid "c6a04ce0-9d06-42b7-8ca7-9b12ed62173c")
 		(property "Reference" "C807"
-			(at 208.28 24.765 0)
+			(at 208.28 23.495 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14809,7 +15077,7 @@
 			)
 		)
 		(property "Value" "10p"
-			(at 203.835 26.67 0)
+			(at 203.835 25.4 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -14818,7 +15086,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0603"
-			(at 201.93 37.338 0)
+			(at 201.93 36.068 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -14827,7 +15095,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheets.kyocera-avx.com/X7RDielectric.pdf"
-			(at 201.93 38.354 0)
+			(at 201.93 37.084 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -14836,7 +15104,7 @@
 			)
 		)
 		(property "Description" "Capacitor"
-			(at 201.93 36.322 0)
+			(at 201.93 35.052 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14845,7 +15113,7 @@
 			)
 		)
 		(property "Package" "0603"
-			(at 208.28 26.67 0)
+			(at 208.28 25.4 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -14853,7 +15121,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 211.455 28.575 0)
+			(at 211.455 27.305 0)
 			(effects
 				(font
 					(size 0.762 0.762)
@@ -14862,7 +15130,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 201.93 39.37 0)
+			(at 201.93 38.1 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -14871,7 +15139,7 @@
 			)
 		)
 		(property "C Class" "X7R"
-			(at 201.93 40.386 0)
+			(at 201.93 39.116 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -14880,7 +15148,7 @@
 			)
 		)
 		(property "R Rated Power" ""
-			(at 201.93 42.418 0)
+			(at 201.93 41.148 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -14889,7 +15157,7 @@
 			)
 		)
 		(property "Rating Notes" ""
-			(at 201.93 43.434 0)
+			(at 201.93 42.164 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -14898,7 +15166,7 @@
 			)
 		)
 		(property "Max Height" ""
-			(at 201.93 44.45 0)
+			(at 201.93 43.18 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -14907,7 +15175,7 @@
 			)
 		)
 		(property "Manufacturer" "KYOCERA AVX"
-			(at 201.93 45.466 0)
+			(at 201.93 44.196 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -14916,7 +15184,7 @@
 			)
 		)
 		(property "Manufacturer PN" "06033C100KAT2A"
-			(at 201.93 46.482 0)
+			(at 201.93 45.212 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -14925,7 +15193,7 @@
 			)
 		)
 		(property "BOM" ""
-			(at 201.93 38.608 0)
+			(at 201.93 37.338 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14934,7 +15202,7 @@
 			)
 		)
 		(property "DNP" ""
-			(at 201.676 40.64 0)
+			(at 201.676 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14943,7 +15211,16 @@
 			)
 		)
 		(property "C D Rated Voltage" "25V"
-			(at 201.93 26.67 0)
+			(at 201.93 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
+			(at 201.93 25.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15193,6 +15470,15 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" ""
+			(at 240.03 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "bde5f21e-1ad2-4661-a6f2-24f99f1617e8")
 		)
@@ -15369,6 +15655,15 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" ""
+			(at 88.9 181.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "92b41a28-c310-43f8-91e0-bab9137c74c6")
 		)
@@ -15386,7 +15681,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 201.93 52.07 0)
+		(at 201.93 46.99 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -15394,7 +15689,7 @@
 		(dnp no)
 		(uuid "e747d4e6-5063-4eff-8afe-6029cbd12cc0")
 		(property "Reference" "#PWR0812"
-			(at 201.93 58.42 0)
+			(at 201.93 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15403,7 +15698,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 201.93 55.88 0)
+			(at 201.93 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15411,7 +15706,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 201.93 52.07 0)
+			(at 201.93 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15420,7 +15715,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 201.93 52.07 0)
+			(at 201.93 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15429,7 +15724,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 201.93 52.07 0)
+			(at 201.93 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15540,7 +15835,7 @@
 				(hide yes)
 			)
 		)
-		(property "R Rated Power" "0.1W"
+		(property "R Rated Power" ""
 			(at 285.75 62.23 0)
 			(effects
 				(font
@@ -15604,6 +15899,15 @@
 			)
 		)
 		(property "C D Rated Voltage" ""
+			(at 275.59 62.23 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 275.59 62.23 90)
 			(effects
 				(font
@@ -15829,6 +16133,15 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" ""
+			(at 198.12 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "75837858-e386-4337-9eb8-7ed49c14659d")
 		)
@@ -15942,6 +16255,15 @@
 			)
 		)
 		(property "Manufacturer PN" "STM32F405RGT7"
+			(at 96.52 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 96.52 95.25 0)
 			(effects
 				(font

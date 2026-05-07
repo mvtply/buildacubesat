@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "bac EPS BQ25306 Battery Charger Module v1")
-		(date "2026-04-30")
+		(date "2026-05-04")
 		(rev "3")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
@@ -5860,7 +5860,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603"
 			(at 65.786 137.414 90)
 			(effects
 				(font
@@ -5870,7 +5870,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "Datasheet"
+		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
 			(at 66.04 137.16 0)
 			(effects
 				(font
@@ -5888,7 +5888,7 @@
 				(hide yes)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 65.786 138.684 90)
 			(effects
 				(font
@@ -5907,15 +5907,6 @@
 		)
 		(property "C Class" ""
 			(at 68.072 137.16 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Rated Voltage" ""
-			(at 69.088 137.16 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -5950,7 +5941,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Vishay Dale"
 			(at 73.152 137.16 0)
 			(effects
 				(font
@@ -5959,20 +5950,11 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer PN" ""
+		(property "Manufacturer PN" "TNPW060323K2BEEA"
 			(at 74.168 137.16 0)
 			(effects
 				(font
 					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "Size" "0603"
-			(at 60.96 137.16 90)
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
@@ -5986,7 +5968,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "0603"
 			(at 60.96 137.16 90)
 			(effects
 				(font
@@ -6014,6 +5996,24 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 60.96 137.16 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "Indicated part number is 0.1%, which is ok"
+			(at 60.96 137.16 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C D Rated Voltage" ""
 			(at 60.96 137.16 90)
 			(effects
 				(font
@@ -6074,7 +6074,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "Datasheet"
+		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
 			(at 71.12 66.04 0)
 			(effects
 				(font
@@ -6092,7 +6092,7 @@
 				(hide yes)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 72.644 67.564 90)
 			(effects
 				(font
@@ -6111,15 +6111,6 @@
 		)
 		(property "C Class" ""
 			(at 69.088 66.04 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Rated Voltage" ""
-			(at 68.072 66.04 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -6154,7 +6145,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Vishay Dale"
 			(at 64.008 66.04 0)
 			(effects
 				(font
@@ -6163,20 +6154,11 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer PN" ""
+		(property "Manufacturer PN" "TNPW0603100KFHEA"
 			(at 62.992 66.04 0)
 			(effects
 				(font
 					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "Size" "0603"
-			(at 73.406 66.294 90)
-			(effects
-				(font
-					(size 0.762 0.762)
 				)
 				(hide yes)
 			)
@@ -6190,7 +6172,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "0603"
 			(at 76.2 66.04 90)
 			(effects
 				(font
@@ -6218,6 +6200,24 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 76.2 66.04 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
+			(at 76.2 66.04 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C D Rated Voltage" ""
 			(at 76.2 66.04 90)
 			(effects
 				(font
@@ -6267,7 +6267,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603"
 			(at 65.786 129.794 90)
 			(effects
 				(font
@@ -6277,7 +6277,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "Datasheet"
+		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
 			(at 66.04 129.54 0)
 			(effects
 				(font
@@ -6295,7 +6295,7 @@
 				(hide yes)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 65.786 131.064 90)
 			(effects
 				(font
@@ -6314,15 +6314,6 @@
 		)
 		(property "C Class" ""
 			(at 68.072 129.54 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Rated Voltage" ""
-			(at 69.088 129.54 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -6357,7 +6348,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Vishay Dale"
 			(at 73.152 129.54 0)
 			(effects
 				(font
@@ -6366,20 +6357,11 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer PN" ""
+		(property "Manufacturer PN" "TNPW06034K53BEEA"
 			(at 74.168 129.54 0)
 			(effects
 				(font
 					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "Size" "0603"
-			(at 60.96 129.54 90)
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
@@ -6393,7 +6375,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "0603"
 			(at 60.96 129.54 90)
 			(effects
 				(font
@@ -6421,6 +6403,24 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 60.96 129.54 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "Indicated part number is 0.1%, which is ok"
+			(at 60.96 129.54 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C D Rated Voltage" ""
 			(at 60.96 129.54 90)
 			(effects
 				(font
@@ -6480,7 +6480,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "Datasheet"
+		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
 			(at 104.14 100.33 0)
 			(effects
 				(font
@@ -6498,7 +6498,7 @@
 				(hide yes)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 104.14 101.6 90)
 			(effects
 				(font
@@ -6517,15 +6517,6 @@
 		)
 		(property "C Class" ""
 			(at 106.172 100.33 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Rated Voltage" ""
-			(at 107.188 100.33 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -6560,7 +6551,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Vishay Dale"
 			(at 111.252 100.33 0)
 			(effects
 				(font
@@ -6569,20 +6560,11 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer PN" ""
+		(property "Manufacturer PN" "TNPW060310K0FHEA"
 			(at 112.268 100.33 0)
 			(effects
 				(font
 					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "Size" "0603"
-			(at 99.06 100.33 90)
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
@@ -6596,7 +6578,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "0603"
 			(at 99.06 100.33 90)
 			(effects
 				(font
@@ -6624,6 +6606,24 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 99.06 100.33 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "Indicated part number is 0.125W, which is ok"
+			(at 99.06 100.33 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C D Rated Voltage" ""
 			(at 99.06 100.33 90)
 			(effects
 				(font
@@ -6816,7 +6816,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM21BZ71E106KE15-01.pdf"
 			(at 129.54 56.134 0)
 			(effects
 				(font
@@ -6834,7 +6834,7 @@
 				(hide yes)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 130.302 48.514 0)
 			(effects
 				(font
@@ -6845,15 +6845,6 @@
 		)
 		(property "Tolerance" "10%"
 			(at 129.54 57.15 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Rated Voltage" "25V"
-			(at 129.54 59.182 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -6897,7 +6888,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Murata Electronics"
 			(at 129.54 63.246 0)
 			(effects
 				(font
@@ -6906,21 +6897,13 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer PN" ""
+		(property "Manufacturer PN" "GRM21BZ71E106KE15L"
 			(at 129.54 64.262 0)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
 				(hide yes)
-			)
-		)
-		(property "Size" "0805"
-			(at 134.62 47.244 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
 			)
 		)
 		(property "Equivalent Series Resistance" ""
@@ -6932,7 +6915,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "0805"
 			(at 129.54 45.72 0)
 			(effects
 				(font
@@ -6960,6 +6943,24 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 129.54 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C D Rated Voltage" "25V"
+			(at 129.54 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 129.54 45.72 0)
 			(effects
 				(font
@@ -7084,7 +7085,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "Datasheet"
+		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
 			(at 68.58 107.95 0)
 			(effects
 				(font
@@ -7102,7 +7103,7 @@
 				(hide yes)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 68.326 109.474 90)
 			(effects
 				(font
@@ -7121,15 +7122,6 @@
 		)
 		(property "C Class" ""
 			(at 70.612 107.95 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Rated Voltage" ""
-			(at 71.628 107.95 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -7164,7 +7156,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Vishay Dale"
 			(at 75.692 107.95 0)
 			(effects
 				(font
@@ -7173,20 +7165,11 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer PN" ""
+		(property "Manufacturer PN" "TNPW0603100KFHEA"
 			(at 76.708 107.95 0)
 			(effects
 				(font
 					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "Size" "0603"
-			(at 63.5 107.95 90)
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
@@ -7200,7 +7183,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "0603"
 			(at 63.5 107.95 90)
 			(effects
 				(font
@@ -7228,6 +7211,24 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 63.5 107.95 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
+			(at 63.5 107.95 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C D Rated Voltage" ""
 			(at 63.5 107.95 90)
 			(effects
 				(font
@@ -7322,9 +7323,9 @@
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "201ef06d-bdfa-45ba-80e9-b986f94eabfc")
 		(property "Reference" "TP5"
 			(at 187.706 128.524 90)
@@ -7351,7 +7352,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 194.31 134.62 0)
 			(effects
 				(font
@@ -7362,15 +7363,6 @@
 		)
 		(property "Description" "test point"
 			(at 194.31 129.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Size" ""
-			(at 194.31 129.54 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7415,6 +7407,33 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 194.31 129.54 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
+			(at 194.31 129.54 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" "True"
+			(at 194.31 129.54 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 194.31 129.54 90)
 			(effects
 				(font
@@ -7537,7 +7556,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM21BZ71E106KE15-01.pdf"
 			(at 130.81 110.744 0)
 			(effects
 				(font
@@ -7555,7 +7574,7 @@
 				(hide yes)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 131.572 103.124 0)
 			(effects
 				(font
@@ -7566,15 +7585,6 @@
 		)
 		(property "Tolerance" "10%"
 			(at 130.81 111.76 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Rated Voltage" "25V"
-			(at 130.81 113.792 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -7618,7 +7628,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Murata Electronics"
 			(at 130.81 117.856 0)
 			(effects
 				(font
@@ -7627,21 +7637,13 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer PN" ""
+		(property "Manufacturer PN" "GRM21BZ71E106KE15L"
 			(at 130.81 118.872 0)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
 				(hide yes)
-			)
-		)
-		(property "Size" "0805"
-			(at 135.89 101.854 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
 			)
 		)
 		(property "Equivalent Series Resistance" ""
@@ -7653,7 +7655,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "0805"
 			(at 130.81 100.33 0)
 			(effects
 				(font
@@ -7681,6 +7683,24 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 130.81 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C D Rated Voltage" "25V"
+			(at 130.81 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 130.81 100.33 0)
 			(effects
 				(font
@@ -7758,15 +7778,6 @@
 				(hide yes)
 			)
 		)
-		(property "Size" ""
-			(at 100.33 57.15 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
 		(property "Equivalent Series Resistance" ""
 			(at 100.33 57.15 0)
 			(effects
@@ -7776,7 +7787,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "WQFN (3x3)"
 			(at 100.33 57.15 0)
 			(effects
 				(font
@@ -7804,6 +7815,33 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 100.33 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
+			(at 100.33 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 100.33 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer PN" "BQ25306RTER"
 			(at 100.33 57.15 0)
 			(effects
 				(font
@@ -8004,15 +8042,6 @@
 				(hide yes)
 			)
 		)
-		(property "Size" "0603"
-			(at 107.95 133.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
 		(property "Equivalent Series Resistance" ""
 			(at 107.95 133.35 0)
 			(effects
@@ -8022,7 +8051,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "0603"
 			(at 107.95 133.35 0)
 			(effects
 				(font
@@ -8050,6 +8079,33 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 107.95 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
+			(at 107.95 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 107.95 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer PN" "150060AS55040"
 			(at 107.95 133.35 0)
 			(effects
 				(font
@@ -8164,7 +8220,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603"
 			(at 68.326 100.584 90)
 			(effects
 				(font
@@ -8174,7 +8230,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "Datasheet"
+		(property "Datasheet" "https://www.koaspeer.com/pdfs/RN73H.pdf"
 			(at 68.58 100.33 0)
 			(effects
 				(font
@@ -8192,7 +8248,7 @@
 				(hide yes)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 68.326 101.854 90)
 			(effects
 				(font
@@ -8211,15 +8267,6 @@
 		)
 		(property "C Class" ""
 			(at 70.612 100.33 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Rated Voltage" ""
-			(at 71.628 100.33 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -8254,7 +8301,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "KOA Speer"
 			(at 75.692 100.33 0)
 			(effects
 				(font
@@ -8263,20 +8310,11 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer PN" ""
+		(property "Manufacturer PN" "RN73H1JTTD6573F100"
 			(at 76.708 100.33 0)
 			(effects
 				(font
 					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "Size" "0603"
-			(at 63.5 100.33 90)
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
@@ -8290,7 +8328,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "0603"
 			(at 63.5 100.33 90)
 			(effects
 				(font
@@ -8326,6 +8364,24 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" "Indicated part number is 0.1W, which is ok"
+			(at 63.5 100.33 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C D Rated Voltage" ""
+			(at 63.5 100.33 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "4eecdf2e-6f71-42af-8172-e09990bbc446")
 		)
@@ -8346,9 +8402,9 @@
 		(at 163.83 129.54 270)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "60009e03-36db-40cd-80ae-85342c680c55")
 		(property "Reference" "TP2"
@@ -8378,7 +8434,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 163.83 134.62 0)
 			(effects
 				(font
@@ -8389,15 +8445,6 @@
 		)
 		(property "Description" "test point"
 			(at 163.83 129.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Size" ""
-			(at 163.83 129.54 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8442,6 +8489,33 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 163.83 129.54 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
+			(at 163.83 129.54 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" "True"
+			(at 163.83 129.54 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 163.83 129.54 90)
 			(effects
 				(font
@@ -8598,9 +8672,9 @@
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "67e535e8-e1d6-4521-8a45-d0e71a1b75d2")
 		(property "Reference" "TP4"
@@ -8630,7 +8704,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 194.31 129.54 0)
 			(effects
 				(font
@@ -8641,15 +8715,6 @@
 		)
 		(property "Description" "test point"
 			(at 194.31 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Size" ""
-			(at 194.31 124.46 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8694,6 +8759,33 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 194.31 124.46 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
+			(at 194.31 124.46 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" "True"
+			(at 194.31 124.46 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 194.31 124.46 90)
 			(effects
 				(font
@@ -8817,7 +8909,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188Z71C225KE43-01A.pdf"
 			(at 120.65 110.744 0)
 			(effects
 				(font
@@ -8835,7 +8927,7 @@
 				(hide yes)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 121.412 103.124 0)
 			(effects
 				(font
@@ -8846,15 +8938,6 @@
 		)
 		(property "Tolerance" "10%"
 			(at 120.65 111.76 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Rated Voltage" "25V"
-			(at 120.65 113.792 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -8898,7 +8981,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Murata Electronics"
 			(at 120.65 117.856 0)
 			(effects
 				(font
@@ -8907,21 +8990,13 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer PN" ""
+		(property "Manufacturer PN" "GRM188Z71C225KE43D"
 			(at 120.65 118.872 0)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
 				(hide yes)
-			)
-		)
-		(property "Size" "0603"
-			(at 125.73 101.854 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
 			)
 		)
 		(property "Equivalent Series Resistance" ""
@@ -8933,7 +9008,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "0603"
 			(at 120.65 100.33 0)
 			(effects
 				(font
@@ -8969,6 +9044,24 @@
 				(hide yes)
 			)
 		)
+		(property "C D Rated Voltage" "25V"
+			(at 120.65 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
+			(at 120.65 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "f3e92494-3b37-4505-8087-3ca2df9ff486")
 		)
@@ -8989,9 +9082,9 @@
 		(at 163.83 124.46 270)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "6cc72633-3a9e-4310-abe0-315ad4a97080")
 		(property "Reference" "TP1"
@@ -9021,7 +9114,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 163.83 129.54 0)
 			(effects
 				(font
@@ -9032,15 +9125,6 @@
 		)
 		(property "Description" "test point"
 			(at 163.83 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Size" ""
-			(at 163.83 124.46 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9085,6 +9169,33 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 163.83 124.46 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
+			(at 163.83 124.46 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" "True"
+			(at 163.83 124.46 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 163.83 124.46 90)
 			(effects
 				(font
@@ -9141,7 +9252,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "Datasheet"
+		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
 			(at 104.14 106.68 0)
 			(effects
 				(font
@@ -9159,7 +9270,7 @@
 				(hide yes)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 104.14 107.95 90)
 			(effects
 				(font
@@ -9178,15 +9289,6 @@
 		)
 		(property "C Class" ""
 			(at 106.172 106.68 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Rated Voltage" ""
-			(at 107.188 106.68 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -9221,7 +9323,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Vishay Dale"
 			(at 111.252 106.68 0)
 			(effects
 				(font
@@ -9230,20 +9332,11 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer PN" ""
+		(property "Manufacturer PN" "TNPW060310K0FHEA"
 			(at 112.268 106.68 0)
 			(effects
 				(font
 					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "Size" "0603"
-			(at 99.06 106.68 90)
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
@@ -9257,7 +9350,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "0603"
 			(at 99.06 106.68 90)
 			(effects
 				(font
@@ -9285,6 +9378,24 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 99.06 106.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "Indicated part number is 0.125W, which is ok"
+			(at 99.06 106.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C D Rated Voltage" ""
 			(at 99.06 106.68 90)
 			(effects
 				(font
@@ -9444,7 +9555,7 @@
 		(at 204.47 73.66 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "82beda68-ce1a-4cf4-ae8b-fc6ac2fc19d9")
@@ -9464,7 +9575,7 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:bac-EPS-v2-Module-32P-Pad-Array"
+		(property "Footprint" "bac KiCad Library Footprints v1:bac-EPS-v2-Module-32P-Pad-Module"
 			(at 204.724 103.632 0)
 			(effects
 				(font
@@ -9500,7 +9611,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "25.4x25.4"
 			(at 204.47 73.66 0)
 			(effects
 				(font
@@ -9528,6 +9639,24 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 204.47 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
+			(at 204.47 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 204.47 73.66 0)
 			(effects
 				(font
@@ -9646,9 +9775,9 @@
 		(at 163.83 134.62 270)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "8d9c252c-a4b4-48cd-8027-841193aa8ac9")
 		(property "Reference" "TP3"
@@ -9678,7 +9807,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 163.83 139.7 0)
 			(effects
 				(font
@@ -9689,15 +9818,6 @@
 		)
 		(property "Description" "test point"
 			(at 163.83 134.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Size" ""
-			(at 163.83 134.62 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9742,6 +9862,33 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 163.83 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
+			(at 163.83 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" "True"
+			(at 163.83 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 163.83 134.62 90)
 			(effects
 				(font
@@ -9768,7 +9915,7 @@
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp yes)
 		(uuid "907fb327-2e4b-4a55-b19a-64f58f6dca50")
@@ -9780,7 +9927,7 @@
 				)
 			)
 		)
-		(property "Value" "0"
+		(property "Value" "0R"
 			(at 138.938 128.778 0)
 			(effects
 				(font
@@ -9799,7 +9946,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "Datasheet"
+		(property "Datasheet" "https://www.vishay.com/docs/28700/mcx0x0xpre.pdf"
 			(at 138.43 132.08 0)
 			(effects
 				(font
@@ -9817,7 +9964,7 @@
 				(hide yes)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 138.684 130.048 0)
 			(effects
 				(font
@@ -9826,7 +9973,7 @@
 				(hide yes)
 			)
 		)
-		(property "Tolerance" "1%"
+		(property "Tolerance" ""
 			(at 138.43 133.096 0)
 			(effects
 				(font
@@ -9844,16 +9991,7 @@
 				(hide yes)
 			)
 		)
-		(property "C Rated Voltage" ""
-			(at 138.43 135.128 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "R Rated Power" "0.2W"
+		(property "R Rated Power" ""
 			(at 138.43 136.144 0)
 			(effects
 				(font
@@ -9880,7 +10018,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Vishay Dale"
 			(at 138.43 139.192 0)
 			(effects
 				(font
@@ -9889,20 +10027,11 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer PN" ""
+		(property "Manufacturer PN" "MCT06030Z0000ZP500"
 			(at 138.43 140.208 0)
 			(effects
 				(font
 					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "Size" "0603"
-			(at 138.43 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
@@ -9916,7 +10045,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "0603"
 			(at 138.43 127 0)
 			(effects
 				(font
@@ -9944,6 +10073,42 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 138.43 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
+			(at 138.43 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" "True"
+			(at 138.43 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
+			(at 138.43 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C D Rated Voltage" ""
 			(at 138.43 127 0)
 			(effects
 				(font
@@ -10385,7 +10550,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-10k"
 			(at 99.822 135.128 0)
 			(effects
 				(font
@@ -10395,7 +10560,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "Datasheet"
+		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
 			(at 100.33 138.43 0)
 			(effects
 				(font
@@ -10413,7 +10578,7 @@
 				(hide yes)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 100.584 136.398 0)
 			(effects
 				(font
@@ -10432,15 +10597,6 @@
 		)
 		(property "C Class" ""
 			(at 100.33 140.462 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Rated Voltage" ""
-			(at 100.33 141.478 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10475,7 +10631,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Vishay Dale"
 			(at 100.33 145.542 0)
 			(effects
 				(font
@@ -10484,20 +10640,11 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer PN" ""
+		(property "Manufacturer PN" "TNPW060310K0FHEA"
 			(at 100.33 146.558 0)
 			(effects
 				(font
 					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "Size" "0603"
-			(at 100.33 133.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
@@ -10511,7 +10658,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "0603"
 			(at 100.33 133.35 0)
 			(effects
 				(font
@@ -10539,6 +10686,24 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 100.33 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" "Indicated part number is 0.125W, which is ok"
+			(at 100.33 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C D Rated Voltage" ""
 			(at 100.33 133.35 0)
 			(effects
 				(font
@@ -10664,7 +10829,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/885012206057.pdf"
 			(at 74.93 110.744 0)
 			(effects
 				(font
@@ -10682,7 +10847,7 @@
 				(hide yes)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 75.692 103.124 0)
 			(effects
 				(font
@@ -10693,15 +10858,6 @@
 		)
 		(property "Tolerance" "10%"
 			(at 74.93 111.76 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Rated Voltage" "25V"
-			(at 74.93 113.792 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10745,7 +10901,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Würth Elektronik"
 			(at 74.93 117.856 0)
 			(effects
 				(font
@@ -10754,21 +10910,13 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer PN" ""
+		(property "Manufacturer PN" "885012206057"
 			(at 74.93 118.872 0)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
 				(hide yes)
-			)
-		)
-		(property "Size" "0603"
-			(at 80.264 101.854 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
 			)
 		)
 		(property "Equivalent Series Resistance" ""
@@ -10780,7 +10928,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "0603"
 			(at 74.93 100.33 0)
 			(effects
 				(font
@@ -10808,6 +10956,24 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 74.93 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C D Rated Voltage" "25V"
+			(at 74.93 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 74.93 100.33 0)
 			(effects
 				(font
@@ -10868,7 +11034,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_C1002_X7R_SMD"
 			(at 119.38 56.134 0)
 			(effects
 				(font
@@ -10886,7 +11052,7 @@
 				(hide yes)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 120.142 48.514 0)
 			(effects
 				(font
@@ -10897,15 +11063,6 @@
 		)
 		(property "Tolerance" "10%"
 			(at 119.38 57.15 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Rated Voltage" "25V"
-			(at 119.38 59.182 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -10949,7 +11106,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "KEMET"
 			(at 119.38 63.246 0)
 			(effects
 				(font
@@ -10958,21 +11115,13 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer PN" ""
+		(property "Manufacturer PN" "C0603C470K3RACTU"
 			(at 119.38 64.262 0)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
 				(hide yes)
-			)
-		)
-		(property "Size" "0603"
-			(at 124.46 47.244 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
 			)
 		)
 		(property "Equivalent Series Resistance" ""
@@ -10984,7 +11133,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "0603"
 			(at 119.38 45.72 0)
 			(effects
 				(font
@@ -11012,6 +11161,24 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 119.38 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C D Rated Voltage" "25V"
+			(at 119.38 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 119.38 45.72 0)
 			(effects
 				(font
@@ -11105,14 +11272,6 @@
 				(justify left)
 			)
 		)
-		(property "Size" "4.1 x 4.1 mm"
-			(at 131.318 39.624 90)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
 		(property "Equivalent Series Resistance" ""
 			(at 124.46 41.91 90)
 			(effects
@@ -11122,7 +11281,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "4.1x4.1"
 			(at 124.46 41.91 90)
 			(effects
 				(font
@@ -11150,6 +11309,15 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 124.46 41.91 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 124.46 41.91 90)
 			(effects
 				(font
@@ -11210,7 +11378,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188Z71C225KE43-01A.pdf"
 			(at 140.97 110.744 0)
 			(effects
 				(font
@@ -11228,7 +11396,7 @@
 				(hide yes)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 141.732 103.124 0)
 			(effects
 				(font
@@ -11239,15 +11407,6 @@
 		)
 		(property "Tolerance" "10%"
 			(at 140.97 111.76 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "C Rated Voltage" "25V"
-			(at 140.97 113.792 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -11291,7 +11450,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Murata Electronics"
 			(at 140.97 117.856 0)
 			(effects
 				(font
@@ -11300,21 +11459,13 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer PN" ""
+		(property "Manufacturer PN" "GRM188Z71C225KE43D"
 			(at 140.97 118.872 0)
 			(effects
 				(font
 					(size 0.635 0.635)
 				)
 				(hide yes)
-			)
-		)
-		(property "Size" "0603"
-			(at 146.05 101.854 0)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
 			)
 		)
 		(property "Equivalent Series Resistance" ""
@@ -11326,7 +11477,7 @@
 				(hide yes)
 			)
 		)
-		(property "Package" ""
+		(property "Package" "0603"
 			(at 140.97 100.33 0)
 			(effects
 				(font
@@ -11354,6 +11505,24 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 140.97 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C D Rated Voltage" "25V"
+			(at 140.97 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 140.97 100.33 0)
 			(effects
 				(font
@@ -11383,9 +11552,9 @@
 		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "c0bd6636-8f5a-475d-bd80-c4db534781c4")
 		(property "Reference" "TP6"
 			(at 187.706 133.604 90)
@@ -11412,7 +11581,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 194.31 139.7 0)
 			(effects
 				(font
@@ -11423,15 +11592,6 @@
 		)
 		(property "Description" "test point"
 			(at 194.31 134.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Size" ""
-			(at 194.31 134.62 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11476,6 +11636,33 @@
 			)
 		)
 		(property "Temperature Coefficient" ""
+			(at 194.31 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM" "False"
+			(at 194.31 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DNP" "True"
+			(at 194.31 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
 			(at 194.31 134.62 90)
 			(effects
 				(font
@@ -11679,15 +11866,6 @@
 				(hide yes)
 			)
 		)
-		(property "Size" ""
-			(at 78.74 133.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
 		(property "Equivalent Series Resistance" ""
 			(at 78.74 133.35 0)
 			(effects
@@ -11733,6 +11911,33 @@
 				(hide yes)
 			)
 		)
+		(property "Notes" ""
+			(at 78.74 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Semtec"
+			(at 78.74 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer PN" "103AT-2"
+			(at 78.74 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "7c28089f-b40c-410d-8122-a5b000d37d6e")
 		)
@@ -11765,7 +11970,7 @@
 				)
 			)
 		)
-		(property "Value" "100K"
+		(property "Value" "100k"
 			(at 120.015 65.405 0)
 			(effects
 				(font
@@ -11773,7 +11978,7 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-Solder-Jumper"
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-Jumper"
 			(at 121.666 73.66 0)
 			(effects
 				(font
@@ -11782,7 +11987,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
 			(at 121.92 74.676 0)
 			(effects
 				(font
@@ -11808,7 +12013,7 @@
 				)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
 			(at 122.555 66.675 0)
 			(effects
 				(font
@@ -11827,15 +12032,6 @@
 		)
 		(property "C Class" ""
 			(at 121.92 76.708 0)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-				(hide yes)
-			)
-		)
-		(property "C/D Rated Voltage" ""
-			(at 121.92 77.724 0)
 			(effects
 				(font
 					(size 0.635 0.635)
@@ -11870,7 +12066,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Vishay Dale"
 			(at 121.92 81.788 0)
 			(effects
 				(font
@@ -11879,7 +12075,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer PN" ""
+		(property "Manufacturer PN" "TNPW0603100KFHEA"
 			(at 121.92 82.804 0)
 			(effects
 				(font
@@ -11888,7 +12084,7 @@
 				(hide yes)
 			)
 		)
-		(property "BOM" ""
+		(property "BOM" "False"
 			(at 121.92 76.962 0)
 			(effects
 				(font
@@ -11897,8 +12093,26 @@
 				(hide yes)
 			)
 		)
-		(property "DNP" ""
+		(property "DNP" "True"
 			(at 121.92 74.676 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Notes" ""
+			(at 121.92 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "C D Rated Voltage" ""
+			(at 121.92 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)

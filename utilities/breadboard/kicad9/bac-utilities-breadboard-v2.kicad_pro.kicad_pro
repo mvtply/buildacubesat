@@ -49,7 +49,7 @@
         "silk_text_upright": false,
         "zones": {
           "45_degree_only": true,
-          "min_clearance": 0.0
+          "min_clearance": 0.2
         }
       },
       "diff_pair_dimensions": [
@@ -69,7 +69,92 @@
           "width": 0.2
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "hole_clearance|161010000|137992000|562a9185-d836-4bd0-8c84-56a00cb84454|8ad8b6d3-8bf5-4c2f-bc2f-930fc6ee5841",
+          "Known issue with this footprint"
+        ],
+        [
+          "holes_co_located|140010000|137992000|a8d5b1dd-665c-447d-a185-0904fceae4ea|e37419a8-17c3-4367-abd0-3f407d7b0aeb",
+          "Known issue with this footprint"
+        ],
+        [
+          "holes_co_located|160010000|137992000|75dc6d5f-c2a2-4a9e-8243-213e1c68e9e7|8ad8b6d3-8bf5-4c2f-bc2f-930fc6ee5841",
+          "Known issue with this footprint"
+        ],
+        [
+          "lib_footprint_mismatch|115863604|134136396|88a6d6be-5b49-4778-9be3-dace391374ac|00000000-0000-0000-0000-000000000000",
+          "Ok"
+        ],
+        [
+          "lib_footprint_mismatch|115863604|65863604|c1f5a527-ef58-476d-bb7d-5c473acb3f13|00000000-0000-0000-0000-000000000000",
+          "Ok"
+        ],
+        [
+          "lib_footprint_mismatch|184136396|134136396|dd99c052-3e4c-40d7-99b9-e5270270c88c|00000000-0000-0000-0000-000000000000",
+          "Ok"
+        ],
+        [
+          "lib_footprint_mismatch|184136396|65863604|45e45d2a-9010-4cf3-b415-1eaf479f6919|00000000-0000-0000-0000-000000000000",
+          "Ok"
+        ],
+        [
+          "padstack|140010000|137992000|a8d5b1dd-665c-447d-a185-0904fceae4ea|00000000-0000-0000-0000-000000000000",
+          "Known issue with this footprint"
+        ],
+        [
+          "padstack|140010000|137992000|e37419a8-17c3-4367-abd0-3f407d7b0aeb|00000000-0000-0000-0000-000000000000",
+          "Known issue with this footprint"
+        ],
+        [
+          "padstack|160010000|137992000|75dc6d5f-c2a2-4a9e-8243-213e1c68e9e7|00000000-0000-0000-0000-000000000000",
+          "Known issue with this footprint"
+        ],
+        [
+          "padstack|160010000|137992000|8ad8b6d3-8bf5-4c2f-bc2f-930fc6ee5841|00000000-0000-0000-0000-000000000000",
+          "Known issue with this footprint"
+        ],
+        [
+          "solder_mask_bridge|161010000|137992000|75dc6d5f-c2a2-4a9e-8243-213e1c68e9e7|1e6c4287-4917-4829-b561-72d29d0a2b4d",
+          "Known issue with this footprint"
+        ],
+        [
+          "solder_mask_bridge|161010000|137992000|75dc6d5f-c2a2-4a9e-8243-213e1c68e9e7|562a9185-d836-4bd0-8c84-56a00cb84454",
+          "Known issue with this footprint"
+        ],
+        [
+          "solder_mask_bridge|161010000|137992000|8ad8b6d3-8bf5-4c2f-bc2f-930fc6ee5841|1e6c4287-4917-4829-b561-72d29d0a2b4d",
+          "Known issue with this footprint"
+        ],
+        [
+          "solder_mask_bridge|161010000|137992000|8ad8b6d3-8bf5-4c2f-bc2f-930fc6ee5841|562a9185-d836-4bd0-8c84-56a00cb84454",
+          "Known issue with this footprint"
+        ],
+        [
+          "unconnected_items|147260000|139392000|F.Cu|4|fe6a399b-2b45-4487-baca-b0946ae9ec76|512f580c-847b-4d17-870d-1759bbaef78b",
+          "Intentional and documented in README"
+        ],
+        [
+          "unconnected_items|147760000|139392000|F.Cu|4|f774c6e6-dd43-4fc8-85e2-a0ad994e1be0|8732ddd5-5cb2-4d98-aa66-803fabed2601",
+          "Intentional and documented in README"
+        ],
+        [
+          "unconnected_items|149260000|136592000|F.Cu|4|10187391-79db-4995-ac9a-60f02d66cf02|ea12142f-ea12-442f-aa12-142fea12142f",
+          "Intentional and documented in README"
+        ],
+        [
+          "unconnected_items|149260000|139392000|F.Cu|4|88009ca6-ea12-442f-aa12-142fea12142f|7571b213-3c5e-450b-b18c-d7843c5e250b",
+          "Intentional and documented in README"
+        ],
+        [
+          "unconnected_items|149760000|136592000|F.Cu|4|318cd784-9755-4d8b-8ac3-b3a7c29ad40e|465de638-695b-4807-974d-c4d5feb1f820",
+          "Intentional and documented in README"
+        ],
+        [
+          "unconnected_items|149760000|139392000|F.Cu|4|ce3df174-21f3-463a-b95e-a4b0bf2226bb|253a880f-d2c8-4b6e-a8ed-0f4ddaec1786",
+          "Intentional and documented in README"
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -79,7 +164,7 @@
         "connection_width": "warning",
         "copper_edge_clearance": "warning",
         "copper_sliver": "warning",
-        "courtyards_overlap": "error",
+        "courtyards_overlap": "ignore",
         "creepage": "error",
         "diff_pair_gap_out_of_range": "error",
         "diff_pair_uncoupled_length_too_long": "error",
@@ -88,7 +173,7 @@
         "extra_footprint": "warning",
         "footprint": "error",
         "footprint_filters_mismatch": "ignore",
-        "footprint_symbol_mismatch": "warning",
+        "footprint_symbol_mismatch": "ignore",
         "footprint_type_mismatch": "error",
         "hole_clearance": "warning",
         "hole_near_hole": "error",
@@ -114,7 +199,7 @@
         "shorting_items": "error",
         "silk_edge_clearance": "warning",
         "silk_over_copper": "ignore",
-        "silk_overlap": "warning",
+        "silk_overlap": "ignore",
         "skew_out_of_range": "error",
         "solder_mask_bridge": "warning",
         "starved_thermal": "error",
@@ -150,10 +235,10 @@
         "min_silk_clearance": 0.1,
         "min_text_height": 0.8,
         "min_text_thickness": 0.1,
-        "min_through_hole_diameter": 0.3,
+        "min_through_hole_diameter": 0.2,
         "min_track_width": 0.15,
         "min_via_annular_width": 0.15,
-        "min_via_diameter": 0.3,
+        "min_via_diameter": 0.2,
         "solder_mask_to_copper_clearance": 0.1,
         "use_height_for_length_calcs": true
       },
@@ -245,20 +330,12 @@
           "drill": 0.0
         },
         {
+          "diameter": 0.5,
+          "drill": 0.2
+        },
+        {
           "diameter": 0.6,
           "drill": 0.3
-        },
-        {
-          "diameter": 0.8,
-          "drill": 0.4
-        },
-        {
-          "diameter": 1.0,
-          "drill": 0.5
-        },
-        {
-          "diameter": 1.5,
-          "drill": 1.0
         }
       ],
       "zones_allow_external_fillets": true,
@@ -495,6 +572,7 @@
       "single_global_label": "ignore",
       "unannotated": "error",
       "unconnected_wire_endpoint": "warning",
+      "undefined_netclass": "error",
       "unit_value_mismatch": "error",
       "unresolved_variable": "error",
       "wire_dangling": "error"
@@ -512,7 +590,7 @@
     ]
   },
   "meta": {
-    "filename": "bac-utilities-breadboard-v1.kicad_pro",
+    "filename": "bac-utilities-breadboard-v2.kicad_pro.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -767,7 +845,7 @@
       "svg": "",
       "vrml": ""
     },
-    "page_layout_descr_file": "bac-v1.kicad_wks"
+    "page_layout_descr_file": "kicad-embed://bac-kicad-template-blank-v1.kicad_wks"
   },
   "schematic": {
     "annotate_start_num": 0,
@@ -936,7 +1014,7 @@
       "model_mode": 0,
       "workbook_filename": ""
     },
-    "page_layout_descr_file": "bac-v1.kicad_wks",
+    "page_layout_descr_file": "kicad-embed://bac-kicad-template-blank-v1.kicad_wks",
     "plot_directory": "",
     "space_save_all_events": true,
     "spice_adjust_passive_values": false,
@@ -955,8 +1033,8 @@
       "Root"
     ],
     [
-      "765b953e-eae2-412d-b6f0-29fc9cad25bb",
-      "bacBus Connectors"
+      "be2915c3-8515-4d46-8e67-f805b7723fd1",
+      "bacBus Connectors1"
     ]
   ],
   "text_variables": {}
