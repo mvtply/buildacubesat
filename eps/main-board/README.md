@@ -1,17 +1,31 @@
-# EPS Main Board
+# EPS Main Board v2
 
 **Subsystem**: EPS
-**Status**: In Development. Layout done, community review in progress.
+**Status**: 🧪 Sample boards ordered for testing
 
-**Development Files**:
-- **Version**: v2r1.1
-- **KiCad 9**: [`kicad9/`](kicad9/)
+**Design Files**:
+- **Version**: v2r2
+- **KiCad**: [`kicad10/`](kicad10/)
 - **STM32CubeMX**: [`stm32cubemx/`](stm32cubemx/)
 
-<!--**Latest Release**:
-- **Version**: v2r1
-- **Date**: UNRELEASED
-- **KiCad**: v10-->
+**Manufacturing Files**:
+- **Version**: v2r2
+- **KiCad**: v10
+- **Date**: 2026-05-04
+- **Release**: [eps-main-board-v2r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-main-board-v2r2)
+- **Artifacts**:
+    - **Schematics**: Included (PDF)
+    - **Gerbers, Drill and Centroid**: Included (ZIP)
+    - **BOM**: Included (CSV, HTML)
+    - **Panel File**: [Included / WIP / Not Included]
+    - **Instruction**:
+        - **Ordering**: Included (PCBWay: TXT)
+        - **Sourcing**: Included (Digikey: TXT)
+        - **Assembly**: Included (PCBWay: TXT)
+    - **3D Model**: Included (STEP)
+    - **3D Render**: Included (WebP)
+
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-v2r2/bac-eps-main-board-v2r2.webp)
 
 ## Table of Contents
 
@@ -87,7 +101,7 @@ flowchart TB
     MUX -. "Battery bypass jumper\n(JP401, default open)" .-> VBAT
     VBAT --> LDO["LDO + UVLO\nLDO40L, 3V3_AUX"] & VREG["Regulator module\n2x INA219, 3V3_MAIN and 5V_MAIN"]
     MCU["STM32F405 MCU\nWatchdog, RTC backup"] <--> LSW & CAN["2x TCAN334\nCAN FD, redundant"] & SWD["SWD / JTAG\nARM 2x5 header"] & UART["UART debug\n1x4 header"]
-    MCU <== DC System signals ==> BUS["bacBus A (Ym)\nPower + signals"]
+    MCU <== DC system signals ==> BUS["bacBus A (Ym)\nPower + signals"]
     CAN <--> BUS
     VREG == "3.3V, 5V" ==> BUS
     USB -- "USB 2.0" --> MCU
@@ -110,7 +124,7 @@ flowchart TB
 - **Panelization**: No
 - **Mounting**: Top of EPS bay with standoffs and M3x30 bolts and nuts
 - **Stacking**: bacBus connection on Ym using bacBus pinout v4r2
-- **ECAD**: Schematic and layout created in KiCad 9.0.8. Project will be migrated to KiCad 10 before release.
+- **ECAD**: Schematic and layout created in KiCad 9.0.8. and migrated to KiCad 10 for release
 
 ## 4. Key Components
 
@@ -142,7 +156,7 @@ flowchart TB
 
 ### 5.1 Side Panel Connectors
 
-Each side of the EPS main board (Xm, Xp, Ym, Yp) has a 1x14 pad array (J1201–J1204) intended as pogo pin targets for the upcoming side panels and magnetorquers (both in development). The pinout is identical across all four sides, with net names prefixed by side (e.g. MTQ_Xp_A, VPV_Xp). Two pins per side reserved for magnetorquers. In this version of the board, not all connections are routed (please refer to the table below), but each pad has a THT test point that can be used for experimentation. Pad numbering is on the back silkscreen.
+Each side of the EPS main board (Xm, Xp, Ym, Yp) has a 1x14 pad array (J1201–J1204) intended as pogo pin targets for the upcoming side panels and magnetorquers (both in development). The pinout is identical across all four sides, with net names prefixed by side (e.g. MTQ_Xp_A, VPV_Xp). Two pins per side reserved for magnetorquers (1, 14). In this version of the board, two pins are omitted (12, 13) and not all connections are routed (please refer to the table below). Each pad has a THT test point that can be used for experimentation. Pad numbering is on the back silkscreen.
 
 | Pin | Net | Function | Notes |
 |---|---|---|---|
@@ -463,19 +477,7 @@ Test points are arranged in a 2.54mm grid from the center (KiCad parlance: grid 
 | JP901 | CAN-1 split termination | Open (no termination) |
 | JP1001 | CAN-2 split termination | Open (no termination) |
 
-<!--## Files
-- **Design files**: Located in the `kicad9/` folder
-- **Schematics**: [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-minimal-v1r1/bac-eps-main-board-minimal-v1r1-schematic.pdf)
-- **3D Render**:
-  ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-minimal-v1r1/bac-eps-main-board-minimal-v1r1.webp)
 
-## Manufacturing
-- **Release**: [eps-main-board-minimal-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-main-board-minimal-v1r1)
-- **BOM**: Included
-- **Instruction**:
-  - **Ordering**: Included (PCBWay)
-  - **Sourcing**: Not Included
-  - **Assembly**: Not Included-->
 
 ## 13. Known Limitations & Design Decisions
 
