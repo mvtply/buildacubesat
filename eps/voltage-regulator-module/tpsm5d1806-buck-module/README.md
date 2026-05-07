@@ -10,7 +10,7 @@
 **Manufacturing Files**:
 - **Version**: v2r2
 - **KiCad**: v10
-- **Date**: 2026-05-03
+- **Date**: 2026-04-30
 - **Release**: [eps-buck-module-tpsm5d1806-v2r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-buck-module-tpsm5d1806-v2r2)
 - **Artifacts**:
     - **Schematics**: Included (PDF)
@@ -18,7 +18,7 @@
     - **BOM**: Included (CSV, HTML)
     - **Instruction**:
         - **Ordering**: Included (PCBWay: TXT)
-        - **Sourcing**: Included (Digikey: CSV, URL)
+        - **Sourcing**: Included (DigiKey: CSV, URL)
         - **Assembly**: Included (PCBWay: TXT)
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
@@ -29,7 +29,7 @@
 
 This compact 4-layer PCB implements a high-efficiency buck converter stage using the TPSM5D1806 module. It regulates power from a 2s2p battery pack to 3.3V and 5V at up to 4A each (verified on the previous version).
 
-The castellated edges allow it to be used as a modular building block within the EPS stack or as a drop-in regulator in other PCBs. The EPS main board accepts two such DC-DC modules.
+The castellated edges allow it to be used as a modular building block within the EPS stack or as a drop-in regulator in other PCBs.
 
 Please refer to the [datasheet](https://www.ti.com/lit/gpn/tpsm5d1806) for details on the IC.
 
@@ -40,10 +40,14 @@ Please refer to the [datasheet](https://www.ti.com/lit/gpn/tpsm5d1806) for detai
 ## Specifications
 
 - **Dimensions**: 25.4 mm × 25.4 mm
+- **Thickness**: 1.6 mm
 - **Layer Count**: 4
+- **Copper Weight**: 1 oz outer, 1 oz inner
+- **Stackup**: PCBWay standard 4L
+- **Impedance Targets**: Not controlled
 - **Panelization**: No
 - **Mounting**: Castellated edges or THT pin headers for modular integration
-- **ECAD**: Schematic and layout created in KiCad 9.0.8. and migrated to KiCad 10 for release.
+- **ECAD**: Schematic and layout created in KiCad 9.0.8 and migrated to KiCad 10 for release
 
 ## Connectors and Interfaces
 
@@ -98,8 +102,8 @@ EN1 and EN2 (pins 28 and 27) allow external enable control by the EPS main board
 | Version | Date | Summary |
 |---|---|---|
 | v2r2 | 2026-04-30 | New edge cuts for EPS v2 compatibility |
-| v2r1 | Unreleased | Additional output capacitance and power LEDs. Not electrically validated. |
-| v1r2 | [YYYY-MM-DD] | [Summary] |
+| v2r1 | 2026-01-31 | Additional output capacitance and power LEDs. Not electrically validated. |
+| v1r2 | 2025 | Initial DVT release |
 
 ## Notes
 

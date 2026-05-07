@@ -11,7 +11,7 @@
 - **Version**: v2r1
 - **KiCad**: v10
 - **Date**: 2026-05-07
-- **Release**: [v2r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-battery-contact-pcb-18650-2s2p-v2r1)
+- **Release**: [eps-battery-contact-18650-2s2p-v2r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-battery-contact-18650-2s2p-v2r1)
 - **Artifacts**:
     - **Schematics**: Included (PDF)
     - **Gerbers, Drill and Centroid**: Included (ZIP)
@@ -24,7 +24,7 @@
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
 
-    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-battery-contact-pcb-18650-2s2p-v2r1/bac-eps-battery-contact-pcb-18650-2s2p-v2r1-render.webp)
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/attachments/3211f98f-e2c5-4e79-b3f1-9b6823b7a327)
 
 ## Overview
 
@@ -57,11 +57,11 @@ Two contact PCBs are required per battery pack — one on the Ym side and one on
 - **2S2P variant (this revision)**: Only the Yp-side PCB has its Mill-Max pins populated. The Ym-side pins are not required, so each pack uses 4 Mill-Max pins total (not 8).
 - **Eventual 4P and 4S variants**: Use the corresponding contact PCB revision; pin population may differ.
 
-### KiKit panel configuration
+## Panelization
+
+KiKit configuration for panelizing battery contact boards:
 
 - [battery-contact-panel-4x1-kikit-conf.json](../battery-contact-panel-4x1-kikit-conf.json)
-
-KiKit configuration for panelizing **battery contact boards**.
 
 ## Known Limitations & Design Decisions
 
@@ -82,8 +82,8 @@ KiKit configuration for panelizing **battery contact boards**.
 
 - Sample boards have been ordered for testing.
 - The board is intended for hand assembly only: contact domes can be reflowed using the centroid file, but the Mill-Max pins are placed and soldered manually.
-- This board is not flight-qualified.  
--Recommended cell type: LG MJ1.
+- This board is not flight-qualified.
+- Recommended cell type: LG MJ1.
 
 ## License
 

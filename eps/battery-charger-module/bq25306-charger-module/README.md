@@ -18,7 +18,7 @@
     - **BOM**: Included (CSV, HTML)
     - **Instruction**:
         - **Ordering**: Included (PCBWay: TXT)
-        - **Sourcing**: Included (Digikey: CSV, URL)
+        - **Sourcing**: Included (DigiKey: CSV, URL)
         - **Assembly**: Included (PCBWay: TXT)
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
@@ -44,10 +44,16 @@ The BQ25306 features "Input Voltage Dynamic Power Management (VINDPM) tracking":
 ## Specifications
 
 - **Dimensions**: 25.4 mm × 25.4 mm
+- **Thickness**: 1.6 mm
 - **Layer Count**: 2
+- **Copper Weight**: 1 oz
+- **Stackup**: PCBWay standard 2L
+    1. F.Cu — Mix
+    2. B.Cu — Mix
+- **Impedance Targets**: Not controlled
 - **Panelization**: No
 - **Mounting**: Castellated edges or THT pin headers for modular integration
-- **ECAD**: Schematic and layout created in KiCad 9.0.8. and migrated to KiCad 10 for release.
+- **ECAD**: Schematic and layout created in KiCad 9.0.8 and migrated to KiCad 10 for release
 
 ## Connectors and Interfaces
 
@@ -67,7 +73,7 @@ The table below shows currently implemented settings and alternatives.
 | Charge current | ICHG | ICHG = 40000 / RICHG | Datasheet: RICHG, schematic: R3, R4 | 2A: R3 10k R4 10k | 1A: R3 10k R4 30k2, 3A: R3 10k R4 3k3 |
 | Battery charge temperature range | TS | See datasheet rev A, p. 18 | Datasheet: RT1 (top, REGN), TS (center), RT2 (bottom, GND); schematic: R5, TS, R6 | 0°C–45°C: R5 4k53, R6 23k2 | See datasheet rev A, p. 17 |
 | Inductor selection | L | See datasheet rev A, p. 22 | | 2uH2 (VVBUS_MAX > 6.2V) | 1uH (VVBUS_MAX < 6.2V) |
-| STB pin behavior | POL | Float: STB, ground: EN | R9 | DNP: STB | 0: EN |
+| STB pin behavior | POL | Float: STB, ground: EN | R9 (single resistor) | DNP: STB | 0: EN |
 
 ## NTC Thermistor Notes
 

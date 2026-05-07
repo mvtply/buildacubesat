@@ -11,7 +11,7 @@
 - **Version**: v2r1
 - **KiCad**: v10
 - **Date**: 2026-05-07
-- **Release**: [v2r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-breadboard-pcb-v2r1)
+- **Release**: [utils-breadboard-v2r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-breadboard-v2r1)
 - **Artifacts**:
     - **Schematics**: No
     - **Gerbers, Drill and Centroid**: Included (ZIP)
@@ -24,7 +24,7 @@
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
 
-    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-breadboard-pcb-v2r1/bac-utilities-breadboard-v2r1.webp)
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/attachments/3e3d89b1-126e-4fec-94c3-7a02861e350b)
 
 ## Overview
 
@@ -46,14 +46,14 @@ Due to the 2-layer stackup, a subset of signals cannot be routed through (see [K
 - **Edge Cuts**: PCB edge cuts v3r1 (DXF: [`graphics/bac-pcb-v3r1-edgecuts.dxf`](graphics/bac-pcb-v3r1-edgecuts.dxf))
 - **Mounting**: PCB Clamps, PCB Holders
 - **Stacking**: bacBus connector on Ym edge using bacBus pinout v4r1; rotate 180° to use as bacBus B
-- **ECAD**: Schematic and layout created in KiCad 9.0.8. and migrated to KiCad 10 for release
+- **ECAD**: Schematic and layout created in KiCad 9.0.8 and migrated to KiCad 10 for release
 
 ## Connectors and Interfaces
 
 - **bacBus (A or B)**: Single bacBus connector on the Ym edge (bacBus pinout v4r1). The board is symmetric — install at 0° for bacBus A position, or rotate 180° for bacBus B position.
-- **Power buses**: VBAT, 3V3 AUX, 3V3 MAIN, 5V MAIN broken out to 2.54 mm spaced, 1mm diameter PTH
-- **System signals**: All routable bacBus system signals broken out to 2.54 mm spaced, 1mm diameter PTH
-- **GPIO**: GPIO 9 and GPIO 10 broken out to 2.54 mm spaced, 1mm diameter PTH
+- **Power buses**: VBAT, 3V3 AUX, 3V3 MAIN, 5V MAIN broken out to 2.54 mm spaced, 1 mm diameter PTH
+- **System signals**: All routable bacBus system signals broken out to 2.54 mm spaced, 1 mm diameter PTH
+- **GPIO**: GPIO 9 and GPIO 10 broken out to 2.54 mm spaced, 1 mm diameter PTH
 
 ## Known Limitations & Design Decisions
 
@@ -73,7 +73,7 @@ Sample boards have been ordered for testing. Manufacturing files reflect the as-
 
 ## License
 
-[CERN OHL-S 2.0](../../../LICENSE)
+[CERN OHL-S 2.0](../../LICENSE)
 
 ## Contributing
 
