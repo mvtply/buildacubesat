@@ -24,7 +24,7 @@
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
 
-    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/attachments/3211f98f-e2c5-4e79-b3f1-9b6823b7a327)
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-battery-contact-18650-2s2p-v2r1/bac-eps-battery-contact-pcb-18650-2s2p-v2r1-render.webp)
 
 ## Overview
 

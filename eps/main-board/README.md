@@ -25,7 +25,7 @@
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
 
-    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/attachments/e4dc0326-ef03-4151-ab74-dd08c76b8f50)
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-v2r2/bac-eps-main-board-v2r2-render.webp)
 
 ## Table of Contents
 
