@@ -1,4 +1,4 @@
-# bacBus v4r1
+# bacBus v4r2
 
 `bacBus` is a custom M.2-based Key-M interconnect standard used to connect subsystems within the **Build a CubeSat** (BAC) architecture.
 
@@ -26,9 +26,9 @@ To reach from the EPS to the first board on the Zm side, the 32.5mm long interco
 
 ---
 
-## Key Changes in v4r1
+## Key Changes in v4r2
 
-Version **v4r1** introduces a simplified and more robust system architecture with **CAN-based intra-satellite communication**, improved **power distribution**, and additional **system-wide control and safety signals**.
+Version **v4r2** introduces a simplified and more robust system architecture with **CAN-based intra-satellite communication**, improved **power distribution**, and additional **system-wide control and safety signals**.
 
 ### Redundant CAN architecture
 
@@ -99,7 +99,7 @@ Several control and status signals were added to simplify system coordination:
 
 ### Diagram
 
-![bacBus Assembly Render](./bacbus-v4r1-pinout.webp)
+![bacBus Assembly Render](./bacbus-v4r2-pinout.webp)
 
 ---
 
@@ -109,14 +109,14 @@ The following files are provided to simplify hardware design using bacBus.
 
 ### Pinout definition
 
-- [bacBus-v4r1-pinout.pdf](./bacBus-v4r1-pinout.pdf)
-- [bacBus-v4r1-pinout.csv](./bacBus-v4r1-pinout.csv)
+- [bacBus-v4r2-pinout.pdf](./bacBus-v4r2-pinout.pdf)
+- [bacBus-v4r2-pinout.csv](./bacBus-v4r2-pinout.csv)
 
 Contains the full pin definition including signal descriptions and electrical constraints.
 
 ### Pin-to-position lookup table
 
-- [bacBus-v4r1-pin-lut.csv](./bacBus-v4r1-pin-lut.csv)
+- [bacBus-v4r2-pin-lut.csv](./bacBus-v4r2-pin-lut.csv)
 
 Provides mappings between:
 
@@ -140,3 +140,10 @@ KiKit configuration for panelizing **bacBus interconnect boards**.
 Updated **KiCad symbol and footprint presets** for bacBus will be provided soon.
 
 These will likely be released alongside the **KiCad 10** update.
+
+## Revision History
+
+| Version | Date | Summary |
+|---|---|---|
+| v4r2 | 2024-04-21 | Minor change for PCB layout: Switch CAN H and L. |
+| v4r1 | 2026-03-11 | Initial v4 release with switch to CAN, deletion of I2C and SPI, new system level logic signals, user GPIOs and VBAT availability. |
