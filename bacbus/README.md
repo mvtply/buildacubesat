@@ -4,7 +4,7 @@
 
 The system is designed to have two largely identical and independent buses: **bacBus A** on the Ym side and **bacBus B** on the Yp side. The buses can be used for redundancy or for independent capabilities, such as dedicating an entire bus to payload operations. This adds flexibility to the architecture.
 
-The currently available boards support a single bacBus only, with the exception of the EPS, which supports both A and B. Due to the symmetrical nature of the architecture, boards can be connected to either bus. Future iterations will include dual-bacBus capable boards.
+The currently available boards support a single bacBus only; future iterations will include dual-bacBus capable boards.
 
 The BAC architecture supports a 5mm PCB pitch, hence the interconnect boards are made lengths of 12.5mm to 52.5mm with increments of 5mm:
 
@@ -26,9 +26,9 @@ To reach from the EPS to the first board on the Zm side, the 32.5mm long interco
 
 ---
 
-## Key Changes in v4r2
+## Key Changes in v4
 
-Version **v4r2** introduces a simplified and more robust system architecture with **CAN-based intra-satellite communication**, improved **power distribution**, and additional **system-wide control and safety signals**.
+**Version 4** introduces a simplified and more robust system architecture with **CAN-based intra-satellite communication**, improved **power distribution**, and additional **system-wide control and safety signals**.
 
 ### Redundant CAN architecture
 
@@ -40,7 +40,7 @@ Version **v4r2** introduces a simplified and more robust system architecture wit
 
 *   **VBAT is now exposed for power delivery**, not only voltage sensing
 *   Improved routing for **power rails on the EPS**
-*   Dedicated auxiliary rail support
+*   Dedicated auxiliary 3v3 rail support
 
 ### System-wide control signals
 
