@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "bac EPS Main Board v2")
-		(date "2026-05-06")
-		(rev "2")
+		(date "2026-05-20")
+		(rev "3")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
 		(comment 2 "CERN-OHL-S 2.0")
@@ -780,7 +780,7 @@
 	)
 	(text "Resistors can have 1% tolerance\nNon-shunt resistors can have 0.1W power rating\nCapacitors should be X7R for flight, but X5R is ok for dev\nCapacitor voltage ratings should be kept for flight, but less margin is ok for dev"
 		(exclude_from_sim no)
-		(at 26.035 38.1 0)
+		(at 26.162 41.148 0)
 		(effects
 			(font
 				(size 1.143 1.143)
@@ -802,7 +802,7 @@
 	)
 	(text "See README.md on the Codeberg repo"
 		(exclude_from_sim no)
-		(at 26.035 27.305 0)
+		(at 26.035 24.765 0)
 		(effects
 			(font
 				(size 1.905 1.905)
@@ -815,19 +815,19 @@
 	)
 	(text "https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/eps/main-board"
 		(exclude_from_sim no)
-		(at 26.035 29.845 0)
+		(at 26.035 27.305 0)
 		(effects
 			(font
 				(size 0.889 0.889)
 			)
 			(justify left)
-			(href "https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/eps-v2/eps/main-board")
+			(href "https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/eps/main-board")
 		)
 		(uuid "58eaec3d-8352-4939-ba9b-282d682ebf7f")
 	)
-	(text "This is a single-bacBus version of the EPS.\nSee commit 5734dd42be for bacBus B implementation schematic."
+	(text "v2 is a single-bacBus version of the EPS.\nSee commit 5734dd42be for bacBus B implementation schematic.\n\nv2r3 replaces AP33771C with HUSB238 due to availability issues.\nSee commit 3449d26f89 for v2r2 release with AP33771C."
 		(exclude_from_sim no)
-		(at 26.035 33.02 0)
+		(at 26.035 30.48 0)
 		(effects
 			(font
 				(size 1.143 1.143)

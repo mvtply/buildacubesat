@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "bac EPS Main Board v2")
-		(date "2026-05-06")
-		(rev "2")
+		(date "2026-05-20")
+		(rev "3")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
 		(comment 2 "CERN-OHL-S 2.0")
@@ -1004,11 +1004,11 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "bac Library Symbols v1:bac EPS v1 Module Landing Pad"
-			(exclude_from_sim yes)
-			(in_bom no)
+		(symbol "bac Library Symbols v1:bac EPS v2 Module 32P Landing Pad"
+			(exclude_from_sim no)
+			(in_bom yes)
 			(on_board yes)
-			(in_pos_files yes)
+			(in_pos_files no)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
 				(at -16.002 17.78 0)
@@ -1020,7 +1020,7 @@
 					)
 				)
 			)
-			(property "Value" "bac EPS v1 Module Landing Pad"
+			(property "Value" "bac EPS v2 Module 32P Landing Pad"
 				(at 0.254 -24.384 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1030,7 +1030,7 @@
 					)
 				)
 			)
-			(property "Footprint" "bac KiCad Library Footprints v1:bac-EPS-v1-Module-Landing-Pad"
+			(property "Footprint" "bac KiCad Library Footprints v1:bac-EPS-v2-Module-32P-Landing-Pad"
 				(at 0.762 -29.718 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1052,7 +1052,7 @@
 					)
 				)
 			)
-			(property "Description" "Pad array on the EPS main board to which 25x25mm modules can be soldered."
+			(property "Description" "Pad array on the EPS main board to which 25x25mm modules can be soldered. Alternatively, it can be populated with 4 pcs of 1x08 headers (Würth Elektronik 61300811821 or similar)."
 				(at 0.762 -26.924 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1063,7 +1063,7 @@
 					)
 				)
 			)
-			(property "BOM" "False"
+			(property "BOM" "True"
 				(at 0 -32.258 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1085,6 +1085,28 @@
 					)
 				)
 			)
+			(property "Manufacturer" "Würth Elektronik"
+				(at -0.508 -37.084 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer PN" "61300811821"
+				(at -0.254 -39.37 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
 			(property "ki_keywords" "bac"
 				(at 0 0 0)
 				(show_name no)
@@ -1096,7 +1118,7 @@
 					)
 				)
 			)
-			(symbol "bac EPS v1 Module Landing Pad_0_1"
+			(symbol "bac EPS v2 Module 32P Landing Pad_0_1"
 				(rectangle
 					(start -16.51 16.51)
 					(end 16.51 -16.51)
@@ -1109,7 +1131,7 @@
 					)
 				)
 			)
-			(symbol "bac EPS v1 Module Landing Pad_1_1"
+			(symbol "bac EPS v2 Module 32P Landing Pad_1_1"
 				(pin passive line
 					(at -8.89 16.51 270)
 					(length 3.81)
@@ -2027,16 +2049,6 @@
 		)
 		(uuid "788c704d-773f-4af7-a87e-0e8a3a51a829")
 	)
-	(text "R shunt"
-		(exclude_from_sim no)
-		(at 170.18 87.63 0)
-		(effects
-			(font
-				(size 0.889 0.889)
-			)
-		)
-		(uuid "965bc16c-cd7e-428c-a8a1-890a955ea1f1")
-	)
 	(text "Four 1x8 rows of 2.54mm spaced THT/SMD pads"
 		(exclude_from_sim no)
 		(at 114.3 64.77 0)
@@ -2058,6 +2070,16 @@
 		)
 		(uuid "c802d000-d477-4894-a522-0cff945e68fc")
 	)
+	(text "R shunt"
+		(exclude_from_sim no)
+		(at 170.18 87.63 0)
+		(effects
+			(font
+				(size 0.889 0.889)
+			)
+		)
+		(uuid "cadefe9f-3a05-4754-89cf-1ac9ffc846c2")
+	)
 	(text_box "Battery Bypass Jumper"
 		(exclude_from_sim no)
 		(at 135.255 133.35 0)
@@ -2077,46 +2099,6 @@
 			(justify left top)
 		)
 		(uuid "0e3a8468-9532-4d37-adbd-2954a3417c9d")
-	)
-	(text_box "Decoupling"
-		(exclude_from_sim no)
-		(at 208.28 77.47 0)
-		(size 15.24 21.59)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type dash)
-		)
-		(fill
-			(type none)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "1f0d0631-9867-426c-99c9-a55f22c270f1")
-	)
-	(text_box "I2C Current Sensor: TI INA219 "
-		(exclude_from_sim no)
-		(at 165.1 59.69 0)
-		(size 59.69 90.17)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "2a1a1a4e-69ba-4337-9666-65482ba3fb23")
 	)
 	(text_box "25x25mm Stamp Module Landing Pad"
 		(exclude_from_sim no)
@@ -2156,7 +2138,47 @@
 			)
 			(justify left top)
 		)
-		(uuid "fe7095f2-04ea-475e-bd78-333dbd67e715")
+		(uuid "b58a583d-28c8-4a4c-bdd3-86347beab4e0")
+	)
+	(text_box "Decoupling"
+		(exclude_from_sim no)
+		(at 208.28 77.47 0)
+		(size 15.24 21.59)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "b780056d-5f79-4b6d-9766-cda7254c43a9")
+	)
+	(text_box "I2C Current Sensor: TI INA219 "
+		(exclude_from_sim no)
+		(at 165.1 59.69 0)
+		(size 59.69 90.17)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "de4ae223-5ac4-45fb-8b5f-8777fbc19d79")
 	)
 	(junction
 		(at 104.14 102.87)
@@ -2252,7 +2274,7 @@
 		(at 212.09 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "ad135416-fd35-4d81-8ba7-486e5d947869")
+		(uuid "aeec6a9d-8991-4236-8045-668c2de4a4dd")
 	)
 	(junction
 		(at 152.4 113.03)
@@ -2308,13 +2330,23 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 80.01) (xy 182.88 80.01)
+			(xy 212.09 86.36) (xy 213.36 86.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "03403dc6-57ca-4dfd-8110-421e145a34b7")
+		(uuid "07782815-ed03-41d6-b9b2-2e714a29468f")
+	)
+	(wire
+		(pts
+			(xy 212.09 92.71) (xy 212.09 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "096171d6-6641-48a5-b3df-d7b15e0803a4")
 	)
 	(wire
 		(pts
@@ -2358,16 +2390,6 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 92.71) (xy 212.09 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1be9cddb-4883-4b64-8831-6c8fc1d8f304")
-	)
-	(wire
-		(pts
 			(xy 142.24 105.41) (xy 142.24 106.68)
 		)
 		(stroke
@@ -2405,6 +2427,16 @@
 			(type default)
 		)
 		(uuid "1f000bed-c839-4be8-8e41-5e69cdd21fbe")
+	)
+	(wire
+		(pts
+			(xy 212.09 85.09) (xy 212.09 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20cff602-cad8-431b-a076-8c9067333981")
 	)
 	(wire
 		(pts
@@ -2468,16 +2500,6 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 85.09) (xy 212.09 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "312941ab-cfd5-4350-8670-c8ab596e4c85")
-	)
-	(wire
-		(pts
 			(xy 104.14 100.33) (xy 104.14 102.87)
 		)
 		(stroke
@@ -2498,6 +2520,16 @@
 	)
 	(wire
 		(pts
+			(xy 203.2 82.55) (xy 204.47 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "37dd2a53-8621-45a4-b345-e129638742aa")
+	)
+	(wire
+		(pts
 			(xy 133.35 123.19) (xy 132.08 123.19)
 		)
 		(stroke
@@ -2508,13 +2540,13 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 87.63) (xy 193.04 88.9)
+			(xy 193.04 66.04) (xy 193.04 67.31)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3d2ad7ef-11f2-42a0-af1a-539cc2ccb9ce")
+		(uuid "3c3fcf43-6b2f-47bb-bfd1-56a96c98b27f")
 	)
 	(wire
 		(pts
@@ -2568,6 +2600,26 @@
 	)
 	(wire
 		(pts
+			(xy 212.09 86.36) (xy 212.09 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5a2d5e4b-1a2e-4752-ac13-9bf8c6e603db")
+	)
+	(wire
+		(pts
+			(xy 204.47 74.93) (xy 203.2 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5baf1246-c015-4de6-9b32-5d7e22926945")
+	)
+	(wire
+		(pts
 			(xy 116.84 82.55) (xy 118.11 82.55)
 		)
 		(stroke
@@ -2595,6 +2647,26 @@
 			(type default)
 		)
 		(uuid "62987536-e31c-499d-90e8-20e5a79d79ed")
+	)
+	(wire
+		(pts
+			(xy 177.8 74.93) (xy 182.88 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "64363ba8-f3a6-4a1c-afa1-aabdd3e2381a")
+	)
+	(wire
+		(pts
+			(xy 193.04 87.63) (xy 193.04 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69b9262b-b138-43aa-bf54-e3a726cbef5d")
 	)
 	(wire
 		(pts
@@ -2658,16 +2730,6 @@
 	)
 	(wire
 		(pts
-			(xy 204.47 72.39) (xy 203.2 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8398769e-ae23-45c5-8cc3-0381d5b07e0a")
-	)
-	(wire
-		(pts
 			(xy 118.11 85.09) (xy 119.38 85.09)
 		)
 		(stroke
@@ -2685,16 +2747,6 @@
 			(type default)
 		)
 		(uuid "864d693c-531c-40cd-80e4-32e64155bf53")
-	)
-	(wire
-		(pts
-			(xy 175.26 72.39) (xy 175.26 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "866fb00e-c833-4424-9678-8500d332cdc5")
 	)
 	(wire
 		(pts
@@ -2725,6 +2777,16 @@
 			(type default)
 		)
 		(uuid "8f4b98cc-689c-476f-9e41-22936116ce74")
+	)
+	(wire
+		(pts
+			(xy 177.8 80.01) (xy 182.88 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "933a7c3e-51a3-4509-a17f-b7486fd909d5")
 	)
 	(wire
 		(pts
@@ -2818,13 +2880,13 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 86.36) (xy 212.09 87.63)
+			(xy 175.26 72.39) (xy 175.26 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a8917877-436d-4526-a52f-9a5de228441f")
+		(uuid "a7f3aad5-b31e-47ef-9ac5-aec3a02c21b7")
 	)
 	(wire
 		(pts
@@ -2858,23 +2920,13 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 66.04) (xy 193.04 67.31)
+			(xy 204.47 72.39) (xy 203.2 72.39)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ae4f26bd-3971-42ac-a000-79a143dcdb99")
-	)
-	(wire
-		(pts
-			(xy 203.2 82.55) (xy 204.47 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b2b4eab1-64ca-4d8a-bc7d-890789e9b8ae")
+		(uuid "b458a502-a168-48c7-9c57-4cf74f89af52")
 	)
 	(wire
 		(pts
@@ -2885,16 +2937,6 @@
 			(type default)
 		)
 		(uuid "b816106a-21b6-484e-b1d1-110718f8a5e9")
-	)
-	(wire
-		(pts
-			(xy 177.8 74.93) (xy 182.88 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ba699ae6-b5d5-4ad1-a7c0-f332f5a54efe")
 	)
 	(wire
 		(pts
@@ -2935,16 +2977,6 @@
 			(type default)
 		)
 		(uuid "c24fb14f-0d55-4c7d-a794-b3b6ccdfed39")
-	)
-	(wire
-		(pts
-			(xy 204.47 74.93) (xy 203.2 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c39713f5-6810-408c-9f17-0f7fbc0e6b71")
 	)
 	(wire
 		(pts
@@ -3034,17 +3066,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e394103a-1ee6-4aaf-abf0-c2c3adf4771f")
-	)
-	(wire
-		(pts
-			(xy 212.09 86.36) (xy 213.36 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f2c4c3b4-0fab-4ed4-88c0-a9623d6d2876")
+		(uuid "e42d4c78-6e53-4c9b-82f5-a8ff5353d958")
 	)
 	(wire
 		(pts
@@ -5740,18 +5762,18 @@
 		)
 	)
 	(symbol
-		(lib_id "bac Library Symbols v1:bac EPS v1 Module Landing Pad")
+		(lib_id "bac Library Symbols v1:bac EPS v2 Module 32P Landing Pad")
 		(at 123.19 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "cc0081ec-5603-4520-9421-c814335bc6c4")
 		(property "Reference" "J401"
-			(at 107.188 86.36 0)
+			(at 108.966 86.106 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5760,9 +5782,8 @@
 				)
 			)
 		)
-		(property "Value" "bac EPS Module"
-			(at 143.51 92.1065 0)
-			(hide yes)
+		(property "Value" "bac EPS v2 Module 32P Landing Pad"
+			(at 123.19 130.556 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5771,7 +5792,7 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:bac-EPS-v2-Module-32P-Module-Socket"
+		(property "Footprint" "bac KiCad Library Footprints v1:bac-EPS-v2-Module-32P-Landing-Pad"
 			(at 123.952 133.858 0)
 			(hide yes)
 			(show_name no)
@@ -5793,7 +5814,7 @@
 				)
 			)
 		)
-		(property "Description" "Pad array on the EPS main board to which 25x25mm modules can be soldered. Accepts 4x 1x08 2.54mm pin receptacles."
+		(property "Description" "Pad array on the EPS main board to which 25x25mm modules can be soldered. Alternatively, it can be populated with 4 pcs of 1x08 headers (Würth Elektronik 61300811821 or similar)."
 			(at 123.952 131.064 0)
 			(hide yes)
 			(show_name no)
@@ -5804,73 +5825,7 @@
 				)
 			)
 		)
-		(property "Rating" ""
-			(at 123.19 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "C Class" "‎"
-			(at 123.19 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "R Rated Power" "‎"
-			(at 123.19 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating Notes" "‎"
-			(at 123.19 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" "‎"
-			(at 123.19 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "C D Rated Voltage" ""
-			(at 123.19 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
+		(property "BOM" "True"
 			(at 123.19 136.398 0)
 			(hide yes)
 			(show_name no)
@@ -5881,7 +5836,7 @@
 				)
 			)
 		)
-		(property "DNP" ""
+		(property "DNP" "True"
 			(at 123.444 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -5893,7 +5848,7 @@
 			)
 		)
 		(property "Manufacturer" "Würth Elektronik"
-			(at 123.19 104.14 0)
+			(at 122.682 141.224 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5904,18 +5859,7 @@
 			)
 		)
 		(property "Manufacturer PN" "61300811821"
-			(at 123.19 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Notes" ""
-			(at 123.19 104.14 0)
+			(at 122.936 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

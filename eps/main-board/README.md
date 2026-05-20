@@ -4,15 +4,15 @@
 **Status**: 🧪 Sample boards ordered for testing
 
 **Design Files**:
-- **Version**: v2r2
+- **Version**: v2r3
 - **KiCad**: [`kicad10/`](kicad10/)
 - **STM32CubeMX**: [`stm32cubemx/`](stm32cubemx/)
 
 **Manufacturing Files**:
-- **Version**: v2r2
+- **Version**: v2r3
 - **KiCad**: v10
 - **Date**: 2026-05-04
-- **Release**: [eps-main-board-v2r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-main-board-v2r2)
+- **Release**: [eps-main-board-v2r3](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-main-board-v2r3)
 - **Artifacts**:
     - **Schematics**: Included (PDF)
     - **Gerbers, Drill and Centroid**: Included (ZIP)
@@ -25,7 +25,7 @@
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
 
-    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-v2r2/bac-eps-main-board-v2r2-render.webp)
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-v2r3/bac-eps-main-board-v2r3-render.webp)
 
 ## Table of Contents
 
@@ -58,7 +58,7 @@
     - 11.8 [RTC Backup Battery (BT801)](#118-rtc-backup-battery-bt801)
     - 11.9 [CAN Bus Termination](#119-can-bus-termination)
     - 11.10 [I2C Pull-Ups](#1110-i2c-pull-ups)
-    - 11.11 [USB-C PD (U1101, AP33771C)](#1111-usb-c-pd-u1101-ap33771c)
+    - 11.11 [USB-C PD (U1103, HUSB238)](#1111-usb-c-pd-u1103-husb238)
     - 11.12 [USB Power Mux (U1102, TPS2121)](#1112-usb-power-mux-u1102-tps2121)
     - 11.13 [Battery Bypass (JP401)](#1113-battery-bypass-jp401)
     - 11.14 [User LED](#1114-user-led)
@@ -79,7 +79,7 @@
 
 The EPS main board is the central component of the _Build a CubeSat_ electrical power system. Version 2 introduces an STM32F405 MCU and uses the updated bacBus pinout v4.
 
-This version comes with one position for a DC-DC converter module and one position for a solar charging module. Apart from CANbus, the board does not currently feature full component-level redundancy (see 13.). USB-C PD input is available, set to 12V, 2.5A by default but adjustable (see 11.11).
+This version comes with one position for a DC-DC converter module and one position for a solar charging module. Apart from CANbus, the board does not currently feature full component-level redundancy (see 13.). USB-C PD input is available, set to 12V, 2.75A by default but adjustable (see 11.11).
 
 The board connects to bacBus on the Ym side (bacBus A). BacBus B on the Yp side is a pass-through only. Side panel connectors are now pads designed for pogo pins on the upcoming side panels (in development), with 14 pins per side – of which 2 per side are reserved for magnetorquers (in development). See 5.1 for the side panel pinout.
 
@@ -93,7 +93,7 @@ Since RBF and deployment switch features are not yet present in the current prot
 flowchart TB
     PANELS["4x side panels\nPogo pin pads"] --> SOLAR["Solar (PV)"]
     SOLAR --> MUX["Power mux\nTPS2121"]
-    USB["USB-C PD\n12 V, 2.5 A default"] --> MUX
+    USB["USB-C PD\n12 V, 2.75 A default"] --> MUX
     BAT["Battery pack\n2s2p, 7.2 V nom"] --> LSW["Load switch\nTPS1HB08 + ADS1113"]
     MUX --> CHGR["Charger module\nINA219 sensing"]
     CHGR --> VBAT(("VBAT"))
@@ -142,14 +142,15 @@ flowchart TB
 | U802 | TI TPS3813K33DBV | External watchdog | Industrial | TPS3813K33QDBVRQ1 (automotive), TPS3813K33MDBVREP (high-rel/EP) |
 | U901 | TI TCAN334G | CAN FD transceiver (CAN-1) | Industrial | TCAN3403DDFRQ1 / TCAN3404DDFRQ1 (automotive, different footprint: TSOT 23-8) |
 | U1001 | TI TCAN334G | CAN FD transceiver (CAN-2) | Industrial | TCAN3403DDFRQ1 / TCAN3404DDFRQ1 (automotive, different footprint: TSOT 23-8) |
-| U1101 | Diodes AP33771CFBZ-13-FA01 | USB-C PD 3.1 sink controller | Industrial | – |
+| U1103 | Hynetek HUSB238-002DD | USB-C PD 3.1 sink controller | Industrial | – |
+| Q1104 | Alpha & Omega Semiconductor AONR21307 | USB-C VBUS power path (PMOS) | Industrial | – |
 | U1102 | TI TPS2121 | Power mux (PV vs. USB-C) | Industrial | – |
 
 ## 5. Connectors and Interfaces
 
 - **bacBus A (Ym)**: 2x Amphenol MDT350M01001VT (M.2 connector), [bacBus pinout v4](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/bacbus). BacBus B (Yp) is a pass-through only. Minimal bacBus interconnect length to Zm side is 32.5 mm, which limits component height on the first board below the EPS to ~5 mm. 37.5 mm is recommended if ~10 mm max. component height is needed.
-- **Battery Pack**: 4x 2 Mill-Max 0630-0-15-15-30-27-10-0 press-fit receptacles for battery contact PCBs
-- **USB-C**: USB 2.0 receptacle with PD 3.1 sink controller (AP33771C). 12 V, 2.5 A default, adjustable (see 11.11).
+- **Battery Pack**: 4x 2 receptacles for battery contact PCBs. Footprint accepts both Mill-Max 0630-0-15-15-30-27-10-0 (press-fit) and Mill-Max 8874 (solderable, 1.5 mm hole).
+- **USB-C**: USB 2.0 receptacle with PD 3.1 sink controller (HUSB238). 12 V, 2.75 A default, adjustable (see 11.11).
 - **SWD / JTAG (J801)**: ARM Cortex debug connector, 2x5 pin, 1.27 mm pitch. Hybrid footprint also compatible with Tag-Connect (unlegged, TC2050-IDC-NL). Ships unpopulated in Dev Kit v1; a right-angle header is included in the box for user-soldered in-stack access. Straight headers work too, or the footprint can be used directly with Tag-Connect. See 11.15 for population options.
 - **UART Debug (J803)**: 1x4 pin header footprint, 2.54 mm pitch, unpopulated. Pin 1: +3V3, Pin 2: GND, Pin 3: UART_RX, Pin 4: UART_TX. UART4 on PC10 (TX) / PC11 (RX). Intended as a secondary debug console alongside USB CDC.
 - **Communication**: CAN FD on bacBus via 2x TCAN334 (redundant). Split termination via solder jumpers (see 11.9). 2 I2C buses used locally on-board (see 10.).
@@ -398,12 +399,12 @@ All devices are on the local I2C buses (I2C1 and I2C2). No I2C devices are curre
 | R807/R808 | 10k | I2C-1 pull-ups (SDA/SCL) | Sized for standard mode (100 kHz). Reduce to 4.7k for fast mode (400 kHz). Lower values give sharper edges but increase static current draw. |
 | R800/R810 | 10k | I2C-2 pull-ups (SDA/SCL) | See above. |
 
-### 11.11. USB-C PD (U1101, AP33771C)
+### 11.11. USB-C PD (U1103, HUSB238)
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
-| R1101 | 66k | Voltage selection (VSEL) | Sets PD voltage request. DS rev 10–2, p. 9 |
-| R1102 | 39k | Current selection (ISEL) | Sets PD current request. 39k = 2.5 A. Use 100k for auto on FA02 parts. DS rev 10–2, p. 9 |
+| R1127 | 10k | Voltage setting (VSET) | Sets PD voltage request. 10k = 12 V. DS rev. 2, p. 9 |
+| R1128 + R1129 | 2x 10k (20k) | Current setting (ISET) | Sets PD current request. 20k = approximately 2.75 A. DS rev. 2, p. 9 |
 | D1101 | Populated | USB power LED | Can be removed (DNP) for power saving |
 | R1107 | 10k | Power LED current limit | |
 
@@ -411,7 +412,7 @@ All devices are on the local I2C buses (I2C1 and I2C2). No I2C devices are curre
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
-| R1110 | 39k | Output current limit (ILIM) | Sets current limit to approximately 3.2 A. DS rev F, p. 8 |
+| R1130 | 24k3 | Output current limit (ILIM) | Sets current limit to approximately 3.7 A. DS rev F, p. 8 |
 | R1111–R1118 | See schematic | PR1/CP2/OV1/OV2 dividers | XCOMP mode. Switchover to PV when USB drops below approximately 7.6 V. OVP set to approximately 14.8 V for both inputs. Use 100k R_top for approximately 21.8 V. DS rev F, p. 25 |
 
 ### 11.13. Battery Bypass (JP401)
@@ -482,7 +483,7 @@ Test points are arranged in a 2.54 mm grid from the center (KiCad parlance: grid
 - **Single charger and regulator module**: Only one position each for charger and voltage regulator modules. No hot-redundancy for power conversion.
 - **Limited side panel connectivity**: Not all side panel lines are routed (see 5.1), but THT test points are supplied in the side panel pad footprints for experimentation (J1201-J1204).
 - **No cell balancing**: The modular nature does not accommodate for cell balancing cleanly. In future versions which will be intended for qualification and flight, cell balancing will be implemented.
-- **No component-level redundancy** (except CAN): The load switch, LDO, UVLO, MCU, and USB-C PD controller are all single points of failure. The two CAN FD transceivers (TCAN334) are the only redundant on-board components.
+- **No component-level redundancy** (except CAN): The load switch, LDO, UVLO, and MCU are all single points of failure. The two CAN FD transceivers (TCAN334) are the only redundant on-board components.
 - **bacBus B is pass-through only**: The Yp side M.2 connector carries power and signals through but is not actively managed by the EPS MCU. No CAN transceiver or sensing on this side.
 - **DSW_1 and DSW_2 merge at load switch**: Currently both deployment switch lines connect to the same load switch enable input. Only one jumper header position is needed. This may change in future revisions. See 7.1.
 - **Only one VPV line**: Solar input is merged into one line (VPV). Four pins are reserved for power input at the charger module, with the idea of having a separate line for each side in the future for per-side MPPT.
@@ -500,6 +501,7 @@ Test points are arranged in a 2.54 mm grid from the center (KiCad parlance: grid
 
 | Version | Date | Summary |
 |---|---|---|
+| v2r3 | 2026-05-20 | Replaced AP33771C USB-C PD sink controller (U1101) with Hynetek HUSB238 (U1103) due to AP33771C sourcing issues. VBUS power path changed from back-to-back NMOS (Q1101, Q1102) to single PMOS (Q1104, AONR21307). Default PD current request changed from 2.5 A to 2.75 A. TPS2121 output current limit increased from 3.2 A to 3.7 A (R1130, 24k3). Battery contact receptacle footprints updated to accept both press-fit (Mill-Max 0630) and solderable (Mill-Max 8874, 1.5 mm hole) variants. |
 | v2r2 | 2026-05-04 | New edge cuts and minor fixes versus the never-released v2r1 |
 | v2r1 | Unreleased | Complete redesign. Added STM32F405 MCU, USB-C PD, CAN FD, power muxing, load switch current and temp sensing, UVLO, external watchdog, and I2C current and temp sensing for LDO, charger and regulator. Reduced to one charger and one regulator module position for Dev Kit 1 release. Side panel connectors changed to pogo pin pads (14 pins). bacBus pinout v4. CERN OHL-S 2.0 license. |
 | v1r1 minimal | 2025-04-03 | Simplified variant of v1r1. Reduced to two charger and two regulator module positions with no telemetry. Easier to assemble. No MCU. CC BY-SA 4.0 license. |

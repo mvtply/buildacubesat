@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "bac EPS Main Board v2")
-		(date "2026-05-06")
-		(rev "2")
+		(date "2026-05-20")
+		(rev "3")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
 		(comment 2 "CERN-OHL-S 2.0")
@@ -644,6 +644,253 @@
 						(effects
 							(font
 								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:Crystal_GND24_Small"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Y"
+				(at 1.27 4.445 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "Crystal_GND24_Small"
+				(at 1.27 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Four pin crystal, GND on pins 2 and 4, small symbol"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property private "KLC_S3.3" "The rectangle is not a symbol body but a graphical element"
+				(at 0 -10.16 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property private "KLC_S4.1" "Some pins are on 50mil grid to make the symbol small"
+				(at 0 -12.7 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "quartz ceramic resonator oscillator"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Crystal*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Crystal_GND24_Small_0_1"
+				(polyline
+					(pts
+						(xy -1.27 1.27) (xy -1.27 1.905) (xy 1.27 1.905) (xy 1.27 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -0.762) (xy -1.27 0.762)
+					)
+					(stroke
+						(width 0.381)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -1.27) (xy -1.27 -1.905) (xy 1.27 -1.905) (xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -0.762 -1.524)
+					(end 0.762 1.524)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -0.762) (xy 1.27 0.762)
+					)
+					(stroke
+						(width 0.381)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Crystal_GND24_Small_1_1"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 1.27)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 0.635)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 1.27)
+					(name "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 0.635)
+					(hide yes)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 0.762 0.762)
 							)
 						)
 					)
@@ -3202,7 +3449,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Footprint" "bac KiCad Library Footprints v1:Keystone-2899"
+			(property "Footprint" "Battery:BatteryHolder_Keystone_2998_1x6.8mm"
 				(at 0 -8.382 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3325,35 +3572,17 @@
 				)
 			)
 			(symbol "Keystone 2998_1_0"
-				(pin passive line
-					(at 5.08 0 180)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "N"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
 				(pin power_out line
 					(at -5.08 1.27 0)
 					(length 2.54)
-					(name ""
+					(name "P"
 						(effects
 							(font
 								(size 1.016 1.016)
 							)
 						)
 					)
-					(number "P1"
+					(number "1"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -3364,14 +3593,32 @@
 				(pin passive line
 					(at -5.08 -1.27 0)
 					(length 2.54)
-					(name ""
+					(name "P"
 						(effects
 							(font
 								(size 1.016 1.016)
 							)
 						)
 					)
-					(number "P2"
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "N"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -5134,6 +5381,12 @@
 		(uuid "3de58876-3ee2-4734-9bb3-cef98595d086")
 	)
 	(junction
+		(at 254 129.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3df0c90a-0ceb-46f5-af04-1eba6cb31f25")
+	)
+	(junction
 		(at 125.73 173.99)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5324,10 +5577,6 @@
 	(no_connect
 		(at 76.2 107.95)
 		(uuid "71b9a896-e068-40bb-a8d5-f7a9ad49dec2")
-	)
-	(no_connect
-		(at 251.46 130.81)
-		(uuid "742f4e2a-473a-43bd-9cc0-0bb1b969ff9c")
 	)
 	(no_connect
 		(at 116.84 69.85)
@@ -5766,6 +6015,16 @@
 			(type default)
 		)
 		(uuid "26e6f7e3-78f8-4e76-bb83-9287f8adf367")
+	)
+	(wire
+		(pts
+			(xy 251.46 129.54) (xy 254 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "282a32be-b947-4920-90e3-9baf9de2f6f3")
 	)
 	(wire
 		(pts
@@ -6529,6 +6788,16 @@
 	)
 	(wire
 		(pts
+			(xy 251.46 130.81) (xy 251.46 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "83cfdcba-b9df-4177-800e-4e4e8beca55c")
+	)
+	(wire
+		(pts
 			(xy 74.93 115.57) (xy 76.2 115.57)
 		)
 		(stroke
@@ -6896,6 +7165,16 @@
 			(type default)
 		)
 		(uuid "b981c727-35d7-47a1-b7e8-9e58e0dabfb9")
+	)
+	(wire
+		(pts
+			(xy 198.12 24.13) (xy 198.12 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bba54844-979b-4cda-af94-416a8013c8fd")
 	)
 	(wire
 		(pts
@@ -8504,6 +8783,83 @@
 				(font
 					(size 1.27 1.27)
 					(italic yes)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 198.12 25.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "02572897-309d-4a5f-b581-333a442cacc3")
+		(property "Reference" "#PWR0828"
+			(at 198.12 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 198.12 29.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 198.12 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 198.12 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 198.12 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6cd7e9d8-12bc-4ad2-b84a-720fe9ac57b6")
+		)
+		(instances
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/f8ac4dc2-3221-450d-b1fc-3f8aab760f81"
+					(reference "#PWR0828")
+					(unit 1)
 				)
 			)
 		)
@@ -12030,7 +12386,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Crystal_Small")
+		(lib_id "Device:Crystal_GND24_Small")
 		(at 198.12 21.59 0)
 		(unit 1)
 		(body_style 1)
@@ -12083,7 +12439,7 @@
 				)
 			)
 		)
-		(property "Description" "20 MHz ±10ppm Crystal 9pF 60 Ohms 4-SMD, No Lead"
+		(property "Description" "Four pin crystal, GND on pins 2 and 4, small symbol"
 			(at 198.12 21.59 0)
 			(hide yes)
 			(show_name no)
@@ -12143,6 +12499,12 @@
 		)
 		(pin "2"
 			(uuid "9ea859eb-cb37-4b57-9b6c-a39104c6309d")
+		)
+		(pin "4"
+			(uuid "8c52228b-d03e-4f22-b533-19f327886dd1")
+		)
+		(pin "3"
+			(uuid "1f03f9a7-2ae0-4708-a631-6179fc6b04d7")
 		)
 		(instances
 			(project "bac-eps-main-board-v2"
@@ -15375,7 +15737,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:Keystone-2998"
+		(property "Footprint" "Battery:BatteryHolder_Keystone_2998_1x6.8mm"
 			(at 244.348 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -15442,13 +15804,13 @@
 				)
 			)
 		)
-		(pin "N"
+		(pin "2"
 			(uuid "224dbcb3-d6a7-4676-9229-90c6223accdc")
 		)
-		(pin "P1"
+		(pin "1"
 			(uuid "7d049337-6880-4ebd-98ce-233e543647fc")
 		)
-		(pin "P2"
+		(pin "1"
 			(uuid "1ca70910-5c40-4deb-903b-44e8bcb144e1")
 		)
 		(instances
