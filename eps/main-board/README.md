@@ -143,7 +143,6 @@ flowchart TB
 | U901 | TI TCAN334G | CAN FD transceiver (CAN-1) | Industrial | TCAN3403DDFRQ1 / TCAN3404DDFRQ1 (automotive, different footprint: TSOT 23-8) |
 | U1001 | TI TCAN334G | CAN FD transceiver (CAN-2) | Industrial | TCAN3403DDFRQ1 / TCAN3404DDFRQ1 (automotive, different footprint: TSOT 23-8) |
 | U1103 | Hynetek HUSB238-002DD | USB-C PD 3.1 sink controller | Industrial | – |
-| Q1104 | Alpha & Omega Semiconductor AONR21307 | USB-C VBUS power path (PMOS) | Industrial | – |
 | U1102 | TI TPS2121 | Power mux (PV vs. USB-C) | Industrial | – |
 
 ## 5. Connectors and Interfaces
