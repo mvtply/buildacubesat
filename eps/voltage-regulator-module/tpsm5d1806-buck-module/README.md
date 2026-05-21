@@ -51,7 +51,7 @@ Please refer to the [datasheet](https://www.ti.com/lit/gpn/tpsm5d1806) for detai
 
 ## Connectors and Interfaces
 
-- **Power Input**: VIN via castellated edge or THT pin header
+- **Power Input**: VIN (4.5V to 15V) via castellated edge or THT pin header
 - **Power Output**: VOUT1 (5V) and VOUT2 (3.3V) via castellated edge or THT pin header
 - **Control/Status**: EN1, EN2, PGOOD1, PGOOD2 via castellated edge or THT pin header (pins 28, 27, 25, 26 respectively)
 
