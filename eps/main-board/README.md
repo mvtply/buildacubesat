@@ -25,15 +25,12 @@
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
 
-    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-v2r3/bac-eps-main-board-v2r3-render.webp)
-
-{% admonition "warning" %}
+[!warning] Warning
 
 This is prototype hardware. Do not use it for flight applications.<br>
 Please check the [release page](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-main-board-v2r3) for the latest list of known bugs and quirks.
 
-{% endadmonition %}
-
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-v2r3/bac-eps-main-board-v2r3-render.webp)
 
 ## Table of Contents
 
