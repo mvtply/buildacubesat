@@ -27,6 +27,14 @@
 
     ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-v2r3/bac-eps-main-board-v2r3-render.webp)
 
+{% admonition "warning" %}
+
+This is prototype hardware. Do not use it for flight applications.<br>
+Please check the [release page](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-main-board-v2r3) for the latest list of known bugs and quirks.
+
+{% endadmonition %}
+
+
 ## Table of Contents
 
 1. [Overview](#1-overview)
@@ -344,7 +352,7 @@ All devices are on the local I2C buses (I2C1 and I2C2). No I2C devices are curre
 | Ref | Default | Function | Notes |
 |---|---|---|---|
 | ADDR pin | GND (0x48) | I2C address | GND = 0x48, VDD = 0x49, SDA = 0x4A, SCL = 0x4B |
-| R207/R208 | See schematic | Input voltage divider | Sized for up to 4s battery pack as-is |
+| R207/R208 | See schematic | Input voltage divider | Sized for up to 2s battery pack as-is |
 
 ### 11.3. LDO Temperature Sensor (U302, TMP1075)
 
@@ -494,6 +502,7 @@ Test points are arranged in a 2.54 mm grid from the center (KiCad parlance: grid
 - **RTC backup battery**: The Keystone 2998 holder accepts 6.8 mm diameter coin cells (MS621T or equivalent). The charge circuit assumes a rechargeable cell by default – a non-rechargeable cell requires changing R805 to 0R, and omitting the battery requires DNP on R805. See 11.8.
 - **SWD header footprint** is hybrid Tag-Connect / 2x5 pin header compatible, allowing flexible population depending on assembly needs. See 11.15.
 - **Battery bypass jumper (JP401)**: When closed, VBAT is connected directly to VIN, bypassing the charger module and battery pack. The UVLO threshold and load switch behavior may not be appropriate for all input voltages in this configuration. Use with caution. See 11.13.
+- **ADC resistor divider R207/R208**:  
 - **Not flight-qualified**: This board is designed for development and suborbital test environments.
 
 ## 14. Revision History
