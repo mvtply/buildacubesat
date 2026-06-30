@@ -1,7 +1,7 @@
 # EPS Main Board v2
 
 **Subsystem**: EPS
-**Status**: 🧪 Sample boards ordered for testing
+**Status**: 🧪 Testing, see release for progress report: [eps-main-board-v2r3](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-main-board-v2r3)
 
 **Design Files**:
 - **Version**: v2r3
@@ -484,6 +484,7 @@ Test points are arranged in a 2.54 mm grid from the center (KiCad parlance: grid
 
 ## 13. Known Limitations & Design Decisions
 
+- **Check release page for tetsing and bring-up notes, known bugs and mitigations:** [eps-main-board-v2r3](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-main-board-v2r3)
 - **Single charger and regulator module**: Only one position each for charger and voltage regulator modules. No hot-redundancy for power conversion.
 - **Limited side panel connectivity**: Not all side panel lines are routed (see 5.1), but THT test points are supplied in the side panel pad footprints for experimentation (J1201-J1204).
 - **No cell balancing**: The modular nature does not accommodate for cell balancing cleanly. In future versions which will be intended for qualification and flight, cell balancing will be implemented.
