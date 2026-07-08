@@ -7,7 +7,7 @@ markmap:
 
 # Rocinante Flight Stack</br>node count & mix is mission-specific
 
-## 🧠 **Large Nodes**</br>F Prime on Yocto Linux
+## ![](assets/node-l-24px.webp) **Large Nodes**</br>![](assets/fprime-24px.webp)![](assets/yocto-24px.webp) F Prime on Yocto Linux
 ### Full Linux computer running NASA F Prime
 ### Example: CM5 carrier
 ### Typical role: payload computer / heavy compute, powered on demand
@@ -18,7 +18,7 @@ markmap:
 - FileUplink / FileDownlink · DataProducts
 - Ground system: GDS / YAMCS
 
-## 🧩 **Medium Nodes**</br>F Prime on Zephyr
+## ![](assets/node-m-24px.webp) **Medium Nodes**</br>![](assets/fprime-24px.webp)![](assets/zephyr-24px.webp)F Prime on Zephyr
 ### MCU big enough to run F Prime on Zephyr
 ### Integrate seamlessly with large nodes
 ### Example processor: STM32U5A</br>but many are possible
@@ -32,7 +32,7 @@ markmap:
 #### Payload / other
 - Imagers · rad sensor · FRAM storage
 
-## ⚙️ **Small Nodes**</br>Roci firmware on Zephyr
+## ![](assets/node-s-24px.webp) **Small Nodes**</br>![](assets/zephyr-24px.webp)Roci firmware on Zephyr
 ### Lean Zephyr app, low-power, always-on
 ### Typical roles: power authority (EPS), sensor heads, watchdogs
 ### Processor boards (Zephyr today)
@@ -67,7 +67,7 @@ markmap:
 ### Pre-shared key loaded at integration
 ### Authentication, not encryption (ham-band legal)
 
-## 🔌 **Transport Layer**
+## ![](assets/bac-24px.webp) **Transport Layer**
 ### bacBus A + B
 - both enabled → more redundancy or flexibility
 - each have primary and secondary CAN

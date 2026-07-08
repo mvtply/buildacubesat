@@ -37,7 +37,7 @@ If you are looking for a way to support this channel, leave a tip or become a me
 
 ## 🏔️ Repo Links
 - [Rocinante CubeSat Software Stack (in development)](https://codeberg.org/buildacubesat-project/bac-software)
-- [Software Architecture Document](https://codeberg.org/buildacubesat-project/bac-software/src/branch/main/flight-segment/docs/BAC-FSW-SDD-001.md)
+- [Rocinante Software Architecture Document](https://codeberg.org/buildacubesat-project/bac-software/src/branch/main/flight-segment/docs/BAC-FSW-SDD-001.md)
 - [PoC Project Board](https://codeberg.org/buildacubesat-project/bac-software/projects/43530)
 - Hardware Project Board: To be added later
 - [bacBus Pinout](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/bacbus)
