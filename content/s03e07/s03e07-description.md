@@ -1,5 +1,5 @@
+We're kicking off a three-part series on Rocinante, the Build a CubeSat flight software stack! This first video covers where the architecture stands today, how the community built it, and where it's headed on the path to flight. Thanks to @PCBWay for sponsoring this episode! Use my referral link to get $5 credit: https://bac.page/pcbway
 
-Thanks to @PCBWay for sponsoring this episode! Use my referral link to get $5 credit: https://bac.page/pcbway
 Also check out their 12th Anniversary rewards and discounts: https://www.pcbway.com/activity/anniversary12th.html
 
 Join the Discord: https://discord.gg/yeusgM75ys
@@ -21,6 +21,9 @@ Join the Discord: https://discord.gg/yeusgM75ys
 13:37 #Security: Encryption vs. Authentication 
 15:22 Contributing
 16:02 Thanks and Outro
+
+## 🗒️ Errata
+- The Sparkfun LoRa function board seems to be retired – time to design a new one.
 
 ## 🛰️ Support This Project
 If you are looking for a way to support this channel, leave a tip or become a member :)
@@ -56,6 +59,7 @@ If you are looking for a way to support this channel, leave a tip or become a me
 
 ## 📦 CubeSat Resources
 I'm maintaining a community-driven [resource collection about CubeSat Development](https://cubesat-resources.space)
+[CubeSat glossary](https://bac.page/glossary)
 
 ---
 
