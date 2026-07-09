@@ -41,7 +41,7 @@
 | Product Review | pr01 | Scheduled | Discovery Drive Antenna Rotator Preview | 11 Apr 2026 |
 | Episode | s03e04 | Released | EPS v2 Walkthrough – Part 1: MCU, CAN and bacBus | 23 May 2026 |
 | Episode | s03e06 | Released | EPS v2 Walkthrough – Part 2: Modules, Battery Pack, Production & Cost | 06 Jun 2026 |
-| Episode | s03e07 | Development | Flight Software: We're going all-in on F Prime and Zephyr | 04 Jul 2026 |
+| Episode | s03e07 | Release Prep | Rocinante: The Build a CubeSat Flight Software Stack – Part 1/3: Architecture Overview | 10 Jul 2026 |
 | Episode | s03e09 | Idea | CM5 Carrier v2 x Blackwing | 18 Jul 2026 |
 | Episode | s03e08 | Idea | Dev Kit Update: Getting Ready to launch! | 25 Jul 2026 |
 | Episode | s03e10 | Idea | MCU Carrier v2 | 01 Aug 2026 |

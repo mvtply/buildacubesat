@@ -54,7 +54,7 @@ markmap:
 
 ## 🎛️ **Dynamic Roles**</br>assigned to nodes, not baked in
 ### OBC
-- default holder: the EPS MCU
+- potential defaults: EPS or COMMS
 - migrates to another capable node on failure
 - decoupled from CSP address
 ### Primary comms

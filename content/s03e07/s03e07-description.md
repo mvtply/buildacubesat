@@ -1,5 +1,6 @@
 
 Thanks to @PCBWay for sponsoring this episode! Use my referral link to get $5 credit: https://bac.page/pcbway
+Also check out their 12th Anniversary rewards and discounts: https://www.pcbway.com/activity/anniversary12th.html
 
 Join the Discord: https://discord.gg/yeusgM75ys
 
@@ -9,7 +10,7 @@ Join the Discord: https://discord.gg/yeusgM75ys
 01:01 Three Videos & Maintainer Shoutout
 02:14 The Rocinante #CubeSat Software Stack 
 02:47 Work in progress!
-03:27 The Hardware We're targeting
+03:28 The Hardware We're targeting
 03:48 Large Node: @RaspberryPi #CM5 running #Fprime on #Yocto
 06:36 Small Node: @STMicro #STM32F405 running Zephyr
 08:02 Zephyr's Flexibility on the MCU Carrier Board featuring #MicroMod
@@ -30,7 +31,10 @@ If you are looking for a way to support this channel, leave a tip or become a me
 
 ## 🌐 External Links
 - [PCBWay: The Necessary Files & Info for Assembly Orders](https://www.pcbway.com/smt_ordering_guide.html)
+- [@TexasState Space Research Lab](https://txstspacelab.org/)
+- [FrontierSat Mission Operations Log](https://github.com/CalgaryToSpace/CTS-SAT-1-Wiki/wiki/Mission-Operations)
 - [@NASA @JPL F Prime](https://fprime.jpl.nasa.gov)
+- [nRF9151 MicroMod Processor on Crowdsupply](https://www.crowdsupply.com/hirsch-zone/nrf9151-micromod-processor)
 - [CubeSat Space Protocol (CSP, libcsp)](https://github.com/libcsp/libcsp)
 - [SpaceCAN](https://librecube.gitlab.io/standards/spacecan/)
 - [PROVES Kit](https://github.com/proveskit) (turns out the deployment wasn't streamed)
