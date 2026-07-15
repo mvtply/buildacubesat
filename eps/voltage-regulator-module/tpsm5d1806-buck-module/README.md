@@ -1,7 +1,7 @@
 # EPS Buck Converter Module – TPSM5D1806
 
 **Subsystem**: EPS
-**Status**: 🧪 Sample boards ordered for testing
+**Status**: ✅ Released
 
 **Design Files**:
 - **Version**: v2r2
@@ -57,7 +57,7 @@ Please refer to the [datasheet](https://www.ti.com/lit/gpn/tpsm5d1806) for detai
 
 ## Settings
 
-Operating parameters are set via resistor straps and feedback dividers. The switching frequency is configured to 1 MHz (DS p. 16), which allows a minimum input voltage of `4.5 V or VOUT × 1.3 (whichever is greater)` (DS p. 14). Output voltages are set by the FB dividers R2/R3 and R5/R6 (DS p. 22) using the formula RFBT = 20 × (VOUT − 0.5) kΩ (DS p. 13).
+Operating parameters are set via resistor straps and feedback dividers. The switching frequency is configured to 1 MHz (DS p. 16), which allows a minimum input voltage of `4.5V or VOUT × 1.3 (whichever is greater)` (DS p. 14). Output voltages are set by the FB dividers R2/R3 and R5/R6 (DS p. 22) using the formula RFBT = 20 × (VOUT − 0.5) kΩ (DS p. 13).
 
 | Setting | Channel | Parameter / Pin | Resistors (as populated) | Implemented value | Datasheet |
 |---|---|---|---|---|---|
@@ -73,7 +73,7 @@ Operating parameters are set via resistor straps and feedback dividers. The swit
 
 ## Status and Fault Reporting
 
-EN1 and EN2 (pins 28 and 27) allow external enable control by the EPS main board or test fixtures. PGOOD1 and PGOOD2 (pins 25 and 26) are pulled up to 3V locally on the module and broken out for status monitoring.
+EN1 and EN2 (pins 28 and 27) allow external enable control by the EPS main board or test fixtures. PGOOD1 and PGOOD2 (pins 25 and 26) are pulled up to 5V locally on the module and broken out for status monitoring.
 
 | Mode / State | Conditions | Output | PGOOD |
 |---|---|---|---|
@@ -91,23 +91,55 @@ EN1 and EN2 (pins 28 and 27) allow external enable control by the EPS main board
 
 - **D1, D2**: Output power LEDs for VOUT1 (5V) and VOUT2 (3.3V)
 
-## Known Limitations & Design Decisions
+## v2r2 Test Report
+- D1, D2 status LEDs have inverted logic: they will be off when power is nominal
+- D1, D2 status LEDs are too dim
+- The voltage divider pairs for PGOOD (R8/R9, R12/R13) are inverted, so we are only getting 1.9 V instead of 3 V when deasserted
+- When PGOOD is asserted, we get 5 V instead of the expected 0 V. The STM32F405RGT7 GPIOs are 5V-tolerant
+- The module's standby power usage is about 100 mA; fine for development, too high for flight
+- Measured usable power output with only one rail active:
+    - 3.3V rail: voltage drops below 3.15 V above 3.8 A (~11.8 W)
+    - 5V rail: voltage drops below 4.85 V at 2.17 A (~10.5 W)
+- Measured usable power output with both rails active:
+    - 3.3V rail: voltage remains at 3.2 V at 1.75 A (~5.7 W)
+    - 5V rail: voltage remains at 4.8 V at 1.18 A (~5.7 W)
+- When both rails deliver their maximum power, the module's temperature rises to 51 °C after 10 minutes at 28 °C ambient
+- [Check the tickets](https://codeberg.org/buildacubesat-project/bac-hardware/issues?state=open&q=TPSM5D1806+v2r2) for items that might not included here
 
-- **Not yet validated at v2r2**: Electrical testing has only been performed on v1r2, which was verified up to 4A continuous load per channel at ambient temperature and pressure. v2r1 introduced additional capacitance and LEDs but was not electrically validated. v2r2 introduces new edge cuts for EPS v2 compatibility.
-- **Noise and transient response uncharacterized**: No noise performance or transient response measurements have been taken on any revision.
-- **Not flight-rated**: For development, ground testing, and suborbital applications only.
+**Deferred:**
+- PGOOD assert delay and deassert latency on fault
+- Output ripple/noise on both rails under load
+- Load transient response (step load, overshoot/undershoot, recovery time)
+- Efficiency curve (Pout/Pin) vs. load
+- Line/input regulation across full input range
+- OCP/short-circuit behavior (latch vs. foldback vs. auto-recover)
+- Startup/soft-start inrush and ramp time
+- Standby current across temperature and input voltage
+- Thermal soak beyond 10 minutes to confirm 65 °C is steady-state
+- TVAC testing
+
+## v2r2.1 Hardware Patch
+- Replace the PGOOD divider resistors to match the v2r3 fix: R8 and R12 → 56kΩ, R9 and R13 → 90kΩ
+
+## v2r3 To-Do
+- Fix D1, D2 status LED logic by adding a logic inverter
+- Use 4k7 current limiting resistors for D1, D2
+- Use main board 3.3 V for PGOOD pull-up instead of the onboard 5 V; delete with voltage dividers
+- Investigate output power bottleneck – nominally, the IC should be capable of 6 A per channel
+- Investigate high standby power usage
 
 ## Revision History
 
 | Version | Date | Summary |
 |---|---|---|
+| v2r2.1 | 2026-07-15 | Swapped PGOOD voltage divider resistors (R8, R12 → 56kΩ; R9, R13 → 90kΩ) to correct inverted divider logic found in v2r2 testing |
 | v2r2 | 2026-04-30 | New edge cuts for EPS v2 compatibility |
 | v2r1 | 2026-01-31 | Additional output capacitance and power LEDs. Not electrically validated. |
 | v1r2 | 2025 | Initial DVT release |
 
 ## Notes
 
-Not flight-rated. For development, ground testing, and suborbital applications only.
+**Not flight-rated.** For development, ground testing, and suborbital applications only.
 
 ## License
 

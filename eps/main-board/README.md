@@ -25,12 +25,7 @@
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
 
-**Warning**
-
-This is prototype hardware. Do not use it for flight applications.<br>
-Please check the [release page](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-main-board-v2r3) for the latest list of known bugs and quirks.
-
-![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-v2r3/bac-eps-main-board-v2r3-render.webp)
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-main-board-v2r3/bac-eps-main-board-v2r3-render.webp)
 
 ## Table of Contents
 
@@ -74,11 +69,13 @@ Please check the [release page](https://codeberg.org/buildacubesat-project/bac-h
     - 12.3 [Buttons](#12-3-buttons)
     - 12.4 [Jumpers](#12-4-jumpers)
 13. [Known Limitations & Design Decisions](#13-known-limitations--design-decisions)
-14. [Revision History](#14-revision-history)
-15. [Notes](#15-notes)
-16. [License](#16-license)
-17. [Contributing](#17-contributing)
-18. [Supporting This Project](#18-supporting-this-project)
+14. [v2r3 Test Report](#14-v2r3-test-report)
+15. [v2r4 To-Do](#15-v2r4-to--do)
+16. [Revision History](#16-revision-history)
+17. [Notes](#17-notes)
+18. [License](#18-license)
+19. [Contributing](#19-contributing)
+20. [Supporting This Project](#20-supporting-this-project)
 
 ## 1. Overview
 
@@ -500,28 +497,109 @@ Test points are arranged in a 2.54 mm grid from the center (KiCad parlance: grid
 - **RTC backup battery**: The Keystone 2998 holder accepts 6.8 mm diameter coin cells (MS621T or equivalent). The charge circuit assumes a rechargeable cell by default – a non-rechargeable cell requires changing R805 to 0R, and omitting the battery requires DNP on R805. See 11.8.
 - **SWD header footprint** is hybrid Tag-Connect / 2x5 pin header compatible, allowing flexible population depending on assembly needs. See 11.15.
 - **Battery bypass jumper (JP401)**: When closed, VBAT is connected directly to VIN, bypassing the charger module and battery pack. The UVLO threshold and load switch behavior may not be appropriate for all input voltages in this configuration. Use with caution. See 11.13.
-- **ADC resistor divider R207/R208**:  
+- **ADC resistor divider R207/R208**: Sized for up to 2s battery pack as-is.
 - **Not flight-qualified**: This board is designed for development and suborbital test environments.
 
-## 14. Revision History
+## 14. v2r3 Test Report
+
+Bench setup: multimeter, bench PSU, battery pack, adjustable load. Firmware-dependent functions only partially covered so far.
+
+**Confirmed working**
+- Board mechanical interface with EPS bay, mounting holes and bacBus
+- RBF inhibit / LDO EN
+- STM32 U801 SWD J801 interface / flashing (after watchdog rework, see #49)
+- STM32 U801 aliveness, USB CDC connection and general operation
+- STM32 U801 reset SW801, boot JP801 and LED D801
+- SWD header J801 hybrid footprint design
+- STM32 UART via J803
+- RTC backup battery charging
+- USB-C PD 12V voltage negotiation U1103
+- DEPLOY inhibit / load switch EN
+- Module J401, J601 operation
+- LDO thermal performance at room temperature
+
+**Bugs found**
+- ADC U202 component selection: ADS1113 is single-differential only, no MUX – second channel (LSW_VSNS) unusable as designed (#41)
+- MUX U1102 and UVLO U303 don't work with 5V USB input: XCOMP mode makes USB priority battery-voltage-dependent, and the UVLO threshold sits above 5 V (#48)
+- Watchdog U802 interferes with STM32 flashing via nRST (#49)
+- RTC backup battery diode D802 leaking and blocking (#50)
+- [Check the tickets](https://codeberg.org/buildacubesat-project/bac-hardware/issues?state=open&q=EPS+v2r3) for items that might not be included here
+
+**Deferred (firmware bring-up in progress)**
+- Load switch telemetry via ADS1115
+- Load switch thermal performance
+- Load switch current limiting 10 A
+- Module current sensors U401, U601, U602 (see also #43)
+- bacBus CAN FD U901, U1001
+- USB-C PD 2.75A current negotiation U1103
+- Side panel electrical and mechanical interface J1201–J1204
+
+**Deferred (no oscilloscope / JouleScope available yet)**
+- Ripple/noise on VBAT, 3V3_AUX and USB VIN under load
+- Power mux switchover transient behavior (PV ↔ USB)
+- Load switch inrush and turn-on/turn-off timing
+- Watchdog timing verification (timeout window, reset pulse width)
+- CAN FD signal integrity with and without split termination
+- Sleep/standby current characterization
+
+**Deferred (facilities)**
+- TVAC testing
+
+### v2r3.1 Hardware Patch
+
+Bench/dev rework applied to the sample boards. Reworked boards are development-only: the lowered UVLO no longer protects a 2s pack against over-discharge, and the RTC backup cell is no longer recharged in-circuit.
+
+- **ADC (#41)**: Replace U202 ADS1113 with ADS1115 (pin-compatible, same address 0x48). AIN0 = BAT_VSNS, AIN1 = LSW_VSNS.
+- **Power mux (#48)**: Switch U1102 to VREF priority mode – R1111 18.7kΩ → 16.5kΩ (PR1 threshold ~4.49 V), R1113 → DNP (ties CP2 low). USB then wins whenever present.
+- **UVLO (#48)**: Lower threshold below 5 V – R303 90kΩ → 60.4kΩ (trip ~4.93 V, release ~5.42 V).
+- **Watchdog (#49)**: Lift U802 pin 4 (RESET, SOT-23-5) to break the path to nRST while keeping the component in place for re-soldering.
+- **RTC backup (#50)**: Jumper across D802, remove R805. The cell is no longer charged in-circuit – top up externally or fit a primary cell.
+
+## 15. v2r4 To-Do
+
+**Bug fixes**
+- [ ] Make ADS1115 the designed-in part for U202; route AIN0 = BAT_VSNS, AIN1 = LSW_VSNS (#41)
+- [ ] ADS1115 input filtering: connect C203/C204 after R209/R210 (#41)
+- [ ] Power mux: VREF priority mode as default, plus mux-override DIP switch or GPIO on CP2 (#48)
+- [ ] UVLO: DIP switch bypass across R303 for bench operation on 5V USB without defeating flight thresholds (#48)
+- [ ] Watchdog: DIP switch in series on the RESET net so U802 can be isolated from nRST during flashing without rework (#49)
+- [ ] RTC backup: replace D802 with BAS116 reverse-current blocking diode (#50)
+
+**Enhancements**
+- [ ] J802's center pad should be WDR (h/t holyflame7653 on YouTube, see also #49)
+- [ ] J803 (UART) could be a test pad array to save space (h/t joaom4582 on YouTube)
+- [ ] Add B.Cu fiducials
+- [ ] Replace the R207/R208 divider with 100k/5k1 for 4s battery pack compatibility (h/t Gui in the sw repo)
+- [ ] See if a 0.1 ratio on R303/R304 is achievable with other resistor values for BOM consolidation
+- [ ] Use TP105 for VUSB
+- [ ] Investigate: DIP switch for BAT bypass (JP401)
+- [ ] Move all resistors and resistor dividers that users may need easy access to to B.Cu
+- [ ] CAN split termination: use 2× 60.4 Ω
+- [ ] Evaluate which Mill-Max part has the best availability/utility/price for the battery receptacles and size holes accordingly
+- [ ] Add RBF and DEP silkscreen to the right of the jumpers
+- [ ] Rotate BT801 180°
+- [ ] D1101 USB-C power LED is too bright – use 16kΩ for R1107
+
+## 16. Revision History
 
 | Version | Date | Summary |
 |---|---|---|
+| v2r3.1 | TBD | Bench rework of v2r3 sample boards: U202 ADS1113 → ADS1115 (#41), power mux to VREF priority mode (R1111 16.5kΩ, R1113 DNP) and UVLO lowered to ~4.93 V (R303 60.4kΩ) for 5V USB operation (#48), U802 RESET pin lifted to unblock flashing (#49), D802 jumpered and R805 removed (#50). Reworked boards are development-only. |
 | v2r3 | 2026-05-20 | Replaced AP33771C USB-C PD sink controller (U1101) with Hynetek HUSB238 (U1103) due to AP33771C sourcing issues. VBUS power path changed from back-to-back NMOS (Q1101, Q1102) to single PMOS (Q1104, AONR21307). Default PD current request changed from 2.5 A to 2.75 A. TPS2121 output current limit increased from 3.2 A to 3.7 A (R1130, 24k3). Battery contact receptacle footprints updated to accept both press-fit (Mill-Max 0630) and solderable (Mill-Max 8874, 1.5 mm hole) variants. |
 | v2r2 | 2026-05-04 | New edge cuts and minor fixes versus the never-released v2r1 |
 | v2r1 | Unreleased | Complete redesign. Added STM32F405 MCU, USB-C PD, CAN FD, power muxing, load switch current and temp sensing, UVLO, external watchdog, and I2C current and temp sensing for LDO, charger and regulator. Reduced to one charger and one regulator module position for Dev Kit 1 release. Side panel connectors changed to pogo pin pads (14 pins). bacBus pinout v4. CERN OHL-S 2.0 license. |
 | v1r1 minimal | 2025-04-03 | Simplified variant of v1r1. Reduced to two charger and two regulator module positions with no telemetry. Easier to assemble. No MCU. CC BY-SA 4.0 license. |
 | v1r1 | 2024-10-06 | Initial EPS main board. No MCU. Passive power routing with two charger and two regulator module positions. Redundant side panel and bacBus connections. All telemetry routed to bacBus. |
 
-## 15. Notes
+## 17. Notes
 
 Designed for development and suborbital test environments. Not flight-qualified.
 
-## 16. License
+## 18. License
 
 [CERN OHL-S 2.0](../../LICENSE)
 
-## 17. Contributing
+## 19. Contributing
 
 Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated! To keep things structured, here's how you can contribute:
 
@@ -536,7 +614,7 @@ Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated
 - Share a link in community discussions or open an issue
 - If relevant, it will be referenced in the docs 🙌
 
-## 18. Supporting This Project
+## 20. Supporting This Project
 
 If you'd like to support the _Build a CubeSat_ project further, consider these options:
 - [Patreon](https://www.patreon.com/buildacubesat)

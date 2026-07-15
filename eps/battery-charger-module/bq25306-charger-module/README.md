@@ -1,7 +1,7 @@
 # EPS Charger Module – BQ25306
 
 **Subsystem**: EPS
-**Status**: 🧪 Sample boards ordered for testing
+**Status**: ✅ Released
 
 **Design Files**:
 - **Version**: v1r3
@@ -115,7 +115,30 @@ Note: The STAT pin is open-drain only. "OPEN (Hi-Z)" indicates the internal tran
 - **No programmable MPPT**: The BQ25306 does not provide a programmable MPPT setpoint. When available input current is insufficient, the charger reduces charge current and dynamically regulates the input voltage (PMID) as a function of battery voltage (VINDPM). Solar strings with a Vmpp significantly above the battery voltage may not operate at their maximum power point.
 - **STAT pin is open-drain only**: A HIGH (open) state may indicate charge completion, charger idle, sleep mode, or the device being disabled. The STAT pin alone is insufficient to distinguish between these states without additional context (e.g. VBUS presence or battery voltage).
 - **Primarily intended for regulated input**: Optimized for external charging from a regulated source (e.g. 12V from the EPS main board). Solar charging is supported for development and testing but is not optimized for maximum energy harvest.
-- **Not flight-rated**: For development and suborbital testing only.
+
+## v1r3 Test Report
+- Works as expected
+- Charging voltage: 8.32 V
+- Charging current from 12V USB-C: 1.2 A for a battery pack at 6 V
+- The IC and inductor rise quickly to 58 °C in 28 °C ambient
+- The red LED is too dim and a bit confusing as it suggests an error while charging; should be swapped for a green one in the next rev
+- When using the module with headers, the TEWA TT6-10KC8-9-25 thermistor (20 mm) is too short to reach the battery pack; will be swapped for a TT6-10KC8-9-50 (45 mm) in the next rev
+- [Check the tickets](https://codeberg.org/buildacubesat-project/bac-hardware/issues?state=open&q=BQ25306+v1r3) for items that might not included here
+
+**Deferred:**
+- Charge profile over full cycle (CC/CV transition, termination behavior)
+- PV charging
+- Charging current across the full input voltage/battery voltage range, not just the single 12V-in/6V-battery point
+- Thermal soak beyond initial rise to confirm 58 °C is steady-state
+- Ripple/noise on VBAT and VBUS under charging load
+- Input UVLO/OVP trip and recovery thresholds
+- Charging thermal envelope (0°C to 45°C)
+- TVAC testing
+
+## v1r4 To-Do
+- Swap red charging LED for green (red reads as an error state; conflicts with LED semantics – red is reserved for faults)
+- Use 4k7 for R8 (and possibly R5 for BOM consolidation – verify charging thermal envelope)
+- Swap thermistor TEWA TT6-10KC8-9-25 (20 mm) → TT6-10KC8-9-50 (45 mm) so it reaches the battery pack when the module is used with headers
 
 ## Revision History
 
