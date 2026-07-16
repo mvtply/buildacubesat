@@ -145,6 +145,5 @@ These will likely be released alongside the **KiCad 10** update.
 
 | Version | Date | Summary |
 |---|---|---|
-| v4r2.1 | 2024-07-15 | Layout error found on F.Cu and corrected. Release files updated with patch.|
 | v4r2 | 2024-04-21 | Minor change for PCB layout: Switch CAN H and L. |
 | v4r1 | 2026-03-11 | Initial v4 release with switch to CAN, deletion of I2C and SPI, new system level logic signals, user GPIOs and VBAT availability. |
