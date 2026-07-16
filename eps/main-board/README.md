@@ -551,7 +551,7 @@ Bench/dev rework applied to the sample boards. Reworked boards are development-o
 
 - **ADC (#41)**: Replace U202 ADS1113 with ADS1115 (pin-compatible, same address 0x48). AIN0 = BAT_VSNS, AIN1 = LSW_VSNS.
 - **Power mux (#48)**: Switch U1102 to VREF priority mode – R1111 18.7kΩ → 16.5kΩ (PR1 threshold ~4.49 V), R1113 → DNP (ties CP2 low). USB then wins whenever present.
-- **UVLO (#48)**: Lower threshold below 5 V – R303 90kΩ → 60.4kΩ (trip ~4.93 V, release ~5.42 V).
+- **UVLO (#48)**: Lower threshold below 5 V – R304 10kΩ → 15.4kΩ (trip ~4.79 V, release ~5.27 V).
 - **Watchdog (#49)**: Lift U802 pin 4 (RESET, SOT-23-5) to break the path to nRST while keeping the component in place for re-soldering.
 - **RTC backup (#50)**: Jumper across D802, remove R805. The cell is no longer charged in-circuit – top up externally or fit a primary cell.
 
@@ -584,7 +584,7 @@ Bench/dev rework applied to the sample boards. Reworked boards are development-o
 
 | Version | Date | Summary |
 |---|---|---|
-| v2r3.1 | 2026-07-15 | Bench rework of v2r3 sample boards: U202 ADS1113 → ADS1115 (#41), power mux to VREF priority mode (R1111 16.5kΩ, R1113 DNP) and UVLO lowered to ~4.93 V (R303 60.4kΩ) for 5V USB operation (#48), U802 RESET pin lifted to unblock flashing (#49), D802 jumpered and R805 removed (#50). Reworked boards are development-only. |
+| v2r3.1 | 2026-07-15 | Bench rework of v2r3 sample boards: U202 ADS1113 → ADS1115 (#41), power mux to VREF priority mode (R1111 16.5kΩ, R1113 DNP) and UVLO lowered to ~4.93 V (R304 15.4kΩ) for 5V USB operation (#48), U802 RESET pin lifted to unblock flashing (#49), D802 jumpered and R805 removed (#50). Reworked boards are development-only. |
 | v2r3 | 2026-05-20 | Replaced AP33771C USB-C PD sink controller (U1101) with Hynetek HUSB238 (U1103) due to AP33771C sourcing issues. VBUS power path changed from back-to-back NMOS (Q1101, Q1102) to single PMOS (Q1104, AONR21307). Default PD current request changed from 2.5 A to 2.75 A. TPS2121 output current limit increased from 3.2 A to 3.7 A (R1130, 24k3). Battery contact receptacle footprints updated to accept both press-fit (Mill-Max 0630) and solderable (Mill-Max 8874, 1.5 mm hole) variants. |
 | v2r2 | 2026-05-04 | New edge cuts and minor fixes versus the never-released v2r1 |
 | v2r1 | Unreleased | Complete redesign. Added STM32F405 MCU, USB-C PD, CAN FD, power muxing, load switch current and temp sensing, UVLO, external watchdog, and I2C current and temp sensing for LDO, charger and regulator. Reduced to one charger and one regulator module position for Dev Kit 1 release. Side panel connectors changed to pogo pin pads (14 pins). bacBus pinout v4. CERN OHL-S 2.0 license. |
