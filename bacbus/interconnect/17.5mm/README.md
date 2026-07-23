@@ -1,7 +1,7 @@
 # bacBus Interconnect – 17.5mm
 
 **Subsystem**: bacBus  
-**Status**: ✅ Released  
+**Status**: ⛔ Do Not Use: Layout bug found, fix pending 
 
 **Latest Release**:  
 - **Version**: v1r1  
@@ -34,4 +34,3 @@
 
 ## License
 [CC BY-SA 4.0](../../../LICENSE)
-
