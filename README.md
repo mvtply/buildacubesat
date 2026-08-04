@@ -1,6 +1,6 @@
 # Build a CubeSat – Structure
 
-Structural designs for the Build a CubeSat project. Includes CAD files and associated data such as information on manufacturing, fastener selection, adhesive recommendations, and the like.
+Structural designs for the Build a CubeSat (BAC) project. Includes CAD files and associated data such as information on manufacturing, fastener selection, adhesive recommendations, and the like.
 
 ## Overview
 
