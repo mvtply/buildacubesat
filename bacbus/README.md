@@ -6,21 +6,20 @@ The system is designed to have two largely identical and independent buses: **ba
 
 The currently available boards support a single bacBus only; future iterations will include dual-bacBus capable boards.
 
-The BAC architecture supports a 5mm PCB pitch, hence the interconnect boards are made lengths of 12.5mm to 52.5mm with increments of 5mm:
+The BAC architecture supports a 5 mm PCB pitch, hence the interconnect boards are made lengths of 12.5 mm to 47.5 mm in increments of 5 mm:
 
-- 12.5mm
-- 17.5mm
-- 22.5mm
-- 27.5mm
-- 32.5mm
-- 37.5mm
-- 42.5mm
-- 47.5mm
-- 52.5mm
+- [12.5 mm](./interconnect/12.5mm)
+- [17.5 mm](./interconnect/17.5mm)
+- [22.5 mm](./interconnect/22.5mm)
+- [27.5 mm](./interconnect/27.5mm)
+- [32.5 mm](./interconnect/32.5mm)
+- [37.5 mm](./interconnect/37.5mm)
+- [42.5 mm](./interconnect/42.5mm)
+- [47.5 mm](./interconnect/47.5mm)
 
-Longer lengths are possible (feel free to open an [issue](https://codeberg.org/buildacubesat-project/bac-hardware/issues)). KiCad projects for the currently available lengths can be found in the [interconnect folder](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/bacbus/interconnect/), Gerber files are available in the [releases tab](https://codeberg.org/buildacubesat-project/bac-hardware/releases).
+Longer lengths are possible (feel free to open an [issue](https://codeberg.org/buildacubesat-project/bac-hardware/issues)). KiCad projects for the currently available lengths are linked above; manufacturing files are available in the [releases tab](https://codeberg.org/buildacubesat-project/bac-hardware/releases).
 
-To reach from the EPS to the first board on the Zm side, the 32.5mm long interconnect is adequate. Single-bacBus PCBs offer a passthrough on the unconnected side – the same can be implemented on custom boards or models. For PCB-to-PCB distances of less than 5mm, the use of common board-to-board connectors is recommended (pin headers, mezzanine connectors). Search the [structure repo release section](https://codeberg.org/buildacubesat-project/bac-structure/releases) for "PCB", "Mezzanine" and "Module Volume" for starting points.
+To reach from the EPS to the first board on the Zm side, the 32.5 or 37.5 mm interconnects are adequate. Single-bacBus PCBs offer a passthrough on the unconnected side – the same can be implemented on custom boards or models. For PCB-to-PCB distances of less than 5mm, the use of common board-to-board connectors is recommended (pin headers, mezzanine connectors). Search the [structure repo release section](https://codeberg.org/buildacubesat-project/bac-structure/releases) for "PCB", "Mezzanine" and "Module Volume" for starting points.
 
 ![bacBus Assembly Render](./bacbus-assembly-render.webp)
 
@@ -40,7 +39,7 @@ To reach from the EPS to the first board on the Zm side, the 32.5mm long interco
 
 *   **VBAT is now exposed for power delivery**, not only voltage sensing
 *   Improved routing for **power rails on the EPS**
-*   Dedicated auxiliary 3v3 rail support
+*   Dedicated auxiliary 3.3 V rail support
 
 ### System-wide control signals
 
@@ -129,21 +128,14 @@ This simplifies schematic integration and automated symbol generation.
 
 ### KiKit panel configuration
 
-- [interconnect-panel-4x4-kikit-conf.json](./interconnect-panel-4x4-kikit-conf.json)
-
 KiKit configuration for panelizing **bacBus interconnect boards**.
 
----
-
-## KiCad Integration
-
-Updated **KiCad symbol and footprint presets** for bacBus will be provided soon.
-
-These will likely be released alongside the **KiCad 10** update.
+- [interconnect-panel-4x4-kikit-v1.7-conf.json](./interconnect-panel-4x4-kikit-v1.7-conf.json): Compatible with KiKit v1.7. Full width tab.
+- [interconnect-panel-5x5-kikit-v1.8-conf.json](./interconnect-panel-5x5-kikit-v1.8-conf.json): Compatible with KiKit v1.8. Narrow tabs.
 
 ## Revision History
 
 | Version | Date | Summary |
 |---|---|---|
-| v4r2 | 2024-04-21 | Minor change for PCB layout: Switch CAN H and L. |
+| v4r2 | 2026-04-21 | Minor change for PCB layout: Switch CAN H and L. |
 | v4r1 | 2026-03-11 | Initial v4 release with switch to CAN, deletion of I2C and SPI, new system level logic signals, user GPIOs and VBAT availability. |
