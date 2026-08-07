@@ -1,0 +1,36 @@
+# bacBus Interconnect – 25mm
+
+**Subsystem**: bacBus  
+**Status**: 🧪 Testing 
+
+**Latest Release**:  
+- **Version**: v2r2
+- **Date**: 2026-08-07
+- **KiCad**: v10
+
+## Overview
+22.5 mm-long M.2-based bacBus interconnect for bridging a 25 mm gap between _Build a CubeSat_ boards. Compatible with [bacBus pinout v4](https://bac.page/bacbus-v4-pinout).
+
+## Specifications
+- **Dimensions**: 22 mm × 22.5 mm  
+- **Layer Count**: 2  
+- **Panelization**: Yes  
+  - **Panel File**: Included in release  
+  - **Boards per Panel**: 25
+
+## Files
+- **Design files**: Located in the `kicad10/` folder  
+- **Schematics**: [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/bacbus-interconnect-25mm-v2r2/bac-bacbus-interconnect-25mm-v2r2-schematic.pdf)  
+- **3D Render**:  
+  ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/bacbus-interconnect-25mm-v2r2/bac-bacbus-interconnect-25mm-v2r2.webp)
+
+## Manufacturing
+- **Release**: [bacbus-interconnect-25mm-v2r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/bacbus-interconnect-25mm-v2r2)  
+- **BOM**: Not Included  
+- **Instruction**:  
+  - **Ordering**: Included (PCBWay)  
+  - **Sourcing**: Not Included  
+  - **Assembly**: Not Included
+
+## License
+[CERN OHL-S 2.0](../../../LICENSE)
