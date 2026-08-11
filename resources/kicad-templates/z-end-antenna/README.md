@@ -4,7 +4,7 @@ KiCad 10 project template for Zm (nadir) or Zp (zenith) antenna development, par
 
 ## Structural compatibility
 
-Compatible with the **End Frame for Deployable Antenna v1r2** structural part.
+Compatible with the **End Frame for Deployable Antenna v1r2** structural part ([see release](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-antenna-v1r2)) .
 
 - The mechanical part is included in the project as a **preview**, tied in via the OSHW footprint, with a matching schematic symbol (N101 Housing) representing the frame.
 
