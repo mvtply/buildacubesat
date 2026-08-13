@@ -643,7 +643,44 @@
       "version": 5
     },
     "net_colors": null,
-    "netclass_assignments": null,
+    "netclass_assignments": {
+      "/A_CAN_1_N": [
+        "CAN FD"
+      ],
+      "/A_CAN_1_P": [
+        "CAN FD"
+      ],
+      "/A_CAN_2_N": [
+        "CAN FD"
+      ],
+      "/A_CAN_2_P": [
+        "CAN FD"
+      ],
+      "/CAN-1/CAN_1_H": [
+        "CAN FD"
+      ],
+      "/CAN-1/CAN_1_L": [
+        "CAN FD"
+      ],
+      "/CAN-2/CAN_1_H": [
+        "CAN FD"
+      ],
+      "/CAN-2/CAN_1_L": [
+        "CAN FD"
+      ],
+      "/CAN/CAN_1_H": [
+        "CAN FD"
+      ],
+      "/CAN/CAN_1_L": [
+        "CAN FD"
+      ],
+      "/CANbus/CAN_1_H": [
+        "CAN FD"
+      ],
+      "/CANbus/CAN_1_L": [
+        "CAN FD"
+      ]
+    },
     "netclass_patterns": [
       {
         "netclass": "100Ω differential",
@@ -761,12 +798,108 @@
           "label": "Datasheet",
           "name": "Datasheet",
           "show": true
+        },
+        {
+          "group_by": false,
+          "label": "C Class",
+          "name": "C Class",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "C D Rated Voltage",
+          "name": "C D Rated Voltage",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "C/D Rated Voltage",
+          "name": "C/D Rated Voltage",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "DNP",
+          "name": "DNP",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Manufacturer",
+          "name": "Manufacturer",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Manufacturer PN",
+          "name": "Manufacturer PN",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Max Height",
+          "name": "Max Height",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Notes",
+          "name": "Notes",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Package",
+          "name": "Package",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "R Rated Power",
+          "name": "R Rated Power",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Rating",
+          "name": "Rating",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Rating Notes",
+          "name": "Rating Notes",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Tolerance",
+          "name": "Tolerance",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "BOM",
+          "name": "BOM",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Description",
+          "name": "Description",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "#",
+          "name": "${ITEM_NUMBER}",
+          "show": false
         }
       ],
       "filter_string": "",
       "group_symbols": true,
       "include_excluded_from_bom": true,
-      "name": "Default Editing",
+      "name": "",
       "sort_asc": true,
       "sort_field": "Reference"
     },
@@ -862,6 +995,10 @@
     [
       "f520926a-00de-4ee3-b64a-9c37dfa3ca7a",
       "USB"
+    ],
+    [
+      "55cdc76a-4b6e-4348-81f3-cace17dabc8d",
+      "CAN"
     ],
     [
       "038371e6-3161-4821-be26-c003cd2199f6",
