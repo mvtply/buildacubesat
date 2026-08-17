@@ -399,7 +399,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
+		(symbol "bac Library Symbols v1:USB-C Receptacle USB2.0 16P"
 			(pin_names
 				(offset 1.016)
 			)
@@ -408,8 +408,8 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J101"
-				(at 0 22.86 0)
+			(property "Reference" "J"
+				(at 0 22.225 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -418,8 +418,8 @@
 					)
 				)
 			)
-			(property "Value" "TYPEC-305-ACP16H458"
-				(at 0 20.32 0)
+			(property "Value" "USB-C Receptacle USB2.0 16P"
+				(at 0 19.685 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -428,19 +428,8 @@
 					)
 				)
 			)
-			(property "Footprint" "bac MicroMod Main Board v1:JAE-DX07S016JA1R1500"
-				(at 3.81 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
-				(at 3.81 0 0)
+			(property "Footprint" "bac KiCad Library Footprints v1:JAE-DX07S016JA1R1500"
+				(at 0 -36.068 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -450,8 +439,8 @@
 					)
 				)
 			)
-			(property "Description" "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
-				(at 0 0 0)
+			(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7162/670_DX07S016JA1R1500.pdf"
+				(at 0.254 -31.242 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -461,41 +450,8 @@
 					)
 				)
 			)
-			(property "Field5" "USBF31-0171"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Field6" "USBF31-0171"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Field7" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Part Description" "USBC USB2 data and power connector"
-				(at 0 0 0)
+			(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
+				(at 0 -33.782 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -527,7 +483,7 @@
 					)
 				)
 			)
-			(symbol "USB_C_Receptacle_USB2.0_16P_0_0"
+			(symbol "USB-C Receptacle USB2.0 16P_0_0"
 				(rectangle
 					(start -0.254 -17.78)
 					(end 0.254 -16.764)
@@ -639,7 +595,7 @@
 					)
 				)
 			)
-			(symbol "USB_C_Receptacle_USB2.0_16P_0_1"
+			(symbol "USB-C Receptacle USB2.0 16P_0_1"
 				(rectangle
 					(start -10.16 17.78)
 					(end 10.16 -17.78)
@@ -840,8 +796,8 @@
 					)
 				)
 			)
-			(symbol "USB_C_Receptacle_USB2.0_16P_1_1"
-				(pin power_in line
+			(symbol "USB-C Receptacle USB2.0 16P_1_1"
+				(pin passive line
 					(at 0 -22.86 90)
 					(length 5.08)
 					(name "GND"
@@ -859,7 +815,7 @@
 						)
 					)
 				)
-				(pin passive line
+				(pin power_out line
 					(at 15.24 15.24 180)
 					(length 5.08)
 					(name "VBUS"
@@ -877,7 +833,7 @@
 						)
 					)
 				)
-				(pin bidirectional line
+				(pin passive line
 					(at 15.24 10.16 180)
 					(length 5.08)
 					(name "CC1"
@@ -1025,7 +981,7 @@
 						)
 					)
 				)
-				(pin bidirectional line
+				(pin passive line
 					(at 15.24 7.62 180)
 					(length 5.08)
 					(name "CC2"
@@ -1135,7 +1091,7 @@
 						)
 					)
 				)
-				(pin free line
+				(pin passive line
 					(at -7.62 -22.86 90)
 					(length 5.08)
 					(name "SHIELD"
@@ -2190,7 +2146,7 @@
 	(text_box "PicoBlade USB Connector (Host)"
 		(exclude_from_sim no)
 		(at 162.56 63.5 0)
-		(size 71.12 68.58)
+		(size 73.66 68.58)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -2209,8 +2165,8 @@
 	)
 	(text_box "Type-C Connector (Device)"
 		(exclude_from_sim no)
-		(at 90.17 63.5 0)
-		(size 71.12 68.58)
+		(at 87.63 63.5 0)
+		(size 73.66 68.58)
 		(margins 1.905 1.905 1.905 1.905)
 		(stroke
 			(width 0)
@@ -2228,85 +2184,85 @@
 		(uuid "50dad805-6d49-4d28-8760-961a6b8cec51")
 	)
 	(junction
-		(at 121.92 95.25)
+		(at 120.65 95.25)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0b7484c8-a1a2-4803-9d4d-d0ebc0993403")
 	)
 	(junction
-		(at 129.54 87.63)
+		(at 128.27 87.63)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "101638fa-e638-4185-b431-0d8f4727c8f8")
 	)
 	(junction
-		(at 99.06 121.92)
+		(at 97.79 121.92)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "24a723c0-418a-4279-9256-329fc4bae9f8")
 	)
 	(junction
-		(at 120.65 82.55)
+		(at 119.38 82.55)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2a3d4219-6d03-450c-a278-878fabf9ab2e")
 	)
 	(junction
-		(at 191.77 93.98)
+		(at 193.04 93.98)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "49528d1a-ec48-4168-91e2-c7261a97eeb3")
 	)
 	(junction
-		(at 127 90.17)
+		(at 125.73 90.17)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "53ca1aa1-09e1-4491-9235-689912ccfa20")
 	)
 	(junction
-		(at 119.38 95.25)
+		(at 118.11 95.25)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "54eb4e3f-02d1-4eb1-b0af-ad28d776fefc")
 	)
 	(junction
-		(at 119.38 102.87)
+		(at 118.11 102.87)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7438ec7b-5253-4815-bf44-b851f633f2df")
 	)
 	(junction
-		(at 196.85 88.9)
+		(at 198.12 88.9)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "80d300ec-df8e-49c3-aa89-2fb89f9d8035")
 	)
 	(junction
-		(at 194.31 91.44)
+		(at 195.58 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "99c42022-74cf-4c1a-921d-4ebabaa15700")
 	)
 	(junction
-		(at 124.46 102.87)
+		(at 123.19 102.87)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "aea51daf-14c0-4de8-866d-29349811d8f4")
 	)
 	(no_connect
-		(at 118.11 113.03)
+		(at 116.84 113.03)
 		(uuid "779d833c-9cae-4a06-98ad-331b966b264b")
 	)
 	(no_connect
-		(at 199.39 104.14)
+		(at 200.66 104.14)
 		(uuid "7e00522f-fb70-4155-a769-737b303ee320")
 	)
 	(no_connect
-		(at 118.11 110.49)
+		(at 116.84 110.49)
 		(uuid "9d4b7cb6-4d44-429f-9027-a41a7eb13b2d")
 	)
 	(bus_entry
-		(at 209.55 91.44)
+		(at 210.82 91.44)
 		(size 2.54 -2.54)
 		(stroke
 			(width 0)
@@ -2315,7 +2271,7 @@
 		(uuid "21ead6c9-169b-431c-a512-cc2d3a8b2cc4")
 	)
 	(bus_entry
-		(at 143.51 102.87)
+		(at 142.24 102.87)
 		(size 2.54 -2.54)
 		(stroke
 			(width 0)
@@ -2324,7 +2280,7 @@
 		(uuid "2d950308-e3b8-4724-852e-d5b80d3820ee")
 	)
 	(bus_entry
-		(at 143.51 95.25)
+		(at 142.24 95.25)
 		(size 2.54 -2.54)
 		(stroke
 			(width 0)
@@ -2333,7 +2289,7 @@
 		(uuid "605ba35c-e82e-4610-b59d-e16135f51f5f")
 	)
 	(bus_entry
-		(at 209.55 93.98)
+		(at 210.82 93.98)
 		(size 2.54 -2.54)
 		(stroke
 			(width 0)
@@ -2343,7 +2299,7 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 87.63) (xy 118.11 87.63)
+			(xy 128.27 87.63) (xy 116.84 87.63)
 		)
 		(stroke
 			(width 0)
@@ -2353,7 +2309,7 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 102.87) (xy 124.46 113.03)
+			(xy 123.19 102.87) (xy 123.19 113.03)
 		)
 		(stroke
 			(width 0)
@@ -2363,7 +2319,7 @@
 	)
 	(bus
 		(pts
-			(xy 146.05 92.71) (xy 146.05 100.33)
+			(xy 144.78 92.71) (xy 144.78 100.33)
 		)
 		(stroke
 			(width 0)
@@ -2373,7 +2329,7 @@
 	)
 	(wire
 		(pts
-			(xy 196.85 104.14) (xy 196.85 88.9)
+			(xy 198.12 104.14) (xy 198.12 88.9)
 		)
 		(stroke
 			(width 0)
@@ -2383,7 +2339,7 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 97.79) (xy 119.38 97.79)
+			(xy 116.84 97.79) (xy 118.11 97.79)
 		)
 		(stroke
 			(width 0)
@@ -2393,7 +2349,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 111.76) (xy 204.47 111.76)
+			(xy 207.01 111.76) (xy 205.74 111.76)
 		)
 		(stroke
 			(width 0)
@@ -2403,7 +2359,7 @@
 	)
 	(wire
 		(pts
-			(xy 196.85 88.9) (xy 196.85 87.63)
+			(xy 198.12 88.9) (xy 198.12 87.63)
 		)
 		(stroke
 			(width 0)
@@ -2413,7 +2369,7 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 91.44) (xy 194.31 91.44)
+			(xy 190.5 91.44) (xy 195.58 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2423,7 +2379,7 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 95.25) (xy 143.51 95.25)
+			(xy 120.65 95.25) (xy 142.24 95.25)
 		)
 		(stroke
 			(width 0)
@@ -2433,7 +2389,7 @@
 	)
 	(bus
 		(pts
-			(xy 212.09 88.9) (xy 212.09 91.44)
+			(xy 213.36 88.9) (xy 213.36 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2443,7 +2399,7 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 91.44) (xy 209.55 91.44)
+			(xy 195.58 91.44) (xy 210.82 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2453,7 +2409,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 74.93) (xy 120.65 82.55)
+			(xy 119.38 74.93) (xy 119.38 82.55)
 		)
 		(stroke
 			(width 0)
@@ -2463,7 +2419,7 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 87.63) (xy 129.54 87.63)
+			(xy 146.05 87.63) (xy 128.27 87.63)
 		)
 		(stroke
 			(width 0)
@@ -2473,7 +2429,7 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 95.25) (xy 121.92 113.03)
+			(xy 120.65 95.25) (xy 120.65 113.03)
 		)
 		(stroke
 			(width 0)
@@ -2483,7 +2439,7 @@
 	)
 	(bus
 		(pts
-			(xy 146.05 92.71) (xy 147.32 92.71)
+			(xy 144.78 92.71) (xy 146.05 92.71)
 		)
 		(stroke
 			(width 0)
@@ -2493,7 +2449,7 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 97.79) (xy 119.38 95.25)
+			(xy 118.11 97.79) (xy 118.11 95.25)
 		)
 		(stroke
 			(width 0)
@@ -2503,7 +2459,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 97.79) (xy 190.5 96.52)
+			(xy 191.77 97.79) (xy 191.77 96.52)
 		)
 		(stroke
 			(width 0)
@@ -2513,7 +2469,7 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 93.98) (xy 191.77 93.98)
+			(xy 190.5 93.98) (xy 193.04 93.98)
 		)
 		(stroke
 			(width 0)
@@ -2523,7 +2479,7 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 121.92) (xy 102.87 121.92)
+			(xy 97.79 121.92) (xy 101.6 121.92)
 		)
 		(stroke
 			(width 0)
@@ -2533,7 +2489,7 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 95.25) (xy 121.92 95.25)
+			(xy 118.11 95.25) (xy 120.65 95.25)
 		)
 		(stroke
 			(width 0)
@@ -2543,7 +2499,7 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 121.92) (xy 102.87 120.65)
+			(xy 101.6 121.92) (xy 101.6 120.65)
 		)
 		(stroke
 			(width 0)
@@ -2553,7 +2509,7 @@
 	)
 	(bus
 		(pts
-			(xy 213.36 87.63) (xy 212.09 87.63)
+			(xy 214.63 87.63) (xy 213.36 87.63)
 		)
 		(stroke
 			(width 0)
@@ -2563,7 +2519,7 @@
 	)
 	(bus
 		(pts
-			(xy 212.09 87.63) (xy 212.09 88.9)
+			(xy 213.36 87.63) (xy 213.36 88.9)
 		)
 		(stroke
 			(width 0)
@@ -2573,7 +2529,7 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 87.63) (xy 129.54 113.03)
+			(xy 128.27 87.63) (xy 128.27 113.03)
 		)
 		(stroke
 			(width 0)
@@ -2583,7 +2539,7 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 95.25) (xy 119.38 95.25)
+			(xy 116.84 95.25) (xy 118.11 95.25)
 		)
 		(stroke
 			(width 0)
@@ -2593,7 +2549,7 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 104.14) (xy 194.31 91.44)
+			(xy 195.58 104.14) (xy 195.58 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2603,7 +2559,7 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 88.9) (xy 196.85 88.9)
+			(xy 190.5 88.9) (xy 198.12 88.9)
 		)
 		(stroke
 			(width 0)
@@ -2613,7 +2569,7 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 102.87) (xy 119.38 102.87)
+			(xy 116.84 102.87) (xy 118.11 102.87)
 		)
 		(stroke
 			(width 0)
@@ -2623,7 +2579,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 93.98) (xy 209.55 93.98)
+			(xy 193.04 93.98) (xy 210.82 93.98)
 		)
 		(stroke
 			(width 0)
@@ -2633,7 +2589,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 82.55) (xy 125.73 82.55)
+			(xy 119.38 82.55) (xy 124.46 82.55)
 		)
 		(stroke
 			(width 0)
@@ -2643,7 +2599,7 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 82.55) (xy 134.62 82.55)
+			(xy 132.08 82.55) (xy 133.35 82.55)
 		)
 		(stroke
 			(width 0)
@@ -2653,7 +2609,7 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 100.33) (xy 119.38 102.87)
+			(xy 118.11 100.33) (xy 118.11 102.87)
 		)
 		(stroke
 			(width 0)
@@ -2663,7 +2619,7 @@
 	)
 	(wire
 		(pts
-			(xy 127 90.17) (xy 147.32 90.17)
+			(xy 125.73 90.17) (xy 146.05 90.17)
 		)
 		(stroke
 			(width 0)
@@ -2673,7 +2629,7 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 120.65) (xy 134.62 120.65)
+			(xy 134.62 120.65) (xy 133.35 120.65)
 		)
 		(stroke
 			(width 0)
@@ -2683,7 +2639,7 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 100.33) (xy 119.38 100.33)
+			(xy 116.84 100.33) (xy 118.11 100.33)
 		)
 		(stroke
 			(width 0)
@@ -2693,7 +2649,7 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 82.55) (xy 120.65 82.55)
+			(xy 116.84 82.55) (xy 119.38 82.55)
 		)
 		(stroke
 			(width 0)
@@ -2703,7 +2659,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 111.76) (xy 205.74 114.3)
+			(xy 207.01 111.76) (xy 207.01 114.3)
 		)
 		(stroke
 			(width 0)
@@ -2713,7 +2669,7 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 120.65) (xy 135.89 123.19)
+			(xy 134.62 120.65) (xy 134.62 123.19)
 		)
 		(stroke
 			(width 0)
@@ -2723,7 +2679,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 96.52) (xy 189.23 96.52)
+			(xy 191.77 96.52) (xy 190.5 96.52)
 		)
 		(stroke
 			(width 0)
@@ -2733,7 +2689,7 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 90.17) (xy 127 90.17)
+			(xy 116.84 90.17) (xy 125.73 90.17)
 		)
 		(stroke
 			(width 0)
@@ -2743,7 +2699,7 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 123.19) (xy 99.06 121.92)
+			(xy 97.79 123.19) (xy 97.79 121.92)
 		)
 		(stroke
 			(width 0)
@@ -2753,7 +2709,7 @@
 	)
 	(wire
 		(pts
-			(xy 95.25 121.92) (xy 99.06 121.92)
+			(xy 93.98 121.92) (xy 97.79 121.92)
 		)
 		(stroke
 			(width 0)
@@ -2763,7 +2719,7 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 102.87) (xy 143.51 102.87)
+			(xy 123.19 102.87) (xy 142.24 102.87)
 		)
 		(stroke
 			(width 0)
@@ -2773,7 +2729,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 74.93) (xy 147.32 74.93)
+			(xy 119.38 74.93) (xy 146.05 74.93)
 		)
 		(stroke
 			(width 0)
@@ -2783,7 +2739,7 @@
 	)
 	(wire
 		(pts
-			(xy 95.25 121.92) (xy 95.25 120.65)
+			(xy 93.98 121.92) (xy 93.98 120.65)
 		)
 		(stroke
 			(width 0)
@@ -2793,7 +2749,7 @@
 	)
 	(wire
 		(pts
-			(xy 127 90.17) (xy 127 113.03)
+			(xy 125.73 90.17) (xy 125.73 113.03)
 		)
 		(stroke
 			(width 0)
@@ -2803,7 +2759,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 104.14) (xy 191.77 93.98)
+			(xy 193.04 104.14) (xy 193.04 93.98)
 		)
 		(stroke
 			(width 0)
@@ -2813,7 +2769,7 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 102.87) (xy 124.46 102.87)
+			(xy 118.11 102.87) (xy 123.19 102.87)
 		)
 		(stroke
 			(width 0)
@@ -2822,7 +2778,7 @@
 		(uuid "ff0d0e97-15cc-4c70-bff1-8e16c10ea01a")
 	)
 	(label "USB2_C.D_N"
-		(at 198.12 93.98 0)
+		(at 199.39 91.44 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2832,7 +2788,7 @@
 		(uuid "6d7a254b-6d29-421f-9357-a4942e8d54b1")
 	)
 	(label "USB1_C.D_N"
-		(at 132.08 95.25 0)
+		(at 130.81 95.25 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2842,7 +2798,7 @@
 		(uuid "7e759066-fbae-45a8-bce7-7b501690468d")
 	)
 	(label "USB2_C.D_P"
-		(at 198.12 91.44 0)
+		(at 199.39 93.98 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2852,7 +2808,7 @@
 		(uuid "bcccbb04-bfaf-4a58-bc87-c4eb3e8b456a")
 	)
 	(label "USB1_C.D_P"
-		(at 132.08 102.87 0)
+		(at 130.81 102.87 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2863,7 +2819,7 @@
 	)
 	(hierarchical_label "5V_USB"
 		(shape output)
-		(at 147.32 74.93 0)
+		(at 146.05 74.93 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2874,7 +2830,7 @@
 	)
 	(hierarchical_label "USB2_C{USB}"
 		(shape input)
-		(at 213.36 87.63 0)
+		(at 214.63 87.63 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2885,7 +2841,7 @@
 	)
 	(hierarchical_label "USB1_C{USB}"
 		(shape input)
-		(at 147.32 92.71 0)
+		(at 146.05 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2896,7 +2852,7 @@
 	)
 	(hierarchical_label "CC2"
 		(shape input)
-		(at 147.32 90.17 0)
+		(at 146.05 90.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2907,7 +2863,7 @@
 	)
 	(hierarchical_label "CC1"
 		(shape input)
-		(at 147.32 87.63 0)
+		(at 146.05 87.63 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2918,7 +2874,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 135.89 123.19 0)
+		(at 134.62 123.19 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2928,7 +2884,7 @@
 		(dnp no)
 		(uuid "1935595c-6680-45ca-bc96-ff577f5a47db")
 		(property "Reference" "#PWR0803"
-			(at 135.89 129.54 0)
+			(at 134.62 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2939,7 +2895,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 135.89 127 0)
+			(at 134.62 127 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2949,7 +2905,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 135.89 123.19 0)
+			(at 134.62 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2960,7 +2916,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 135.89 123.19 0)
+			(at 134.62 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2971,7 +2927,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 135.89 123.19 0)
+			(at 134.62 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2995,7 +2951,7 @@
 	)
 	(symbol
 		(lib_id "bac Library v1:TI ESD751")
-		(at 129.54 82.55 180)
+		(at 128.27 82.55 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3005,7 +2961,7 @@
 		(dnp no)
 		(uuid "24a8f47a-ad31-4120-bb70-22abeea0bf7a")
 		(property "Reference" "D801"
-			(at 129.54 77.47 0)
+			(at 128.27 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3015,7 +2971,7 @@
 			)
 		)
 		(property "Value" "TI ESD751"
-			(at 129.54 80.01 0)
+			(at 128.27 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3025,7 +2981,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_0603_1608Metric"
-			(at 129.54 78.105 0)
+			(at 128.27 78.105 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3036,7 +2992,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd751.pdf"
-			(at 130.302 72.39 0)
+			(at 129.032 72.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3047,7 +3003,7 @@
 			)
 		)
 		(property "Description" "36.5V (Typ) Clamp 2.8A (8/20µs) Ipp Tvs Diode Surface Mount SOT-5X3"
-			(at 129.54 75.438 0)
+			(at 128.27 75.438 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3058,7 +3014,7 @@
 			)
 		)
 		(property "Package" "0603"
-			(at 129.54 82.55 0)
+			(at 128.27 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3069,7 +3025,7 @@
 			)
 		)
 		(property "Rating" ""
-			(at 129.54 82.55 0)
+			(at 128.27 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3080,7 +3036,7 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 129.54 82.55 0)
+			(at 128.27 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3091,7 +3047,7 @@
 			)
 		)
 		(property "Manufacturer PN" "ESD751DYAR"
-			(at 129.54 82.55 0)
+			(at 128.27 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3118,7 +3074,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 190.5 97.79 0)
+		(at 191.77 97.79 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -3129,7 +3085,7 @@
 		(dnp no)
 		(uuid "382bc085-0730-4e5a-bb10-b9ead5de389f")
 		(property "Reference" "#PWR0804"
-			(at 190.5 104.14 0)
+			(at 191.77 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3140,7 +3096,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 187.96 100.965 0)
+			(at 189.23 100.965 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3150,7 +3106,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 190.5 97.79 0)
+			(at 191.77 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3161,7 +3117,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 190.5 97.79 0)
+			(at 191.77 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3172,7 +3128,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 190.5 97.79 0)
+			(at 191.77 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3196,7 +3152,7 @@
 	)
 	(symbol
 		(lib_id "Blackwing CM5 Payload Module v1:TI TPD4E1B06DRLR")
-		(at 195.58 109.22 0)
+		(at 196.85 109.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3206,7 +3162,7 @@
 		(dnp no)
 		(uuid "42430800-5313-4ef3-a54a-61d2c74ce188")
 		(property "Reference" "U802"
-			(at 195.58 115.57 0)
+			(at 196.85 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3216,7 +3172,7 @@
 			)
 		)
 		(property "Value" "TI TPD4E1B06DRLR"
-			(at 195.58 118.11 0)
+			(at 196.85 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3226,7 +3182,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:#unused-TI-TPD4E1B06DRL"
-			(at 195.834 119.634 0)
+			(at 197.104 119.634 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3238,7 +3194,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Ftpd4e1b06"
-			(at 195.326 124.968 0)
+			(at 196.596 124.968 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3249,7 +3205,7 @@
 			)
 		)
 		(property "Description" "Quad 0.7-pF, ±5.5-V, ±12-kV ESD protection diode with 0.5-nA max leakage in SOT & SC70 packages"
-			(at 195.58 122.936 0)
+			(at 196.85 122.936 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3261,7 +3217,7 @@
 			)
 		)
 		(property "Package" "SOT-6 (1.6x1.6)"
-			(at 195.58 109.22 0)
+			(at 196.85 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3272,7 +3228,7 @@
 			)
 		)
 		(property "Rating" ""
-			(at 195.58 109.22 0)
+			(at 196.85 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3283,7 +3239,7 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 195.58 109.22 0)
+			(at 196.85 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3294,7 +3250,7 @@
 			)
 		)
 		(property "Manufacturer PN" "TPD4E1B06DRLR"
-			(at 195.58 109.22 0)
+			(at 196.85 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3332,8 +3288,132 @@
 		)
 	)
 	(symbol
+		(lib_id "bac Library Symbols v1:USB-C Receptacle USB2.0 16P")
+		(at 101.6 97.79 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "67c7b925-fa42-4e80-82c4-c160ea1c3e26")
+		(property "Reference" "J801"
+			(at 101.6 74.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "USB-C Receptacle USB2.0 16P"
+			(at 101.6 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" "bac KiCad Library Footprints v1:JAE-DX07S016JA1R1500"
+			(at 101.6 133.858 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7162/670_DX07S016JA1R1500.pdf"
+			(at 101.854 129.032 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
+			(at 101.6 131.572 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "B7"
+			(uuid "d75975e9-b41d-46b0-bd6b-79306e7d434a")
+		)
+		(pin "A12"
+			(uuid "d5ecca7c-fb38-4522-93a0-5dd1e0ba3ac2")
+		)
+		(pin "S1"
+			(uuid "2b0f2ae8-fe40-4e34-9299-526866db9e33")
+		)
+		(pin "B8"
+			(uuid "230ab8ac-593a-46b4-a012-ab685e0b158d")
+		)
+		(pin "B5"
+			(uuid "36c0e13e-9f0e-4411-aa34-ab9554e45053")
+		)
+		(pin "B6"
+			(uuid "9982d7ad-a1da-4fa3-803b-ebfa6e0b84aa")
+		)
+		(pin "B9"
+			(uuid "eb0afcd7-47a2-4383-8171-c9576a7fe685")
+		)
+		(pin "B12"
+			(uuid "b982cef3-fa9d-4f8e-bc08-e14df74ea584")
+		)
+		(pin "B4"
+			(uuid "db966182-cf5b-4e9f-9cb4-a4bd24985198")
+		)
+		(pin "B1"
+			(uuid "57f2a9f5-c435-4e23-b964-3cf0790cd37b")
+		)
+		(pin "A1"
+			(uuid "ee046922-20c3-4102-a31b-25a0d1d264d9")
+		)
+		(pin "A6"
+			(uuid "a5882199-ff6a-4192-a57a-40a2054d0e55")
+		)
+		(pin "A7"
+			(uuid "78dabaa3-6153-4ef8-a10b-1c6a759520fd")
+		)
+		(pin "A8"
+			(uuid "a5a4e27f-e53a-4540-b868-c328b6b28c10")
+		)
+		(pin "A9"
+			(uuid "cc2142f6-e196-467c-97ab-831c0b4540ea")
+		)
+		(pin "A4"
+			(uuid "ae47f4e5-4647-4b6a-af8e-a6d096947e0f")
+		)
+		(pin "A5"
+			(uuid "ded154c9-268b-48df-bdc0-6cfaae6003e5")
+		)
+		(instances
+			(project "bac-sbc-cm5-carrier-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/f520926a-00de-4ee3-b64a-9c37dfa3ca7a"
+					(reference "J801")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
-		(at 205.74 114.3 0)
+		(at 207.01 114.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3343,7 +3423,7 @@
 		(dnp no)
 		(uuid "7305950e-8f3c-4ca0-9a69-11fbbb0cb458")
 		(property "Reference" "#PWR0806"
-			(at 205.74 120.65 0)
+			(at 207.01 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3354,7 +3434,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 205.74 118.11 0)
+			(at 207.01 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3364,7 +3444,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 205.74 114.3 0)
+			(at 207.01 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3375,7 +3455,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 205.74 114.3 0)
+			(at 207.01 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3386,7 +3466,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 205.74 114.3 0)
+			(at 207.01 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3410,7 +3490,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 134.62 82.55 0)
+		(at 133.35 82.55 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3420,7 +3500,7 @@
 		(dnp no)
 		(uuid "81189222-1c83-4a96-b7b6-bec6ee04aaae")
 		(property "Reference" "#PWR0802"
-			(at 134.62 88.9 0)
+			(at 133.35 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3431,7 +3511,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 134.62 86.36 0)
+			(at 133.35 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3441,7 +3521,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 134.62 82.55 0)
+			(at 133.35 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3452,7 +3532,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 134.62 82.55 0)
+			(at 133.35 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3463,7 +3543,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 134.62 82.55 0)
+			(at 133.35 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3487,7 +3567,7 @@
 	)
 	(symbol
 		(lib_id "Blackwing CM5 Payload Module v1:TI TPD4E1B06DRLR")
-		(at 125.73 118.11 0)
+		(at 124.46 118.11 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3497,7 +3577,7 @@
 		(dnp no)
 		(uuid "84e7e014-7553-4dd2-a7ae-aa5b74aa3b0f")
 		(property "Reference" "U801"
-			(at 125.73 124.46 0)
+			(at 124.46 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3507,7 +3587,7 @@
 			)
 		)
 		(property "Value" "TI TPD4E1B06DRLR"
-			(at 125.73 127 0)
+			(at 124.46 127 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3517,7 +3597,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:#unused-TI-TPD4E1B06DRL"
-			(at 125.984 128.524 0)
+			(at 124.714 128.524 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3529,7 +3609,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Ftpd4e1b06"
-			(at 125.476 133.858 0)
+			(at 124.206 133.858 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3540,7 +3620,7 @@
 			)
 		)
 		(property "Description" "Quad 0.7-pF, ±5.5-V, ±12-kV ESD protection diode with 0.5-nA max leakage in SOT & SC70 packages"
-			(at 125.73 131.826 0)
+			(at 124.46 131.826 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3552,7 +3632,7 @@
 			)
 		)
 		(property "Package" "SOT-6 (1.6x1.6)"
-			(at 125.73 118.11 0)
+			(at 124.46 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3563,7 +3643,7 @@
 			)
 		)
 		(property "Rating" ""
-			(at 125.73 118.11 0)
+			(at 124.46 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3574,7 +3654,7 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 125.73 118.11 0)
+			(at 124.46 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3585,7 +3665,7 @@
 			)
 		)
 		(property "Manufacturer PN" "TPD4E1B06DRLR"
-			(at 125.73 118.11 0)
+			(at 124.46 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3624,8 +3704,7 @@
 	)
 	(symbol
 		(lib_id "bac Library v1:Molex 533984004")
-		(at 180.34 92.71 0)
-		(mirror y)
+		(at 181.61 92.71 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3635,18 +3714,17 @@
 		(dnp no)
 		(uuid "8746a1a0-e3c5-4fec-985c-6d9bddb28907")
 		(property "Reference" "J802"
-			(at 182.88 101.6 0)
+			(at 181.61 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.524 1.524)
+					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "Molex 533984004"
-			(at 180.34 85.09 0)
+			(at 181.61 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3656,7 +3734,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:Molex-0533984004-PicoBlade-53398"
-			(at 180.34 100.838 0)
+			(at 181.61 84.582 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3668,7 +3746,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.molex.com/en-us/products/part-detail/533984004?display=pdf"
-			(at 179.832 103.124 0)
+			(at 181.102 82.296 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3680,7 +3758,7 @@
 			)
 		)
 		(property "Description" "Connector Header Surface Mount 4 position 0.049\" (1.25mm)"
-			(at 180.594 105.664 0)
+			(at 181.864 79.756 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3691,7 +3769,7 @@
 			)
 		)
 		(property "C Class" ""
-			(at 180.34 92.71 0)
+			(at 181.61 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3702,7 +3780,7 @@
 			)
 		)
 		(property "R Rated Power" ""
-			(at 180.34 92.71 0)
+			(at 181.61 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3713,7 +3791,7 @@
 			)
 		)
 		(property "Rating" ""
-			(at 180.34 92.71 0)
+			(at 181.61 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3724,7 +3802,7 @@
 			)
 		)
 		(property "Rating Notes" ""
-			(at 180.34 92.71 0)
+			(at 181.61 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3735,7 +3813,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 180.34 92.71 0)
+			(at 181.61 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3746,7 +3824,7 @@
 			)
 		)
 		(property "Manufacturer" "Molex"
-			(at 180.34 92.71 0)
+			(at 181.61 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3757,7 +3835,7 @@
 			)
 		)
 		(property "Manufacturer PN" "533984004"
-			(at 180.34 92.71 0)
+			(at 181.61 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3789,210 +3867,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
-		(at 102.87 97.79 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c4204165-a780-457d-9cdb-5fdba1e2dbb2")
-		(property "Reference" "J801"
-			(at 102.87 74.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "USB-C"
-			(at 102.87 77.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "bac KiCad Library Footprints v1:Amphenol-2171790001"
-			(at 106.68 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
-			(at 106.68 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
-			(at 102.87 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "C Class" ""
-			(at 102.87 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "R Rated Power" ""
-			(at 102.87 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating" ""
-			(at 102.87 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 102.87 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" ""
-			(at 102.87 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "JAE"
-			(at 102.87 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer PN" "DX07S016JA1R1500"
-			(at 102.87 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "A1"
-			(uuid "a007ef8d-ce62-43af-9fef-86cf825edf74")
-		)
-		(pin "A12"
-			(uuid "dd076567-ceb7-4edd-83c9-4d5be1f86b89")
-		)
-		(pin "A4"
-			(uuid "6540daf7-2e01-4c8e-bde8-c523b6fce376")
-		)
-		(pin "A5"
-			(uuid "7158c57c-7e40-4485-8024-c716ea63f544")
-		)
-		(pin "A6"
-			(uuid "4a3160a2-e156-46f0-8544-f5455d9171a5")
-		)
-		(pin "A7"
-			(uuid "051c7975-af1c-4cdf-93b0-f4201b51005e")
-		)
-		(pin "A8"
-			(uuid "6958e75c-4429-4e93-923f-f925d2f9f602")
-		)
-		(pin "A9"
-			(uuid "36806e86-ef40-43ba-94d6-9e39842cfe26")
-		)
-		(pin "B1"
-			(uuid "092758f0-d0e7-494f-8ccb-d20ffd36e856")
-		)
-		(pin "B12"
-			(uuid "1b284aed-d5f2-4e38-b835-89d211141f77")
-		)
-		(pin "B4"
-			(uuid "e49ad1b1-d121-4468-9036-fdd8bf7e018c")
-		)
-		(pin "B5"
-			(uuid "0638604f-2bd7-4035-867e-924c9be4e326")
-		)
-		(pin "B6"
-			(uuid "3af991b8-8f61-4879-ae04-0f9446938d85")
-		)
-		(pin "B7"
-			(uuid "9c4b959f-b27d-436e-9fd1-f024f37bf51b")
-		)
-		(pin "B8"
-			(uuid "d8ebd24a-53f2-494a-832b-56209d948234")
-		)
-		(pin "B9"
-			(uuid "6b4ce81c-4e98-4fc2-9a98-53c0d927829e")
-		)
-		(pin "S1"
-			(uuid "71f3bc2e-66f1-4d6c-90b9-0b315553c526")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/f520926a-00de-4ee3-b64a-9c37dfa3ca7a"
-					(reference "J801")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3.3V")
-		(at 196.85 87.63 0)
+		(at 198.12 87.63 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -4003,7 +3879,7 @@
 		(dnp no)
 		(uuid "e7d48967-22f4-48a7-960e-98767fcec837")
 		(property "Reference" "#PWR0805"
-			(at 196.85 91.44 0)
+			(at 198.12 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4014,7 +3890,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 196.85 83.82 0)
+			(at 198.12 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4024,7 +3900,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 196.85 87.63 0)
+			(at 198.12 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4035,7 +3911,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 196.85 87.63 0)
+			(at 198.12 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4046,7 +3922,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 196.85 87.63 0)
+			(at 198.12 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4070,7 +3946,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 99.06 123.19 0)
+		(at 97.79 123.19 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4080,7 +3956,7 @@
 		(dnp no)
 		(uuid "f8e986fb-6b6e-401b-bb05-296661b7b8d4")
 		(property "Reference" "#PWR0801"
-			(at 99.06 129.54 0)
+			(at 97.79 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4091,7 +3967,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 99.06 127 0)
+			(at 97.79 127 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4101,7 +3977,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 99.06 123.19 0)
+			(at 97.79 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4112,7 +3988,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 123.19 0)
+			(at 97.79 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4123,7 +3999,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 99.06 123.19 0)
+			(at 97.79 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

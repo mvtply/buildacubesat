@@ -2072,6 +2072,145 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:+3V3"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+3V3"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+3V3\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+3V3_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+3V3_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:GND"
 			(power global)
 			(pin_numbers
@@ -2212,10 +2351,30 @@
 		)
 		(uuid "9a3327c0-f622-4c47-99dc-3999a9472676")
 	)
+	(text_box "Standby Clock External Oscillator"
+		(exclude_from_sim no)
+		(at 193.04 105.41 0)
+		(size 35.56 43.18)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "18871674-7076-479e-9184-8457038b846f")
+	)
 	(text_box "M.2 Key-M Connector: Amphenol MDT420M01002"
 		(exclude_from_sim no)
-		(at 92.71 33.02 0)
-		(size 125.73 116.84)
+		(at 91.44 33.02 0)
+		(size 138.43 116.84)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -2234,7 +2393,7 @@
 	)
 	(text_box "Solder nuts: M2.5, 2.5mm height"
 		(exclude_from_sim no)
-		(at 92.71 152.4 0)
+		(at 91.44 151.13 0)
 		(size 39.37 35.56)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -2253,7 +2412,7 @@
 		(uuid "f7c11859-bb17-46a3-b66c-c08beda0e389")
 	)
 	(junction
-		(at 95.25 166.37)
+		(at 93.98 165.1)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "05bae2a8-7c07-4fad-8575-1c151669795c")
@@ -2263,6 +2422,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "10e52c4a-e055-4051-a988-fee4d3e8be61")
+	)
+	(junction
+		(at 217.17 119.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1f74a9f3-e383-4007-92e5-ef8be63fc410")
 	)
 	(junction
 		(at 181.61 142.24)
@@ -2283,7 +2448,7 @@
 		(uuid "4ff05c4e-a462-4050-8b21-df28f31361a4")
 	)
 	(junction
-		(at 95.25 172.72)
+		(at 93.98 171.45)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "511678ea-8ec3-4902-b2b4-64d78e148cd7")
@@ -2319,6 +2484,12 @@
 		(uuid "67cfcd13-5e71-4a69-af9f-21f0884db1b7")
 	)
 	(junction
+		(at 219.71 119.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6a524bc6-c9bf-4983-85a4-94420934eebf")
+	)
+	(junction
 		(at 157.48 142.24)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2331,7 +2502,7 @@
 		(uuid "73df35dd-155e-4578-915e-96588e13794f")
 	)
 	(junction
-		(at 95.25 179.07)
+		(at 93.98 177.8)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8b1d22f8-7fa3-443c-9d20-e05e5fbbb9ed")
@@ -2397,22 +2568,16 @@
 		(uuid "d6d0a4f5-0593-479f-8246-5f65c5a4caa8")
 	)
 	(junction
-		(at 207.01 111.76)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "da9d2a05-61e7-4bc6-9199-f8ed869dc0ab")
-	)
-	(junction
 		(at 165.1 142.24)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "df95e07e-bcef-49f5-a799-cabca595d97f")
 	)
 	(junction
-		(at 198.12 129.54)
+		(at 208.28 137.16)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "ef99f421-fa97-458b-bf7c-30c5d38c749d")
+		(uuid "e90574f6-19e8-4d51-89b1-48c1a63c642e")
 	)
 	(junction
 		(at 149.86 142.24)
@@ -2569,23 +2734,33 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 111.76) (xy 207.01 111.76)
+			(xy 208.28 137.16) (xy 208.28 135.89)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "04767256-87de-4108-b658-5a9a95bebb19")
+		(uuid "08b1cc61-555d-450a-b119-d2d6881444d5")
 	)
 	(wire
 		(pts
-			(xy 95.25 166.37) (xy 95.25 172.72)
+			(xy 93.98 165.1) (xy 93.98 171.45)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "0ee22d9d-c7eb-498e-a7cf-64e1852bd2b9")
+	)
+	(wire
+		(pts
+			(xy 194.31 128.27) (xy 194.31 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1176df15-c4cf-4b19-b18d-816bb203f8ff")
 	)
 	(wire
 		(pts
@@ -2609,6 +2784,16 @@
 	)
 	(wire
 		(pts
+			(xy 219.71 118.11) (xy 219.71 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1780533a-49a0-48d5-a795-178429de33f8")
+	)
+	(wire
+		(pts
 			(xy 113.03 49.53) (xy 129.54 49.53)
 		)
 		(stroke
@@ -2616,6 +2801,16 @@
 			(type default)
 		)
 		(uuid "199cfffe-6f18-471f-95f0-2c3281989e0c")
+	)
+	(wire
+		(pts
+			(xy 219.71 119.38) (xy 217.17 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ac4af7a-4486-40a3-8c6e-cc6446a83dac")
 	)
 	(wire
 		(pts
@@ -2659,16 +2854,6 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 118.11) (xy 209.55 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2905f632-c810-4bf0-8716-07e54e963af3")
-	)
-	(wire
-		(pts
 			(xy 153.67 41.91) (xy 156.21 41.91)
 		)
 		(stroke
@@ -2699,7 +2884,7 @@
 	)
 	(wire
 		(pts
-			(xy 95.25 166.37) (xy 95.25 160.02)
+			(xy 93.98 165.1) (xy 93.98 158.75)
 		)
 		(stroke
 			(width 0)
@@ -2727,16 +2912,6 @@
 		)
 		(uuid "37bb2921-fda1-4082-8c87-52cec33c8bf8")
 	)
-	(wire
-		(pts
-			(xy 207.01 111.76) (xy 207.01 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "38772742-6741-4fb9-8aa6-51556647bf8d")
-	)
 	(bus
 		(pts
 			(xy 110.49 128.27) (xy 110.49 45.72)
@@ -2759,6 +2934,16 @@
 	)
 	(wire
 		(pts
+			(xy 219.71 137.16) (xy 208.28 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "409357be-bbf8-47a4-8337-cff32aa708d6")
+	)
+	(wire
+		(pts
 			(xy 180.34 102.87) (xy 181.61 102.87)
 		)
 		(stroke
@@ -2769,13 +2954,13 @@
 	)
 	(wire
 		(pts
-			(xy 207.01 120.65) (xy 205.74 120.65)
+			(xy 217.17 128.27) (xy 215.9 128.27)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "48abdc16-83a0-455f-919e-7b9fe49eae74")
+		(uuid "492a4d46-1c41-488b-9921-ade8de3da9bb")
 	)
 	(wire
 		(pts
@@ -2809,13 +2994,13 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 129.54) (xy 198.12 129.54)
+			(xy 200.66 128.27) (xy 194.31 128.27)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "572484fa-538b-49f5-bd73-51e07ba3cb94")
+		(uuid "56176d6e-e084-455d-bc5e-4d509f056616")
 	)
 	(wire
 		(pts
@@ -2826,6 +3011,26 @@
 			(type default)
 		)
 		(uuid "5768194a-28cf-4db6-8473-a7c60ea73a52")
+	)
+	(wire
+		(pts
+			(xy 208.28 119.38) (xy 217.17 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b48730e-87c6-47c9-9202-fbb210c1d7c1")
+	)
+	(wire
+		(pts
+			(xy 219.71 125.73) (xy 219.71 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5f42090f-4eb0-40d0-8086-999e1e1f6818")
 	)
 	(wire
 		(pts
@@ -2849,7 +3054,7 @@
 	)
 	(wire
 		(pts
-			(xy 95.25 172.72) (xy 95.25 179.07)
+			(xy 93.98 171.45) (xy 93.98 177.8)
 		)
 		(stroke
 			(width 0)
@@ -2909,13 +3114,13 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 129.54) (xy 198.12 128.27)
+			(xy 180.34 120.65) (xy 181.61 120.65)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "86564712-c496-4c03-88c0-6aa99c589c43")
+		(uuid "8a9a3adb-83c6-46ac-ae79-01b372557d7f")
 	)
 	(wire
 		(pts
@@ -2926,16 +3131,6 @@
 			(type default)
 		)
 		(uuid "8b094617-60d8-48f7-a8c3-5aaad5de71f9")
-	)
-	(wire
-		(pts
-			(xy 180.34 120.65) (xy 190.5 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9117ec56-ee2f-4f61-9584-218a9b4dd89d")
 	)
 	(wire
 		(pts
@@ -2979,27 +3174,17 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 113.03) (xy 198.12 111.76)
+			(xy 217.17 119.38) (xy 217.17 128.27)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "968512ec-b56d-4d6c-bf9b-b898a233a3a2")
+		(uuid "95b7df4c-5654-42de-bbb3-adf6325fcba1")
 	)
 	(wire
 		(pts
-			(xy 198.12 129.54) (xy 198.12 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9d169594-18c8-4ce2-b9e9-8d73f815f883")
-	)
-	(wire
-		(pts
-			(xy 95.25 179.07) (xy 95.25 180.34)
+			(xy 93.98 177.8) (xy 93.98 179.07)
 		)
 		(stroke
 			(width 0)
@@ -3009,7 +3194,7 @@
 	)
 	(wire
 		(pts
-			(xy 95.25 160.02) (xy 96.52 160.02)
+			(xy 93.98 158.75) (xy 95.25 158.75)
 		)
 		(stroke
 			(width 0)
@@ -3026,6 +3211,16 @@
 			(type default)
 		)
 		(uuid "ac596278-ed0f-4893-9f4b-f12d3a44e8ae")
+	)
+	(wire
+		(pts
+			(xy 208.28 137.16) (xy 208.28 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aeb57793-2314-4be6-88e9-3ec0b26a6a2d")
 	)
 	(wire
 		(pts
@@ -3079,16 +3274,6 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 123.19) (xy 209.55 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "be158e81-55c5-40c1-a967-61f0520521ed")
-	)
-	(wire
-		(pts
 			(xy 144.78 41.91) (xy 146.05 41.91)
 		)
 		(stroke
@@ -3109,7 +3294,7 @@
 	)
 	(wire
 		(pts
-			(xy 95.25 166.37) (xy 96.52 166.37)
+			(xy 93.98 165.1) (xy 95.25 165.1)
 		)
 		(stroke
 			(width 0)
@@ -3169,6 +3354,16 @@
 	)
 	(wire
 		(pts
+			(xy 219.71 130.81) (xy 219.71 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf653192-913e-4352-a5b6-cfc19e308be1")
+	)
+	(wire
+		(pts
 			(xy 161.29 41.91) (xy 163.83 41.91)
 		)
 		(stroke
@@ -3189,7 +3384,7 @@
 	)
 	(wire
 		(pts
-			(xy 95.25 172.72) (xy 96.52 172.72)
+			(xy 93.98 171.45) (xy 95.25 171.45)
 		)
 		(stroke
 			(width 0)
@@ -3199,23 +3394,13 @@
 	)
 	(wire
 		(pts
-			(xy 95.25 179.07) (xy 96.52 179.07)
+			(xy 93.98 177.8) (xy 95.25 177.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "e647de31-df81-4c00-9a1f-b37bb1060d25")
-	)
-	(wire
-		(pts
-			(xy 209.55 111.76) (xy 207.01 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ea02c579-a6cf-4edf-818d-fbd3eea276e0")
 	)
 	(wire
 		(pts
@@ -3226,6 +3411,16 @@
 			(type default)
 		)
 		(uuid "ec1a3b22-5f78-4201-985f-bf26ef57c6bf")
+	)
+	(wire
+		(pts
+			(xy 208.28 120.65) (xy 208.28 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f485f5af-e3a3-4c0a-8acc-abe05fcf87be")
 	)
 	(wire
 		(pts
@@ -3287,6 +3482,16 @@
 		)
 		(uuid "1b79d536-33c4-4859-910e-0fb9dc51acdb")
 	)
+	(label "STB_CLK"
+		(at 194.31 125.73 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3b314c36-0c98-4732-a0ff-bbacc776fa3d")
+	)
 	(label "PCIE_C.RX_P"
 		(at 128.27 67.31 180)
 		(effects
@@ -3306,6 +3511,16 @@
 			(justify right bottom)
 		)
 		(uuid "549b0035-4f4f-4dad-ae46-4c546800c1de")
+	)
+	(label "STB_CLK"
+		(at 181.61 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5c35b275-6902-4ff7-80fa-fa602bea953a")
 	)
 	(label "PCIE_C.TX_N"
 		(at 128.27 59.69 180)
@@ -3336,16 +3551,6 @@
 			(justify right bottom)
 		)
 		(uuid "ad23dce2-c98d-4337-a13b-edaae5a6ed4d")
-	)
-	(label "+3V3"
-		(at 209.55 111.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ba3f8505-27d9-468c-9131-1d8b3840c33e")
 	)
 	(label "PCIE_C.nRST"
 		(at 128.27 49.53 180)
@@ -3433,8 +3638,8 @@
 		(uuid "f0e77ea7-0123-4c78-9c0e-cabdae7e2e9f")
 	)
 	(symbol
-		(lib_id "Oscillator:SiT8008xx-1x-xxE")
-		(at 198.12 120.65 0)
+		(lib_id "power:GND")
+		(at 208.28 138.43 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -3443,116 +3648,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "23c09682-608b-4cf5-a14b-b5f1d9cab140")
-		(property "Reference" "U501"
-			(at 198.12 105.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Abracon ASEK-32.768KHZ-L-R-T"
-			(at 198.12 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"
-			(at 198.12 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://abracon.com/Oscillators/ASEK.pdf"
-			(at 198.12 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "32.768 kHz XO (Standard) CMOS Oscillator 3.3V Enable/Disable 4-SMD, No Lead"
-			(at 198.12 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Abracon"
-			(at 198.12 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer PN" "ASEK-32.768KHZ-L-R-T"
-			(at 198.12 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ab5c6ff9-aff1-4b08-9cbe-e579fc16cf46")
-		)
-		(pin "2"
-			(uuid "b6783a69-0a38-4309-86a8-785e69559c51")
-		)
-		(pin "3"
-			(uuid "5b1c9e09-d9d7-4a11-94ab-fae03cf494c0")
-		)
-		(pin "4"
-			(uuid "ca7b6736-6133-46fd-bb75-a4fe12dc1872")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/d53582f2-f5ff-47ef-a94e-895f3450adc6"
-					(reference "U501")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 95.25 180.34 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "286f3189-cbae-477e-83d6-ada32edfc4d0")
-		(property "Reference" "#PWR0501"
-			(at 95.25 186.69 0)
+		(uuid "102c4c9a-a892-4140-acfc-b468e0944a86")
+		(property "Reference" "#PWR0503"
+			(at 208.28 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3563,7 +3661,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 95.377 184.7342 0)
+			(at 208.153 142.8242 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3573,7 +3671,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 95.25 180.34 0)
+			(at 208.28 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3584,7 +3682,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 95.25 180.34 0)
+			(at 208.28 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3595,7 +3693,84 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 95.25 180.34 0)
+			(at 208.28 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8c5fdc64-53a4-4a88-b8c6-5b0260c7281a")
+		)
+		(instances
+			(project "bac-sbc-cm5-carrier-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/d53582f2-f5ff-47ef-a94e-895f3450adc6"
+					(reference "#PWR0503")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 93.98 179.07 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "286f3189-cbae-477e-83d6-ada32edfc4d0")
+		(property "Reference" "#PWR0501"
+			(at 93.98 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 94.107 183.4642 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 93.98 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 93.98 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 93.98 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3619,7 +3794,7 @@
 	)
 	(symbol
 		(lib_id "bac Library v1:WE 9774025243R SPACER M2 2.5MM")
-		(at 101.6 179.07 0)
+		(at 100.33 177.8 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3630,7 +3805,7 @@
 		(fields_autoplaced yes)
 		(uuid "387d2901-96dd-41d4-b009-ba561feb6b3d")
 		(property "Reference" "M504"
-			(at 105.41 177.7999 0)
+			(at 104.14 176.5299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3641,7 +3816,7 @@
 			)
 		)
 		(property "Value" "M2.5 Solder Nut 2280"
-			(at 105.41 180.3399 0)
+			(at 104.14 179.0699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3652,7 +3827,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:WE-9774025151R-SPACER-M2.5-2.5MM"
-			(at 101.346 186.182 0)
+			(at 100.076 184.912 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3664,7 +3839,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774025243R.pdf"
-			(at 101.346 187.452 0)
+			(at 100.076 186.182 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3675,7 +3850,7 @@
 			)
 		)
 		(property "Description" "Round Spacer Threaded M2.5 Steel 0.098\" (2.50mm)"
-			(at 101.6 201.422 0)
+			(at 100.33 200.152 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3686,7 +3861,7 @@
 			)
 		)
 		(property "C Class" ""
-			(at 101.6 179.07 0)
+			(at 100.33 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3697,7 +3872,7 @@
 			)
 		)
 		(property "R Rated Power" ""
-			(at 101.6 179.07 0)
+			(at 100.33 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3708,7 +3883,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 101.6 179.07 0)
+			(at 100.33 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3719,7 +3894,7 @@
 			)
 		)
 		(property "Rating Notes" ""
-			(at 101.6 179.07 0)
+			(at 100.33 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3730,7 +3905,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 101.6 179.07 0)
+			(at 100.33 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3741,7 +3916,7 @@
 			)
 		)
 		(property "Manufacturer" ""
-			(at 101.6 179.07 0)
+			(at 100.33 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3752,7 +3927,7 @@
 			)
 		)
 		(property "Manufacturer PN" ""
-			(at 101.6 179.07 0)
+			(at 100.33 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3775,8 +3950,9 @@
 		)
 	)
 	(symbol
-		(lib_id "bac Library v1:bac C")
-		(at 209.55 120.65 0)
+		(lib_id "power:+3V3")
+		(at 219.71 118.11 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3784,53 +3960,42 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "45c38818-1c18-4c9b-a86e-7e23c2fac440")
-		(property "Reference" "C501"
-			(at 212.471 119.4816 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "0.1u"
-			(at 212.471 121.793 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "bac KiCad Library Footprints v1:C-0603-0.1u"
-			(at 209.55 131.318 0)
+		(uuid "57c9a650-0d5e-4732-a354-2d25dae48444")
+		(property "Reference" "#PWR0504"
+			(at 219.71 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.635 0.635)
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3_PI"
+			(at 218.44 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 219.71 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
 		(property "Datasheet" ""
-			(at 209.55 132.334 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Description" "Capacitor"
-			(at 209.55 130.302 0)
+			(at 219.71 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3840,117 +4005,8 @@
 				)
 			)
 		)
-		(property "C Class" "X7R"
-			(at 209.55 134.366 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "R Rated Power" ""
-			(at 209.55 136.398 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 210.566 123.698 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(justify left)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 209.55 137.414 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Tolerance" "10%"
-			(at 209.55 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 209.55 139.446 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer PN" ""
-			(at 209.55 140.462 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Package" "0603"
-			(at 214.884 122.428 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "C D Rated Voltage" ""
-			(at 209.55 135.382 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "BOM" ""
-			(at 209.55 132.588 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 209.804 134.62 0)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 219.71 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3961,10 +4017,208 @@
 			)
 		)
 		(pin "1"
-			(uuid "fb857221-19be-4c3c-8995-bc6a1eafcf7e")
+			(uuid "d39e65ec-8dda-4e8d-84a3-938b79564da8")
+		)
+		(instances
+			(project "bac-sbc-cm5-carrier-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/d53582f2-f5ff-47ef-a94e-895f3450adc6"
+					(reference "#PWR0504")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "bac Library v1:bac C")
+		(at 219.71 128.27 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5c68794e-0284-4131-8e9e-3ba8a1214f28")
+		(property "Reference" "C501"
+			(at 220.98 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0.1u"
+			(at 224.79 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "bac KiCad Library Footprints v1:C-0603-0.1u"
+			(at 219.71 138.938 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 219.71 139.954 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Description" "Capacitor"
+			(at 219.71 137.922 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "C Class" "X7R"
+			(at 219.71 141.986 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "R Rated Power" ""
+			(at 219.71 144.018 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+			(at 220.98 130.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Rating Notes" ""
+			(at 219.71 145.034 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Tolerance" "10%"
+			(at 219.71 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 219.71 147.066 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Manufacturer PN" ""
+			(at 219.71 148.082 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Package" "0603"
+			(at 222.25 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "C D Rated Voltage" ""
+			(at 219.71 143.002 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "BOM" ""
+			(at 219.71 140.208 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DNP" ""
+			(at 219.964 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e66da09c-0105-45ad-9918-5732c4d47fbc")
 		)
 		(pin "2"
-			(uuid "a931977b-2977-4b7a-9d73-62bcf69a288d")
+			(uuid "c9b0d0ae-8e22-4648-b848-b2236a068577")
 		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
@@ -3976,86 +4230,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 198.12 130.81 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5a7154d4-7d0d-4438-9c70-5291c5f37ae4")
-		(property "Reference" "#PWR0503"
-			(at 198.12 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 197.993 135.2042 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 198.12 130.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 198.12 130.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 198.12 130.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fe00f33d-c3e2-4141-84a7-e509fbc30a4f")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/d53582f2-f5ff-47ef-a94e-895f3450adc6"
-					(reference "#PWR0503")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "bac Library v1:WE 9774025243R SPACER M2 2.5MM")
-		(at 101.6 166.37 0)
+		(at 100.33 165.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4066,7 +4242,7 @@
 		(fields_autoplaced yes)
 		(uuid "6b79e987-c7a2-45e5-9ca6-f00a715ded13")
 		(property "Reference" "M502"
-			(at 105.41 165.0999 0)
+			(at 104.14 163.8299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4077,7 +4253,7 @@
 			)
 		)
 		(property "Value" "M2.5 Solder Nut 2242"
-			(at 105.41 167.6399 0)
+			(at 104.14 166.3699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4088,7 +4264,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:WE-9774025151R-SPACER-M2.5-2.5MM"
-			(at 101.346 173.482 0)
+			(at 100.076 172.212 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4100,7 +4276,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774025243R.pdf"
-			(at 101.346 174.752 0)
+			(at 100.076 173.482 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4111,7 +4287,7 @@
 			)
 		)
 		(property "Description" "Round Spacer Threaded M2.5 Steel 0.098\" (2.50mm)"
-			(at 101.6 188.722 0)
+			(at 100.33 187.452 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4122,7 +4298,7 @@
 			)
 		)
 		(property "C Class" ""
-			(at 101.6 166.37 0)
+			(at 100.33 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4133,7 +4309,7 @@
 			)
 		)
 		(property "R Rated Power" ""
-			(at 101.6 166.37 0)
+			(at 100.33 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4144,7 +4320,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 101.6 166.37 0)
+			(at 100.33 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4155,7 +4331,7 @@
 			)
 		)
 		(property "Rating Notes" ""
-			(at 101.6 166.37 0)
+			(at 100.33 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4166,7 +4342,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 101.6 166.37 0)
+			(at 100.33 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4177,7 +4353,7 @@
 			)
 		)
 		(property "Manufacturer" ""
-			(at 101.6 166.37 0)
+			(at 100.33 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4188,7 +4364,7 @@
 			)
 		)
 		(property "Manufacturer PN" ""
-			(at 101.6 166.37 0)
+			(at 100.33 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4212,7 +4388,7 @@
 	)
 	(symbol
 		(lib_id "bac Library v1:WE 9774025243R SPACER M2 2.5MM")
-		(at 101.6 160.02 0)
+		(at 100.33 158.75 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4223,7 +4399,7 @@
 		(fields_autoplaced yes)
 		(uuid "8652cfd5-41a6-4f4c-b31a-1df9eab193a3")
 		(property "Reference" "M501"
-			(at 105.41 158.7499 0)
+			(at 104.14 157.4799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4234,7 +4410,7 @@
 			)
 		)
 		(property "Value" "M2.5 Solder Nut 2230"
-			(at 105.41 161.2899 0)
+			(at 104.14 160.0199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4245,7 +4421,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:WE-9774025151R-SPACER-M2.5-2.5MM"
-			(at 101.346 167.132 0)
+			(at 100.076 165.862 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4257,7 +4433,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774025243R.pdf"
-			(at 101.346 168.402 0)
+			(at 100.076 167.132 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4268,7 +4444,7 @@
 			)
 		)
 		(property "Description" "Round Spacer Threaded M2.5 Steel 0.098\" (2.50mm)"
-			(at 101.6 182.372 0)
+			(at 100.33 181.102 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4279,7 +4455,7 @@
 			)
 		)
 		(property "C Class" ""
-			(at 101.6 160.02 0)
+			(at 100.33 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4290,7 +4466,7 @@
 			)
 		)
 		(property "R Rated Power" ""
-			(at 101.6 160.02 0)
+			(at 100.33 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4301,7 +4477,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 101.6 160.02 0)
+			(at 100.33 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4312,7 +4488,7 @@
 			)
 		)
 		(property "Rating Notes" ""
-			(at 101.6 160.02 0)
+			(at 100.33 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4323,7 +4499,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 101.6 160.02 0)
+			(at 100.33 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4334,7 +4510,7 @@
 			)
 		)
 		(property "Manufacturer" ""
-			(at 101.6 160.02 0)
+			(at 100.33 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4345,7 +4521,7 @@
 			)
 		)
 		(property "Manufacturer PN" ""
-			(at 101.6 160.02 0)
+			(at 100.33 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4369,7 +4545,7 @@
 	)
 	(symbol
 		(lib_id "bac Library v1:WE 9774025243R SPACER M2 2.5MM")
-		(at 101.6 172.72 0)
+		(at 100.33 171.45 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4380,7 +4556,7 @@
 		(fields_autoplaced yes)
 		(uuid "86b77281-5fba-4bb3-b1c3-50679fafac02")
 		(property "Reference" "M503"
-			(at 105.41 171.4499 0)
+			(at 104.14 170.1799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4391,7 +4567,7 @@
 			)
 		)
 		(property "Value" "M2.5 Solder Nut 2260"
-			(at 105.41 173.9899 0)
+			(at 104.14 172.7199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4402,7 +4578,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:WE-9774025151R-SPACER-M2.5-2.5MM"
-			(at 101.346 179.832 0)
+			(at 100.076 178.562 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4414,7 +4590,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774025243R.pdf"
-			(at 101.346 181.102 0)
+			(at 100.076 179.832 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4425,7 +4601,7 @@
 			)
 		)
 		(property "Description" "Round Spacer Threaded M2.5 Steel 0.098\" (2.50mm)"
-			(at 101.6 195.072 0)
+			(at 100.33 193.802 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4436,7 +4612,7 @@
 			)
 		)
 		(property "C Class" ""
-			(at 101.6 172.72 0)
+			(at 100.33 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4447,7 +4623,7 @@
 			)
 		)
 		(property "R Rated Power" ""
-			(at 101.6 172.72 0)
+			(at 100.33 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4458,7 +4634,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 101.6 172.72 0)
+			(at 100.33 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4469,7 +4645,7 @@
 			)
 		)
 		(property "Rating Notes" ""
-			(at 101.6 172.72 0)
+			(at 100.33 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4480,7 +4656,7 @@
 			)
 		)
 		(property "Tolerance" ""
-			(at 101.6 172.72 0)
+			(at 100.33 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4491,7 +4667,7 @@
 			)
 		)
 		(property "Manufacturer" ""
-			(at 101.6 172.72 0)
+			(at 100.33 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4502,7 +4678,7 @@
 			)
 		)
 		(property "Manufacturer PN" ""
-			(at 101.6 172.72 0)
+			(at 100.33 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4954,6 +5130,114 @@
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/d53582f2-f5ff-47ef-a94e-895f3450adc6"
 					(reference "#PWR0502")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Oscillator:SiT8008xx-1x-xxE")
+		(at 208.28 128.27 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d278ac75-0f32-4ac7-998b-9a94969c4a17")
+		(property "Reference" "U501"
+			(at 210.82 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ECS ECS-327MVATX-3-CN-TR"
+			(at 210.82 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Crystal:Crystal_SMD_2520-4Pin_2.5x2.0mm"
+			(at 208.28 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://ecsxtal.com/store/pdf/ECS-327MVATX.pdf"
+			(at 208.28 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "32.768 kHz XO (Standard) CMOS Oscillator 1.6V ~ 3.6V Enable/Disable 4-SMD, No Lead"
+			(at 208.28 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "ECS"
+			(at 208.28 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer PN" "ECS-327MVATX-3-CN-TR"
+			(at 208.28 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8ab276dc-7746-4c7a-85f9-5244d8634d7a")
+		)
+		(pin "2"
+			(uuid "099e7ae5-b185-46b2-8297-4921e0496916")
+		)
+		(pin "3"
+			(uuid "7048c951-eb19-411d-9e53-e98424fe2c6e")
+		)
+		(pin "4"
+			(uuid "e41a344c-bd39-42dd-90bb-c9042d6eede9")
+		)
+		(instances
+			(project "bac-sbc-cm5-carrier-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/d53582f2-f5ff-47ef-a94e-895f3450adc6"
+					(reference "U501")
 					(unit 1)
 				)
 			)
