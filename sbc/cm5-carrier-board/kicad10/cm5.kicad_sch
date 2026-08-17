@@ -5178,6 +5178,16 @@
 		)
 		(uuid "36e904f6-952a-451a-ad68-5e2ca391eee4")
 	)
+	(text "WIP"
+		(exclude_from_sim no)
+		(at 238.76 201.93 0)
+		(effects
+			(font
+				(size 5.08 5.08)
+			)
+		)
+		(uuid "684f6b4f-ce82-4658-9e63-4176cdf16679")
+	)
 	(text "6.8mm dia, 2.1-2.6mm height.\nIEC Battery refs: SR60, SR66"
 		(exclude_from_sim no)
 		(at 91.44 265.43 0)
@@ -5199,6 +5209,16 @@
 			)
 		)
 		(uuid "ea2e0cc8-3910-4664-a482-638c854bcaae")
+	)
+	(text "Add watchdog"
+		(exclude_from_sim no)
+		(at 237.49 210.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "f77a8697-bdd3-4dc6-b230-7b9ce6b16667")
 	)
 	(text_box "SPI Termination and Bias Resistors"
 		(exclude_from_sim no)
@@ -11513,7 +11533,7 @@
 		)
 		(uuid "aa525315-ecd9-489c-9e1a-76d816314f6a")
 	)
-	(label "SD_CLK"
+	(label "SD_SCL"
 		(at 171.45 116.84 0)
 		(effects
 			(font
@@ -12181,7 +12201,7 @@
 		)
 		(uuid "224c0aaa-1fa6-4a6c-8cff-b942f9fcd4d1")
 	)
-	(hierarchical_label "GPIO27"
+	(hierarchical_label "GPIO27_CAN_1_~{INT}"
 		(shape input)
 		(at 91.44 104.14 180)
 		(effects
@@ -12225,7 +12245,7 @@
 		)
 		(uuid "40577b18-d72c-441c-b64f-165e10302cd7")
 	)
-	(hierarchical_label "GPIO25"
+	(hierarchical_label "GPIO25_CAN_2_STBY"
 		(shape output)
 		(at 184.15 96.52 0)
 		(effects
@@ -12247,7 +12267,7 @@
 		)
 		(uuid "42d6c416-ea88-4e07-af00-411d3f8ed176")
 	)
-	(hierarchical_label "GPIO21_SPI_1_CLK"
+	(hierarchical_label "GPIO21_SPI_1_SCL"
 		(shape input)
 		(at 172.72 254 0)
 		(effects
@@ -12313,7 +12333,7 @@
 		)
 		(uuid "507d7a5c-9e20-416f-954b-09e13a807c22")
 	)
-	(hierarchical_label "GPIO5"
+	(hierarchical_label "GPIO5_M.2_RX"
 		(shape input)
 		(at 91.44 86.36 180)
 		(effects
@@ -12390,7 +12410,7 @@
 		)
 		(uuid "700840cf-e93c-453f-ba09-e02d08aedb35")
 	)
-	(hierarchical_label "GPIO26"
+	(hierarchical_label "GPIO26_CAN_2_~{INT}"
 		(shape input)
 		(at 91.44 73.66 180)
 		(effects
@@ -12412,7 +12432,7 @@
 		)
 		(uuid "8ca1a3e1-a719-446e-807b-ab21ee99c10b")
 	)
-	(hierarchical_label "GPIO16"
+	(hierarchical_label "GPIO16_IMU_~{RESET}"
 		(shape output)
 		(at 184.15 81.28 0)
 		(effects
@@ -12478,8 +12498,8 @@
 		)
 		(uuid "9b5fb525-72dc-4931-ad00-5af79754fdb3")
 	)
-	(hierarchical_label "GPIO6"
-		(shape input)
+	(hierarchical_label "GPIO6_I2C_1_~{RESET}"
+		(shape output)
 		(at 91.44 81.28 180)
 		(effects
 			(font
@@ -12489,8 +12509,8 @@
 		)
 		(uuid "9e806600-2622-4ad9-b0d9-c92bb8545ea6")
 	)
-	(hierarchical_label "GPIO4"
-		(shape input)
+	(hierarchical_label "GPIO4_M.2_TX"
+		(shape output)
 		(at 91.44 111.76 180)
 		(effects
 			(font
@@ -12588,7 +12608,7 @@
 		)
 		(uuid "c9325fc1-57bb-47ab-8195-29df1a07f52b")
 	)
-	(hierarchical_label "GPIO24"
+	(hierarchical_label "GPIO24_IMU_WAKE"
 		(shape output)
 		(at 184.15 101.6 0)
 		(effects
@@ -12610,7 +12630,7 @@
 		)
 		(uuid "cc2ccada-2b25-4249-b1d2-0f56e39c0b23")
 	)
-	(hierarchical_label "GPIO12"
+	(hierarchical_label "GPIO12_IMU_~{INT}"
 		(shape output)
 		(at 184.15 83.82 0)
 		(effects
@@ -12632,7 +12652,7 @@
 		)
 		(uuid "e109d688-729a-4c01-997e-23bf61177b02")
 	)
-	(hierarchical_label "GPIO13"
+	(hierarchical_label "GPIO13_CAN_1_STBY"
 		(shape input)
 		(at 91.44 78.74 180)
 		(effects
@@ -12676,7 +12696,7 @@
 		)
 		(uuid "e37515c5-e0d2-4617-8a78-c812131d920b")
 	)
-	(hierarchical_label "GPIO11_SPI_0_CLK"
+	(hierarchical_label "GPIO11_SPI_0_SCL"
 		(shape output)
 		(at 172.72 226.06 0)
 		(effects

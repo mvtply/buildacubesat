@@ -2314,17 +2314,6 @@
 		)
 		(uuid "e21341b8-72b2-4165-9646-809d965b2d81")
 	)
-	(text "not used, was\nintended on GPIO12"
-		(exclude_from_sim no)
-		(at 88.9 121.92 0)
-		(effects
-			(font
-				(size 0.635 0.635)
-			)
-			(justify right)
-		)
-		(uuid "ed56ec2f-395b-4b06-b949-62f842e000b0")
-	)
 	(text_box "Fiducials"
 		(exclude_from_sim no)
 		(at 13.97 176.53 0)
@@ -2786,10 +2775,6 @@
 	(no_connect
 		(at 270.51 152.4)
 		(uuid "ebab3796-4d12-42ad-a66d-c79b3599cce3")
-	)
-	(no_connect
-		(at 96.52 123.19)
-		(uuid "ec9d4a38-75a6-45b8-b1f9-a2276d36733b")
 	)
 	(no_connect
 		(at 237.49 124.46)
@@ -3811,13 +3796,13 @@
 	)
 	(wire
 		(pts
-			(xy 148.59 135.89) (xy 149.86 135.89)
+			(xy 96.52 123.19) (xy 97.79 123.19)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "79d6bd62-e441-4422-82c4-2458ffa92f1d")
+		(uuid "7989a3e0-2bb1-4554-adfe-1b6aab809ac8")
 	)
 	(wire
 		(pts
@@ -6910,16 +6895,6 @@
 			(justify left bottom)
 		)
 		(uuid "eb5313c4-8919-4016-81c9-005d714dea3d")
-	)
-	(label "SYNC_PULSE"
-		(at 149.86 135.89 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ee4fdc4e-912e-452f-ba2e-a53e2e16958f")
 	)
 	(label "A_CAN_1_N"
 		(at 236.22 96.52 180)
@@ -16113,26 +16088,6 @@
 				(justify right)
 			)
 		)
-		(pin "GPIO4" input
-			(at 148.59 85.09 0)
-			(uuid "31515db9-7c29-46ef-a627-1c35ca5936bb")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "GPIO5" input
-			(at 148.59 87.63 0)
-			(uuid "933dbfdc-8dfc-4ff2-883b-f06a294c4332")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(pin "PMIC_EN" input
 			(at 148.59 57.15 0)
 			(uuid "a3943c5e-44cf-449c-aa6f-cd84e23def5b")
@@ -16193,16 +16148,6 @@
 				(justify left)
 			)
 		)
-		(pin "GPIO6" input
-			(at 148.59 135.89 0)
-			(uuid "5eea3669-2d3d-4ab6-aad6-6d6b5802fb77")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(pin "DPHY1_PI{DPHY}" input
 			(at 148.59 97.79 0)
 			(uuid "73f355e7-f263-4cdd-af33-9fa043eafb10")
@@ -16253,46 +16198,6 @@
 				(justify right)
 			)
 		)
-		(pin "GPIO12" output
-			(at 148.59 130.81 0)
-			(uuid "479f7d09-5d82-41d8-9a3d-c6f400e1db4b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "GPIO16" output
-			(at 97.79 118.11 180)
-			(uuid "d3ccfab7-e14f-46f2-bb29-ac39256c2ce5")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "GPIO13" input
-			(at 97.79 90.17 180)
-			(uuid "fe70f26a-9976-4426-841b-10a8e79f79a8")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "GPIO26" input
-			(at 97.79 97.79 180)
-			(uuid "5c607aee-0394-4f4d-9d3b-d2ad9303ba98")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(pin "GPIO15_UART_RX" input
 			(at 97.79 135.89 180)
 			(uuid "5072d031-7ca5-4246-9962-51ff42640a7d")
@@ -16313,7 +16218,7 @@
 				(justify left)
 			)
 		)
-		(pin "GPIO21_SPI_1_CLK" input
+		(pin "GPIO21_SPI_1_SCL" input
 			(at 97.79 110.49 180)
 			(uuid "66ffc6d2-f502-44c6-a211-98a5fd3d47b3")
 			(effects
@@ -16363,7 +16268,7 @@
 				(justify left)
 			)
 		)
-		(pin "GPIO11_SPI_0_CLK" output
+		(pin "GPIO11_SPI_0_SCL" output
 			(at 97.79 80.01 180)
 			(uuid "c46d5184-659d-4cce-9da8-6cd899e1d57c")
 			(effects
@@ -16386,16 +16291,6 @@
 		(pin "GPIO20_SPI_1_PICO" input
 			(at 97.79 105.41 180)
 			(uuid "20ce71cf-af9f-47df-aec6-bc46185e8c1f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "GPIO25" output
-			(at 97.79 100.33 180)
-			(uuid "35a87275-e4b1-4f29-8bf3-42aabb0bfe6e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16463,26 +16358,6 @@
 				(justify right)
 			)
 		)
-		(pin "GPIO24" output
-			(at 97.79 120.65 180)
-			(uuid "79e129eb-0f67-4874-b845-12bdd6243523")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "GPIO27" input
-			(at 97.79 87.63 180)
-			(uuid "e753f419-5a06-4724-bcfb-91e8904d017b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(pin "GPIO2_I2C_1_SDA" bidirectional
 			(at 148.59 128.27 0)
 			(uuid "07844318-ff69-4a3b-808d-e389cc92241f")
@@ -16536,6 +16411,106 @@
 		(pin "GPIO3_I2C_1_SCL" output
 			(at 148.59 125.73 0)
 			(uuid "588e04c8-a3d2-476a-8fcf-e64176638fd7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GPIO12_IMU_~{INT}" output
+			(at 97.79 123.19 180)
+			(uuid "3bdea7b8-2043-4d7e-8d3e-2b4314a04738")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GPIO13_CAN_1_STBY" input
+			(at 97.79 90.17 180)
+			(uuid "71dea1b4-f009-4c47-88e1-2f737ec65db6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GPIO16_IMU_~{RESET}" output
+			(at 97.79 118.11 180)
+			(uuid "49dceb84-85cc-4c00-add8-0d752eb95aee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GPIO24_IMU_WAKE" output
+			(at 97.79 120.65 180)
+			(uuid "53700cbe-7b0b-4acb-a46b-6ef0385a9b71")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GPIO25_CAN_2_STBY" output
+			(at 97.79 100.33 180)
+			(uuid "b6f1c8be-8eeb-470a-801f-7b8d5a4eafcf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GPIO26_CAN_2_~{INT}" input
+			(at 97.79 97.79 180)
+			(uuid "c78993ef-3027-49b6-8355-7f607e2fa08f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GPIO27_CAN_1_~{INT}" input
+			(at 97.79 87.63 180)
+			(uuid "188b2eec-c3cd-4c2d-9dcf-8be2e40448c7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GPIO4_M.2_TX" output
+			(at 148.59 85.09 0)
+			(uuid "15759909-0e48-4542-9fae-8097731e7029")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GPIO5_M.2_RX" input
+			(at 148.59 87.63 0)
+			(uuid "ef9a7e5c-9a89-478f-9cd0-971333f76331")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GPIO6_I2C_1_~{RESET}" output
+			(at 148.59 130.81 0)
+			(uuid "e9b432f3-61f0-48fd-b94d-f807e8600c46")
 			(effects
 				(font
 					(size 1.27 1.27)
