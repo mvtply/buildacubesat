@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "bac CM5 Carrier Board v2")
-		(date "2026-08-12")
+		(date "2026-08-19")
 		(rev "1")
 		(company "Build a CubeSat")
 		(comment 1 "M. Imboden, source: P. Colangeli")
@@ -1617,9 +1617,9 @@
 		)
 		(uuid "33f8414a-431d-403c-9a56-98cdc3bc9c26")
 	)
-	(text "I2C Address:\n0x08"
+	(text "I2C Address:\n0x08\nDS rev. 1.1, p. 15"
 		(exclude_from_sim no)
-		(at 119.38 106.68 0)
+		(at 120.015 106.68 0)
 		(effects
 			(font
 				(size 0.889 0.889)
@@ -4284,6 +4284,17 @@
 			(justify left)
 		)
 		(uuid "a383e57c-ffb0-43cd-b424-9f9ecc95b72a")
+	)
+	(hierarchical_label "5V_MUX_EN"
+		(shape input)
+		(at 112.395 167.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b7a82de1-d34b-4be5-8246-33470f06d637")
 	)
 	(hierarchical_label "5V_EXT"
 		(shape input)

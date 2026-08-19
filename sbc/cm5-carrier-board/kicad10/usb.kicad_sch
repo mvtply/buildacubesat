@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "bac CM5 Carrier Board v2")
-		(date "2026-08-12")
+		(date "2026-08-19")
 		(rev "1")
 		(company "Build a CubeSat")
 		(comment 1 "M. Imboden, source: P. Colangeli")
@@ -16,7 +16,7 @@
 		(comment 5 "https://github.com/piecol/CM5_MINIMA_REV2")
 	)
 	(lib_symbols
-		(symbol "Blackwing CM5 Payload Module v1:TI TPD4E1B06DRLR"
+		(symbol "bac Library Symbols v1:TI TPD4E1B06DRLR"
 			(pin_names
 				(offset 1.016)
 			)
@@ -26,9 +26,10 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 0 -5.08 0)
+				(at 0 -3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -36,20 +37,20 @@
 				)
 			)
 			(property "Value" "TI TPD4E1B06DRLR"
-				(at 0.254 -7.112 0)
+				(at -10.795 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left bottom)
 				)
 			)
-			(property "Footprint" "Blackwing CM5 v1:TI-TPD4E1B06DRL"
-				(at 0.254 -10.414 0)
+			(property "Footprint" "bac KiCad Library Footprints v1:TI-TPD4E1B06DRL"
+				(at -0.635 -13.335 0)
 				(show_name no)
 				(do_not_autoplace no)
-				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -57,8 +58,8 @@
 					(justify bottom)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Ftpd4e1b06"
-				(at -0.254 -15.748 0)
+			(property "Datasheet" "https://www.ti.com/lit/gpn/TPD4E1B06"
+				(at -0.635 -14.605 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -68,8 +69,8 @@
 					)
 				)
 			)
-			(property "Description" "Quad 0.7-pF, ±5.5-V, ±12-kV ESD protection diode with 0.5-nA max leakage in SOT & SC70 packages"
-				(at 0 -13.716 0)
+			(property "Description" "Quad 0.7-pF, ±5.5-V, ±12-kV ESD protection diode with 0.5-nA max leakage"
+				(at 0 -10.795 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -82,8 +83,8 @@
 			)
 			(symbol "TI TPD4E1B06DRLR_0_0"
 				(rectangle
-					(start -6.35 2.54)
-					(end 6.35 -3.81)
+					(start -6.35 3.81)
+					(end 6.35 -2.54)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -94,7 +95,7 @@
 				)
 				(polyline
 					(pts
-						(xy -3.81 2.54) (xy -3.81 1.27)
+						(xy -3.81 3.81) (xy -3.81 2.54)
 					)
 					(stroke
 						(width 0.254)
@@ -106,7 +107,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.27 2.54) (xy -1.27 1.27)
+						(xy -1.27 3.81) (xy -1.27 2.54)
 					)
 					(stroke
 						(width 0.254)
@@ -118,7 +119,7 @@
 				)
 				(polyline
 					(pts
-						(xy 1.27 2.54) (xy 1.27 1.27)
+						(xy 1.27 3.81) (xy 1.27 2.54)
 					)
 					(stroke
 						(width 0.254)
@@ -130,7 +131,7 @@
 				)
 				(polyline
 					(pts
-						(xy 3.81 2.54) (xy 3.81 1.27)
+						(xy 3.81 3.81) (xy 3.81 2.54)
 					)
 					(stroke
 						(width 0.254)
@@ -141,7 +142,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -3.81 5.08 270)
+					(at -3.81 6.35 270)
 					(length 2.54)
 					(name ""
 						(effects
@@ -159,7 +160,7 @@
 					)
 				)
 				(pin power_in line
-					(at 8.89 -2.54 180)
+					(at 8.89 -1.27 180)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -177,7 +178,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -1.27 5.08 270)
+					(at -1.27 6.35 270)
 					(length 2.54)
 					(name ""
 						(effects
@@ -195,7 +196,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 1.27 5.08 270)
+					(at 1.27 6.35 270)
 					(length 2.54)
 					(name ""
 						(effects
@@ -213,7 +214,7 @@
 					)
 				)
 				(pin no_connect line
-					(at -8.89 -2.54 0)
+					(at -8.89 -1.27 0)
 					(length 2.54)
 					(name "NC"
 						(effects
@@ -231,7 +232,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 3.81 5.08 270)
+					(at 3.81 6.35 270)
 					(length 2.54)
 					(name ""
 						(effects
@@ -252,7 +253,7 @@
 			(symbol "TI TPD4E1B06DRLR_0_1"
 				(polyline
 					(pts
-						(xy -4.826 -0.508) (xy -4.826 0) (xy -2.794 0) (xy -2.794 0.508)
+						(xy -4.826 0.762) (xy -4.826 1.27) (xy -2.794 1.27) (xy -2.794 1.778)
 					)
 					(stroke
 						(width 0.254)
@@ -264,7 +265,7 @@
 				)
 				(polyline
 					(pts
-						(xy -2.286 -0.508) (xy -2.286 0) (xy -0.254 0) (xy -0.254 0.508)
+						(xy -2.286 0.762) (xy -2.286 1.27) (xy -0.254 1.27) (xy -0.254 1.778)
 					)
 					(stroke
 						(width 0.254)
@@ -276,7 +277,7 @@
 				)
 				(polyline
 					(pts
-						(xy 0.254 -0.508) (xy 0.254 0) (xy 2.286 0) (xy 2.286 0.508)
+						(xy 0.254 0.762) (xy 0.254 1.27) (xy 2.286 1.27) (xy 2.286 1.778)
 					)
 					(stroke
 						(width 0.254)
@@ -288,7 +289,7 @@
 				)
 				(polyline
 					(pts
-						(xy 2.794 -0.508) (xy 2.794 0) (xy 4.826 0) (xy 4.826 0.508)
+						(xy 2.794 0.762) (xy 2.794 1.27) (xy 4.826 1.27) (xy 4.826 1.778)
 					)
 					(stroke
 						(width 0.254)
@@ -302,7 +303,7 @@
 			(symbol "TI TPD4E1B06DRLR_1_1"
 				(polyline
 					(pts
-						(xy -4.826 1.27) (xy -2.794 1.27) (xy -3.81 0) (xy -4.826 1.27)
+						(xy -4.826 2.54) (xy -2.794 2.54) (xy -3.81 1.27) (xy -4.826 2.54)
 					)
 					(stroke
 						(width 0.254)
@@ -314,7 +315,7 @@
 				)
 				(polyline
 					(pts
-						(xy -3.81 0) (xy -4.826 -1.27) (xy -2.794 -1.27) (xy -3.81 0)
+						(xy -3.81 1.27) (xy -4.826 0) (xy -2.794 0) (xy -3.81 1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -326,7 +327,7 @@
 				)
 				(polyline
 					(pts
-						(xy -2.286 1.27) (xy -0.254 1.27) (xy -1.27 0) (xy -2.286 1.27)
+						(xy -2.286 2.54) (xy -0.254 2.54) (xy -1.27 1.27) (xy -2.286 2.54)
 					)
 					(stroke
 						(width 0.254)
@@ -338,7 +339,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.27 0) (xy -2.286 -1.27) (xy -0.254 -1.27) (xy -1.27 0)
+						(xy -1.27 1.27) (xy -2.286 0) (xy -0.254 0) (xy -1.27 1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -350,7 +351,7 @@
 				)
 				(polyline
 					(pts
-						(xy 0.254 1.27) (xy 2.286 1.27) (xy 1.27 0) (xy 0.254 1.27)
+						(xy 0.254 2.54) (xy 2.286 2.54) (xy 1.27 1.27) (xy 0.254 2.54)
 					)
 					(stroke
 						(width 0.254)
@@ -362,7 +363,7 @@
 				)
 				(polyline
 					(pts
-						(xy 1.27 0) (xy 0.254 -1.27) (xy 2.286 -1.27) (xy 1.27 0)
+						(xy 1.27 1.27) (xy 0.254 0) (xy 2.286 0) (xy 1.27 1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -374,7 +375,7 @@
 				)
 				(polyline
 					(pts
-						(xy 2.794 1.27) (xy 4.826 1.27) (xy 3.81 0) (xy 2.794 1.27)
+						(xy 2.794 2.54) (xy 4.826 2.54) (xy 3.81 1.27) (xy 2.794 2.54)
 					)
 					(stroke
 						(width 0.254)
@@ -386,7 +387,7 @@
 				)
 				(polyline
 					(pts
-						(xy 3.81 0) (xy 2.794 -1.27) (xy 4.826 -1.27) (xy 3.81 0)
+						(xy 3.81 1.27) (xy 2.794 0) (xy 4.826 0) (xy 3.81 1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -2659,7 +2660,7 @@
 	)
 	(wire
 		(pts
-			(xy 207.01 111.76) (xy 207.01 114.3)
+			(xy 207.01 111.76) (xy 207.01 113.03)
 		)
 		(stroke
 			(width 0)
@@ -2669,7 +2670,7 @@
 	)
 	(wire
 		(pts
-			(xy 134.62 120.65) (xy 134.62 123.19)
+			(xy 134.62 120.65) (xy 134.62 121.92)
 		)
 		(stroke
 			(width 0)
@@ -2874,7 +2875,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 134.62 123.19 0)
+		(at 134.62 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2884,7 +2885,7 @@
 		(dnp no)
 		(uuid "1935595c-6680-45ca-bc96-ff577f5a47db")
 		(property "Reference" "#PWR0803"
-			(at 134.62 129.54 0)
+			(at 134.62 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2895,7 +2896,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 134.62 127 0)
+			(at 134.62 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2905,7 +2906,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 134.62 123.19 0)
+			(at 134.62 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2916,7 +2917,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 134.62 123.19 0)
+			(at 134.62 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2927,7 +2928,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 134.62 123.19 0)
+			(at 134.62 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3151,8 +3152,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Blackwing CM5 Payload Module v1:TI TPD4E1B06DRLR")
-		(at 196.85 109.22 0)
+		(lib_id "bac Library Symbols v1:TI TPD4E1B06DRLR")
+		(at 196.85 110.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3162,7 +3163,7 @@
 		(dnp no)
 		(uuid "42430800-5313-4ef3-a54a-61d2c74ce188")
 		(property "Reference" "U802"
-			(at 196.85 115.57 0)
+			(at 195.58 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3172,7 +3173,7 @@
 			)
 		)
 		(property "Value" "TI TPD4E1B06DRLR"
-			(at 196.85 118.11 0)
+			(at 195.58 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3181,8 +3182,8 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:#unused-TI-TPD4E1B06DRL"
-			(at 197.104 119.634 0)
+		(property "Footprint" "bac KiCad Library Footprints v1:TI-TPD4E1B06DRL"
+			(at 196.215 123.825 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3193,8 +3194,8 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Ftpd4e1b06"
-			(at 196.596 124.968 0)
+		(property "Datasheet" "https://www.ti.com/lit/gpn/TPD4E1B06"
+			(at 196.215 125.095 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3204,8 +3205,8 @@
 				)
 			)
 		)
-		(property "Description" "Quad 0.7-pF, ±5.5-V, ±12-kV ESD protection diode with 0.5-nA max leakage in SOT & SC70 packages"
-			(at 196.85 122.936 0)
+		(property "Description" "Quad 0.7-pF, ±5.5-V, ±12-kV ESD protection diode with 0.5-nA max leakage"
+			(at 196.85 121.285 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3214,50 +3215,6 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
-			)
-		)
-		(property "Package" "SOT-6 (1.6x1.6)"
-			(at 196.85 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating" ""
-			(at 196.85 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Texas Instruments"
-			(at 196.85 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer PN" "TPD4E1B06DRLR"
-			(at 196.85 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
 			)
 		)
 		(pin "1"
@@ -3413,7 +3370,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 207.01 114.3 0)
+		(at 207.01 113.03 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3423,7 +3380,7 @@
 		(dnp no)
 		(uuid "7305950e-8f3c-4ca0-9a69-11fbbb0cb458")
 		(property "Reference" "#PWR0806"
-			(at 207.01 120.65 0)
+			(at 207.01 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3434,7 +3391,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 207.01 118.11 0)
+			(at 207.01 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3444,7 +3401,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 207.01 114.3 0)
+			(at 207.01 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3455,7 +3412,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 207.01 114.3 0)
+			(at 207.01 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3466,7 +3423,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 207.01 114.3 0)
+			(at 207.01 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3566,8 +3523,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Blackwing CM5 Payload Module v1:TI TPD4E1B06DRLR")
-		(at 124.46 118.11 0)
+		(lib_id "bac Library Symbols v1:TI TPD4E1B06DRLR")
+		(at 124.46 119.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3577,7 +3534,7 @@
 		(dnp no)
 		(uuid "84e7e014-7553-4dd2-a7ae-aa5b74aa3b0f")
 		(property "Reference" "U801"
-			(at 124.46 124.46 0)
+			(at 123.19 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3587,7 +3544,7 @@
 			)
 		)
 		(property "Value" "TI TPD4E1B06DRLR"
-			(at 124.46 127 0)
+			(at 123.19 127 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3596,8 +3553,8 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:#unused-TI-TPD4E1B06DRL"
-			(at 124.714 128.524 0)
+		(property "Footprint" "bac KiCad Library Footprints v1:TI-TPD4E1B06DRL"
+			(at 123.825 132.715 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3608,8 +3565,8 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Ftpd4e1b06"
-			(at 124.206 133.858 0)
+		(property "Datasheet" "https://www.ti.com/lit/gpn/TPD4E1B06"
+			(at 123.825 133.985 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3619,8 +3576,8 @@
 				)
 			)
 		)
-		(property "Description" "Quad 0.7-pF, ±5.5-V, ±12-kV ESD protection diode with 0.5-nA max leakage in SOT & SC70 packages"
-			(at 124.46 131.826 0)
+		(property "Description" "Quad 0.7-pF, ±5.5-V, ±12-kV ESD protection diode with 0.5-nA max leakage"
+			(at 124.46 130.175 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3629,50 +3586,6 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
-			)
-		)
-		(property "Package" "SOT-6 (1.6x1.6)"
-			(at 124.46 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating" ""
-			(at 124.46 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Texas Instruments"
-			(at 124.46 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer PN" "TPD4E1B06DRLR"
-			(at 124.46 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
 			)
 		)
 		(pin "1"
