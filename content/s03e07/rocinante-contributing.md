@@ -1,7 +1,7 @@
 # Contributing to the Roci Stack
 
 ## If you know Zephyr, F Prime, or flight software
-- PR review — the biggest current need
+- PR review – the biggest current need
 
 ## Everyone welcome
 - Documentation
