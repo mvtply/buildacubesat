@@ -1,7 +1,7 @@
 # [Board Name]
 
-**Subsystem**: [Subsystem]
-**Status**: [Status]
+**Subsystem**: [Subsystem]</br>
+**Status**: [Status]</br>
 **Docs**: [bac.page/](https://bac.page/)
 
 **Design Files**:

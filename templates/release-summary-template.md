@@ -53,4 +53,41 @@
 * [Commit `hash`](<COMMIT_URL>)
 
 ### Notes
+
 * 
+
+### Testing Progress, Bugs and Future Enhancements
+
+#### [vXrX] Test Report
+
+##### Confirmed working
+
+* 
+
+##### Bugs found
+
+* 
+
+##### Deferred
+
+* 
+
+#### [vXrX.X] Hardware Patch
+
+*
+
+#### [vXrX+1] To-Do
+
+##### Bug fixes
+
+*
+
+##### Enhancements
+
+*
+
+### Revision History
+
+| Version | Date | Summary |
+|---|---|---|
+| [vXrX] | [YYYY-MM-DD] | [Notes] |
