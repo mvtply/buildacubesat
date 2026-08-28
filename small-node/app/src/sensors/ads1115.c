@@ -7,6 +7,7 @@
 
 #include <zephyr/device.h>
 #include <zephyr/drivers/adc.h>
+#include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/sys/util.h>
 
@@ -21,51 +22,56 @@ LOG_MODULE_REGISTER(ads1115, CONFIG_LOG_DEFAULT_LEVEL);
 
 static const struct device *const ads1115_dev = DEVICE_DT_GET(DT_NODELABEL(ads1115));
 
-/* The Zephyr ti,ads1x1x driver maps each ``channel_id`` to a MUX
- * configuration. For ADS1115 the four single-ended channels are
- * ``input_positive = 0..3`` with ``differential = 0`` and the negative
- * input implicitly tied to GND inside the chip. We pre-configure all
- * four channels at init so ``bac_ads1115_read_raw`` only needs to
- * pick the right bit in ``adc_sequence::channels`` at runtime.
+/*
+ * Zephyr's ti,ads1x1x driver models the ADS111x as a single-channel ADC and
+ * enforces three constraints this wrapper has to match exactly (see
+ * zephyr/drivers/adc/adc_ads1x1x.c):
+ *
+ *   1. adc_channel_setup() rejects any channel_id other than 0.
+ *   2. adc_read() rejects any sequence whose channels mask is not BIT(0).
+ *   3. In single-ended mode the expected sequence resolution is the chip
+ *      width minus the sign bit, so 15 on the 16-bit ADS1115. Asking for 16
+ *      fails every conversion with -ENOTSUP.
+ *
+ * The AIN pin is therefore not a channel id: it is selected through
+ * adc_channel_cfg::input_positive, which the driver Kconfig enables with
+ * `select ADC_CONFIGURABLE_INPUTS`. That makes a single-ended read a
+ * two-step stateful operation (point the internal multiplexer at the pin,
+ * then convert) rather than the one-shot read the previous revision assumed.
+ *
+ * The driver rescales each conversion by `1 << (16 - chip_resolution)`, which
+ * is a no-op on the ADS1115, so the value returned here is still the full
+ * signed 16-bit register content and the 62.5 uV LSB maths below is unchanged.
  */
-static const struct adc_channel_cfg ads1115_ch_cfg[BAC_ADS1115_AIN_COUNT] = {
-	[BAC_ADS1115_AIN0] =
-		{
-			.gain = ADC_GAIN_1,
-			.reference = ADC_REF_INTERNAL,
-			.acquisition_time = ADC_ACQ_TIME_DEFAULT,
-			.channel_id = (uint8_t)BAC_ADS1115_AIN0,
-			.differential = 0,
-			.input_positive = 0,
-		},
-	[BAC_ADS1115_AIN1] =
-		{
-			.gain = ADC_GAIN_1,
-			.reference = ADC_REF_INTERNAL,
-			.acquisition_time = ADC_ACQ_TIME_DEFAULT,
-			.channel_id = (uint8_t)BAC_ADS1115_AIN1,
-			.differential = 0,
-			.input_positive = 1,
-		},
-	[BAC_ADS1115_AIN2] =
-		{
-			.gain = ADC_GAIN_1,
-			.reference = ADC_REF_INTERNAL,
-			.acquisition_time = ADC_ACQ_TIME_DEFAULT,
-			.channel_id = (uint8_t)BAC_ADS1115_AIN2,
-			.differential = 0,
-			.input_positive = 2,
-		},
-	[BAC_ADS1115_AIN3] =
-		{
-			.gain = ADC_GAIN_1,
-			.reference = ADC_REF_INTERNAL,
-			.acquisition_time = ADC_ACQ_TIME_DEFAULT,
-			.channel_id = (uint8_t)BAC_ADS1115_AIN3,
-			.differential = 0,
-			.input_positive = 3,
-		},
-};
+#define ADS1115_DRIVER_CHANNEL 0
+#define ADS1115_SEQ_RESOLUTION 15
+
+/*
+ * Serialises the multiplexer-select and convert pair. Three threads read this
+ * device (the HK responder, the HK publisher and the rail monitor), so without
+ * the lock one of them could convert on a pin another thread had just
+ * selected. The Zephyr ADC layer serialises the bus transaction but not our
+ * two-call sequence.
+ */
+K_MUTEX_DEFINE(ads1115_lock);
+
+/*
+ * Point the internal multiplexer at one single-ended input. Callers hold
+ * ads1115_lock, except bac_ads1115_init which runs before the services start.
+ */
+static int ads1115_select(enum bac_ads1115_channel ch)
+{
+	const struct adc_channel_cfg cfg = {
+		.gain = ADC_GAIN_1,
+		.reference = ADC_REF_INTERNAL,
+		.acquisition_time = ADC_ACQ_TIME_DEFAULT,
+		.channel_id = ADS1115_DRIVER_CHANNEL,
+		.differential = 0,
+		.input_positive = (uint8_t)ch,
+	};
+
+	return adc_channel_setup(ads1115_dev, &cfg);
+}
 
 int bac_ads1115_init(void)
 {
@@ -76,12 +82,13 @@ int bac_ads1115_init(void)
 		return -ENODEV;
 	}
 
-	for (size_t i = 0; i < BAC_ADS1115_AIN_COUNT; i++) {
-		ret = adc_channel_setup(ads1115_dev, &ads1115_ch_cfg[i]);
-		if (ret != 0) {
-			LOG_ERR("adc_channel_setup AIN%u failed: %d", (unsigned)i, ret);
-			return ret;
-		}
+	/* Select the battery input once so a mismatch with the driver contract
+	 * surfaces at boot rather than at the first housekeeping cycle. Every
+	 * read selects its own pin, so this is a probe and not a latch. */
+	ret = ads1115_select((enum bac_ads1115_channel)CONFIG_BAC_ADS1115_BAT_CHANNEL);
+	if (ret != 0) {
+		LOG_ERR("ADS1115 channel setup failed: %d", ret);
+		return ret;
 	}
 
 	LOG_INF("ADS1115 ready: AIN0-AIN3 single-ended, ±2.048 V FSR, LSB=62.5 µV");
@@ -90,7 +97,7 @@ int bac_ads1115_init(void)
 
 int bac_ads1115_read_raw(enum bac_ads1115_channel ch, int16_t *out_raw)
 {
-	int16_t sample;
+	int16_t sample = 0;
 	int ret;
 
 	if (out_raw == NULL) {
@@ -104,15 +111,21 @@ int bac_ads1115_read_raw(enum bac_ads1115_channel ch, int16_t *out_raw)
 	}
 
 	struct adc_sequence seq = {
-		.channels = BIT((unsigned int)ch),
+		.channels = BIT(ADS1115_DRIVER_CHANNEL),
 		.buffer = &sample,
 		.buffer_size = sizeof(sample),
-		.resolution = 16,
+		.resolution = ADS1115_SEQ_RESOLUTION,
 	};
 
-	ret = adc_read(ads1115_dev, &seq);
+	k_mutex_lock(&ads1115_lock, K_FOREVER);
+	ret = ads1115_select(ch);
+	if (ret == 0) {
+		ret = adc_read(ads1115_dev, &seq);
+	}
+	k_mutex_unlock(&ads1115_lock);
+
 	if (ret != 0) {
-		LOG_WRN("adc_read AIN%u failed: %d", (unsigned)ch, ret);
+		LOG_WRN("ADS1115 read AIN%u failed: %d", (unsigned)ch, ret);
 		return ret;
 	}
 
