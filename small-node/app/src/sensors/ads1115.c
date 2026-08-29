@@ -30,14 +30,13 @@ static const struct device *const ads1115_dev = DEVICE_DT_GET(DT_NODELABEL(ads11
  *   1. adc_channel_setup() rejects any channel_id other than 0.
  *   2. adc_read() rejects any sequence whose channels mask is not BIT(0).
  *   3. In single-ended mode the expected sequence resolution is the chip
- *      width minus the sign bit, so 15 on the 16-bit ADS1115. Asking for 16
- *      fails every conversion with -ENOTSUP.
+ *      width minus the sign bit, so 15 on the 16-bit ADS1115.
  *
  * The AIN pin is therefore not a channel id: it is selected through
  * adc_channel_cfg::input_positive, which the driver Kconfig enables with
  * `select ADC_CONFIGURABLE_INPUTS`. That makes a single-ended read a
- * two-step stateful operation (point the internal multiplexer at the pin,
- * then convert) rather than the one-shot read the previous revision assumed.
+ * two-step stateful operation: point the internal multiplexer at the pin,
+ * then convert.
  *
  * The driver rescales each conversion by `1 << (16 - chip_resolution)`, which
  * is a no-op on the ADS1115, so the value returned here is still the full
