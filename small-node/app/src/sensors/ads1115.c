@@ -51,13 +51,20 @@ static const struct device *const ads1115_dev = DEVICE_DT_GET(DT_NODELABEL(ads11
  * the lock one of them could convert on a pin another thread had just
  * selected. The Zephyr ADC layer serialises the bus transaction but not our
  * two-call sequence.
+ *
+ * The wait is bounded rather than K_FOREVER: the holder keeps the lock across
+ * the conversion, which is a driver-side sleep plus an OS-bit poll with no
+ * timeout of its own, about 8 ms at the default 128 SPS and longer if the part
+ * is misbehaving on the bus. The rail monitor runs every 200 ms and must stay
+ * responsive, so a caller that cannot get the lock in time gives up and the
+ * field goes stale for one cycle instead of stalling the thread.
  */
+#define ADS1115_LOCK_TIMEOUT_MS 50
+
 K_MUTEX_DEFINE(ads1115_lock);
 
-/*
- * Point the internal multiplexer at one single-ended input. Callers hold
- * ads1115_lock, except bac_ads1115_init which runs before the services start.
- */
+/* Point the internal multiplexer at one single-ended input. Callers hold
+ * ads1115_lock. */
 static int ads1115_select(enum bac_ads1115_channel ch)
 {
 	const struct adc_channel_cfg cfg = {
@@ -83,8 +90,12 @@ int bac_ads1115_init(void)
 
 	/* Select the battery input once so a mismatch with the driver contract
 	 * surfaces at boot rather than at the first housekeeping cycle. Every
-	 * read selects its own pin, so this is a probe and not a latch. */
+	 * read selects its own pin, so this is a probe and not a latch. Under
+	 * the lock like any other access: init runs before the services start,
+	 * but holding to one rule is cheaper than documenting an exception. */
+	k_mutex_lock(&ads1115_lock, K_FOREVER);
 	ret = ads1115_select((enum bac_ads1115_channel)CONFIG_BAC_ADS1115_BAT_CHANNEL);
+	k_mutex_unlock(&ads1115_lock);
 	if (ret != 0) {
 		LOG_ERR("ADS1115 channel setup failed: %d", ret);
 		return ret;
@@ -116,7 +127,10 @@ int bac_ads1115_read_raw(enum bac_ads1115_channel ch, int16_t *out_raw)
 		.resolution = ADS1115_SEQ_RESOLUTION,
 	};
 
-	k_mutex_lock(&ads1115_lock, K_FOREVER);
+	if (k_mutex_lock(&ads1115_lock, K_MSEC(ADS1115_LOCK_TIMEOUT_MS)) != 0) {
+		LOG_WRN("ADS1115 busy, AIN%u read skipped", (unsigned)ch);
+		return -EBUSY;
+	}
 	ret = ads1115_select(ch);
 	if (ret == 0) {
 		ret = adc_read(ads1115_dev, &seq);
