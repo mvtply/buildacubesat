@@ -3,8 +3,16 @@ Name=can0
 
 # Bring up the CAN interface at 500 kbps (matches the MCU CAN configuration).
 # libcsp's SocketCAN driver opens this already-configured interface.
+#
+# Classic CAN only, stated rather than left to the default. The MCP251863 on
+# the carrier is an FD controller and the mcp251xfd driver supports FD, but
+# every small node on the bus uses the STM32F405 bxCAN peripheral, which is
+# CAN 2.0B and has no FD support at all. Turning FD on here, or adding a
+# DataBitRate, puts frames on the bus that each MCU reports as a form error,
+# and the cause is not visible from the node that fails.
 [CAN]
 BitRate=500000
+FDMode=no
 
 # A CAN interface never reaches the "routable/online" state that
 # systemd-networkd-wait-online waits for, so it must not block boot.
