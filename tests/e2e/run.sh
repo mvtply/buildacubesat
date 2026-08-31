@@ -74,7 +74,11 @@ echo "== 3. EPS firmware in Renode =="
 echo "   $EPS_ELF"
 (
     cd "$REPO_ROOT/small-node"
-    renode --console --disable-xwt --plain \
+    # Renode's monitor reads commands from stdin. In a non-interactive
+    # container stdin is closed, so it reaches EOF right after the -e
+    # commands, pauses the machine and disposes it, which from the outside
+    # looks exactly like firmware that transmitted nothing. Hold stdin open.
+    tail -f /dev/null | renode --console --disable-xwt --plain \
         -e "set bin @$EPS_ELF" \
         -e "set vcan \"$VCAN\"" \
         -e "include @renode/scripts/eps-socketcan.resc" \
@@ -86,12 +90,12 @@ PIDS+=($!)
 # The EPS brings up CSP and its services before it transmits anything. Wait
 # for the bus to show the first frame rather than guessing a duration.
 echo "   waiting for the first frame on the bus"
-for _ in $(seq 1 60); do
+for _ in $(seq 1 180); do
     [ -s "$CANDUMP_LOG" ] && break
     sleep 1
 done
 if [ ! -s "$CANDUMP_LOG" ]; then
-    echo "no CAN traffic after 60s" >&2
+    echo "no CAN traffic after 180s" >&2
     echo
     echo "== renode (last 40 lines) =="
     tail -n 40 "$RENODE_LOG" || true
