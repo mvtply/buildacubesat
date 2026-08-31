@@ -26,9 +26,9 @@
  *     constants intact (those flip to 100k/5k1 in plan step 3 once
  *     v2r4 boards exist).
  *
- * The wrapper configures the default ±2.048 V full-scale range
- * (gain = 1) on every channel, which yields a 62.5 µV LSB across the
- * 16-bit signed output range, matching the ADS1113 behaviour.
+ * Every conversion uses the default ±2.048 V full-scale range
+ * (gain = 1), which yields a 62.5 µV LSB across the 16-bit signed
+ * output range, matching the ADS1113 behaviour.
  *
  * When ``CONFIG_BAC_SENSOR_ADS1115`` is disabled the helpers resolve
  * to ``static inline`` no-ops at compile time, so callers do not need
@@ -63,10 +63,9 @@
 /**
  * Single-ended channel selectors.
  *
- * The values match the Zephyr ADC ``channel_id`` we use during
- * ``adc_channel_setup`` for each input, so the enum doubles as both
- * a logical identifier and the index into the driver's channel
- * configuration table.
+ * The values match the ``input_positive`` multiplexer setting the
+ * Zephyr driver expects for each pin, not a ``channel_id``: the driver
+ * accepts only channel 0 and selects the pin through the multiplexer.
  */
 enum bac_ads1115_channel {
 	BAC_ADS1115_AIN0 = 0, /**< AIN0 vs GND */
@@ -79,27 +78,32 @@ enum bac_ads1115_channel {
 #ifdef CONFIG_BAC_SENSOR_ADS1115
 
 /**
- * Configure all four ADS1115 single-ended channels.
+ * Probe the ADS1115 and confirm the driver accepts our channel
+ * configuration.
  *
- * Must be called once before any ``bac_ads1115_read_*`` call. Each
- * channel is set up with ±2.048 V FSR (gain = 1) and 16-bit
- * resolution. The data rate stays at the chip default (128 SPS).
- * Safe to call multiple times.
+ * Zephyr's ti,ads1x1x driver exposes the part as a single-channel ADC
+ * whose input pin is chosen per conversion through
+ * ``adc_channel_cfg::input_positive``, so there is no set of channels to
+ * configure up front. This call checks the device is ready and selects
+ * the battery input once, which turns a mismatch with the driver
+ * contract into a boot-time error rather than a silent failure on the
+ * first housekeeping cycle. Reads select their own pin, so calling this
+ * more than once is harmless.
  *
  * @return 0 on success, negative errno on failure (``-ENODEV`` if the
- *         device is not ready, or the errno returned by the underlying
- *         ``adc_channel_setup`` for the first failing channel).
+ *         device is not ready, or the errno returned by
+ *         ``adc_channel_setup``).
  */
 int bac_ads1115_init(void);
 
 /**
  * Read one single-ended sample from the requested AIN pin.
  *
- * Reentrant: the conversion buffer and ADC sequence struct are
- * stack-local, so concurrent callers from different threads are safe.
- * The Zephyr ADC driver serialises hardware access at the device
- * level, so concurrent reads of different channels do not collide
- * on the I²C transaction.
+ * Selects the requested pin on the internal multiplexer and then
+ * converts. Both steps run under an internal mutex, so concurrent
+ * callers from different threads are safe and cannot convert on a pin
+ * another thread selected. The conversion buffer and sequence struct
+ * are stack-local.
  *
  * @param ch       Channel to sample (``enum bac_ads1115_channel``).
  * @param out_raw  Pointer that receives the signed 16-bit conversion
