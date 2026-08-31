@@ -42,11 +42,13 @@ NODE_EPS = 4
 
 # Mirrors shared/include/bac/csp_ports.h
 PORT_HEARTBEAT = 8
+PORT_TIME = 10
 PORT_HK = 11
 
 # Mirrors the static_assert sizes in shared/include/bac/msg_defs.h
 SIZEOF_HEARTBEAT = 11
 SIZEOF_MCU_HK_PKT = 64
+SIZEOF_TIME_MSG = 10
 
 # Mirrors csp_if_can.h
 CFP2_DST_OFFSET = 13
@@ -131,61 +133,83 @@ class Report:
 
 
 def check_bus(rep, frames):
-    """Everything provable from the wire alone."""
+    """Everything provable from the wire alone.
+
+    The bus is bidirectional. The EPS transmits unprompted; the SBC answers
+    once it has seen a node come alive, which is the automatic time
+    distribution in CspBridge::schedIn_handler. Checking each direction
+    separately is what makes a one-way link visible: a run where the SBC
+    never speaks means it never decoded a heartbeat, whatever the wire shows.
+    """
     rep.check("bus carried traffic", len(frames) > 0, f"{len(frames)} frames")
     if not frames:
         return
 
-    begins = [f for f in frames if f.begin]
-    exts = [f.header_extension for f in begins if f.header_extension]
+    uplink = [f for f in frames if f.sender == NODE_EPS]
+    downlink = [f for f in frames if f.sender == NODE_SBC]
+    other = [f for f in frames if f.sender not in (NODE_EPS, NODE_SBC)]
 
-    senders = Counter(f.sender for f in frames)
+    rep.check("EPS transmitted", len(uplink) > 0, f"{len(uplink)} frames")
     rep.check(
-        "every frame sent by the EPS",
-        set(senders) == {NODE_EPS},
-        f"sender field values {dict(senders)}",
+        "SBC transmitted",
+        len(downlink) > 0,
+        f"{len(downlink)} frames; the SBC only speaks after decoding a heartbeat",
+    )
+    rep.check("no traffic from a third address", not other, f"{len(other)} frames")
+
+    rep.check(
+        "EPS addressed the SBC",
+        uplink and {f.dst for f in uplink} == {NODE_SBC},
+        f"destinations {sorted({f.dst for f in uplink})}",
+    )
+    rep.check(
+        "SBC addressed the EPS",
+        downlink and {f.dst for f in downlink} == {NODE_EPS},
+        f"destinations {sorted({f.dst for f in downlink})}",
     )
 
-    dsts = Counter(f.dst for f in frames)
-    rep.check(
-        "every frame addressed to the SBC",
-        set(dsts) == {NODE_SBC},
-        f"destination values {dict(dsts)}",
-    )
+    up_src = {e["src"] for e in _exts(uplink)}
+    rep.check("EPS header extension source", up_src == {NODE_EPS}, f"sources {sorted(up_src)}")
+    down_src = {e["src"] for e in _exts(downlink)}
+    rep.check("SBC header extension source", down_src == {NODE_SBC}, f"sources {sorted(down_src)}")
 
-    srcs = Counter(e["src"] for e in exts)
-    rep.check(
-        "header extension source is the EPS",
-        set(srcs) == {NODE_EPS},
-        f"source values {dict(srcs)}",
-    )
-
-    ports = Counter(e["dport"] for e in exts)
+    up_ports = Counter(e["dport"] for e in _exts(uplink))
     rep.check(
         "heartbeat seen on port 8",
-        ports.get(PORT_HEARTBEAT, 0) > 0,
-        f"{ports.get(PORT_HEARTBEAT, 0)} packets",
+        up_ports.get(PORT_HEARTBEAT, 0) > 0,
+        f"{up_ports.get(PORT_HEARTBEAT, 0)} packets",
     )
     rep.check(
         "housekeeping seen on port 11",
-        ports.get(PORT_HK, 0) > 0,
-        f"{ports.get(PORT_HK, 0)} packets",
+        up_ports.get(PORT_HK, 0) > 0,
+        f"{up_ports.get(PORT_HK, 0)} packets",
+    )
+    down_ports = Counter(e["dport"] for e in _exts(downlink))
+    rep.check(
+        "time distribution seen on port 10",
+        down_ports.get(PORT_TIME, 0) > 0,
+        f"{down_ports.get(PORT_TIME, 0)} packets",
     )
 
     # Frame counts are derived from the struct sizes in msg_defs.h rather
     # than hardcoded, so a change to a wire struct that is not matched by
     # the transport shows up here instead of silently passing.
-    for name, port, size in (
-        ("heartbeat", PORT_HEARTBEAT, SIZEOF_HEARTBEAT),
-        ("housekeeping", PORT_HK, SIZEOF_MCU_HK_PKT),
+    for name, port, size, subset in (
+        ("heartbeat", PORT_HEARTBEAT, SIZEOF_HEARTBEAT, uplink),
+        ("housekeeping", PORT_HK, SIZEOF_MCU_HK_PKT, uplink),
+        ("time message", PORT_TIME, SIZEOF_TIME_MSG, downlink),
     ):
-        runs = _fragment_runs(frames, port)
+        runs = _fragment_runs(subset, port)
         want = expected_frames(size)
         rep.check(
             f"{name} spans {want} frames",
             runs and set(runs) == {want},
             f"{size} bytes, observed {sorted(set(runs)) or 'nothing'}",
         )
+
+
+def _exts(frames):
+    return [f.header_extension for f in frames if f.begin and f.header_extension]
 
 
 def expected_frames(payload_len):
@@ -250,6 +274,11 @@ def check_deployment(rep, log):
             f"states {states} (0 boot, 1 nominal, 2 safe, 3 error)",
         )
 
+    rep.check(
+        "deployment sent the clock to the EPS",
+        "MCU_TIME_SENT" in log,
+        "emitted once a node is seen alive, so it also proves the decode fed FDIR state",
+    )
     rep.check(
         "no decode errors reported",
         "packet too short" not in log.lower(),
