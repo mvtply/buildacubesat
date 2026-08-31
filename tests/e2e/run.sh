@@ -106,6 +106,21 @@ sleep 1
 
 echo
 echo "== 6. checks =="
-python3 "$REPO_ROOT/tests/e2e/check_protocol.py" \
-    --candump "$CANDUMP_LOG" \
-    --sbc-log "$SBC_LOG"
+rc=0
+python3 "$REPO_ROOT/tests/e2e/check_protocol.py"     --candump "$CANDUMP_LOG"     --sbc-log "$SBC_LOG" || rc=$?
+
+if [ "$rc" -ne 0 ]; then
+    # The run usually happens inside a --rm container, so anything left only
+    # on disk is gone by the time someone reads the failure. Put enough on
+    # stdout to tell an empty bus apart from a bad decode.
+    echo
+    echo "== renode (last 30 lines) =="
+    tail -n 30 "$RENODE_LOG" || true
+    echo
+    echo "== deployment (last 30 lines) =="
+    tail -n 30 "$SBC_LOG" || true
+    echo
+    echo "== bus (first 12 frames) =="
+    head -n 12 "$CANDUMP_LOG" || true
+fi
+exit "$rc"
