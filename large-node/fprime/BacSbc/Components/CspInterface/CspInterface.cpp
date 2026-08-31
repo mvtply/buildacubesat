@@ -96,7 +96,14 @@ void CspInterface ::rxTaskEntry(void* ptr) {
 #ifdef BAC_HAS_LIBCSP
     CspInterface* self = static_cast<CspInterface*>(ptr);
 
-    csp_socket_t sock;
+    // Value-initialised, not just declared. csp_listen builds the receive
+    // queue from the struct's static storage, but nothing initialises
+    // csp_socket_t::opts, and the router reads that field on every inbound
+    // packet: it selects the connectionless delivery path, which bypasses
+    // csp_accept, and it is passed to csp_route_security_check, which can
+    // reject packets for a missing HMAC or CRC that was never requested.
+    // Every small-node service initialises the same struct the same way.
+    csp_socket_t sock = {};
     csp_bind(&sock, CSP_ANY);
     csp_listen(&sock, CSP_CONN_BACKLOG);
 
