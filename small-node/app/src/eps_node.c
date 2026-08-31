@@ -90,12 +90,16 @@ static atomic_t led_state;
  *                               (ERROR_WARNING or ERROR_PASSIVE).
  *   BAC_FDIR_ERR_CAN_BUS_OFF — `can_get_state()` reached BUS_OFF.
  *   `context` carries the raw enum value of the new state.
+ *   BAC_FDIR_ERR_CAN2_UNAVAILABLE — the redundant CAN interface did not
+ *                               open, so failover is unavailable for the
+ *                               rest of this power cycle. `context` is 0.
  */
-#define BAC_FDIR_SS_EPS_RAIL      0x10
-#define BAC_FDIR_ERR_RAIL_LOST    0x0001
-#define BAC_FDIR_SS_EPS_CAN       0x11
-#define BAC_FDIR_ERR_CAN_DEGRADED 0x0001
-#define BAC_FDIR_ERR_CAN_BUS_OFF  0x0002
+#define BAC_FDIR_SS_EPS_RAIL          0x10
+#define BAC_FDIR_ERR_RAIL_LOST        0x0001
+#define BAC_FDIR_SS_EPS_CAN           0x11
+#define BAC_FDIR_ERR_CAN_DEGRADED     0x0001
+#define BAC_FDIR_ERR_CAN_BUS_OFF      0x0002
+#define BAC_FDIR_ERR_CAN2_UNAVAILABLE 0x0003
 
 static const struct device *const canbus_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_canbus));
 
@@ -443,8 +447,24 @@ void bac_eps_node_run(void)
 
 	/* CAN1 is enabled by hardware pull-down on STB and SHDN. Only CAN2
 	 * needs an active drive to leave standby. */
-	if (enable_can2() != 0) {
-		LOG_WRN("CAN2 not available; continuing with CAN1 only");
+	/*
+	 * Failover needs two independent things to work: the CAN2 transceiver
+	 * has to leave standby, and bac_csp_init (which ran before this
+	 * function) has to have opened the second CSP interface. Either one
+	 * failing leaves the node on the primary bus with no fallback for the
+	 * rest of the power cycle, so report the consequence once, naming which
+	 * half failed, rather than one warning per layer. The only evidence
+	 * used to be a line in the boot log, which nobody reads after the fact.
+	 */
+	const bool can2_phy_ok = (enable_can2() == 0);
+	const bool can2_csp_ok = bac_csp_redundant_ready();
+
+	if (!can2_phy_ok || !can2_csp_ok) {
+		LOG_ERR("redundant CAN unavailable (transceiver %s, CSP interface %s); "
+			"failover is disabled",
+			can2_phy_ok ? "ok" : "failed", can2_csp_ok ? "ok" : "failed");
+		bac_fdir_send(BAC_FDIR_ERROR, BAC_FDIR_SS_EPS_CAN, BAC_FDIR_ERR_CAN2_UNAVAILABLE,
+			      0U);
 	}
 
 	/* Bring the regulator rails up under firmware control before the

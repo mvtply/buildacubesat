@@ -3,6 +3,7 @@
 #ifndef BAC_CSP_SETUP_H
 #define BAC_CSP_SETUP_H
 
+#include <stdbool.h>
 #include <stdint.h>
 
 /**
@@ -20,6 +21,14 @@ int bac_csp_init(void);
  * if the redundant interface failed to open. Needs on-bus (T6) validation.
  */
 void bac_csp_failover(void);
+
+/**
+ * Report whether the redundant CAN interface came up during
+ * `bac_csp_init`. False on boards without a redundant bus, and false if
+ * the interface failed to open. Callers use this to surface a lost
+ * failover path as an anomaly instead of letting it pass as a boot warning.
+ */
+bool bac_csp_redundant_ready(void);
 
 /**
  * Read the active CAN interface CSP counters: successfully sent and received

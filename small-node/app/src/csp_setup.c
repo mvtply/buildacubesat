@@ -38,6 +38,11 @@ static csp_iface_t *g_can_iface;
 static const struct device *const can2_dev = DEVICE_DT_GET(DT_ALIAS(can_redundant));
 static csp_iface_t *g_can2_iface;
 static atomic_t can_failed_over;
+/* One-shot guard for the "asked to fail over with nothing to fail over to"
+ * log. The health monitor can reach that path on every state change while the
+ * primary bus stays down, and the condition never changes within a power
+ * cycle, so it is worth exactly one line. */
+static atomic_t no_redundant_logged;
 #endif
 
 static void csp_router_task(void *p1, void *p2, void *p3)
@@ -94,10 +99,10 @@ int bac_csp_init(void)
 			g_can2_iface = iface2;
 			LOG_INF("Redundant CAN interface ready (standby)");
 		} else {
-			LOG_WRN("Redundant CAN open failed: %d (failover disabled)", ret);
+			LOG_ERR("Redundant CAN open failed: %d (failover disabled)", ret);
 		}
 	} else {
-		LOG_WRN("Redundant CAN device not ready (failover disabled)");
+		LOG_ERR("Redundant CAN device not ready (failover disabled)");
 	}
 #endif
 
@@ -141,11 +146,22 @@ int bac_csp_init(void)
 void bac_csp_failover(void)
 {
 #if defined(BAC_HAVE_REDUNDANT_CAN)
+	/* Reported separately from the already-failed-over case: arriving here
+	 * with no redundant interface means the primary bus died and there is
+	 * nothing to fall back to, which is worth a log line at the moment it
+	 * matters rather than silence. */
+	if (g_can2_iface == NULL) {
+		if (atomic_cas(&no_redundant_logged, 0, 1)) {
+			LOG_ERR("CAN failover requested but the redundant interface never opened");
+		}
+		return;
+	}
+
 	/* Test-and-set so the route flip happens exactly once even if called
 	 * concurrently. Failover is one-way: after this the health monitor still
 	 * watches the primary controller only (no fail-back, no CAN2 monitoring),
 	 * which is a known limitation pending T6 on-bus validation. */
-	if (g_can2_iface == NULL || !atomic_cas(&can_failed_over, 0, 1)) {
+	if (!atomic_cas(&can_failed_over, 0, 1)) {
 		return;
 	}
 	LOG_ERR("CAN failover: switching the default route to the redundant bus");
@@ -153,6 +169,15 @@ void bac_csp_failover(void)
 		g_can_iface->is_default = 0;
 	}
 	g_can2_iface->is_default = 1;
+#endif
+}
+
+bool bac_csp_redundant_ready(void)
+{
+#if defined(BAC_HAVE_REDUNDANT_CAN)
+	return g_can2_iface != NULL;
+#else
+	return false;
 #endif
 }
 
