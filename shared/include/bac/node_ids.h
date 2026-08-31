@@ -16,7 +16,7 @@
 #define BAC_NODE_SBC    1   /**< CM5 Single Board Computer (F Prime)           */
 #define BAC_NODE_MCU1   2   /**< STM32F405 MCU-1 carrier board                */
 #define BAC_NODE_MCU2   3   /**< STM32F405 MCU-2 carrier board                */
-#define BAC_NODE_EPS    4   /**< EPS MCU — PLANNED (no CAN hw on v1r1 board)  */
+#define BAC_NODE_EPS    4   /**< EPS MCU on the EPS Main Board v2r3           */
 #define BAC_NODE_GND    16  /**< Ground station (via radio link)              */
 
 #endif /* BAC_NODE_IDS_H */

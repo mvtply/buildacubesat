@@ -131,6 +131,7 @@ This repository should not be considered flight-ready.
 | [BAC-FSW-TP-001](small-node/docs/BAC-FSW-TP-001.md) | CSP over CAN PoC Test Procedure |
 | [BAC-FSW-QA-001](small-node/docs/BAC-FSW-QA-001.md) | Code Quality and Static Analysis Guide |
 | [BAC-FSW-TR-001](small-node/docs/BAC-FSW-TR-001.md) | CSP over CAN PoC Test Report (T1-T5) |
+| [BAC-FSW-SUM-001](small-node/docs/BAC-FSW-SUM-001.md) | EPS Build, Flash and Bring-up Guide |
 | [BAC-SBC-SDD-001](large-node/docs/BAC-SBC-SDD-001.md) | SBC Software Design Description |
 | [BAC-SBC-TN-001](large-node/docs/BAC-SBC-TN-001.md) | SBC Software Platform Trade Study |
 | [BAC-SBC-SUM-001](large-node/docs/BAC-SBC-SUM-001.md) | SBC Build, Flash and Bring-up Guide |

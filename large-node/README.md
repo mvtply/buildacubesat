@@ -50,7 +50,7 @@ graph TD
     end
 
     subgraph GROUND["GROUND INTERFACE"]
-        FRAMER["FrameAccumulator /<br>FprimeDeframer"]
+        FRAMER["FrameAccumulator /<br>TcDeframer /<br>SpacePacketDeframer"]
         GDS["fprime-gds"]
     end
 
@@ -175,11 +175,12 @@ fprime-util generate
 fprime-util build
 
 # Run with F Prime Ground Data System
-fprime-gds --framing-selection fprime
+fprime-gds
 ```
 
-The `--framing-selection fprime` flag is required because the deployment uses
-the ComFprime subtopology for framing/deframing.
+No `--framing-selection` flag is needed. The deployment imports the
+`ComCcsds` subtopology, which frames CCSDS space packets inside TM and TC
+transfer frames, and that is the fprime-gds default.
 
 ## Build and run on the CM5
 
@@ -215,7 +216,7 @@ cross-compile (step 1) must run before the image build (step 2).
 | Subtopology | Components |
 |-------------|------------|
 | CdhCore | CommandDispatcher, CmdSequencer, EventManager, TlmSend, Health, ChronoTime, RateGroupDriver, RateGroups |
-| ComFprime | FrameAccumulator, FprimeDeframer, FprimeRouter |
+| ComCcsds | FrameAccumulator, TcDeframer, SpacePacketDeframer, FprimeRouter, SpacePacketFramer, TmFramer, ApidManager, ComQueue, ComAggregator, BufferManager, ComStub |
 | FileHandling | FileDownlink, FileUplink, FileManager |
 
 ## Development Sequence

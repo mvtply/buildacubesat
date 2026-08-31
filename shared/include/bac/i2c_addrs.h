@@ -3,7 +3,7 @@
  * @file i2c_addrs.h
  * @brief I2C device addresses for the CM5 carrier board.
  *
- * LOCAL ONLY — bacBus v4r1 uses CAN exclusively for inter-node
+ * LOCAL ONLY — bacBus v4r2 uses CAN exclusively for inter-node
  * communication.  I2C is used only for on-board sensors on the CM5
  * carrier board (INA260 current monitors and BNO086 IMU).
  *

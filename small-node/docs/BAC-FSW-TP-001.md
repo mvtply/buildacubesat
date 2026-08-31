@@ -40,7 +40,7 @@ The PoC covers six tests of increasing complexity:
 | T3 | Heartbeat 2 Hz / 10 min | Application service (CSP port 8) |
 | T4 | Fragmented HK (64-byte) | CSP fragmentation (CFP) |
 | T5 | Bus Error Recovery | CAN error management |
-| T6 | CAN Pair Failover | Deferred — requires bacBus v4r1 hardware |
+| T6 | CAN Pair Failover | Deferred — procedure not yet written; the dual-CAN hardware now exists |
 
 ### 1.3 Reference Documents
 
@@ -311,9 +311,9 @@ The PoC application (`app/`) uses a Kconfig choice to select exactly one test mo
 
 ### 6.6 T6 — CAN Pair Failover (Deferred)
 
-**Status:** Deferred — requires bacBus v4r1 hardware with dual ATA6571 transceivers per node (CAN1 + CAN2 on STM32F405).
+**Status:** Deferred — the procedure is not written yet. The hardware dependency is met: the EPS Main Board v2r3 carries two TCAN334G transceivers on CAN1 (PB8/PB9) and CAN2 (PB12/PB13) of the STM32F405, and the firmware opens both CSP interfaces.
 
-The test stub logs a warning and exits. Implementation will follow when MCU carrier boards with dual CAN are available.
+The test stub logs a warning and exits. Implementation will follow when the procedure is written; the EPS Main Board v2r3 already provides the two transceivers it needs.
 
 ---
 

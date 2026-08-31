@@ -1,8 +1,8 @@
 # Build a CubeSat — Flight Software Architecture
 
 **Document ID:** BAC-FSW-SDD-001
-**Version:** 0.4.0 (Draft)
-**Date:** 2026-06-24
+**Version:** 0.4.1 (Draft)
+**Date:** 2026-08-28
 **Status:** Draft — Community Review
 **License:** CC BY-SA 4.0
 
@@ -62,7 +62,7 @@ Items outside this scope are listed in Section 1.6.
 | AD-5 | BAC Hardware Design — bac-hardware | BAC Project |
 | AD-6 | BAC Structure Design — bac-structure | BAC Project |
 | AD-7 | BAC Documentation — bac-docs | BAC Project |
-| AD-8 | bacBus Pinout v4r1 (released 2026-03-11) | BAC Project |
+| AD-8 | bacBus Pinout v4r2 (released 2026-04-21) | BAC Project |
 | AD-9 | BAC-FSW-TN-001 — Communication Protocol Trade Study | BAC Project |
 
 ### 1.4 Definitions and Acronyms
@@ -156,9 +156,9 @@ graph TD
         SBC["SBC / CM5 / Linux / MCP251863 SPI"]
         MCU1["MCU-1 / STM32F405 / Zephyr / bxCAN + ATA6571"]
         MCU2["MCU-2 / STM32F405 / Zephyr / bxCAN + ATA6571"]
-        EPS["EPS / STM32 / Zephyr / bxCAN + ATA6571"]
-        CAN["CAN Bus - bacBus M.2 Key-M - Pinout v4r1"]
-        I2C["I2C Bus - local sensors only (removed from bacBus v4r1)"]
+        EPS["EPS / STM32F405 / Zephyr / bxCAN + 2x TCAN334G"]
+        CAN["CAN Bus - bacBus M.2 Key-M - Pinout v4r2"]
+        I2C["I2C Bus - local sensors only (removed from bacBus in v4)"]
 
         SBC --- CAN
         MCU1 --- CAN
@@ -187,18 +187,18 @@ graph TD
 | MCU-2 | STM32F405RGT6 (MicroMod) | MCU-2 Carrier (redesign pending) | bxCAN (native) + ATA6571 transceiver | Zephyr RTOS | Archived — redesign in progress |
 | EPS | STM32F405RGT7 | EPS Main Board v2r3 | bxCAN (native) + 2× TCAN334G transceivers (CAN_1 + CAN_2) | Zephyr RTOS | In development — sample boards being tested |
 
-> **Note:** MCU-1 and MCU-2 are separate carrier boards, each hosting a single SparkFun MicroMod processor slot. The MCU Carrier Board v1r1 (which hosted two slots on a single PCB) has been archived and is under redesign as separate boards. The EPS Main Board v2r3 (released 2026-05-20) integrates an STM32F405RGT7 controller, USB-C PD, a charger module, a buck regulator module, external watchdog (TPS3813K33), and on-board sensors (TMP1075 on I2C1; INA219 ×3 on I2C2 for charger/3V3/5V; ADS1113 ADC on I2C1 for battery voltage). The firmware target is `eps_stm32f405` and the application overlay is `eps_node.conf`. Sample boards are being characterised; flight qualification is not yet in scope. The previous EPS Main Board v1r1 was a passive power distribution board with no microcontroller and is superseded by v2r3.
+> **Note:** MCU-1 and MCU-2 are separate carrier boards, each hosting a single SparkFun MicroMod processor slot. The MCU Carrier Board v1r1 (which hosted two slots on a single PCB) has been archived and is under redesign as separate boards. The EPS Main Board v2r3 (released 2026-05-20) integrates an STM32F405RGT7 controller, USB-C PD, a charger module, a buck regulator module, external watchdog (TPS3813K33), and on-board sensors (TMP1075 on I2C1; INA219 ×3 on I2C2 for charger/3V3/5V; ADS1115 ADC on I2C1 for battery voltage). The firmware target is `eps_stm32f405` and the application overlay is `eps_node.conf`. Sample boards are being characterised; flight qualification is not yet in scope. On the v2r3.1 sample boards the manual ADS1113 to ADS1115 rework (bac-hardware #41) is not reliable on every sample board: on some the part does not respond on the bus, so battery voltage over the ADC should be treated as unavailable there; v2r4 specifies the ADS1115 directly. The previous EPS Main Board v1r1 was a passive power distribution board with no microcontroller and is superseded by v2r3.
 
 ### 2.3 Interconnect Topology
 
-All inter-node communication uses the bacBus system — a custom interconnect standard based on the M.2 Key-M mechanical form factor with a project-specific pinout (v4r1, released 2026-03-11).
+All inter-node communication uses the bacBus system — a custom interconnect standard based on the M.2 Key-M mechanical form factor with a project-specific pinout (v4r2, released 2026-04-21).
 
-**bacBus v4r1 Signal Allocation (flight software relevant):**
+**bacBus v4r2 Signal Allocation (flight software relevant):**
 
 | Signal | Pins | Description |
 |--------|------|-------------|
-| CAN_1_H / CAN_1_L | 1, 2 | Primary CAN bus (500 kbps, inter-node communication) |
-| CAN_2_H / CAN_2_L | 5, 6 | Redundant CAN bus (automatic failover) |
+| CAN_1_L / CAN_1_H | 1, 2 | Primary CAN bus (500 kbps, inter-node communication) |
+| CAN_2_L / CAN_2_H | 5, 6 | Redundant CAN bus (automatic failover) |
 | EPS_OK | 9 | EPS status — high when main rails stable |
 | SYNC_PULSE | 10 | System-wide timing reference (OBC output, 0.1–1 Hz) |
 | SAFE_MODE | 11 | Safe mode control (OBC output) |
@@ -215,7 +215,12 @@ All inter-node communication uses the bacBus system — a custom interconnect st
 | 5V_MAIN | 64–67 | Regulated 5V (2A per bus, enabled after EPS boot) |
 | GPIO 1–16 | 16–23, 50–57 | User-defined GPIO (per bus) |
 
-> **Key change in v4r1:** I2C and SPI have been **removed** from the bacBus interconnect. All inter-node communication uses CAN exclusively. I2C on each node is local only (on-board sensors). The Dev Kit uses bacBus A only; failover occurs between CAN_1 and CAN_2 on the same bacBus. bacBus B is present on the EPS as a pass-through but is not actively used in the Dev Kit.
+> **Pin order changed in v4r2.** The low line comes first: pin 1 is CAN_1_L
+> and pin 2 is CAN_1_H, pin 5 is CAN_2_L and pin 6 is CAN_2_H. A harness or
+> breakout built against the v4r1 order has H and L swapped, which presents as
+> a transmitter whose error counter climbs while the analyser sees no traffic.
+
+> **Key change in v4:** I2C and SPI have been **removed** from the bacBus interconnect. All inter-node communication uses CAN exclusively. I2C on each node is local only (on-board sensors). The Dev Kit uses bacBus A only; failover occurs between CAN_1 and CAN_2 on the same bacBus. bacBus B is present on the EPS as a pass-through but is not actively used in the Dev Kit.
 
 **Physical Topology:**
 
@@ -474,7 +479,7 @@ graph TD
 
 | Interface | Controller | Connected To |
 |-----------|-----------|--------------|
-| CAN | bxCAN (STM32 native) + ATA6571 transceiver | bacBus (all nodes) |
+| CAN | bxCAN (STM32F405 native) + 2x TCAN334G transceivers | bacBus (CAN_1 + CAN_2) |
 | ADC | STM32 native | Battery voltage, solar panel voltage |
 | I2C | STM32 native | INA260 current sensors, temperature sensors |
 | GPIO | STM32 native | Power switches, deployment switches, RBF |
@@ -633,14 +638,14 @@ stateDiagram-v2
 | Bus Standard | CAN 2.0B (29-bit extended ID) — CSP CFP v2 |
 | CAN Interface (CM5) | MCP251863T-H/SS (SPI CAN FD controller with integrated transceiver) |
 | CAN Interface (MCU-1, MCU-2) | bxCAN (STM32F405 native) + ATA6571 transceiver |
-| CAN Interface (EPS) | bxCAN (STM32 native) + ATA6571 transceiver |
+| CAN Interface (EPS) | bxCAN (STM32F405 native) + 2x TCAN334G transceivers (CAN_1 + CAN_2) |
 | Bit Rate | 500 kbps nominal (to be validated on hardware) |
 | Termination | 120 ohm at each end of the stacked bus |
 | Topology | Linear bus via bacBus M.2 interconnects |
 | Redundancy | CAN_1 + CAN_2 per bacBus (failover within same bacBus); bacBus B pass-through on EPS (Dev Kit: bacBus A only) |
 | Max Bus Length | ~450 mm (4U stack maximum) |
 
-> **Note:** The MCP251863 (SPI CAN FD controller with integrated transceiver) is used only on the CM5, which has no native CAN peripheral. MCU-1, MCU-2, and EPS use the STM32 native bxCAN controller with an ATA6571 CAN transceiver. The hybrid protocol (AD-9) uses CSP over CAN 2.0B with 29-bit extended IDs (CFP v2).
+> **Note:** The MCP251863 (SPI CAN FD controller with integrated transceiver) is used only on the CM5, which has no native CAN peripheral. MCU-1 and MCU-2 use the STM32 native bxCAN controller with an ATA6571 CAN transceiver; the EPS uses the same controller with two TCAN334G transceivers, one per bacBus CAN bus. The hybrid protocol (AD-9) uses CSP over CAN 2.0B with 29-bit extended IDs (CFP v2).
 
 ### 5.2 Protocol Requirements
 
@@ -984,7 +989,7 @@ sequenceDiagram
     Note over EPS: Battery connected - 3V3_AUX LDO powers EPS MCU
     EPS->>EPS: Init from 3V3_AUX (always-on LDO rail)
     EPS->>EPS: Init watchdog, ADC, power monitoring
-    EPS->>EPS: Initialize bxCAN + ATA6571
+    EPS->>EPS: Initialize bxCAN + 2x TCAN334G
     EPS->>EPS: Begin bootstrap heartbeat transmission
     EPS->>EPS: Enable 5V_MAIN + 3V3_MAIN rails (TPSM5D1806)
     Note over MCU1,SBC: MAIN rails now active - other nodes can boot
@@ -1450,7 +1455,7 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 5. BAC Project, "bac-hardware" — https://codeberg.org/buildacubesat-project/bac-hardware
 6. BAC Project, "bac-structure" — https://codeberg.org/buildacubesat-project/bac-structure
 7. BAC Project, "bac-docs" — https://codeberg.org/buildacubesat-project/bac-docs
-8. BAC Project, "bacBus Pinout v4r1" — bac-hardware/bacbus/
+8. BAC Project, "bacBus Pinout v4r2" — bac-hardware/bacbus/
 9. Zephyr Project — https://zephyrproject.org/
 10. cubesat-resources.space, "Flight Software" — https://cubesat-resources.space/development/flight-software/
 11. IETF, "RFC 8949 — Concise Binary Object Representation (CBOR)" — https://www.rfc-editor.org/rfc/rfc8949
@@ -1466,6 +1471,7 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | 0.2.0 | 2026-02-26 | G. Ito | Issue #6 response — assumptions, [PLANNED] tags, CBOR encoding, time fallback chain, responsibility matrix, roadmap, risks, acceptance criteria |
 | 0.3.0 | 2026-02-27 | G. Ito | PR #7 review corrections — CM5 as Dev Kit v1 SBC (B1), 3V3_AUX power rail (B2), CAN hardware split bxCAN/MCP251863 (B3), bacBus v4r1 CAN_1/CAN_2 (B4), separate MCU carrier boards (B5) |
 | 0.4.0 | 2026-06-24 | G. Ito | Design-to-implemented update. Active EPS controller now real (rail control, charger, NOMINAL/SAFE FSM, autonomous FDIR, dual-CAN failover, RTC and time, power alerts, telecommands, parameter read; boots on EPS v2r3). SBC F Prime framework documented (CspBridge with per-node NodeHk telemetry, C&DH/CCSDS backbone, HkCollector, CamCapture scaffold). Added the CSP application port allocation (including port 14 FUNC), the 64-byte HK packet layout, and the EPS telecommand set. New open questions in Appendix E. |
+| 0.4.1 | 2026-08-28 | G. Ito | Corrections against the current hardware: bacBus updated to v4r2 (AD-8, § signal allocation, references) with the CAN H and L pin order corrected, the EPS ADC named as the ADS1115, and the v2r3.1 sample-board caveat recorded (the manual ADS1115 rework does not bind consistently). |
 
 ---
 

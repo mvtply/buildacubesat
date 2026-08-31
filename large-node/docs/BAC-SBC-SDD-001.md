@@ -1,8 +1,8 @@
 # BAC-SBC-SDD-001 — SBC Software Design Description
 
 **Document ID:** BAC-SBC-SDD-001
-**Version:** 0.7.0 (Draft)
-**Date:** 2026-06-09
+**Version:** 0.9.1 (Draft)
+**Date:** 2026-08-28
 **Status:** Draft — aarch64 Yocto image, networking, GDS and RAUC A/B OTA validated on CM5 hardware
 **License:** CC BY-SA 4.0
 
@@ -62,18 +62,25 @@ the carrier board schematic (bac-hardware).
 > kernel driver needed). The MCP251863 CAN controller is unchanged (IRQ GPIO25,
 > SPI0; CS TBD). See bac-hardware #44 (current sensing) and #46 (CAN hardening).
 
-### 2.2 bacBus v4r1 Interconnect
+### 2.2 bacBus v4r2 Interconnect
 
 The bacBus is a custom M.2 Key-M interconnect standard used for all
-board-to-board communication in the BAC CubeSat stack. Version 4r1 (released
-2026-03-11) introduces the following architecture:
+board-to-board communication in the BAC CubeSat stack. The current revision is
+v4r2 (released 2026-04-21), which keeps the v4r1 architecture below and swaps
+the CAN H and L pin assignment for PCB layout reasons:
 
 **Inter-node communication — CAN only:**
 
 | Signal | Pins | Type | Description |
 |--------|------|------|-------------|
-| CAN_1_H / CAN_1_L | 1, 2 | Differential | Primary CAN bus (500 kbps) |
-| CAN_2_H / CAN_2_L | 5, 6 | Differential | Redundant CAN bus (automatic failover) |
+| CAN_1_L / CAN_1_H | 1, 2 | Differential | Primary CAN bus (500 kbps) |
+| CAN_2_L / CAN_2_H | 5, 6 | Differential | Redundant CAN bus (automatic failover) |
+
+> **Pin order changed in v4r2.** The low line comes first: pin 1 is CAN_1_L
+> and pin 2 is CAN_1_H, pin 5 is CAN_2_L and pin 6 is CAN_2_H. A harness or
+> breakout built against the v4r1 order has H and L swapped, which presents as
+> a transmitter that never receives an acknowledgement while the analyser sees
+> no traffic at all.
 
 > **Important:** bacBus v4r1 removed I2C and SPI from the interconnect.
 > All inter-node communication uses CAN exclusively. I2C on the CM5 is
@@ -120,7 +127,7 @@ board-to-board communication in the BAC CubeSat stack. Version 4r1 (released
 │  HkCollector, CamCapture)  [bac-fprime]     │
 ├─────────────────────────────────────────────┤
 │  F Prime v4 Subtopologies                   │
-│  (CdhCore, ComFprime, FileHandling)         │
+│  (CdhCore, ComCcsds, FileHandling)          │
 ├─────────────────────────────────────────────┤
 │  F Prime OS Layer (POSIX)                   │
 ├─────────────────────────────────────────────┤
@@ -188,7 +195,7 @@ components. The BacSbc deployment imports three subtopologies:
 | Subtopology | Components Provided | Purpose |
 |-------------|-------------------|---------|
 | Svc.CdhCore | CommandDispatcher, CmdSequencer, EventManager, TlmSend, Health, ChronoTime, RateGroupDriver, RateGroups | Core C&DH services |
-| Svc.ComFprime | FrameAccumulator, FprimeDeframer, FprimeRouter | Ground comm framing/deframing |
+| Svc.ComCcsds | FrameAccumulator, TcDeframer, SpacePacketDeframer, FprimeRouter, SpacePacketFramer, TmFramer, ApidManager, ComQueue, ComAggregator, BufferManager, ComStub | CCSDS framing/deframing and routing for the ground link |
 | Svc.FileHandling | FileDownlink, FileUplink, FileManager | On-board file operations |
 
 Pattern specifiers auto-wire command, event, telemetry, time, and health
@@ -199,7 +206,7 @@ connections for all components (both subtopology-provided and custom).
 | Base ID | Component | Type |
 |---------|-----------|------|
 | (subtopology-managed) | CdhCore instances | Framework |
-| (subtopology-managed) | ComFprime instances | Framework |
+| (subtopology-managed) | ComCcsds instances | Framework |
 | (subtopology-managed) | FileHandling instances | Framework |
 | 0x10100000 | CspBridge | BAC custom |
 | 0x10101000 | HkCollector | BAC custom |
@@ -231,7 +238,7 @@ Rate group schedule:
 ## 7. Data Flow
 
 ```
-                           bacBus v4r1 (CAN_1 primary, CAN_2 failover)
+                           bacBus v4r2 (CAN_1 primary, CAN_2 failover)
                                           │
 MCU-1 ──CAN_1──┐                         │
 MCU-2 ──CAN_1──┤── bacBus ──→ MCP251863 ──SPI──→ SocketCAN (can0) ──→ libcsp ──→ CspBridge
@@ -240,7 +247,7 @@ EPS   ──CAN_1──┘  (CAN_2 TBD)                                         
                                                                                      │
                                                    ┌──────────────┬──────────────┬───┘
                                                    ▼              ▼              ▼
-                                              HkCollector    CamCapture    ComFprime ──→ fprime-gds
+                                              HkCollector    CamCapture    ComCcsds ──→ fprime-gds
 ```
 
 > **Note:** The CM5 carrier board v1r1 only supports CAN_1 via a single
@@ -260,14 +267,21 @@ All CSP protocol definitions are in `shared/include/bac/`:
 ## 9. Ground Interface
 
 F Prime provides an integrated ground data system (fprime-gds) that
-connects to the deployment via the ComFprime subtopology components.
+connects to the deployment via the ComCcsds subtopology components.
 
-- **Uplink**: fprime-gds → FprimeDeframer → FprimeRouter → CommandDispatcher → target component
-- **Downlink**: TlmSend/EventManager → FrameAccumulator → fprime-gds
+- **Uplink**: fprime-gds → FrameAccumulator → TcDeframer → SpacePacketDeframer → FprimeRouter → CommandDispatcher → target component
+- **Downlink**: TlmSend/EventManager → ComQueue → SpacePacketFramer → TmFramer → ComStub → fprime-gds
 - **File transfer**: FileUplink/FileDownlink ↔ fprime-gds file browser
 
-The deployment uses `fprime` framing (not the default `space-packet-space-data-link`).
-Launch GDS with: `fprime-gds --framing-selection fprime`
+The topology imports `ComCcsds.Subtopology`, which frames CCSDS space packets
+inside TM and TC transfer frames (`Svc.Ccsds.SpacePacketFramer` and
+`Svc.Ccsds.TmFramer` on downlink, `Svc.Ccsds.TcDeframer` and
+`Svc.Ccsds.SpacePacketDeframer` on uplink). That is the fprime-gds default
+framing, so the ground station is launched with no `--framing-selection` flag:
+
+```
+fprime-gds
+```
 
 ## 10. Platform, Boot and OTA (meta-bac)
 
@@ -348,14 +362,14 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 ## 11. Open Items
 
 - [ ] IMU driver: the machine autoloads the wrong `bno055` (Bosch) module for the BNO086, so the IMU is non-functional. Resolution: **keep the BNO086**, drop the `bno055` autoload, and read the part via an F´ component using CEVA's open-source SH-2 driver (no kernel driver). v2r1 moves it to SPI or UART to avoid I2C clock stretching (tracked in #86)
-- [ ] `can0` does not enumerate on the CM5 yet: the `mcp251xfd` overlay is deployed to /boot but the controller does not probe, so CAN end-to-end is blocked (#71)
+- [x] `can0` enumeration (#71) — root cause was a missing kernel driver, not the overlay: on the CM5 the 40-pin SPI0 lives on the RP1 southbridge and is a DesignWare controller (`snps,dw-apb-ssi`), so without `CONFIG_SPI_DW_MMIO` no `spi_master` registered and the `mcp251xfd@0` node was never instantiated. Fixed in `recipes-kernel/linux/files/bac-can.cfg`. `can0` still only appears on a carrier that actually fits the MCP251863
 - [ ] Image format and compression strategy for CamCapture
 - [ ] FDIR behavior when CspBridge loses CAN connectivity (NODE_LOST event exists, autonomous safing TBD)
 - [ ] Watchdog timer configuration for F Prime process
 - [ ] fprime-gds transport selection (TCP vs serial for ground link)
 - [ ] Sensor addresses: v2r1 moves current sensing to INA228 (2 of its 16 addresses, TBD pending the v2 I2C bus map) and the BNO086 IMU off I2C to SPI/UART; refresh `i2c_addrs.h` and freeze the INA228 calibration constants once the bus map is assigned (bac-hardware #44)
 - [ ] CspBridge → HkCollector data forwarding (typed F Prime port for MCU HK packets)
-- [x] Validate v4 subtopology names and accessor syntax (Svc.CdhCore, Svc.ComFprime, etc.) — validated by the native and aarch64 builds
+- [x] Validate v4 subtopology names and accessor syntax (CdhCore, ComCcsds, DataProducts, FileHandling) — validated by the native and aarch64 builds
 - [x] Validate autocoded function API (configureTopology, setBaseIds, etc.) — validated by the builds
 - [ ] CAN_2 failover — not available (v1r1 has single MCP251863)
 - [ ] bacBus control signals (EPS_OK, SYNC_PULSE, SAFE_MODE, HDRM_EN, RF_EN, PAYLOAD_EN) — not routed to CM5 GPIO on v1r1
@@ -376,3 +390,4 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.7.0 | 2026-06-09 | Gui (community) | Added §10 Platform, Boot and OTA (meta-bac image, firmware/tryboot boot without U-Boot, RAUC A/B OTA + rollback); updated software-stack diagram; refreshed status and open items (BNO086 driver, can0 probe). Refs #76, #77, #78, #79, #84 |
 | 0.8.0 | 2026-06-12 | Gui (community) | Folded in the v2r1 carrier peripheral decisions: IMU BNO086 → BNO055 over UART (drops the SH-2 driver gap and the I2C clock-stretching risk), current sensing INA260 → INA228 + 20 mΩ shunt, MCP251863 CAN unchanged (v2 hardening). Updated §2.1, §4.2, §10.1 and §11. Refs bac-hardware #44, #45, #46 |
 | 0.9.0 | 2026-06-13 | Gui (community) | Reversed the IMU portion of 0.8.0: **keep the BNO086** instead of switching to the BNO055. Rationale: active part (BNO055 is NRND), stronger CEVA SH-2 fusion, and mag-independent rotation modes for magnetorquer-based detumble. Read via an F´ component using CEVA's open-source SH-2 driver (no kernel driver), moved to SPI/UART to avoid I2C clock stretching. INA228 and MCP251863 decisions unchanged. Refs #86, bac-hardware #46 |
+| 0.9.1 | 2026-08-29 | Gui (community) | Corrections against the built topology and the current hardware. The deployment imports `ComCcsds.Subtopology`, not ComFprime, so §3, §5, §7 and §9 name it correctly and the component list is replaced with what ComCcsds actually instantiates: it carries `Svc.Ccsds.TcDeframer` and `Svc.Ccsds.SpacePacketDeframer`, not `Svc.FprimeDeframer`. Consequently the GDS framing instruction is corrected: ComCcsds frames CCSDS space packets inside TM and TC transfer frames, which is the fprime-gds default, so no `--framing-selection` flag applies. The CM5 launcher never passed one. bacBus updated to v4r2 with the CAN H and L pin order corrected in §2.2. The `can0` open item closed with its root cause (missing `CONFIG_SPI_DW_MMIO` for the RP1 DesignWare SPI controller, #71). Header version corrected: it still read 0.7.0 while the revision history had reached 0.9.0. |

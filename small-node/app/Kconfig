@@ -298,6 +298,12 @@ config BAC_SENSOR_ADS1115
 	  unlocks single-ended reads on all four AIN pins. Migration
 	  plan tracked in bac-software#25.
 
+	  Note that the manual rework is not reliable on every v2r3.1
+	  sample board: on some the part does not respond on the bus
+	  even with this symbol enabled. The wrapper degrades to
+	  -ENODEV and housekeeping falls back to the placeholder
+	  battery voltage.
+
 config BAC_ADS1115_BAT_CHANNEL
 	int "ADS1115 AIN channel carrying the battery-voltage divider"
 	depends on BAC_SENSOR_ADS1115

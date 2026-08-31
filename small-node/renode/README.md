@@ -82,7 +82,7 @@ renode renode/scripts/single-node-eps.resc
 ```
 
 The simulation does not model the off-board sensors (TMP1075, INA219 x3,
-ADS1113), so the firmware will report `-ENODEV` and fall back to the
+ADS1115), so the firmware will report `-ENODEV` and fall back to the
 placeholder values from `bac_hk_fill`. CSP and CAN1 init still run; the
 rail-health monitor reads the PGOOD inputs at their Renode default
 level (low), which exercises the PGOOD-loss FDIR path once on first
@@ -192,7 +192,7 @@ lower dynamic power and reduced thermal load on the EPS board).
 | SRAM | 128 KB | F405 has 128 KB |
 | CCM RAM | 64 KB @ 0x10000000 | Not in default stm32f4.repl |
 
-External devices on the EPS board (TMP1075, INA219 x3, ADS1113,
+External devices on the EPS board (TMP1075, INA219 x3, ADS1115,
 TCAN334G x2, TPS3813K33 watchdog, TPS1HB08 load switch) are not
 modelled in the .repl — they are off-chip peripherals reached through
 the STM32 I2C / CAN / GPIO controllers that the upstream stm32f4.repl
