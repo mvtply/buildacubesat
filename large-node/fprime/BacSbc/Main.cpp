@@ -22,7 +22,8 @@
  * @param app: name of application
  */
 void print_usage(const char* app) {
-    (void)printf("Usage: ./%s [options]\n-a\thostname/IP address\n-p\tport_number\n", app);
+    (void)printf("Usage: ./%s [options]\n-a\thostname/IP address\n-p\tport_number\n-c\tCAN interface (default: can0)\n",
+                 app);
 }
 
 /**
@@ -51,11 +52,15 @@ int main(int argc, char* argv[]) {
     I32 option = 0;
     CHAR* hostname = nullptr;
     U16 port_number = 0;
+    // The SocketCAN interface name is assigned by the kernel and by udev, not
+    // by the hardware, so it is deployment configuration rather than a build
+    // constant. Left unset it keeps the TopologyState default.
+    const CHAR* can_interface = nullptr;
 
     Os::init();
 
     // Loop while reading the getopt supplied options
-    while ((option = getopt(argc, argv, "hp:a:")) != -1) {
+    while ((option = getopt(argc, argv, "hp:a:c:")) != -1) {
         switch (option) {
             // Handle the -a argument for address/hostname
             case 'a':
@@ -64,6 +69,10 @@ int main(int argc, char* argv[]) {
             // Handle the -p port number argument
             case 'p':
                 port_number = static_cast<U16>(atoi(optarg));
+                break;
+            // Handle the -c CAN interface argument
+            case 'c':
+                can_interface = optarg;
                 break;
             // Cascade intended: help output
             case 'h':
@@ -79,6 +88,9 @@ int main(int argc, char* argv[]) {
     BacSbc::TopologyState inputs;
     inputs.hostname = hostname;
     inputs.port = port_number;
+    if (can_interface != nullptr) {
+        inputs.canInterface = can_interface;
+    }
 
     // Setup program shutdown via Ctrl-C
     signal(SIGINT, signalHandler);
