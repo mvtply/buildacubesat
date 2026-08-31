@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# BAC CubeSat — EPS Main Board bridged to a host SocketCAN interface
+#
+# Runs the unmodified `eps_stm32f405` firmware image and puts its CAN_1
+# traffic on a Linux vcan interface, so a process on the host side of the
+# bridge sees exactly the frames the board would put on the bacBus.
+#
+# This is the small-node half of the end-to-end protocol validation: the
+# other half is the native F Prime deployment opening the same vcan
+# interface through libcsp's SocketCAN driver. Both link the same libcsp
+# module at the same revision, so what this exercises is the agreement
+# between the two implementations, not between two copies of one.
+#
+# Differs from dual-node-socketcan.resc in that there is one node, it is
+# the EPS rather than a MicroMod, and the console is uart4 to match the
+# EPS devicetree (`zephyr,console` is USB CDC ACM, which Renode does not
+# model, and uart4 is the J803 debug header).
+#
+# Prerequisites:
+#   sudo modprobe vcan
+#   sudo ip link add dev vcan0 type vcan
+#   sudo ip link set up vcan0
+#
+# Or run: ./renode/tools/setup-vcan.sh
+#
+# Usage (from small-node/):
+#   renode renode/scripts/eps-socketcan.resc
+#
+# Headless, which is what the e2e harness uses:
+#   renode --console --disable-xwt --plain renode/scripts/eps-socketcan.resc
+#
+# Variables:
+#   $bin      — path to the EPS zephyr.elf
+#   $platform — path to the platform .repl file
+#   $vcan     — host vcan interface name (default: vcan0)
+#   $uart_port — TCP port for the uart4 console (default: 3460)
+
+using sysbus
+
+include @renode/peripherals/BacStmCan.cs
+
+$bin       ?= @app/build_eps_node/zephyr/zephyr.elf
+$platform  ?= @renode/platforms/eps_stm32f405.repl
+$fixed_can ?= @renode/platforms/bac_stmcan.repl
+$vcan      ?= "vcan0"
+$uart_port ?= 3460
+
+# --- Virtual CAN bus ---
+#
+# A hub is still needed even with a single node: the SocketCAN bridge
+# connects to the hub, not to a controller directly.
+
+emulation CreateCANHub "canHub"
+
+# --- EPS node (CSP address 4) ---
+
+mach create "eps"
+machine LoadPlatformDescription $platform
+sysbus Unregister sysbus.can2
+sysbus Unregister sysbus.can1
+machine LoadPlatformDescription $fixed_can
+sysbus LoadELF $bin
+connector Connect sysbus.can1 canHub
+
+# 72 MHz matches the EPS devicetree clock configuration (HSE 20 MHz, PLL
+# to 72 MHz SYSCLK), which is what sets the bxCAN input clock through the
+# APB1 prescaler.
+cpu PerformanceInMips 72
+
+# Console over TCP so a headless harness can read the boot log and the
+# service messages without a terminal attached.
+emulation CreateServerSocketTerminal $uart_port "epsTerm" true
+connector Connect sysbus.uart4 epsTerm
+
+# --- SocketCAN bridge to the host ---
+
+machine CreateSocketCANBridge "socketcan" $vcan
+connector Connect socketcan canHub
+
+# --- Synchronization ---
+#
+# The same 5 microsecond quantum the T4 fragmented-housekeeping test uses.
+# Renode completes a CAN transmission without modelling wire time, so the
+# tighter scheduling lets the receiving side drain the modelled bxCAN FIFO
+# during the nine-frame burst that carries a 64-byte housekeeping packet.
+
+emulation SetGlobalQuantum "0.000005"
+
+echo "=== BAC CubeSat — EPS bridged to SocketCAN ==="
+echo ""
+echo "  eps:  CSP address 4 — $bin"
+echo "  CAN:  canHub -> host $vcan"
+echo "  uart4: TCP $uart_port"
+echo ""
+echo "Host side:"
+echo "  candump -td $vcan                 — watch the bus"
+echo "  nc localhost $uart_port           — EPS console"
+echo ""
