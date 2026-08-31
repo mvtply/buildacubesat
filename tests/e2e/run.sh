@@ -35,6 +35,12 @@ done
 [ -n "$EPS_ELF" ] || { echo "--eps-elf is required" >&2; exit 2; }
 [ -n "$SBC_BIN" ] || { echo "--sbc-bin is required" >&2; exit 2; }
 [ -f "$EPS_ELF" ] || { echo "no such file: $EPS_ELF" >&2; exit 2; }
+
+# Renode is invoked from small-node/, because the .resc files reference their
+# platform and peripheral files relative to that directory. Resolve the two
+# artifact paths first so a caller can pass them relative to wherever it is.
+EPS_ELF="$(realpath "$EPS_ELF")"
+SBC_BIN="$(realpath "$SBC_BIN")"
 [ -x "$SBC_BIN" ] || { echo "not executable: $SBC_BIN" >&2; exit 2; }
 
 mkdir -p "$OUT_DIR"
@@ -85,7 +91,10 @@ for _ in $(seq 1 60); do
     sleep 1
 done
 if [ ! -s "$CANDUMP_LOG" ]; then
-    echo "no CAN traffic after 60s; see $RENODE_LOG" >&2
+    echo "no CAN traffic after 60s" >&2
+    echo
+    echo "== renode (last 40 lines) =="
+    tail -n 40 "$RENODE_LOG" || true
     exit 1
 fi
 echo "   first frame seen"

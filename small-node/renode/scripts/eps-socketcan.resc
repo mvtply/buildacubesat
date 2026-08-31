@@ -70,8 +70,8 @@ cpu PerformanceInMips 72
 
 # Console over TCP so a headless harness can read the boot log and the
 # service messages without a terminal attached.
-emulation CreateServerSocketTerminal $uart_port "epsTerm"
-connector Connect uart4 epsTerm
+emulation CreateServerSocketTerminal $uart_port "epsTerm" true
+connector Connect sysbus.uart4 epsTerm
 
 # --- SocketCAN bridge to the host ---
 
