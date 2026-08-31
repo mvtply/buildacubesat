@@ -105,8 +105,8 @@ echo "   first frame seen"
 
 echo
 echo "== 4. F Prime deployment =="
-echo "   $SBC_BIN"
-"$SBC_BIN" > "$SBC_LOG" 2>&1 &
+echo "   $SBC_BIN -c $VCAN"
+"$SBC_BIN" -c "$VCAN" > "$SBC_LOG" 2>&1 &
 PIDS+=($!)
 
 echo
