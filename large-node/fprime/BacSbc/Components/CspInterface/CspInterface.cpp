@@ -83,7 +83,7 @@ void CspInterface ::configure(const char* canInterface) {
 #else
     (void)canInterface;
     Fw::Logger::log("CspInterface: libcsp not available - stub mode\n");
-    this->log_ACTIVITY_HI_CONNECTED();
+    this->log_WARNING_HI_TRANSPORT_STUB();
 #endif
 }
 

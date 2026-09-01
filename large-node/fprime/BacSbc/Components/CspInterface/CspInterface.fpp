@@ -55,6 +55,14 @@ module Roci {
             severity activity high \
             format "CspInterface: connected to CAN interface"
 
+        @ The deployment was built without libcsp, so this component is a stub:
+        @ it opens no interface, sends nothing and receives nothing. Reported as
+        @ a warning on purpose. A stub build that announced itself as connected
+        @ would look healthy in telemetry while the bus stayed silent.
+        event TRANSPORT_STUB \
+            severity warning high \
+            format "CspInterface: built without libcsp, transport is a stub"
+
         @ CSP transport error (interface open, connect, alloc, worker start).
         event TRANSPORT_ERROR(
             msg: string size 80

@@ -14,6 +14,14 @@ Name=can0
 BitRate=500000
 FDMode=no
 
+# Recover automatically from bus-off. A CAN controller that reaches bus-off
+# stops transmitting and receiving until something restarts it, and nothing on
+# this image would: the link would stay dead after a transient fault on the
+# harness with no indication beyond the traffic stopping. The kernel restarts
+# the interface after this delay instead, which is the standard treatment for
+# an unattended node.
+RestartSec=100ms
+
 # A CAN interface never reaches the "routable/online" state that
 # systemd-networkd-wait-online waits for, so it must not block boot.
 [Link]
