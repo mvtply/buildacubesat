@@ -1,7 +1,7 @@
 # bacBus Interconnect – 35mm
 
 **Subsystem**: bacBus  
-**Status**: 🧪 Testing 
+**Status**: ✅ Released 
 
 **Latest Release**:  
 - **Version**: v2r2

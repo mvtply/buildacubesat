@@ -1,7 +1,7 @@
 # bacBus Interconnect – 30mm
 
 **Subsystem**: bacBus  
-**Status**: 🧪 Testing 
+**Status**: ✅ Released 
 
 **Latest Release**:  
 - **Version**: v2r2
