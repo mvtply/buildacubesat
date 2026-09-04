@@ -1,16 +1,16 @@
 # Utility Breadboard PCB
 
 **Subsystem**: Utilities
-**Status**: 🧪 Sample boards ordered for testing
+**Status**: ✅ Released
 
 **Design Files**:
-- **Version**: v2r1
+- **Version**: v2r1.1
 - **KiCad**: [`kicad10/`](kicad10/)
 
 **Manufacturing Files**:
-- **Version**: v2r1
+- **Version**: v2r1.1
 - **KiCad**: v10
-- **Date**: 2026-05-07
+- **Date**: 2026-09-04
 - **Release**: [utils-breadboard-v2r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-breadboard-v2r1)
 - **Artifacts**:
     - **Schematics**: No
@@ -64,12 +64,13 @@ Due to the 2-layer stackup, a subset of signals cannot be routed through (see [K
 
 | Version | Date | Summary |
 |---|---|---|
+| v2r1.1 | 2026-09-04 | Implements solder mask changes for bacBus v4r2 (flip CAN H and L) and new docs URL |
 | v2r1 | 2026-05-07 | New PCB edge cuts v3r1 (85 mm × 85 mm); bacBus pinout v4; all routable system signals broken out; GPIO 9 and 10 broken out; VBAT, 3V3 AUX, 3V3 MAIN, 5V MAIN power rails exposed |
 | v1r1 | 2025-05-14 | Initial release for bacBus v3rX |
 
 ## Notes
 
-Sample boards have been ordered for testing. Manufacturing files reflect the as-ordered configuration. This board is not flight-qualified and is intended for development and integration use only.
+This board is not flight-qualified and is intended for development and integration use only.
 
 ## License
 
