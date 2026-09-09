@@ -2614,7 +2614,7 @@
 	)
 	(text "PCIe M.2"
 		(exclude_from_sim no)
-		(at 12.065 13.335 0)
+		(at 12.7 13.97 0)
 		(effects
 			(font
 				(size 5.08 5.08)
@@ -2667,8 +2667,8 @@
 	)
 	(text_box "Bias Resistors"
 		(exclude_from_sim no)
-		(at 193.04 85.725 0)
-		(size 23.495 17.78)
+		(at 193.04 85.09 0)
+		(size 35.56 18.415)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -2706,6 +2706,12 @@
 		(uuid "f7c11859-bb17-46a3-b66c-c08beda0e389")
 	)
 	(junction
+		(at 207.01 99.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "014813e1-05a4-460b-bee6-8457658490ff")
+	)
+	(junction
 		(at 93.98 165.1)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2728,12 +2734,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2f8e131c-dbf4-42e5-9539-7195671f4a83")
-	)
-	(junction
-		(at 201.93 99.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3177e978-ecdc-45d4-a939-c77493305814")
 	)
 	(junction
 		(at 181.61 137.16)
@@ -2802,10 +2802,16 @@
 		(uuid "73df35dd-155e-4578-915e-96588e13794f")
 	)
 	(junction
-		(at 205.74 101.6)
+		(at 212.09 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "76946cd6-66ec-4767-81dc-a6f154794236")
+	)
+	(junction
+		(at 209.55 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "81e9b1cc-955d-4e57-8b0b-b0b2e9298f00")
 	)
 	(junction
 		(at 93.98 177.8)
@@ -2842,12 +2848,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9d4c8fa1-db96-4fb0-9713-15efc4fb2d15")
-	)
-	(junction
-		(at 203.835 91.44)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a3b54e98-c32b-40da-84bd-94b01d245b26")
 	)
 	(junction
 		(at 163.83 41.91)
@@ -3076,7 +3076,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 92.71) (xy 205.74 91.44)
+			(xy 212.09 92.71) (xy 212.09 91.44)
 		)
 		(stroke
 			(width 0)
@@ -3276,17 +3276,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 91.44) (xy 203.835 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "448ad80a-53f2-499d-91b8-af1f9b7f4245")
-	)
-	(wire
-		(pts
-			(xy 205.74 97.79) (xy 205.74 101.6)
+			(xy 212.09 97.79) (xy 212.09 101.6)
 		)
 		(stroke
 			(width 0)
@@ -3306,7 +3296,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 101.6) (xy 205.74 101.6)
+			(xy 205.74 101.6) (xy 212.09 101.6)
 		)
 		(stroke
 			(width 0)
@@ -3366,7 +3356,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 92.71) (xy 201.93 91.44)
+			(xy 207.01 92.71) (xy 207.01 91.44)
 		)
 		(stroke
 			(width 0)
@@ -3546,13 +3536,23 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 91.44) (xy 203.835 91.44)
+			(xy 207.01 91.44) (xy 209.55 91.44)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "9b0f1bb1-1aa5-4d7a-be3e-5e52918d336b")
+	)
+	(wire
+		(pts
+			(xy 209.55 91.44) (xy 212.09 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f0bf367-18a7-4f03-b596-8dd4296da01a")
 	)
 	(wire
 		(pts
@@ -3626,7 +3626,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 99.06) (xy 201.93 99.06)
+			(xy 205.74 99.06) (xy 207.01 99.06)
 		)
 		(stroke
 			(width 0)
@@ -3643,16 +3643,6 @@
 			(type default)
 		)
 		(uuid "b224f61d-f5ce-4444-96b8-ebeb75ae0e54")
-	)
-	(wire
-		(pts
-			(xy 203.835 90.805) (xy 203.835 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b8980c7a-83ed-4e69-857c-3187272a6db0")
 	)
 	(wire
 		(pts
@@ -3676,7 +3666,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 99.06) (xy 201.93 97.79)
+			(xy 207.01 99.06) (xy 207.01 97.79)
 		)
 		(stroke
 			(width 0)
@@ -3786,7 +3776,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 101.6) (xy 208.28 101.6)
+			(xy 212.09 101.6) (xy 214.63 101.6)
 		)
 		(stroke
 			(width 0)
@@ -3806,6 +3796,16 @@
 	)
 	(wire
 		(pts
+			(xy 209.55 90.17) (xy 209.55 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e34f2073-5030-47ba-a8dc-b5b01cc19623")
+	)
+	(wire
+		(pts
 			(xy 93.98 177.8) (xy 95.25 177.8)
 		)
 		(stroke
@@ -3816,7 +3816,7 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 99.06) (xy 201.93 99.06)
+			(xy 214.63 99.06) (xy 207.01 99.06)
 		)
 		(stroke
 			(width 0)
@@ -3924,7 +3924,7 @@
 		)
 		(uuid "463eaf3d-b3b6-4924-80c7-2757e2376777")
 	)
-	(label "TX"
+	(label "UART_TX"
 		(at 181.61 90.17 0)
 		(effects
 			(font
@@ -3934,7 +3934,7 @@
 		)
 		(uuid "4999307c-c58c-4148-9513-59093becebff")
 	)
-	(label "RX"
+	(label "UART_RX"
 		(at 181.61 87.63 0)
 		(effects
 			(font
@@ -3964,8 +3964,8 @@
 		)
 		(uuid "5c35b275-6902-4ff7-80fa-fa602bea953a")
 	)
-	(label "RX"
-		(at 200.66 99.06 180)
+	(label "UART_RX"
+		(at 205.74 99.06 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4004,16 +4004,6 @@
 		)
 		(uuid "ad23dce2-c98d-4337-a13b-edaae5a6ed4d")
 	)
-	(label "VCC"
-		(at 203.835 90.805 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b12a7807-e549-4736-9e59-6bafeaa321e3")
-	)
 	(label "PCIE_C.nRST"
 		(at 128.27 49.53 180)
 		(effects
@@ -4024,8 +4014,8 @@
 		)
 		(uuid "c09bdfe0-0d8f-40db-b9a7-3ab4de6868c2")
 	)
-	(label "TX"
-		(at 200.66 101.6 180)
+	(label "UART_TX"
+		(at 205.74 101.6 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4054,9 +4044,19 @@
 		)
 		(uuid "dd4ad719-deea-4b4b-a250-1d6602926242")
 	)
-	(hierarchical_label "TX"
+	(label "+3V3"
+		(at 209.55 90.17 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e2024a6f-0f0a-4e95-b5a9-ae1cf8cd5dbc")
+	)
+	(hierarchical_label "UART_TX"
 		(shape output)
-		(at 208.28 101.6 0)
+		(at 214.63 101.6 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4076,9 +4076,9 @@
 		)
 		(uuid "26b71625-2749-4c17-9d04-4439389b391a")
 	)
-	(hierarchical_label "RX"
+	(hierarchical_label "UART_RX"
 		(shape input)
-		(at 208.28 99.06 0)
+		(at 214.63 99.06 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4111,7 +4111,7 @@
 	)
 	(symbol
 		(lib_id "bac Library v1:bac R")
-		(at 205.74 95.25 270)
+		(at 212.09 95.25 270)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -4122,7 +4122,7 @@
 		(dnp no)
 		(uuid "0d70be30-4c18-4ba1-a146-de28afb38a78")
 		(property "Reference" "R502"
-			(at 210.058 92.71 90)
+			(at 216.408 92.71 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4132,7 +4132,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 208.28 93.98 90)
+			(at 214.63 93.98 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4141,8 +4141,8 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-10k"
-			(at 200.66 95.504 0)
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0402"
+			(at 207.01 95.504 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4153,7 +4153,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
-			(at 199.644 95.25 0)
+			(at 205.994 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4164,7 +4164,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 201.676 95.25 0)
+			(at 208.026 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4175,7 +4175,7 @@
 			)
 		)
 		(property "Package" "0603"
-			(at 210.82 93.98 90)
+			(at 217.17 93.98 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4186,7 +4186,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 210.82 95.25 90)
+			(at 217.17 95.25 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4196,7 +4196,7 @@
 			)
 		)
 		(property "Tolerance" "1%"
-			(at 198.628 95.25 0)
+			(at 204.978 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4207,7 +4207,7 @@
 			)
 		)
 		(property "C Class" ""
-			(at 197.612 95.25 0)
+			(at 203.962 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4218,7 +4218,7 @@
 			)
 		)
 		(property "R Rated Power" "0.1W"
-			(at 195.58 95.25 0)
+			(at 201.93 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4229,7 +4229,7 @@
 			)
 		)
 		(property "Rating Notes" ""
-			(at 194.564 95.25 0)
+			(at 200.914 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4240,7 +4240,7 @@
 			)
 		)
 		(property "Manufacturer" "Vishay Dale"
-			(at 192.532 95.25 0)
+			(at 198.882 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4251,7 +4251,7 @@
 			)
 		)
 		(property "Manufacturer PN" ""
-			(at 191.516 95.25 0)
+			(at 197.866 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4262,7 +4262,7 @@
 			)
 		)
 		(property "BOM" ""
-			(at 197.358 95.25 0)
+			(at 203.708 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4273,7 +4273,7 @@
 			)
 		)
 		(property "DNP" ""
-			(at 199.644 95.25 0)
+			(at 205.994 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4284,7 +4284,7 @@
 			)
 		)
 		(property "C D Rated Voltage" ""
-			(at 205.74 95.25 90)
+			(at 212.09 95.25 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4295,7 +4295,7 @@
 			)
 		)
 		(property "Notes" "Use 0.2W for flight"
-			(at 205.74 95.25 90)
+			(at 212.09 95.25 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4744,7 +4744,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:C-0603-0.1u"
+		(property "Footprint" "bac KiCad Library Footprints v1:C-0402"
 			(at 219.71 138.938 0)
 			(hide yes)
 			(show_name no)
@@ -5950,7 +5950,7 @@
 	)
 	(symbol
 		(lib_id "bac Library v1:bac R")
-		(at 201.93 95.25 90)
+		(at 207.01 95.25 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5960,7 +5960,7 @@
 		(dnp no)
 		(uuid "f4a6db80-4e6a-4274-9bc0-5defedbe7232")
 		(property "Reference" "R501"
-			(at 197.612 92.456 90)
+			(at 202.692 92.456 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5970,7 +5970,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 199.39 93.98 90)
+			(at 204.47 93.98 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5979,8 +5979,8 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-10k"
-			(at 207.01 95.504 0)
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0402"
+			(at 212.09 95.504 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5991,82 +5991,6 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
-			(at 208.026 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 205.994 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Package" "0603"
-			(at 196.85 93.98 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(justify left)
-			)
-		)
-		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 198.374 95.25 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Tolerance" "1%"
-			(at 209.042 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C Class" ""
-			(at 210.058 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "R Rated Power" "0.1W"
-			(at 212.09 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Rating Notes" ""
 			(at 213.106 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -6077,7 +6001,50 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Vishay Dale"
+		(property "Description" "Resistor"
+			(at 211.074 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0603"
+			(at 201.93 93.98 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+			(at 203.454 95.25 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Tolerance" "1%"
+			(at 214.122 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "C Class" ""
 			(at 215.138 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -6088,8 +6055,41 @@
 				)
 			)
 		)
+		(property "R Rated Power" "0.1W"
+			(at 217.17 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Rating Notes" ""
+			(at 218.186 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Manufacturer" "Vishay Dale"
+			(at 220.218 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
 		(property "Manufacturer PN" ""
-			(at 216.154 95.25 0)
+			(at 221.234 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6100,7 +6100,7 @@
 			)
 		)
 		(property "BOM" ""
-			(at 210.312 95.25 0)
+			(at 215.392 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6111,7 +6111,7 @@
 			)
 		)
 		(property "DNP" ""
-			(at 208.026 95.25 0)
+			(at 213.106 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6122,7 +6122,7 @@
 			)
 		)
 		(property "C D Rated Voltage" ""
-			(at 201.93 95.25 90)
+			(at 207.01 95.25 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6133,7 +6133,7 @@
 			)
 		)
 		(property "Notes" "Use 0.2W for flight"
-			(at 201.93 95.25 90)
+			(at 207.01 95.25 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

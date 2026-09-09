@@ -772,7 +772,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "bac Library v1:CK KMS223GP LFG"
+		(symbol "bac Library Symbols v1:CK KMS223GP LFG"
 			(pin_names
 				(offset 0.254)
 			)
@@ -787,7 +787,7 @@
 				(do_not_autoplace no)
 				(effects
 					(font
-						(size 1.27 1.27)
+						(size 1.524 1.524)
 					)
 				)
 			)
@@ -797,7 +797,7 @@
 				(do_not_autoplace no)
 				(effects
 					(font
-						(size 1.27 1.27)
+						(size 1.524 1.524)
 					)
 				)
 			)
@@ -923,7 +923,7 @@
 					)
 				)
 				(pin passive line
-					(at -7.62 0 0)
+					(at 7.62 0 180)
 					(length 5.08)
 					(hide yes)
 					(name "3"
@@ -963,9 +963,8 @@
 			)
 			(symbol "CK KMS223GP LFG_1_1"
 				(pin passive line
-					(at -7.62 0 0)
+					(at 7.62 0 180)
 					(length 5.08)
-					(hide yes)
 					(name "2"
 						(effects
 							(font
@@ -982,8 +981,9 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 0 180)
+					(at -7.62 0 0)
 					(length 5.08)
+					(hide yes)
 					(name "5"
 						(effects
 							(font
@@ -3175,16 +3175,6 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 115.57) (xy 71.12 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "311bd747-fc8e-44a0-b0ae-97acbb0b43e6")
-	)
-	(wire
-		(pts
 			(xy 27.94 119.38) (xy 27.94 118.11)
 		)
 		(stroke
@@ -3245,7 +3235,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 115.57) (xy 72.39 125.73)
+			(xy 72.39 113.03) (xy 72.39 125.73)
 		)
 		(stroke
 			(width 0)
@@ -3272,16 +3262,6 @@
 			(type default)
 		)
 		(uuid "3cbb774c-8017-40bd-b05e-907797b1d167")
-	)
-	(wire
-		(pts
-			(xy 71.12 115.57) (xy 72.39 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3d2e2c6c-8a5f-4d66-802a-6e39aae2cbf6")
 	)
 	(wire
 		(pts
@@ -3412,16 +3392,6 @@
 			(type default)
 		)
 		(uuid "4e805ccc-9d6e-4194-8402-75f1f25010a4")
-	)
-	(wire
-		(pts
-			(xy 58.42 85.09) (xy 57.15 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4ffc16a2-8702-4b43-960b-2823de110d20")
 	)
 	(wire
 		(pts
@@ -4422,6 +4392,16 @@
 			(type default)
 		)
 		(uuid "bdceb8e1-26d2-4dc5-9cfd-bb2196ea6395")
+	)
+	(wire
+		(pts
+			(xy 72.39 113.03) (xy 71.12 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "be0be431-3b1d-44c2-9a41-ca8d5b41f13c")
 	)
 	(wire
 		(pts
@@ -5512,7 +5492,7 @@
 			)
 		)
 	)
-	(label "M.2_RX"
+	(label "M.2_UART_RX"
 		(at 189.23 137.16 180)
 		(effects
 			(font
@@ -5608,7 +5588,7 @@
 			)
 		)
 	)
-	(label "ETH_C{ETH}"
+	(label "ETH_PI{ETH}"
 		(at 189.23 151.13 180)
 		(effects
 			(font
@@ -5816,7 +5796,7 @@
 		)
 		(uuid "4b471987-271f-416a-8799-07e31c9d09eb")
 	)
-	(label "M.2_TX"
+	(label "M.2_UART_TX"
 		(at 149.86 87.63 0)
 		(effects
 			(font
@@ -5904,7 +5884,7 @@
 		)
 		(uuid "5210abc8-81a4-49eb-8e03-81b539c59958")
 	)
-	(label "ETH_C{ETH}"
+	(label "ETH_PI{ETH}"
 		(at 96.52 72.39 180)
 		(effects
 			(font
@@ -5914,7 +5894,7 @@
 		)
 		(uuid "56e02403-bccb-44e9-9e17-c1a1dc9cd18c")
 	)
-	(label "M.2_TX"
+	(label "M.2_UART_TX"
 		(at 189.23 134.62 180)
 		(effects
 			(font
@@ -6675,7 +6655,7 @@
 			)
 		)
 	)
-	(label "M.2_RX"
+	(label "M.2_UART_RX"
 		(at 15.24 172.72 0)
 		(effects
 			(font
@@ -7025,7 +7005,7 @@
 		)
 		(uuid "e9dc103f-bdb0-4455-9c8d-4a7411da572d")
 	)
-	(label "M.2_RX"
+	(label "M.2_UART_RX"
 		(at 149.86 90.17 0)
 		(effects
 			(font
@@ -7044,29 +7024,6 @@
 			(justify right bottom)
 		)
 		(uuid "ee8dbdde-5922-4038-ba94-dc20f75c42ad")
-	)
-	(label "FRAM_~{HOLD}"
-		(at 58.42 85.09 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "eed5de20-47cf-44d1-92c4-67e4961a2a41")
-		(property "Net Class" ""
-			(at 58.42 86.36 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-			)
-		)
 	)
 	(label "LED_M.2_ACT"
 		(at 153.67 189.23 0)
@@ -7091,7 +7048,7 @@
 			)
 		)
 	)
-	(label "M.2_TX"
+	(label "M.2_UART_TX"
 		(at 15.24 168.91 0)
 		(effects
 			(font
@@ -7617,6 +7574,17 @@
 				)
 			)
 		)
+		(property "C D Rated Voltage" ""
+			(at 139.7 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "0a828a54-b94a-4e0f-bee5-0552bc35370d")
 		)
@@ -7730,6 +7698,17 @@
 			)
 		)
 		(property "Manufacturer PN" "150060VS55040"
+			(at 139.7 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "C D Rated Voltage" ""
 			(at 139.7 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -7941,7 +7920,7 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-1k"
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0402"
 			(at 91.186 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -9052,6 +9031,17 @@
 				)
 			)
 		)
+		(property "C D Rated Voltage" ""
+			(at 99.06 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "7abc7bde-aa98-4d24-8a42-ad520a404436")
 		)
@@ -9415,7 +9405,7 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-1k"
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0402"
 			(at 91.186 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -9779,7 +9769,7 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-1k"
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0402"
 			(at 131.826 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -10064,7 +10054,7 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-1k"
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0402"
 			(at 91.186 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -10398,7 +10388,7 @@
 		)
 	)
 	(symbol
-		(lib_id "bac Library v1:CK KMS223GP LFG")
+		(lib_id "bac Library Symbols v1:CK KMS223GP LFG")
 		(at 63.5 125.73 0)
 		(unit 1)
 		(body_style 1)
@@ -10463,39 +10453,6 @@
 				)
 			)
 		)
-		(property "Rating" ""
-			(at 63.5 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "CK"
-			(at 63.5 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer PN" "KMS223GP LFG"
-			(at 63.5 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "4"
 			(uuid "7b8ad6da-e779-4448-9b9e-cadc70f51a5e")
 		)
@@ -10551,7 +10508,7 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-1k"
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0402"
 			(at 131.826 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -10827,6 +10784,17 @@
 			)
 		)
 		(property "Manufacturer PN" "150060WS75000"
+			(at 99.06 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "C D Rated Voltage" ""
 			(at 99.06 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -13289,6 +13257,17 @@
 				)
 			)
 		)
+		(property "C D Rated Voltage" ""
+			(at 139.7 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "247da2ca-af22-4b88-9e28-f76aae1ffba3")
 		)
@@ -13617,7 +13596,7 @@
 		)
 	)
 	(symbol
-		(lib_id "bac Library v1:CK KMS223GP LFG")
+		(lib_id "bac Library Symbols v1:CK KMS223GP LFG")
 		(at 63.5 113.03 0)
 		(unit 1)
 		(body_style 1)
@@ -13682,39 +13661,6 @@
 				)
 			)
 		)
-		(property "Rating" ""
-			(at 63.5 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "CK"
-			(at 63.5 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer PN" "KMS223GP LFG"
-			(at 63.5 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "4"
 			(uuid "ec45b8eb-6a8c-43ba-b446-052f1a77e002")
 		)
@@ -13770,7 +13716,7 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-1k"
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0402"
 			(at 131.826 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -15230,6 +15176,17 @@
 				)
 			)
 		)
+		(property "C D Rated Voltage" ""
+			(at 99.06 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "652df879-df06-4ced-b86f-31b2806a8ad9")
 		)
@@ -15971,26 +15928,6 @@
 				(justify right)
 			)
 		)
-		(pin "DEPLOY_SW_1" passive
-			(at 270.51 66.04 0)
-			(uuid "10ac8839-ebda-466c-a6bf-76f7613b1802")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "DEPLOY_SW_2" passive
-			(at 270.51 68.58 0)
-			(uuid "2fb22945-cc7a-481f-bcda-6a5b48e23201")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(pin "HDRM_EN" passive
 			(at 270.51 71.12 0)
 			(uuid "78f87bfe-9a12-44cb-beef-7dc5bcb7f839")
@@ -16084,6 +16021,26 @@
 		(pin "B_5V_MAIN" passive
 			(at 270.51 91.44 0)
 			(uuid "7a452290-dd63-4e7c-bfce-fbc5588338e7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DEPLOYMENT_SW_1" passive
+			(at 270.51 66.04 0)
+			(uuid "bb5392e6-58ba-4582-bfe7-0fd7a5de31f2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DEPLOYMENT_SW_2" passive
+			(at 270.51 68.58 0)
+			(uuid "4b0f2fa3-e652-46ed-a41f-c4b34df41c42")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16599,7 +16556,7 @@
 				(justify left)
 			)
 		)
-		(pin "GPIO4_M.2_TX" output
+		(pin "GPIO4_M.2_UART_TX" output
 			(at 148.59 87.63 0)
 			(uuid "15759909-0e48-4542-9fae-8097731e7029")
 			(effects
@@ -16609,7 +16566,7 @@
 				(justify right)
 			)
 		)
-		(pin "GPIO5_M.2_RX" input
+		(pin "GPIO5_M.2_UART_RX" input
 			(at 148.59 90.17 0)
 			(uuid "ef9a7e5c-9a89-478f-9cd0-971333f76331")
 			(effects
@@ -17249,26 +17206,6 @@
 				(justify left top)
 			)
 		)
-		(pin "DPHY1_C{DPHY}" bidirectional
-			(at 190.5 74.93 180)
-			(uuid "1006303b-6c61-4441-92de-f960db83b3b9")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "DPHY2_C{DPHY}" bidirectional
-			(at 190.5 77.47 180)
-			(uuid "681ae561-9cca-4519-8961-1e8900c46823")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(pin "CAM2_GPIO2" output
 			(at 190.5 92.71 180)
 			(uuid "5ee91603-4731-4dff-b558-a92159dc24fc")
@@ -17349,6 +17286,26 @@
 				(justify left)
 			)
 		)
+		(pin "DPHY1_C{DPHY}" bidirectional
+			(at 190.5 74.93 180)
+			(uuid "e6ee4f65-693a-45dd-be55-7837a1b804fd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "DPHY2_C{DPHY}" bidirectional
+			(at 190.5 77.47 180)
+			(uuid "ead8af6a-5cc2-4710-8dc6-2e27e3e29d97")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
@@ -17395,16 +17352,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left top)
-			)
-		)
-		(pin "FRAM_~{HOLD}" input
-			(at 57.15 85.09 0)
-			(uuid "be312839-40d7-4b6f-91eb-9bf7dc45f4d7")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 		(pin "IMU_WAKE" input
@@ -17535,26 +17482,6 @@
 				(justify left top)
 			)
 		)
-		(pin "TX" output
-			(at 190.5 134.62 180)
-			(uuid "e297b721-07da-4f77-9a35-ecbc991c4600")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "RX" input
-			(at 190.5 137.16 180)
-			(uuid "3f1f1355-558c-4b37-bea6-6394d4884c7d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(pin "PCIE_C{PCIE}" bidirectional
 			(at 190.5 132.08 180)
 			(uuid "da01a095-0c45-4fb5-b9c6-b4f3fb69e11b")
@@ -17583,6 +17510,26 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+		(pin "UART_RX" input
+			(at 190.5 137.16 180)
+			(uuid "e3f91c1b-6060-4e27-9fa4-a895c4f69751")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "UART_TX" output
+			(at 190.5 134.62 180)
+			(uuid "77cf33e7-86ef-41ca-a7b3-b7a7d72db13b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(instances

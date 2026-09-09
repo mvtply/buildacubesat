@@ -16,17 +16,39 @@
 		(comment 5 "https://github.com/piecol/CM5_MINIMA_REV2")
 	)
 	(lib_symbols
-		(symbol "bac Library Symbols v1:TI TPD4E1B06DRLR"
+		(symbol "bac Library Symbols v1:TI ESD752"
 			(pin_names
-				(offset 1.016)
+				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 -3.81 0)
+			(property "Reference" "D"
+				(at 5.715 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "TI ESD752"
+				(at 5.715 0.635 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at -0.254 -16.002 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -36,30 +58,8 @@
 					)
 				)
 			)
-			(property "Value" "TI TPD4E1B06DRLR"
-				(at -10.795 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left bottom)
-				)
-			)
-			(property "Footprint" "bac KiCad Library Footprints v1:TI-TPD4E1B06DRL"
-				(at -0.635 -13.335 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "Datasheet" "https://www.ti.com/lit/gpn/TPD4E1B06"
-				(at -0.635 -14.605 0)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd752.pdf"
+				(at 0 -13.462 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -69,8 +69,8 @@
 					)
 				)
 			)
-			(property "Description" "Quad 0.7-pF, ±5.5-V, ±12-kV ESD protection diode with 0.5-nA max leakage"
-				(at 0 -10.795 0)
+			(property "Description" "36.5V (Typ) Clamp 2.8A (8/20µs) Ipp Tvs Diode Surface Mount SOT-5X3"
+				(at -0.508 -18.542 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -78,13 +78,54 @@
 					(font
 						(size 1.27 1.27)
 					)
-					(justify bottom)
 				)
 			)
-			(symbol "TI TPD4E1B06DRLR_0_0"
+			(property "ki_keywords" "can usd esd protection suppression transient tvs"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TI ESD752_0_0"
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "TI ESD752_0_1"
 				(rectangle
-					(start -6.35 3.81)
-					(end 6.35 -2.54)
+					(start -4.445 2.54)
+					(end 4.445 -2.54)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -95,10 +136,10 @@
 				)
 				(polyline
 					(pts
-						(xy -3.81 3.81) (xy -3.81 2.54)
+						(xy -3.81 1.27) (xy -3.175 0.635) (xy -1.905 0.635) (xy -1.27 0)
 					)
 					(stroke
-						(width 0.254)
+						(width 0)
 						(type default)
 					)
 					(fill
@@ -107,10 +148,10 @@
 				)
 				(polyline
 					(pts
-						(xy -1.27 3.81) (xy -1.27 2.54)
+						(xy -2.54 2.54) (xy -2.54 0.635)
 					)
 					(stroke
-						(width 0.254)
+						(width 0)
 						(type default)
 					)
 					(fill
@@ -119,10 +160,10 @@
 				)
 				(polyline
 					(pts
-						(xy 1.27 3.81) (xy 1.27 2.54)
+						(xy -2.54 0.635) (xy -2.54 -1.27) (xy 2.54 -1.27) (xy 2.54 0.635)
 					)
 					(stroke
-						(width 0.254)
+						(width 0)
 						(type default)
 					)
 					(fill
@@ -131,270 +172,124 @@
 				)
 				(polyline
 					(pts
-						(xy 3.81 3.81) (xy 3.81 2.54)
+						(xy -2.54 0.635) (xy -1.905 -0.635) (xy -3.175 -0.635) (xy -2.54 0.635)
 					)
 					(stroke
-						(width 0.254)
+						(width 0)
 						(type default)
 					)
 					(fill
 						(type none)
 					)
 				)
-				(pin bidirectional line
-					(at -3.81 6.35 270)
+				(polyline
+					(pts
+						(xy -2.54 0.635) (xy -3.175 1.905) (xy -1.905 1.905) (xy -2.54 0.635) (xy -2.54 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -1.27) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27) (xy 1.905 0.635) (xy 2.54 0.635) (xy 3.175 0.635) (xy 3.81 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy 2.54 0.635)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 0.635) (xy 1.905 -0.635) (xy 3.175 -0.635) (xy 2.54 0.635)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 0.635) (xy 3.175 1.905) (xy 1.905 1.905) (xy 2.54 0.635)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TI ESD752_1_1"
+				(pin passive line
+					(at -2.54 5.08 270)
 					(length 2.54)
-					(name ""
+					(name "K"
 						(effects
 							(font
-								(size 1.016 1.016)
+								(size 1.27 1.27)
 							)
 						)
 					)
 					(number "1"
 						(effects
 							(font
-								(size 1.016 1.016)
+								(size 1.27 1.27)
 							)
 						)
 					)
 				)
-				(pin power_in line
-					(at 8.89 -1.27 180)
+				(pin passive line
+					(at 2.54 5.08 270)
 					(length 2.54)
-					(name "GND"
+					(name "K"
 						(effects
 							(font
-								(size 1.016 1.016)
+								(size 1.27 1.27)
 							)
 						)
 					)
 					(number "2"
 						(effects
 							(font
-								(size 1.016 1.016)
+								(size 1.27 1.27)
 							)
 						)
-					)
-				)
-				(pin bidirectional line
-					(at -1.27 6.35 270)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 1.27 6.35 270)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at -8.89 -1.27 0)
-					(length 2.54)
-					(name "NC"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 3.81 6.35 270)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-			)
-			(symbol "TI TPD4E1B06DRLR_0_1"
-				(polyline
-					(pts
-						(xy -4.826 0.762) (xy -4.826 1.27) (xy -2.794 1.27) (xy -2.794 1.778)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.286 0.762) (xy -2.286 1.27) (xy -0.254 1.27) (xy -0.254 1.778)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.254 0.762) (xy 0.254 1.27) (xy 2.286 1.27) (xy 2.286 1.778)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.794 0.762) (xy 2.794 1.27) (xy 4.826 1.27) (xy 4.826 1.778)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "TI TPD4E1B06DRLR_1_1"
-				(polyline
-					(pts
-						(xy -4.826 2.54) (xy -2.794 2.54) (xy -3.81 1.27) (xy -4.826 2.54)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy -3.81 1.27) (xy -4.826 0) (xy -2.794 0) (xy -3.81 1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.286 2.54) (xy -0.254 2.54) (xy -1.27 1.27) (xy -2.286 2.54)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 1.27) (xy -2.286 0) (xy -0.254 0) (xy -1.27 1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.254 2.54) (xy 2.286 2.54) (xy 1.27 1.27) (xy 0.254 2.54)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 1.27) (xy 0.254 0) (xy 2.286 0) (xy 1.27 1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.794 2.54) (xy 4.826 2.54) (xy 3.81 1.27) (xy 2.794 2.54)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 3.81 1.27) (xy 2.794 0) (xy 4.826 0) (xy 3.81 1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type outline)
 					)
 				)
 			)
@@ -2185,18 +2080,6 @@
 		(uuid "50dad805-6d49-4d28-8760-961a6b8cec51")
 	)
 	(junction
-		(at 120.65 95.25)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0b7484c8-a1a2-4803-9d4d-d0ebc0993403")
-	)
-	(junction
-		(at 128.27 87.63)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "101638fa-e638-4185-b431-0d8f4727c8f8")
-	)
-	(junction
 		(at 97.79 121.92)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2215,16 +2098,16 @@
 		(uuid "49528d1a-ec48-4168-91e2-c7261a97eeb3")
 	)
 	(junction
-		(at 125.73 90.17)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "53ca1aa1-09e1-4491-9235-689912ccfa20")
-	)
-	(junction
 		(at 118.11 95.25)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "54eb4e3f-02d1-4eb1-b0af-ad28d776fefc")
+	)
+	(junction
+		(at 198.12 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6a3f41bd-e8b6-40af-87c5-102389e25c48")
 	)
 	(junction
 		(at 118.11 102.87)
@@ -2233,10 +2116,16 @@
 		(uuid "7438ec7b-5253-4815-bf44-b851f633f2df")
 	)
 	(junction
-		(at 198.12 88.9)
+		(at 128.27 95.25)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "80d300ec-df8e-49c3-aa89-2fb89f9d8035")
+		(uuid "77c43819-4ea1-4527-80c7-cf2807620519")
+	)
+	(junction
+		(at 123.19 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "913f95af-3e56-4c11-88f0-11927d303141")
 	)
 	(junction
 		(at 195.58 91.44)
@@ -2245,18 +2134,32 @@
 		(uuid "99c42022-74cf-4c1a-921d-4ebabaa15700")
 	)
 	(junction
-		(at 123.19 102.87)
+		(at 128.27 127)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "aea51daf-14c0-4de8-866d-29349811d8f4")
+		(uuid "a3d0c575-fb1f-4800-95a5-5d32b269b3cb")
+	)
+	(junction
+		(at 120.65 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ab68ee35-7486-4059-8fa4-49abbc913f12")
+	)
+	(junction
+		(at 200.66 127)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b245953e-455b-41e3-8fb8-8009a255a179")
+	)
+	(junction
+		(at 125.73 102.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d012d393-8254-4945-8129-b5b3a3c97d34")
 	)
 	(no_connect
 		(at 116.84 113.03)
 		(uuid "779d833c-9cae-4a06-98ad-331b966b264b")
-	)
-	(no_connect
-		(at 200.66 104.14)
-		(uuid "7e00522f-fb70-4155-a769-737b303ee320")
 	)
 	(no_connect
 		(at 116.84 110.49)
@@ -2300,23 +2203,23 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 87.63) (xy 116.84 87.63)
+			(xy 125.73 102.87) (xy 142.24 102.87)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "05847600-b465-498c-8e8e-f2faa1be0d34")
+		(uuid "04082249-7fa0-48d2-b47d-24a88bb49783")
 	)
 	(wire
 		(pts
-			(xy 123.19 102.87) (xy 123.19 113.03)
+			(xy 123.19 114.3) (xy 125.73 114.3)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "07208489-83fa-41bd-ade8-f43e14c9af3b")
+		(uuid "070203b4-bec5-47e1-8eda-72cbd1a242e6")
 	)
 	(bus
 		(pts
@@ -2330,13 +2233,13 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 104.14) (xy 198.12 88.9)
+			(xy 128.27 95.25) (xy 142.24 95.25)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "12001427-653a-432c-9351-7e00ff108899")
+		(uuid "0eff8fd8-666c-4b38-87bc-5a0234c216bf")
 	)
 	(wire
 		(pts
@@ -2350,13 +2253,53 @@
 	)
 	(wire
 		(pts
-			(xy 207.01 111.76) (xy 205.74 111.76)
+			(xy 204.47 110.49) (xy 204.47 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "181ecdac-7524-4c6c-a094-69fb0d85a884")
+		(uuid "1243cec9-b719-4d62-831b-5e673a92abf2")
+	)
+	(wire
+		(pts
+			(xy 195.58 113.03) (xy 198.12 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18490ecf-d943-494c-a231-28020ff3a894")
+	)
+	(wire
+		(pts
+			(xy 125.73 102.87) (xy 125.73 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19ee623f-fabe-4d8c-bd5b-c2e847a3d22a")
+	)
+	(wire
+		(pts
+			(xy 200.66 127) (xy 200.66 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1bd8461d-c8df-4ae2-90ef-6a73d33a1849")
+	)
+	(wire
+		(pts
+			(xy 204.47 124.46) (xy 204.47 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20f37e53-4dab-44f5-bb23-65c43d1d3d92")
 	)
 	(wire
 		(pts
@@ -2380,7 +2323,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 95.25) (xy 142.24 95.25)
+			(xy 118.11 95.25) (xy 128.27 95.25)
 		)
 		(stroke
 			(width 0)
@@ -2397,6 +2340,16 @@
 			(type default)
 		)
 		(uuid "2de291f1-9886-4252-89c1-2289e6ed8084")
+	)
+	(wire
+		(pts
+			(xy 135.89 109.22) (xy 135.89 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f69f7b0-3ee8-48b6-b45c-6b88ce5c5c99")
 	)
 	(wire
 		(pts
@@ -2420,23 +2373,43 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 87.63) (xy 128.27 87.63)
+			(xy 198.12 88.9) (xy 198.12 110.49)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "496d7ce7-78a1-40d4-9160-60eaf5e9162e")
+		(uuid "417a5151-955f-459c-b29e-22ef43e22fea")
 	)
 	(wire
 		(pts
-			(xy 120.65 95.25) (xy 120.65 113.03)
+			(xy 123.19 87.63) (xy 123.19 114.3)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4af3cfb7-4be8-4399-a4fc-14e75132dbb8")
+		(uuid "467644cd-8dea-44d7-a032-a7752e02b71c")
+	)
+	(wire
+		(pts
+			(xy 133.35 127) (xy 133.35 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4713737c-890e-4f4d-a3bb-2480d616cd07")
+	)
+	(wire
+		(pts
+			(xy 123.19 125.73) (xy 123.19 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54b36b17-7496-461a-b362-e464062f3e00")
 	)
 	(bus
 		(pts
@@ -2460,6 +2433,26 @@
 	)
 	(wire
 		(pts
+			(xy 198.12 113.03) (xy 198.12 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5adc8722-6b5b-408e-8b71-e8d009ce75c1")
+	)
+	(wire
+		(pts
+			(xy 120.65 90.17) (xy 146.05 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5c2e0a83-ea51-45f2-8386-ba6efd5cb210")
+	)
+	(wire
+		(pts
 			(xy 191.77 97.79) (xy 191.77 96.52)
 		)
 		(stroke
@@ -2467,6 +2460,16 @@
 			(type default)
 		)
 		(uuid "5d501411-d2c5-466f-8191-f884db9db9a5")
+	)
+	(wire
+		(pts
+			(xy 128.27 128.27) (xy 128.27 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e170f78-7811-40d0-83b7-70103e2ddad4")
 	)
 	(wire
 		(pts
@@ -2487,16 +2490,6 @@
 			(type default)
 		)
 		(uuid "635b5ff7-a809-4f4b-9c88-9ba36b36d946")
-	)
-	(wire
-		(pts
-			(xy 118.11 95.25) (xy 120.65 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6a7c75e7-c1e7-4985-b1c3-bc655bac1034")
 	)
 	(wire
 		(pts
@@ -2530,13 +2523,33 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 87.63) (xy 128.27 113.03)
+			(xy 128.27 95.25) (xy 128.27 109.22)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "76a545c1-7d03-4716-acc6-8277e176ff9d")
+		(uuid "7641dbdd-2589-4dc9-913b-418f37bd0377")
+	)
+	(wire
+		(pts
+			(xy 200.66 127) (xy 204.47 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76c11026-7c29-4c71-861e-dbd3eaf92617")
+	)
+	(wire
+		(pts
+			(xy 130.81 111.76) (xy 130.81 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a1a3f68-d6cf-4f58-b780-bdccc89e2679")
 	)
 	(wire
 		(pts
@@ -2550,7 +2563,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 104.14) (xy 195.58 91.44)
+			(xy 195.58 91.44) (xy 195.58 113.03)
 		)
 		(stroke
 			(width 0)
@@ -2577,6 +2590,16 @@
 			(type default)
 		)
 		(uuid "86b349c7-8d05-49c5-86f0-f9ab47ed2199")
+	)
+	(wire
+		(pts
+			(xy 125.73 111.76) (xy 130.81 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8965112a-984f-40e7-9802-46ddc887b1aa")
 	)
 	(wire
 		(pts
@@ -2620,26 +2643,6 @@
 	)
 	(wire
 		(pts
-			(xy 125.73 90.17) (xy 146.05 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "94b4e92c-1955-4286-b604-d031cfc0d8a8")
-	)
-	(wire
-		(pts
-			(xy 134.62 120.65) (xy 133.35 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9612f16f-6d4b-463d-9a7f-fedac9f3b425")
-	)
-	(wire
-		(pts
 			(xy 116.84 100.33) (xy 118.11 100.33)
 		)
 		(stroke
@@ -2660,23 +2663,23 @@
 	)
 	(wire
 		(pts
-			(xy 207.01 111.76) (xy 207.01 113.03)
+			(xy 198.12 110.49) (xy 204.47 110.49)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9f790c79-cd4b-4714-9e97-e33e22e12bfa")
+		(uuid "9f7d52e0-443f-48a9-81ce-555f301056ff")
 	)
 	(wire
 		(pts
-			(xy 134.62 120.65) (xy 134.62 121.92)
+			(xy 125.73 114.3) (xy 125.73 115.57)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a89bdb27-796c-4c4c-a7be-6a1183c8432b")
+		(uuid "9fff2aa4-513d-494e-bb4a-5f136ba1097c")
 	)
 	(wire
 		(pts
@@ -2690,16 +2693,6 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 90.17) (xy 125.73 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b6a09441-f576-445f-a857-9e706a353650")
-	)
-	(wire
-		(pts
 			(xy 97.79 123.19) (xy 97.79 121.92)
 		)
 		(stroke
@@ -2707,6 +2700,26 @@
 			(type default)
 		)
 		(uuid "b6fa1e4b-b48a-465e-890b-4d0522183385")
+	)
+	(wire
+		(pts
+			(xy 195.58 127) (xy 200.66 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c654a2bf-1b28-48da-b90c-832558cb77a8")
+	)
+	(wire
+		(pts
+			(xy 128.27 127) (xy 133.35 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c84326ea-3806-4524-a62a-b41eb236eb78")
 	)
 	(wire
 		(pts
@@ -2720,7 +2733,7 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 102.87) (xy 142.24 102.87)
+			(xy 118.11 102.87) (xy 125.73 102.87)
 		)
 		(stroke
 			(width 0)
@@ -2750,17 +2763,27 @@
 	)
 	(wire
 		(pts
-			(xy 125.73 90.17) (xy 125.73 113.03)
+			(xy 123.19 87.63) (xy 146.05 87.63)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e2dff09d-0247-4349-a560-4e0fc2c26f3e")
+		(uuid "e299dd78-a021-4ff8-a7f9-0da23e02586c")
 	)
 	(wire
 		(pts
-			(xy 193.04 104.14) (xy 193.04 93.98)
+			(xy 116.84 90.17) (xy 120.65 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7f10b31-9b3a-4465-bc3f-1649ea043deb")
+	)
+	(wire
+		(pts
+			(xy 193.04 93.98) (xy 193.04 115.57)
 		)
 		(stroke
 			(width 0)
@@ -2770,13 +2793,53 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 102.87) (xy 123.19 102.87)
+			(xy 128.27 109.22) (xy 135.89 109.22)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ff0d0e97-15cc-4c70-bff1-8e16c10ea01a")
+		(uuid "f01f074e-73cb-4c79-a9f8-934059616b68")
+	)
+	(wire
+		(pts
+			(xy 116.84 87.63) (xy 123.19 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3b932a8-0e17-4173-9cdf-39f00576b6f9")
+	)
+	(wire
+		(pts
+			(xy 120.65 90.17) (xy 120.65 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7355f23-cd50-494b-8a91-9087cfd7e5bc")
+	)
+	(wire
+		(pts
+			(xy 123.19 127) (xy 128.27 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f88b872a-48e6-4f23-8dc9-9a110bc38fb6")
+	)
+	(wire
+		(pts
+			(xy 195.58 125.73) (xy 195.58 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd601828-63b6-41fb-ab6e-9eb065892a08")
 	)
 	(label "USB2_C.D_N"
 		(at 199.39 91.44 0)
@@ -2875,7 +2938,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 134.62 121.92 0)
+		(at 128.27 128.27 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2885,7 +2948,7 @@
 		(dnp no)
 		(uuid "1935595c-6680-45ca-bc96-ff577f5a47db")
 		(property "Reference" "#PWR0803"
-			(at 134.62 128.27 0)
+			(at 128.27 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2896,7 +2959,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 134.62 125.73 0)
+			(at 132.08 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2906,7 +2969,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 134.62 121.92 0)
+			(at 128.27 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2917,7 +2980,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 134.62 121.92 0)
+			(at 128.27 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2928,7 +2991,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 134.62 121.92 0)
+			(at 128.27 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3058,6 +3121,17 @@
 				)
 			)
 		)
+		(property "C D Rated Voltage" ""
+			(at 128.27 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "5af0f538-4941-4adf-b9ae-55a5890cc2d0")
 		)
@@ -3146,99 +3220,6 @@
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/f520926a-00de-4ee3-b64a-9c37dfa3ca7a"
 					(reference "#PWR0804")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "bac Library Symbols v1:TI TPD4E1B06DRLR")
-		(at 196.85 110.49 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "42430800-5313-4ef3-a54a-61d2c74ce188")
-		(property "Reference" "U802"
-			(at 195.58 115.57 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TI TPD4E1B06DRLR"
-			(at 195.58 118.11 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "bac KiCad Library Footprints v1:TI-TPD4E1B06DRL"
-			(at 196.215 123.825 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/TPD4E1B06"
-			(at 196.215 125.095 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Quad 0.7-pF, ±5.5-V, ±12-kV ESD protection diode with 0.5-nA max leakage"
-			(at 196.85 121.285 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(pin "1"
-			(uuid "959900c8-7635-4e7a-81f3-1e486112ffd6")
-		)
-		(pin "4"
-			(uuid "090b63af-d118-4562-8e1f-eec20b1f7328")
-		)
-		(pin "3"
-			(uuid "d967d55b-0f9e-4114-a38a-c6b1858b9e60")
-		)
-		(pin "5"
-			(uuid "a46473c0-3fed-4315-8c95-ce9e9623e358")
-		)
-		(pin "6"
-			(uuid "6a3ea2a6-be60-4ac7-8a24-9882aeda227d")
-		)
-		(pin "2"
-			(uuid "5fd165e7-68da-4d63-ad47-c57b48ffed8f")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/f520926a-00de-4ee3-b64a-9c37dfa3ca7a"
-					(reference "U802")
 					(unit 1)
 				)
 			)
@@ -3370,7 +3351,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 207.01 113.03 0)
+		(at 200.66 128.27 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3380,7 +3361,7 @@
 		(dnp no)
 		(uuid "7305950e-8f3c-4ca0-9a69-11fbbb0cb458")
 		(property "Reference" "#PWR0806"
-			(at 207.01 119.38 0)
+			(at 200.66 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3391,7 +3372,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 207.01 116.84 0)
+			(at 204.47 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3401,7 +3382,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 207.01 113.03 0)
+			(at 200.66 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3412,7 +3393,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 207.01 113.03 0)
+			(at 200.66 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3423,7 +3404,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 207.01 113.03 0)
+			(at 200.66 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3517,99 +3498,6 @@
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/f520926a-00de-4ee3-b64a-9c37dfa3ca7a"
 					(reference "#PWR0802")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "bac Library Symbols v1:TI TPD4E1B06DRLR")
-		(at 124.46 119.38 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "84e7e014-7553-4dd2-a7ae-aa5b74aa3b0f")
-		(property "Reference" "U801"
-			(at 123.19 124.46 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TI TPD4E1B06DRLR"
-			(at 123.19 127 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "bac KiCad Library Footprints v1:TI-TPD4E1B06DRL"
-			(at 123.825 132.715 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/TPD4E1B06"
-			(at 123.825 133.985 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Quad 0.7-pF, ±5.5-V, ±12-kV ESD protection diode with 0.5-nA max leakage"
-			(at 124.46 130.175 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-			)
-		)
-		(pin "1"
-			(uuid "b8e92fe2-17c7-4445-ad6c-4625828a980d")
-		)
-		(pin "4"
-			(uuid "0cb2cb0b-019e-4065-8845-5d2e08b28fe0")
-		)
-		(pin "3"
-			(uuid "4c3e730d-b9d4-42fd-a224-4829ba2d9674")
-		)
-		(pin "5"
-			(uuid "ae5b4ba4-e546-411e-a75c-42f91044bd94")
-		)
-		(pin "6"
-			(uuid "9a3e14ba-e6ba-4d9f-9bf2-b89dc5778780")
-		)
-		(pin "2"
-			(uuid "7b491ece-93d5-4b55-a33a-802720afe515")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/f520926a-00de-4ee3-b64a-9c37dfa3ca7a"
-					(reference "U801")
 					(unit 1)
 				)
 			)
@@ -3780,6 +3668,310 @@
 		)
 	)
 	(symbol
+		(lib_id "bac Library Symbols v1:TI ESD752")
+		(at 133.35 120.65 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8e69faec-b5f5-450e-ba9d-32bbf3d5728a")
+		(property "Reference" "D803"
+			(at 139.7 119.3799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TI ESD752"
+			(at 139.7 121.9199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 133.096 136.652 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd752.pdf"
+			(at 133.35 134.112 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "36.5V (Typ) Clamp 2.8A (8/20µs) Ipp Tvs Diode Surface Mount SOT-5X3"
+			(at 132.842 139.192 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "094d0d2e-281a-49fb-baab-97358be5864a")
+		)
+		(pin "1"
+			(uuid "d192b9f9-590d-4032-8ed9-dda838c6fe53")
+		)
+		(pin "2"
+			(uuid "4ba1cafd-98a3-4729-97e5-0831c201b50f")
+		)
+		(instances
+			(project "bac-sbc-cm5-carrier-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/f520926a-00de-4ee3-b64a-9c37dfa3ca7a"
+					(reference "D803")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "bac Library Symbols v1:TI ESD752")
+		(at 123.19 120.65 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a9dfeded-7379-4f5a-b5ca-908f7998f2ef")
+		(property "Reference" "D802"
+			(at 116.84 119.3799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TI ESD752"
+			(at 116.84 121.9199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 123.444 136.652 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd752.pdf"
+			(at 123.19 134.112 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "36.5V (Typ) Clamp 2.8A (8/20µs) Ipp Tvs Diode Surface Mount SOT-5X3"
+			(at 123.698 139.192 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "aacf5a39-12df-4b92-9ed8-840af343cd7c")
+		)
+		(pin "1"
+			(uuid "dbcb62eb-01a9-42ce-b962-96e85daefd2e")
+		)
+		(pin "2"
+			(uuid "d4129b9c-1915-4ec1-a5d6-65f7fae858a7")
+		)
+		(instances
+			(project "bac-sbc-cm5-carrier-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/f520926a-00de-4ee3-b64a-9c37dfa3ca7a"
+					(reference "D802")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "bac Library v1:TI ESD751")
+		(at 204.47 120.65 270)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d64185d6-4d33-47f8-9003-70209bdaaa56")
+		(property "Reference" "D804"
+			(at 212.09 121.92 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TI ESD751"
+			(at 212.09 119.38 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_0603_1608Metric"
+			(at 200.025 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd751.pdf"
+			(at 194.31 121.412 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "36.5V (Typ) Clamp 2.8A (8/20µs) Ipp Tvs Diode Surface Mount SOT-5X3"
+			(at 197.358 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0603"
+			(at 204.47 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+			(at 204.47 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 204.47 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer PN" "ESD751DYAR"
+			(at 204.47 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "C D Rated Voltage" ""
+			(at 204.47 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "3550f670-3906-4367-9167-90a8bc0455f6")
+		)
+		(pin "1"
+			(uuid "662f0cee-fbac-4988-bd9e-d3cfb27ceefb")
+		)
+		(instances
+			(project "bac-sbc-cm5-carrier-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/f520926a-00de-4ee3-b64a-9c37dfa3ca7a"
+					(reference "D804")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3.3V")
 		(at 198.12 87.63 0)
 		(mirror y)
@@ -3929,6 +4121,91 @@
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/f520926a-00de-4ee3-b64a-9c37dfa3ca7a"
 					(reference "#PWR0801")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "bac Library Symbols v1:TI ESD752")
+		(at 195.58 120.65 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fa738c9d-cb72-4fdc-9458-c277b294686e")
+		(property "Reference" "D805"
+			(at 189.23 119.3799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TI ESD752"
+			(at 189.23 121.9199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 195.834 136.652 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd752.pdf"
+			(at 195.58 134.112 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "36.5V (Typ) Clamp 2.8A (8/20µs) Ipp Tvs Diode Surface Mount SOT-5X3"
+			(at 196.088 139.192 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "baffafd3-4470-482e-aa15-485c2b51127d")
+		)
+		(pin "1"
+			(uuid "7c0f522e-662e-459f-a017-5328c62565a9")
+		)
+		(pin "2"
+			(uuid "4795b13a-35ed-4f90-8138-b3fc8d8f05be")
+		)
+		(instances
+			(project "bac-sbc-cm5-carrier-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/f520926a-00de-4ee3-b64a-9c37dfa3ca7a"
+					(reference "D805")
 					(unit 1)
 				)
 			)
