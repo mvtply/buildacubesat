@@ -142,7 +142,12 @@
 	 * Both STB and SHDN are driven low to enable the transceiver, so
 	 * all four pins use GPIO_ACTIVE_LOW (firmware "on" = hardware low).
 	 *
-	 * CAN1: STB (PB4) / SHDN (PB5) — board pulls down → enabled by default.
+	 * CAN1: STB (PB4) / SHDN (PB5) — board pulls down, but the pull-down
+	 *       does not decide PB4: that pin leaves reset as the JTAG NJTRST
+	 *       alternate function with the internal pull-up enabled, so STB
+	 *       reads high and the transceiver stays in standby until the
+	 *       firmware claims the pin as an output. Both are driven from
+	 *       eps_can1_phy_init.
 	 * CAN2: STB (PB14) / SHDN (PB15) — board pulls up → standby by default,
 	 *       firmware must set these GPIOs active to bring the transceiver
 	 *       out of standby.
