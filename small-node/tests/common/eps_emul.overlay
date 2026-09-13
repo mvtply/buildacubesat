@@ -1,0 +1,101 @@
+// SPDX-License-Identifier: MIT
+//
+// Node labels and active levels from eps_stm32f405.dts, pins remapped onto gpio0.
+
+/ {
+	gpio_keys {
+		compatible = "gpio-keys";
+
+		sync_pulse_in: sync-pulse-in {
+			gpios = <&gpio0 0 GPIO_ACTIVE_HIGH>;
+			label = "SYNC_PULSE";
+			zephyr,code = <20>;
+		};
+
+		safe_mode_in: safe-mode-in {
+			gpios = <&gpio0 1 GPIO_ACTIVE_HIGH>;
+			label = "SAFE_MODE";
+			zephyr,code = <21>;
+		};
+
+		vreg1_pgood: vreg1-pgood {
+			gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;
+			label = "VREG_1_PGOOD";
+			zephyr,code = <22>;
+		};
+
+		vreg2_pgood: vreg2-pgood {
+			gpios = <&gpio0 3 GPIO_ACTIVE_HIGH>;
+			label = "VREG_2_PGOOD";
+			zephyr,code = <23>;
+		};
+
+		chg_stat: chg-stat {
+			gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
+			label = "CHG_STAT";
+			zephyr,code = <24>;
+		};
+
+		usb_mux_stat: usb-mux-stat {
+			gpios = <&gpio0 5 GPIO_ACTIVE_HIGH>;
+			label = "USB_MUX_STAT";
+			zephyr,code = <25>;
+		};
+	};
+
+	eps_ctrl {
+		compatible = "gpio-leds";
+
+		eps_ok: eps-ok {
+			gpios = <&gpio0 8 GPIO_ACTIVE_HIGH>;
+			label = "EPS_OK";
+		};
+
+		vreg1_en: vreg1-en {
+			gpios = <&gpio0 9 GPIO_ACTIVE_HIGH>;
+			label = "VREG_1_EN";
+		};
+
+		vreg2_en: vreg2-en {
+			gpios = <&gpio0 10 GPIO_ACTIVE_HIGH>;
+			label = "VREG_2_EN";
+		};
+
+		aux_3v3_en: aux-3v3-en {
+			gpios = <&gpio0 11 GPIO_ACTIVE_HIGH>;
+			label = "3V3_AUX_EN";
+		};
+
+		chg_stb: chg-stb {
+			gpios = <&gpio0 12 GPIO_ACTIVE_HIGH>;
+			label = "CHG_STB";
+		};
+
+		lsw_dia_en: lsw-dia-en {
+			gpios = <&gpio0 13 GPIO_ACTIVE_HIGH>;
+			label = "LSW_DIA_EN";
+		};
+
+		lsw_sel: lsw-sel {
+			gpios = <&gpio0 14 GPIO_ACTIVE_HIGH>;
+			label = "LSW_SEL";
+		};
+
+		wdi_ext: wdi-ext {
+			gpios = <&gpio0 15 GPIO_ACTIVE_HIGH>;
+			label = "WDI_EXT";
+		};
+	};
+};
+
+/* No emul registered at 0x48: reads fail with -EIO. */
+&i2c0 {
+	status = "okay";
+
+	ads1115: ads1115@48 {
+		compatible = "ti,ads1115";
+		reg = <0x48>;
+		#io-channel-cells = <1>;
+		status = "okay";
+	};
+};

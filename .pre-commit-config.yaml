@@ -27,7 +27,7 @@ repos:
     rev: v18.1.8
     hooks:
       - id: clang-format
-        files: ^small-node/(app|boards)/.*\.(c|h)$
+        files: ^small-node/(app|boards|tests)/.*\.(c|h)$
 
   # ── Static analysis — cppcheck ───────────────────────────────────
   # Catches: null deref, out-of-bounds, uninit vars, dead code,
@@ -39,7 +39,7 @@ repos:
         entry: cppcheck
         language: system
         types: [c]
-        files: ^small-node/(app|boards)/.*\.(c|h)$
+        files: ^small-node/(app|boards|tests)/.*\.(c|h)$
         args:
           - --enable=warning,style,performance,portability
           - --error-exitcode=1
@@ -61,7 +61,7 @@ repos:
         entry: python3 scripts/check-nesting.py --max-depth 4
         language: system
         types: [c]
-        files: ^small-node/(app|boards)/.*\.(c|h)$
+        files: ^small-node/(app|boards|tests)/.*\.(c|h)$
 
   # always_run: a submodule bump changes the upstream file.
   - repo: local
