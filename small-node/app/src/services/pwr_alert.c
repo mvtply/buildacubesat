@@ -39,6 +39,9 @@ enum {
 };
 static uint16_t active_mask;
 
+BUILD_ASSERT((CONFIG_BAC_PWR_OT_MC / 100) <= UINT16_MAX,
+	     "CONFIG_BAC_PWR_OT_MC does not fit bac_pwr_alert.threshold");
+
 static void send_alert(enum bac_pwr_alert_type type, enum bac_pwr_rail rail, uint16_t measured,
 		       uint16_t threshold)
 {
@@ -59,8 +62,8 @@ static void send_alert(enum bac_pwr_alert_type type, enum bac_pwr_rail rail, uin
 	struct bac_pwr_alert *a = (struct bac_pwr_alert *)pkt->data;
 	a->alert_type = (uint8_t)type;
 	a->rail_id = (uint8_t)rail;
-	a->measured_mV = measured;
-	a->threshold_mV = threshold;
+	a->measured = measured;
+	a->threshold = threshold;
 	a->timestamp_s = k_uptime_get_32() / 1000U;
 	pkt->length = sizeof(struct bac_pwr_alert);
 

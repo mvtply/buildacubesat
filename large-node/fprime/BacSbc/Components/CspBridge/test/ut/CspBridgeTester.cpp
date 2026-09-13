@@ -196,6 +196,43 @@ void CspBridgeTester ::test_hk_decode() {
     ASSERT_TLM_epsHk_SIZE(1);
 }
 
+void CspBridgeTester ::test_power_alert_units() {
+    struct bac_pwr_alert ot;
+    std::memset(&ot, 0, sizeof(ot));
+    ot.alert_type = BAC_PWR_OVER_TEMP;
+    ot.rail_id = BAC_RAIL_3V3_AUX;
+    ot.measured = 710;
+    ot.threshold = 700;
+    this->injectPacket(BAC_NODE_EPS, BAC_PORT_PWR_ALERT, reinterpret_cast<const U8*>(&ot),
+                       static_cast<U32>(sizeof(ot)));
+    ASSERT_EVENTS_ERROR_SIZE(1);
+    ASSERT_EVENTS_ERROR(0, "PWR node 4 rail=1 type=3 meas=710dC thresh=700dC");
+    this->clearHistory();
+
+    struct bac_pwr_alert oc;
+    std::memset(&oc, 0, sizeof(oc));
+    oc.alert_type = BAC_PWR_OVER_CURRENT;
+    oc.rail_id = BAC_RAIL_5V_MAIN;
+    oc.measured = 1500;
+    oc.threshold = 1200;
+    this->injectPacket(BAC_NODE_EPS, BAC_PORT_PWR_ALERT, reinterpret_cast<const U8*>(&oc),
+                       static_cast<U32>(sizeof(oc)));
+    ASSERT_EVENTS_ERROR_SIZE(1);
+    ASSERT_EVENTS_ERROR(0, "PWR node 4 rail=3 type=2 meas=1500mA thresh=1200mA");
+    this->clearHistory();
+
+    struct bac_pwr_alert uv;
+    std::memset(&uv, 0, sizeof(uv));
+    uv.alert_type = BAC_PWR_UNDER_VOLTAGE;
+    uv.rail_id = BAC_RAIL_3V3_MAIN;
+    uv.measured = 3100;
+    uv.threshold = 3200;
+    this->injectPacket(BAC_NODE_EPS, BAC_PORT_PWR_ALERT, reinterpret_cast<const U8*>(&uv),
+                       static_cast<U32>(sizeof(uv)));
+    ASSERT_EVENTS_ERROR_SIZE(1);
+    ASSERT_EVENTS_ERROR(0, "PWR node 4 rail=0 type=0 meas=3100mV thresh=3200mV");
+}
+
 void CspBridgeTester ::test_short_packets() {
     U8 junk[4] = {1, 2, 3, 4};
     this->injectPacket(BAC_NODE_EPS, BAC_PORT_HEARTBEAT, junk, sizeof(junk));

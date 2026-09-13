@@ -242,12 +242,17 @@ static_assert(sizeof(struct bac_time_msg) == 10, "bac_time_msg must be exactly 1
  * @brief Power alert notification (10 bytes).
  *
  * Sent by EPS node when a power rail exceeds configured thresholds.
+ *
+ * The unit of @c measured and @c threshold follows @c alert_type:
+ * @li BAC_PWR_UNDER_VOLTAGE, BAC_PWR_OVER_VOLTAGE: millivolts
+ * @li BAC_PWR_OVER_CURRENT: milliamps
+ * @li BAC_PWR_OVER_TEMP: 0.1 C
  */
 struct __attribute__((packed)) bac_pwr_alert {
 	uint8_t  alert_type;   /**< Alert type (enum bac_pwr_alert_type)      */
 	uint8_t  rail_id;      /**< Power rail (enum bac_pwr_rail)             */
-	uint16_t measured_mV;  /**< Measured voltage in millivolts             */
-	uint16_t threshold_mV; /**< Configured threshold in millivolts         */
+	uint16_t measured;     /**< Measured value, unit per alert_type       */
+	uint16_t threshold;    /**< Configured limit, same unit as measured   */
 	uint32_t timestamp_s;  /**< Seconds since boot                        */
 };
 

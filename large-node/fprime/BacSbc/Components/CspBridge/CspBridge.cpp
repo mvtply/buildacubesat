@@ -64,6 +64,20 @@ static McuNode toMcuNode(U8 node) {
     return McuNode(static_cast<McuNode::T>(node));
 }
 
+//! Unit suffix of a bac_pwr_alert value, by alert type.
+static const char* pwrAlertUnit(U8 alertType) {
+    switch (alertType) {
+        case BAC_PWR_OVER_CURRENT:
+            return "mA";
+        case BAC_PWR_OVER_TEMP:
+            return "dC";
+        case BAC_PWR_UNDER_VOLTAGE:
+        case BAC_PWR_OVER_VOLTAGE:
+        default:
+            return "mV";
+    }
+}
+
 // ------------------------------------------------------------------
 // Component construction and destruction
 // ------------------------------------------------------------------
@@ -247,8 +261,9 @@ void CspBridge ::handlePowerAlert(U8 srcNode, const U8* data, U32 size) {
     const auto* alert = reinterpret_cast<const struct bac_pwr_alert*>(data);
 
     char msg[80];
-    (void)snprintf(msg, sizeof(msg), "PWR node %d rail=%d type=%d meas=%dmV thresh=%dmV", srcNode, alert->rail_id,
-                   alert->alert_type, alert->measured_mV, alert->threshold_mV);
+    (void)snprintf(msg, sizeof(msg), "PWR node %d rail=%d type=%d meas=%d%s thresh=%d%s", srcNode, alert->rail_id,
+                   alert->alert_type, alert->measured, pwrAlertUnit(alert->alert_type), alert->threshold,
+                   pwrAlertUnit(alert->alert_type));
     this->log_WARNING_HI_ERROR(Fw::String(msg));
 }
 
