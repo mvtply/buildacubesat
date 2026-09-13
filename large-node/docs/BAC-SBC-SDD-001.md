@@ -177,15 +177,18 @@ Scheduled by the 1 Hz rate group. Publishes telemetry channels for downlink.
 
 ### 4.3 CamCapture (Priority 90)
 
-Captures images from dual CSI cameras via libcamera. Triggered by ground
-command or scheduled by the 0.1 Hz rate group.
+Captures still images from the dual CSI cameras. Triggered by ground command,
+or by the 0.25 Hz rate group when automatic capture is enabled.
 
-- Stores images to `/cf/images/` as RAW sensor data
-- Filename convention: `cam<id>_<epoch>_<seq>.raw`
-- Creates storage directory on init if it does not exist
-- Conditional compilation: `BAC_HAS_LIBCAMERA` guard
+- **Capture**: runs `rpicam-still` as a child process from a fixed argument array, so libcamera, the ISP tuning files and the JPEG encoder stay out of the flight process; the child is killed after `CAPTURE_TIMEOUT_MS` (20 s)
+- **Storage**: `/data/images` on the persistent partition, which RAUC updates do not replace; file name convention `cam<id>_<epoch>_<seq>.jpg`, and `latest.jpg` refreshed through a staging file and a rename after every success
+- **Success check**: exit status 0 and a non-empty file; otherwise the file is removed and `CAPTURE_FAIL` is reported
+- **Preview**: `bac-thumbnail` scales the same frame in the DCT domain into `<image>_thumb.jpg` and `latest_thumb.jpg`; a failed preview reports `THUMBNAIL_FAIL` and the capture still succeeds
+- **Storage bounds**: below `STORAGE_RESERVE_KIB` (32 MiB) free the capture is refused with `STORAGE_LOW`; systemd-tmpfiles removes images older than 30 days
+- **Automatic capture**: off after every reboot; `SET_AUTO_CAPTURE` sets the period in scheduler ticks, 0 disables it
+- **Downlink**: on request through `Svc::FileDownlink` (`SendFile`, or `SendPartial` for a byte range), procedure in `ground/README.md`
 - Lower priority to avoid interfering with time-critical tasks
-- **FPP model**: commands (CAPTURE, SET_CAMERA), telemetry (captureCount, lastCaptureTime, lastFileSize), events (CAPTURE_START, CAPTURE_COMPLETE, CAPTURE_FAIL), ports (schedIn, pingIn/pingOut)
+- **FPP model**: commands (CAPTURE, SET_CAMERA, SET_AUTO_CAPTURE, RESET_COUNTERS), telemetry (captureCount, captureFailCount, lastCaptureTime, lastFileSize, lastThumbSize, autoCapturePeriod, storageFreeKiB), events (CAPTURE_START, CAPTURE_COMPLETE, CAPTURE_FAIL, THUMBNAIL_READY, THUMBNAIL_FAIL, AUTO_CAPTURE_SET, STORAGE_LOW), ports (schedIn, pingIn/pingOut)
 
 ### 4.4 Framework Components (via Subtopologies)
 
@@ -296,7 +299,7 @@ systemd service. The whole platform is delivered and updated as an A/B image.
 | Machine | `conf/machine/bac-cm5-carrier.conf` | derives `raspberrypi5.conf`; features, modules, DT overlays |
 | CAN | `bac-can.cfg` + `dtoverlay=mcp251xfd` | `mcp251xfd` driver for the MCP251863 on SPI0, INT GPIO25 |
 | Sensors | `bac-sensors.cfg` | `ina2xx` (INA260 ×2) on v1r1; v2r1 moves to INA228 + 20 mΩ shunt (bac-hardware #44) |
-| Camera | `bac-camera.cfg` | `bcm2835-unicam` (V4L2) for the dual CSI cameras |
+| Camera | `bac-camera.cfg`, `libcamera`, `libcamera-apps`, `jpeg-tools` | `bcm2835-unicam` (V4L2) for the dual CSI cameras, `camera_auto_detect=1`, `rpicam-still` for CamCapture, `djpeg`/`cjpeg` for `bac-thumbnail` |
 | SquashFS | `squashfs.cfg` | `CONFIG_SQUASHFS` so RAUC can mount plain bundles |
 | Flight SW | `bac-fprime` (#77) | packages the prebuilt aarch64 BacSbc binary, autostarts via `bac-sbc.service` |
 | Networking | `bac-net` (#78) | static IP on eth0, WiFi (wlan0, CYW43455/brcmfmac), can0 bring-up via systemd-networkd |
@@ -363,7 +366,7 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 
 - [ ] IMU driver: the machine autoloads the wrong `bno055` (Bosch) module for the BNO086, so the IMU is non-functional. Resolution: **keep the BNO086**, drop the `bno055` autoload, and read the part via an F´ component using CEVA's open-source SH-2 driver (no kernel driver). v2r1 moves it to SPI or UART to avoid I2C clock stretching (tracked in #86)
 - [x] `can0` enumeration (#71) — root cause was a missing kernel driver, not the overlay: on the CM5 the 40-pin SPI0 lives on the RP1 southbridge and is a DesignWare controller (`snps,dw-apb-ssi`), so without `CONFIG_SPI_DW_MMIO` no `spi_master` registered and the `mcp251xfd@0` node was never instantiated. Fixed in `recipes-kernel/linux/files/bac-can.cfg`. `can0` still only appears on a carrier that actually fits the MCP251863
-- [ ] Image format and compression strategy for CamCapture
+- [ ] Imagery downlink budget: how much of a pass an image may take depends on the link chosen in [BAC-SBC-TN-002](BAC-SBC-TN-002.md)
 - [ ] FDIR behavior when CspBridge loses CAN connectivity (NODE_LOST event exists, autonomous safing TBD)
 - [ ] Watchdog timer configuration for F Prime process
 - [ ] Space to ground link: the deployment reaches the ground over `Drv::TcpClient` on WiFi, which is a

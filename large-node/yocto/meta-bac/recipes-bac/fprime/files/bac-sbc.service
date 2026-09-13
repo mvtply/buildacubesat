@@ -12,8 +12,11 @@ Type=simple
 # defaults used if that file is absent. BacSbc retries until the GDS is reachable.
 Environment=BAC_GDS_HOST=192.168.3.121
 Environment=BAC_GDS_PORT=50000
+# CAN interface and image directory, overridable in /data/bac-sbc.env.
+Environment=BAC_CAN_IF=can0
+Environment=BAC_IMAGE_DIR=/data/images
 EnvironmentFile=-/data/bac-sbc.env
-ExecStart=/usr/bin/bac-sbc -a ${BAC_GDS_HOST} -p ${BAC_GDS_PORT}
+ExecStart=/usr/bin/bac-sbc -a ${BAC_GDS_HOST} -p ${BAC_GDS_PORT} -c ${BAC_CAN_IF} -i ${BAC_IMAGE_DIR}
 Restart=always
 RestartSec=5
 

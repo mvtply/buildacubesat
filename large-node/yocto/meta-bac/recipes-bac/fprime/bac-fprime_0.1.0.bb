@@ -24,13 +24,15 @@ SRC_URI = " \
     file://bac-sbc.service \
     file://bac-fprime-dirs.conf \
     file://bac-sbc.env.example \
+    file://bac-thumbnail \
+    file://90-bac.preset \
 "
 
 inherit systemd
 SYSTEMD_SERVICE:${PN} = "bac-sbc.service"
 SYSTEMD_AUTO_ENABLE = "enable"
 
-RDEPENDS:${PN} = "libstdc++"
+RDEPENDS:${PN} = "libstdc++ jpeg-tools"
 
 # Prebuilt binary not produced by the Yocto toolchain: relax the linker-flags
 # QA check (it uses the ARM GNU toolchain's defaults, not Yocto LDFLAGS).
@@ -63,6 +65,13 @@ do_install() {
     install -d ${D}${nonarch_libdir}/tmpfiles.d
     install -m 0644 ${WORKDIR}/bac-fprime-dirs.conf ${D}${nonarch_libdir}/tmpfiles.d/bac-fprime-dirs.conf
 
+    # Preview helper run by CamCapture after every capture.
+    install -m 0755 ${WORKDIR}/bac-thumbnail ${D}${bindir}/bac-thumbnail
+
+    # Enable the stock tmpfiles cleaner.
+    install -d ${D}${systemd_unitdir}/system-preset
+    install -m 0644 ${WORKDIR}/90-bac.preset ${D}${systemd_unitdir}/system-preset/90-bac.preset
+
     # GDS config template, seeded to /data/bac-sbc.env on first boot (tmpfiles).
     install -d ${D}${datadir}/bac
     install -m 0644 ${WORKDIR}/bac-sbc.env.example ${D}${datadir}/bac/bac-sbc.env.example
@@ -70,8 +79,10 @@ do_install() {
 
 FILES:${PN} = " \
     ${bindir}/bac-sbc \
+    ${bindir}/bac-thumbnail \
     ${sysconfdir}/fprime \
     ${systemd_system_unitdir}/bac-sbc.service \
     ${nonarch_libdir}/tmpfiles.d/bac-fprime-dirs.conf \
+    ${systemd_unitdir}/system-preset/90-bac.preset \
     ${datadir}/bac/bac-sbc.env.example \
 "

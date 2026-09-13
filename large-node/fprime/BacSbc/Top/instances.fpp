@@ -56,8 +56,9 @@ module BacSbc {
     stack size Default.STACK_SIZE \
     priority 50
 
+  # 30 s of capture at 0.25 Hz: 8 schedIn, 8 pingIn and the commands behind them.
   instance camCapture: BacSbc.CamCapture base id 0x10007000 \
-    queue size Default.QUEUE_SIZE \
+    queue size 30 \
     stack size Default.STACK_SIZE \
     priority 90
 

@@ -18,13 +18,16 @@ register_fprime_library(
 )
 
 ### Unit Tests ###
-# register_fprime_ut(
-#     AUTOCODER_INPUTS
-#         "${CMAKE_CURRENT_LIST_DIR}/CamCapture.fpp"
-#     SOURCES
-#         "${CMAKE_CURRENT_LIST_DIR}/test/ut/CamCaptureTestMain.cpp"
-#         "${CMAKE_CURRENT_LIST_DIR}/test/ut/CamCaptureTester.cpp"
-#     DEPENDS
-#         STest # For rules-based testing
-#     UT_AUTO_HELPERS
-# )
+register_fprime_ut(
+    AUTOCODER_INPUTS
+        "${CMAKE_CURRENT_LIST_DIR}/CamCapture.fpp"
+    SOURCES
+        "${CMAKE_CURRENT_LIST_DIR}/test/ut/CamCaptureTestMain.cpp"
+        "${CMAKE_CURRENT_LIST_DIR}/test/ut/CamCaptureTester.cpp"
+    UT_AUTO_HELPERS
+)
+if(TEST BacSbc_Components_CamCapture_ut_exe)
+    # Framework message queues are never freed; see test/ut/lsan.supp.
+    set_tests_properties(BacSbc_Components_CamCapture_ut_exe PROPERTIES
+        ENVIRONMENT "LSAN_OPTIONS=suppressions=${CMAKE_CURRENT_LIST_DIR}/test/ut/lsan.supp:print_suppressions=0")
+endif()

@@ -14,10 +14,13 @@ telemetry. The image updates over the air with **RAUC** A/B slots.
 CAN transport (libcsp SocketCAN) lives in the `Roci.CspInterface` driver. On
 top of it, `CspBridge` decodes MCU housekeeping, heartbeats and alerts and
 sends telecommands, time, SYNC and parameter reads down to the nodes;
-`HkCollector` reads the carrier's local I2C sensors (INA260, BNO086). The
-components have unit tests on the native target. Remaining items: `can0`
-bring-up on the real BAC carrier (the stock CM4 IO board has no MCP251863), and
-the `CamCapture` libcamera pipeline.
+`HkCollector` reads the carrier's local I2C sensors (INA260, BNO086), and
+`CamCapture` takes stills from the CSI cameras and stores them on the
+persistent partition for downlink through `Svc::FileDownlink`. The components
+have unit tests on the native target. Remaining items: `can0` bring-up on the
+real BAC carrier (the stock CM4 IO board has no MCP251863), imaging on a real
+camera, and the space to ground link itself
+([BAC-SBC-TN-002](docs/BAC-SBC-TN-002.md)).
 
 Earlier milestone: native x86 build + fprime-gds integration validated
 (12/12 command tests). Hardware-dependent code compiles in stub mode natively.
@@ -211,7 +214,7 @@ cross-compile (step 1) must run before the image build (step 2).
 | `Roci.CspInterface` | passive | CSP transport driver (libcsp + SocketCAN), served over ports |
 | `CspBridge` | 40 | CSP protocol logic: decode MCU housekeeping/heartbeat/alerts, send telecommands/time/SYNC/parameters |
 | `HkCollector` | 50 | Collects HK from local I2C sensors (INA260, BNO086) |
-| `CamCapture` | 90 | Captures images from dual CSI cameras |
+| `CamCapture` | 90 | Stills from the dual CSI cameras, stored on /data and downlinked on request |
 
 ### Framework Components (via F Prime v4 Subtopologies)
 
@@ -232,4 +235,7 @@ cross-compile (step 1) must run before the image build (step 2).
 7. ~~MCU uplink + CspInterface driver~~: complete (telecommands, time, SYNC, parameters; unit-tested) (#107, #109)
 8. **CAN interface bring-up**: `can0` via the MCP251863 SPI overlay, on the real BAC carrier (#71)
 9. **End-to-end test**: STM32 MCU ↔ CAN ↔ CM5 SBC (issue #96 bench)
-10. **CamCapture integration**: CSI cameras via libcamera (#72)
+10. ~~CamCapture integration~~: capture, storage and ground downlink implemented and unit tested;
+    pending validation on a real camera (#72)
+11. **Space to ground link**: no radio exists in hardware or software. Options and open decisions in
+    [BAC-SBC-TN-002](docs/BAC-SBC-TN-002.md)

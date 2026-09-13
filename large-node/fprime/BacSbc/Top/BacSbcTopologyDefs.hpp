@@ -52,7 +52,8 @@ namespace BacSbc_hkCollector {
 enum { WARN = 3, FATAL = 5 };
 }
 namespace BacSbc_camCapture {
-enum { WARN = 3, FATAL = 5 };
+// 36 s and 60 s at 0.25 Hz; a capture blocks for up to 30 s.
+enum { WARN = 9, FATAL = 15 };
 }
 namespace BacSbc_rateGroup1 {
 enum { WARN = 3, FATAL = 5 };
@@ -87,7 +88,7 @@ struct TopologyState {
     FileHandling::SubtopologyState fileHandling;  //!< Subtopology state for FileHandling
     const char* canInterface = "can0";            //!< Selected CAN interface for CSP
     int i2cBus = 1;                               //!< I2C bus for sensors
-    const char* imageStorageDir = "/cf/images";   //!< Image storage directory
+    const char* imageStorageDir = "/data/images";  //!< Image storage directory
 };
 
 namespace PingEntries = ::PingEntries;
