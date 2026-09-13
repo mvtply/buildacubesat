@@ -63,6 +63,16 @@ repos:
         types: [c]
         files: ^small-node/(app|boards)/.*\.(c|h)$
 
+  # always_run: a submodule bump changes the upstream file.
+  - repo: local
+    hooks:
+      - id: check-config-override
+        name: fprime config override drift
+        entry: python3 scripts/check-config-override.py
+        language: system
+        pass_filenames: false
+        always_run: true
+
 # Note: west build check and clang-tidy require a full Zephyr build
 # environment with compile_commands.json. These are suited for CI
 # pipelines, not local pre-push hooks. See docs/BAC-FSW-QA-001.md

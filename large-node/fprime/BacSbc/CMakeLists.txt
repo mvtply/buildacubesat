@@ -11,6 +11,8 @@
 # Topology and Components
 ###
 
+# Before Top/: config overrides apply in order of detection.
+add_fprime_subdirectory("${CMAKE_CURRENT_LIST_DIR}/RociConfig/")
 add_fprime_subdirectory("${CMAKE_CURRENT_LIST_DIR}/Components/")
 add_fprime_subdirectory("${CMAKE_CURRENT_LIST_DIR}/Top/")
 
