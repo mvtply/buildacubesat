@@ -151,29 +151,37 @@ The OS image, its boot path and the A/B OTA mechanism are described in
 
 ### 4.1 CspBridge (Priority 40)
 
-Bridges CubeSat Space Protocol traffic between the CAN bus (MCU nodes)
-and the F Prime component framework. Uses libcsp with SocketCAN backend.
+Encodes and decodes the BAC protocol for the MCU nodes. The CSP transport
+(libcsp over SocketCAN) is `Roci::CspInterface`; the bridge only uses its ports.
 
-- **RX path**: child task (`Os::Task`) blocks on `csp_accept()` → route by CSP port → deserialize → log/forward
-- **TX path**: `sendCspPacket()` → `csp_connect()` → `csp_send()` via SocketCAN
+- **RX path**: `Roci::CspInterface` delivers each packet on `cspRecv`; the bridge routes it by CSP port and decodes it
+- **TX path**: `cspSend` (one way) and `cspTransact` (request and reply) on `Roci::CspInterface`
 - **Packet routing**: switch on destination port — heartbeat (8), HK (11), FDIR (17), power alert (16) — per `csp_ports.h`
-- **FDIR**: tracks per-node heartbeat sequence numbers; emits NODE_LOST event on timeout
-- **Conditional compilation**: `BAC_HAS_LIBCSP` guard — stub mode for native x86 builds
-- **Stack size**: 64 KiB (handles libcsp worker thread)
-- **FPP model**: commands (NOOP, RESET_COUNTERS), telemetry (rxCount, txCount, errCount, lastRxNode), events (CONNECTED, DISCONNECTED, PACKET_RX, PACKET_TX, ERROR, NODE_LOST), ports (schedIn, pingIn/pingOut)
+- **FDIR**: emits NODE_LOST when a tracked node sends no heartbeat for `HEARTBEAT_TIMEOUT_S`, NODE_RECOVERED on the next one
+- **Stub mode**: builds without libcsp (native x86) run `Roci::CspInterface` in stub mode, which reports `TRANSPORT_STUB`
+- **Alerts**: FDIR (port 17) and power (port 16) alerts become `MCU_FDIR_ALERT` and `MCU_POWER_ALERT`
+  events with typed fields, counted on `fdirAlertCount` and `pwrAlertCount`. Values outside the wire
+  enums are reported as protocol errors.
+- **Heartbeats**: counted per node on `mcu1HbCount`, `mcu2HbCount` and `epsHbCount`.
+- **FPP model**: commands (RESET_COUNTERS, SEND_MCU_CMD, SET_MCU_TIME, SEND_MCU_SYNC, READ_MCU_PARAM),
+  telemetry (rxCount, txCount, errCount, lastRxNode, aliveNodes, mcu1Hk/mcu2Hk/epsHk, fdirAlertCount,
+  pwrAlertCount, mcu1HbCount/mcu2HbCount/epsHbCount), events (PACKET_RX, PACKET_TX, ERROR, NODE_LOST,
+  NODE_RECOVERED, MCU_FDIR_ALERT, MCU_POWER_ALERT, MCU_CMD_ACK, MCU_TIME_SENT, MCU_PARAM_VALUE and their
+  failure counterparts), ports (schedIn, cspSend/cspTransact/cspRecv, pingIn/pingOut)
 
 ### 4.2 HkCollector (Priority 50)
 
 Collects housekeeping telemetry from:
 - Local I2C sensors: INA260 × 2 (voltage, current, power), BNO086 (orientation, temp)
-- MCU heartbeats and HK packets (forwarded by CspBridge)
 
 Scheduled by the 1 Hz rate group. Publishes telemetry channels for downlink.
 
 - **INA260 reads**: Linux I2C userspace API (`/dev/i2c-N`), registers 0x01 (current, 1.25 mA/LSB), 0x02 (voltage, 1.25 mV/LSB), 0x03 (power, 10 mW/LSB)
 - **BNO086** (SH-2): read by an F´ component using CEVA's open-source SH-2 driver. On v1r1 it sits on I2C; v2r1 keeps the BNO086 but moves it to **SPI or UART** to avoid the RP1 clock-stretching issue. No kernel driver is required (the component talks to the part directly)
 - **Conditional compilation**: `__linux__` guard for I2C syscalls
-- **FPP model**: commands (NOOP, RESET, POLL_SENSORS), telemetry (mainVoltage/Current/Power, auxVoltage/Current/Power, imuQuat[W/X/Y/Z], imuTemp, mcuHbCount), events (SENSOR_READ_OK, SENSOR_READ_FAIL, MCU_HEARTBEAT_RX), ports (schedIn, pingIn/pingOut)
+- **FPP model**: commands (RESET, POLL_SENSORS), telemetry (mainVoltage/Current/Power,
+  auxVoltage/Current/Power, imuQuat[W/X/Y/Z], imuTemp), events (SENSOR_READ_OK, SENSOR_READ_FAIL), ports
+  (schedIn, i2cWriteRead/i2cWrite/i2cRead, pingIn/pingOut)
 
 ### 4.3 CamCapture (Priority 90)
 
@@ -374,7 +382,7 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
       decisions are in [BAC-SBC-TN-002](BAC-SBC-TN-002.md); the framing above is already CCSDS, so the
       missing pieces are the byte stream driver and the radio itself
 - [ ] Sensor addresses: v2r1 moves current sensing to INA228 (2 of its 16 addresses, TBD pending the v2 I2C bus map) and the BNO086 IMU off I2C to SPI/UART; refresh `i2c_addrs.h` and freeze the INA228 calibration constants once the bus map is assigned (bac-hardware #44)
-- [ ] CspBridge → HkCollector data forwarding (typed F Prime port for MCU HK packets)
+- [x] CspBridge to HkCollector forwarding: not needed, heartbeat counts are CspBridge channels
 - [x] Validate v4 subtopology names and accessor syntax (CdhCore, ComCcsds, DataProducts, FileHandling) — validated by the native and aarch64 builds
 - [x] Validate autocoded function API (configureTopology, setBaseIds, etc.) — validated by the builds
 - [ ] CAN_2 failover — not available (v1r1 has single MCP251863)

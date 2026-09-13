@@ -145,6 +145,9 @@ class CspBridge final : public CspBridgeComponentBase {
     /// Process heartbeat message from an MCU node.
     void handleHeartbeat(U8 srcNode, const U8* data, U32 size);
 
+    /// Publish the heartbeat count of one node on its own channel.
+    void publishHeartbeatCount(U8 srcNode);
+
     /// Process housekeeping packet from an MCU node.
     void handleHkPacket(U8 srcNode, const U8* data, U32 size);
 
@@ -177,7 +180,10 @@ class CspBridge final : public CspBridgeComponentBase {
 
     U32 m_rxCount;    //!< Packets received from CSP
     U32 m_txCount;    //!< Packets sent to CSP
-    U32 m_errCount;   //!< Cumulative error counter
+    U32 m_errCount;        //!< Cumulative error counter
+    U32 m_fdirAlertCount;  //!< FDIR alerts received from MCU nodes
+    U32 m_pwrAlertCount;   //!< Power alerts received from MCU nodes
+    U32 m_hbCount[MAX_NODES];  //!< Heartbeats received, per CSP node address
     U8 m_lastRxNode;  //!< CSP node of last received packet
     U16 m_cmdSeq;     //!< Monotonic bac_cmd_msg sequence number
 

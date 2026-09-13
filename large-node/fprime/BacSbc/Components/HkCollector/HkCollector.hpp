@@ -112,9 +112,6 @@ class HkCollector final : public HkCollectorComponentBase {
     // Outbound SHTP sequence number for the BNO086 control channel.
     U8 m_imuSeq;
 
-    // MCU heartbeat tracking
-    U32 m_mcuHbCount;
-
     // True while the power monitors were readable on the last cycle. Used to log
     // a read failure only on the OK->FAIL edge (avoids 1 Hz warning spam when the
     // bus or sensors are absent, e.g. on the dev board / native host).

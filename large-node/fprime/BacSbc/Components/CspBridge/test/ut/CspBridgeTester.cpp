@@ -199,32 +199,6 @@ void CspBridgeTester ::test_hk_decode() {
     ASSERT_TLM_epsHk_SIZE(1);
 }
 
-void CspBridgeTester ::test_alert_decode() {
-    struct bac_fdir_alert fdir;
-    std::memset(&fdir, 0, sizeof(fdir));
-    fdir.severity = BAC_FDIR_ERROR;
-    fdir.subsystem = 2;
-    fdir.error_code = 0x0102U;
-    fdir.timestamp_s = 3600;
-    fdir.context = 0xDEADBEEFU;
-    this->injectPacket(BAC_NODE_EPS, BAC_PORT_FDIR, reinterpret_cast<const U8*>(&fdir), static_cast<U32>(sizeof(fdir)));
-    ASSERT_EVENTS_ERROR_SIZE(1);
-    ASSERT_EVENTS_ERROR(0, "FDIR node 4 sev=2 code=0x0102 ctx=0xDEADBEEF");
-    this->clearHistory();
-
-    struct bac_pwr_alert pwr;
-    std::memset(&pwr, 0, sizeof(pwr));
-    pwr.alert_type = BAC_PWR_UNDER_VOLTAGE;
-    pwr.rail_id = BAC_RAIL_3V3_MAIN;
-    pwr.measured = 3100;
-    pwr.threshold = 3200;
-    pwr.timestamp_s = 3601;
-    this->injectPacket(BAC_NODE_EPS, BAC_PORT_PWR_ALERT, reinterpret_cast<const U8*>(&pwr),
-                       static_cast<U32>(sizeof(pwr)));
-    ASSERT_EVENTS_ERROR_SIZE(1);
-    ASSERT_EVENTS_ERROR(0, "PWR node 4 rail=0 type=0 meas=3100mV thresh=3200mV");
-}
-
 void CspBridgeTester ::test_power_alert_units() {
     struct bac_pwr_alert ot;
     std::memset(&ot, 0, sizeof(ot));
@@ -234,8 +208,9 @@ void CspBridgeTester ::test_power_alert_units() {
     ot.threshold = 700;
     this->injectPacket(BAC_NODE_EPS, BAC_PORT_PWR_ALERT, reinterpret_cast<const U8*>(&ot),
                        static_cast<U32>(sizeof(ot)));
-    ASSERT_EVENTS_ERROR_SIZE(1);
-    ASSERT_EVENTS_ERROR(0, "PWR node 4 rail=1 type=3 meas=710dC thresh=700dC");
+    ASSERT_EVENTS_MCU_POWER_ALERT_SIZE(1);
+    ASSERT_EVENTS_MCU_POWER_ALERT(0, McuNode(McuNode::EPS), PwrRail(PwrRail::RAIL_3V3_AUX),
+                                  PwrAlertType(PwrAlertType::OVER_TEMP), 710, 700, "dC");
     this->clearHistory();
 
     struct bac_pwr_alert oc;
@@ -246,8 +221,9 @@ void CspBridgeTester ::test_power_alert_units() {
     oc.threshold = 1200;
     this->injectPacket(BAC_NODE_EPS, BAC_PORT_PWR_ALERT, reinterpret_cast<const U8*>(&oc),
                        static_cast<U32>(sizeof(oc)));
-    ASSERT_EVENTS_ERROR_SIZE(1);
-    ASSERT_EVENTS_ERROR(0, "PWR node 4 rail=3 type=2 meas=1500mA thresh=1200mA");
+    ASSERT_EVENTS_MCU_POWER_ALERT_SIZE(1);
+    ASSERT_EVENTS_MCU_POWER_ALERT(0, McuNode(McuNode::EPS), PwrRail(PwrRail::RAIL_5V_MAIN),
+                                  PwrAlertType(PwrAlertType::OVER_CURRENT), 1500, 1200, "mA");
     this->clearHistory();
 
     struct bac_pwr_alert uv;
@@ -258,8 +234,9 @@ void CspBridgeTester ::test_power_alert_units() {
     uv.threshold = 3200;
     this->injectPacket(BAC_NODE_EPS, BAC_PORT_PWR_ALERT, reinterpret_cast<const U8*>(&uv),
                        static_cast<U32>(sizeof(uv)));
-    ASSERT_EVENTS_ERROR_SIZE(1);
-    ASSERT_EVENTS_ERROR(0, "PWR node 4 rail=0 type=0 meas=3100mV thresh=3200mV");
+    ASSERT_EVENTS_MCU_POWER_ALERT_SIZE(1);
+    ASSERT_EVENTS_MCU_POWER_ALERT(0, McuNode(McuNode::EPS), PwrRail(PwrRail::RAIL_3V3_MAIN),
+                                  PwrAlertType(PwrAlertType::UNDER_VOLTAGE), 3100, 3200, "mV");
 }
 
 void CspBridgeTester ::test_short_packets() {
@@ -547,6 +524,85 @@ void CspBridgeTester ::test_read_mcu_param() {
     this->dispatchOne();
     ASSERT_EVENTS_MCU_PARAM_NO_REPLY_SIZE(1);
     ASSERT_CMD_RESPONSE(0, CspBridge::OPCODE_READ_MCU_PARAM, 42, Fw::CmdResponse::EXECUTION_ERROR);
+}
+
+void CspBridgeTester ::test_fdir_alert() {
+    struct bac_fdir_alert alert;
+    std::memset(&alert, 0, sizeof(alert));
+    alert.severity = BAC_FDIR_ERROR;
+    alert.subsystem = 3;
+    alert.error_code = 0x0102;
+    alert.timestamp_s = 4242;
+    alert.context = 0xDEADBEEF;
+
+    this->injectPacket(BAC_NODE_EPS, BAC_PORT_FDIR, reinterpret_cast<const U8*>(&alert),
+                       static_cast<U32>(sizeof(alert)));
+
+    ASSERT_EVENTS_MCU_FDIR_ALERT_SIZE(1);
+    ASSERT_EVENTS_MCU_FDIR_ALERT(0, McuNode(McuNode::EPS), FdirSeverity(FdirSeverity::ERROR), 3, 0x0102, 0xDEADBEEF);
+    ASSERT_EVENTS_ERROR_SIZE(0);
+    ASSERT_TLM_fdirAlertCount_SIZE(1);
+    ASSERT_TLM_fdirAlertCount(0, 1);
+}
+
+void CspBridgeTester ::test_power_alert() {
+    struct bac_pwr_alert alert;
+    std::memset(&alert, 0, sizeof(alert));
+    alert.alert_type = BAC_PWR_UNDER_VOLTAGE;
+    alert.rail_id = BAC_RAIL_5V_MAIN;
+    alert.measured = 4600;
+    alert.threshold = 4750;
+    alert.timestamp_s = 99;
+
+    this->injectPacket(BAC_NODE_EPS, BAC_PORT_PWR_ALERT, reinterpret_cast<const U8*>(&alert),
+                       static_cast<U32>(sizeof(alert)));
+
+    ASSERT_EVENTS_MCU_POWER_ALERT_SIZE(1);
+    ASSERT_EVENTS_MCU_POWER_ALERT(0, McuNode(McuNode::EPS), PwrRail(PwrRail::RAIL_5V_MAIN),
+                                  PwrAlertType(PwrAlertType::UNDER_VOLTAGE), 4600, 4750, "mV");
+    ASSERT_EVENTS_ERROR_SIZE(0);
+    ASSERT_TLM_pwrAlertCount_SIZE(1);
+    ASSERT_TLM_pwrAlertCount(0, 1);
+}
+
+void CspBridgeTester ::test_alert_validation() {
+    struct bac_fdir_alert fdir;
+    std::memset(&fdir, 0, sizeof(fdir));
+    fdir.severity = 9;
+    this->injectPacket(BAC_NODE_EPS, BAC_PORT_FDIR, reinterpret_cast<const U8*>(&fdir),
+                       static_cast<U32>(sizeof(fdir)));
+
+    struct bac_pwr_alert pwr;
+    std::memset(&pwr, 0, sizeof(pwr));
+    pwr.rail_id = 7;
+    pwr.alert_type = BAC_PWR_OVER_TEMP;
+    this->injectPacket(BAC_NODE_EPS, BAC_PORT_PWR_ALERT, reinterpret_cast<const U8*>(&pwr),
+                       static_cast<U32>(sizeof(pwr)));
+
+    ASSERT_EVENTS_MCU_FDIR_ALERT_SIZE(0);
+    ASSERT_EVENTS_MCU_POWER_ALERT_SIZE(0);
+    ASSERT_EVENTS_ERROR_SIZE(2);
+}
+
+void CspBridgeTester ::test_heartbeat_counts() {
+    this->injectHeartbeat(BAC_NODE_EPS, 5);
+    this->injectHeartbeat(BAC_NODE_MCU1, 6);
+    this->injectHeartbeat(BAC_NODE_EPS, 7);
+
+    ASSERT_TLM_epsHbCount_SIZE(2);
+    ASSERT_TLM_epsHbCount(1, 2);
+    ASSERT_TLM_mcu1HbCount_SIZE(1);
+    ASSERT_TLM_mcu1HbCount(0, 1);
+    ASSERT_TLM_mcu2HbCount_SIZE(0);
+
+    this->injectHeartbeat(9, 8);
+    ASSERT_TLM_epsHbCount_SIZE(2);
+    ASSERT_TLM_mcu1HbCount_SIZE(1);
+
+    this->sendCmd_RESET_COUNTERS(0, 50);
+    this->dispatchOne();
+    ASSERT_TLM_epsHbCount(2, 0);
+    ASSERT_TLM_mcu1HbCount(1, 0);
 }
 
 }  // namespace BacSbc

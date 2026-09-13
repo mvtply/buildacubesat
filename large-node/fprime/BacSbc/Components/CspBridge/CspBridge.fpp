@@ -32,14 +32,6 @@ module BacSbc {
         errorCount: U16
     }
 
-    @ Addressable MCU nodes on the CSP bus. Values are CSP node addresses;
-    @ compile-time checked against bac/node_ids.h in CspBridge.cpp.
-    enum McuNode: U8 {
-        MCU1 = 2
-        MCU2 = 3
-        EPS = 4
-    } default EPS
-
     @ MCU telecommand identifiers carried in bac_cmd_msg.cmd_id. Values are
     @ enum bac_cmd_id; compile-time checked in CspBridge.cpp.
     enum McuCmdId: U8 {
@@ -51,6 +43,38 @@ module BacSbc {
         EXIT_SAFE = 5
         REBOOT = 6
     } default NOP
+
+    @ Addressable MCU nodes on the CSP bus. Values are CSP node addresses;
+    @ compile-time checked against bac/node_ids.h in CspBridge.cpp.
+    enum McuNode: U8 {
+        MCU1 = 2
+        MCU2 = 3
+        EPS = 4
+    } default EPS
+
+    @ FDIR alert severity (enum bac_fdir_severity)
+    enum FdirSeverity: U8 {
+        INFO = 0
+        WARNING = 1
+        ERROR = 2
+        CRITICAL = 3
+    } default INFO
+
+    @ Power alert type (enum bac_pwr_alert_type)
+    enum PwrAlertType: U8 {
+        UNDER_VOLTAGE = 0
+        OVER_VOLTAGE = 1
+        OVER_CURRENT = 2
+        OVER_TEMP = 3
+    } default UNDER_VOLTAGE
+
+    @ bacBus power rail (enum bac_pwr_rail)
+    enum PwrRail: U8 {
+        RAIL_3V3_MAIN = 0
+        RAIL_3V3_AUX = 1
+        RAIL_VBAT = 2
+        RAIL_5V_MAIN = 3
+    } default RAIL_3V3_MAIN
 
     @ MCU readable configuration parameters carried in bac_param_req. Values
     @ are enum bac_param_id; compile-time checked in CspBridge.cpp. (FPP
@@ -153,6 +177,21 @@ module BacSbc {
         @ Decoded housekeeping from the EPS node (CSP node 4).
         telemetry epsHk: NodeHk
 
+        @ FDIR alerts received from MCU nodes since the last reset.
+        telemetry fdirAlertCount: U32
+
+        @ Power alerts received from MCU nodes since the last reset.
+        telemetry pwrAlertCount: U32
+
+        @ Heartbeats received from MCU-1 since the last reset.
+        telemetry mcu1HbCount: U32
+
+        @ Heartbeats received from MCU-2 since the last reset.
+        telemetry mcu2HbCount: U32
+
+        @ Heartbeats received from the EPS node since the last reset.
+        telemetry epsHbCount: U32
+
         # ------------------------------------------------------------------
         # Events
         # ------------------------------------------------------------------
@@ -181,6 +220,29 @@ module BacSbc {
         ) \
             severity warning high \
             format "CspBridge: error - {}"
+
+        @ FDIR alert from an MCU node
+        event MCU_FDIR_ALERT(
+            node: McuNode,
+            level: FdirSeverity,
+            subsystem: U8,
+            errorCode: U16,
+            context: U32
+        ) \
+            severity warning high \
+            format "CspBridge: FDIR from node {}, level {}, subsystem {}, code {}, context {}"
+
+        @ Power alert from an MCU node
+        event MCU_POWER_ALERT(
+            node: McuNode,
+            rail: PwrRail,
+            alertType: PwrAlertType,
+            measured: U16,
+            threshold: U16,
+            unit: string size 4
+        ) \
+            severity warning high \
+            format "CspBridge: power alert from node {}, rail {}, {}, measured {} against {} {}"
 
         @ MCU node heartbeat lost - FDIR condition.
         event NODE_LOST(

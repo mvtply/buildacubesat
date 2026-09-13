@@ -14,11 +14,6 @@ TEST(Decode, HkPerNodeChannels) {
     tester.test_hk_decode();
 }
 
-TEST(Decode, Alerts) {
-    BacSbc::CspBridgeTester tester;
-    tester.test_alert_decode();
-}
-
 TEST(Decode, PowerAlertUnits) {
     BacSbc::CspBridgeTester tester;
     tester.test_power_alert_units();
@@ -77,6 +72,26 @@ TEST(Uplink, SendMcuSync) {
 TEST(Uplink, ReadMcuParam) {
     BacSbc::CspBridgeTester tester;
     tester.test_read_mcu_param();
+}
+
+TEST(Alerts, FdirAlert) {
+    BacSbc::CspBridgeTester tester;
+    tester.test_fdir_alert();
+}
+
+TEST(Alerts, PowerAlert) {
+    BacSbc::CspBridgeTester tester;
+    tester.test_power_alert();
+}
+
+TEST(Alerts, UnknownValuesAreErrors) {
+    BacSbc::CspBridgeTester tester;
+    tester.test_alert_validation();
+}
+
+TEST(Downlink, HeartbeatCounts) {
+    BacSbc::CspBridgeTester tester;
+    tester.test_heartbeat_counts();
 }
 
 

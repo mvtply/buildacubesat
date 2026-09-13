@@ -54,6 +54,28 @@ static_assert(static_cast<int>(McuParamId::BAT_OV_MV) == BAC_PARAM_BAT_OV_MV,
               "McuParamId::BAT_OV_MV must match bac_param_id");
 static_assert(static_cast<int>(McuParamId::OT_MC) == BAC_PARAM_OT_MC, "McuParamId::OT_MC must match bac_param_id");
 
+static_assert(static_cast<int>(FdirSeverity::INFO) == BAC_FDIR_INFO, "FdirSeverity::INFO must match bac_fdir_severity");
+static_assert(static_cast<int>(FdirSeverity::WARNING) == BAC_FDIR_WARNING,
+              "FdirSeverity::WARNING must match bac_fdir_severity");
+static_assert(static_cast<int>(FdirSeverity::ERROR) == BAC_FDIR_ERROR,
+              "FdirSeverity::ERROR must match bac_fdir_severity");
+static_assert(static_cast<int>(FdirSeverity::CRITICAL) == BAC_FDIR_CRITICAL,
+              "FdirSeverity::CRITICAL must match bac_fdir_severity");
+static_assert(static_cast<int>(PwrAlertType::UNDER_VOLTAGE) == BAC_PWR_UNDER_VOLTAGE,
+              "PwrAlertType::UNDER_VOLTAGE must match bac_pwr_alert_type");
+static_assert(static_cast<int>(PwrAlertType::OVER_VOLTAGE) == BAC_PWR_OVER_VOLTAGE,
+              "PwrAlertType::OVER_VOLTAGE must match bac_pwr_alert_type");
+static_assert(static_cast<int>(PwrAlertType::OVER_CURRENT) == BAC_PWR_OVER_CURRENT,
+              "PwrAlertType::OVER_CURRENT must match bac_pwr_alert_type");
+static_assert(static_cast<int>(PwrAlertType::OVER_TEMP) == BAC_PWR_OVER_TEMP,
+              "PwrAlertType::OVER_TEMP must match bac_pwr_alert_type");
+static_assert(static_cast<int>(PwrRail::RAIL_3V3_MAIN) == BAC_RAIL_3V3_MAIN,
+              "PwrRail::RAIL_3V3_MAIN must match bac_pwr_rail");
+static_assert(static_cast<int>(PwrRail::RAIL_3V3_AUX) == BAC_RAIL_3V3_AUX,
+              "PwrRail::RAIL_3V3_AUX must match bac_pwr_rail");
+static_assert(static_cast<int>(PwrRail::RAIL_VBAT) == BAC_RAIL_VBAT, "PwrRail::RAIL_VBAT must match bac_pwr_rail");
+static_assert(static_cast<int>(PwrRail::RAIL_5V_MAIN) == BAC_RAIL_5V_MAIN,
+              "PwrRail::RAIL_5V_MAIN must match bac_pwr_rail");
 static_assert(BAC_PORT_HEARTBEAT <= BAC_PORT_MAX, "heartbeat port out of bind range");
 static_assert(BAC_PORT_SYNC <= BAC_PORT_MAX, "sync port out of bind range");
 static_assert(BAC_PORT_TIME <= BAC_PORT_MAX, "time port out of bind range");
@@ -99,9 +121,12 @@ CspBridge ::CspBridge(const char* const compName)
       m_rxCount(0),
       m_txCount(0),
       m_errCount(0),
+      m_fdirAlertCount(0),
+      m_pwrAlertCount(0),
       m_lastRxNode(0),
       m_cmdSeq(0),
       m_tick(1) {
+    std::memset(m_hbCount, 0, sizeof(m_hbCount));
     std::memset(m_lastHeartbeatSeq, 0, sizeof(m_lastHeartbeatSeq));
     std::memset(m_lastHeartbeatUptime, 0, sizeof(m_lastHeartbeatUptime));
     std::memset(m_lastTimeSyncTick, 0, sizeof(m_lastTimeSyncTick));
@@ -162,6 +187,8 @@ void CspBridge ::schedIn_handler(FwIndexType portNum, U32 context) {
     this->tlmWrite_errCount(m_errCount);
     this->tlmWrite_lastRxNode(m_lastRxNode);
     this->tlmWrite_aliveNodes(alive);
+    this->tlmWrite_fdirAlertCount(m_fdirAlertCount);
+    this->tlmWrite_pwrAlertCount(m_pwrAlertCount);
 }
 
 void CspBridge ::pingIn_handler(FwIndexType portNum, U32 key) {
@@ -226,10 +253,28 @@ void CspBridge ::handleHeartbeat(U8 srcNode, const U8* data, U32 size) {
             this->log_WARNING_HI_NODE_REBOOTED(toMcuNode(srcNode), lastUptime, hb->uptime_s);
             m_timeSyncDue[srcNode] = true;
         }
+        m_hbCount[srcNode]++;
+        this->publishHeartbeatCount(srcNode);
     }
 
     Fw::Logger::log("CspBridge: heartbeat node=%d state=%d uptime=%ds seq=%u\n", srcNode, hb->node_state, hb->uptime_s,
                     hb->seq);
+}
+
+void CspBridge ::publishHeartbeatCount(U8 srcNode) {
+    switch (srcNode) {
+        case BAC_NODE_MCU1:
+            this->tlmWrite_mcu1HbCount(m_hbCount[srcNode]);
+            break;
+        case BAC_NODE_MCU2:
+            this->tlmWrite_mcu2HbCount(m_hbCount[srcNode]);
+            break;
+        case BAC_NODE_EPS:
+            this->tlmWrite_epsHbCount(m_hbCount[srcNode]);
+            break;
+        default:
+            break;
+    }
 }
 
 void CspBridge ::handleHkPacket(U8 srcNode, const U8* data, U32 size) {
@@ -271,10 +316,17 @@ void CspBridge ::handleFdirAlert(U8 srcNode, const U8* data, U32 size) {
 
     const auto* alert = reinterpret_cast<const struct bac_fdir_alert*>(data);
 
-    char msg[80];
-    (void)snprintf(msg, sizeof(msg), "FDIR node %d sev=%d code=0x%04X ctx=0x%08X", srcNode, alert->severity,
-                   alert->error_code, alert->context);
-    this->log_WARNING_HI_ERROR(Fw::String(msg));
+    if (alert->severity > static_cast<U8>(FdirSeverity::CRITICAL)) {
+        m_errCount++;
+        this->log_WARNING_HI_ERROR(Fw::String("FDIR alert with unknown severity"));
+        return;
+    }
+
+    m_fdirAlertCount++;
+    this->tlmWrite_fdirAlertCount(m_fdirAlertCount);
+    this->log_WARNING_HI_MCU_FDIR_ALERT(toMcuNode(srcNode),
+                                        FdirSeverity(static_cast<FdirSeverity::T>(alert->severity)),
+                                        alert->subsystem, alert->error_code, alert->context);
 }
 
 void CspBridge ::handlePowerAlert(U8 srcNode, const U8* data, U32 size) {
@@ -286,11 +338,19 @@ void CspBridge ::handlePowerAlert(U8 srcNode, const U8* data, U32 size) {
 
     const auto* alert = reinterpret_cast<const struct bac_pwr_alert*>(data);
 
-    char msg[80];
-    (void)snprintf(msg, sizeof(msg), "PWR node %d rail=%d type=%d meas=%d%s thresh=%d%s", srcNode, alert->rail_id,
-                   alert->alert_type, alert->measured, pwrAlertUnit(alert->alert_type), alert->threshold,
-                   pwrAlertUnit(alert->alert_type));
-    this->log_WARNING_HI_ERROR(Fw::String(msg));
+    if ((alert->rail_id > static_cast<U8>(PwrRail::RAIL_5V_MAIN)) ||
+        (alert->alert_type > static_cast<U8>(PwrAlertType::OVER_TEMP))) {
+        m_errCount++;
+        this->log_WARNING_HI_ERROR(Fw::String("power alert with unknown rail or type"));
+        return;
+    }
+
+    m_pwrAlertCount++;
+    this->tlmWrite_pwrAlertCount(m_pwrAlertCount);
+    this->log_WARNING_HI_MCU_POWER_ALERT(toMcuNode(srcNode), PwrRail(static_cast<PwrRail::T>(alert->rail_id)),
+                                         PwrAlertType(static_cast<PwrAlertType::T>(alert->alert_type)),
+                                         alert->measured, alert->threshold,
+                                         Fw::String(pwrAlertUnit(alert->alert_type)));
 }
 
 // ------------------------------------------------------------------
@@ -359,11 +419,19 @@ void CspBridge ::RESET_COUNTERS_cmdHandler(FwOpcodeType opCode, U32 cmdSeq) {
     m_txCount = 0;
     m_errCount = 0;
     m_lastRxNode = 0;
+    m_fdirAlertCount = 0;
+    m_pwrAlertCount = 0;
+    std::memset(m_hbCount, 0, sizeof(m_hbCount));
 
     this->tlmWrite_rxCount(m_rxCount);
     this->tlmWrite_txCount(m_txCount);
     this->tlmWrite_errCount(m_errCount);
     this->tlmWrite_lastRxNode(m_lastRxNode);
+    this->tlmWrite_fdirAlertCount(m_fdirAlertCount);
+    this->tlmWrite_pwrAlertCount(m_pwrAlertCount);
+    for (const U8 node : TRACKED_NODES) {
+        this->publishHeartbeatCount(node);
+    }
 
     this->cmdResponse_out(opCode, cmdSeq, Fw::CmdResponse::OK);
 }

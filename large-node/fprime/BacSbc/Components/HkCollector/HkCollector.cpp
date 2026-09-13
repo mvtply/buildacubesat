@@ -29,7 +29,6 @@ HkCollector ::HkCollector(const char* compName)
       m_imuTemp_dC(0),
       m_imuConfigured(false),
       m_imuSeq(0),
-      m_mcuHbCount(0),
       m_sensorsReady(true) {}
 
 // ------------------------------------------------------------------
@@ -67,7 +66,6 @@ void HkCollector::readSensors() {
     this->tlmWrite_imuQuatY(m_imuQuatY);
     this->tlmWrite_imuQuatZ(m_imuQuatZ);
     this->tlmWrite_imuTemp(m_imuTemp_dC);
-    this->tlmWrite_mcuHbCount(m_mcuHbCount);
 
     if (ok) {
         this->log_DIAGNOSTIC_SENSOR_READ_OK();
@@ -247,7 +245,6 @@ void HkCollector ::pingIn_handler(FwIndexType portNum, U32 key) {
 // ----------------------------------------------------------------------
 
 void HkCollector ::RESET_cmdHandler(FwOpcodeType opCode, U32 cmdSeq) {
-    m_mcuHbCount = 0;
     m_mainVoltage_mV = 0;
     m_mainCurrent_mA = 0;
     m_mainPower_mW = 0;

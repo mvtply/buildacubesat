@@ -58,9 +58,6 @@ module BacSbc {
         telemetry imuTemp: I16 \
             format "{} dC"
 
-        @ Count of MCU heartbeats received since last reset.
-        telemetry mcuHbCount: U32
-
         # ------------------------------------------------------------------
         # Events
         # ------------------------------------------------------------------
@@ -77,13 +74,6 @@ module BacSbc {
         ) \
             severity warning high \
             format "HkCollector: failed to read {} (err={})"
-
-        @ Heartbeat received from an MCU node.
-        event MCU_HEARTBEAT_RX(
-            nodeId: U8
-        ) \
-            severity diagnostic \
-            format "HkCollector: heartbeat from MCU node {}"
 
         # ------------------------------------------------------------------
         # Ports
