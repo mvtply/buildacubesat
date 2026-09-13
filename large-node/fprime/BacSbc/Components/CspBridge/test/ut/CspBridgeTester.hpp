@@ -40,6 +40,9 @@ class CspBridgeTester : public CspBridgeGTestBase {
     //! 64-byte HK packet decode and per-node channel routing
     void test_hk_decode();
 
+    //! FDIR and power alerts decode
+    void test_alert_decode();
+
     //! Power alert units follow the alert type
     void test_power_alert_units();
 

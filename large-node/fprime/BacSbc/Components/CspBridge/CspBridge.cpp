@@ -54,6 +54,18 @@ static_assert(static_cast<int>(McuParamId::BAT_OV_MV) == BAC_PARAM_BAT_OV_MV,
               "McuParamId::BAT_OV_MV must match bac_param_id");
 static_assert(static_cast<int>(McuParamId::OT_MC) == BAC_PARAM_OT_MC, "McuParamId::OT_MC must match bac_param_id");
 
+static_assert(BAC_PORT_HEARTBEAT <= BAC_PORT_MAX, "heartbeat port out of bind range");
+static_assert(BAC_PORT_SYNC <= BAC_PORT_MAX, "sync port out of bind range");
+static_assert(BAC_PORT_TIME <= BAC_PORT_MAX, "time port out of bind range");
+static_assert(BAC_PORT_HK <= BAC_PORT_MAX, "hk port out of bind range");
+static_assert(BAC_PORT_CMD <= BAC_PORT_MAX, "cmd port out of bind range");
+static_assert(BAC_PORT_PARAM <= BAC_PORT_MAX, "param port out of bind range");
+static_assert(BAC_PORT_FUNC <= BAC_PORT_MAX, "func port out of bind range");
+static_assert(BAC_PORT_VERIFY <= BAC_PORT_MAX, "verify port out of bind range");
+static_assert(BAC_PORT_PWR_ALERT <= BAC_PORT_MAX, "power alert port out of bind range");
+static_assert(BAC_PORT_FDIR <= BAC_PORT_MAX, "fdir port out of bind range");
+static_assert(BAC_PORT_FILE <= BAC_PORT_MAX, "file port out of bind range");
+
 //! CSP node addresses monitored for heartbeat loss.
 static constexpr U8 TRACKED_NODES[] = {BAC_NODE_MCU1, BAC_NODE_MCU2, BAC_NODE_EPS};
 

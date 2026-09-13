@@ -49,6 +49,7 @@ if(BAC_CSP_TRANSPORT_ENABLED)
     # libcsp; CMP0077 (NEW) makes libcsp's option() honor this normal variable,
     # and it keeps CspInterface itself static too.
     set(BUILD_SHARED_LIBS OFF)
+    set(CSP_PORT_MAX_BIND 31 CACHE STRING "Maximum number of bindable ports" FORCE)
     add_subdirectory("${BAC_LIBCSP_SRC}" "${CMAKE_BINARY_DIR}/libcsp")
     # libcsp builds with -Werror; it is third-party and we do not control its
     # warnings across toolchains, so do not let them fail our build.

@@ -19,6 +19,10 @@ extern "C" {
 #include <bac/msg_defs.h>
 }
 
+#include <bac/csp_ports.h>
+
+static_assert(BAC_PORT_MAX <= CSP_PORT_MAX_BIND,
+              "CSP_PORT_MAX_BIND is below BAC_PORT_MAX: ports above it are undeliverable");
 static_assert(sizeof(struct bac_mcu_hk_pkt) <= sizeof(csp_packet_t::data),
               "housekeeping packet does not fit one CSP packet");
 static_assert(sizeof(struct bac_cmd_msg) <= sizeof(csp_packet_t::data),

@@ -14,6 +14,11 @@ TEST(Decode, HkPerNodeChannels) {
     tester.test_hk_decode();
 }
 
+TEST(Decode, Alerts) {
+    BacSbc::CspBridgeTester tester;
+    tester.test_alert_decode();
+}
+
 TEST(Decode, PowerAlertUnits) {
     BacSbc::CspBridgeTester tester;
     tester.test_power_alert_units();

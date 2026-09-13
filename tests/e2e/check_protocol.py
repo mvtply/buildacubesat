@@ -44,6 +44,11 @@ NODE_EPS = 4
 PORT_HEARTBEAT = 8
 PORT_TIME = 10
 PORT_HK = 11
+PORT_PWR_ALERT = 16
+PORT_FDIR = 17
+
+# Mirrors BAC_PORT_MAX in shared/include/bac/csp_ports.h
+PORT_MAX_BIND = 31
 
 # Mirrors the static_assert sizes in shared/include/bac/msg_defs.h
 SIZEOF_HEARTBEAT = 11
@@ -118,8 +123,15 @@ class Report:
     def check(self, name, ok, detail=""):
         self.results.append((self.section, name, bool(ok), detail))
 
+    def note(self, name, detail=""):
+        """Record a check the run could not exercise: SKIP, counted apart."""
+        self.results.append((self.section, name, None, detail))
+
     def failed(self):
-        return [r for r in self.results if not r[2]]
+        return [r for r in self.results if r[2] is False]
+
+    def skipped(self):
+        return [r for r in self.results if r[2] is None]
 
     def render(self):
         width = max(len(n) for _, n, _, _ in self.results)
@@ -129,10 +141,16 @@ class Report:
                 print()
                 print(section)
                 shown = section
-            print(f"  {'PASS' if ok else 'FAIL'}  {name.ljust(width)}  {detail}")
+            label = "SKIP" if ok is None else ("PASS" if ok else "FAIL")
+            print(f"  {label}  {name.ljust(width)}  {detail}")
         bad = self.failed()
+        skip = self.skipped()
+        run = len(self.results) - len(skip)
         print()
-        print(f"{len(self.results) - len(bad)}/{len(self.results)} checks passed")
+        summary = f"{run - len(bad)}/{run} checks passed"
+        if skip:
+            summary += f", {len(skip)} not exercised"
+        print(summary)
         return 0 if not bad else 1
 
 
@@ -195,6 +213,13 @@ def check_bus(rep, frames):
         f"{down_ports.get(PORT_TIME, 0)} packets",
     )
 
+    used_ports = set(up_ports) | set(down_ports)
+    rep.check(
+        "all observed ports are bindable",
+        all(p <= PORT_MAX_BIND for p in used_ports),
+        f"ports {sorted(used_ports)} against a bind table of {PORT_MAX_BIND}",
+    )
+
     # Frame counts are derived from the struct sizes in msg_defs.h rather
     # than hardcoded, so a change to a wire struct that is not matched by
     # the transport shows up here instead of silently passing.
@@ -243,6 +268,25 @@ def _fragment_runs(frames, dport):
             runs.append(current)
             current = None
     return runs
+
+
+def check_delivery(rep, frames, log):
+    """Require the deployment to decode each alert port seen on the wire."""
+    up_ports = Counter(e["dport"] for e in _exts([f for f in frames if f.sender == NODE_EPS]))
+
+    for name, port, markers in (
+        ("FDIR alert", PORT_FDIR, ("FDIR node", "FDIR from node")),
+        ("power alert", PORT_PWR_ALERT, ("PWR node", "power alert from node")),
+    ):
+        sent = up_ports.get(port, 0)
+        if sent == 0:
+            rep.note(f"{name}: none emitted during the run, delivery not exercised")
+            continue
+        rep.check(
+            f"{name} on port {port} reached the deployment",
+            any(marker in log for marker in markers),
+            f"{sent} packets on the wire, nothing decoded: the port is outside the bind table",
+        )
 
 
 def _reassemble(frames, dport):
@@ -377,6 +421,9 @@ def main():
     check_bus(rep, frames)
     rep.begin("Decode, from the deployment log:")
     check_deployment(rep, log)
+    rep.begin("Delivery, wire against decode:")
+    check_delivery(rep, frames, log)
+
     rep.begin("Link quality, from the reassembled housekeeping:")
     check_link_quality(rep, frames)
     return rep.render()

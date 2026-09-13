@@ -14,7 +14,12 @@
 #include <csp/drivers/usart.h>
 #endif
 
+#include <bac/csp_ports.h>
+
 LOG_MODULE_REGISTER(csp_setup, CONFIG_LOG_DEFAULT_LEVEL);
+
+BUILD_ASSERT(BAC_PORT_MAX <= CSP_PORT_MAX_BIND,
+	     "CONFIG_CSP_PORT_MAX_BIND is below BAC_PORT_MAX: ports above it are undeliverable");
 
 #define CSP_ROUTER_STACK_SIZE 1024
 #define CSP_ROUTER_PRIORITY   2

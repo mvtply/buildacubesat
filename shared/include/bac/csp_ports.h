@@ -40,4 +40,6 @@
 #define BAC_PORT_FDIR       17  /**< FDIR notifications (anomaly reports)  */
 #define BAC_PORT_FILE       18  /**< File transfer (CFDP-lite or custom)  */
 
+#define BAC_PORT_MAX        31  /**< CSP_PORT_MAX_BIND on both nodes       */
+
 #endif /* BAC_CSP_PORTS_H */

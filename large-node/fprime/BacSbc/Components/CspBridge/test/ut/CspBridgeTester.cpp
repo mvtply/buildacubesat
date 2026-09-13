@@ -199,6 +199,32 @@ void CspBridgeTester ::test_hk_decode() {
     ASSERT_TLM_epsHk_SIZE(1);
 }
 
+void CspBridgeTester ::test_alert_decode() {
+    struct bac_fdir_alert fdir;
+    std::memset(&fdir, 0, sizeof(fdir));
+    fdir.severity = BAC_FDIR_ERROR;
+    fdir.subsystem = 2;
+    fdir.error_code = 0x0102U;
+    fdir.timestamp_s = 3600;
+    fdir.context = 0xDEADBEEFU;
+    this->injectPacket(BAC_NODE_EPS, BAC_PORT_FDIR, reinterpret_cast<const U8*>(&fdir), static_cast<U32>(sizeof(fdir)));
+    ASSERT_EVENTS_ERROR_SIZE(1);
+    ASSERT_EVENTS_ERROR(0, "FDIR node 4 sev=2 code=0x0102 ctx=0xDEADBEEF");
+    this->clearHistory();
+
+    struct bac_pwr_alert pwr;
+    std::memset(&pwr, 0, sizeof(pwr));
+    pwr.alert_type = BAC_PWR_UNDER_VOLTAGE;
+    pwr.rail_id = BAC_RAIL_3V3_MAIN;
+    pwr.measured = 3100;
+    pwr.threshold = 3200;
+    pwr.timestamp_s = 3601;
+    this->injectPacket(BAC_NODE_EPS, BAC_PORT_PWR_ALERT, reinterpret_cast<const U8*>(&pwr),
+                       static_cast<U32>(sizeof(pwr)));
+    ASSERT_EVENTS_ERROR_SIZE(1);
+    ASSERT_EVENTS_ERROR(0, "PWR node 4 rail=0 type=0 meas=3100mV thresh=3200mV");
+}
+
 void CspBridgeTester ::test_power_alert_units() {
     struct bac_pwr_alert ot;
     std::memset(&ot, 0, sizeof(ot));
