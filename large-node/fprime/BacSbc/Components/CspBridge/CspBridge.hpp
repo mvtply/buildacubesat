@@ -181,9 +181,11 @@ class CspBridge final : public CspBridgeComponentBase {
     U8 m_lastRxNode;  //!< CSP node of last received packet
     U16 m_cmdSeq;     //!< Monotonic bac_cmd_msg sequence number
 
-    //! Last heartbeat uptime per node (0 = never seen).
-    //! Used for FDIR - detect node loss when heartbeats stop.
+    //! Last heartbeat sequence number per node (0 = never seen).
     U32 m_lastHeartbeatSeq[MAX_NODES];
+
+    //! Last heartbeat uptime per node, in seconds (0 = never seen).
+    U32 m_lastHeartbeatUptime[MAX_NODES];
 
     // Heartbeat-loss detection. Heartbeats arrive on the driver's receive
     // task (through cspRecv) while the timeout scan runs on the rate-group
@@ -198,6 +200,9 @@ class CspBridge final : public CspBridgeComponentBase {
 
     //! Latched lost state per node (NODE_LOST fired, awaiting recovery).
     std::atomic<bool> m_nodeLost[MAX_NODES];
+
+    //! Out-of-turn time resync requested per node, consumed by schedIn.
+    std::atomic<bool> m_timeSyncDue[MAX_NODES];
 
     //! Tick of the last automatic time sync per node (0 = never synced).
     //! Only touched from the schedIn (rate group) thread.

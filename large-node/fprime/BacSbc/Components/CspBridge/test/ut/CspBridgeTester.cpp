@@ -71,12 +71,12 @@ void CspBridgeTester ::injectPacket(U8 node, U8 cspPort, const U8* data, U32 siz
     this->invoke_to_cspRecv(0, node, cspPort, payload);
 }
 
-void CspBridgeTester ::injectHeartbeat(U8 node, U32 seq) {
+void CspBridgeTester ::injectHeartbeat(U8 node, U32 seq, U32 uptime) {
     struct bac_heartbeat_msg hb;
     std::memset(&hb, 0, sizeof(hb));
     hb.node_state = BAC_STATE_NOMINAL;
     hb.error_count = 0;
-    hb.uptime_s = 123;
+    hb.uptime_s = uptime;
     hb.seq = seq;
     this->injectPacket(node, BAC_PORT_HEARTBEAT, reinterpret_cast<const U8*>(&hb), static_cast<U32>(sizeof(hb)));
 }
@@ -410,6 +410,49 @@ void CspBridgeTester ::test_auto_time_sync() {
     this->invoke_to_schedIn(0, 0);
     this->invoke_to_schedIn(0, 0);
     EXPECT_EQ(this->txCalls, 1u);
+    ASSERT_EVENTS_MCU_TIME_SENT_SIZE(1);
+}
+
+void CspBridgeTester ::test_time_resync_on_reboot() {
+    this->setTestTime(Fw::Time(1800000000U, 0U));
+
+    this->injectHeartbeat(BAC_NODE_EPS, 1, 500);
+    this->invoke_to_schedIn(0, 0);
+    EXPECT_EQ(this->txCalls, 1u);
+    this->clearHistory();
+
+    this->injectHeartbeat(BAC_NODE_EPS, 2, 3);
+    ASSERT_EVENTS_NODE_REBOOTED_SIZE(1);
+    ASSERT_EVENTS_NODE_REBOOTED(0, McuNode(McuNode::EPS), 500, 3);
+    ASSERT_EVENTS_NODE_LOST_SIZE(0);
+    this->invoke_to_schedIn(0, 0);
+    EXPECT_EQ(this->txCalls, 2u);
+    EXPECT_EQ(this->lastTxNode, BAC_NODE_EPS);
+    EXPECT_EQ(this->lastTxPort, BAC_PORT_TIME);
+    ASSERT_EVENTS_MCU_TIME_SENT_SIZE(1);
+    this->clearHistory();
+
+    this->invoke_to_schedIn(0, 0);
+    this->invoke_to_schedIn(0, 0);
+    EXPECT_EQ(this->txCalls, 2u);
+
+    this->injectHeartbeat(BAC_NODE_EPS, 3, 4);
+    ASSERT_EVENTS_NODE_REBOOTED_SIZE(0);
+    this->invoke_to_schedIn(0, 0);
+    EXPECT_EQ(this->txCalls, 2u);
+    this->clearHistory();
+
+    for (U32 i = 0; i < (CspBridge::HEARTBEAT_TIMEOUT_S + 3); i++) {
+        this->invoke_to_schedIn(0, 0);
+    }
+    ASSERT_EVENTS_NODE_LOST_SIZE(1);
+    const U32 txBeforeRecovery = this->txCalls;
+    this->clearHistory();
+
+    this->injectHeartbeat(BAC_NODE_EPS, 4, 5);
+    ASSERT_EVENTS_NODE_RECOVERED_SIZE(1);
+    this->invoke_to_schedIn(0, 0);
+    EXPECT_EQ(this->txCalls, txBeforeRecovery + 1u);
     ASSERT_EVENTS_MCU_TIME_SENT_SIZE(1);
 }
 

@@ -67,6 +67,9 @@ class CspBridgeTester : public CspBridgeGTestBase {
     //! Automatic time sync after the first heartbeat of an alive node
     void test_auto_time_sync();
 
+    //! A reboot or a recovery resyncs the node clock out of turn
+    void test_time_resync_on_reboot();
+
     //! SEND_MCU_SYNC trigger
     void test_send_mcu_sync();
 
@@ -112,7 +115,7 @@ class CspBridgeTester : public CspBridgeGTestBase {
     void injectPacket(U8 node, U8 cspPort, const U8* data, U32 size);
 
     //! Inject a heartbeat packet from a node
-    void injectHeartbeat(U8 node, U32 seq);
+    void injectHeartbeat(U8 node, U32 seq, U32 uptime = 123);
 
     //! Record a TX seen by the simulated bus
     void capture(U8 node, U8 cspPort, const Fw::Buffer& payload);

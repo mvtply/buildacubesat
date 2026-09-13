@@ -91,10 +91,12 @@ CspBridge ::CspBridge(const char* const compName)
       m_cmdSeq(0),
       m_tick(1) {
     std::memset(m_lastHeartbeatSeq, 0, sizeof(m_lastHeartbeatSeq));
+    std::memset(m_lastHeartbeatUptime, 0, sizeof(m_lastHeartbeatUptime));
     std::memset(m_lastTimeSyncTick, 0, sizeof(m_lastTimeSyncTick));
     for (U32 i = 0; i < MAX_NODES; i++) {
         m_lastHeartbeatTick[i] = 0;
         m_nodeLost[i] = false;
+        m_timeSyncDue[i] = false;
     }
 }
 
@@ -134,8 +136,9 @@ void CspBridge ::schedIn_handler(FwIndexType portNum, U32 context) {
         if ((alive & (1U << node)) == 0U) {
             continue;
         }
+        const bool resyncDue = m_timeSyncDue[node].exchange(false);
         const U32 lastSync = m_lastTimeSyncTick[node];
-        if ((lastSync == 0U) || ((tick - lastSync) >= TIME_SYNC_INTERVAL_S)) {
+        if (resyncDue || (lastSync == 0U) || ((tick - lastSync) >= TIME_SYNC_INTERVAL_S)) {
             m_lastTimeSyncTick[node] = tick;
             (void)this->sendTimeToNode(node);
         }
@@ -194,11 +197,22 @@ void CspBridge ::handleHeartbeat(U8 srcNode, const U8* data, U32 size) {
     const auto* hb = reinterpret_cast<const struct bac_heartbeat_msg*>(data);
 
     if (srcNode < MAX_NODES) {
+        const U32 lastUptime = m_lastHeartbeatUptime[srcNode];
+        const bool rebooted = (hb->uptime_s < lastUptime);
+
         m_lastHeartbeatSeq[srcNode] = hb->seq;
+        m_lastHeartbeatUptime[srcNode] = hb->uptime_s;
         m_lastHeartbeatTick[srcNode] = m_tick.load();
+
         // Recovery edge: a heartbeat while the node is latched lost.
         if (m_nodeLost[srcNode].exchange(false)) {
             this->log_ACTIVITY_HI_NODE_RECOVERED(toMcuNode(srcNode));
+            m_timeSyncDue[srcNode] = true;
+        }
+
+        if (rebooted) {
+            this->log_WARNING_HI_NODE_REBOOTED(toMcuNode(srcNode), lastUptime, hb->uptime_s);
+            m_timeSyncDue[srcNode] = true;
         }
     }
 

@@ -59,6 +59,11 @@ TEST(Uplink, AutoTimeSync) {
     tester.test_auto_time_sync();
 }
 
+TEST(Uplink, TimeResyncOnReboot) {
+    BacSbc::CspBridgeTester tester;
+    tester.test_time_resync_on_reboot();
+}
+
 TEST(Uplink, SendMcuSync) {
     BacSbc::CspBridgeTester tester;
     tester.test_send_mcu_sync();

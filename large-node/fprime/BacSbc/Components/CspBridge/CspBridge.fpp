@@ -192,6 +192,15 @@ module BacSbc {
             severity activity high \
             format "CspBridge: node {} heartbeat recovered"
 
+        @ MCU node uptime went backwards: a restart, or the 49.7 day uptime wrap
+        event NODE_REBOOTED(
+            node: McuNode
+            previousUptime: U32
+            currentUptime: U32
+        ) \
+            severity warning high \
+            format "CspBridge: node {} restarted (uptime {} s -> {} s)"
+
         @ MCU node acknowledged a telecommand.
         event MCU_CMD_ACK(
             node: McuNode,
