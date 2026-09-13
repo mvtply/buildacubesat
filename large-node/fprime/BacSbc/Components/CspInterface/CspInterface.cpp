@@ -15,7 +15,20 @@ extern "C" {
 #include <csp/csp.h>
 #include <csp/drivers/can_socketcan.h>
 #include <csp/interfaces/csp_if_can.h>
+
+#include <bac/msg_defs.h>
 }
+
+static_assert(sizeof(struct bac_mcu_hk_pkt) <= sizeof(csp_packet_t::data),
+              "housekeeping packet does not fit one CSP packet");
+static_assert(sizeof(struct bac_cmd_msg) <= sizeof(csp_packet_t::data),
+              "telecommand does not fit one CSP packet");
+static_assert(sizeof(struct bac_time_msg) <= sizeof(csp_packet_t::data),
+              "time message does not fit one CSP packet");
+static_assert(sizeof(struct bac_param_req) <= sizeof(csp_packet_t::data),
+              "parameter request does not fit one CSP packet");
+static_assert(sizeof(struct bac_param_resp) <= sizeof(csp_packet_t::data),
+              "parameter response does not fit one CSP packet");
 #endif
 
 namespace Roci {
@@ -159,6 +172,12 @@ Roci::CspStatus CspInterface ::cspSend_handler(FwIndexType portNum, U8 node, U8 
         return CspStatus::CSP_ERROR;
     }
 
+    if (payload.getSize() > sizeof(csp_packet_t::data)) {
+        csp_close(conn);
+        this->log_WARNING_HI_TRANSPORT_ERROR(Fw::String("CSP payload exceeds packet capacity"));
+        return CspStatus::CSP_ERROR;
+    }
+
     csp_packet_t* packet = csp_buffer_get(payload.getSize());
     if (packet == nullptr) {
         csp_close(conn);
@@ -203,6 +222,12 @@ Roci::CspStatus CspInterface ::cspTransact_handler(FwIndexType portNum,
         return CspStatus::CSP_ERROR;
     }
 
+    if (txPayload.getSize() > sizeof(csp_packet_t::data)) {
+        csp_close(conn);
+        this->log_WARNING_HI_TRANSPORT_ERROR(Fw::String("CSP payload exceeds packet capacity"));
+        return CspStatus::CSP_ERROR;
+    }
+
     csp_packet_t* packet = csp_buffer_get(txPayload.getSize());
     if (packet == nullptr) {
         csp_close(conn);
@@ -222,9 +247,15 @@ Roci::CspStatus CspInterface ::cspTransact_handler(FwIndexType portNum,
         return CspStatus::CSP_ERROR;
     }
 
-    const U32 len = (reply->length < rxCapacity) ? reply->length : rxCapacity;
-    std::memcpy(rxPayload.getData(), reply->data, len);
-    rxPayload.setSize(len);
+    if (reply->length > rxCapacity) {
+        this->log_WARNING_HI_TRANSPORT_ERROR(Fw::String("CSP reply larger than the caller buffer"));
+        csp_buffer_free(reply);
+        csp_close(conn);
+        return CspStatus::CSP_ERROR;
+    }
+
+    std::memcpy(rxPayload.getData(), reply->data, reply->length);
+    rxPayload.setSize(reply->length);
     csp_buffer_free(reply);
     csp_close(conn);
     return CspStatus::CSP_OK;
