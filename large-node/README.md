@@ -28,6 +28,7 @@ Earlier milestone: native x86 build + fprime-gds integration validated
 |----------|----|-------------|
 | [Software Design Description](docs/BAC-SBC-SDD-001.md) | BAC-SBC-SDD-001 | Components, topology, data flow, shared headers, open items |
 | [Platform Trade Study](docs/BAC-SBC-TN-001.md) | BAC-SBC-TN-001 | cFS vs F Prime vs custom evaluation and recommendation |
+| [Space to Ground Link Architecture](docs/BAC-SBC-TN-002.md) | BAC-SBC-TN-002 | How F Prime missions reach the ground, our constraints, radio options and the open decisions |
 | [Build, Flash and Bring-up Guide](docs/BAC-SBC-SUM-001.md) | BAC-SBC-SUM-001 | Step-by-step: clone, cross-compile, Yocto build, flash, boot on CM5, eMMC deploy |
 
 ## Architecture

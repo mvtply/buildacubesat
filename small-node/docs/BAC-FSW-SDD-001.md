@@ -942,6 +942,10 @@ Fixed binary encoding is used on the CAN bus because CAN frames have small paylo
 
 #### 6.3.2 RF Downlink Encoding (CBOR)
 
+> **Under review.** This section predates the F Prime deployment on the SBC, which already frames
+> telemetry as CCSDS Space Packets inside TM frames and is decoded by fprime-gds without configuration.
+> Re-encoding to CBOR would mean maintaining a second ground decoder. See BAC-SBC-TN-002 section 7.
+
 Telemetry frames destined for RF downlink (LoRa or Notecard) are encoded using **CBOR (RFC 8949)** — Concise Binary Object Representation.
 
 **Rationale:**

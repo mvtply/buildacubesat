@@ -366,7 +366,10 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 - [ ] Image format and compression strategy for CamCapture
 - [ ] FDIR behavior when CspBridge loses CAN connectivity (NODE_LOST event exists, autonomous safing TBD)
 - [ ] Watchdog timer configuration for F Prime process
-- [ ] fprime-gds transport selection (TCP vs serial for ground link)
+- [ ] Space to ground link: the deployment reaches the ground over `Drv::TcpClient` on WiFi, which is a
+      bench arrangement. There is no radio in hardware or software. Options, constraints and the open
+      decisions are in [BAC-SBC-TN-002](BAC-SBC-TN-002.md); the framing above is already CCSDS, so the
+      missing pieces are the byte stream driver and the radio itself
 - [ ] Sensor addresses: v2r1 moves current sensing to INA228 (2 of its 16 addresses, TBD pending the v2 I2C bus map) and the BNO086 IMU off I2C to SPI/UART; refresh `i2c_addrs.h` and freeze the INA228 calibration constants once the bus map is assigned (bac-hardware #44)
 - [ ] CspBridge → HkCollector data forwarding (typed F Prime port for MCU HK packets)
 - [x] Validate v4 subtopology names and accessor syntax (CdhCore, ComCcsds, DataProducts, FileHandling) — validated by the native and aarch64 builds
