@@ -4,6 +4,7 @@
 
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/sys/atomic.h>
 
 #include <csp/csp.h>
 
@@ -12,12 +13,23 @@
 
 LOG_MODULE_REGISTER(fdir, CONFIG_LOG_DEFAULT_LEVEL);
 
+static atomic_t fdir_error_count;
+
+uint16_t roci_fdir_error_count(void)
+{
+	const atomic_val_t count = atomic_get(&fdir_error_count);
+
+	return (count > (atomic_val_t)UINT16_MAX) ? UINT16_MAX : (uint16_t)count;
+}
+
 void bac_fdir_send(enum bac_fdir_severity severity, uint8_t subsystem, uint16_t error_code,
 		   uint32_t context)
 {
 	csp_conn_t *conn;
 	csp_packet_t *pkt;
 	struct bac_fdir_alert *alert;
+
+	(void)atomic_inc(&fdir_error_count);
 
 	/* Zero timeout: never block the caller. If the routing layer can
 	 * not provide a connection right now, the alert is dropped — FDIR

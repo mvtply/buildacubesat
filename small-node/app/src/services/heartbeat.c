@@ -13,6 +13,7 @@
  * report NOMINAL. Same gating pattern as hk.c. */
 #ifdef CONFIG_BAC_NODE_EPS
 #include "eps_node.h"
+#include "fdir.h"
 #endif
 
 LOG_MODULE_REGISTER(heartbeat, CONFIG_LOG_DEFAULT_LEVEL);
@@ -67,7 +68,7 @@ static void hb_tx_task(void *p1, void *p2, void *p3)
 #else
 		hb->node_state = BAC_STATE_NOMINAL;
 #endif
-		hb->error_count = 0;
+		hb->error_count = roci_fdir_error_count();
 		/* uptime_s on the wire (TN-001 §5.3.2). k_uptime_get_32() returns
 		 * milliseconds and wraps at ~49.7 days; dividing by 1000U narrows
 		 * to seconds within the same uint32_t domain. */

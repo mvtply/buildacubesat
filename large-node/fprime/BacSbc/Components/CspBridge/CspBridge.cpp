@@ -231,7 +231,7 @@ void CspBridge ::handleHkPacket(U8 srcNode, const U8* data, U32 size) {
 
     const NodeHk tlm(hk->vbus_mV, hk->ibus_mA, hk->power_mW, hk->mcu_temp_mC, hk->pwr_rail_state,
                      hk->node_state, hk->uptime_s, hk->rtc_epoch, hk->can_tx_count,
-                     hk->can_rx_count, hk->can_err_count);
+                     hk->can_rx_count, hk->can_err_count, hk->seq, hk->error_count);
 
     switch (srcNode) {
         case BAC_NODE_MCU1:

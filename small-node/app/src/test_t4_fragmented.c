@@ -99,7 +99,7 @@ static void t4_client(void)
 		/* Verify packet. All fields are integer fixed-point now, so equality
 		 * is exact. uptime_s drifts between server fill and client compare,
 		 * so it's intentionally excluded from the match. */
-		bac_hk_fill(&expected);
+		bac_hk_fill(&expected, 0);
 
 		bool match = (received.mcu_temp_mC == expected.mcu_temp_mC) &&
 			     (received.node_state == expected.node_state) &&

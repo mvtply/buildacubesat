@@ -26,6 +26,10 @@ module BacSbc {
         canRx: U32
         @ CAN error counter
         canErr: U16
+        @ Housekeeping sequence number, wraps at 16 bits
+        seq: U16
+        @ Anomalies raised since boot, delivered or not
+        errorCount: U16
     }
 
     @ Addressable MCU nodes on the CSP bus. Values are CSP node addresses;

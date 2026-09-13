@@ -178,8 +178,11 @@ void CspBridgeTester ::test_hk_decode() {
     hk.can_err_count = 2;
     hk.node_state = BAC_STATE_NOMINAL;
     hk.pwr_rail_state = BAC_PWR_ST_VREG1_EN | BAC_PWR_ST_VREG1_PGOOD | BAC_PWR_ST_AUX_EN;
+    hk.seq = 4321;
+    hk.error_count = 7;
 
-    const NodeHk expected(7400, -150, 1110, 25500, hk.pwr_rail_state, BAC_STATE_NOMINAL, 3600, 1800000123U, 42, 43, 2);
+    const NodeHk expected(7400, -150, 1110, 25500, hk.pwr_rail_state, BAC_STATE_NOMINAL, 3600, 1800000123U, 42, 43, 2,
+                          4321, 7);
 
     // EPS node routes to the epsHk channel
     this->injectPacket(BAC_NODE_EPS, BAC_PORT_HK, reinterpret_cast<const U8*>(&hk), static_cast<U32>(sizeof(hk)));

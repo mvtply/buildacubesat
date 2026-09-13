@@ -40,6 +40,8 @@
 #ifdef CONFIG_BAC_FDIR
 void bac_fdir_send(enum bac_fdir_severity severity, uint8_t subsystem, uint16_t error_code,
 		   uint32_t context);
+/** Anomalies raised since boot, saturated at UINT16_MAX. */
+uint16_t roci_fdir_error_count(void);
 #else
 static inline void bac_fdir_send(enum bac_fdir_severity severity, uint8_t subsystem,
 				 uint16_t error_code, uint32_t context)
@@ -48,6 +50,11 @@ static inline void bac_fdir_send(enum bac_fdir_severity severity, uint8_t subsys
 	(void)subsystem;
 	(void)error_code;
 	(void)context;
+}
+
+static inline uint16_t roci_fdir_error_count(void)
+{
+	return 0;
 }
 #endif
 

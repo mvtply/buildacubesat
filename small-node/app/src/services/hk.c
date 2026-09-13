@@ -86,6 +86,21 @@ static void sensor_mark_recovery(atomic_t *flag, const char *name)
 	}
 }
 
+/* Wraps at 16 bits, about 18 h at 1 Hz. */
+static atomic_t hk_seq;
+/* The response leaves on the requester's source port, not BAC_PORT_HK. */
+static atomic_t hk_resp_seq;
+
+static uint16_t hk_next_seq(void)
+{
+	return (uint16_t)atomic_inc(&hk_seq);
+}
+
+static uint16_t hk_next_resp_seq(void)
+{
+	return (uint16_t)atomic_inc(&hk_resp_seq);
+}
+
 #define HK_SERVER_STACK_SIZE  1536
 #define HK_SERVER_PRIORITY    9
 #define HK_PUBLISH_STACK_SIZE 1536
@@ -224,7 +239,7 @@ static void hk_read_can_stats(struct bac_mcu_hk_pkt *pkt)
 	pkt->can_err_count = (uint16_t)(can_err > UINT16_MAX ? UINT16_MAX : can_err);
 }
 
-void bac_hk_fill(struct bac_mcu_hk_pkt *pkt)
+void bac_hk_fill(struct bac_mcu_hk_pkt *pkt, uint16_t seq)
 {
 	if (pkt == NULL) {
 		LOG_ERR("bac_hk_fill called with NULL pkt");
@@ -246,6 +261,8 @@ void bac_hk_fill(struct bac_mcu_hk_pkt *pkt)
 	pkt->gnss_alt_mm = MOCK_GNSS_ALT_MM;
 	pkt->imu_quat_w = BAC_Q14_ONE; /* identity quaternion */
 	pkt->fram_usage = 128;
+	pkt->error_count = roci_fdir_error_count();
+	pkt->seq = seq;
 
 	hk_read_temperature(pkt);
 	hk_read_battery(pkt);
@@ -295,7 +312,7 @@ static void hk_server_task(void *p1, void *p2, void *p3)
 		/* Send HK response */
 		resp = csp_buffer_get(sizeof(struct bac_mcu_hk_pkt));
 		if (resp != NULL) {
-			bac_hk_fill((struct bac_mcu_hk_pkt *)resp->data);
+			bac_hk_fill((struct bac_mcu_hk_pkt *)resp->data, hk_next_resp_seq());
 			resp->length = sizeof(struct bac_mcu_hk_pkt);
 			csp_send(conn, resp);
 			LOG_DBG("HK response sent (%zu bytes)", sizeof(struct bac_mcu_hk_pkt));
@@ -335,7 +352,7 @@ static void hk_publish_once(void)
 		return;
 	}
 
-	bac_hk_fill((struct bac_mcu_hk_pkt *)pkt->data);
+	bac_hk_fill((struct bac_mcu_hk_pkt *)pkt->data, hk_next_seq());
 	pkt->length = sizeof(struct bac_mcu_hk_pkt);
 
 	csp_send(conn, pkt);

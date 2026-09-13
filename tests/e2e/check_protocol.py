@@ -50,6 +50,10 @@ SIZEOF_HEARTBEAT = 11
 SIZEOF_MCU_HK_PKT = 64
 SIZEOF_TIME_MSG = 10
 
+# Byte offsets in bac_mcu_hk_pkt (packed, little endian)
+HK_OFF_ERROR_COUNT = 48
+HK_OFF_SEQ = 54
+
 # Mirrors csp_if_can.h
 CFP2_DST_OFFSET = 13
 CFP2_DST_MASK = 0x3FFF
@@ -241,6 +245,73 @@ def _fragment_runs(frames, dport):
     return runs
 
 
+def _reassemble(frames, dport):
+    """Payloads of every complete packet that began on this destination port."""
+    packets = []
+    current = None
+    for f in frames:
+        if f.begin:
+            ext = f.header_extension
+            current = bytearray(f.data[4:]) if ext and ext["dport"] == dport else None
+        elif current is not None:
+            current += f.data
+        if current is not None and f.end:
+            packets.append(bytes(current))
+            current = None
+    return packets
+
+
+def check_link_quality(rep, frames):
+    """Housekeeping sequence and error counter, reassembled from the bus."""
+    packets = [p for p in _reassemble([f for f in frames if f.sender == NODE_EPS], PORT_HK)
+               if len(p) >= SIZEOF_MCU_HK_PKT]
+    rep.check(
+        "housekeeping packets reassembled from the bus",
+        len(packets) > 0,
+        f"{len(packets)} complete packets",
+    )
+    if not packets:
+        return
+
+    seqs = [int.from_bytes(p[HK_OFF_SEQ:HK_OFF_SEQ + 2], "little") for p in packets]
+    errs = [int.from_bytes(p[HK_OFF_ERROR_COUNT:HK_OFF_ERROR_COUNT + 2], "little") for p in packets]
+
+    # Both counters restart with the node; a wrap moves seq alone.
+    runs = [[0]]
+    for i in range(1, len(seqs)):
+        if seqs[i] < seqs[i - 1] and errs[i] < errs[i - 1]:
+            runs.append([])
+        runs[-1].append(i)
+    restarts = len(runs) - 1
+    if restarts:
+        rep.note(f"node restarted {restarts} time(s) during the run, each run checked on its own")
+
+    gaps = [(seqs[a], seqs[b]) for run in runs for a, b in zip(run, run[1:])
+            if (seqs[b] - seqs[a]) % 65536 != 1]
+    rep.check(
+        "housekeeping sequence advances without gaps",
+        not gaps,
+        f"seq {seqs[0]} to {seqs[-1]} over {len(seqs)} packets"
+        + (f", breaks at {gaps[:3]}" if gaps else ""),
+    )
+
+    distinct = len(set(seqs))
+    rep.check(
+        "sequence numbers are actually stamped",
+        distinct > 1 or len(seqs) == 1,
+        f"{distinct} distinct values over {len(seqs)} packets"
+        + (f", all carrying seq {seqs[0]}" if distinct == 1 and len(seqs) > 1 else ""),
+    )
+
+    backwards = [(errs[a], errs[b]) for run in runs for a, b in zip(run, run[1:]) if errs[b] < errs[a]]
+    rep.check(
+        "error counter does not run backwards",
+        not backwards,
+        f"error_count {errs[0]} to {errs[-1]}"
+        + (f", drops at {backwards[:3]}" if backwards else ""),
+    )
+
+
 def check_deployment(rep, log):
     """Everything provable from the large node's own decode."""
     rep.check(
@@ -306,6 +377,8 @@ def main():
     check_bus(rep, frames)
     rep.begin("Decode, from the deployment log:")
     check_deployment(rep, log)
+    rep.begin("Link quality, from the reassembled housekeeping:")
+    check_link_quality(rep, frames)
     return rep.render()
 
 

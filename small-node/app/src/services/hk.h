@@ -36,8 +36,9 @@
  * an in-band stale/OOR signal once that lands.
  *
  * @param pkt Pointer to HK packet to fill.
+ * @param seq Sequence number stamped into the packet.
  */
-void bac_hk_fill(struct bac_mcu_hk_pkt *pkt);
+void bac_hk_fill(struct bac_mcu_hk_pkt *pkt, uint16_t seq);
 
 /**
  * Start HK server — listens for requests on BAC_PORT_HK
