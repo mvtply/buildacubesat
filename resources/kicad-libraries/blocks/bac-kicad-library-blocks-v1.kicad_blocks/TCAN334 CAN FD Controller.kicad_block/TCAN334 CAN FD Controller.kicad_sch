@@ -2,7 +2,7 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "7f669251-24eb-4f83-be0b-2aaf44370000")
+	(uuid "7f7a2725-149b-42d8-a665-8bfa742d29ba")
 	(paper "A4")
 	(lib_symbols
 		(symbol "Interface_CAN_LIN:TCAN334G"
@@ -250,10 +250,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Jumper:SolderJumper_2_Open"
-			(pin_numbers
-				(hide yes)
-			)
+		(symbol "Jumper:SolderJumper_3_Open"
 			(pin_names
 				(offset 0)
 				(hide yes)
@@ -264,7 +261,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "JP"
-				(at 0 2.032 0)
+				(at -2.54 -2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -273,8 +270,8 @@
 					)
 				)
 			)
-			(property "Value" "SolderJumper_2_Open"
-				(at 0 -2.54 0)
+			(property "Value" "SolderJumper_3_Open"
+				(at 0 2.794 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -305,7 +302,7 @@
 					)
 				)
 			)
-			(property "Description" "Solder Jumper, 2-pole, open"
+			(property "Description" "Solder Jumper, 3-pole, open"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -316,7 +313,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "solder jumper SPST"
+			(property "ki_keywords" "Solder Jumper SPDT"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -338,10 +335,22 @@
 					)
 				)
 			)
-			(symbol "SolderJumper_2_Open_0_1"
+			(symbol "SolderJumper_3_Open_0_1"
 				(polyline
 					(pts
-						(xy -0.254 1.016) (xy -0.254 -1.016)
+						(xy -2.54 0) (xy -2.032 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 1.016) (xy -1.016 -1.016)
 					)
 					(stroke
 						(width 0)
@@ -352,9 +361,9 @@
 					)
 				)
 				(arc
-					(start -0.254 -1.016)
-					(mid -1.2656 0)
-					(end -0.254 1.016)
+					(start -1.016 -1.016)
+					(mid -2.0276 0)
+					(end -1.016 1.016)
 					(stroke
 						(width 0)
 						(type default)
@@ -364,9 +373,9 @@
 					)
 				)
 				(arc
-					(start -0.254 -1.016)
-					(mid -1.2656 0)
-					(end -0.254 1.016)
+					(start -1.016 -1.016)
+					(mid -2.0276 0)
+					(end -1.016 1.016)
 					(stroke
 						(width 0)
 						(type default)
@@ -375,22 +384,9 @@
 						(type outline)
 					)
 				)
-				(arc
-					(start 0.254 1.016)
-					(mid 1.2656 0)
-					(end 0.254 -1.016)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0.254 1.016)
-					(mid 1.2656 0)
-					(end 0.254 -1.016)
+				(rectangle
+					(start -0.508 1.016)
+					(end 0.508 -1.016)
 					(stroke
 						(width 0)
 						(type default)
@@ -401,7 +397,55 @@
 				)
 				(polyline
 					(pts
-						(xy 0.254 1.016) (xy 0.254 -1.016)
+						(xy 0 -1.27) (xy 0 -1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 1.016 1.016)
+					(mid 2.0276 0)
+					(end 1.016 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 1.016 1.016)
+					(mid 2.0276 0)
+					(end 1.016 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 1.016) (xy 1.016 -1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 0) (xy 2.032 0)
 					)
 					(stroke
 						(width 0)
@@ -412,9 +456,9 @@
 					)
 				)
 			)
-			(symbol "SolderJumper_2_Open_1_1"
+			(symbol "SolderJumper_3_Open_1_1"
 				(pin passive line
-					(at -3.81 0 0)
+					(at -5.08 0 0)
 					(length 2.54)
 					(name "A"
 						(effects
@@ -432,7 +476,25 @@
 					)
 				)
 				(pin passive line
-					(at 3.81 0 180)
+					(at 0 -3.81 90)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
 					(length 2.54)
 					(name "B"
 						(effects
@@ -441,7 +503,7 @@
 							)
 						)
 					)
-					(number "2"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1549,7 +1611,7 @@
 	)
 	(text "Nonstandard N/P naming forKiCad\ndifferential pair recognition."
 		(exclude_from_sim no)
-		(at 387.35 104.14 0)
+		(at 383.54 77.47 0)
 		(effects
 			(font
 				(size 0.889 0.889)
@@ -1560,7 +1622,7 @@
 	)
 	(text_box "Decoupling"
 		(exclude_from_sim no)
-		(at 370.84 113.03 0)
+		(at 367.03 86.36 0)
 		(size 27.94 24.13)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -1578,9 +1640,9 @@
 		)
 		(uuid "33ec75a4-9dd5-4df1-9a45-fcf0283b2b16")
 	)
-	(text_box "CAN Controller: TI TCAN334"
+	(text_box "CAN FD Controller: TI TCAN334"
 		(exclude_from_sim no)
-		(at 316.23 68.58 0)
+		(at 312.42 41.91 0)
 		(size 83.82 69.85)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
@@ -1600,8 +1662,8 @@
 	)
 	(text_box "Switchable Split Termination"
 		(exclude_from_sim no)
-		(at 317.5 113.03 0)
-		(size 52.07 24.13)
+		(at 313.69 82.55 0)
+		(size 52.07 27.94)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -1616,81 +1678,65 @@
 			)
 			(justify left top)
 		)
-		(uuid "a6f0e9ba-1192-456f-be00-25df76de32aa")
+		(uuid "63a6ee28-3c70-4339-a36f-dabf6ab0b56c")
 	)
 	(junction
-		(at 332.74 86.36)
+		(at 328.93 59.69)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0b472d09-f303-4e06-b209-f2cdb1f89878")
 	)
 	(junction
-		(at 372.11 88.9)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0eadcd4f-7978-46fe-a591-fd6242db6c96")
-	)
-	(junction
-		(at 387.35 120.65)
+		(at 383.54 93.98)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4e7fd0aa-9d8d-4e9a-9ab1-1dd1ae69385e")
 	)
 	(junction
-		(at 335.28 88.9)
+		(at 331.47 62.23)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5ae9f946-96aa-4760-ba41-751a0f7db86b")
 	)
 	(junction
-		(at 382.27 120.65)
+		(at 378.46 93.98)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6d15f75b-4af8-4a39-826d-2e49d54f7775")
 	)
 	(junction
-		(at 372.11 93.98)
+		(at 368.3 67.31)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "73b9dc7a-2aa7-49a3-bd34-c44ada7e1aa0")
 	)
 	(junction
-		(at 335.28 124.46)
+		(at 370.84 67.31)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "859e2d68-75d4-4a88-ba92-223fcba839fa")
+		(uuid "a10756f0-fa00-4238-92e0-fb4c2bac96da")
 	)
 	(junction
-		(at 377.19 88.9)
+		(at 373.38 62.23)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b350dfd6-d7c7-48e6-a5c7-decfcbb8dc5c")
 	)
 	(junction
-		(at 374.65 93.98)
+		(at 368.3 62.23)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "d51f9ae8-6418-46b9-8a96-a940ad76e824")
+		(uuid "b3e707af-047a-46ac-9a51-1f5fb559e300")
 	)
 	(junction
-		(at 384.81 128.27)
+		(at 381 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e82b0f16-414c-4973-839e-00bc8468a23d")
 	)
 	(wire
 		(pts
-			(xy 372.11 76.2) (xy 372.11 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "03da86ae-cfc2-4c1f-bebd-23d454d0f514")
-	)
-	(wire
-		(pts
-			(xy 377.19 88.9) (xy 377.19 95.25)
+			(xy 373.38 62.23) (xy 373.38 68.58)
 		)
 		(stroke
 			(width 0)
@@ -1700,7 +1746,17 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 78.74) (xy 335.28 88.9)
+			(xy 368.3 50.8) (xy 368.3 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0cb36b3d-793e-4c6f-b36c-7ffe4d266fad")
+	)
+	(wire
+		(pts
+			(xy 331.47 52.07) (xy 331.47 62.23)
 		)
 		(stroke
 			(width 0)
@@ -1710,7 +1766,7 @@
 	)
 	(wire
 		(pts
-			(xy 387.35 121.92) (xy 387.35 120.65)
+			(xy 383.54 95.25) (xy 383.54 93.98)
 		)
 		(stroke
 			(width 0)
@@ -1720,7 +1776,7 @@
 	)
 	(wire
 		(pts
-			(xy 381 120.65) (xy 382.27 120.65)
+			(xy 377.19 93.98) (xy 378.46 93.98)
 		)
 		(stroke
 			(width 0)
@@ -1730,17 +1786,7 @@
 	)
 	(wire
 		(pts
-			(xy 342.9 124.46) (xy 346.71 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "15cac1f9-c6b4-4ea4-80e8-420d27efcdc5")
-	)
-	(wire
-		(pts
-			(xy 339.09 96.52) (xy 340.36 96.52)
+			(xy 335.28 69.85) (xy 336.55 69.85)
 		)
 		(stroke
 			(width 0)
@@ -1750,17 +1796,17 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 124.46) (xy 335.28 125.73)
+			(xy 334.01 93.98) (xy 335.28 93.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "35c62b22-7980-468d-a89c-f084c2cd11e0")
+		(uuid "384b3ef0-1c37-4aa8-a006-036d40ec3997")
 	)
 	(wire
 		(pts
-			(xy 382.27 120.65) (xy 382.27 121.92)
+			(xy 378.46 93.98) (xy 378.46 95.25)
 		)
 		(stroke
 			(width 0)
@@ -1770,7 +1816,7 @@
 	)
 	(wire
 		(pts
-			(xy 365.76 93.98) (xy 372.11 93.98)
+			(xy 361.95 67.31) (xy 368.3 67.31)
 		)
 		(stroke
 			(width 0)
@@ -1780,17 +1826,17 @@
 	)
 	(wire
 		(pts
-			(xy 372.11 88.9) (xy 377.19 88.9)
+			(xy 345.44 93.98) (xy 346.71 93.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "46bac04d-0ec4-4cda-8a44-75ff5cd620da")
+		(uuid "45781c50-787d-42b9-9972-a3f21d7c6286")
 	)
 	(wire
 		(pts
-			(xy 325.12 88.9) (xy 326.39 88.9)
+			(xy 321.31 62.23) (xy 322.58 62.23)
 		)
 		(stroke
 			(width 0)
@@ -1800,7 +1846,7 @@
 	)
 	(wire
 		(pts
-			(xy 384.81 128.27) (xy 384.81 129.54)
+			(xy 381 101.6) (xy 381 102.87)
 		)
 		(stroke
 			(width 0)
@@ -1810,7 +1856,7 @@
 	)
 	(wire
 		(pts
-			(xy 388.62 120.65) (xy 387.35 120.65)
+			(xy 384.81 93.98) (xy 383.54 93.98)
 		)
 		(stroke
 			(width 0)
@@ -1820,17 +1866,17 @@
 	)
 	(wire
 		(pts
-			(xy 372.11 93.98) (xy 374.65 93.98)
+			(xy 368.3 62.23) (xy 373.38 62.23)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5b796598-9c89-4a9b-9f90-3097289fe519")
+		(uuid "5329fe43-2af7-4513-86b3-3d9bf350b5e4")
 	)
 	(wire
 		(pts
-			(xy 332.74 77.47) (xy 332.74 86.36)
+			(xy 328.93 50.8) (xy 328.93 59.69)
 		)
 		(stroke
 			(width 0)
@@ -1840,7 +1886,7 @@
 	)
 	(wire
 		(pts
-			(xy 387.35 127) (xy 387.35 128.27)
+			(xy 383.54 100.33) (xy 383.54 101.6)
 		)
 		(stroke
 			(width 0)
@@ -1850,7 +1896,7 @@
 	)
 	(wire
 		(pts
-			(xy 365.76 88.9) (xy 372.11 88.9)
+			(xy 361.95 62.23) (xy 368.3 62.23)
 		)
 		(stroke
 			(width 0)
@@ -1860,17 +1906,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 132.08) (xy 335.28 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "722c1c07-d326-444f-afbe-90c1b7bcff61")
-	)
-	(wire
-		(pts
-			(xy 377.19 88.9) (xy 378.46 88.9)
+			(xy 373.38 62.23) (xy 374.65 62.23)
 		)
 		(stroke
 			(width 0)
@@ -1880,17 +1916,17 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 78.74) (xy 374.65 93.98)
+			(xy 370.84 52.07) (xy 370.84 67.31)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "86e4dfcd-f32a-4501-a997-77ccb8555702")
+		(uuid "841f21c5-cd96-4d8a-8a91-8795e93301ee")
 	)
 	(wire
 		(pts
-			(xy 351.79 80.01) (xy 353.06 80.01)
+			(xy 347.98 53.34) (xy 349.25 53.34)
 		)
 		(stroke
 			(width 0)
@@ -1900,7 +1936,17 @@
 	)
 	(wire
 		(pts
-			(xy 353.06 102.87) (xy 353.06 101.6)
+			(xy 370.84 67.31) (xy 374.65 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8c9c9f4d-1df1-47d6-85cc-9a818a3776a3")
+	)
+	(wire
+		(pts
+			(xy 349.25 76.2) (xy 349.25 74.93)
 		)
 		(stroke
 			(width 0)
@@ -1910,7 +1956,7 @@
 	)
 	(wire
 		(pts
-			(xy 387.35 128.27) (xy 384.81 128.27)
+			(xy 383.54 101.6) (xy 381 101.6)
 		)
 		(stroke
 			(width 0)
@@ -1920,7 +1966,17 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 88.9) (xy 340.36 88.9)
+			(xy 340.36 105.41) (xy 340.36 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91156f3f-2b50-43f2-aeec-8c1fc435d5fb")
+	)
+	(wire
+		(pts
+			(xy 331.47 62.23) (xy 336.55 62.23)
 		)
 		(stroke
 			(width 0)
@@ -1930,7 +1986,7 @@
 	)
 	(wire
 		(pts
-			(xy 331.47 86.36) (xy 332.74 86.36)
+			(xy 327.66 59.69) (xy 328.93 59.69)
 		)
 		(stroke
 			(width 0)
@@ -1940,7 +1996,7 @@
 	)
 	(wire
 		(pts
-			(xy 339.09 93.98) (xy 340.36 93.98)
+			(xy 335.28 67.31) (xy 336.55 67.31)
 		)
 		(stroke
 			(width 0)
@@ -1950,7 +2006,7 @@
 	)
 	(wire
 		(pts
-			(xy 353.06 80.01) (xy 353.06 81.28)
+			(xy 349.25 53.34) (xy 349.25 54.61)
 		)
 		(stroke
 			(width 0)
@@ -1960,17 +2016,17 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 124.46) (xy 337.82 124.46)
+			(xy 340.36 97.79) (xy 340.36 99.06)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "af930359-412c-4885-bd2a-23f5886f22fd")
+		(uuid "af1c7e65-8176-4a51-a7d2-1e1b6d747a3e")
 	)
 	(wire
 		(pts
-			(xy 374.65 106.68) (xy 374.65 105.41)
+			(xy 370.84 80.01) (xy 370.84 78.74)
 		)
 		(stroke
 			(width 0)
@@ -1980,17 +2036,7 @@
 	)
 	(wire
 		(pts
-			(xy 332.74 124.46) (xy 335.28 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bf5154a8-c7f0-4697-bd9a-e52c02f8c10d")
-	)
-	(wire
-		(pts
-			(xy 332.74 86.36) (xy 340.36 86.36)
+			(xy 328.93 59.69) (xy 336.55 59.69)
 		)
 		(stroke
 			(width 0)
@@ -2000,17 +2046,7 @@
 	)
 	(wire
 		(pts
-			(xy 354.33 124.46) (xy 359.41 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c0f92214-d8c8-41f2-b071-bd734073584a")
-	)
-	(wire
-		(pts
-			(xy 374.65 93.98) (xy 378.46 93.98)
+			(xy 368.3 67.31) (xy 370.84 67.31)
 		)
 		(stroke
 			(width 0)
@@ -2020,7 +2056,7 @@
 	)
 	(wire
 		(pts
-			(xy 382.27 120.65) (xy 387.35 120.65)
+			(xy 378.46 93.98) (xy 383.54 93.98)
 		)
 		(stroke
 			(width 0)
@@ -2030,7 +2066,27 @@
 	)
 	(wire
 		(pts
-			(xy 331.47 88.9) (xy 335.28 88.9)
+			(xy 351.79 93.98) (xy 353.06 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd1b08cd-9d08-4145-9d3b-7610bfb61c1f")
+	)
+	(wire
+		(pts
+			(xy 327.66 93.98) (xy 328.93 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7005a3e-7dc9-49ee-b336-140c282c57bd")
+	)
+	(wire
+		(pts
+			(xy 327.66 62.23) (xy 331.47 62.23)
 		)
 		(stroke
 			(width 0)
@@ -2040,7 +2096,7 @@
 	)
 	(wire
 		(pts
-			(xy 382.27 127) (xy 382.27 128.27)
+			(xy 378.46 100.33) (xy 378.46 101.6)
 		)
 		(stroke
 			(width 0)
@@ -2050,17 +2106,7 @@
 	)
 	(wire
 		(pts
-			(xy 326.39 124.46) (xy 327.66 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "df63f3be-c86e-439d-87df-96d9ea8182cd")
-	)
-	(wire
-		(pts
-			(xy 388.62 119.38) (xy 388.62 120.65)
+			(xy 384.81 92.71) (xy 384.81 93.98)
 		)
 		(stroke
 			(width 0)
@@ -2070,7 +2116,7 @@
 	)
 	(wire
 		(pts
-			(xy 325.12 86.36) (xy 326.39 86.36)
+			(xy 321.31 59.69) (xy 322.58 59.69)
 		)
 		(stroke
 			(width 0)
@@ -2080,7 +2126,7 @@
 	)
 	(wire
 		(pts
-			(xy 384.81 128.27) (xy 382.27 128.27)
+			(xy 381 101.6) (xy 378.46 101.6)
 		)
 		(stroke
 			(width 0)
@@ -2090,7 +2136,7 @@
 	)
 	(wire
 		(pts
-			(xy 372.11 93.98) (xy 372.11 95.25)
+			(xy 368.3 67.31) (xy 368.3 68.58)
 		)
 		(stroke
 			(width 0)
@@ -2098,18 +2144,18 @@
 		)
 		(uuid "fd663d0d-2285-42ff-9f45-5d81e3211790")
 	)
-	(label "CAN_L"
-		(at 326.39 124.46 180)
+	(label "CAN_1_H"
+		(at 353.06 93.98 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "402d2001-f018-44c1-b603-9aa868951c9c")
+		(uuid "09395a8c-e812-431f-abc6-2449538f220b")
 	)
 	(label "TCAN_VCC"
-		(at 351.79 80.01 180)
+		(at 347.98 53.34 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2119,7 +2165,7 @@
 		(uuid "473b2d78-ffef-43f5-814d-a5a9c7380683")
 	)
 	(label "TCAN_VCC"
-		(at 381 120.65 180)
+		(at 377.19 93.98 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2128,18 +2174,18 @@
 		)
 		(uuid "475dcc9e-6a9f-41ed-b1ed-030156a48302")
 	)
-	(label "CAN_H"
-		(at 359.41 124.46 0)
+	(label "CAN_1_L"
+		(at 327.66 93.98 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
-		(uuid "9e2cac45-546a-4ffe-a039-59e862854c9e")
+		(uuid "66d893df-ae1a-48ec-946c-c583e6dc86d8")
 	)
 	(label "CAN_H"
-		(at 365.76 88.9 0)
+		(at 361.95 62.23 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2149,7 +2195,7 @@
 		(uuid "aa6ae3f4-b94b-4de6-9dd2-9de88efc58c6")
 	)
 	(label "CAN_L"
-		(at 365.76 93.98 0)
+		(at 361.95 67.31 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2160,7 +2206,7 @@
 	)
 	(hierarchical_label "SHDN"
 		(shape bidirectional)
-		(at 339.09 93.98 180)
+		(at 335.28 67.31 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2171,7 +2217,7 @@
 	)
 	(hierarchical_label "CAN_P"
 		(shape bidirectional)
-		(at 378.46 88.9 0)
+		(at 374.65 62.23 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2182,7 +2228,7 @@
 	)
 	(hierarchical_label "CAN_N"
 		(shape bidirectional)
-		(at 378.46 93.98 0)
+		(at 374.65 67.31 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2193,7 +2239,7 @@
 	)
 	(hierarchical_label "RXD"
 		(shape bidirectional)
-		(at 325.12 88.9 180)
+		(at 321.31 62.23 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2204,7 +2250,7 @@
 	)
 	(hierarchical_label "TXD"
 		(shape bidirectional)
-		(at 325.12 86.36 180)
+		(at 321.31 59.69 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2215,7 +2261,7 @@
 	)
 	(hierarchical_label "STB"
 		(shape bidirectional)
-		(at 339.09 96.52 180)
+		(at 335.28 69.85 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2227,7 +2273,7 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape round)
-		(at 335.28 78.74 0)
+		(at 331.47 52.07 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2236,7 +2282,7 @@
 		)
 		(uuid "0bfb5fe0-fe88-44c1-ab2b-4562991ff267")
 		(property "Net Class" "Signal (High Speed)"
-			(at 335.915 76.2 0)
+			(at 332.105 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2247,7 +2293,7 @@
 			)
 		)
 		(property "Component Class" ""
-			(at 130.81 12.7 0)
+			(at 127 -13.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2261,8 +2307,7 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape round)
-		(at 372.11 76.2 0)
-		(fields_autoplaced yes)
+		(at 368.3 50.8 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2271,7 +2316,7 @@
 		)
 		(uuid "26347794-4b29-4c1e-82ef-e806d5926d64")
 		(property "Net Class" "CAN FD"
-			(at 372.8085 73.66 0)
+			(at 369.57 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2282,7 +2327,7 @@
 			)
 		)
 		(property "Component Class" ""
-			(at 148.59 19.05 0)
+			(at 144.78 -6.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2296,8 +2341,7 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape round)
-		(at 374.65 78.74 0)
-		(fields_autoplaced yes)
+		(at 370.84 52.07 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2306,7 +2350,7 @@
 		)
 		(uuid "3a1b90d0-e614-4455-886b-44d65b8430cb")
 		(property "Net Class" "CAN FD"
-			(at 375.3485 76.2 0)
+			(at 372.11 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2317,7 +2361,7 @@
 			)
 		)
 		(property "Component Class" ""
-			(at 151.13 21.59 0)
+			(at 147.32 -5.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2331,7 +2375,7 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape round)
-		(at 332.74 77.47 0)
+		(at 328.93 50.8 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2340,7 +2384,7 @@
 		)
 		(uuid "ecb37f10-026a-4856-9274-30be21425b43")
 		(property "Net Class" "Signal (High Speed)"
-			(at 333.375 73.66 0)
+			(at 329.565 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2351,7 +2395,7 @@
 			)
 		)
 		(property "Component Class" ""
-			(at 128.27 11.43 0)
+			(at 124.46 -15.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2364,7 +2408,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac R")
-		(at 328.93 86.36 0)
+		(at 325.12 59.69 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2373,8 +2417,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0d60daed-43f2-45dd-b29d-06ec882ce49e")
-		(property "Reference" "R1001"
-			(at 328.93 81.28 0)
+		(property "Reference" "R1110"
+			(at 325.12 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2384,7 +2428,7 @@
 			)
 		)
 		(property "Value" "100R"
-			(at 326.39 82.55 0)
+			(at 322.58 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2394,7 +2438,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:R-0603"
-			(at 328.676 91.44 0)
+			(at 324.866 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2405,7 +2449,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C307.pdf"
-			(at 328.93 92.456 0)
+			(at 325.12 65.786 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2416,7 +2460,7 @@
 			)
 		)
 		(property "Description" "59 Ohms ±0.1% 0.1W, 1/10W Chip Resistor 0603 (1608 Metric) Automotive AEC-Q200 Thin Film"
-			(at 328.93 90.424 0)
+			(at 325.12 63.754 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2427,7 +2471,7 @@
 			)
 		)
 		(property "Package" "0603"
-			(at 330.2 82.55 0)
+			(at 326.39 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2437,7 +2481,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 328.93 83.82 0)
+			(at 325.12 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2447,7 +2491,7 @@
 			)
 		)
 		(property "Tolerance" "0.1%"
-			(at 328.93 93.472 0)
+			(at 325.12 66.802 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2458,7 +2502,7 @@
 			)
 		)
 		(property "C Class" ""
-			(at 328.93 94.488 0)
+			(at 325.12 67.818 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2469,7 +2513,7 @@
 			)
 		)
 		(property "C/D Rated Voltage" ""
-			(at 328.93 95.504 0)
+			(at 325.12 68.834 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2480,7 +2524,7 @@
 			)
 		)
 		(property "R Rated Power" "0.1W"
-			(at 328.93 96.52 0)
+			(at 325.12 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2491,7 +2535,7 @@
 			)
 		)
 		(property "Rating Notes" ""
-			(at 328.93 97.536 0)
+			(at 325.12 70.866 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2502,7 +2546,7 @@
 			)
 		)
 		(property "Max Height" "0.55"
-			(at 328.93 98.552 0)
+			(at 325.12 71.882 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2513,7 +2557,7 @@
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 328.93 99.568 0)
+			(at 325.12 72.898 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2524,7 +2568,7 @@
 			)
 		)
 		(property "Manufacturer PN" "ERA-3AEB59R0V"
-			(at 328.93 100.584 0)
+			(at 325.12 73.914 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2535,7 +2579,7 @@
 			)
 		)
 		(property "BOM" ""
-			(at 328.93 94.742 0)
+			(at 325.12 68.072 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2546,7 +2590,7 @@
 			)
 		)
 		(property "DNP" ""
-			(at 328.93 92.456 0)
+			(at 325.12 65.786 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2564,16 +2608,8 @@
 		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/24ec9b11-425c-4e04-b2e5-e4b8822fef56"
-					(reference "R1001")
-					(unit 1)
-				)
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
-					(reference "R1105")
-					(unit 1)
-				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/9e470481-8972-4ba3-8f0b-2828ab4414c1"
-					(reference "R1001")
+					(reference "R1110")
 					(unit 1)
 				)
 			)
@@ -2581,7 +2617,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac C")
-		(at 335.28 128.27 0)
+		(at 340.36 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2589,9 +2625,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1a50979a-5ee5-4508-98f2-9b6465c5b33d")
-		(property "Reference" "C1001"
-			(at 337.82 127 0)
+		(uuid "20f50240-cc46-4063-ac98-21cd264e2e57")
+		(property "Reference" "C1116"
+			(at 342.9 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2602,7 +2638,7 @@
 			)
 		)
 		(property "Value" "4n7"
-			(at 337.82 129.54 0)
+			(at 342.9 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2612,8 +2648,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 335.28 138.938 0)
+		(property "Footprint" "bac KiCad Library Footprints v1:C-0402"
+			(at 340.36 112.268 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2623,8 +2659,8 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 335.28 139.954 0)
+		(property "Datasheet" "https://www.mouser.com/catalog/specsheets/Murata_GCM.pdf"
+			(at 340.36 113.284 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2635,7 +2671,7 @@
 			)
 		)
 		(property "Description" "Capacitor"
-			(at 335.28 137.922 0)
+			(at 340.36 111.252 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2646,7 +2682,7 @@
 			)
 		)
 		(property "Package" "0603"
-			(at 341.63 129.54 0)
+			(at 346.71 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2655,8 +2691,8 @@
 				)
 			)
 		)
-		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 337.82 130.81 0)
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+			(at 342.9 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2667,18 +2703,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 335.28 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C/D Rated Voltage" "25V"
-			(at 335.28 143.002 0)
+			(at 340.36 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2689,7 +2714,7 @@
 			)
 		)
 		(property "C Class" "X7R"
-			(at 335.28 141.986 0)
+			(at 340.36 115.316 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2700,7 +2725,7 @@
 			)
 		)
 		(property "R Rated Power" ""
-			(at 335.28 144.018 0)
+			(at 340.36 117.348 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2711,7 +2736,7 @@
 			)
 		)
 		(property "Rating Notes" ""
-			(at 335.28 145.034 0)
+			(at 340.36 118.364 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2722,7 +2747,7 @@
 			)
 		)
 		(property "Max Height" ""
-			(at 335.28 146.05 0)
+			(at 340.36 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2732,8 +2757,8 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
-			(at 335.28 147.066 0)
+		(property "Manufacturer" "Murata"
+			(at 340.36 120.396 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2744,7 +2769,7 @@
 			)
 		)
 		(property "Manufacturer PN" ""
-			(at 335.28 148.082 0)
+			(at 340.36 121.412 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2755,7 +2780,7 @@
 			)
 		)
 		(property "BOM" ""
-			(at 335.28 140.208 0)
+			(at 340.36 113.538 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2766,7 +2791,29 @@
 			)
 		)
 		(property "DNP" ""
-			(at 335.534 142.24 0)
+			(at 340.614 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "C D Rated Voltage" "25V"
+			(at 340.36 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Notes" "Use X7R or better for flight"
+			(at 340.36 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2777,110 +2824,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "4c26f5c9-b44f-426d-b2e6-7d99393f7db8")
+			(uuid "18139960-c84f-4903-bc6a-1e80ad3b0d52")
 		)
 		(pin "2"
-			(uuid "a7421164-a232-42ac-b4cf-cef47cd5c478")
+			(uuid "349a23ad-4f49-4ec0-8ace-b02dffb07a2e")
 		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/24ec9b11-425c-4e04-b2e5-e4b8822fef56"
-					(reference "C1001")
-					(unit 1)
-				)
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
-					(reference "C1109")
-					(unit 1)
-				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/9e470481-8972-4ba3-8f0b-2828ab4414c1"
-					(reference "C1001")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 350.52 124.46 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1b5bcd7f-566b-48f8-80d2-e4b267e1fea8")
-		(property "Reference" "JP1101"
-			(at 350.52 118.11 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "CAN-TERM"
-			(at 350.52 120.65 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 350.52 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 350.52 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 350.52 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d6f1575c-8874-47fb-9f22-467eed6506af")
-		)
-		(pin "2"
-			(uuid "775899b3-e623-4f72-b75f-31dc69ab7450")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/24ec9b11-425c-4e04-b2e5-e4b8822fef56"
-					(reference "JP901")
-					(unit 1)
-				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
-					(reference "JP1101")
-					(unit 1)
-				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/9e470481-8972-4ba3-8f0b-2828ab4414c1"
-					(reference "JP1001")
+					(reference "C1116")
 					(unit 1)
 				)
 			)
@@ -2888,7 +2840,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac R")
-		(at 328.93 88.9 0)
+		(at 325.12 62.23 0)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -2898,8 +2850,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "26c0222d-6e44-4486-9773-337c9ff57752")
-		(property "Reference" "R1002"
-			(at 328.93 93.98 0)
+		(property "Reference" "R1112"
+			(at 325.12 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2909,7 +2861,7 @@
 			)
 		)
 		(property "Value" "100R"
-			(at 326.39 92.71 0)
+			(at 322.58 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2919,7 +2871,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:R-0603"
-			(at 328.676 83.82 0)
+			(at 324.866 57.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2930,7 +2882,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C307.pdf"
-			(at 328.93 82.804 0)
+			(at 325.12 56.134 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2941,7 +2893,7 @@
 			)
 		)
 		(property "Description" "59 Ohms ±0.1% 0.1W, 1/10W Chip Resistor 0603 (1608 Metric) Automotive AEC-Q200 Thin Film"
-			(at 328.93 84.836 0)
+			(at 325.12 58.166 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2952,7 +2904,7 @@
 			)
 		)
 		(property "Package" "0603"
-			(at 330.2 92.71 0)
+			(at 326.39 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2962,7 +2914,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 328.93 91.44 0)
+			(at 325.12 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2972,7 +2924,7 @@
 			)
 		)
 		(property "Tolerance" "0.1%"
-			(at 328.93 81.788 0)
+			(at 325.12 55.118 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2983,7 +2935,7 @@
 			)
 		)
 		(property "C Class" ""
-			(at 328.93 80.772 0)
+			(at 325.12 54.102 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2994,7 +2946,7 @@
 			)
 		)
 		(property "C/D Rated Voltage" ""
-			(at 328.93 79.756 0)
+			(at 325.12 53.086 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3005,7 +2957,7 @@
 			)
 		)
 		(property "R Rated Power" "0.1W"
-			(at 328.93 78.74 0)
+			(at 325.12 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3016,7 +2968,7 @@
 			)
 		)
 		(property "Rating Notes" ""
-			(at 328.93 77.724 0)
+			(at 325.12 51.054 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3027,7 +2979,7 @@
 			)
 		)
 		(property "Max Height" "0.55"
-			(at 328.93 76.708 0)
+			(at 325.12 50.038 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3038,7 +2990,7 @@
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 328.93 75.692 0)
+			(at 325.12 49.022 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3049,7 +3001,7 @@
 			)
 		)
 		(property "Manufacturer PN" "ERA-3AEB59R0V"
-			(at 328.93 74.676 0)
+			(at 325.12 48.006 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3060,7 +3012,7 @@
 			)
 		)
 		(property "BOM" ""
-			(at 328.93 80.518 0)
+			(at 325.12 53.848 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3071,7 +3023,7 @@
 			)
 		)
 		(property "DNP" ""
-			(at 328.93 82.804 0)
+			(at 325.12 56.134 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3089,16 +3041,228 @@
 		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/24ec9b11-425c-4e04-b2e5-e4b8822fef56"
-					(reference "R1002")
-					(unit 1)
-				)
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
-					(reference "R1106")
+					(reference "R1112")
 					(unit 1)
 				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/9e470481-8972-4ba3-8f0b-2828ab4414c1"
-					(reference "R1002")
+			)
+		)
+	)
+	(symbol
+		(lib_id "bac Library Symbols v1:bac R")
+		(at 349.25 93.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2eef4750-9c12-413b-af61-827eb0e2236b")
+		(property "Reference" "R1114"
+			(at 350.52 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "60R4"
+			(at 347.98 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0402"
+			(at 348.996 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+			(at 349.25 100.076 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Description" "60.4 Ohms ±0.1% 0.21W Chip Resistor 0603 (1608 Metric) Anti-Sulfur, Automotive AEC-Q200, Moisture Resistant Thin Film"
+			(at 349.25 98.044 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0603"
+			(at 351.79 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+			(at 350.52 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Tolerance" "0.1%"
+			(at 349.25 101.092 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "C Class" ""
+			(at 349.25 102.108 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "R Rated Power" "0.21W"
+			(at 349.25 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Rating Notes" ""
+			(at 349.25 105.156 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Max Height" ""
+			(at 349.25 106.172 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Manufacturer" "Vishay Dale"
+			(at 349.25 107.188 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Manufacturer PN" ""
+			(at 349.25 108.204 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "BOM" ""
+			(at 349.25 102.362 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DNP" ""
+			(at 349.25 100.076 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Notes" "Use 0.2W for flight"
+			(at 349.25 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "C D Rated Voltage" ""
+			(at 349.25 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "67d10fde-b8f5-46f8-b508-3ad3c4499fd6")
+		)
+		(pin "2"
+			(uuid "b28b29bc-8db6-461b-a2cc-a01352c87252")
+		)
+		(instances
+			(project "bac-sbc-cm5-carrier-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
+					(reference "R1114")
 					(unit 1)
 				)
 			)
@@ -3106,7 +3270,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 353.06 102.87 0)
+		(at 349.25 76.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3115,8 +3279,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "461ea2dd-3763-4c8c-b174-b2344721dabc")
-		(property "Reference" "#PWR01002"
-			(at 353.06 109.22 0)
+		(property "Reference" "#PWR01132"
+			(at 349.25 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3127,7 +3291,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 353.06 106.68 0)
+			(at 349.25 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3137,7 +3301,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 353.06 102.87 0)
+			(at 349.25 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3148,7 +3312,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 353.06 102.87 0)
+			(at 349.25 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3159,7 +3323,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 353.06 102.87 0)
+			(at 349.25 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3174,16 +3338,8 @@
 		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/24ec9b11-425c-4e04-b2e5-e4b8822fef56"
-					(reference "#PWR01002")
-					(unit 1)
-				)
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
-					(reference "#PWR01112")
-					(unit 1)
-				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/9e470481-8972-4ba3-8f0b-2828ab4414c1"
-					(reference "#PWR01002")
+					(reference "#PWR01132")
 					(unit 1)
 				)
 			)
@@ -3191,7 +3347,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac C")
-		(at 387.35 124.46 0)
+		(at 383.54 97.79 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -3201,8 +3357,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "47425fbd-70a4-4c9b-a958-a805c908da22")
-		(property "Reference" "C913"
-			(at 394.97 123.19 0)
+		(property "Reference" "C1118"
+			(at 391.16 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3213,7 +3369,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 389.89 125.095 0)
+			(at 386.08 98.425 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3224,7 +3380,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0805-10u"
-			(at 387.35 135.128 0)
+			(at 383.54 108.458 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3235,7 +3391,7 @@
 			)
 		)
 		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM21BZ71E106KE15-01.pdf"
-			(at 387.35 136.144 0)
+			(at 383.54 109.474 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3246,7 +3402,7 @@
 			)
 		)
 		(property "Description" "Capacitor"
-			(at 387.35 134.112 0)
+			(at 383.54 107.442 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3257,7 +3413,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 387.35 137.16 0)
+			(at 383.54 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3268,7 +3424,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 398.145 127 0)
+			(at 394.335 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3279,7 +3435,7 @@
 			)
 		)
 		(property "C Class" "X7R"
-			(at 387.35 138.176 0)
+			(at 383.54 111.506 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3290,7 +3446,7 @@
 			)
 		)
 		(property "R Rated Power" ""
-			(at 387.35 140.208 0)
+			(at 383.54 113.538 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3301,7 +3457,7 @@
 			)
 		)
 		(property "Rating Notes" ""
-			(at 387.35 141.224 0)
+			(at 383.54 114.554 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3312,7 +3468,7 @@
 			)
 		)
 		(property "Package" "0805"
-			(at 395.605 125.095 0)
+			(at 391.795 98.425 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3322,7 +3478,7 @@
 			)
 		)
 		(property "Max Height" ""
-			(at 387.35 142.24 0)
+			(at 383.54 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3333,7 +3489,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata Electronics"
-			(at 387.35 143.256 0)
+			(at 383.54 116.586 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3344,7 +3500,7 @@
 			)
 		)
 		(property "Manufacturer PN" "GRM21BZ71E106KE15L"
-			(at 387.35 144.272 0)
+			(at 383.54 117.602 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3355,7 +3511,7 @@
 			)
 		)
 		(property "BOM" ""
-			(at 387.35 136.398 0)
+			(at 383.54 109.728 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3366,7 +3522,7 @@
 			)
 		)
 		(property "DNP" ""
-			(at 387.096 138.43 0)
+			(at 383.286 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3377,7 +3533,7 @@
 			)
 		)
 		(property "C D Rated Voltage" "25V"
-			(at 387.35 124.46 0)
+			(at 383.54 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3388,7 +3544,7 @@
 			)
 		)
 		(property "Notes" ""
-			(at 387.35 124.46 0)
+			(at 383.54 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3406,16 +3562,8 @@
 		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/24ec9b11-425c-4e04-b2e5-e4b8822fef56"
-					(reference "C913")
-					(unit 1)
-				)
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
-					(reference "C1111")
-					(unit 1)
-				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/9e470481-8972-4ba3-8f0b-2828ab4414c1"
-					(reference "C1013")
+					(reference "C1118")
 					(unit 1)
 				)
 			)
@@ -3423,7 +3571,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac C")
-		(at 382.27 124.46 0)
+		(at 378.46 97.79 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3432,8 +3580,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4c2f5c9e-aca0-40df-9c0a-ef898beeea83")
-		(property "Reference" "C912"
-			(at 374.65 122.555 0)
+		(property "Reference" "C1117"
+			(at 370.84 95.885 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3444,7 +3592,7 @@
 			)
 		)
 		(property "Value" "0.1u"
-			(at 376.555 124.46 0)
+			(at 372.745 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3455,7 +3603,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0603-0.1u"
-			(at 382.27 135.128 0)
+			(at 378.46 108.458 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3466,7 +3614,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_C1002_X7R_SMD"
-			(at 382.27 136.144 0)
+			(at 378.46 109.474 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3477,7 +3625,7 @@
 			)
 		)
 		(property "Description" "Capacitor"
-			(at 382.27 134.112 0)
+			(at 378.46 107.442 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3488,7 +3636,7 @@
 			)
 		)
 		(property "Tolerance" "10%"
-			(at 382.27 137.16 0)
+			(at 378.46 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3499,7 +3647,7 @@
 			)
 		)
 		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 372.745 126.365 0)
+			(at 368.935 99.695 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3510,7 +3658,7 @@
 			)
 		)
 		(property "C Class" "X7R"
-			(at 382.27 138.176 0)
+			(at 378.46 111.506 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3521,7 +3669,7 @@
 			)
 		)
 		(property "R Rated Power" ""
-			(at 382.27 140.208 0)
+			(at 378.46 113.538 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3532,7 +3680,7 @@
 			)
 		)
 		(property "Rating Notes" ""
-			(at 382.27 141.224 0)
+			(at 378.46 114.554 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3543,7 +3691,7 @@
 			)
 		)
 		(property "Package" "0603"
-			(at 378.46 124.46 0)
+			(at 374.65 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3553,7 +3701,7 @@
 			)
 		)
 		(property "Max Height" ""
-			(at 382.27 142.24 0)
+			(at 378.46 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3564,7 +3712,7 @@
 			)
 		)
 		(property "Manufacturer" "KEMET"
-			(at 382.27 143.256 0)
+			(at 378.46 116.586 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3575,7 +3723,7 @@
 			)
 		)
 		(property "Manufacturer PN" "C0603C104K3RACTU"
-			(at 382.27 144.272 0)
+			(at 378.46 117.602 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3586,7 +3734,7 @@
 			)
 		)
 		(property "BOM" ""
-			(at 382.27 136.398 0)
+			(at 378.46 109.728 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3597,7 +3745,7 @@
 			)
 		)
 		(property "DNP" ""
-			(at 382.524 138.43 0)
+			(at 378.714 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3608,7 +3756,7 @@
 			)
 		)
 		(property "C D Rated Voltage" "25V"
-			(at 382.27 124.46 0)
+			(at 378.46 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3619,7 +3767,7 @@
 			)
 		)
 		(property "Notes" ""
-			(at 382.27 124.46 0)
+			(at 378.46 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3637,16 +3785,8 @@
 		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/24ec9b11-425c-4e04-b2e5-e4b8822fef56"
-					(reference "C912")
-					(unit 1)
-				)
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
-					(reference "C1110")
-					(unit 1)
-				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/9e470481-8972-4ba3-8f0b-2828ab4414c1"
-					(reference "C1012")
+					(reference "C1117")
 					(unit 1)
 				)
 			)
@@ -3654,7 +3794,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:TI ESD752")
-		(at 374.65 100.33 0)
+		(at 370.84 73.66 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3664,8 +3804,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4f3ae7b0-78c3-4ada-b181-2fa58439a809")
-		(property "Reference" "D1001"
-			(at 381 99.0599 0)
+		(property "Reference" "D1103"
+			(at 377.19 72.3899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3676,7 +3816,7 @@
 			)
 		)
 		(property "Value" "TI ESD752"
-			(at 381 101.5999 0)
+			(at 377.19 74.9299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3687,7 +3827,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 374.396 116.332 0)
+			(at 370.586 89.662 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3698,7 +3838,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd752.pdf"
-			(at 374.65 113.792 0)
+			(at 370.84 87.122 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3709,7 +3849,7 @@
 			)
 		)
 		(property "Description" "36.5V (Typ) Clamp 2.8A (8/20µs) Ipp Tvs Diode Surface Mount SOT-5X3"
-			(at 374.142 118.872 0)
+			(at 370.332 92.202 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3730,16 +3870,8 @@
 		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/24ec9b11-425c-4e04-b2e5-e4b8822fef56"
-					(reference "D1001")
-					(unit 1)
-				)
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
-					(reference "D1102")
-					(unit 1)
-				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/9e470481-8972-4ba3-8f0b-2828ab4414c1"
-					(reference "D1001")
+					(reference "D1103")
 					(unit 1)
 				)
 			)
@@ -3747,7 +3879,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 384.81 129.54 0)
+		(at 381 102.87 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3756,8 +3888,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4f68871e-06b8-41ce-959c-ecc69e01087e")
-		(property "Reference" "#PWR01003"
-			(at 384.81 135.89 0)
+		(property "Reference" "#PWR01134"
+			(at 381 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3768,7 +3900,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 384.81 133.35 0)
+			(at 381 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3778,7 +3910,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 384.81 129.54 0)
+			(at 381 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3789,7 +3921,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 384.81 129.54 0)
+			(at 381 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3800,7 +3932,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 384.81 129.54 0)
+			(at 381 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3815,25 +3947,16 @@
 		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/24ec9b11-425c-4e04-b2e5-e4b8822fef56"
-					(reference "#PWR01003")
-					(unit 1)
-				)
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
-					(reference "#PWR01114")
-					(unit 1)
-				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/9e470481-8972-4ba3-8f0b-2828ab4414c1"
-					(reference "#PWR01003")
+					(reference "#PWR01134")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 388.62 119.38 0)
-		(mirror y)
+		(lib_id "bac Library Symbols v1:bac R")
+		(at 331.47 93.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3841,9 +3964,51 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8952c245-ff41-4cf7-870b-a79459ae6846")
-		(property "Reference" "#PWR0916"
-			(at 388.62 123.19 0)
+		(uuid "4fd67d7d-585e-42b4-8783-aaf671486a19")
+		(property "Reference" "R1113"
+			(at 331.47 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "60R4"
+			(at 328.93 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0402"
+			(at 331.216 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+			(at 331.47 100.076 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Description" "60.4 Ohms ±0.1% 0.21W Chip Resistor 0603 (1608 Metric) Anti-Sulfur, Automotive AEC-Q200, Moisture Resistant Thin Film"
+			(at 331.47 98.044 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3853,8 +4018,186 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 392.43 118.11 0)
+		(property "Package" "0603"
+			(at 332.74 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+			(at 331.47 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Tolerance" "0.1%"
+			(at 331.47 101.092 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "C Class" ""
+			(at 331.47 102.108 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "R Rated Power" "0.21W"
+			(at 331.47 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Rating Notes" ""
+			(at 331.47 105.156 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Max Height" ""
+			(at 331.47 106.172 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Manufacturer" "Vishay Dale"
+			(at 331.47 107.188 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Manufacturer PN" ""
+			(at 331.47 108.204 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "BOM" ""
+			(at 331.47 102.362 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DNP" ""
+			(at 331.47 100.076 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Notes" "Use 0.2W for flight"
+			(at 331.47 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "C D Rated Voltage" ""
+			(at 331.47 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "00583d5e-d98c-4e4e-8464-e4a653747a85")
+		)
+		(pin "2"
+			(uuid "144c2b58-aaba-4317-a55c-cc813abedfc2")
+		)
+		(instances
+			(project "bac-sbc-cm5-carrier-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
+					(reference "R1113")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 340.36 105.41 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "54a41eb5-5d37-4c55-b855-398cfae9a1a7")
+		(property "Reference" "#PWR01131"
+			(at 340.36 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 340.36 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3864,7 +4207,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 388.62 119.38 0)
+			(at 340.36 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3875,7 +4218,85 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 388.62 119.38 0)
+			(at 340.36 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 340.36 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9a9d1bb6-f801-4a4b-ba0f-be45af61653b")
+		)
+		(instances
+			(project "bac-sbc-cm5-carrier-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
+					(reference "#PWR01131")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 384.81 92.71 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8952c245-ff41-4cf7-870b-a79459ae6846")
+		(property "Reference" "#PWR01135"
+			(at 384.81 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 388.62 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 384.81 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 384.81 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3886,7 +4307,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 388.62 125.222 0)
+			(at 384.81 98.552 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3901,34 +4322,26 @@
 		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/24ec9b11-425c-4e04-b2e5-e4b8822fef56"
-					(reference "#PWR0916")
-					(unit 1)
-				)
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
-					(reference "#PWR01120")
-					(unit 1)
-				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/9e470481-8972-4ba3-8f0b-2828ab4414c1"
-					(reference "#PWR01016")
+					(reference "#PWR01135")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "bac Library Symbols v1:bac R")
-		(at 330.2 124.46 0)
+		(lib_id "Jumper:SolderJumper_3_Open")
+		(at 340.36 93.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "91621b8a-2237-4100-ad0a-ecadb13dcf53")
-		(property "Reference" "R1003"
-			(at 330.2 119.38 0)
+		(uuid "a29a19f5-d548-4f26-8c91-51387d816dca")
+		(property "Reference" "JP1103"
+			(at 340.36 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3937,40 +4350,18 @@
 				)
 			)
 		)
-		(property "Value" "60R4"
-			(at 327.66 120.65 0)
+		(property "Value" "CAN-TERM"
+			(at 340.36 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0603"
-			(at 329.946 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
-			(at 330.2 130.556 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Description" "60.4 Ohms ±0.1% 0.21W Chip Resistor 0603 (1608 Metric) Anti-Sulfur, Automotive AEC-Q200, Moisture Resistant Thin Film"
-			(at 330.2 128.524 0)
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Open_RoundedPad1.0x1.5mm_NumberLabels"
+			(at 340.36 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3980,116 +4371,8 @@
 				)
 			)
 		)
-		(property "Package" "0603"
-			(at 331.47 120.65 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 330.2 121.92 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Tolerance" "0.1%"
-			(at 330.2 131.572 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C Class" ""
-			(at 330.2 132.588 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C/D Rated Voltage" ""
-			(at 330.2 133.604 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "R Rated Power" "0.2W"
-			(at 330.2 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 330.2 135.636 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Max Height" "0.55"
-			(at 330.2 136.652 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer" "Vishay Dale"
-			(at 330.2 137.668 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer PN" "TNPW060360R4BEEN"
-			(at 330.2 138.684 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "BOM" ""
-			(at 330.2 132.842 0)
+		(property "Datasheet" ""
+			(at 340.36 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4099,8 +4382,8 @@
 				)
 			)
 		)
-		(property "DNP" ""
-			(at 330.2 130.556 0)
+		(property "Description" "Solder Jumper, 3-pole, open"
+			(at 340.36 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4110,24 +4393,19 @@
 				)
 			)
 		)
-		(pin "1"
-			(uuid "139a5997-2069-4339-bd8e-92f71b28bfd9")
+		(pin "3"
+			(uuid "6218b57e-2125-4a13-8fc0-b297043e0208")
 		)
 		(pin "2"
-			(uuid "f24ea0bb-7933-441a-ad0c-aaa021a6429a")
+			(uuid "31434701-1e0a-4155-848e-aaa81f01ca40")
+		)
+		(pin "1"
+			(uuid "18e9abef-04b2-4338-85a1-84cbb749c168")
 		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/24ec9b11-425c-4e04-b2e5-e4b8822fef56"
-					(reference "R1003")
-					(unit 1)
-				)
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
-					(reference "R1107")
-					(unit 1)
-				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/9e470481-8972-4ba3-8f0b-2828ab4414c1"
-					(reference "R1003")
+					(reference "JP1103")
 					(unit 1)
 				)
 			)
@@ -4135,7 +4413,7 @@
 	)
 	(symbol
 		(lib_id "Interface_CAN_LIN:TCAN334G")
-		(at 353.06 91.44 0)
+		(at 349.25 64.77 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4145,8 +4423,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a690dc77-ad94-47e6-8fa8-23a95d18029b")
-		(property "Reference" "U1001"
-			(at 355.2033 78.74 0)
+		(property "Reference" "U1101"
+			(at 351.3933 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4157,7 +4435,7 @@
 			)
 		)
 		(property "Value" "TCAN334G"
-			(at 355.2033 81.28 0)
+			(at 351.3933 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4168,7 +4446,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 353.06 104.14 0)
+			(at 349.25 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4180,7 +4458,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tcan337.pdf"
-			(at 353.06 91.44 0)
+			(at 349.25 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4191,7 +4469,7 @@
 			)
 		)
 		(property "Description" "High-Speed CAN Transceiver with CAN FD, 5Mbps, 3.3V supply, low power standby mode, shutdown mode, SOT-23-8/SOIC-8"
-			(at 353.06 91.44 0)
+			(at 349.25 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4227,233 +4505,8 @@
 		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/24ec9b11-425c-4e04-b2e5-e4b8822fef56"
-					(reference "U1001")
-					(unit 1)
-				)
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
-					(reference "U1103")
-					(unit 1)
-				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/9e470481-8972-4ba3-8f0b-2828ab4414c1"
-					(reference "U1001")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "bac Library Symbols v1:bac R")
-		(at 340.36 124.46 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b6de53a5-3139-4993-ac58-2cc889b547fc")
-		(property "Reference" "R905"
-			(at 340.36 119.38 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "60R4"
-			(at 337.82 120.65 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0603"
-			(at 340.106 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
-			(at 340.36 130.556 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Description" "60.4 Ohms ±0.1% 0.21W Chip Resistor 0603 (1608 Metric) Anti-Sulfur, Automotive AEC-Q200, Moisture Resistant Thin Film"
-			(at 340.36 128.524 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Package" "0603"
-			(at 341.63 120.65 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Rating" "${Tolerance} ${C/D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 340.36 121.92 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Tolerance" "0.1%"
-			(at 340.36 131.572 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C Class" ""
-			(at 340.36 132.588 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C/D Rated Voltage" ""
-			(at 340.36 133.604 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "R Rated Power" "0.2W"
-			(at 340.36 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 340.36 135.636 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Max Height" "0.55"
-			(at 340.36 136.652 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer" "Vishay Dale"
-			(at 340.36 137.668 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer PN" "TNPW060360R4BEEN"
-			(at 340.36 138.684 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "BOM" ""
-			(at 340.36 132.842 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 340.36 130.556 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f09bc9ca-bf46-49ba-aa5b-637e476fd95e")
-		)
-		(pin "2"
-			(uuid "0dd8edbc-ea5a-4949-ad8c-ee5834051b8f")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/24ec9b11-425c-4e04-b2e5-e4b8822fef56"
-					(reference "R905")
-					(unit 1)
-				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
-					(reference "R1108")
-					(unit 1)
-				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/9e470481-8972-4ba3-8f0b-2828ab4414c1"
-					(reference "R1005")
+					(reference "U1101")
 					(unit 1)
 				)
 			)
@@ -4461,7 +4514,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 374.65 106.68 0)
+		(at 370.84 80.01 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4470,8 +4523,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b8591d45-9165-4696-9798-86b52a60e065")
-		(property "Reference" "#PWR01004"
-			(at 374.65 113.03 0)
+		(property "Reference" "#PWR01133"
+			(at 370.84 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4482,7 +4535,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 374.65 110.49 0)
+			(at 370.84 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4492,7 +4545,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 374.65 106.68 0)
+			(at 370.84 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4503,7 +4556,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 374.65 106.68 0)
+			(at 370.84 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4514,7 +4567,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 374.65 106.68 0)
+			(at 370.84 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4529,101 +4582,8 @@
 		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/24ec9b11-425c-4e04-b2e5-e4b8822fef56"
-					(reference "#PWR01004")
-					(unit 1)
-				)
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
-					(reference "#PWR01113")
-					(unit 1)
-				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/9e470481-8972-4ba3-8f0b-2828ab4414c1"
-					(reference "#PWR01004")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 335.28 132.08 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "fc0e8a69-e2d3-40a2-8af7-fed3d3894b48")
-		(property "Reference" "#PWR01001"
-			(at 335.28 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 335.28 135.89 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 335.28 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 335.28 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 335.28 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ef9bd844-d8c9-48f0-a406-ded858d420b2")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/24ec9b11-425c-4e04-b2e5-e4b8822fef56"
-					(reference "#PWR01001")
-					(unit 1)
-				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55cdc76a-4b6e-4348-81f3-cace17dabc8d"
-					(reference "#PWR01111")
-					(unit 1)
-				)
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/9e470481-8972-4ba3-8f0b-2828ab4414c1"
-					(reference "#PWR01001")
+					(reference "#PWR01133")
 					(unit 1)
 				)
 			)
