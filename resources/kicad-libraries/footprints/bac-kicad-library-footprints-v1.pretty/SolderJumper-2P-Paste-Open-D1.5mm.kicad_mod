@@ -8,7 +8,7 @@
 		(at 0 -1.6 0)
 		(unlocked yes)
 		(layer "F.SilkS")
-		(uuid "79707d6e-3b64-4a30-8bdf-12b4627f04d5")
+		(uuid "85eb6877-499c-4e50-a2e8-6f2fba84a248")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -20,7 +20,7 @@
 		(at 0 1.8 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "9b4ad11d-ba37-4e90-908b-a9179643964d")
+		(uuid "bb771606-640e-4a5c-a2eb-0b13f58aed0d")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -33,7 +33,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "cd7eabcb-304c-40bf-99d3-7578820d7b64")
+		(uuid "a1c5ab37-42ca-406e-9000-755d90caa684")
 		(effects
 			(font
 				(size 1 1)
@@ -46,7 +46,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "3b0e9b31-92b4-4939-b509-d3e5fe576b87")
+		(uuid "d894dfe5-9e98-43c3-9065-cae111162396")
 		(effects
 			(font
 				(size 1 1)
@@ -76,7 +76,7 @@
 		)
 		(fill yes)
 		(layer "F.Mask")
-		(uuid "ae2ce662-95d3-489d-a3c8-69e04f4cc1ed")
+		(uuid "97af6f16-5ab4-4451-a9c6-31db216392a2")
 	)
 	(fp_circle
 		(center 0 0)
@@ -87,7 +87,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "3a4537ba-a932-49fa-ae6e-d5be3a9a6144")
+		(uuid "1c447f0f-85aa-49e0-a918-97585cf2d1d9")
 	)
 	(fp_circle
 		(center 0 0)
@@ -98,13 +98,13 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "9147663e-d527-4ffd-a13f-7a631dd06270")
+		(uuid "7482dbc6-d366-46d7-8e28-66e5b3dab16b")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 3.3 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "a950be8d-33e2-44f8-a64f-b2cb5b7aad96")
+		(uuid "8be09967-aeb0-4c0d-acca-736fb652e3e1")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -130,28 +130,39 @@
 				(width 0.2)
 			)
 		)
-		(uuid "d82c6339-133c-47ac-ae74-5f4cb501824a")
+		(uuid "6101b914-c035-49e1-9e2f-e3d235272403")
 	)
 	(pad "2" smd custom
 		(at -0.636396 0)
-		(size 0.3 0.3)
-		(layers "F.Cu" "F.Mask")
-		(zone_connect 1)
-		(thermal_bridge_width 0.2)
-		(thermal_gap 0.2)
+		(size 0.28 0.28)
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(options
 			(clearance outline)
 			(anchor circle)
 		)
 		(primitives
-			(gr_arc
-				(start 1.086396 0.45)
-				(mid 0 0)
-				(end 1.086396 -0.45)
-				(width 0.3)
+			(gr_poly
+				(pts
+					(xy 0.748312 -0.778392) (xy 0.911213 -0.736814) (xy 1.061554 -0.661558) (xy 1.192462 -0.556066)
+					(xy 1.227978 -0.499542) (xy 1.235453 -0.433205) (xy 1.213405 -0.370195) (xy 1.166201 -0.322991)
+					(xy 1.103191 -0.300943) (xy 1.036854 -0.308417) (xy 0.98033 -0.343934) (xy 0.932271 -0.391802)
+					(xy 0.813755 -0.457815) (xy 0.681697 -0.488875) (xy 0.546181 -0.482609) (xy 0.417552 -0.439497)
+					(xy 0.305632 -0.362831) (xy 0.218966 -0.258462) (xy 0.164169 -0.13436) (xy 0.147118 -0.012122)
+					(xy 0.147118 0.012122) (xy 0.164169 0.13436) (xy 0.218966 0.258462) (xy 0.305632 0.362831) (xy 0.417552 0.439497)
+					(xy 0.546181 0.482609) (xy 0.681697 0.488875) (xy 0.813755 0.457815) (xy 0.932271 0.391802) (xy 0.98033 0.343934)
+					(xy 1.036854 0.308417) (xy 1.103191 0.300943) (xy 1.166201 0.322991) (xy 1.213405 0.370195) (xy 1.235453 0.433205)
+					(xy 1.227978 0.499542) (xy 1.192462 0.556066) (xy 1.061554 0.661558) (xy 0.911213 0.736814) (xy 0.748312 0.778392)
+					(xy 0.580295 0.784392) (xy 0.414843 0.754541) (xy 0.259517 0.690203) (xy 0.121416 0.594318) (xy 0.006854 0.47127)
+					(xy -0.078935 0.326681) (xy -0.132028 0.167161) (xy -0.146761 0.030125) (xy -0.147118 0.029264)
+					(xy -0.147118 0.026806) (xy -0.15 0) (xy -0.147118 -0.026806) (xy -0.147118 -0.029264) (xy -0.146761 -0.030125)
+					(xy -0.132028 -0.167161) (xy -0.078935 -0.326681) (xy 0.006854 -0.47127) (xy 0.121416 -0.594318)
+					(xy 0.259517 -0.690203) (xy 0.414843 -0.754541) (xy 0.580295 -0.784392)
+				)
+				(width 0)
+				(fill yes)
 			)
 		)
-		(uuid "9d6ec44b-a220-47fe-9bbb-fcebf07934b5")
+		(uuid "2f377e8d-4128-43ab-a6ad-cd05695973fb")
 	)
 	(embedded_fonts no)
 )
