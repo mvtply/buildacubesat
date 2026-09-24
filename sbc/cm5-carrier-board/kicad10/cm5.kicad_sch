@@ -8052,9 +8052,9 @@
 		)
 		(uuid "36e904f6-952a-451a-ad68-5e2ca391eee4")
 	)
-	(text "Watchdog: TPS3813K33-Q1, timeout set by 2x 0.1u in series on WDT (50n).\nt_window = (C_ext / 15.55p + 1) x 6.25 ms = ~20 s typ, 11.3 s to 31.4 s worst case.\nDisabled by default: J202 (solder jumper on WD_~{RESET}) is open. Close it to\nlet the watchdog reset the CM5.\n\nRESET deasserts ~25 ms after 3V3 crosses 2.93V. The first rising edge on WDI\nmust follow within t_window (11.3 s worst case), otherwise WD_nRESET is pulled\nlow for ~25 ms and the CM5 resets. The watchdog itself cannot be disabled.\n\nOnly rising edges count. WDI is driven by FAN_PWM (RP1 GPIO45), which is open\ncollector: it can only pull low, hence the 5k1 pull-up to 3V3. Logic is\ninverted - GPIO45 high pulls WDI low. Firmware toggles it in software - not\nvia hardware PWM, which would keep toggling through a hang.\n\nFrom the second edge onward, each edge must land between the lower boundary\nand t_window. The lower boundary is set by WDR (solder jumper):\n  WDR to GND (default): t_window / 25.8, 1.4 s worst case\n  WDR to VDD:           t_window / 64.5, 0.61 s worst case\nToggling every ~5 s stays clear of both limits."
+	(text "Watchdog: TPS3813K33-Q1, timeout set by 2x 0.1u in series on WDT (50n).\nt_window = (C_ext / 15.55p + 1) x 6.25 ms = ~20 s typ, 11.3 s to 31.4 s worst case.\nDisabled by default: J202 (solder jumper on WD_~{RESET}) is open. Close it to\nlet the watchdog reset the CM5.\n\nRESET deasserts ~25 ms after 3V3 crosses 2.93V. The first rising edge on WDI\nmust follow within t_window (11.3 s worst case), otherwise WD_nRESET is pulled\nlow for ~25 ms and the CM5 resets. The watchdog itself cannot be disabled.\n\nOnly rising edges count. WDI is driven by FAN_PWM (RP1 GPIO45), which is open\ncollector: it can only pull low, hence the 5k1 pull-up to 3V3. Logic is\ninverted - GPIO45 high pulls WDI low. Firmware toggles it in software - not\nvia hardware PWM, which would keep toggling through a hang (could be used to bypass\nthe watchdog remotely).\n\nFrom the second edge onward, each edge must land between the lower boundary\nand t_window. The lower boundary is set by WDR (solder jumper):\n  WDR to GND (default): t_window / 25.8, 1.4 s worst case\n  WDR to VDD:           t_window / 64.5, 0.61 s worst case\nToggling every ~5 s stays clear of both limits."
 		(exclude_from_sim no)
-		(at 213.36 250.19 0)
+		(at 213.36 249.555 0)
 		(effects
 			(font
 				(size 0.762 0.762)
@@ -19592,6 +19592,7 @@
 	(symbol
 		(lib_id "Jumper:SolderJumper_3_Bridged12")
 		(at 246.38 234.95 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
