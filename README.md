@@ -73,7 +73,7 @@ The idea is to use as few tapped threads in aluminium as possible and instead re
 
 ### Alignment Shims
 * Development: 1 mm × 3 mm brass flat stock, cut to approximately 20 mm length
-* Flight: TBD
+* Flight: 1±0.05 mm × 3±0.5 mm x 20±1 mm precision steel gauge strip
 
 ## Fastener Lengths
 * Rail to Board Clamp:
@@ -97,7 +97,7 @@ In some locations, the use of nuts will not be possible. In those cases, threadl
 
 * Vibra-Tite VC-3
 * Loctite 271
-* 3M 2216
+* 3M 2216 B/A
 
 ## Recommended Strain Relief Materials
 
@@ -105,11 +105,12 @@ In some locations, the use of nuts will not be possible. In those cases, threadl
 * Tefzel (ETFE)
 * Halar (ECTFE)
 
-### Yarn
-* GORE Tenera (ePTFE)
+### Thread
+* GORE Tenera M1000/M1003 (ePTFE)
+* Extremtextil Dyneema Size 40 (UHMWPE)
 
 ### Adhesives
-* Epoxy: 3M 2216
+* Epoxy: 3M 2216 B/A
 * Silicone: Momentive RTV162Q (outgassing to be confirmed)
 
 ## Recommended Thermal Compounds
