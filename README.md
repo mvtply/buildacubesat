@@ -1,122 +1,339 @@
 # Build a CubeSat – Structure
 
-Structural designs for the Build a CubeSat (BAC) project. Includes CAD files and associated data such as information on manufacturing, fastener selection, adhesive recommendations, and the like.
+_Build a CubeSat_ (BAC) is an effort to design an **affordable, accessible and available** open-source CubeSat ecosystem – modular hardware aimed at educators, researchers, enthusiasts and entrepreneurs seeking to participate in space exploration and the space economy. This repository holds the structural designs for the _Build a CubeSat_ architecture – rails, end pieces, the EPS bay, PCB mounting parts, side panels and inhibits – along with information on manufacturing, fastener selection, adhesives and thermal compounds.
+
+For now, every design here is experimental and not flight-rated. The parts are intended for ground-based development, lab testing, high-altitude balloon experiments, and suborbital rockets – but the longer-term goal is a flight-qualified CubeSat kit, and that work is underway.
+
+The part files are not stored in the repository itself: `.STEP` files and ordering instructions are published with each part's release in the [Codeberg release section](https://codeberg.org/buildacubesat-project/bac-structure/releases).
+
+<!--
+Development hardware is available as part of the Dev Kit: [product page](https://bac.page/[slug]).
+-->
 
 ## Overview
 
-## State of Development
-This project is in its early days. None of the hardware here is flight-ready. Subscribe to the [YouTube channel](https://www.youtube.com/@buildacubesat) for regular updates and [join the Discord](https://discord.gg/yeusgM75ys) for current discussions in the `#structure` channel.
-
-## Note on the Side Panels
-The current method of attaching the side panels has proven to be a major pain point during assembly. While the panel dimensions – and likely the pin/receptacle interface between them – will remain the same, a new mechanical interface with the rest of the structure is needed. Additionally, switching to pogo pins for the electrical connection to the EPS board is under evaluation. Given the number of pending design changes elsewhere in the architecture, this issue is expected to be resolved in Q4 2026.
+* **Rails** – 1U, 1.5U, 2U, 3U and 4U
+* **End Pieces** – End cap, end frame, end frame for antenna, and end plate
+* **EPS Bay** – Bay, inserts, insert standoffs, and battery contact PCB for a pack of four 18650 cells
+* **PCB Mounting** – PCB and mezzanine PCB outlines, PCB clamps, and 3D-printed PCB holders
+* **Side Panels** – Solar panels (in development) and magnetorquer PCB placeholders (1U to 4U)
+* **Inhibits** – Self-contained aluminum deployment switch that fits the switch pockets at the rail ends
+* **Prototyping Tools** – Module volumes and deployment switch volume
 
 ## Structure Goals
+
 * [CDS 14.1](https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf) compliant
 * Modular kit
 * 1U, 1.5U, 2U, 3U, and 4U sizes (potential 6U expansion in 2027)
 * Easy, pain-free assembly and disassembly
-* Minimise the number of tapped holes
-* Minimise the use of threadlocker
+* Minimize the number of tapped holes
+* Minimize the use of threadlocker
 * No thread inserts (Helicoils, etc.)
 * No dead weight
 * Budget-friendly
-* Made of Aluminium 6061 with 304 / A2 stainless steel fasteners
+* Made of aluminum 6061-T6 with A2/304 stainless steel fasteners
 
-### Files
-For manufacturing, `.STEP` files can be found in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section. See [Switch to FreeCAD](#Switch-to-FreeCAD-–-Q3-2026) for information on design files.
+<!--
+## Status Legend
+
+* 🚧 Development: Not yet released
+* 🧪 Testing: Released for hardware testing; bring-up still pending
+* ✅ Released: Works as expected
+* ⛔ Do Not Use: Non-functional, fixes pending
+* 🪦 Deprecated: End of life, will not be updated or fixed
+* 📁 Archived: Moved to [archive repo URL]
+* 📦 External: Third party contributions
+
+Manufacturing files (`.STEP` files and ordering instructions) are provided in the [Codeberg release section](https://codeberg.org/buildacubesat-project/bac-structure/releases).
+
+## Parts Overview
+
+### Rails
+
+| Render | Part Name | Status | Latest Release | Version | Date | STEP | Ordering Info |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ![render](URL) | [Rail 1U](URL) | [Status] | [tag](URL) | v2r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [Rail 1.5U](URL) | [Status] | [tag](URL) | v2r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [Rail 2U](URL) | [Status] | [tag](URL) | v2r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [Rail 3U](URL) | [Status] | [tag](URL) | v2r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [Rail 4U](URL) | [Status] | [tag](URL) | v2r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
 
 ### EPS Bay
-The current EPS Bay and associated parts (inserts, standoffs) are designed to connect to a battery pack consisting of four 18650 batteries. The battery pack configuration is flexible and determined by the battery contact PCBs used (1s4p, 2s2p, 4s1p).
+
+| Render | Part Name | Status | Latest Release | Version | Date | STEP | Ordering Info |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ![render](URL) | [EPS Bay](URL) | [Status] | [tag](URL) | v4r3 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [EPS Bay Insert](URL) | [Status] | [tag](URL) | v3r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [EPS Bay Insert Standoff](URL) | [Status] | [tag](URL) | v3r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [EPS Battery Contact PCB](URL) | [Status] | [tag](URL) | v1r2 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+
+### End Pieces
+
+| Render | Part Name | Status | Latest Release | Version | Date | STEP | Ordering Info |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ![render](URL) | [End Cap](URL) | [Status] | [tag](URL) | v1r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [End Frame](URL) | [Status] | [tag](URL) | v1r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [End Frame for Antenna](URL) | [Status] | [tag](URL) | v1r2 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [End Plate](URL) | [Status] | [tag](URL) | v1r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+
+### PCB Edge Cuts and Mounting
+
+| Render | Part Name | Status | Latest Release | Version | Date | STEP | Ordering Info |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ![render](URL) | [PCB](URL) | [Status] | [tag](URL) | v3r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [PCB Mezzanine with Standoff Mount](URL) | [Status] | [tag](URL) | v3r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [PCB Mezzanine with Rail Mount](URL) | [Status] | [tag](URL) | v3r2 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [PCB Clamp](URL) | [Status] | [tag](URL) | v1r6 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [PCB Holder FDM](URL) | [Status] | [tag](URL) | v1r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+
+### Side Panels
+
+| Render | Part Name | Status | Latest Release | Version | Date | STEP | Ordering Info |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ![render](URL) | [Solar Panel](URL) | 🚧 Development |   | [vXrX] |   |   |   |
+| ![render](URL) | [Magnetorquer PCB Placeholder 1U](URL) | [Status] | [tag](URL) | [vXrX] | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [Magnetorquer PCB Placeholder 1.5U](URL) | [Status] | [tag](URL) | [vXrX] | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [Magnetorquer PCB Placeholder 2U](URL) | [Status] | [tag](URL) | [vXrX] | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [Magnetorquer PCB Placeholder 3U](URL) | [Status] | [tag](URL) | [vXrX] | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [Magnetorquer PCB Placeholder 4U](URL) | [Status] | [tag](URL) | [vXrX] | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+
+### Inhibits
+
+| Render | Part Name | Status | Latest Release | Version | Date | STEP | Ordering Info |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ![render](URL) | [Deployment Switch](URL) | [Status] | [tag](URL) | v1r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+
+### Prototyping Tools
+
+| Render | Part Name | Status | Latest Release | Version | Date | STEP | Ordering Info |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ![render](URL) | [Module Volumes](URL) | [Status] | [tag](URL) | v1r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| ![render](URL) | [Deployment Switch Volume](URL) | [Status] | [tag](URL) | [vXrX] | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+-->
+
+<!--
+## Masses
+
+Structure mass per configuration, [what is included], against the typical maximum CubeSat mass in CDS 14.1 (2.2.10, Table 1).
+
+| Configuration | Structure Mass | CDS 14.1 Typical Maximum |
+| --- | --- | --- |
+| 1U | [X] g | 2.00 kg |
+| 1.5U | [X] g | 3.00 kg |
+| 2U | [X] g | 4.00 kg |
+| 3U | [X] g | 6.00 kg |
+| 4U | [X] g | Deployer-specific |
+-->
+
+## Design Notes
+
+### Coordinate System
+
+The structure uses the CDS 14.1 coordinate system (2.2.1), with the origin at the geometric center of the CubeSat and the Zm face entering the dispenser first (2.2.2). Axes are written with letters instead of signs – Xm, Xp, Ym, Yp, Zm, Zp – which stays legible in small or poorly printed text. bacBus A sits on the Ym side and bacBus B on the Yp side. Connectors that need to stay accessible are placed on the Xp side.
+
+### Material and Finish
+
+All aluminum parts are made of 6061-T6. Development hardware is Type II anodized (MIL-A-8625) with a 15–20 µm coating. Flight hardware is hard anodized (Type III) with a 25–30 µm coating, as CDS 14.1 requires for aluminum surfaces in contact with the dispenser rails to prevent cold welding (2.2.13). Properly anodized rails typically also meet the recommended surface roughness of less than 1.6 µm (2.2.6).
+
+### Rails
+
+The rails come in 1U, 1.5U, 2U, 3U and 4U lengths. A PCB clamp or holder can be attached every 10 mm with bolts and nuts. Between two bolt holes, every 10 mm, the rails have an alignment slot. Alignment shims fit into these slots and into matching slots on the part being aligned, such as the EPS bay – this is the primary alignment mechanism. Each slot also coincides with a drilled alignment hole that takes an alignment pin, for modules designed to use pins.
+
+Each rail has two deployment switch pockets, one at each end, and each pocket can be fitted with a deployment switch. The Zm and Zp end faces have holes for the switch plunger that keep the minimum rail end contact area required by CDS 14.1 (2.2.8).
+
+The 4U rail size is not standardized in [CDS 14.1](https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf), but some deployers, such as [Exolaunch's EXOpod](https://exolaunch.com/exopod.html), support it at the same cost as 3U.
+
+### EPS Bay
+
+The current EPS bay and its associated parts (inserts, standoffs) are designed for a battery pack of four 18650 cells. The pack configuration is flexible and determined by the battery contact PCBs used (1S4P, 2S2P, 4S1P); the standard configuration is 2S2P. See the [EPS in bac-hardware](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/eps) for more.
 
 ### PCBs
-The **Main PCB** is designed to attach to the rails with Board Clamps or Board Holders and features provisions to connect to one or both bacBus buses. On each corner, it features two slots, the outer edge of which can be wrapped with a short length of 3 mm or 1/8" polyimide tape and then used to tie down thin wire harnesses with some GORE TENERA or other low-outgassing yarn.
 
-The Mezzanine PCBs are designed to mount atop a Main PCB with custom board-to-board connectors and either attach to Board Holders / Clamps as well or use standoffs. The 40 × 40 mm standoff pattern is notional – any other spacing can be chosen.
+The PCBs attach to the rails with PCB clamps or PCB holders and have provisions to connect to one or both bacBuses. Clamps and holders attach to the rails every 10 mm, with a PCB slot at each attachment hole and another midway between, so the maximum density is one PCB every 5 mm. Each PCB has two slots in each corner; wrapped with a short length of 3 mm or 1/8" polyimide tape, their outer edge can be used to tie down thin wire harnesses with GORE Tenera or another low-outgassing thread (see [Recommended Strain Relief Materials](#recommended-strain-relief-materials)).
 
-### Board Holder vs. Board Clamps
-Board Clamps are two-part assemblies that clamp down on the PCBs inserted into them to hold them securely in place. As a more affordable way of holding PCBs, Board Holders can be 3D printed for use during development (10 to 100 mm models are available). These will not hold up in a high-vibration environment, and they will not offer the same heat conduction capabilities as the Board Clamps, but they suffice for benchtop prototyping.
+The mezzanine PCBs mount atop a PCB with custom board-to-board connectors and are held either by PCB clamps or holders (rail mount) or by standoffs (standoff mount). The 40 × 40 mm standoff pattern is notional – any other spacing can be chosen.
 
-### 4U Rails
-The 4U rail size is not standardised in [CDS 14.1](https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf), but some deployers, like [Exolaunch's EXOpod](http://exolaunch.com/exopod.html), support that size at the same cost as 3U.
+### PCB Clamps vs. PCB Holders
+
+PCB clamps are two-part assemblies that clamp down on the PCBs inserted into them to hold them securely in place. As a more affordable alternative for development, PCB holders can be 3D printed (10 to 100 mm models are available). These will not hold up in a high-vibration environment and do not conduct heat as well as the PCB clamps, but they suffice for benchtop prototyping.
+
+### Side Panels
+
+The current method of attaching the side panels has proven to be a major pain point during assembly. The electrical interface to the EPS board has been settled and will use pogo pins. The interface between side panel modules is still to be determined. As a first step, fixed-size, non-modular side panels in 1U, 1.5U, 2U, 3U and 4U are planned for release in Q4 2026; the modular version will follow later.
+
+### Separation Mechanism
+
+CDS 14.1 requires a separation mechanism when a CubeSat shares a dispenser with other CubeSats, typically placed on the Zm rail ends, with a guideline of less than 6.7 N of force and more than 2.5 mm of stroke (2.2.14). The plan is to repurpose the deployment switch for this: with the switch PCB left out, it can be fitted with a spring that provides the required force. This variant has not been designed yet and will follow.
 
 ### Module Volumes
-These are intended as starting points for custom modules that do not use Board Clamps or Board Holders for attachment (which may be favourable for more efficient assembly in some scenarios).
+
+The module volumes are starting points for custom modules that do not use PCB clamps or holders for attachment, which can make assembly more efficient in some scenarios. The deployment switch volume is the equivalent prototyping aid for the deployment switch.
 
 ### Part Naming
+
 This graphic illustrates the taxonomy of the various structural parts.
 
 ![Structure Overview](./structure-overview-2026-02-08.webp)
 
-## Switch to FreeCAD – Q3 2026
-All designs in this repo will be redone in FreeCAD in the third quarter of 2026. Currently, the structure is designed in Fusion 360, but due to the imminent switch, only `.STEP` files are provided for the moment. These can be found in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section.
+## Switch to FreeCAD
+
+All designs in this repo will be redone in FreeCAD in 2027. The switch was originally planned for Q3 2026 and has been pushed back to prioritize the Dev Kit release. Until then, the structure is designed in Fusion 360 and only `.STEP` files are provided. These can be found in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section.
+
+## Assembly
+
+An assembly guide will be published in [bac-docs](https://codeberg.org/buildacubesat-project/bac-docs).
+
+<!--
+Direct link once published: [Assembly Guide](URL)
+-->
 
 ## Fasteners
-The idea is to use as few tapped threads in aluminium as possible and instead rely on nuts and washers. For prototyping, any M3 hardware will do. For testing and flight, vibration-resistant hardware such as Belleville washers and Aerotight nuts is suggested as an alternative to thread-locking adhesives. There will be a few locations that will not accommodate a nut; work is ongoing to determine how to mark them (this will likely be included in an improved version of this documentation later on).
+
+The idea is to use as few tapped threads in aluminum as possible and rely on nuts and washers instead. For prototyping, any M3 hardware will do. For testing and flight, vibration-resistant hardware such as Belleville washers and Aerotight nuts is suggested as an alternative to thread-locking adhesives. A few locations will not accommodate a nut; work is ongoing to determine how to mark them, and this will be added to a later version of this documentation.
 
 ## Recommended Hardware
 
-### Socket Head Screws
-* Development: ISO 14579 or ISO 14580, M3, Torx or Hex
-* Flight: ISO 14580, M3, Torx, A2/304 stainless steel
+### Socket Head Bolts
+
+* Development: ISO 14579 or ISO 14580 (Torx), or ISO 4762 (hex), M3
+* Flight: ISO 14580, M3, Torx, A2-70 (304) stainless steel
 
 ### Nuts
+
 * Development: ISO 4032, M3
-* Flight: ISO 7042 or Aerotight lock nut, M3, A1 stainless steel
+* Flight: ISO 7042 or Aerotight lock nut, M3, A2/304 stainless steel
 
 ### Washers
+
 * Development: ISO 7092
-* Flight: DIN EN 16983, 6 mm OD disc spring washers (Belleville washers), A1 stainless steel
+* Flight: DIN EN 16983, 6 mm OD disc spring washers (Belleville washers), A2/304 stainless steel
 
 ### Alignment Pins
+
 * Development: 2.5 mm brass or stainless steel rod, cut to 14 mm
-* Flight: ISO 2338 (DIN 7 h8) dowel pin, A1 stainless steel, 14–15 mm
+* Flight: ISO 2338 (DIN 7 h8) dowel pin, 2.5 mm, A2/304 stainless steel, 14–15 mm
 
 ### Alignment Shims
+
 * Development: 1 mm × 3 mm brass flat stock, cut to approximately 20 mm length
-* Flight: 1±0.05 mm × 3±0.5 mm x 20±1 mm precision steel gauge strip
+* Flight: 1±0.05 mm × 3±0.5 mm × 20±1 mm precision steel gauge strip
+
+### Thread Lubricant
+
+* Development: Not required
+* Flight: Braycote 601EF (PFPE vacuum grease) on bolt threads, to prevent galling in A2 bolt and nut joints
 
 ## Fastener Lengths
-* Rail to Board Clamp:
+
+* Rail to PCB Clamp:
   * Development: 14 mm
   * Flight: 16 mm
-* Rail to Board Holder (FDM): 14 mm
+* Rail to PCB Holder (FDM): 14 mm
 * Rail to EPS Bay (nut): 14 mm
 * Rail to EPS Bay (threaded): 10 mm
 * Rail to End Frame / Cap / Plate: 14 mm
 * EPS PCB to EPS Bay: 30 mm
 
-### Due for revision after panel redesign
+### Due for Revision After the Side Panel Redesign
+
 * Panel to EPS Bay (threaded): 12 mm
 * Panel to EPS Bay (nut): 14 mm
 
-## Note on PCB Module Fasteners
-For M.2 modules and Raspberry Pi Compute Modules, M2.5 fasteners are commonly used. This is unfortunate, as keeping everything at M3 would be simpler, but at present there is no reasonable way around it (boring out the CM5 holes from 2.7 mm to 3.2 mm seems like an unnecessary risk). For mounting M.2 modules, M2.5 × 4 mm screws are used, and for mounting the CM5 through its carrier to a heat sink, M2.5 × 8 mm.
+## Tightening Torques
+
+Starting values for the flight bolts listed above, with lubricated threads. These have not been confirmed by test yet.
+
+| Joint | Torque |
+| --- | --- |
+| M3 A2-70 bolt into A2 nut | 0.7 Nm (TBC) |
+| M3 A2-70 bolt into tapped aluminum 6061-T6 | 0.5 Nm (TBC) |
+
+## PCB Module Fasteners
+
+M.2 modules and Raspberry Pi Compute Modules commonly use M2.5 fasteners. Keeping everything at M3 would be simpler, but at present there is no reasonable way around it – boring out the CM5 holes from 2.7 mm to 3.2 mm seems like an unnecessary risk. M.2 modules are mounted with M2.5 × 4 mm bolts, and the CM5 is mounted through its carrier to a heat sink with M2.5 × 8 mm bolts.
 
 ## Recommended Threadlockers
+
 In some locations, the use of nuts will not be possible. In those cases, threadlocking adhesives will be necessary for testing and flight. These are commonly used, low-outgassing options:
 
 * Vibra-Tite VC-3
 * Loctite 271
-* 3M 2216 B/A
+* 3M 2216 B/A (permanent)
 
 ## Recommended Strain Relief Materials
 
 ### Zip Ties
+
 * Tefzel (ETFE)
 * Halar (ECTFE)
 
 ### Thread
+
 * GORE Tenera M1000/M1003 (ePTFE)
 * Extremtextil Dyneema Size 40 (UHMWPE)
 
 ### Adhesives
+
 * Epoxy: 3M 2216 B/A
 * Silicone: Momentive RTV162Q (outgassing to be confirmed)
 
 ## Recommended Thermal Compounds
+
 * Grease: Apiezon H
 * Epoxy: 3M 2707 or 2810
 * Silicone: Momentive TSE3281
 
 ## Outgassing Data
-Please consult [outgassing.nasa.gov](https://outgassing.nasa.gov) for more information on the topic.
+
+CDS 14.1 defines low-outgassing materials as having a total mass loss (TML) of at most 1.0% and collected volatile condensable material (CVCM) of at most 0.1% (2.1.7). For outgassing data on the materials above and alternatives, consult [outgassing.nasa.gov](https://outgassing.nasa.gov).
+
+## Usage
+
+* `.STEP` files and ordering instructions are provided with each part's release in the [Codeberg release section](https://codeberg.org/buildacubesat-project/bac-structure/releases). Native design files will follow with the [switch to FreeCAD](#switch-to-freecad).
+* Parts follow a versioning scheme: `v<version>r<revision>[.<patch>]` (e.g. `v1r2` or `v3r4.1`).
+
+## Licensing
+
+The designs in this repository are licensed under [CC BY-SA 4.0](LICENSE). Forks may carry their own licenses.
+
+## Community
+
+Have questions, suggestions, or bug reports? [Open an issue](https://codeberg.org/buildacubesat-project/bac-structure/issues) or join [the Discord](https://discord.gg/yeusgM75ys), where structure discussions happen in the `#structure` channel. Development is documented on [YouTube](https://youtube.com/@buildacubesat).
+
+## Related Projects
+
+* **[bac-hardware](https://codeberg.org/buildacubesat-project/bac-hardware)** – WIP: EPS, SBC and MCU carrier boards, panels, and the bacBus interconnect standard, created with KiCad
+* **[bac-software](https://codeberg.org/buildacubesat-project/bac-software)** – WIP: Flight software for the SBC (NASA F Prime on Yocto Linux) and MCU carrier boards (Zephyr RTOS)
+* **[bac-docs](https://codeberg.org/buildacubesat-project/bac-docs)** – WIP: Onboarding guide, architecture overview, and project documentation
+
+## Contributing
+
+Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated! To keep things structured, here's how you can contribute:
+
+### Fixes & Improvements to Existing Designs
+
+If you're **fixing a bug, optimizing an existing design, or making incremental improvements**, please:
+
+1. Create a **new feature branch** in this repository (`git checkout -b feature/your-feature-name`).
+2. **Commit** your changes (`git commit -m 'Brief description of change'`).
+3. **Push** to the branch (`git push origin feature/your-feature-name`).
+4. Submit a **Pull Request (PR)** with a clear description of the changes. Keep your PRs focused – one fix or improvement per PR is ideal.
+
+### New Designs & Community Contributions
+
+* If you're designing something **new**, like a module, testing jig, expansion part, or an accessory:
+    * **Create your own repository** (e.g., on Codeberg, GitHub, or another platform).
+    * Feel free to **share a link** in our community discussions or open an issue to let us know about it!
+    * If your project is relevant to the community, I will gladly **reference it in the docs**.
+
+This approach helps keep the core project focused while encouraging community-driven innovation. Thanks for contributing! 🙌
+
+## Supporting This Project
+
+I am truly grateful for your insights about how these designs could be improved.
+
+If you'd like to support the _Build a CubeSat_ project further, consider these options:
+
+* [Patreon](https://www.patreon.com/buildacubesat)
+* [KoFi](https://ko-fi.com/buildacubesat)
+* [PayPal](https://tinyurl.com/bac-paypal-donation)
