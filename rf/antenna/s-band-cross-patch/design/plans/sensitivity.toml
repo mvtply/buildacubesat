@@ -1,0 +1,19 @@
+# Sensitivity cases missing from the pack, written by `bac-antenna pack` on 2026-09-25.
+# Run:  uv run bac-antenna sweep -c $ANT/design/2200.toml -p $ANT/design/2200.json --plan $ANT/design/plans/sensitivity.toml --output runs/sensitivity
+# then copy runs/sensitivity into sim/runs/ and rerun `bac-antenna pack`.
+
+[[case]]
+name = "arms_60.2"
+params = { arm_x_mm = 60.2, arm_y_mm = 60.2 }
+
+[[case]]
+name = "arms_61.2"
+params = { arm_x_mm = 61.2, arm_y_mm = 61.2 }
+
+[[case]]
+name = "gap_4.37"
+set = ["geometry.stack.max_height_mm=7.0", "geometry.stack.gap_mm=4.37"]
+
+[[case]]
+name = "gap_4.97"
+set = ["geometry.stack.max_height_mm=7.0", "geometry.stack.gap_mm=4.97"]
