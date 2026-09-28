@@ -8,19 +8,20 @@
 *.bck
 *.kicad_pcb-bak
 *.kicad_sch-bak
-*-backups
 *.kicad_prl
 *.sch-bak
 _autosave-*
 *.tmp
 *-save.pro
 *-save.kicad_pcb
+*-backups/
+**/*-backups/
 fp-info-cache
+**/fp-info-cache
 *auto_saved_files*
 *~*
-**/*-backups/
-*.kicad_sch.lck
-**/fp-info-cache
+~*.lck
+*.lck
 */.history/
 *.history
 
@@ -31,7 +32,7 @@ fp-info-cache
 *.dsn
 *.ses
 
-# Directories that containt a bunch of binaries
+# Directories containing binaries / generated outputs
 resources/appnotes/
 resources/datasheets/
 resources/devkits/
@@ -40,8 +41,26 @@ resources/devkits/
 **/release/
 **/releases/
 
-# uv Virtual Environment
-.venv
-
 # Large binaries
 **/*.zip
+
+# Simulation runs
+# Track only the small result files
+sim/runs/**/simulation_port*/
+sim/runs/**/*.h5
+sim/runs/**/*.vtr
+sim/runs/**/*.vtu
+sim/runs/**/*.xml
+sim/runs/**/error.txt
+sim/runs/**/*.log
+
+# Python / uv / notebooks
+.venv/
+__pycache__/
+*.pyc
+.marimo/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+*~
