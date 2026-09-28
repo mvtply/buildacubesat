@@ -32,7 +32,7 @@ Fixed S-band patch antenna for the camera face of a BAC CubeSat. A cross-shaped 
 | Mass | ~20 g (estimate) | | to be weighed |
 | Materials | RO4003C, PEEK standoffs, brass tube, ENIG | | FR4 for the prototype |
 
-Values are openEMS results (bac-antenna-optimizer bac-antenna-optimizer-v0.7.2; reference cases `sim/runs/ref-2200` and `sim/runs/ref-2400`); see [docs/simulation.md](docs/simulation.md). A dash means the reference run for that band is not in `sim/runs/` yet – `generated/STATUS.md` names the command that produces it.
+Values are openEMS results (bac-antenna-optimizer bac-antenna-optimizer-v0.7.3; reference cases `sim/runs/ref-2200` and `sim/runs/ref-2400`); see [docs/simulation.md](docs/simulation.md). A dash means the reference run for that band is not in `sim/runs/` yet – `generated/STATUS.md` names the command that produces it.
 
 ![Stack section](generated/drawings/2200_stack.svg)
 
@@ -164,10 +164,10 @@ Planned; nothing measured yet. The programme and the pass criteria are in [docs/
 
 `design/` is the source of truth (the tool's config and design formats, the sweep plans and the sensitivity axes next to them), `sim/runs/` holds the simulation results (not tracked – the small case files are archived with each release, the field data is never kept), `templates/` the prose of this file and of the simulation report, and everything under `generated/` plus `README.md` and `docs/simulation.md` is rewritten by `./regenerate.sh`. `generated/STATUS.md` says what the last run produced and what is missing.
 
-The tool is `bac-antenna-optimizer` at `tools/bac-antenna-optimizer` in [https://github.com/buildacubesat/bac-utils](https://github.com/buildacubesat/bac-utils) (tag `bac-antenna-optimizer-v0.7.2`), checked out next to this repository so that `../../../../bac-utils/tools/bac-antenna-optimizer` resolves from this folder – with both repositories under one directory, that is `bac-utils/` beside `bac-hardware/`. Set it up once in its own folder:
+The tool is `bac-antenna-optimizer` at `tools/bac-antenna-optimizer` in [https://github.com/buildacubesat/bac-utils](https://github.com/buildacubesat/bac-utils) (tag `bac-antenna-optimizer-v0.7.3`), checked out next to this repository so that `../../../../bac-utils/tools/bac-antenna-optimizer` resolves from this folder – with both repositories under one directory, that is `bac-utils/` beside `bac-hardware/`. Set it up once in its own folder:
 
 ```bash
-git clone https://github.com/buildacubesat/bac-utils && cd bac-utils/tools/bac-antenna-optimizer && git checkout bac-antenna-optimizer-v0.7.2
+git clone https://github.com/buildacubesat/bac-utils && cd bac-utils/tools/bac-antenna-optimizer && git checkout bac-antenna-optimizer-v0.7.3
 uv sync --extra simulation --extra report
 CSXCAD_INSTALL_PATH=<openEMS install> OPENEMS_INSTALL_PATH=<openEMS install> \
   uv pip install <openEMS-Project>/CSXCAD/python <openEMS-Project>/openEMS/python
