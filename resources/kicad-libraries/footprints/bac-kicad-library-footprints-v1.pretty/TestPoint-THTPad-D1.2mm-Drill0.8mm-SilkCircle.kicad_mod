@@ -1,0 +1,100 @@
+(footprint "TestPoint-THTPad-D1.2mm-Drill0.8mm-SilkCircle"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "THT pad as test Point, diameter 1.2mm, hole diameter 0.8mm")
+	(tags "test point THT pad")
+	(property "Reference" "REF**"
+		(at 0 -1.7 0)
+		(layer "F.SilkS")
+		(uuid "c5c93fd5-be6b-4a9a-8dff-3b3a12a530bf")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "TestPoint 1.0mm SilkCircle"
+		(at 0 1.8 0)
+		(layer "F.Fab")
+		(uuid "d2d417cf-3cac-476d-afb2-0c231a54d3a9")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "af6739e9-fc3b-4b32-b2b2-08de2e29ae8d")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Description" "THT pad as test Point, diameter 1.2mm, hole diameter 0.8mm"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "372062f0-68d3-48ff-bb85-6add3cdbfc7a")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(attr exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 0 0)
+		(end 0.8 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "757afe48-b727-4e1a-ae3c-2502628bdc3d")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0.9 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "06237fd4-e468-4439-a7d0-7831ff0013ba")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 -1.702 0)
+		(layer "F.Fab")
+		(uuid "f110f156-8623-4cf1-a438-cfda1b50cce9")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 1.3 1.3)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "72cb99f9-887d-4f89-ab4e-4096366e1e16")
+	)
+	(embedded_fonts no)
+)

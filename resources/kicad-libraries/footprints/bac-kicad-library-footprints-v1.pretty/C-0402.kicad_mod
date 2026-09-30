@@ -1,0 +1,145 @@
+(footprint "C-0402"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Capacitor SMD 0402 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal.")
+	(tags "capacitor")
+	(property "Reference" "REF**"
+		(at 0 -1.43 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "72a97bd3-c75c-4421-840c-d05b712e60bf")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "C 0402"
+		(at 0 1.43 0)
+		(layer "F.Fab")
+		(uuid "dc5eabc6-953e-4566-bdd6-c0d79ef2741c")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2ae1808b-ed8f-4128-9533-36b27f4c0865")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Description" "Capacitor SMD 0402 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal."
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "79fdec8d-d48d-40e4-87e9-14b8c8f9eb25")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.107836 -0.36)
+		(end 0.107836 -0.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3e1d9e52-a4e8-4298-ac22-0f4f95aa9519")
+	)
+	(fp_line
+		(start -0.107836 0.36)
+		(end 0.107836 0.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "baaa4046-df49-4dba-94de-d1a84e3271d1")
+	)
+	(fp_rect
+		(start -0.91 -0.46)
+		(end 0.91 0.46)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "ee92b422-0ea8-45d3-940b-aef510f32624")
+	)
+	(fp_rect
+		(start -0.5 -0.25)
+		(end 0.5 0.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "db1b0af6-2f94-4788-b3f1-b79d79a654c5")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 2.6 0)
+		(layer "F.Fab")
+		(uuid "56be7a50-2eb2-422c-b80d-c0b318af21b6")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -0.48 0)
+		(size 0.56 0.62)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "1fa3eb65-7fa6-48e4-a992-f0c8cb2afd52")
+	)
+	(pad "2" smd roundrect
+		(at 0.48 0)
+		(size 0.56 0.62)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "750b948f-9365-4e42-bf0c-57911e348c46")
+	)
+	(group ""
+		(uuid "9b312cee-5ec3-4c2f-bbdb-9148991120ac")
+		(members "1fa3eb65-7fa6-48e4-a992-f0c8cb2afd52" "3e1d9e52-a4e8-4298-ac22-0f4f95aa9519"
+			"750b948f-9365-4e42-bf0c-57911e348c46" "baaa4046-df49-4dba-94de-d1a84e3271d1"
+			"db1b0af6-2f94-4788-b3f1-b79d79a654c5" "ee92b422-0ea8-45d3-940b-aef510f32624"
+		)
+	)
+	(embedded_fonts no)
+	(model "${KICAD8_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

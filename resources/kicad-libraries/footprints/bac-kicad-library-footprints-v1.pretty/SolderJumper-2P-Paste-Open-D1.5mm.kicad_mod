@@ -1,0 +1,168 @@
+(footprint "SolderJumper-2P-Paste-Open-D1.5mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Circular, concentric Solder Jumper, open")
+	(property "Reference" "REF**"
+		(at 0 -1.6 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "7ce33bba-8afa-4b19-81cd-efa0fabe2a92")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "Solder Jumper 2 Open D1.5mm"
+		(at 0 1.8 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "2152c7c9-3a1c-40d4-b851-640ca25ade7e")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e7993e0b-6c37-44fa-8f14-06bb23fa0224")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Circular, concentric Solder Jumper, open"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "72ce9220-038f-444e-a0ce-b69ef0b7fb24")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(arc
+				(start -0.8 0)
+				(mid 0.311129 0.737118)
+				(end 0.558937 -0.57305)
+			)
+			(xy 0.599648 -0.529174) (xy 0.613217 -0.4946) (xy 0.613217 0.4946) (xy 0.599648 0.529174)
+			(arc
+				(start 0.558937 0.57305)
+				(mid 0.31141 -0.737885)
+				(end -0.8 0)
+			)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Mask")
+		(uuid "a3ef964a-ceb2-4dd7-bbd0-4ef0a90ab813")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0.9 0)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "ca9d92b5-017f-4618-8f79-8f89a3f8c742")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0.8 0.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "33f0e855-dd10-40f1-83ff-9be861d94bb0")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 3.3 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "add0f794-3dd8-4e78-971b-5fb8ae4a2112")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "1" smd custom
+		(at 0.45 0)
+		(size 0.5 0.5)
+		(drill
+			(offset -0.45 0)
+		)
+		(layers "F.Cu" "F.Mask")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_line
+				(start 0 0)
+				(end 0.45 0)
+				(width 0.2)
+			)
+		)
+		(uuid "de50a136-adda-4170-9178-a3c4f4f44ed3")
+	)
+	(pad "2" smd custom
+		(at -0.636396 0)
+		(size 0.28 0.28)
+		(layers "F.Cu" "F.Mask")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy 0.748312 -0.778392) (xy 0.911213 -0.736814) (xy 1.061554 -0.661558) (xy 1.192462 -0.556066)
+					(xy 1.227978 -0.499542) (xy 1.235453 -0.433205) (xy 1.213405 -0.370195) (xy 1.166201 -0.322991)
+					(xy 1.103191 -0.300943) (xy 1.036854 -0.308417) (xy 0.98033 -0.343934) (xy 0.932271 -0.391802)
+					(xy 0.813755 -0.457815) (xy 0.681697 -0.488875) (xy 0.546181 -0.482609) (xy 0.417552 -0.439497)
+					(xy 0.305632 -0.362831) (xy 0.218966 -0.258462) (xy 0.164169 -0.13436) (xy 0.147118 -0.012122)
+					(xy 0.147118 0.012122) (xy 0.164169 0.13436) (xy 0.218966 0.258462) (xy 0.305632 0.362831) (xy 0.417552 0.439497)
+					(xy 0.546181 0.482609) (xy 0.681697 0.488875) (xy 0.813755 0.457815) (xy 0.932271 0.391802) (xy 0.98033 0.343934)
+					(xy 1.036854 0.308417) (xy 1.103191 0.300943) (xy 1.166201 0.322991) (xy 1.213405 0.370195) (xy 1.235453 0.433205)
+					(xy 1.227978 0.499542) (xy 1.192462 0.556066) (xy 1.061554 0.661558) (xy 0.911213 0.736814) (xy 0.748312 0.778392)
+					(xy 0.580295 0.784392) (xy 0.414843 0.754541) (xy 0.259517 0.690203) (xy 0.121416 0.594318) (xy 0.006854 0.47127)
+					(xy -0.078935 0.326681) (xy -0.132028 0.167161) (xy -0.146761 0.030125) (xy -0.147118 0.029264)
+					(xy -0.147118 0.026806) (xy -0.15 0) (xy -0.147118 -0.026806) (xy -0.147118 -0.029264) (xy -0.146761 -0.030125)
+					(xy -0.132028 -0.167161) (xy -0.078935 -0.326681) (xy 0.006854 -0.47127) (xy 0.121416 -0.594318)
+					(xy 0.259517 -0.690203) (xy 0.414843 -0.754541) (xy 0.580295 -0.784392)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "3da4e683-5e05-4681-a956-ee9d9e1279ae")
+	)
+	(embedded_fonts no)
+)
