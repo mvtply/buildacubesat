@@ -1,0 +1,51 @@
+# Sliders of the antenna visualizer: one axis per entry, varied one at a time around the nominal case.
+# `bac-antenna pack design/sensitivity.toml` matches runs to the levels, writes design/plans/sensitivity.toml for
+# the levels that have no run, and writes the pack to generated/sensitivity/.
+[sensitivity]
+name = "s-band-cross-patch-2200"
+config = "design/2200.toml"
+design = "design/2200.json"
+nominal = "sim/runs/ref-2200"
+runs = ["sim/runs/sensitivity"]
+plan = "design/plans/sensitivity.toml"
+output = "generated/sensitivity"
+ignore = ["geometry.stack.max_height_mm"]
+source = "https://codeberg.org/buildacubesat-project/bac-hardware"   # shown by the visualizer as provenance
+release = ""                                                        # the release the pack zip is attached to; fill in when it exists
+notes = "One parameter at a time around the frozen 2200 MHz design; interpolate along an axis, not across axes."
+
+[[axis]]
+id = "arms"
+label = "Arm length"
+unit = "mm"
+params = ["arm_x_mm", "arm_y_mm"]
+levels = [59.7, 60.2, 60.7, 61.2, 61.7]
+
+[[axis]]
+id = "feed"
+label = "Feed offset"
+unit = "mm"
+params = ["feed_offset_mm"]
+levels = [11.0, 11.5, 12.5, 13.5, 14.0]
+
+[[axis]]
+id = "gap"
+label = "Air gap"
+unit = "mm"
+set = "geometry.stack.gap_mm"
+levels = [4.07, 4.37, 4.67, 4.97, 5.27]
+also = ["geometry.stack.max_height_mm=7.0"]
+
+[[axis]]
+id = "bore"
+label = "Bore diameter"
+unit = "mm"
+set = "geometry.outline.bore_diameter_mm"
+levels = [8.0, 9.0, 10.0, 11.0, 12.0]
+
+[[axis]]
+id = "sleeve"
+label = "Tube length below the ground"
+unit = "mm"
+set = "geometry.outline.sleeve_length_mm"
+levels = [2.0, 4.0, 8.0, 12.0]

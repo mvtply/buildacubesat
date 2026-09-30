@@ -1,0 +1,128 @@
+(footprint "bac-Deployment-Switch-Wire-Pads-1x02"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "For 2x AWG32 / 0.2mm wires")
+	(property "Reference" "REF**"
+		(at 0 -1.8 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "659ef667-7479-4d00-b20d-de6c797de06d")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "bac Deployment Switch Wire Pads 1x02"
+		(at 0 2.45 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "50d515d0-034c-4b8b-aed3-39f2f5fb8d0a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2ec10bb4-93fe-4ae2-9911-e14bab8d6c42")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "For 2x AWG32 / 0.2mm wires"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "398f7bc1-c1f8-4e7e-9174-98df27f82ba1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy -1.45 -1) (xy -1.35 -0.9) (xy -1.35 0.9) (xy -1.45 1) (xy -2.75 1) (xy -2.75 -1)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Mask")
+		(uuid "cb33f39f-12d1-4ad2-8b45-ab0946d92cd2")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 3.95 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "b7a5de77-6cf6-4268-a913-c631d24dfdc4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -0.25 -0.6)
+		(size 1.75 0.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "1a5dc610-5199-4842-90ea-c1359913c3fe")
+	)
+	(pad "2" smd roundrect
+		(at -0.25 0.6)
+		(size 1.75 0.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "bd775c66-1570-4745-b147-74a8cb504d1d")
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "deb507dd-3195-407e-abba-d292e4e1ae90")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -2.75 -1) (xy -1.45 -1) (xy -1.35 -0.9) (xy -1.35 0.9) (xy -1.45 1) (xy -2.75 1)
+			)
+		)
+	)
+	(embedded_fonts no)
+)

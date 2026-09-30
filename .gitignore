@@ -15,14 +15,12 @@ _autosave-*
 *-save.pro
 *-save.kicad_pcb
 *-backups/
-**/*-backups/
 fp-info-cache
-**/fp-info-cache
 *auto_saved_files*
-*~*
+*~
 ~*.lck
 *.lck
-*/.history/
+.history/
 *.history
 
 # Netlist files (exported from Eeschema)
@@ -44,23 +42,20 @@ resources/devkits/
 # Large binaries
 **/*.zip
 
-# Simulation runs
-# Track only the small result files
-sim/runs/**/simulation_port*/
-sim/runs/**/*.h5
-sim/runs/**/*.vtr
-sim/runs/**/*.vtu
-sim/runs/**/*.xml
-sim/runs/**/error.txt
-sim/runs/**/*.log
+# Simulation runs: not tracked. The small result files travel with each antenna's
+# release (sim-runs archive); the field data is never kept. Regenerate: see the antenna README.
+**/sim/runs/**
+
+# Sensitivity packs for the antenna visualizer: regenerated from the runs, zips go to the release
+**/generated/sensitivity*/
 
 # Python / uv / notebooks
 .venv/
 __pycache__/
 *.pyc
 .marimo/
+__marimo__/
 .ipynb_checkpoints/
 
 # OS / editors
 .DS_Store
-*~

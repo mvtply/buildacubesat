@@ -1,0 +1,79 @@
+# Sensitivity cases missing from the pack, written by `bac-antenna pack` on 2026-09-25.
+# Run:  uv run bac-antenna sweep -c $ANT/design/2400.toml -p $ANT/design/2400.json --plan $ANT/design/plans/sensitivity-2400.toml --output runs/sensitivity
+# then copy runs/sensitivity into sim/runs/ and rerun `bac-antenna pack`.
+
+[[case]]
+name = "arms_54.7"
+params = { arm_x_mm = 54.7, arm_y_mm = 54.7 }
+
+[[case]]
+name = "arms_55.2"
+params = { arm_x_mm = 55.2, arm_y_mm = 55.2 }
+
+[[case]]
+name = "arms_56.2"
+params = { arm_x_mm = 56.2, arm_y_mm = 56.2 }
+
+[[case]]
+name = "arms_56.7"
+params = { arm_x_mm = 56.7, arm_y_mm = 56.7 }
+
+[[case]]
+name = "feed_11"
+params = { feed_offset_mm = 11 }
+
+[[case]]
+name = "feed_11.5"
+params = { feed_offset_mm = 11.5 }
+
+[[case]]
+name = "feed_13.5"
+params = { feed_offset_mm = 13.5 }
+
+[[case]]
+name = "feed_14"
+params = { feed_offset_mm = 14 }
+
+[[case]]
+name = "gap_4.07"
+set = ["geometry.stack.max_height_mm=7.0", "geometry.stack.gap_mm=4.07"]
+
+[[case]]
+name = "gap_4.37"
+set = ["geometry.stack.max_height_mm=7.0", "geometry.stack.gap_mm=4.37"]
+
+[[case]]
+name = "gap_4.97"
+set = ["geometry.stack.max_height_mm=7.0", "geometry.stack.gap_mm=4.97"]
+
+[[case]]
+name = "gap_5.27"
+set = ["geometry.stack.max_height_mm=7.0", "geometry.stack.gap_mm=5.27"]
+
+[[case]]
+name = "bore_8"
+set = ["geometry.outline.bore_diameter_mm=8"]
+
+[[case]]
+name = "bore_9"
+set = ["geometry.outline.bore_diameter_mm=9"]
+
+[[case]]
+name = "bore_11"
+set = ["geometry.outline.bore_diameter_mm=11"]
+
+[[case]]
+name = "bore_12"
+set = ["geometry.outline.bore_diameter_mm=12"]
+
+[[case]]
+name = "sleeve_2"
+set = ["geometry.outline.sleeve_length_mm=2"]
+
+[[case]]
+name = "sleeve_4"
+set = ["geometry.outline.sleeve_length_mm=4"]
+
+[[case]]
+name = "sleeve_12"
+set = ["geometry.outline.sleeve_length_mm=12"]

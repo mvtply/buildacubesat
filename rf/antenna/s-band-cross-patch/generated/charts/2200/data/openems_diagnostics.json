@@ -1,0 +1,123 @@
+{
+  "per_port_at_primary_centre": {
+    "s11_db": -14.68,
+    "s12_db": -32.16,
+    "s21_db": -32.15,
+    "s22_db": -14.7
+  },
+  "hybrid_load_fraction_at_primary_centre": 0.03457809799657929,
+  "probe_resonance_hz": 2243500000.0,
+  "efield_dump": {
+    "frequency_hz": 2245000000.0,
+    "files": [
+      "E_gap.h5",
+      "E_top.h5",
+      "E_xz.h5"
+    ],
+    "port_dirs": [
+      "simulation_port1",
+      "simulation_port2"
+    ],
+    "weights": [
+      [
+        1393394214816.828,
+        -509207290518.0833
+      ],
+      [
+        -509207795187.884,
+        -1393393834757.8047
+      ]
+    ],
+    "p_inc_w": 0.009999999999999998,
+    "layout": "NZYX (component, z, y, x); mesh in /Mesh/x,y,z"
+  },
+  "pattern": {
+    "frequencies_hz": [
+      2200000000.0,
+      2245000000.0,
+      2290000000.0
+    ],
+    "theta_step_deg": 1.0,
+    "phi_deg": [
+      0.0,
+      45.0,
+      90.0,
+      135.0,
+      180.0,
+      225.0,
+      270.0,
+      315.0
+    ],
+    "per_frequency": {
+      "2.2000_ghz": {
+        "gain_co_min_45": -0.4621912246264285,
+        "ar_max_45": 4.3453047697981,
+        "gain_co_min_60": -4.6008308847657915,
+        "ar_max_60": 5.503633681908155,
+        "gain_co_broadside": 10.268885346344025,
+        "ar_broadside": 0.5751446221194649,
+        "front_to_back_db": 12.480156574752272,
+        "theta_180_reached": true
+      },
+      "2.2450_ghz": {
+        "gain_co_min_45": 0.014122932018197382,
+        "ar_max_45": 4.8604710027978735,
+        "gain_co_min_60": -3.8976743603446593,
+        "ar_max_60": 5.31863068014161,
+        "gain_co_broadside": 10.756643910991269,
+        "ar_broadside": 0.5291081958910948,
+        "front_to_back_db": 11.564818615863585,
+        "theta_180_reached": true
+      },
+      "2.2900_ghz": {
+        "gain_co_min_45": -0.5029121613950228,
+        "ar_max_45": 6.219798885757949,
+        "gain_co_min_60": -4.356742592888228,
+        "ar_max_60": 5.2105742928260685,
+        "gain_co_broadside": 10.298385764840953,
+        "ar_broadside": 0.6730376009770499,
+        "front_to_back_db": 10.774107474351164,
+        "theta_180_reached": true
+      }
+    },
+    "worst": {
+      "gain_co_min_45": -0.5029121613950228,
+      "ar_max_45": 6.219798885757949,
+      "gain_co_min_60": -4.6008308847657915,
+      "ar_max_60": 5.503633681908155,
+      "gain_co_broadside": 10.268885346344025,
+      "ar_broadside": 0.6730376009770499,
+      "front_to_back_db": 10.774107474351164,
+      "back_fraction": 0.11316520730231168
+    }
+  },
+  "tx": {
+    "efficiency_raw": 0.9422649009566648,
+    "p_rad_w": 0.00909683172872648
+  },
+  "rx": {
+    "efficiency_raw": 0.9376645333783064,
+    "p_rad_w": 0.003547815855436769
+  },
+  "s2400": {
+    "efficiency_raw": 0.9873273228957287,
+    "p_rad_w": 0.004032285320268494
+  },
+  "power_cross_check_primary_centre": {
+    "p_rad_w": 0.00909683172872648,
+    "p_acc_w": 0.009654219020034206,
+    "p_inc_w": 0.009999999999999998,
+    "p_rad_over_p_acc": 0.9422649009566648
+  },
+  "note": "Validate against HANDOFF \u00a78 before trusting any of these numbers.",
+  "ports": 2,
+  "feed_mode": "quadrature",
+  "hybrid_weights": [
+    "(0.7071067811865475+0j)",
+    "(4.329780281177466e-17-0.7071067811865475j)"
+  ],
+  "rhcp_sense_calibrated": true,
+  "model_notes": [
+    "cross patch; tube shorts patch to ground"
+  ]
+}
