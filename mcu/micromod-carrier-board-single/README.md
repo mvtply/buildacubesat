@@ -1,0 +1,530 @@
+# bac MCU MicroMod Carrier Board Single v1
+
+**Subsystem**: MCU carrier (small and medium nodes)</br>
+**Status**: Development</br>
+**Docs**: [bac.page/](https://bac.page/)
+
+**Design Files**:
+- **Version**: v1r1
+- **KiCad**: [`kicad10/`](kicad10/)
+
+**Manufacturing Files**:
+- **Version**: v1r1
+- **KiCad**: v10
+- **Date**: Unreleased
+- **Release**:
+- **Artifacts**:
+    - **Schematics**: WIP
+    - **Gerbers, Drill and Centroid**: WIP
+    - **BOM**: WIP
+    - **Instruction**:
+        - **Ordering**: WIP
+        - **Sourcing**: WIP
+        - **Assembly**: WIP
+    - **3D Model**: WIP
+    - **3D Render**: WIP
+
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/[tag]/[tag].webp)
+
+## Table of Contents
+
+1. [Overview](#1-overview)
+2. [Block Diagram](#2-block-diagram)
+3. [Specifications](#3-specifications)
+4. [Key Components](#4-key-components)
+5. [Connectors and Interfaces](#5-connectors-and-interfaces)
+6. [On-Board Functions](#6-on-board-functions)
+    - 6.1 [Power](#61-power)
+    - 6.2 [CAN](#62-can)
+    - 6.3 [I2C Peripherals](#63-i2c-peripherals)
+    - 6.4 [SPI Peripherals](#64-spi-peripherals)
+    - 6.5 [UART Multiplexer](#65-uart-multiplexer)
+    - 6.6 [USB](#66-usb)
+7. [MicroMod Processor Pinout](#7-micromod-processor-pinout)
+    - 7.1 [Pin Allocation](#71-pin-allocation)
+    - 7.2 [Processor Board Support](#72-processor-board-support)
+8. [I2C Address Table](#8-i2c-address-table)
+    - 8.1 [I2C Bus 1](#81-i2c-bus-1)
+    - 8.2 [I2C Bus 2](#82-i2c-bus-2)
+9. [Configurable Components](#9-configurable-components)
+10. [Test Points, Indicators & Buttons](#10-test-points-indicators--buttons)
+    - 10.1 [Test Points](#101-test-points)
+    - 10.2 [Indicators](#102-indicators)
+    - 10.3 [Buttons](#103-buttons)
+    - 10.4 [Jumpers](#104-jumpers)
+11. [Known Limitations & Design Decisions](#11-known-limitations--design-decisions)
+12. [Revision History](#12-revision-history)
+13. [Notes](#13-notes)
+14. [License](#14-license)
+15. [Contributing](#15-contributing)
+16. [Supporting This Project](#16-supporting-this-project)
+
+## 1. Overview
+
+The MCU MicroMod Carrier Board Single hosts one SparkFun MicroMod processor board and one MicroMod function board as a small or medium node on the bacBus. It has no MCU of its own; the processor board supplies the compute, the carrier supplies everything a node needs around it: two CAN buses, protected 3V3 and 5V power from either USB or the bacBus, an RTC with backup cell, a magnetometer, a power monitor, an I/O expander for the bacBus control lines and an optional SPI FRAM.
+
+It uses bacBus pinout v4r2 and connects on the Ym side (connectors A1 on Zp and A2 on Zm).
+
+The pin allocation was chosen so that the SparkFun MicroMod STM32 (STM32F405), the Teensy MicroMod (i.MX RT1062) and the SparkFun MicroMod nRF52840 all work without hardware changes. ESP32 processor boards are not a target. A Build a CubeSat STM32F405 processor board respin will close the remaining gaps (see 11.).
+
+## 2. Block Diagram
+
+```mermaid
+flowchart TB
+    subgraph bus [bacBus A1 / A2, Ym side]
+        BUS5[A_VREG_5V]
+        BUS3[A_VREG_3V3]
+        CANA[CAN A]
+        CANB[CAN B]
+        CTRL[Control lines, SYNC_PULSE]
+    end
+    USB[USB-C J501] --> VBUS[5V_USB]
+    VBUS --> LDO[TLV75533 3V3 LDO]
+    VBUS --> MUX5[TPS2121 5V source select]
+    BUS5 --> MUX5
+    LDO --> MUX3[TPS2121 3V3 source select]
+    BUS3 --> MUX3
+    MUX5 --> EF5[TPS259814 eFuse] --> SH5[INA3221 CH2] --> R5V[+5V]
+    MUX3 --> EF3[TPS259814 eFuse] --> SH3[INA3221 CH1] --> R3V3[+3V3]
+    R3V3 --> PROC[MicroMod processor J101]
+    R3V3 --> FUNC[MicroMod function J201]
+    R5V --> FUNC
+    USB --> PROC
+    CANA --> TRXA[TCAN334G A]
+    CANB --> TRXB[TCAN334G B]
+    TRXA --> CMUX[SN74LVC157A CAN mux]
+    TRXB --> CMUX
+    CMUX --> PROC
+    CMUX --> MCP[MCP2518FD + SiT5000 40 MHz]
+    MCP -- SPI_1 --> PROC
+    FRAM[CY15B102Q FRAM] -- SPI_1 --> PROC
+    FUNC -- SPI_1, I2C_1, UART_1, USB host --> PROC
+    PER[RV-3032-C7 RTC, LIS2MDL, INA3221, TCAL9538] -- I2C_2 --> PROC
+    CTRL --> PER
+    SWD[SWD J102] --> PROC
+```
+
+## 3. Specifications
+
+- **Dimensions**: TBD mm × TBD mm
+- **Thickness**: 1.6 mm
+- **Layer Count**: TBD
+- **Copper Weight**: 1 oz outer
+- **Stackup**: TBD
+- **Impedance Targets**: TBD
+- **Mounting**: TBD
+- **Stacking**: bacBus connection on Ym side using bacBus pinout v4r2
+- **ECAD**: Schematic and layout created in KiCad 10.0.
+
+## 4. Key Components
+
+| Designator | Part | Function | Grade | Upgrade Path |
+|---|---|---|---|---|
+| J101 | Amphenol MDT420E01001 | MicroMod processor socket, M.2 Key E | Industrial | – |
+| J201 | Amphenol MDT420E01001 | MicroMod function socket, M.2 Key E | Industrial | – |
+| J9001, J9002 | Amphenol MDT350M01001VT | bacBus connectors, M.2 Key M | Industrial | – |
+| U901, U1001 | TI TCAN334G | CAN transceivers A and B, 5 Mbit/s | Industrial | see 11. for pin-compatible variants |
+| U801 | TI SN74LVC157ABQBR | CAN controller multiplexer | Industrial | – |
+| U803 | Microchip MCP2518FD-xQBB | Second CAN FD controller, SPI | Industrial | – |
+| U802 | SiTime SiT5000AI-2E-33N0-40.000000X | 40 MHz TCXO for the MCP2518FD | Industrial | SiT8918AE-23-33E-40.000000 (XO, same footprint) |
+| U402, U404 | TI TPS2121RUX | 5V and 3V3 source selection, USB preferred | Industrial | – |
+| U401, U403 | TI TPS259814ARPWR | 5V and 3V3 eFuses, auto-retry | Industrial | – |
+| U406 | TI TLV75533PDBV | 3V3 LDO from USB VBUS | Industrial | – |
+| U405 | TI INA3221 | Three-channel power monitor | Industrial | INA3221-Q1 |
+| R426, R430, R427 | Thin Film Tech D1CPC0306QR050FF-T50 | 50 mΩ Kelvin shunts | Industrial | – |
+| U301 | Micro Crystal RV-3032-C7 | RTC with backup switchover and trickle charger | Industrial | – |
+| BT301 | Keystone 2998 with Seiko MS621T | RTC backup cell holder and cell | Industrial | – |
+| U302 | Infineon CY15B102Q-SXET | 2 Mbit SPI FRAM, DNP by default | Industrial | – |
+| U303 | ST LIS2MDL | Three-axis magnetometer | Industrial | – |
+| U601 | TI TCAL9538RSVR | I/O expander for the bacBus control lines | Industrial | – |
+| U701 | ST STG3856QTR | UART multiplexer (function board DFU and breakout) | Industrial | – |
+| D501, D502, D901, D1001 | TI ESD751, ESD752 | USB and CAN ESD protection | Industrial | – |
+
+## 5. Connectors and Interfaces
+
+- **bacBus A (Ym)**: J9001 (A1, Zp) and J9002 (A2, Zm), Amphenol MDT350M01001VT, pinout v4r2. The two connectors are mirrored (J9002 rotated by 180°). B1 and B2 (Yp side) are not fitted.
+- **J101 MicroMod processor socket**: Amphenol MDT420E01001, M.2 Key E, with M2.5 solder spacer MP101.
+- **J201 MicroMod function socket**: Amphenol MDT420E01001, M.2 Key E, with M2.5 solder spacers MP201 and MP202.
+- **J501 USB-C**: JAE DX07S016JA1R1500, USB 2.0 device port of the processor board and 5V input. CC pull-downs R501/R502 5k1 (UFP).
+- **J102 SWD**: Cortex 10-pin, Tag-Connect hybrid footprint. SWDIO, SWCLK, RESET; SWO is not routed.
+- **J701 UART breakout**: 1×4 2.54 mm socket (DNP). TX1, RX1, ~SEL, GND.
+- **J9101 bacBus GPIO breakout**: 2×8 1.27 mm socket (DNP), A_GPIO_1 to A_GPIO_16. Non-sequential pin order due to routing.
+- **Communication**:
+    - CAN A and CAN B (bacBus), either from the processor's CAN controller or from the MCP2518FD, selected by the mux
+    - I2C_1 (MicroMod I2C, pins 12/14): function board
+    - I2C_2 (MicroMod I2C1, pins 51/53): RTC, magnetometer, power monitor, expander
+    - SPI_1 (MicroMod SPI, pins 57/59/61): function board, MCP2518FD, FRAM, separate chip selects
+    - UART_1 (MicroMod UART1, pins 17/19): function board or J701 via the UART multiplexer
+    - USB device (pins 3/5) to J501, USB host (pins 35/37) to the function board
+
+## 6. On-Board Functions
+
+### 6.1. Power
+
+| Rail | Sources | Selection | Protection | Monitoring |
+|---|---|---|---|---|
+| +5V | USB VBUS, bacBus A_VREG_5V | U402 TPS2121, USB preferred, falls back to the bus below about 4.4 V | U401 TPS259814A, 1.40 A, auto-retry | INA3221 CH2, R430 50 mΩ |
+| +3V3 | U406 TLV75533 from USB VBUS, bacBus A_VREG_3V3 | U404 TPS2121, USB preferred, falls back to the bus below about 2.9 V | U403 TPS259814A, 1.40 A, auto-retry | INA3221 CH1, R426 50 mΩ |
+
+- The TPS2121 current limit (R401/R414 62k, about 1.87 A) is above the eFuse limit so the eFuse trips first.
+- The TPS2121 overvoltage lockout is about 6.0 V on the 5V input and about 4.05 V on the 3V3 input.
+- The eFuses auto-retry (ITIMER R402/R415 22k, C403/C411 4n7).
+- +3V3 feeds the processor board. A trip on this rail resets the node.
+- The 5V eFuse enable can follow bacBus A_PAYLOAD_EN (JP401), the 3V3 eFuse enable can follow the processor's 3.3V_EN pin (JP402). Both are open by default, so both rails are always on.
+- INA3221 channel 3 (R427) is free for the user at TP401 (IN+) and TP402 (IN-). WARNING and CRITICAL of all channels are wire-ORed on PWR_ALERT to expander P6 (R429 10k pull-up).
+- bacBus 3V3_AUX is not connected on this board.
+- bacBus VBAT is only brought to TP106.
+
+### 6.2. CAN
+
+Both transceivers are TI TCAN334G. SHDN (pin 5) is tied to GND. STB (pin 8) is driven by the processor (G6 for CAN A, pin 49 for CAN B) and has an internal pull-down, so an undriven STB means normal mode.
+
+**Controller multiplexer** (U801 SN74LVC157A, select CAN_MUX on G5, R803 pulls it low):
+
+| CAN_MUX | CAN A | CAN B |
+|---|---|---|
+| low (default) | MCP2518FD | processor CAN |
+| high | processor CAN | MCP2518FD |
+
+Set the mux before enabling the transceivers and only switch while both controllers are stopped. STM32 and Teensy: set CAN_MUX high (native CAN on A, MCP2518FD on B). nRF52840: leave CAN_MUX low (MCP2518FD on A), enable CAN A only and keep CAN B in standby.
+
+**Second controller**: U803 MCP2518FD on SPI_1 with SPI_1_~CS1 (G12) and SPI_1_~INT1 (G13), clocked by U802 SiT5000 40 MHz TCXO (OSC1 input, no crystal). INT0/INT1 and CLKO are not connected.
+
+**Termination**: JP901 (CAN A) and JP1001 (CAN B) are three-pad solder jumpers for split termination (2 × 60.4 Ω, 1 nF to GND). Open by default. Close both gaps (A–C and B–C) on the two end nodes of each bus only.
+
+**ESD**: D901/D1001 ESD752 on the bus lines, 100 Ω series resistors on the TXD/RXD lines.
+
+**Bit rate**: run both buses as classical CAN while any STM32F405 node (bxCAN) is on them. bxCAN is not CAN FD tolerant.
+
+### 6.3. I2C Peripherals
+
+All on I2C_2 (MicroMod I2C1, pull-ups R108/R109 2k2):
+
+- **U301 Micro Crystal RV-3032-C7 RTC**: backup from BT301 (Seiko MS621T, charged through the RTC's trickle charger, R301 1k series). EVI input on SYNC_PULSE (1 Hz from the bacBus, R110 1k series) for timestamping or synchronisation. CLKOUT is not routed. JP101 can feed the backup cell to the processor's RTC_3V pin (72), see 10.4.
+- **U303 ST LIS2MDL** magnetometer, I2C mode (CS tied high), DRDY not connected.
+- **U405 TI INA3221** power monitor, see 6.1.
+- **U601 TI TCAL9538** I/O expander driving the bacBus control lines:
+
+| Port | Net | Direction | Notes |
+|---|---|---|---|
+| P0 | A_EPS_OK | in | |
+| P1 | SAFE_MODE | in | |
+| P2 | A_3V3_AUX_EN | out | |
+| P3 | HDRM_EN | out | |
+| P4 | RF_EN | out | |
+| P5 | A_PAYLOAD_EN | out | R409 10k pull-down; enables the 5V eFuse with JP401 closed |
+| P6 | PWR_ALERT | in | active low, INA3221 WARNING and CRITICAL, R429 10k pull-up |
+| P7 | USER_LED | out | D103 via R103 |
+
+Bias resistors R603 to R610 (10k) are DNP. All ports float until firmware configures them. The expander's RESET is on MicroMod A1 (pin 38) with R602 10k pull-up.
+
+**Shared interrupt line**: the RTC INT, the expander INT and the function board I2C_INT are wire-ORed on MicroMod I2C_INT (pin 16) with R201 10k as the only pull-up (R302 and R601 are DNP). All three sources are open-drain. Firmware must check every source on both I2C buses when the line goes low and keep servicing until it releases.
+
+### 6.4. SPI Peripherals
+
+SPI_1 (MicroMod SPI, pins 57 SCK, 59 PICO, 61 POCI) is shared by three devices with separate chip selects, all with 10k pull-ups:
+
+| Chip select | MicroMod pin | Device | Pull-up |
+|---|---|---|---|
+| SPI_1_~CS1 | 50 (G12) | U803 MCP2518FD | R805 |
+| SPI_1_~CS2 | 55 (SPI_CS) | function board F1/CS | R202 |
+| SPI_1_~CS3 | 63 (G10) | U302 FRAM | R304 |
+
+The FRAM's SO has a 22 Ω series resistor (R303). A function board SPI device must tri-state its data output when not selected. U302 is DNP by default; fit it when the node needs non-volatile storage.
+
+### 6.5. UART Multiplexer
+
+UART_1 (MicroMod UART1) is routed through U701 STG3856QTR so that MicroMod function boards with the DFU UART routing work:
+
+| F1_DFU_~EN (1IN) | ~SEL (2IN) | Active path |
+|---|---|---|
+| low | low | high-Z |
+| low | high | S1, function board DFU UART |
+| high | low | S2, J701 breakout UART |
+| high | high | S3, function board UART (default) |
+
+Both select lines are pulled high by R701/R702 100k. F1_DFU_~EN is driven by the function board (DFU_ACTIVE), ~SEL is on J701 pin 3, so pulling it to GND on the breakout header routes UART_1 to J701.
+
+### 6.6. USB
+
+J501 is a USB 2.0 device port. D+/D- go to the processor's USB pins (3/5) through D502 ESD752, VBUS to the processor's USB_VIN (pin 9), to the 5V source selection and to the 3V3 LDO. D501 ESD751 on VBUS. The processor's USB host pins (35/37) are passed to the function board.
+
+## 7. MicroMod Processor Pinout
+
+### 7.1. Pin Allocation
+
+Dir is seen from the processor board.
+
+| Pin | MicroMod | Net | Dir | Function | Notes |
+|---|---|---|---|---|---|
+| 3, 5 | USB_D+, USB_D- | MCU_USB_DEVICE_DP/DN | IO | USB-C J501 | |
+| 4 | 3.3V_EN | MCU_3V3_EN | O | 3V3 eFuse enable | only with JP402 closed |
+| 6 | RESET | ~RESET | IO | SW101, J102, function board DFU_RST | |
+| 8 | G11 | – | – | TP111 | |
+| 9 | USB_VIN | +5V_USB | – | USB VBUS to the processor | |
+| 10 | D0 | D1 | I | function board F0/INT | |
+| 11 | BOOT | ~BOOT | I | SW102, function board DFU_BOOT | |
+| 12, 14 | I2C_SDA, I2C_SCL | I2C_1 | IO | function board | R104/R106 2k2 |
+| 13, 15 | RTS1, CTS1 | UART_1_RTS/CTS | IO | function board flow control | |
+| 16 | I2C_INT | I2C_1_~INT | I | shared interrupt: RTC, expander, function board | R201 10k, open-drain sources |
+| 17, 19 | TX1, RX1 | UART_1 | IO | UART multiplexer | |
+| 18 | D1 | F1_EN | O | function board PWR_EN | R105 2k2 pull-down, default off |
+| 20, 22 | RX2, TX2 | – | – | TP123, TP124 | |
+| 21, 23 | SWDCK, SWDIO | – | IO | J102 | |
+| 32 | PWM0 | PWM1 | O | function board F2/PWM | |
+| 34 | A0 | ADC1 | I | function board A0 | |
+| 35, 37 | USBHOST_D+/D- | USB_HOST | IO | function board | |
+| 38 | A1 | I2C_2_~RESET | O | TCAL9538 RESET | R602 10k pull-up |
+| 40, 42, 44, 46, 48 | G0 to G4 | GPIO0 to GPIO4 | IO | function board F3 to F7 | |
+| 41, 43 | CAN-RX, CAN-TX | MCU_CAN_1 | IO | CAN multiplexer | R802 10k pull-up on TX |
+| 47 | PWM1 | SYNC_PULSE | I | 1 Hz from the bacBus, shared with RTC EVI | R110 1k series |
+| 49 | BATT_VIN/3 | A_CAN_2_STB | O | TCAN334 B standby | GPIO output, no divider on this board |
+| 50 | G12 (AUD_BCLK) | SPI_1_~CS1 | O | MCP2518FD CS | R805 10k |
+| 51, 53 | I2C_SDA1, I2C_SCL1 | I2C_2 | IO | RTC, LIS2MDL, INA3221, TCAL9538 | R108/R109 2k2 |
+| 52 | G13 (AUD_LRCLK) | SPI_1_~INT1 | I | MCP2518FD INT | R804 10k |
+| 54 | G14 (AUD_IN) | – | – | TP114 | |
+| 55 | SPI_CS | SPI_1_~CS2 | O | function board F1/CS | R202 10k |
+| 56, 58 | G15, G16 | – | – | TP115, TP116 | |
+| 57, 59, 61 | SPI_SCK, SPI_SDO, SPI_SDI | SPI_1 | IO | function board, MCP2518FD, FRAM | |
+| 60, 62, 64, 70 | SPI_SCK1, SDO1, SDI1, CS1 | – | – | TP121, TP119, TP120, TP122 | |
+| 63 | G10 | SPI_1_~CS3 | O | FRAM CS | R304 10k |
+| 65, 67, 69 | G9, G8, G7 | – | – | TP109, TP108, TP107 | |
+| 66, 68 | SDIO_DATA1, SDIO_DATA2 | – | – | TP117, TP118 (alternative PWR_EN pads) | |
+| 71 | G6 | A_CAN_1_STB | O | TCAN334 A standby | |
+| 72 | RTC_3V | – | I | JP101 | open by default |
+| 73 | G5 | CAN_MUX | O | SN74LVC157A select | R803 10k to GND |
+
+### 7.2. Processor Board Support
+
+Processor-side pins for the signals the carrier uses. "–" means the processor board leaves the MicroMod pin unconnected.
+
+| Pin | Carrier function | SparkFun STM32F405 | Teensy MicroMod (pin / pad) | SparkFun nRF52840 |
+|---|---|---|---|---|
+| 4 | 3.3V_EN (JP402) | – | 28 / EMC_32 | P1.15 |
+| 10 | function board INT | PC0 | 4 / EMC_06 | P0.27 |
+| 13, 15 | UART_1 RTS/CTS | – | – | P1.02 / P1.09 |
+| 16 | shared I2C INT | PB1 | 29 / EMC_31 | P0.15 |
+| 18 | F1_EN | PC1 | 5 / EMC_08 | P1.08 |
+| 21, 23 | SWD | PA14 / PA13 | – | SWDCLK / SWDIO |
+| 35, 37 | USB host | PB15 / PB14 | USB2 | – |
+| 38 | expander RESET | PB0 | 15 / AD_B1_03 | P0.05 |
+| 40 to 48 | GPIO0 to GPIO4 | PD2, PA8, PA0, PC8, PC9 | 40 to 44 / B0_04 to B0_08 | P0.29, P0.03, P1.13, P1.12, P1.11 |
+| 41, 43 | processor CAN | PB8 / PB9 (CAN1) | 30 / 31 (FlexCAN3) | – |
+| 47 | SYNC_PULSE | PC7 | 2 / EMC_04 | P0.16 |
+| 49 | CAN B STB | PA1 | 22 / AD_B1_08 | P0.30 |
+| 50 | MCP2518FD CS | PB3 (JTDO) | 21 / AD_B1_11 | P0.25 |
+| 52 | MCP2518FD INT | PA4 (SPI1_NSS) | 20 / AD_B1_10 | P0.26 |
+| 55 | function board CS | PC4 | 10 / B0_00 | P0.20 |
+| 63 | FRAM CS | PB13 (OTG_HS VBUS) | 33 / EMC_07 | P0.10 (NFC2) |
+| 71 | CAN A STB | PC2 | 6 / B0_10 | P1.06 |
+| 72 | RTC_3V (JP101) | – | V_BATT | 3.3 V rail, never close JP101 |
+| 73 | CAN_MUX | PC13 | 45 / B0_09 | P0.17 |
+
+Board-specific notes:
+
+- **SparkFun STM32F405**: no second SPI, UART2, flow control, 3.3V_EN, RTC_3V or G7 to G9. PB3 (pin 50) is JTDO after reset; configure it as GPIO and do not let JTAG claim it (R805 holds the CS high until then). PC13 (pin 73) is a weak-drive RTC-domain pin, fine for the static mux select. PA4 (pin 52) is SPI1_NSS; use software NSS. PB13 (pin 63) is the USB OTG HS VBUS sense; disable hardware VBUS sensing if USB host is used. Brown-out reset is off by default; set BOR level 3 in the option bytes.
+- **Teensy MicroMod**: the carrier's RESET line is the Teensy's ON/OFF pin; holding SW101 for 5 s powers the Teensy off. BOOT is the PROGRAM pin. No SWD; debug over USB or UART. RTC_3V (pin 72) is V_BATT, so JP101 may be closed.
+- **SparkFun nRF52840**: no CAN controller, only CAN B through the MCP2518FD is available (with CAN_MUX low it sits on bus A). P0.10 (pin 63) is an NFC pin; set UICR.NFCPINS for GPIO. Pin 72 is that board's 3.3 V rail; never close JP101.
+
+## 8. I2C Address Table
+
+I2C_1 (MicroMod I2C, pins 12/14) only goes to the function board. I2C_2 (MicroMod I2C1, pins 51/53) carries the carrier's peripherals. Both buses have 2k2 pull-ups to +3V3 on the carrier (R104/R106 and R108/R109).
+
+### 8.1. I2C Bus 1
+
+No fixed devices. Function board devices only.
+
+### 8.2. I2C Bus 2
+
+| Device | Designator | Function | Binary | Hex | Dec |
+|---|---|---|---|---|---|
+| LIS2MDL | U303 | Magnetometer | 0011110 | 0x1E | 30 |
+| INA3221 | U405 | Power monitor, A0 = GND | 1000000 | 0x40 | 64 |
+| RV-3032-C7 | U301 | RTC | 1010001 | 0x51 | 81 |
+| TCAL9538 | U601 | I/O expander, A0 = A1 = GND | 1110000 | 0x70 | 112 |
+
+## 9. Configurable Components
+
+### 9.1. Source Selection (U402, U404, TPS2121)
+
+| Ref | Default | Function | Notes |
+|---|---|---|---|
+| R401, R414 | 62k | Current limit | about 1.87 A; 47k gives about 2.37 A. Keep above the eFuse limit. |
+| R404/R405, R418/R419 | 47k/62k | Priority threshold on the USB input | switchover to the bus at about 4.4 V (5V) and 2.9 V (3V3) |
+| R406/R407, R420/R421 | 47k/47k | CP2 threshold on the bus input | |
+| R410/R411, R422/R423 | 47k/10k, 62k/22k | Overvoltage lockout, USB input | about 6.0 V (5V), 4.05 V (3V3) |
+| R412/R413, R424/R425 | 47k/10k, 62k/22k | Overvoltage lockout, bus input | |
+
+### 9.2. eFuses (U401, U403, TPS259814A)
+
+| Ref | Default | Function | Notes |
+|---|---|---|---|
+| R403, R416 | 4k7 | Current limit | 1.40 A |
+| R402/C403, R415/C411 | 22k / 4n7 | ITIMER, auto-retry timing | |
+| R408, R417 | 100k | EN1/EN2 pull-up to +3V3_MUX | rails on by default |
+| JP401 | open | EN1 follows A_PAYLOAD_EN (expander P5) | |
+| JP402 | open | EN2 follows the processor's 3.3V_EN (pin 4) | |
+
+### 9.3. Power Monitor (U405, INA3221)
+
+| Ref | Default | Function | Notes |
+|---|---|---|---|
+| R426, R430, R427 | 50 mΩ | Shunts CH1 (+3V3), CH2 (+5V), CH3 (user) | 1 LSB = 40 µV / 50 mΩ = 0.8 mA |
+| R428 | 10k, DNP | PV pull-up | PV unused |
+| R429 | 10k | PWR_ALERT pull-up | |
+
+### 9.4. CAN (U801, U901, U1001, U803)
+
+| Ref | Default | Function | Notes |
+|---|---|---|---|
+| R803 | 10k to GND | CAN_MUX default | resistor jumper; move to the +3V3 pad for the swapped mapping without firmware |
+| JP901, JP1001 | open | Split termination CAN A, CAN B | close A–C and B–C on end nodes |
+| R801, R802 | 10k | TX pull-ups (MCP2518FD, processor) | recessive while the controllers are idle |
+| R804, R805 | 10k | MCP2518FD INT and CS pull-ups | |
+
+### 9.5. I/O Expander (U601, TCAL9538)
+
+| Ref | Default | Function | Notes |
+|---|---|---|---|
+| R603 to R610 | 10k, DNP | Port bias resistors | fit as needed per port |
+| R602 | 10k | RESET pull-up | |
+| R201 | 10k | Shared interrupt pull-up (pin 16) | R302 (RTC) and R601 (expander) are DNP |
+
+### 9.6. RTC (U301, RV-3032-C7)
+
+| Ref | Default | Function | Notes |
+|---|---|---|---|
+| JP101 | open | Backup cell to the processor's RTC_3V (pin 72) | see 10.4 |
+| R301 | 1k | Series resistor to the backup cell | trickle charge path |
+| R110 | 1k | SYNC_PULSE series resistor | protects the EVI input and pin 47 |
+
+### 9.7. UART Multiplexer (U701, STG3856QTR)
+
+| Ref | Default | Function | Notes |
+|---|---|---|---|
+| R701 | 100k | F1_DFU_~EN pull-up | |
+| R702 | 100k | ~SEL pull-up | pull low on J701 pin 3 for the breakout UART |
+
+### 9.8. Function Board (J201)
+
+| Ref | Default | Function | Notes |
+|---|---|---|---|
+| R105 | 2k2 | F1_EN pull-down | function board off until the processor drives pin 18 high |
+| R202 | 10k | SPI_1_~CS2 pull-up | |
+| TP117, TP118 | – | SDIO_DATA1/2 pads | alternative PWR_EN routing for processor boards without D1 |
+
+## 10. Test Points, Indicators & Buttons
+
+### 10.1. Test Points
+
+| Ref | Net | Function |
+|---|---|---|
+| TP101 | +3V3 | 3V3 rail after the eFuse |
+| TP102 | +5V | 5V rail after the eFuse |
+| TP103 | +5V_USB | USB VBUS |
+| TP104 | A_VREG_3V3 | bacBus 3V3 |
+| TP105 | A_VREG_5V | bacBus 5V |
+| TP106 | VBAT | bacBus battery |
+| TP107 | G7 | MicroMod 69 |
+| TP108 | G8 | MicroMod 67 |
+| TP109 | G9 | MicroMod 65 |
+| TP111 | G11 | MicroMod 8 |
+| TP114 | G14 | MicroMod 54 |
+| TP115 | G15 | MicroMod 56 |
+| TP116 | G16 | MicroMod 58 |
+| TP117 | SDIO_DATA1 | MicroMod 66, alternative F1 PWR_EN |
+| TP118 | SDIO_DATA2 | MicroMod 68, alternative F2 PWR_EN |
+| TP119 | SPI_SDO1 | MicroMod 62 |
+| TP120 | SPI_SDI1 | MicroMod 64 |
+| TP121 | SPI_SCK1 | MicroMod 60 |
+| TP122 | SPI_CS1 | MicroMod 70 |
+| TP123 | RX2 | MicroMod 20 |
+| TP124 | TX2 | MicroMod 22 |
+| TP125 | GND | |
+| TP401 | INA3221 IN+3 | user channel |
+| TP402 | INA3221 IN-3 | user channel |
+
+### 10.2. Indicators
+
+- **D101** (white): +3V3 present after the eFuse. Off: 3V3 rail off, eFuse tripped or JP102 open.
+- **D102** (white): +5V present after the eFuse. Off: 5V rail off, eFuse tripped or JP103 open.
+- **D103** (white): user LED on expander P7. Off: firmware has not set P7, expander in reset or JP104 open.
+
+### 10.3. Buttons
+
+- **SW101**: processor RESET, C&K KMS223GP LFG. On the Teensy this is the ON/OFF pin (5 s hold powers off).
+- **SW102**: processor BOOT, C&K KMS223GP LFG. On the Teensy this is the PROGRAM pin.
+
+### 10.4. Jumpers
+
+| Ref | Function | Default |
+|---|---|---|
+| JP101 | RTC-3V3-EN: backup cell also feeds the processor's RTC_3V pin (72). Only for processor boards with a dedicated backup input (Teensy, the BAC STM32F405 respin). Never close on the SparkFun nRF52840, pin 72 is its 3.3 V rail. Shortens backup life. | Open |
+| JP102 | LED-3V3 | Closed |
+| JP103 | LED-5V | Closed |
+| JP104 | LED-USER | Closed |
+| JP401 | 5V-BYP-EN: 5V eFuse enable follows A_PAYLOAD_EN | Open (5V always on) |
+| JP402 | 3V3-BYP-EN: 3V3 eFuse enable follows the processor's 3.3V_EN | Open (3V3 always on) |
+| JP901 | CAN-TERM: CAN A split termination | Open |
+| JP1001 | CAN-TERM: CAN B split termination | Open |
+| R803 | CAN_MUX default, resistor jumper | GND pad (MCP2518FD on CAN A) |
+
+## 11. Known Limitations & Design Decisions
+
+- **Processor board compatibility**: the core connections were revised so that the STM32F405, Teensy and nRF52840 boards all work (ESP32 dropped as a target). Signals that the SparkFun STM32 leaves unconnected (second SPI, G7 to G9, SDIO) are only on test points. The FRAM and the MCP2518FD share the function board's primary SPI bus with separate chip selects. Function board PWR_EN, CAN B standby, the expander reset and the shared interrupt sit on D1, BATT_VIN/3, A1 and I2C_INT, which all three boards connect. These pins must be configured as GPIO regardless of their MicroMod names.
+- **Pin 49 (BATT_VIN/3)** carries the CAN B standby output. The carrier has no battery divider. Processor boards must not load this pin.
+- **Shared interrupt line**: one line for the RTC, the expander and the function board. The sources are open-drain and level-active; firmware must service all sources until the line releases. The RTC and expander interrupts therefore live on I2C_2 but signal on the I2C_1 INT pin.
+- **nRF52840**: CAN A is only reachable through the MCP2518FD, so only one CAN bus at a time.
+- **TCAN334 variants**: since SHDN (pin 5) is unused, several TCAN33x parts fit the footprint:
+
+| Part | Pin 8 | Pin 5 | Effect on this board |
+|---|---|---|---|
+| TCAN334G (fitted) | STB | SHDN | standby and wake as designed, 5 Mbit/s |
+| TCAN334 | STB | SHDN | as above, 1 Mbit/s |
+| TCAN330(G) | S (silent) | SHDN | STB high gives receive-only instead of standby |
+| TCAN332(G) | NC | NC | always normal mode, no standby or silent |
+| TCAN337(G) | S (silent) | FAULT, open-drain | silent mode as TCAN330; the FAULT output is tied to GND and unusable |
+
+  All are pin-compatible, but only the TCAN334 variants preserve the standby and wake behaviour. The G variants support 5 Mbit/s instead of 1 Mbit/s.
+- **USB protection** is 24 V class (ESD751 on VBUS, ESD752 on D+/D-). The TLV75533 LDO on VBUS is rated for 5.5 V input, so use a well-behaved 5 V source. A 5 V TVS on VBUS is planned for the next revision.
+- **MCP2518FD CLKO** is unconnected and toggles at SYSCLK/10 by default; firmware should disable it. **RV-3032 CLKOUT** is not routed; firmware disables it.
+- **SiT5000 TCXO** draws about 32 mA, the largest 3V3 load on the carrier. The SiT8918AE-23-33E-40.000000 XO is a lower-power drop-in alternative if the frequency stability is not needed.
+- **No external watchdog** on the carrier. Processor boards with an on-board watchdog (the BAC STM32F405 respin) cover this.
+- **Notes for the BAC STM32F405 processor board respin**: connect RTC_3V (72) to the STM32 VBAT pin so JP101 can be closed; 3.3V_EN (4) so JP402 works; UART2 (20, 22) and RTS1/CTS1 (13, 15); the second SPI (60, 62, 64, 70) and SDIO_DATA1/2 (66, 68) as spares; G7 to G9 (69, 67, 65) and G16 (58) as spares; G11 (8) as SWO. Add an external watchdog and set BOR level 3 in the option bytes at production. Keep PB3 (pin 50) free of JTAG and PA4 (pin 52) free of hardware NSS.
+
+## 12. Revision History
+
+| Version | Date | Summary |
+|---|---|---|
+| v1r1 | Unreleased | Initial design. |
+
+## 13. Notes
+
+- Not flight-qualified. Development hardware.
+- Zephyr firmware notes for this carrier: `docs/zephyr-notes.md`.
+
+## 14. License
+
+[CERN OHL-S 2.0](../../../LICENSE)
+
+## 15. Contributing
+
+Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated! To keep things structured, here's how you can contribute:
+
+### Fixes & Improvements to Existing Designs
+1. Create a **new feature branch** (`git checkout -b feature/your-feature-name`)
+2. **Commit** your changes (`git commit -m 'Brief description of change'`)
+3. **Push** to the branch (`git push origin feature/your-feature-name`)
+4. Submit a **Pull Request (PR)** with a clear description of the changes
+
+### New Designs & Community Contributions
+- Create your own repository
+- Share a link in community discussions or open an issue
+- If relevant, it will be referenced in the docs 🙌
+
+## 16. Supporting This Project
+
+If you'd like to support the _Build a CubeSat_ project further, consider these options:
+- [Patreon](https://www.patreon.com/buildacubesat)
+- [KoFi](https://ko-fi.com/buildacubesat)
+- [PayPal](https://tinyurl.com/bac-paypal-donation)
