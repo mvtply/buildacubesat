@@ -2,12 +2,13 @@
 
 ## KiCad Library
 This contains a unified library of curated symbols, footprints, 3D models and KiCad blocks. Currently, there are only a few KiCad 9 schematic blocks available, but should become more populated with the switch to KiCad 10.
-It’s kept as up to date as possible, but if anything is wrong, obsolete, or missing, don’t hesitate to [let me know](mailto:hello@buildacubesat.space).
+It's kept as up to date as possible, but if anything is wrong, obsolete, or missing, don't hesitate to [let me know](mailto:hello@buildacubesat.space).
 
 ## KiCad Templates
 KiCad project template files for the most common boards. Currently includes the following:
 
 - **Blank**: No edge cuts.
+- **Z End Antenna**: Zm (nadir) or Zp (zenith) antenna development board for the End Frame for Deployable Antenna v1r2. See its [README](kicad-templates/z-end-antenna/README.md).
 
 **Work in progress:**
 - **PCB Main, single bacBus**: Main PCB for stacking with bacBus on the Xp side, pass-through on the Xm side. Mechanical connection: board clamps or holders.
@@ -18,3 +19,11 @@ KiCad project template files for the most common boards. Currently includes the 
 - **EPS Module PCB**: Stamp sized voltage regulator or charging module that go on top (or underneath) the EPS Main PCB. Mechanical connection: Soldering or pin headers.
 - **Panel PCB**: Side panels for the Xm, Xp, Ym, Yp sides of the satellite. 0.5U size. Mechanical connection: M3 bolts to structure.
 
+## Component Catalogs
+Go-to parts for BAC boards. Each catalog is a CSV file – the source of truth, for scripts and BOM tooling – plus a README with the same data as tables and the rules for picking a part.
+
+- **[Passives](passives/)**: Capacitors and resistors, one part per value, package and grade (dev and flight), with tolerance, ratings, KiCad footprint, MPN, LCSC and DigiKey numbers. The reasoning behind the choices is in `decisions.md`.
+- **[ICs](ics/)**: Commonly used ICs, grouped by function and footprint. Each group lists the part fitted on the reference board, footprint-compatible alternatives – different behavior (such as the TCAN33x transceivers), automotive, enhanced-product or space grade – and the preferred flight candidate.
+
+## PCBWay Stackups
+Stackup specifications for PCBWay 4- and 6-layer boards with 1 oz or 2 oz outer and 1 oz inner copper, as referenced in the board READMEs.
