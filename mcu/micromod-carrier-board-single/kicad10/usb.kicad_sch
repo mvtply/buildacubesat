@@ -1721,12 +1721,6 @@
 		(uuid "c9c858ca-36fd-4719-a72e-c2808af5cdd7")
 	)
 	(junction
-		(at 140.97 99.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "45be8fa8-4d53-448b-9492-078adb8c02ba")
-	)
-	(junction
 		(at 125.73 83.82)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1769,10 +1763,16 @@
 		(uuid "b0743605-ca1b-47ab-8195-35e8f59b50df")
 	)
 	(junction
-		(at 146.05 101.6)
+		(at 146.05 99.06)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "df642d4a-93d3-4c5d-834c-902c5eee2166")
+		(uuid "c1b3c2de-a36f-4057-b882-37c370c03606")
+	)
+	(junction
+		(at 140.97 101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "db16914a-d6ce-4822-bbf8-44f204fb4f17")
 	)
 	(junction
 		(at 120.65 101.6)
@@ -1800,16 +1800,6 @@
 	)
 	(wire
 		(pts
-			(xy 140.97 99.06) (xy 140.97 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "03774eb7-9ec8-48bf-be14-17fd8568117a")
-	)
-	(wire
-		(pts
 			(xy 151.13 104.14) (xy 151.13 101.6)
 		)
 		(stroke
@@ -1820,7 +1810,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 101.6) (xy 146.05 101.6)
+			(xy 120.65 101.6) (xy 140.97 101.6)
 		)
 		(stroke
 			(width 0.1524)
@@ -1847,6 +1837,26 @@
 			(type default)
 		)
 		(uuid "23f05cb6-e88f-45e7-9d0a-e2f96cd93aa1")
+	)
+	(wire
+		(pts
+			(xy 140.97 101.6) (xy 151.13 101.6)
+		)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(uuid "3bcb215f-be96-4f03-838f-e405695512f2")
+	)
+	(wire
+		(pts
+			(xy 146.05 99.06) (xy 146.05 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f073b01-ad93-4a86-84fe-e50593e1c2c2")
 	)
 	(wire
 		(pts
@@ -1910,16 +1920,6 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 101.6) (xy 151.13 101.6)
-		)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(uuid "6b3fa603-77a8-417b-aa72-adb403a53993")
-	)
-	(wire
-		(pts
 			(xy 167.64 123.19) (xy 167.64 121.92)
 		)
 		(stroke
@@ -1940,6 +1940,16 @@
 	)
 	(wire
 		(pts
+			(xy 140.97 101.6) (xy 140.97 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c99071d-24ba-43c1-a188-9781d4299dac")
+	)
+	(wire
+		(pts
 			(xy 120.65 97.79) (xy 120.65 101.6)
 		)
 		(stroke
@@ -1950,13 +1960,23 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 99.06) (xy 140.97 99.06)
+			(xy 123.19 99.06) (xy 146.05 99.06)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "810af4c0-1331-4a93-9408-2259c6e52e09")
+	)
+	(wire
+		(pts
+			(xy 146.05 99.06) (xy 151.13 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f1df648-3a6c-4171-abd0-b8613a306f26")
 	)
 	(wire
 		(pts
@@ -1967,16 +1987,6 @@
 			(type default)
 		)
 		(uuid "90c0acc9-81a7-4f28-b36c-688c7b44485d")
-	)
-	(wire
-		(pts
-			(xy 140.97 99.06) (xy 151.13 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "99e45be2-eb31-459c-bd4a-538117e6f045")
 	)
 	(wire
 		(pts
@@ -2110,16 +2120,6 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 101.6) (xy 146.05 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e87cab2e-3948-4a46-8d8e-cd0348ccb2b0")
-	)
-	(wire
-		(pts
 			(xy 151.13 96.52) (xy 151.13 99.06)
 		)
 		(stroke
@@ -2232,7 +2232,7 @@
 			(justify left bottom)
 		)
 		(uuid "1a3cec3e-c572-40a9-b062-0bb44600a3c4")
-		(property "Net Class" "90Ω differential"
+		(property "Netclass" "90Ω differential"
 			(at 125.095 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2267,7 +2267,7 @@
 			(justify left bottom)
 		)
 		(uuid "b89319b3-cc29-4d1d-8b8e-38873a54a421")
-		(property "Net Class" "90Ω differential"
+		(property "Netclass" "90Ω differential"
 			(at 125.095 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3147,7 +3147,7 @@
 				)
 			)
 		)
-		(property "C D Rated Voltage" "36.5V"
+		(property "C D Rated Voltage" "24V"
 			(at 125.73 116.84 90)
 			(hide yes)
 			(show_name no)
@@ -3615,7 +3615,7 @@
 				)
 			)
 		)
-		(property "C D Rated Voltage" "37V"
+		(property "C D Rated Voltage" "24V"
 			(at 143.51 116.84 0)
 			(hide yes)
 			(show_name no)

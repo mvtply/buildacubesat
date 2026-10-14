@@ -98,7 +98,10 @@ flowchart TB
     CMUX --> MCP[MCP2518FD + SiT5000 40 MHz]
     MCP -- SPI_1 --> PROC
     FRAM[CY15B102Q FRAM] -- SPI_1 --> PROC
-    FUNC -- SPI_1, I2C_1, UART_1, USB host --> PROC
+    FUNC -- SPI_1, I2C_1, USB host --> PROC
+    FUNC -- UART_1, DFU UART --> UMUX[TMUX1309A UART mux]
+    J701[J701 UART breakout] --> UMUX
+    UMUX -- UART_1 --> PROC
     PER[RV-3032-C7 RTC, LIS2MDL, INA3221, TCAL9538] -- I2C_2 --> PROC
     CTRL --> PER
     SWD[SWD J102] --> PROC
@@ -123,22 +126,24 @@ flowchart TB
 | J101 | Amphenol MDT420E01001 | MicroMod processor socket, M.2 Key E | Industrial | – |
 | J201 | Amphenol MDT420E01001 | MicroMod function socket, M.2 Key E | Industrial | – |
 | J9001, J9002 | Amphenol MDT350M01001VT | bacBus connectors, M.2 Key M | Industrial | – |
-| U901, U1001 | TI TCAN334G | CAN transceivers A and B, 5 Mbit/s | Industrial | see 11. for pin-compatible variants |
-| U801 | TI SN74LVC157ABQBR | CAN controller multiplexer | Industrial | – |
-| U803 | Microchip MCP2518FD-xQBB | Second CAN FD controller, SPI | Industrial | – |
-| U802 | SiTime SiT5000AI-2E-33N0-40.000000X | 40 MHz TCXO for the MCP2518FD | Industrial | SiT8918AE-23-33E-40.000000 (XO, same footprint) |
+| U901, U1001 | TI TCAN334G | CAN transceivers A and B, 5 Mbit/s | Industrial | TCAN3404DDFRQ1 (automotive, DDF package: check the land pattern; STB pull-up instead of pull-down), see 11. for pin-compatible variants |
+| U801 | TI SN74LVC157ABQBR | CAN controller multiplexer | Industrial | SN74LVC157AWBQBRQ1 (automotive) |
+| U803 | Microchip MCP2518FDT-E/QBB | Second CAN FD controller, SPI | Automotive | – |
+| U802 | SiTime SiT5000AI-2E-33N0-40.000000X | 40 MHz TCXO for the MCP2518FD | Industrial | SiT8924B (automotive XO), see 11. |
 | U402, U404 | TI TPS2121RUX | 5V and 3V3 source selection, USB preferred | Industrial | – |
 | U401, U403 | TI TPS259814ARPWR | 5V and 3V3 eFuses, auto-retry | Industrial | – |
-| U406 | TI TLV75533PDBV | 3V3 LDO from USB VBUS | Industrial | – |
-| U405 | TI INA3221 | Three-channel power monitor | Industrial | INA3221-Q1 |
+| U406 | TI TLV75533PDBV | 3V3 LDO from USB VBUS | Industrial | TLV73333PQDBVRQ1 (automotive, 300 mA max) |
+| U405 | TI INA3221 | Three-channel power monitor | Industrial | INA3221AQRGVRQ1 (automotive) |
 | R426, R430, R427 | Thin Film Tech D1CPC0306QR050FF-T50 | 50 mΩ Kelvin shunts | Industrial | – |
-| U301 | Micro Crystal RV-3032-C7 | RTC with backup switchover and trickle charger | Industrial | – |
+| U301 | Micro Crystal RV-3032-C7 | RTC with backup switchover and trickle charger | Automotive | – |
 | BT301 | Keystone 2998 with Seiko MS621T | RTC backup cell holder and cell | Industrial | – |
-| U302 | Infineon CY15B102Q-SXET | 2 Mbit SPI FRAM, DNP by default | Industrial | – |
-| U303 | ST LIS2MDL | Three-axis magnetometer | Industrial | – |
+| U302 | Infineon CY15B102Q-SXET | 2 Mbit SPI FRAM, DNP by default | Automotive | CYEL15B102Q-SXM (NewSpace, radiation tested) |
+| U303 | ST LIS2MDL | Three-axis magnetometer, DNP by default | Consumer | IIS2MDCTR (industrial, 10-year longevity) |
 | U601 | TI TCAL9538RSVR | I/O expander for the bacBus control lines | Industrial | – |
-| U701 | ST STG3856QTR | UART multiplexer (function board DFU and breakout) | Industrial | – |
-| D501, D502, D901, D1001 | TI ESD751, ESD752 | USB and CAN ESD protection | Industrial | – |
+| U701 | TI TMUX1309ABQBR | UART multiplexer, dual 4:1 (function board DFU and breakout) | Industrial | TMUX1309A-Q1 (automotive) |
+| D501, D502, D901, D1001 | TI ESD751, ESD752 | USB and CAN ESD protection | Industrial | ESD751DYARQ1, ESD2CAN24DBZRQ1 (automotive) |
+
+Upgrade paths fit the existing footprint unless noted. Details, datasheet references and further alternatives are in the [IC catalog](../../../resources/ics/).
 
 ## 5. Connectors and Interfaces
 
@@ -170,7 +175,11 @@ flowchart TB
 - The TPS2121 overvoltage lockout is about 6.0 V on the 5V input and about 4.05 V on the 3V3 input.
 - The eFuses auto-retry (ITIMER R402/R415 22k, C403/C411 4n7).
 - +3V3 feeds the processor board. A trip on this rail resets the node.
-- The 5V eFuse enable can follow bacBus A_PAYLOAD_EN (JP401), the 3V3 eFuse enable can follow the processor's 3.3V_EN pin (JP402). Both are open by default, so both rails are always on.
+- Both eFuses ship always-on: JP401 and JP402 are open and R408/R417 hold EN1/EN2 high.
+- **5V external control (JP401, three-pad)**: pad 1 is EN1, pad 2 is bacBus A_PAYLOAD_EN (expander P5), pad 3 is R409 10k to GND. Close 1–2 to let A_PAYLOAD_EN switch the 5V eFuse. Close 2–3 to bias A_PAYLOAD_EN low by default. Close both for external control that defaults to off.
+- With only 1–2 closed, R408 (100k to +3V3_MUX) pulls A_PAYLOAD_EN high whenever nothing drives it, so the 5V rail comes up on and the pull-up also reaches the bus line. Close 2–3 as well unless another node biases A_PAYLOAD_EN.
+- **3V3 external control (JP402)**: close to let the processor's 3.3V_EN pin switch the 3V3 eFuse.
+- Pin-compatible variants of the TPS259814A: latching (TPS25981L) and with an external FET driver (TPS259813x), see datasheet rev. C, p. 3.
 - INA3221 channel 3 (R427) is free for the user at TP401 (IN+) and TP402 (IN-). WARNING and CRITICAL of all channels are wire-ORed on PWR_ALERT to expander P6 (R429 10k pull-up).
 - bacBus 3V3_AUX is not connected on this board.
 - bacBus VBAT is only brought to TP106.
@@ -201,7 +210,7 @@ Set the mux before enabling the transceivers and only switch while both controll
 All on I2C_2 (MicroMod I2C1, pull-ups R108/R109 2k2):
 
 - **U301 Micro Crystal RV-3032-C7 RTC**: backup from BT301 (Seiko MS621T, charged through the RTC's trickle charger, R301 1k series). EVI input on SYNC_PULSE (1 Hz from the bacBus, R110 1k series) for timestamping or synchronisation. CLKOUT is not routed. JP101 can feed the backup cell to the processor's RTC_3V pin (72), see 10.4.
-- **U303 ST LIS2MDL** magnetometer, I2C mode (CS tied high), DRDY not connected.
+- **U303 ST LIS2MDL** magnetometer, I2C mode (CS tied high), DRDY not connected. U303 is DNP by default since not every node needs it; its passives are fitted, so placing the IC is all it takes.
 - **U405 TI INA3221** power monitor, see 6.1.
 - **U601 TI TCAL9538** I/O expander driving the bacBus control lines:
 
@@ -212,7 +221,7 @@ All on I2C_2 (MicroMod I2C1, pull-ups R108/R109 2k2):
 | P2 | A_3V3_AUX_EN | out | |
 | P3 | HDRM_EN | out | |
 | P4 | RF_EN | out | |
-| P5 | A_PAYLOAD_EN | out | R409 10k pull-down; enables the 5V eFuse with JP401 closed |
+| P5 | A_PAYLOAD_EN | out | R409 10k pull-down via JP401 2–3; switches the 5V eFuse via JP401 1–2 |
 | P6 | PWR_ALERT | in | active low, INA3221 WARNING and CRITICAL, R429 10k pull-up |
 | P7 | USER_LED | out | D103 via R103 |
 
@@ -234,16 +243,16 @@ The FRAM's SO has a 22 Ω series resistor (R303). A function board SPI device mu
 
 ### 6.5. UART Multiplexer
 
-UART_1 (MicroMod UART1) is routed through U701 STG3856QTR so that MicroMod function boards with the DFU UART routing work:
+UART_1 (MicroMod UART1) is routed through U701, a TI TMUX1309A dual 4:1 analog multiplexer, so that MicroMod function boards with the DFU UART routing work. Channel A switches the processor's TX1 (DA), channel B its RX1 (DB). ~EN is tied to GND, so the mux is always enabled.
 
-| F1_DFU_~EN (1IN) | ~SEL (2IN) | Active path |
+| F1_DFU_~EN (A1) | ~SEL (A0) | Active path |
 |---|---|---|
-| low | low | high-Z |
+| low | low | S0, no path (S0A/S0B open) |
 | low | high | S1, function board DFU UART |
 | high | low | S2, J701 breakout UART |
 | high | high | S3, function board UART (default) |
 
-Both select lines are pulled high by R701/R702 100k. F1_DFU_~EN is driven by the function board (DFU_ACTIVE), ~SEL is on J701 pin 3, so pulling it to GND on the breakout header routes UART_1 to J701.
+Both select lines are pulled high by R701/R702 100k. F1_DFU_~EN is driven by the function board (DFU_ACTIVE), ~SEL is on J701 pin 3, so pulling it to GND on the breakout header routes UART_1 to J701. Truth table: TMUX1309A datasheet SCDS477A, Table 8-2 (p.29). On-resistance is 120 Ω typical, 330 Ω max at 3.3 V (p.10). C701 (100 nF) decouples VDD.
 
 ### 6.6. USB
 
@@ -280,7 +289,7 @@ Dir is seen from the processor board.
 | 47 | PWM1 | SYNC_PULSE | I | 1 Hz from the bacBus, shared with RTC EVI | R110 1k series |
 | 49 | BATT_VIN/3 | A_CAN_2_STB | O | TCAN334 B standby | GPIO output, no divider on this board |
 | 50 | G12 (AUD_BCLK) | SPI_1_~CS1 | O | MCP2518FD CS | R805 10k |
-| 51, 53 | I2C_SDA1, I2C_SCL1 | I2C_2 | IO | RTC, LIS2MDL, INA3221, TCAL9538 | R108/R109 2k2 |
+| 51, 53 | I2C_SDA1, I2C_SCL1 | I2C_2 | IO | RTC, LIS2MDL (DNP), INA3221, TCAL9538 | R108/R109 2k2 |
 | 52 | G13 (AUD_LRCLK) | SPI_1_~INT1 | I | MCP2518FD INT | R804 10k |
 | 54 | G14 (AUD_IN) | – | – | TP114 | |
 | 55 | SPI_CS | SPI_1_~CS2 | O | function board F1/CS | R202 10k |
@@ -338,7 +347,7 @@ No fixed devices. Function board devices only.
 
 | Device | Designator | Function | Binary | Hex | Dec |
 |---|---|---|---|---|---|
-| LIS2MDL | U303 | Magnetometer | 0011110 | 0x1E | 30 |
+| LIS2MDL | U303 | Magnetometer, DNP by default | 0011110 | 0x1E | 30 |
 | INA3221 | U405 | Power monitor, A0 = GND | 1000000 | 0x40 | 64 |
 | RV-3032-C7 | U301 | RTC | 1010001 | 0x51 | 81 |
 | TCAL9538 | U601 | I/O expander, A0 = A1 = GND | 1110000 | 0x70 | 112 |
@@ -362,7 +371,8 @@ No fixed devices. Function board devices only.
 | R403, R416 | 4k7 | Current limit | 1.40 A |
 | R402/C403, R415/C411 | 22k / 4n7 | ITIMER, auto-retry timing | |
 | R408, R417 | 100k | EN1/EN2 pull-up to +3V3_MUX | rails on by default |
-| JP401 | open | EN1 follows A_PAYLOAD_EN (expander P5) | |
+| JP401 | open | Three-pad: 1 EN1, 2 A_PAYLOAD_EN, 3 R409 | 1–2: EN1 follows A_PAYLOAD_EN; 2–3: R409 pull-down on A_PAYLOAD_EN |
+| R409 | 10k | A_PAYLOAD_EN pull-down | only with JP401 2–3 closed |
 | JP402 | open | EN2 follows the processor's 3.3V_EN (pin 4) | |
 
 ### 9.3. Power Monitor (U405, INA3221)
@@ -398,12 +408,12 @@ No fixed devices. Function board devices only.
 | R301 | 1k | Series resistor to the backup cell | trickle charge path |
 | R110 | 1k | SYNC_PULSE series resistor | protects the EVI input and pin 47 |
 
-### 9.7. UART Multiplexer (U701, STG3856QTR)
+### 9.7. UART Multiplexer (U701, TMUX1309A)
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
-| R701 | 100k | F1_DFU_~EN pull-up | |
-| R702 | 100k | ~SEL pull-up | pull low on J701 pin 3 for the breakout UART |
+| R701 | 100k | F1_DFU_~EN pull-up (A1) | |
+| R702 | 100k | ~SEL pull-up (A0) | pull low on J701 pin 3 for the breakout UART |
 
 ### 9.8. Function Board (J201)
 
@@ -463,7 +473,7 @@ No fixed devices. Function board devices only.
 | JP102 | LED-3V3 | Closed |
 | JP103 | LED-5V | Closed |
 | JP104 | LED-USER | Closed |
-| JP401 | 5V-BYP-EN: 5V eFuse enable follows A_PAYLOAD_EN | Open (5V always on) |
+| JP401 | 5V-BYP-EN, three-pad. 1–2: 5V eFuse enable follows A_PAYLOAD_EN. 2–3: R409 pulls A_PAYLOAD_EN low. Close both for external control with a default-off state. | Open (5V always on) |
 | JP402 | 3V3-BYP-EN: 3V3 eFuse enable follows the processor's 3.3V_EN | Open (3V3 always on) |
 | JP901 | CAN-TERM: CAN A split termination | Open |
 | JP1001 | CAN-TERM: CAN B split termination | Open |
@@ -488,7 +498,8 @@ No fixed devices. Function board devices only.
   All are pin-compatible, but only the TCAN334 variants preserve the standby and wake behaviour. The G variants support 5 Mbit/s instead of 1 Mbit/s.
 - **USB protection** is 24 V class (ESD751 on VBUS, ESD752 on D+/D-). The TLV75533 LDO on VBUS is rated for 5.5 V input, so use a well-behaved 5 V source. A 5 V TVS on VBUS is planned for the next revision.
 - **MCP2518FD CLKO** is unconnected and toggles at SYSCLK/10 by default; firmware should disable it. **RV-3032 CLKOUT** is not routed; firmware disables it.
-- **SiT5000 TCXO** draws about 32 mA, the largest 3V3 load on the carrier. The SiT8918AE-23-33E-40.000000 XO is a lower-power drop-in alternative if the frequency stability is not needed.
+- **SiT5000 TCXO** draws about 32 mA, the largest 3V3 load on the carrier. If the frequency stability is not needed, a ±50 ppm XO in the same footprint draws about 4 mA: SiT8918B (pin 1 NC option) or the AEC-Q100 SiT8924B. Revision A of the SiT8918 (SiT8918AE) is NRND. ±50 ppm is well within CAN bit-timing tolerance.
+- **UART multiplexer**: U701 was an ST STG3856QTR, which ST lists as obsolete. The TMUX1309A keeps the select lines, pull-ups and truth table. The processor's RX1 floats whenever no source drives the selected path: both selects low, no function board fitted, or the function board not yet powered (F1_EN). Enable the processor's internal pull-up on RX1 in firmware.
 - **No external watchdog** on the carrier. Processor boards with an on-board watchdog (the BAC STM32F405 respin) cover this.
 - **Notes for the BAC STM32F405 processor board respin**: connect RTC_3V (72) to the STM32 VBAT pin so JP101 can be closed; 3.3V_EN (4) so JP402 works; UART2 (20, 22) and RTS1/CTS1 (13, 15); the second SPI (60, 62, 64, 70) and SDIO_DATA1/2 (66, 68) as spares; G7 to G9 (69, 67, 65) and G16 (58) as spares; G11 (8) as SWO. Add an external watchdog and set BOR level 3 in the option bytes at production. Keep PB3 (pin 50) free of JTAG and PA4 (pin 52) free of hardware NSS.
 

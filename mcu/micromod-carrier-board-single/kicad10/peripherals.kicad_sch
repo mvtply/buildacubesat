@@ -2203,7 +2203,7 @@
 	)
 	(text_box "RTC: RV-3032-C7"
 		(exclude_from_sim no)
-		(at 17.78 58.42 0)
+		(at 19.05 58.42 0)
 		(size 101.6 68.58)
 		(margins 1.905 1.905 1.905 1.905)
 		(stroke
@@ -3691,10 +3691,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "08121a06-ec8b-4288-b159-5b5dde6c1578")
 		(property "Reference" "U303"
@@ -3808,6 +3808,28 @@
 			)
 		)
 		(property "Manufacturer PN" "LIS2MDLTR"
+			(at 241.3 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "BOM" "False"
+			(at 241.3 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DNP" "True"
 			(at 241.3 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -8127,77 +8149,6 @@
 					(unit 1)
 				)
 			)
-		)
-	)
-	(group "CY15B102Q-SXET FRAM"
-		(uuid "19172a2a-8f6e-4e7e-b8e3-6a028d5f6fd1")
-		(lib_id "bac Library Blocks v1:CY15B102Q-SXET FRAM")
-		(members "096073ae-cd3c-48c6-aa2a-24aec4279ce2" "0cac2902-e893-4eef-bdcf-c24650699542"
-			"0df65c1b-53dd-43ee-9855-54018787f4ab" "18e0681c-6941-4bcb-8004-51abc28bf3d3"
-			"193d6847-29ec-415a-b31c-bfec3425f9e8" "1b62c27e-1362-45b2-99fb-a98b4f6ac686"
-			"28646b8a-32ff-4d5a-852d-f48862da4711" "2e7ff75e-b53f-47c6-966a-42de1b210dbd"
-			"31f72880-a99e-4527-b22e-6d6b3b4cfda2" "3213ff11-ea0b-4438-aa4c-3c40bf6aa3f0"
-			"405aa0c5-efe0-41cc-be54-0bbdff0552f3" "42d147de-d2d2-42e2-a083-31a8b344d6df"
-			"48ea62ad-d8d3-4390-9975-f6ce49be9e28" "4947df64-9a87-42a2-92d0-55c8b2f2d50d"
-			"4fa16553-0ff5-40b8-8d5b-1c02810c7c06" "4fe03f7e-8cb7-4f39-8a35-af3fd623e80c"
-			"529dacb0-e165-409d-94c0-3db447539f0a" "53ce6634-81ac-4e2e-a88b-d9437480c6fb"
-			"56c5599d-85f0-48ca-97d9-c9fa4d3bc524" "5ed56d67-d2bf-42db-bdd3-6b31ba69b375"
-			"6a680b82-fa30-4225-be99-5cee7a12c51a" "6b9684f4-ca1e-48f5-9fab-a75ba38a79c4"
-			"738fbe31-fba6-4d4b-aa94-92902dfdd3e2" "85b4547c-e6ce-4d41-b054-bafc214bdda8"
-			"86c939be-1ee7-4a88-a83f-112e0140c044" "8a08fa91-6fbd-4295-a587-ce036fe95c24"
-			"8c2b1226-0c5d-473e-a00d-362769d9fb92" "8c50dcf7-0007-4ea6-9fef-e2c878367df4"
-			"8c8a849a-deb2-484a-ac75-b5c054de203f" "90a930e4-4570-4fd4-bff1-70c5d1cf6e26"
-			"9700f850-537b-4095-b1a4-7cebf2f5567d" "9b1fd6c6-5027-4e8e-b505-3fe06e5a1262"
-			"9ba2981a-447e-4afc-81f6-cd68fa3f70c3" "a54820d8-5174-4bc4-8722-7ce0db69488e"
-			"ac2de85a-febe-418a-8963-9183d7475921" "ad423f79-0233-4658-ba54-2c5508aa0d12"
-			"b125149b-0b23-4e2c-b34a-c74136a81468" "b2c8bf03-5abf-4e29-ab03-d80285e43f67"
-			"bb65898b-56b2-4d9d-86d0-ca8a3e01e372" "bfdd67b5-18d0-494a-8a75-7293b13cfeba"
-			"bfe7e172-5680-4414-9c0b-a9816fb71753" "c9011c0a-b5a6-4314-90b2-dc7834fecad2"
-			"cbce0230-5ddf-4533-9912-9484d74d63e5" "d037285e-d4bb-409d-8337-7d7836ba3db8"
-			"d6a3033d-dee9-45d5-b5de-e82401b86ae7" "d6f5e541-30ee-4764-bb88-112bc6a3b5f1"
-			"d8a9672a-fb51-459e-ace5-d35cea91ec32" "d9c9d86c-8d8b-4196-9ca3-3a69ebc3591d"
-			"e1bde116-e0d0-40e1-a18d-0b5c979ae17d" "e59b53bc-a98e-46db-b4b4-b0dc8583e7a6"
-			"f2404bb4-c2fb-48f7-b86e-c48d296554e9"
-		)
-	)
-	(group "RV-3032-C7 RTC"
-		(uuid "2417d4a8-4868-4ef7-b62d-249d083aab49")
-		(lib_id "bac Library Blocks v1:RV-3032-C7 RTC")
-		(members "9e8cc0c2-2dd6-4486-a73d-260933f70f12")
-	)
-	(group "RV-3032-C7 RTC"
-		(uuid "66e985eb-ba25-4276-af91-0f9642a4cef3")
-		(lib_id "bac Library Blocks v1:RV-3032-C7 RTC")
-		(members "004cde1d-2aea-4179-a70f-1c8ac41b2a8f" "04a38f5e-bf35-4b0f-a48b-05c8a1cc66b6"
-			"05b6c6ab-c22b-499a-8702-3ed23e64ef03" "077aa354-e9cd-4cfc-97b6-77c2b35a7820"
-			"09d8935b-6a90-4170-9049-585bf9c7be8c" "0d655479-7783-4630-8eca-a280262dd49a"
-			"0f220b74-8990-4c88-bb69-85ce3dfded86" "110c98b8-0957-4b44-9426-b6baf18e2ab3"
-			"13378fb5-82ff-49b0-9817-7dcbc8a58770" "145040d7-133c-41ca-9c25-c704cc58e969"
-			"1e6804f3-dd15-45fa-bf4e-c64a4a55332c" "25b8b3d3-a0fe-41fd-8808-4ac1264466b5"
-			"3036d28c-fa7b-4cf6-916b-429869d6860a" "3086ee60-9423-43e9-9ad1-ae8ad03f6cba"
-			"322a08db-6d04-4666-82d7-4239d5cd9701" "32950df9-58b5-4c0d-b4dd-f60185f98a8c"
-			"32bb78aa-258e-42dc-828c-f9975d99c090" "385cb83c-c790-47f5-be52-5864a7ae6e72"
-			"3ff4ce13-d55f-469d-a0fb-90f802e115aa" "40263808-67bb-4d9c-b141-85682c15a0bd"
-			"4bbd49a7-e5bd-4d2f-9bcd-2ef8de5fe8ea" "624bfa19-59cb-4b53-ae9c-3846c74bce0f"
-			"6644a108-306e-4e37-b855-98f001a6f6e8" "6c8232d9-a41c-4f19-8d17-f7b4819e492b"
-			"6f497d51-c6ce-42e7-85d7-841af2f6691e" "721dd97f-b3f6-4eda-a24e-61b03a5e9e2c"
-			"74dff2b5-0393-444e-bed5-5033e0754b23" "7a10617f-3097-4fd6-8cbe-8b1215689215"
-			"81d90e0c-84a4-457b-a7af-729d3167fe06" "87d67c5e-d2c8-4977-91f8-ea8e0691513c"
-			"9102cd42-18dc-4055-bdf1-9e32288bca7b" "92e97416-f5d2-40a8-baf1-b453b1c79eb4"
-			"a0ab0ae8-0560-4c48-9595-9d777552e194" "a288cb4e-243e-4927-ab4a-10ba59952a7c"
-			"aac44355-e15a-41b5-8bc0-9e5515fee03f" "ab290e6f-78a2-480d-9830-7102a34a0949"
-			"aee19540-4d06-4d51-b4d6-a56927036dec" "b0e0d3a8-4f7e-4653-8aa7-9daf988f37be"
-			"b166ea47-1fef-4784-9cdb-bb874bf9f53b" "b171f5de-f4a2-46a0-b104-b097f1814574"
-			"b1ae3cba-9a92-49b2-836f-af07ff0b2ed1" "bb5f60f2-a070-43db-8e8f-12ab11f4bc18"
-			"bbd346a1-29a8-4154-a4a8-791c915e7e45" "bc580434-8fb8-4e99-a58d-90c57db7ee1d"
-			"bc5bb428-dc74-4f90-be7a-44f40a70e26e" "bd5260a3-b6f5-418e-89d0-69f34a3b7ad2"
-			"c9b92576-642f-4523-bf86-1675e2485f34" "c9d3b78a-b22c-4137-88fb-46e998290325"
-			"cebb85da-94fb-4bae-a75b-04a27bcdef5e" "d27cc57a-0eec-4268-8fd2-3d1e1fe2d12c"
-			"d43e7453-8660-4c9a-859c-e72d20e18ec8" "d6776913-256c-4ec5-a346-26a5fdd6a158"
-			"e004028c-55e3-491b-859c-8b5bab634a08" "e091dd9c-bc31-40e0-af70-cbb027c53242"
-			"e247f237-36f8-4085-aedd-08ad3ffe548b" "f0c5d53c-0603-489d-9a9d-14a9e21919a9"
-			"f39bd7f9-32df-4e8c-96d4-1961a40db3c9" "f4afec6c-6563-4e79-b858-0f96b85356ff"
-			"fff2b460-afc9-49eb-883e-12954b58b186"
 		)
 	)
 )
