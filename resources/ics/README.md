@@ -73,6 +73,7 @@ Where the reference is already qualified (AEC-Q100/Q101/Q200 or space grade) it 
 | `esd-1ch-sod523` | 24 V single-channel ESD (USB VBUS, PV input) | `ESD751DYAR` | `ESD751DYARQ1` (drop-in) | mcu-carrier-single-v1r1, eps-main-v2r3 |
 | `pwr-mux-vqfn12` | Two-input power mux | `TPS2121RUXR` | none found | mcu-carrier-single-v1r1, eps-main-v2r3 |
 | `efuse-vqfn10` | eFuse, 2.7 to 16 V | `TPS259814ARPWR` | `TPS25940AQRVCRQ1` (different-footprint) | mcu-carrier-single-v1r1 |
+| `ideal-diode-vqfn10` | Ideal diode with OVP and reverse-polarity protection (PV panel ORing) | `LM73100RPWR` | `LM74700QDBVRQ1` (different-footprint) | pv-side-panel (in development) |
 | `ldo-500ma-sot23-5` | LDO 3.3 V, 500 mA, active discharge | `TLV75533PDBVR` | `TLV73333PQDBVRQ1` (drop-in-behavior) | mcu-carrier-single-v1r1 |
 | `hss-htssop16` | High-side switch (battery disconnect) | `TPS1HB08AQPWPRQ1` | reference is qualified | eps-main-v2r3 |
 | `ldo-40v-dfn6` | LDO 3.3 V, 40 V input (3V3_AUX bootstrap) | `LDO40LPU33RY` | reference is qualified | eps-main-v2r3 |
@@ -167,6 +168,15 @@ Temperature is the operating range in °C (ambient unless `notes` says TJ). Data
 | alternative | drop-in-behavior | `TPS259814LRPWR` | Texas Instruments | RPW | industrial | -40 to 125 |  |  | Latch-off after a fault instead of auto-retry. |
 | alternative | drop-in-behavior | `TPS259813ARPWR` | Texas Instruments | RPW | industrial | -40 to 125 |  | unverified | No OVLO; DVDT can drive an external reverse-blocking FET. |
 | alternative | footprint-only | `TPS25974ARPWR` | Texas Instruments | RPW | industrial | -40 to 125 |  |  | Pin 4 is PGTH (input) instead of FLT; 7 A, 9.8 mΩ. |
+
+### `ideal-diode-vqfn10` – Ideal diode with OVP and reverse-polarity protection (PV panel ORing)
+
+| Role | Compat | MPN | Mfr. | Pkg | Qual. | Temp | LCSC | Flags | Difference |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| reference | reference | `LM73100RPWR` | Texas Instruments | RPW | industrial | -40 to 125 | C3210761 |  |  |
+| flight | different-footprint | `LM74700QDBVRQ1` | Texas Instruments | DBV | aec-q100 |  |  | unverified | Automotive ideal-diode controller; needs an external N-channel MOSFET. |
+| alternative | drop-in-behavior | `TPS259474ARPWR` | Texas Instruments | RPW | industrial | -40 to 125 |  | unverified | Pins 1 to 8 match; pin 9 is ILM (sets the current limit and monitors current) and pin 10 ITIMER (DNC on the LM73100). Adds adjustable current limit, circuit breaker and auto-retry. |
+| alternative | drop-in-behavior | `TPS259474LRPWR` | Texas Instruments | RPW | industrial | -40 to 125 |  | unverified | As TPS259474A, but latch-off after a fault. |
 
 ### `ldo-500ma-sot23-5` – LDO 3.3 V, 500 mA, active discharge
 
@@ -366,7 +376,7 @@ EPS main v2:
 
 ## 7. Open items
 
-- 11 rows have `verified` = `false`: `MCP2517FDT-H/JHA`, `TMUX1309A-Q1`, `PESD2CANFD24V-TR`, `TPS259813ARPWR`, `TLV77533PDBVR`, `INA232AIDDFR`, `SiT5000AI-2E-33N0-40.000000X`, `SiT8918AE-23-33E-40.000000`, `SiT8918BE-23-33N-40.000000D`, `SiT8924BA-23-33N-40.000000D`, `STM32F415RGT6`.
+- 14 rows have `verified` = `false`: `MCP2517FDT-H/JHA`, `TMUX1309A-Q1`, `PESD2CANFD24V-TR`, `TPS259813ARPWR`, `TPS259474ARPWR`, `TPS259474LRPWR`, `LM74700QDBVRQ1`, `TLV77533PDBVR`, `INA232AIDDFR`, `SiT5000AI-2E-33N0-40.000000X`, `SiT8918AE-23-33E-40.000000`, `SiT8918BE-23-33N-40.000000D`, `SiT8924BA-23-33N-40.000000D`, `STM32F415RGT6`.
 - Reference parts without an LCSC number: `TMUX1309ABQBR`, `TPS1HB08AQPWPRQ1`, `LDO40LPU33RY`, `HUSB238_002DD`, `TPSM5D1806RDBR`, `BQ25306RTER`, `CY15B102Q-SXET`, `STM32F405RGT7`.
 - Overlay the TI DDF0008A land pattern on the DCN pads (TCAN3404-Q1 on a TCAN334 footprint) and WBQB on BQB (SN74LVC157A-Q1).
 - `TPS1HB16AQPWPRQ1` and `TPS1HB35AQPWPRQ1` on a TPS1HB08 layout: their NC pins 9 to 11 sit on VOUT copper. Confirm with TI.
@@ -377,6 +387,7 @@ EPS main v2:
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.3.0 | 2026-10-10 | Slot `ideal-diode-vqfn10` with `LM73100RPWR` for the PV side panels |
 | v0.2.0 | 2026-10-09 | Slot `mux-dual4-wqfn16` with `TMUX1309ABQBR` replaces the STG3856 slot; DigiKey numbers for the MCU carrier reference parts |
 | v0.1.1 | 2026-10-09 | LCSC numbers for eight reference parts from the MCU carrier v1r1 BOM; board findings updated |
-| v0.1.0 | 2026-10-09 | Initial release: 26 slots, 90 rows from the MCU carrier single v1r1 schematic and the EPS main v2r3, buck module v2r2 and charger module v1r3 designs |
+| v0.1.0 | 2026-10-09 | Initial release: 27 slots, 94 rows from the MCU carrier single v1r1 schematic and the EPS main v2r3, buck module v2r2 and charger module v1r3 designs |
