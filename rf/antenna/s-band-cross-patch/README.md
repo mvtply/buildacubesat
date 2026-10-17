@@ -192,7 +192,7 @@ uv run --project <tool> --extra report bac-antenna pack design/sensitivity.toml 
 uv run --project <tool> --extra report bac-antenna pack design/sensitivity-2400.toml --zip
 ```
 
-The packs (`generated/sensitivity*/` and the `*-pack.zip` beside them) are read by the [antenna visualizer](https://github.com/buildacubesat/bac-utils/tree/main/tools/bac-antenna-visualizer) straight from this folder when bac-hardware sits next to bac-utils. They are not tracked either; a release of this antenna carries the two pack zips and an archive of `sim/runs` without the field data, which together let anyone regenerate this folder.
+The packs (`generated/sensitivity*/` and the `*-pack.zip` beside them) are read by the [antenna visualizer](https://github.com/buildacubesat/bac-utils/tree/main/notebooks/bac-antenna-visualizer) straight from this folder when bac-hardware sits next to bac-utils. They are not tracked either; a release of this antenna carries the two pack zips and an archive of `sim/runs` without the field data, which together let anyone regenerate this folder.
 
 Older sweeps (`robustness`, `beamwidth`) were run on the v1 stack with the tool's own configs; their summaries are kept for the record and are not regenerated.
 
