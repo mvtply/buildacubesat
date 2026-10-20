@@ -152,7 +152,7 @@ Upgrade paths fit the existing footprint unless noted. Details, datasheet refere
 - **J201 MicroMod function socket**: Amphenol MDT420E01001, M.2 Key E, with M2.5 solder spacers MP201 and MP202.
 - **J501 USB-C**: JAE DX07S016JA1R1500, USB 2.0 device port of the processor board and 5V input. CC pull-downs R501/R502 5k1 (UFP).
 - **J102 SWD**: Cortex 10-pin, Tag-Connect hybrid footprint. SWDIO, SWCLK, RESET; SWO is not routed.
-- **J701 UART breakout**: 1×4 2.54 mm socket (DNP). TX1, RX1, ~SEL, GND. Jumper pins 3–4 to route UART_1 here, see 6.5.
+- **J701 UART breakout**: 1×4 2.54 mm pin header (DNP, solder one in when needed). TX1, RX1, ~SEL, GND. A 2.54 mm jumper on pins 3–4 routes UART_1 here, see 6.5.
 - **J9101 bacBus GPIO breakout**: 2×8 1.27 mm socket (DNP), A_GPIO_1 to A_GPIO_16. Non-sequential pin order due to routing.
 - **Communication**:
     - CAN A and CAN B (bacBus), either from the processor's CAN controller or from the MCP2518FD, selected by the mux
@@ -256,8 +256,8 @@ Both select lines are pulled high by R701/R702 100k. F1_DFU_~EN is driven by the
 
 **Using J701**: pin 3 only ever needs to be pulled low; left open, R702 keeps the normal routing. To talk to the processor's UART_1 from outside:
 
-1. Bridge J701 pins 3 (~SEL) and 4 (GND) with a jumper.
-2. Connect a 3.3 V USB-UART adapter: adapter RX to pin 1 (processor TX1), adapter TX to pin 2 (processor RX1), GND to pin 4.
+1. Solder a 1×4 2.54 mm pin header into J701 (DNP) and put a 2.54 mm jumper on pins 3 (~SEL) and 4 (GND).
+2. Connect a 3.3 V USB-UART adapter with female jumper wires: adapter RX to pin 1 (processor TX1), adapter TX to pin 2 (processor RX1), GND to pin 4.
 3. Power the carrier from USB or the bacBus. J701 has no supply pin.
 
 While J701 is selected, the function board has no UART. Remove the jumper before flashing a function board over DFU: with both selects low the mux connects nothing.
