@@ -223,9 +223,9 @@ All on I2C_2 (MicroMod I2C1, pull-ups R108/R109 2k2):
 | P4 | RF_EN | out | |
 | P5 | A_PAYLOAD_EN | out | R409 10k pull-down via JP401 2–3; switches the 5V eFuse via JP401 1–2 |
 | P6 | PWR_ALERT | in | active low, INA3221 WARNING and CRITICAL, R429 10k pull-up |
-| P7 | USER_LED | out | D103 via R103 |
+| P7 | USER_LED | out | D103 via R103, R610 100k pull-down |
 
-Bias resistors R603 to R610 (10k) are DNP. All ports float until firmware configures them. The expander's RESET is on MicroMod A1 (pin 38) with R602 10k pull-up.
+Bias resistors R603 to R610 are three-pad resistor jumpers (pull-up or pull-down). Only R610 is fitted, as a 100k pull-down on USER_LED, so the LED stays off and P7 doesn't float while the expander is in reset or unconfigured. R603 to R609 are DNP so the carrier doesn't bias bacBus lines shared with other nodes; P0 to P5 float until something on the bus or firmware drives them. For bench tests without an EPS, enable the expander's internal pull-ups on A_EPS_OK and SAFE_MODE in firmware instead of fitting R603/R604. The expander's RESET is on MicroMod A1 (pin 38) with R602 10k pull-up.
 
 **Shared interrupt line**: the RTC INT, the expander INT and the function board I2C_INT are wire-ORed on MicroMod I2C_INT (pin 16) with R201 10k as the only pull-up (R302 and R601 are DNP). All three sources are open-drain. Firmware must check every source on both I2C buses when the line goes low and keep servicing until it releases.
 
@@ -411,7 +411,8 @@ No fixed devices. Function board devices only.
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
-| R603 to R610 | 10k, DNP | Port bias resistors | fit as needed per port |
+| R610 | 100k, pull-down side | USER_LED (P7) bias | LED off until firmware drives P7 |
+| R603 to R609 | DNP | Port bias resistors | P0 to P5 are bacBus lines, leave unbiased; P6 has R429 |
 | R602 | 10k | RESET pull-up | |
 | R201 | 10k | Shared interrupt pull-up (pin 16) | R302 (RTC) and R601 (expander) are DNP |
 
