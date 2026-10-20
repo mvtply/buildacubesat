@@ -473,7 +473,7 @@ No fixed devices. Function board devices only.
 
 - **D101** (white): +3V3 present after the eFuse. Off: 3V3 rail off, eFuse tripped or JP102 open.
 - **D102** (white): +5V present after the eFuse. Off: 5V rail off, eFuse tripped or JP103 open.
-- **D103** (white): user LED on expander P7. Off: firmware has not set P7, expander in reset or JP104 open.
+- **D103** (green): user LED on expander P7, for firmware status (BAC LED semantics: green = nominal). Off: firmware has not set P7, expander in reset or JP104 open.
 
 ### 10.3. Buttons
 
