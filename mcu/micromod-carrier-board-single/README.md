@@ -138,7 +138,7 @@ flowchart TB
 | U301 | Micro Crystal RV-3032-C7 | RTC with backup switchover and trickle charger | Automotive | – |
 | BT301 | Keystone 2998 with Seiko MS621T | RTC backup cell holder and cell | Industrial | – |
 | U302 | Infineon CY15B102Q-SXET | 2 Mbit SPI FRAM, DNP by default | Automotive | CYEL15B102Q-SXM (NewSpace, radiation tested) |
-| U303 | ST LIS2MDL | Three-axis magnetometer, DNP by default | Consumer | IIS2MDCTR (industrial, 10-year longevity) |
+| U303 | ST LIS2MDL | Three-axis magnetometer | Consumer | IIS2MDCTR (industrial, 10-year longevity) |
 | U601 | TI TCAL9538RSVR | I/O expander for the bacBus control lines | Industrial | – |
 | U701 | TI TMUX1309ABQBR | UART multiplexer, dual 4:1 (function board DFU and breakout) | Industrial | TMUX1309A-Q1 (automotive) |
 | D501, D502, D901, D1001 | TI ESD751, ESD752 | USB and CAN ESD protection | Industrial | ESD751DYARQ1, ESD2CAN24DBZRQ1 (automotive) |
@@ -151,7 +151,7 @@ Upgrade paths fit the existing footprint unless noted. Details, datasheet refere
 - **J101 MicroMod processor socket**: Amphenol MDT420E01001, M.2 Key E, with M2.5 solder spacer MP101.
 - **J201 MicroMod function socket**: Amphenol MDT420E01001, M.2 Key E, with M2.5 solder spacers MP201 and MP202.
 - **J501 USB-C**: JAE DX07S016JA1R1500, USB 2.0 device port of the processor board and 5V input. CC pull-downs R501/R502 5k1 (UFP).
-- **J102 SWD**: Cortex 10-pin, Tag-Connect hybrid footprint. SWDIO, SWCLK, RESET; SWO is not routed.
+- **J102 SWD**: Cortex 10-pin, Samtec FTSH-105-01-F-D-RA-K (right-angle, through-hole) on a hybrid footprint that also takes a Tag-Connect cable. SWDIO, SWCLK, RESET; SWO is not routed.
 - **J701 UART breakout**: 1×4 2.54 mm pin header (DNP, solder one in when needed). TX1, RX1, ~SEL, GND. A 2.54 mm jumper on pins 3–4 routes UART_1 here, see 6.5.
 - **J9101 bacBus GPIO breakout**: 2×8 1.27 mm socket (DNP), A_GPIO_1 to A_GPIO_16. Non-sequential pin order due to routing.
 - **Communication**:
@@ -210,7 +210,7 @@ Set the mux before enabling the transceivers and only switch while both controll
 All on I2C_2 (MicroMod I2C1, pull-ups R108/R109 2k2):
 
 - **U301 Micro Crystal RV-3032-C7 RTC**: backup from BT301 (Seiko MS621T, charged through the RTC's trickle charger, R301 1k series). EVI input on SYNC_PULSE (1 Hz from the bacBus, R110 1k series) for timestamping or synchronisation. CLKOUT is not routed. JP101 can feed the backup cell to the processor's RTC_3V pin (72), see 10.4.
-- **U303 ST LIS2MDL** magnetometer, I2C mode (CS tied high), DRDY not connected. U303 is DNP by default since not every node needs it; its passives are fitted, so placing the IC is all it takes.
+- **U303 ST LIS2MDL** magnetometer, I2C mode (CS tied high), DRDY not connected.
 - **U405 TI INA3221** power monitor, see 6.1.
 - **U601 TI TCAL9538** I/O expander driving the bacBus control lines:
 
@@ -223,9 +223,9 @@ All on I2C_2 (MicroMod I2C1, pull-ups R108/R109 2k2):
 | P4 | RF_EN | out | |
 | P5 | A_PAYLOAD_EN | out | R409 10k pull-down via JP401 2–3; switches the 5V eFuse via JP401 1–2 |
 | P6 | PWR_ALERT | in | active low, INA3221 WARNING and CRITICAL, R429 10k pull-up |
-| P7 | USER_LED | out | D103 via R103, R610 100k pull-down |
+| P7 | USER_LED | out | D103 via R103, R610 10k pull-down |
 
-Bias resistors R603 to R610 are three-pad resistor jumpers (pull-up or pull-down). Only R610 is fitted, as a 100k pull-down on USER_LED, so the LED stays off and P7 doesn't float while the expander is in reset or unconfigured. R603 to R609 are DNP so the carrier doesn't bias bacBus lines shared with other nodes; P0 to P5 float until something on the bus or firmware drives them. For bench tests without an EPS, enable the expander's internal pull-ups on A_EPS_OK and SAFE_MODE in firmware instead of fitting R603/R604. The expander's RESET is on MicroMod A1 (pin 38) with R602 10k pull-up.
+Bias resistors R603 to R610 are three-pad resistor jumpers (pull-up or pull-down). Only R610 is fitted, as a 10k pull-down on USER_LED (pads 1–2), so the LED stays off and P7 doesn't float while the expander is in reset or unconfigured. R603 to R609 are DNP so the carrier doesn't bias bacBus lines shared with other nodes; P0 to P5 float until something on the bus or firmware drives them. For bench tests without an EPS, enable the expander's internal pull-ups on A_EPS_OK and SAFE_MODE in firmware instead of fitting R603/R604. The expander's RESET is on MicroMod A1 (pin 38) with R602 10k pull-up.
 
 **Shared interrupt line**: the RTC INT, the expander INT and the function board I2C_INT are wire-ORed on MicroMod I2C_INT (pin 16) with R201 10k as the only pull-up (R302 and R601 are DNP). All three sources are open-drain. Firmware must check every source on both I2C buses when the line goes low and keep servicing until it releases.
 
@@ -300,11 +300,11 @@ Dir is seen from the processor board.
 | 35, 37 | USBHOST_D+/D- | USB_HOST | IO | function board | |
 | 38 | A1 | I2C_2_~RESET | O | TCAL9538 RESET | R602 10k pull-up |
 | 40, 42, 44, 46, 48 | G0 to G4 | GPIO0 to GPIO4 | IO | function board F3 to F7 | |
-| 41, 43 | CAN-RX, CAN-TX | MCU_CAN_1 | IO | CAN multiplexer | R802 10k pull-up on TX |
+| 41, 43 | CAN-RX, CAN-TX | MCU_CAN_1 | IO | CAN multiplexer | |
 | 47 | PWM1 | SYNC_PULSE | I | 1 Hz from the bacBus, shared with RTC EVI | R110 1k series |
 | 49 | BATT_VIN/3 | A_CAN_2_STB | O | TCAN334 B standby | GPIO output, no divider on this board |
 | 50 | G12 (AUD_BCLK) | SPI_1_~CS1 | O | MCP2518FD CS | R805 10k |
-| 51, 53 | I2C_SDA1, I2C_SCL1 | I2C_2 | IO | RTC, LIS2MDL (DNP), INA3221, TCAL9538 | R108/R109 2k2 |
+| 51, 53 | I2C_SDA1, I2C_SCL1 | I2C_2 | IO | RTC, LIS2MDL, INA3221, TCAL9538 | R108/R109 2k2 |
 | 52 | G13 (AUD_LRCLK) | SPI_1_~INT1 | I | MCP2518FD INT | R804 10k |
 | 54 | G14 (AUD_IN) | – | – | TP114 | |
 | 55 | SPI_CS | SPI_1_~CS2 | O | function board F1/CS | R202 10k |
@@ -362,7 +362,7 @@ No fixed devices. Function board devices only.
 
 | Device | Designator | Function | Binary | Hex | Dec |
 |---|---|---|---|---|---|
-| LIS2MDL | U303 | Magnetometer, DNP by default | 0011110 | 0x1E | 30 |
+| LIS2MDL | U303 | Magnetometer | 0011110 | 0x1E | 30 |
 | INA3221 | U405 | Power monitor, A0 = GND | 1000000 | 0x40 | 64 |
 | RV-3032-C7 | U301 | RTC | 1010001 | 0x51 | 81 |
 | TCAL9538 | U601 | I/O expander, A0 = A1 = GND | 1110000 | 0x70 | 112 |
@@ -402,16 +402,16 @@ No fixed devices. Function board devices only.
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
-| R803 | 10k to GND | CAN_MUX default | resistor jumper; move to the +3V3 pad for the swapped mapping without firmware |
+| R803 | 10k, pads 1–2 (GND) | CAN_MUX default | resistor jumper; move to pads 1–3 (+3V3) for the swapped mapping without firmware |
 | JP901, JP1001 | open | Split termination CAN A, CAN B | close A–C and B–C on end nodes |
-| R801, R802 | 10k | TX pull-ups (MCP2518FD, processor) | recessive while the controllers are idle |
+| R801, R802 | – | TX pull-ups (MCP2518FD, processor), in the schematic only, no footprint on the PCB | not needed: the TCAN334G's internal TXD pull-up keeps the bus recessive while a controller is idle or unconfigured |
 | R804, R805 | 10k | MCP2518FD INT and CS pull-ups | |
 
 ### 9.5. I/O Expander (U601, TCAL9538)
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
-| R610 | 100k, pull-down side | USER_LED (P7) bias | LED off until firmware drives P7 |
+| R610 | 10k, pads 1–2 (GND) | USER_LED (P7) bias | LED off until firmware drives P7 |
 | R603 to R609 | DNP | Port bias resistors | P0 to P5 are bacBus lines, leave unbiased; P6 has R429 |
 | R602 | 10k | RESET pull-up | |
 | R201 | 10k | Shared interrupt pull-up (pin 16) | R302 (RTC) and R601 (expander) are DNP |
