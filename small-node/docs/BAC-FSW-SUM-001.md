@@ -1,8 +1,8 @@
 # BAC-FSW-SUM-001 — EPS Build, Flash and Bring-up Guide
 
 **Document ID:** BAC-FSW-SUM-001
-**Version:** 0.2.0 (Draft)
-**Date:** 2026-08-30
+**Version:** 0.2.1 (Draft)
+**Date:** 2026-10-21
 **Status:** Draft — bring-up in progress on EPS Main Board v2r3.1
 **License:** CC BY-SA 4.0
 
@@ -33,8 +33,8 @@ still open.
 - An SWD probe. Any will do; an ST-Link V3MINIE was used in testing
 - USB-C cable
 - For CAN bring-up: a USB-CAN adapter (CANable 2.0 tested, see section 8 for
-  the firmware-type distinction), jumper wires, 120 ohm termination, and a
-  bacBus-compatible breakout or interconnect
+  the firmware-type distinction), jumper wires, 120 ohm termination for the
+  adapter end, and a bacBus-compatible breakout or interconnect
 
 **Software.** Ubuntu 24.04 tested.
 
@@ -108,10 +108,11 @@ Keep this virtualenv active for the build steps below.
 
 - Connect USB-C. On v2r3.1 sample boards USB power alone is sufficient, the USB
   power path fix is already applied.
-- Remove **JP101 (RBF)** and **JP102 (DSW)**. With either jumper fitted the
-  board will not boot. This is intentional, they are the flight-safety
-  inhibits, and it is the first thing anyone hits on a fresh board. D801 lights
-  dimly once the MCU is powered.
+- Remove **JP101 (RBF)**. With it fitted the board will not boot. This is
+  intentional, it is a flight-safety inhibit, and it is the first thing anyone
+  hits on a fresh board. **JP102 (DSW)** only needs to come out when powering
+  from a battery pack; on USB power it can stay. D801 lights dimly once the
+  MCU is powered.
 - **Watchdog.** On v2r3.1 sample boards the external watchdog U802 is
   desoldered, because it interferes with flashing: it can assert `nRST` during
   an erase while nothing is kicking `WDI`. Production v2r4 boards will carry a
@@ -148,6 +149,10 @@ west build -b eps_stm32f405 small-node/app -- \
   would expect from an EPS node. If a board seems dead after flashing, check
   this first. `OVERLAY_CONFIG` is the older spelling, deprecated since Zephyr
   3.4; it still works but `EXTRA_CONF_FILE` is the supported name.
+- Any Kconfig symbol can be overridden from the command line with
+  `-DCONFIG_<NAME>=y`, which is useful for a one-off without editing an
+  overlay. Zephyr caches it in the build directory as `CLI_CONFIG_<NAME>`, so
+  it stays in effect until the next pristine build (`-p always`).
 - If you switch board target or overlay between builds, add `-p always` to
   clear the build cache. Stale-cache errors do not resemble their actual cause.
 
@@ -318,14 +323,17 @@ Connect the adapter to the broken-out CAN_1 pins: CANH, CANL, **and a ground
 reference to the system**. Do not skip the ground.
 
 **Check the termination rather than assuming it.** The bacBus standard puts
-termination at the physical ends of the stack, via the JP901 (CAN-1) and
-JP1001 (CAN-2) solder jumpers on the EPS board. With everything powered down,
-a correctly terminated bus measures about 60 ohm across CANH and CANL, and
-120 ohm means only one end is terminated.
-
-Sample boards have shipped with both terminations fitted, measuring 60 ohm,
-so the jumper table in the EPS board README section 11.9 does not describe
-what arrived.
+termination at the physical ends of the stack. The EPS carries a split
+termination for each bus (two series resistors with a capacitor to ground at
+the midpoint, 120 ohm electrically), connected through solder jumpers that ship
+open, so the EPS does not terminate the bus until you close them. On v2r3.x,
+JP901 (CAN_1) and JP1001 (CAN_2) are two-pad jumpers: bridge them to terminate.
+On v2r4 they are three-pad jumpers, one resistor on each side and the
+capacitor's ground connection in the middle; all three pads have to be bridged.
+For a bench with one adapter, close the CAN_1 jumper and terminate the adapter
+end. With everything powered down, a correctly terminated bus then measures
+about 60 ohm across CANH and CANL; 120 ohm means only one end is terminated,
+and an open reading means neither.
 
 ### Bringing up the host interface
 
@@ -344,6 +352,9 @@ If it appears as a serial device instead (slcan firmware; check
 sudo slcand -o -c -s6 /dev/serial/by-id/<your-adapter-device> can0
 sudo ip link set up can0
 ```
+
+`-s6` selects 500 kbit/s; the `ip link set can0 type can bitrate` line from
+the gs_usb case does not apply to slcan.
 
 Run these as **two separate commands**. A swallowed line break leaves the
 interface down with no error.
@@ -627,5 +638,6 @@ by someone actually trying this end to end.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 0.2.1 | 2026-10-21 | Manuel | Corrected section 4 (JP102 only matters on battery power), section 8 (the split termination is fitted but its solder jumpers ship open on v2r3.x and v2r4; the slcan bitrate is set by `-s6`) and the prerequisite wording; noted the command-line Kconfig override and its caching in section 5. |
 | 0.2.0 | 2026-08-30 | Gui (community) | Added the protocol-agreement and traffic tables to section 8: what is symmetric by construction (same libcsp module, CFP2, shared message structs) and what has to be set consistently by hand (bit rate, frame format, address, RX acceptance), the receive asymmetry between the two transports, and the note that the sample point is not pinned on either side. |
 | 0.1.0 | 2026-08-29 | Gui (community), from the maintainer's bench draft | Initial release. Build, flash and bring-up for the EPS Main Board v2r3.1; USB shell and CSP-over-UART bench interfaces; CAN over bacBus v4r2 with the corrected pin order and the termination jumper defaults; native F Prime ground segment. Supersedes the bring-up notes in issue #96. |
