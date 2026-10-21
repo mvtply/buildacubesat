@@ -40,6 +40,7 @@ lands.
 ```
 small-node/tests/
   common/eps_emul.overlay   the EPS board's node labels, on native_sim
+  csp/                      CSP send path, over the native_sim CAN loopback
   power/                    power service and ADS1115 conversion
 ```
 

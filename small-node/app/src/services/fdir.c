@@ -10,6 +10,7 @@
 
 #include <bac/csp_ports.h>
 #include <bac/node_ids.h>
+#include "csp_setup.h"
 
 LOG_MODULE_REGISTER(fdir, CONFIG_LOG_DEFAULT_LEVEL);
 
@@ -70,7 +71,7 @@ void bac_fdir_send(enum bac_fdir_severity severity, uint8_t subsystem, uint16_t 
 	/* csp_send takes ownership of the packet on entry; on send failure
 	 * libcsp frees the buffer internally (see csp.h). No manual free,
 	 * and `alert` must not be dereferenced after this point. */
-	csp_send(conn, pkt);
+	roci_csp_send(conn, pkt);
 	csp_close(conn);
 
 	LOG_DBG("FDIR sent: sev=%u sub=%u err=%u ctx=0x%08x ts=%u s", (unsigned)severity, subsystem,

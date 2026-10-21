@@ -314,7 +314,7 @@ static void hk_server_task(void *p1, void *p2, void *p3)
 		if (resp != NULL) {
 			bac_hk_fill((struct bac_mcu_hk_pkt *)resp->data, hk_next_resp_seq());
 			resp->length = sizeof(struct bac_mcu_hk_pkt);
-			csp_send(conn, resp);
+			roci_csp_send(conn, resp);
 			LOG_DBG("HK response sent (%zu bytes)", sizeof(struct bac_mcu_hk_pkt));
 		} else {
 			LOG_WRN("HK server: buffer alloc failed");
@@ -356,7 +356,7 @@ static void hk_publish_once(void)
 	bac_hk_fill((struct bac_mcu_hk_pkt *)pkt->data, hk_next_seq());
 	pkt->length = sizeof(struct bac_mcu_hk_pkt);
 
-	csp_send(conn, pkt);
+	roci_csp_send(conn, pkt);
 	csp_close(conn);
 
 	LOG_DBG("HK publish: sent %zu bytes", sizeof(struct bac_mcu_hk_pkt));
@@ -419,7 +419,7 @@ int bac_hk_request(uint8_t peer_addr, struct bac_mcu_hk_pkt *out, uint32_t timeo
 	}
 	req->data[0] = 0x01; /* HK request marker */
 	req->length = 1;
-	csp_send(conn, req);
+	roci_csp_send(conn, req);
 
 	/* Wait for response */
 	resp = csp_read(conn, timeout_ms);

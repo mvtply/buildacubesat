@@ -8,6 +8,7 @@
 
 #include <csp/csp.h>
 
+#include "csp_setup.h"
 #include "fdir.h"
 
 /* The EPS operating-mode getter lives in eps_node.c, which is linked only for
@@ -78,7 +79,7 @@ static void hb_tx_task(void *p1, void *p2, void *p3)
 
 		pkt->length = sizeof(struct bac_heartbeat_msg);
 
-		csp_send(conn, pkt);
+		roci_csp_send(conn, pkt);
 		csp_close(conn);
 
 		k_sleep(K_MSEC(CONFIG_BAC_HEARTBEAT_INTERVAL_MS));

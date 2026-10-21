@@ -510,7 +510,7 @@ This matrix clarifies which node is responsible for each key function. Where bou
 | Time authority (reference clock) | SBC | SBC maintains and distributes spacecraft time |
 | GNSS time acquisition | MCU-1 (primary), MCU-2 (backup) | MCU acquires GNSS PVT and sends to SBC via CAN |
 | RTC holdover | MCU-1, MCU-2 | DS3231 RTC is on MCU carrier boards, not on SBC |
-| Time distribution (broadcast) | SBC | SBC broadcasts time sync frames to all nodes |
+| Time distribution | SBC | SBC sends a time frame to each node |
 | Telemetry encoding for RF | SBC | SBC aggregates HK and encodes CBOR for downlink |
 | RF transmission (LoRa) | MCU-1 | MCU-1 operates SX1276 transceiver on SBC command |
 | RF transmission (LTE) | MCU-2 | MCU-2 operates Notecard on SBC command |
@@ -518,8 +518,8 @@ This matrix clarifies which node is responsible for each key function. Where bou
 | System mode management | SBC | SBC decides mode transitions based on state and commands |
 | Autonomous power protection | EPS [PLANNED] | EPS forces SAFE/LOW_POWER on critical power conditions |
 | Node power cycling (FDIR L2) | EPS [PLANNED] on SBC request | SBC decides which node to cycle; EPS executes |
-| Heartbeat (boot phase) | EPS [PLANNED] | EPS broadcasts bootstrap heartbeat until SBC is ready |
-| Heartbeat (nominal phase) | SBC | SBC takes over heartbeat after assuming controller role |
+| Heartbeat (boot phase) | EPS [PLANNED] | EPS sends a bootstrap heartbeat until the OBC is ready |
+| Heartbeat (nominal phase) | OBC [PLANNED] | OBC adds its heartbeat to the nodes; nodes keep sending theirs to the OBC |
 | Sensor data acquisition | Each node locally | Each node reads its own I2C/SPI sensors |
 | Housekeeping assembly | Each node locally | Each node formats its own HK report |
 | Housekeeping collection | SBC | SBC polls or receives HK from all nodes via CAN |
@@ -670,23 +670,29 @@ The following requirements derive from the mission architecture and inform the p
 
 | Category | Direction | Frequency | CAN Priority | Description |
 |----------|-----------|-----------|--------------|-------------|
-| **Heartbeat** | EPS -> All (boot), SBC -> All (nominal) | 2 Hz (500 ms) | Highest | Bus health and redundancy management |
-| **SYNC** | SBC -> All (broadcast) | 0.2-1 Hz | High | Trigger synchronized measurements |
-| **Time** | SBC -> All (broadcast) | 1 Hz | High | SCET / UTC time distribution |
+| **Heartbeat** | Node -> OBC (implemented, unicast); OBC -> nodes [PLANNED] | 2 Hz (500 ms) | Highest | Node liveness; OBC loss detection for bus failover |
+| **SYNC** | SBC -> Node | 0.2-1 Hz | High | Trigger synchronized measurements |
+| **Time** | SBC -> Node | 1 Hz | High | SCET / UTC time distribution |
 | **Telecommand** | SBC -> Node | On demand | Medium | Command execution requests |
 | **Telemetry** | Node -> SBC | Periodic or on request | Medium | Housekeeping parameter reports |
-| **Alert** | Node -> SBC (or broadcast) | On event | High | Fault notification, power warning |
+| **Alert** | Node -> SBC | On event | High | Fault notification, power warning |
 | **Acknowledgment** | Node -> SBC | Per telecommand | Medium | Command acceptance / execution status |
 | **Data Transfer** | Node <-> SBC | On demand | Low | Large data blocks (fragmented) |
+
+The heartbeat carries two purposes under one name. Node to OBC is unicast and implemented, with one consumer: the OBC tracks node liveness. OBC to nodes is what lets a node detect a lost OBC and fail over the bus. That direction is one-to-many, since with unicast MCU-1 cannot hear MCU-2 and no node sees the bus beyond its own link, so it waits for broadcast reception on the Zephyr nodes (issue #125).
+
+SYNC is per-node unicast: across N nodes the k-th trigger leaves the OBC after the k - 1 before it, each one CAN frame (at most about 0.32 ms of bus time at 500 kbit/s, for a full extended frame with worst-case bit stuffing) plus the command dispatch between them, so SYNC aligns housekeeping to within one dispatch cycle per node rather than to a common instant, which is what the SYNC_PULSE line (bacBus pin 10) is for.
 
 **CSP Application Port Allocation:**
 
 CSP application traffic uses fixed destination ports (defined in `shared/include/bac/csp_ports.h`). Ports 0 to 7 are reserved by libcsp and the project, 8 to 18 are BAC application services, and 19 to 31 are reserved for future use.
 
+Broadcast is defined by CFP2 at address `0x3FFF` and is reserved rather than in use. Zephyr nodes install an exact-match destination filter and do not receive it; the large node accepts it. A send to `0x3FFF` from a Zephyr node would reach the SBC but not the other MCU nodes, so the firmware refuses it. Tracked in issue #125.
+
 | Port | Name | Direction | Purpose |
 |------|------|-----------|---------|
-| 8 | HEARTBEAT | EPS/SBC -> all | Node-alive broadcast |
-| 9 | SYNC | SBC -> all | Synchronized-measurement trigger (EPS publishes a fresh HK snapshot) |
+| 8 | HEARTBEAT | EPS -> OBC | Node-alive, unicast |
+| 9 | SYNC | SBC -> node | Synchronized-measurement trigger (EPS publishes a fresh HK snapshot) |
 | 10 | TIME | SBC -> node | Time distribution (sets the node RTC) |
 | 11 | HK | request / reply | Housekeeping (64-byte `bac_mcu_hk_pkt`) |
 | 12 | CMD | ground -> SBC -> node | Telecommand, with an acked response |
@@ -1023,7 +1029,7 @@ sequenceDiagram
     Note over SBC: Transition system to SAFE mode
 ```
 
-> **Heartbeat Handover:** During boot, the EPS transmits a bootstrap heartbeat so that MCU nodes can confirm bus activity before the SBC is online. Once the SBC completes initialization and assumes the controller role, it takes over heartbeat transmission and the EPS stops its bootstrap heartbeat. During nominal operation, only the SBC broadcasts heartbeat frames.
+> **Heartbeat Handover:** During boot, the EPS transmits a bootstrap heartbeat [PLANNED] so that MCU nodes can confirm bus activity before the OBC is online; reaching the MCU nodes needs broadcast reception on the Zephyr nodes (issue #125). Once the OBC completes initialization, it adds its own heartbeat to the nodes [PLANNED] and the EPS stops its bootstrap heartbeat. The nodes keep sending their heartbeat to the OBC throughout.
 
 ### 7.2 Bus Initialization
 
@@ -1061,7 +1067,7 @@ After successful initialization, the system enters SAFE mode by default. In SAFE
 
 ### 8.2 Time Distribution
 
-The SBC maintains the spacecraft reference clock and distributes time to all nodes via CAN bus broadcast.
+The SBC maintains the spacecraft reference clock and sends a time frame to each node over the CAN bus.
 
 > **Note:** The SBC (Raspberry Pi CM5) does not have a battery-backed RTC. Its system clock resets on every power cycle. The SBC depends on GNSS time acquisition via CAN to establish an absolute time reference after boot.
 
@@ -1099,7 +1105,7 @@ This message fits in a single CAN 2.0 frame (8 bytes). MCU-1 transmits this at 1
 1. MCU-1 acquires GNSS time and reports it to SBC via CAN (1 Hz when fix is valid)
 2. If MCU-1 has no fix, MCU-2 provides Notecard GNSS time as backup
 3. SBC validates GNSS time against its own clock and DS3231 RTC (via CAN)
-4. SBC broadcasts time synchronization frame at 1 Hz to all nodes
+4. SBC sends a time synchronization frame to each node at 1 Hz
 5. All nodes update their local clocks upon reception
 6. Between synchronization frames, nodes use local timers for sub-second accuracy
 
@@ -1122,7 +1128,7 @@ Tasks are organized by priority. Lower numeric priority indicates higher executi
 |----------|------|--------|-------------|
 | -1 (cooperative) | CAN RX handler | Interrupt-driven | Receive and buffer CAN frames |
 | 0 | Heartbeat monitor | 500 ms | Monitor SBC heartbeat, trigger bus failover |
-| 1 | Time synchronization | On time frame | Update local clock from SBC broadcast |
+| 1 | Time synchronization | On time frame | Update local clock from the SBC time frame |
 | 2 | SYNC handler | On SYNC frame | Trigger synchronized sensor measurements |
 | 3 | Sensor acquisition | 100 ms (10 Hz) | Read IMU, GNSS, current sensors |
 | 4 | Application task | Variable | Node-specific logic (radio TX, ADCS, etc.) |
@@ -1137,8 +1143,8 @@ SBC tasks run as separate processes managed by systemd.
 | Process | Description |
 |---------|-------------|
 | can-protocol-daemon | CAN bus protocol manager (SpaceCAN controller or CSP router) |
-| heartbeat-broadcaster | Periodic heartbeat frame transmission |
-| time-distributor | Time synchronization broadcast (1 Hz) |
+| heartbeat-sender | Periodic OBC heartbeat to the nodes [PLANNED] |
+| time-distributor | Time synchronization (1 Hz) |
 | cdh-manager | Command and data handling, TC validation and dispatch |
 | hk-collector | Housekeeping aggregation from all nodes |
 | mission-scheduler | Time-tagged command sequence execution |

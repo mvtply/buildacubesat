@@ -28,8 +28,8 @@
 /* CSP_UPTIME    6   Uptime                                                 */
 
 /* --- BAC application services (8-18) — per TN-001 Appendix B --- */
-#define BAC_PORT_HEARTBEAT   8  /**< Heartbeat / node-alive broadcast      */
-#define BAC_PORT_SYNC        9  /**< SYNC — measurement trigger broadcast  */
+#define BAC_PORT_HEARTBEAT   8  /**< Heartbeat / node-alive, unicast       */
+#define BAC_PORT_SYNC        9  /**< SYNC — measurement trigger, per node  */
 #define BAC_PORT_TIME       10  /**< Time distribution (SBC → MCU nodes)   */
 #define BAC_PORT_HK         11  /**< Housekeeping telemetry request/reply  */
 #define BAC_PORT_CMD        12  /**< Telecommand (ground → SBC → MCU)     */

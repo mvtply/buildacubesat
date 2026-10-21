@@ -67,4 +67,8 @@
 #define BAC_NODE_EPS    1   /**< EPS MCU on the EPS Main Board                */
 #define BAC_NODE_GND    40  /**< Ground station (via radio link)              */
 
+/* CFP2 all-subnets broadcast. Reserved: Zephyr nodes install an exact-match
+ * destination filter, so they do not receive it today (see issue #125). */
+#define BAC_ADDR_BROADCAST 0x3FFF
+
 #endif /* BAC_NODE_IDS_H */

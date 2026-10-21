@@ -15,6 +15,7 @@
 #endif
 
 #include <bac/csp_ports.h>
+#include <bac/node_ids.h>
 
 LOG_MODULE_REGISTER(csp_setup, CONFIG_LOG_DEFAULT_LEVEL);
 
@@ -207,4 +208,16 @@ void bac_csp_get_stats(uint32_t *tx, uint32_t *rx, uint32_t *err)
 	*tx = iface->tx;
 	*rx = iface->rx;
 	*err = iface->tx_error + iface->rx_error;
+}
+
+void roci_csp_send(csp_conn_t *conn, csp_packet_t *packet)
+{
+	/* Peer as client or server: a reply to a packet from 0x3FFF is refused on purpose. */
+	if (csp_conn_src(conn) == BAC_ADDR_BROADCAST) {
+		LOG_ERR("send to 0x%04X refused: Zephyr nodes filter it and would not receive it",
+			BAC_ADDR_BROADCAST);
+		csp_buffer_free(packet);
+		return;
+	}
+	csp_send(conn, packet);
 }

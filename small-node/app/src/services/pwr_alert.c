@@ -17,6 +17,7 @@
 #include "sensors/ads1115.h"
 #include "sensors/ina219.h"
 #include "sensors/tmp1075.h"
+#include "csp_setup.h"
 
 LOG_MODULE_REGISTER(pwr_alert, CONFIG_LOG_DEFAULT_LEVEL);
 
@@ -67,7 +68,7 @@ static void send_alert(enum bac_pwr_alert_type type, enum bac_pwr_rail rail, uin
 	a->timestamp_s = k_uptime_get_32() / 1000U;
 	pkt->length = sizeof(struct bac_pwr_alert);
 
-	csp_send(conn, pkt);
+	roci_csp_send(conn, pkt);
 	csp_close(conn);
 	LOG_WRN("PWR alert type=%d rail=%d meas=%u thr=%u", (int)type, (int)rail, measured,
 		threshold);

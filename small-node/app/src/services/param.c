@@ -12,6 +12,7 @@
 
 #include <bac/csp_ports.h>
 #include <bac/msg_defs.h>
+#include "csp_setup.h"
 
 LOG_MODULE_REGISTER(param, CONFIG_LOG_DEFAULT_LEVEL);
 
@@ -120,7 +121,7 @@ static void param_task(void *p1, void *p2, void *p3)
 		if (rp != NULL) {
 			memcpy(rp->data, &resp, sizeof(resp));
 			rp->length = sizeof(resp);
-			csp_send(conn, rp);
+			roci_csp_send(conn, rp);
 		}
 		csp_close(conn);
 	}

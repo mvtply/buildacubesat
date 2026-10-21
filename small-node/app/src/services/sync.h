@@ -4,7 +4,7 @@
 #define BAC_SERVICES_SYNC_H
 
 /**
- * Start the SYNC listener on BAC_PORT_SYNC. When the SBC broadcasts a sync
+ * Start the SYNC listener on BAC_PORT_SYNC. When the SBC sends a sync
  * (measurement trigger), the EPS publishes a fresh HK snapshot so its
  * telemetry is time-aligned with the other nodes. Called from bring-up.
  */

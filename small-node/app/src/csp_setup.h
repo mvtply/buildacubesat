@@ -6,6 +6,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#include <csp/csp.h>
+
 /**
  * Initialize libcsp with the CAN interface and start the router task. On
  * boards with a `can-redundant` alias the redundant bus is also opened in
@@ -36,5 +38,8 @@ bool bac_csp_redundant_ready(void);
  * is up.
  */
 void bac_csp_get_stats(uint32_t *tx, uint32_t *rx, uint32_t *err);
+
+/** Send on a connection, refusing the CFP2 broadcast address; consumes the packet either way. */
+void roci_csp_send(csp_conn_t *conn, csp_packet_t *packet);
 
 #endif /* BAC_CSP_SETUP_H */

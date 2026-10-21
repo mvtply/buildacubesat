@@ -26,7 +26,7 @@
 typedef void (*bac_heartbeat_loss_cb_t)(uint8_t peer_addr, uint32_t missed);
 
 /**
- * Start the heartbeat TX thread (broadcasts at configured interval).
+ * Start the heartbeat TX thread (unicast to the peer at the configured interval).
  */
 void bac_heartbeat_tx_start(void);
 

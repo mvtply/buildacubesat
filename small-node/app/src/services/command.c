@@ -14,6 +14,7 @@
 #include <bac/csp_ports.h>
 #include <bac/msg_defs.h>
 #include <bac/node_ids.h>
+#include "csp_setup.h"
 
 #include "eps_node.h"
 #include "power.h"
@@ -148,7 +149,7 @@ static void cmd_server_task(void *p1, void *p2, void *p3)
 		if (rp != NULL) {
 			memcpy(rp->data, &resp, sizeof(resp));
 			rp->length = sizeof(resp);
-			csp_send(conn, rp);
+			roci_csp_send(conn, rp);
 		}
 		csp_close(conn);
 
