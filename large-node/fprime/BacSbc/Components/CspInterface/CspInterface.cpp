@@ -15,6 +15,7 @@ extern "C" {
 #include <csp/csp.h>
 #include <csp/drivers/can_socketcan.h>
 #include <csp/interfaces/csp_if_can.h>
+#include <csp/csp_iflist.h>
 
 #include <bac/msg_defs.h>
 }
@@ -164,39 +165,56 @@ void CspInterface ::routerTaskEntry(void* ptr) {
 // Handler implementations for typed input ports
 // ----------------------------------------------------------------------
 
+#ifdef BAC_HAS_LIBCSP
+//! Packets every interface reports as transmitted.
+static uint32_t cspTxTotal() {
+    uint32_t total = 0;
+    for (const csp_iface_t* iface = csp_iflist_get(); iface != nullptr; iface = iface->next) {
+        total += iface->tx;
+    }
+    return total;
+}
+#endif
+
 Roci::CspStatus CspInterface ::cspSend_handler(FwIndexType portNum, U8 node, U8 cspPort, Fw::Buffer& payload) {
 #ifdef BAC_HAS_LIBCSP
     if (!m_cspInitialized) {
         return CspStatus::CSP_ERROR;
     }
 
+    const uint32_t txBefore = cspTxTotal();
+
     csp_conn_t* conn = csp_connect(CSP_PRIO_NORM, node, cspPort, CSP_TIMEOUT_MS, CSP_O_NONE);
     if (conn == nullptr) {
-        this->log_WARNING_HI_TRANSPORT_ERROR(Fw::String("CSP connect failed"));
+        this->log_WARNING_HI_SEND_FAILED(node, cspPort, Fw::String("connect failed"));
         return CspStatus::CSP_ERROR;
     }
 
     if (payload.getSize() > sizeof(csp_packet_t::data)) {
         csp_close(conn);
-        this->log_WARNING_HI_TRANSPORT_ERROR(Fw::String("CSP payload exceeds packet capacity"));
+        this->log_WARNING_HI_SEND_FAILED(node, cspPort, Fw::String("payload exceeds packet capacity"));
         return CspStatus::CSP_ERROR;
     }
 
     csp_packet_t* packet = csp_buffer_get(payload.getSize());
     if (packet == nullptr) {
         csp_close(conn);
-        this->log_WARNING_HI_TRANSPORT_ERROR(Fw::String("CSP buffer alloc failed"));
+        this->log_WARNING_HI_SEND_FAILED(node, cspPort, Fw::String("buffer alloc failed"));
         return CspStatus::CSP_ERROR;
     }
 
     std::memcpy(packet->data, payload.getData(), payload.getSize());
     packet->length = static_cast<uint16_t>(payload.getSize());
 
-    // csp_send() is void in libcsp v2 and takes ownership of the packet
-    // (frees it internally), so there is no return value to check.
+    // csp_send() is void in v2 and takes ownership; a tx increment is the only evidence it reached an interface.
     csp_send(conn, packet);
-
     csp_close(conn);
+
+    if (cspTxTotal() == txBefore) {
+        this->log_WARNING_HI_SEND_FAILED(node, cspPort, Fw::String("no interface transmitted it"));
+        return CspStatus::CSP_NOT_SENT;
+    }
+    this->log_WARNING_HI_SEND_FAILED_ThrottleClear();
     return CspStatus::CSP_OK;
 #else
     (void)node;
@@ -222,20 +240,20 @@ Roci::CspStatus CspInterface ::cspTransact_handler(FwIndexType portNum,
 
     csp_conn_t* conn = csp_connect(CSP_PRIO_NORM, node, cspPort, CSP_TIMEOUT_MS, CSP_O_NONE);
     if (conn == nullptr) {
-        this->log_WARNING_HI_TRANSPORT_ERROR(Fw::String("CSP connect failed"));
+        this->log_WARNING_HI_SEND_FAILED(node, cspPort, Fw::String("connect failed"));
         return CspStatus::CSP_ERROR;
     }
 
     if (txPayload.getSize() > sizeof(csp_packet_t::data)) {
         csp_close(conn);
-        this->log_WARNING_HI_TRANSPORT_ERROR(Fw::String("CSP payload exceeds packet capacity"));
+        this->log_WARNING_HI_SEND_FAILED(node, cspPort, Fw::String("payload exceeds packet capacity"));
         return CspStatus::CSP_ERROR;
     }
 
     csp_packet_t* packet = csp_buffer_get(txPayload.getSize());
     if (packet == nullptr) {
         csp_close(conn);
-        this->log_WARNING_HI_TRANSPORT_ERROR(Fw::String("CSP buffer alloc failed"));
+        this->log_WARNING_HI_SEND_FAILED(node, cspPort, Fw::String("buffer alloc failed"));
         return CspStatus::CSP_ERROR;
     }
 
@@ -252,7 +270,7 @@ Roci::CspStatus CspInterface ::cspTransact_handler(FwIndexType portNum,
     }
 
     if (reply->length > rxCapacity) {
-        this->log_WARNING_HI_TRANSPORT_ERROR(Fw::String("CSP reply larger than the caller buffer"));
+        this->log_WARNING_HI_SEND_FAILED(node, cspPort, Fw::String("reply larger than the caller buffer"));
         csp_buffer_free(reply);
         csp_close(conn);
         return CspStatus::CSP_ERROR;
@@ -262,6 +280,7 @@ Roci::CspStatus CspInterface ::cspTransact_handler(FwIndexType portNum,
     rxPayload.setSize(reply->length);
     csp_buffer_free(reply);
     csp_close(conn);
+    this->log_WARNING_HI_SEND_FAILED_ThrottleClear();
     return CspStatus::CSP_OK;
 #else
     (void)node;

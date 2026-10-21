@@ -481,6 +481,16 @@ void CspBridgeTester ::test_send_mcu_sync() {
     this->dispatchOne();
     ASSERT_EVENTS_MCU_SYNC_SENT_SIZE(0);
     ASSERT_CMD_RESPONSE(0, CspBridge::OPCODE_SEND_MCU_SYNC, 31, Fw::CmdResponse::EXECUTION_ERROR);
+    this->clearHistory();
+
+    this->oneWayResult = Roci::CspStatus::CSP_NOT_SENT;
+    this->sendCmd_SEND_MCU_SYNC(0, 32, McuNode(McuNode::EPS));
+    this->dispatchOne();
+    ASSERT_EVENTS_PACKET_TX_SIZE(0);
+    ASSERT_EVENTS_MCU_SYNC_SENT_SIZE(0);
+    ASSERT_CMD_RESPONSE(0, CspBridge::OPCODE_SEND_MCU_SYNC, 32, Fw::CmdResponse::EXECUTION_ERROR);
+    this->invoke_to_schedIn(0, 0);
+    ASSERT_TLM_errCount(0, 2);
 }
 
 void CspBridgeTester ::test_read_mcu_param() {

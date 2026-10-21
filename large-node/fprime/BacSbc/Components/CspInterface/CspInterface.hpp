@@ -16,6 +16,8 @@ extern "C" {
 namespace Roci {
 
 class CspInterface final : public CspInterfaceComponentBase {
+    friend class CspInterfaceTester;
+
   public:
     //! CSP connect/read timeout in milliseconds.
     static constexpr U32 CSP_TIMEOUT_MS = 1000;

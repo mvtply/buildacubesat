@@ -4,6 +4,7 @@ module Roci {
     enum CspStatus: U8 {
         CSP_OK = 0 @< Operation completed
         CSP_ERROR = 1 @< Connect/alloc/timeout failure (see driver events)
+        CSP_NOT_SENT = 2 @< No interface transmitted the packet; the router discarded it
     }
 
     @ One-way CSP send (fire and forget).
@@ -63,12 +64,22 @@ module Roci {
             severity warning high \
             format "CspInterface: built without libcsp, transport is a stub"
 
-        @ CSP transport error (interface open, connect, alloc, worker start).
+        @ CSP transport setup error (interface open, worker start).
         event TRANSPORT_ERROR(
             msg: string size 80
         ) \
             severity warning high \
             format "CspInterface: error - {}"
+
+        @ A send or transaction toward one node and port failed; re-armed by the next success.
+        event SEND_FAILED(
+            node: U8 @< Destination CSP node address
+            cspPort: U8 @< Destination CSP port
+            reason: string size 64 @< What failed
+        ) \
+            severity warning high \
+            format "CspInterface: send to node {} port {} failed: {}" \
+            throttle 10
 
         ###############################################################################
         # Standard AC Ports: Required for Events                                      #

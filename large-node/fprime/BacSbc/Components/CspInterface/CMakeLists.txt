@@ -107,3 +107,16 @@ if(BAC_CSP_TRANSPORT_ENABLED)
     # PUBLIC include dirs (incl. the generated csp/autoconfig.h) propagate to
     # these sources, so can_socketcan.c finds the libcsp headers.
 endif()
+
+### Unit Tests ###
+# The code under test exists only with libcsp: generate the UT build with -DBAC_ENABLE_NATIVE_LIBCSP=ON.
+if(BAC_CSP_TRANSPORT_ENABLED)
+    register_fprime_ut(
+        AUTOCODER_INPUTS
+            "${CMAKE_CURRENT_LIST_DIR}/CspInterface.fpp"
+        SOURCES
+            "${CMAKE_CURRENT_LIST_DIR}/test/ut/CspInterfaceTestMain.cpp"
+            "${CMAKE_CURRENT_LIST_DIR}/test/ut/CspInterfaceTester.cpp"
+        UT_AUTO_HELPERS
+    )
+endif()
