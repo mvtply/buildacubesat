@@ -75,7 +75,7 @@ The node classes are kept in one repository because:
 MCU firmware running Zephyr RTOS on STM32F405. Communicates over CAN 2.0B
 using libcsp (CubeSat Space Protocol). Built with West + CMake. Includes the
 custom **EPS Main Board** target (`boards/bac/eps_stm32f405`) and its EPS node
-application (CSP address 4): power-rail control with PGOOD-gated power-up,
+application (CSP address 1): power-rail control with PGOOD-gated power-up,
 BQ25306 charger control, NOMINAL/SAFE mode with autonomous FDIR recovery,
 telecommands and parameter read, RTC time distribution, housekeeping,
 external watchdog kick, and a bench interface (Zephyr shell plus CSP-over-UART)

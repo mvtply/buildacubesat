@@ -270,7 +270,7 @@ All CSP protocol definitions are in `shared/include/bac/`:
 
 | Header | Contents |
 |--------|----------|
-| `node_ids.h` | CSP node addresses (SBC=1, MCU1=2, MCU2=3, EPS=4, GND=16) |
+| `node_ids.h` | CSP node addresses (EPS=1, MCU1=2, MCU2=3, SBC=24, GND=40) |
 | `csp_ports.h` | CSP port assignments per TN-001 (HB=8, SYNC=9, TIME=10, HK=11, CMD=12, PARAM=13, FUNC=14, VERIFY=15, PWR_ALERT=16, FDIR=17, FILE=18) |
 | `msg_defs.h` | Packed message structs (heartbeat 11B, basic HK 24B, full MCU HK 64B, FDIR 12B, time 10B, power alert 10B, telecommand 20B), enums |
 | `i2c_addrs.h` | I2C device addresses (INA260 main 0x40, aux 0x41, BNO086 0x4A) and register addresses |

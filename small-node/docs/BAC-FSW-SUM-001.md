@@ -217,10 +217,10 @@ A healthy boot looks like this:
 
 ```
 *** Booting Zephyr OS build v3.7.1 ***
-<inf> main: Node address: 4
+<inf> main: Node address: 1
 <inf> watchdog: WDI kick thread started, period=1000 ms
-<inf> csp_setup: Initializing CSP - node address 4
-<inf> eps_node: EPS node starting, CSP address 4, peer 1
+<inf> csp_setup: Initializing CSP - node address 1
+<inf> eps_node: EPS node starting, CSP address 1, peer 24
 <inf> eps_node: Rail monitor started - interval 200 ms
 <inf> eps_node: EPS node init complete
 ```
@@ -285,7 +285,6 @@ noisy module in place instead of rebuilding.
 |---|---|
 | `ADS1X1X[0x48]: error writing/reading register 0x1 (-5)` | I2C transaction failure, most likely the part itself. The manual ADS1115 rework on v2r3.1 sample boards has proven inconsistent and some boards do not respond at all. Run `i2c scan i2c@40005400`: you should see both `0x48` and `0x49`. If `0x48` is absent, treat the battery reading on that board as unavailable. |
 | AIN1 to AIN3 unused | The load-switch sense (LSW_VSNS) is wired to AIN1 but the firmware does not read it yet. |
-| EPS is CSP address 4 | A renumbering is proposed that would make the EPS address 1, as the power and safety authority. Check `shared/include/bac/node_ids.h` for the current values. |
 
 ---
 
@@ -565,13 +564,12 @@ housekeeping to appear as telemetry.
 
 | Address | Node |
 |---|---|
-| 1 | SBC (CM5, F Prime) |
+| 1 | EPS |
 | 2 | MCU-1 |
 | 3 | MCU-2 |
-| 4 | EPS |
-| 16 | Ground station |
+| 24 | SBC (CM5, F Prime) |
+| 40 | Ground station |
 
-A renumbering that would swap the EPS and the SBC is proposed but not merged.
 The header is the authority.
 
 **CSP application ports:**

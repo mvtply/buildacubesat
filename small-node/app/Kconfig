@@ -81,7 +81,9 @@ config BAC_PEER_ADDRESS
 	default 3
 	range 1 30
 	help
-	  CSP address of the peer node for point-to-point tests.
+	  CSP address of the peer node: the OBC on a flight node, which receives
+	  the heartbeat, HK, FDIR and power alerts, or the other board in the
+	  point-to-point tests.
 
 config BAC_NODE_ROLE_SERVER
 	bool "Run as server (listener) role"
@@ -242,8 +244,8 @@ config BAC_HK_PUBLISH_INTERVAL_MS
 	default 1000
 	range 0 60000
 	help
-	  Interval between unsolicited HK packets published to the SBC
-	  (BAC_NODE_SBC) on CSP port 11 (BAC_PORT_HK) by the HK publisher
+	  Interval between unsolicited HK packets published to the OBC
+	  (CONFIG_BAC_PEER_ADDRESS) on CSP port 11 (BAC_PORT_HK) by the HK publisher
 	  thread (`bac_hk_publish_start`). A value of 0 disables the
 	  publisher entirely; the HK responder is independent and still
 	  answers inbound HK requests when the publisher is off.

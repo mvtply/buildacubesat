@@ -463,7 +463,8 @@ static void rail_monitor_task(void *p1, void *p2, void *p3)
 
 void bac_eps_node_run(void)
 {
-	LOG_INF("EPS node starting, CSP address %d, peer %d", BAC_NODE_EPS, BAC_NODE_SBC);
+	LOG_INF("EPS node starting, CSP address %d, peer %d", CONFIG_BAC_NODE_ADDRESS,
+		CONFIG_BAC_PEER_ADDRESS);
 
 	atomic_set(&led_state, (atomic_val_t)BAC_EPS_LED_INIT);
 	atomic_set(&node_mode, (atomic_val_t)BAC_STATE_NOMINAL);

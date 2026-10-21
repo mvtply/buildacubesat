@@ -49,7 +49,7 @@ module BacSbc {
     enum McuNode: U8 {
         MCU1 = 2
         MCU2 = 3
-        EPS = 4
+        EPS = 1
     } default EPS
 
     @ FDIR alert severity (enum bac_fdir_severity)
@@ -174,7 +174,7 @@ module BacSbc {
         @ Decoded housekeeping from MCU-2 (CSP node 3).
         telemetry mcu2Hk: NodeHk
 
-        @ Decoded housekeeping from the EPS node (CSP node 4).
+        @ Decoded housekeeping from the EPS node (CSP node 1).
         telemetry epsHk: NodeHk
 
         @ FDIR alerts received from MCU nodes since the last reset.

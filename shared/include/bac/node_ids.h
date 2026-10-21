@@ -32,17 +32,39 @@
  * identifier is 6 bits (CFP2_SENDER_MASK). Delivery does not depend on it,
  * since that uses the destination and the header extension, but the receiver
  * keys its fragment reassembly on the identifier, so two nodes whose
- * addresses differ only above bit 5 would alias there. Keep node addresses
- * inside 1 to 62.
+ * addresses differ only above bit 5 would alias there. That is what stops the
+ * scheme at 63: keep node addresses inside 1 to 62.
+ *
+ * Address bands. Each class is one netmask-expressible route, so a routing
+ * rule stays one line per class. The 48-62 spare block routes as 48-63, and
+ * policy keeps 63 reserved.
+ *
+ *   0-7     System        0 reserved by libcsp, 1 power and safety authority,
+ *                         2-7 spare authorities
+ *   8-15    Small nodes   unallocated
+ *   16-23   Medium nodes  unallocated
+ *   24-31   Large nodes   24 SBC
+ *   32-39   Spare         user-defined
+ *   40-47   Ground        40-43 ground segment, 44-47 bench and test rigs
+ *   48-62   Spare         future use
+ *   63      System        reserved
+ *   16383   Broadcast     0x3FFF, defined by CFP2
+ *
+ * MCU-1 and MCU-2 sit at 2 and 3 provisionally, until they move into the
+ * small node band (see #159 and #160).
+ *
+ * The SBC publishes liveness as an 8-bit mask with bit n meaning node n, so a
+ * tracked node above 7 has no bit there until the mask is widened, see #159.
+ * CspBridge.cpp turns that into a build failure.
  */
 
 #ifndef BAC_NODE_IDS_H
 #define BAC_NODE_IDS_H
 
-#define BAC_NODE_SBC    1   /**< CM5 Single Board Computer (F Prime)           */
+#define BAC_NODE_SBC    24  /**< CM5 Single Board Computer (F Prime)           */
 #define BAC_NODE_MCU1   2   /**< STM32F405 MCU-1 carrier board                */
 #define BAC_NODE_MCU2   3   /**< STM32F405 MCU-2 carrier board                */
-#define BAC_NODE_EPS    4   /**< EPS MCU on the EPS Main Board v2r3           */
-#define BAC_NODE_GND    16  /**< Ground station (via radio link)              */
+#define BAC_NODE_EPS    1   /**< EPS MCU on the EPS Main Board                */
+#define BAC_NODE_GND    40  /**< Ground station (via radio link)              */
 
 #endif /* BAC_NODE_IDS_H */

@@ -52,7 +52,7 @@ covered by BAC-FSW-SDD-001 and is not revisited here.
 | Command dispatch from ground | `ComCcsds.fprimeRouter` to `CdhCore.cmdDisp` | Working |
 | File downlink | `FileHandling.fileDownlink`, commands `SendFile`, `SendPartial`, `Cancel` | Working |
 | Ground data system | `fprime-gds` container on the lab server, GUI on 5000, link on 50000 | Working |
-| Ground node address | `BAC_NODE_GND 16` in `shared/include/bac/node_ids.h` | Reserved, unused |
+| Ground node address | `BAC_NODE_GND 40` in `shared/include/bac/node_ids.h` | Reserved, unused |
 | RF enable signal | bacBus v4r2 pin 14, `RF_EN`, 45 minutes after boot | Defined in hardware, not routed to the CM5 on carrier v1r1 |
 
 ### 2.2 What does not exist
@@ -192,7 +192,7 @@ Those are the parts the radio decision buys or builds.
   on the SBC carrier is a CAN node, addressed by CSP.
 - `RF_EN` (bacBus pin 14) already exists as a system signal, enabled 45 minutes
   after boot, which is the standard deployment inhibit for a launch provider.
-- CSP address 16 is already reserved for the ground station, which implies a
+- CSP address 40 is already reserved for the ground station, which implies a
   design where ground traffic is CSP addressed end to end. Section 7 argues
   against relying on that.
 - The CM5 carrier v1r1 has one CAN controller and no spare high speed

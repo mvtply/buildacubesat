@@ -45,10 +45,10 @@ BUILD_ASSERT((CONFIG_BAC_PWR_OT_MC / 100) <= UINT16_MAX,
 static void send_alert(enum bac_pwr_alert_type type, enum bac_pwr_rail rail, uint16_t measured,
 		       uint16_t threshold)
 {
-	csp_conn_t *conn =
-		csp_connect(CSP_PRIO_HIGH, BAC_NODE_SBC, BAC_PORT_PWR_ALERT, 0, CSP_O_NONE);
+	csp_conn_t *conn = csp_connect(CSP_PRIO_HIGH, CONFIG_BAC_PEER_ADDRESS, BAC_PORT_PWR_ALERT,
+				       0, CSP_O_NONE);
 	if (conn == NULL) {
-		LOG_WRN("pwr alert: connect to SBC failed");
+		LOG_WRN("pwr alert: connect to node %d failed", CONFIG_BAC_PEER_ADDRESS);
 		return;
 	}
 

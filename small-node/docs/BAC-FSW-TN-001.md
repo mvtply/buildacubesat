@@ -778,7 +778,7 @@ Regardless of the protocol selection, the implementation follows the sequence pr
 
 ## Appendix A — SpaceCAN CAN ID Allocation
 
-For the BAC 4-node configuration (SBC=0, EPS=1, MCU-1=2, MCU-2=3):
+For the BAC 4-node configuration (SBC=24, EPS=1, MCU-1=2, MCU-2=3):
 
 | CAN ID (hex) | Object | Direction | Data |
 |--------------|--------|-----------|------|
@@ -821,10 +821,11 @@ For the BAC 4-node configuration (SBC=0, EPS=1, MCU-1=2, MCU-2=3):
 
 | CSP Address | Node |
 |-------------|------|
-| 1 | SBC (CM5) |
-| 2 | EPS |
-| 3 | MCU-1 |
-| 4 | MCU-2 |
+| 1 | EPS |
+| 2 | MCU-1 |
+| 3 | MCU-2 |
+| 24 | SBC (CM5) |
+| 40 | Ground station |
 
 ---
 

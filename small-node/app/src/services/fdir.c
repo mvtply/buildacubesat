@@ -37,10 +37,10 @@ void bac_fdir_send(enum bac_fdir_severity severity, uint8_t subsystem, uint16_t 
 	 * notifications outrun routine HK and heartbeat traffic on the
 	 * bus regardless of severity; per-severity priority can be
 	 * introduced later when subsystem / error-code enums land. */
-	conn = csp_connect(CSP_PRIO_HIGH, BAC_NODE_SBC, BAC_PORT_FDIR, 0, CSP_O_NONE);
+	conn = csp_connect(CSP_PRIO_HIGH, CONFIG_BAC_PEER_ADDRESS, BAC_PORT_FDIR, 0, CSP_O_NONE);
 	if (conn == NULL) {
-		LOG_WRN("FDIR drop: connect to SBC (node %d) failed (sev=%u sub=%u err=%u)",
-			BAC_NODE_SBC, (unsigned)severity, subsystem, error_code);
+		LOG_WRN("FDIR drop: connect to node %d failed (sev=%u sub=%u err=%u)",
+			CONFIG_BAC_PEER_ADDRESS, (unsigned)severity, subsystem, error_code);
 		return;
 	}
 

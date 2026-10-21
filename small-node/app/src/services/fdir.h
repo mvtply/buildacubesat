@@ -8,10 +8,10 @@
 #include <bac/msg_defs.h>
 
 /**
- * Send an FDIR anomaly alert to the SBC.
+ * Send an FDIR anomaly alert to the OBC.
  *
  * Wraps `bac_fdir_alert` (12 bytes, defined in `shared/include/bac/msg_defs.h`)
- * and delivers it to the SBC node (`BAC_NODE_SBC`) on `BAC_PORT_FDIR`.
+ * and delivers it to the OBC (`CONFIG_BAC_PEER_ADDRESS`) on `BAC_PORT_FDIR`.
  * The `timestamp_s` field is filled in here from `k_uptime_get_32()`;
  * callers only provide the four payload fields.
  *

@@ -324,17 +324,19 @@ The habSat-25.1 test flight (July 2025) used a MicroPython/Python architecture w
 
 ### 3.1 Node Identification
 
-Each node on the CAN bus is assigned a unique CSP address. Address 0 is reserved by libcsp for internal routing and cannot be used. The SBC receives the lowest assignable address (1) due to its role as command authority. These addresses are defined in `shared/include/bac/node_ids.h`.
+Each node on the CAN bus is assigned a unique CSP address. Address 0 is reserved by libcsp for internal routing and cannot be used. The EPS receives the lowest assignable address (1) because it is the one node present in every configuration of the stack, which makes it the fixed point the rest of the scheme is relative to. These addresses are defined in `shared/include/bac/node_ids.h`.
 
 | CSP Address | Node | Rationale |
 |-------------|------|-----------|
-| 1 | SBC (CM5) | Command authority — highest priority |
+| 1 | EPS | Power and safety authority; present in every configuration (firmware implemented on EPS Main Board v2r3; bench validation in progress) |
 | 2 | MCU-1 | Primary MCU subsystem |
 | 3 | MCU-2 | Secondary MCU subsystem |
-| 4 | EPS | Power management (firmware implemented on EPS Main Board v2r3; bench validation in progress) |
-| 16 | GND | Ground station (via radio link) |
+| 24 | SBC (CM5) | Large node band |
+| 40 | GND | Ground station (via radio link) |
 
-> **Note:** The Hybrid protocol decision (CSP transport + SpaceCAN services, per BAC-FSW-TN-001 v0.2.1) uses CSP addressing. CSP address 0 is reserved and cannot be assigned to nodes. Address 4 is the active EPS controller: the EPS Main Board v2r3 (STM32F405RGT7) runs the EPS node firmware at CSP address 4 and is on the bench. The "no CAN hardware yet" caveat applies to the SBC dev board (a stock CM4 IO board with no MCP251863), not to the EPS, so the SBC-to-EPS CAN path only exercises on the real BAC carrier.
+For the Dev Kit the SBC holds the OBC role. The OBC is a role, not a node: small nodes bind to it only through `CONFIG_BAC_PEER_ADDRESS`, so moving the role changes their configuration, not their code.
+
+> **Note:** The Hybrid protocol decision (CSP transport + SpaceCAN services, per BAC-FSW-TN-001 v0.2.1) uses CSP addressing. CSP address 0 is reserved and cannot be assigned to nodes. Address 1 is the EPS: the EPS Main Board v2r3 (STM32F405RGT7) runs the EPS node firmware at CSP address 1 and is on the bench. The "no CAN hardware yet" caveat applies to the SBC dev board (a stock CM4 IO board with no MCP251863), not to the EPS, so the SBC-to-EPS CAN path only exercises on the real BAC carrier.
 
 ### 3.2 SBC — Single Board Computer (CM5) [Dev Kit v1]
 
@@ -354,7 +356,7 @@ Each node on the CAN bus is assigned a unique CSP address. Address 0 is reserved
 | FDIR Coordination | Monitor node health via housekeeping, initiate recovery actions |
 | Data Storage | Store housekeeping logs, payload data, command history |
 
-**Flight Software Framework:** The SBC runs NASA F Prime (deployment `BacSbc`). A custom `CspBridge` active component bridges CAN/CSP to F Prime: a child task blocks on `csp_accept()` for inbound packets, a router task pumps `csp_route_work()`, and outbound F Prime commands are forwarded to CSP destinations via libcsp. It opens SocketCAN at 500 kbps (MCP251863) as CSP node 1, routes inbound packets by destination port (heartbeat, HK, FDIR, power alert), and decodes the 64-byte MCU housekeeping packet into one `NodeHk` telemetry channel per source node (mcu1Hk, mcu2Hk, epsHk); a `NODE_LOST` FDIR event is defined for lost heartbeat contact but is not yet emitted. Alongside it run the standard F Prime command and data handling, CCSDS comms, file uplink/downlink, and data-products services across three rate groups. The `HkCollector` (carrier sensors) and `CamCapture` (imaging) application components are covered in their own sections.
+**Flight Software Framework:** The SBC runs NASA F Prime (deployment `BacSbc`). A custom `CspBridge` active component bridges CAN/CSP to F Prime: a child task blocks on `csp_accept()` for inbound packets, a router task pumps `csp_route_work()`, and outbound F Prime commands are forwarded to CSP destinations via libcsp. It opens SocketCAN at 500 kbps (MCP251863) as CSP node 24, routes inbound packets by destination port (heartbeat, HK, FDIR, power alert), and decodes the 64-byte MCU housekeeping packet into one `NodeHk` telemetry channel per source node (mcu1Hk, mcu2Hk, epsHk); a `NODE_LOST` FDIR event is defined for lost heartbeat contact but is not yet emitted. Alongside it run the standard F Prime command and data handling, CCSDS comms, file uplink/downlink, and data-products services across three rate groups. The `HkCollector` (carrier sensors) and `CamCapture` (imaging) application components are covered in their own sections.
 
 **Hardware Interfaces (CM5 Carrier Board v1r1):**
 
@@ -1496,4 +1498,4 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | R11 | Dual-CAN failover is one-way and one-shot: no fail-back to the primary, and the redundant bus is not monitored after switching | A second fault on the redundant bus is undetected; no return to primary when it recovers | Add redundant-bus monitoring and a fail-back policy (pending T6 on-bus validation) |
 | R12 | `bac_pwr_alert`, `bac_fdir_alert`, and `bac_time_msg` have no compile-time size assertion, unlike the HK, command, and parameter structs | A field change could silently shift the wire layout for these messages | Add `static_assert` size guards to all wire structs |
 | R13 | Two power-rail vocabularies coexist: `enum bac_pwr_rail` (3V3_MAIN / 3V3_AUX / VBAT / 5V_MAIN) used by commands, and the `BAC_PWR_ST_*` (VREG1 / VREG2 / AUX / CHG) bits used in housekeeping | Ground and reviewers must map between two naming schemes for the same rails | Reconcile the two into one rail model, or document the mapping explicitly |
-| R14 | The EPS CSP node (4) has no CAN hardware on the v1r1 SBC dev board, and the SH-2 IMU path depends on the real carrier | CAN and IMU paths only validate on the real BAC carrier, not the stock dev board | Validate CAN and IMU on the assembled carrier; track EPS bench bring-up in #96 |
+| R14 | The EPS CSP node (1) has no CAN hardware on the v1r1 SBC dev board, and the SH-2 IMU path depends on the real carrier | CAN and IMU paths only validate on the real BAC carrier, not the stock dev board | Validate CAN and IMU on the assembled carrier; track EPS bench bring-up in #96 |

@@ -50,7 +50,7 @@ void bac_hk_server_start(void);
  * Start the periodic HK publisher.
  *
  * Spawns a low-priority thread that periodically fills a
- * `bac_mcu_hk_pkt` via `bac_hk_fill()` and sends it to `BAC_NODE_SBC`
+ * `bac_mcu_hk_pkt` via `bac_hk_fill()` and sends it to `CONFIG_BAC_PEER_ADDRESS`
  * on `BAC_PORT_HK` using `CSP_PRIO_NORM`. Heartbeat (`CSP_PRIO_HIGH`)
  * and FDIR alerts therefore keep priority on the bus.
  *

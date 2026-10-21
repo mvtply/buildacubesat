@@ -35,10 +35,12 @@ import argparse
 import re
 import sys
 from collections import Counter
+from pathlib import Path
 
-# Mirrors shared/include/bac/node_ids.h
-NODE_SBC = 1
-NODE_EPS = 4
+NODE_IDS_H = Path(__file__).resolve().parents[2] / "shared/include/bac/node_ids.h"
+_NODES = dict(re.findall(r"^#define\s+(BAC_NODE_\w+)\s+(\d+)", NODE_IDS_H.read_text("utf-8"), re.M))
+NODE_SBC = int(_NODES["BAC_NODE_SBC"])
+NODE_EPS = int(_NODES["BAC_NODE_EPS"])
 
 # Mirrors shared/include/bac/csp_ports.h
 PORT_HEARTBEAT = 8

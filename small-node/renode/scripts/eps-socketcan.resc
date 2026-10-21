@@ -53,7 +53,7 @@ $uart_port ?= 3460
 
 emulation CreateCANHub "canHub"
 
-# --- EPS node (CSP address 4) ---
+# --- EPS node (CSP address 1) ---
 
 mach create "eps"
 machine LoadPlatformDescription $platform
@@ -89,7 +89,7 @@ emulation SetGlobalQuantum "0.000005"
 
 echo "=== BAC CubeSat — EPS bridged to SocketCAN ==="
 echo ""
-echo "  eps:  CSP address 4 — $bin"
+echo "  eps:  CSP address 1 — $bin"
 echo "  CAN:  canHub -> host $vcan"
 echo "  uart4: TCP $uart_port"
 echo ""

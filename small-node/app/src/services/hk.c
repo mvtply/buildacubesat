@@ -339,9 +339,10 @@ void bac_hk_server_start(void)
  */
 static void hk_publish_once(void)
 {
-	csp_conn_t *conn = csp_connect(CSP_PRIO_NORM, BAC_NODE_SBC, BAC_PORT_HK, 0, CSP_O_NONE);
+	csp_conn_t *conn =
+		csp_connect(CSP_PRIO_NORM, CONFIG_BAC_PEER_ADDRESS, BAC_PORT_HK, 0, CSP_O_NONE);
 	if (conn == NULL) {
-		LOG_WRN("HK publish: connect to node %d failed", BAC_NODE_SBC);
+		LOG_WRN("HK publish: connect to node %d failed", CONFIG_BAC_PEER_ADDRESS);
 		return;
 	}
 
@@ -373,7 +374,7 @@ static void hk_publish_task(void *p1, void *p2, void *p3)
 	ARG_UNUSED(p3);
 
 	LOG_INF("HK publish started — interval %d ms, dst %d, port %d",
-		CONFIG_BAC_HK_PUBLISH_INTERVAL_MS, BAC_NODE_SBC, BAC_PORT_HK);
+		CONFIG_BAC_HK_PUBLISH_INTERVAL_MS, CONFIG_BAC_PEER_ADDRESS, BAC_PORT_HK);
 
 	while (1) {
 		hk_publish_once();

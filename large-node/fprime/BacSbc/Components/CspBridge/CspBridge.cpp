@@ -90,6 +90,8 @@ static_assert(BAC_PORT_FILE <= BAC_PORT_MAX, "file port out of bind range");
 
 //! CSP node addresses monitored for heartbeat loss.
 static constexpr U8 TRACKED_NODES[] = {BAC_NODE_MCU1, BAC_NODE_MCU2, BAC_NODE_EPS};
+static_assert((BAC_NODE_MCU1 < 8) && (BAC_NODE_MCU2 < 8) && (BAC_NODE_EPS < 8),
+              "aliveNodes is 8 bits with bit n = node n");
 
 //! Wrap a raw CSP node address in the FPP enum for event reporting. Only used
 //! for MCU-node addresses (TRACKED_NODES / command targets), which the enum

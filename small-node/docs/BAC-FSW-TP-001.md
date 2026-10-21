@@ -141,7 +141,7 @@ Node overlay configs:
 | `node_a.conf` | 2 | 3 | Server (listener) |
 | `node_b.conf` | 3 | 2 | Client (sender) |
 
-> **Note:** Addresses 2 and 3 are for PoC validation only. The operational 4-node system uses the allocation defined in BAC-FSW-TN-001 Appendix B: 1 = SBC, 2 = EPS, 3 = MCU-1, 4 = MCU-2.
+> **Note:** Addresses 2 and 3 are for PoC validation only. The operational allocation is defined in `shared/include/bac/node_ids.h`: 1 = EPS, 2 = MCU-1, 3 = MCU-2, 24 = SBC.
 
 ---
 
@@ -186,7 +186,7 @@ The PoC application (`app/`) uses a Kconfig choice to select exactly one test mo
 |-----------|-------|
 | Node addresses | 2 (Node A), 3 (Node B) |
 
-> **Note:** Addresses 2 and 3 are for PoC validation only. The operational 4-node system uses the allocation defined in BAC-FSW-TN-001 Appendix B: 1 = SBC, 2 = EPS, 3 = MCU-1, 4 = MCU-2.
+> **Note:** Addresses 2 and 3 are for PoC validation only. The operational allocation is defined in `shared/include/bac/node_ids.h`: 1 = EPS, 2 = MCU-1, 3 = MCU-2, 24 = SBC.
 
 | CAN interface | `csp_can_open_and_add_interface()` (Zephyr driver) |
 | Router | Dedicated thread (priority 5, 1024-byte stack) |
