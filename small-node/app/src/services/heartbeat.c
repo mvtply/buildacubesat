@@ -8,12 +8,13 @@
 
 #include <csp/csp.h>
 
+#include "fdir.h"
+
 /* The EPS operating-mode getter lives in eps_node.c, which is linked only for
  * the EPS node build; other builds (the PoC/test configs) have no mode and
  * report NOMINAL. Same gating pattern as hk.c. */
 #ifdef CONFIG_BAC_NODE_EPS
 #include "eps_node.h"
-#include "fdir.h"
 #endif
 
 LOG_MODULE_REGISTER(heartbeat, CONFIG_LOG_DEFAULT_LEVEL);
