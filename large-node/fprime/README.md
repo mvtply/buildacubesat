@@ -50,8 +50,8 @@ fprime-util check
 
 > Gotcha: the UT binaries build with gcc-12 sanitizers, and that ASan crashes
 > at startup in an infinite `AddressSanitizer:DEADLYSIGNAL` loop on hosts with
-> high-entropy ASLR (Linux kernel >= 6.5 defaults `vm.mmap_rnd_bits=32`; gcc
-> bug 110027, fixed in gcc >= 13). It is a dice roll per process, so it shows
+> high-entropy ASLR (`vm.mmap_rnd_bits` above 28, see `sysctl vm.mmap_rnd_bits`;
+> gcc bug 110027, fixed in gcc >= 13). It is a dice roll per process, so it shows
 > up as flaky hangs. Workaround: disable ASLR for the test processes with
 > `setarch $(uname -m) -R fprime-util check` (inside docker this additionally
 > needs `--security-opt seccomp=unconfined` for the personality syscall).

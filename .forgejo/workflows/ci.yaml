@@ -192,3 +192,42 @@ jobs:
         run: |
           source .venv/bin/activate
           pre-commit run --all-files
+
+  unit_tests_and_coverage:
+    runs-on: ${{ needs.setup.outputs.runner }}
+    needs: setup
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      # native_sim and setarch exist only on Linux.
+      - name: Host check
+        id: host
+        run: |
+          if [ "$(uname -s)" = Linux ]; then
+            echo "linux=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "linux=false" >> "$GITHUB_OUTPUT"
+            echo "SKIPPED: unit tests and coverage need a Linux runner, and this runner is $(uname -s)"
+          fi
+
+      - name: Setup venv
+        if: steps.host.outputs.linux == 'true'
+        run: |
+          uv venv --python 3.11
+          uv pip install west pyelftools gcovr -r large-node/fprime/lib/fprime/requirements.txt
+
+      - name: Unit tests and line coverage against the ceilings on main
+        if: steps.host.outputs.linux == 'true'
+        run: |
+          source .venv/bin/activate
+
+          WEST_CACHE="$HOME/bac-west/$(sha256sum small-node/west.yml | cut -d' ' -f1)"
+          mkdir -p modules/lib
+          ln -sfn "${WEST_CACHE}/modules/lib/libcsp" modules/lib/libcsp
+          git fetch --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+
+          ZEPHYR_BASE="${WEST_CACHE}/zephyr" WEST_CMD="west -z ${WEST_CACHE}/zephyr" \
+            bash scripts/coverage.sh small large --ref origin/main

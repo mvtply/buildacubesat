@@ -35,6 +35,64 @@ This matters again for the sanitizers: on 64 bit with gcc, Zephyr's
 reported if `ASAN_OPTIONS` puts it back. See the sanitizer section when it
 lands.
 
+## Coverage
+
+`scripts/coverage.sh small` builds every suite under `small-node/tests/` on
+`native_sim` with coverage, runs it, has gcovr summarise `small-node/app/src/`
+and checks the result against the ceilings. For one suite by hand:
+
+```sh
+west build -b native_sim/native/64 small-node/tests/power --build-dir build-cov --pristine \
+    -- -DCONFIG_COVERAGE=y
+./build-cov/zephyr/zephyr.exe
+gcovr --root . --filter small-node/app/src/ --print-summary --txt build-cov
+```
+
+`CONFIG_COVERAGE=y` is the whole switch: on `native_sim` Zephyr selects the
+host gcov mode, and `CONFIG_COVERAGE_GCOV` is the serial dump variant for
+hardware targets, which `native_sim` cannot select.
+
+Read the result as coverage of the code the suites link, not of the firmware.
+Only files a suite pulls in emit counters, so the number moves when a suite is
+added and says nothing about modules that have none yet. A percentage over the
+whole tree would be the wrong measure here, for the reason in the next section.
+
+### The ceiling
+
+Each measured source file has a ceiling on its uncovered lines in
+`coverage.toml` next to this README. `scripts/check-coverage.py` reads the
+ceilings as they are on `origin/main`, so a change cannot pass by raising its
+own ceiling. It reports a file over its ceiling, a file under it, whose ceiling
+the same change should lower, and a file with no ceiling yet. The limit is a
+count and not a percentage: deleting covered lines lowers a percentage although
+no test was lost, while the count changes only with the untested lines
+themselves. The percentage is printed beside the count for reading, and branch
+figures for information. Headers stay out of the ceilings, since an inline
+function that no suite calls would trip one. A file over its ceiling is a
+warning for now, and `--strict` makes it a failure once the CI runner has been
+stable for a while.
+
+### What the number does and does not cover
+
+Covered by the suites: the rail to GPIO mapping and the state bitfield in
+`power.c`, with the bits the switched rails take from `roci_pwr_rail_en_bit`,
+and the raw to millivolt conversions in `ads1115.c` (`power/`); the CSP bring-up
+in `csp_setup.c` over the `native_sim` CAN loopback, and `roci_csp_send`, which
+passes a unicast to the bus and refuses a broadcast (`csp/`).
+
+Testable but not covered yet, each worth its own suite: the parameter table
+lookup in `param.c`, `clamp_status` and the target-node guard in `command.c`,
+the clamping and sensor edge-trigger in `hk.c`, the edge evaluation and re-arm
+in `pwr_alert.c`, the error paths of the CSP bring-up in `csp_setup.c`, and the
+rail without an enable line in `roci_pwr_rail_en_bit`, which a table test over
+every rail reaches. `handle_rail` in `eps_node.c` belongs here too, but it is
+`static`, so it needs a seam before a suite can reach it.
+
+Outside unit test scope on purpose, covered by the Renode suites and the bench
+procedures instead: thread bodies that block forever on `csp_accept` or
+`k_sleep`, and driver glue that only means something against real silicon such
+as the transceiver standby lines and the watchdog kick.
+
 ## Layout
 
 ```
