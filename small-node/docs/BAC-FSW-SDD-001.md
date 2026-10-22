@@ -1426,6 +1426,16 @@ A node reports housekeeping as one fixed 64-byte packet on port 11 (the SBC deco
 
 `pwr_rail_state` is a bitfield (`BAC_PWR_ST_*`): VREG1_EN/PGOOD, VREG2_EN/PGOOD, AUX_EN, CHG_EN, CHARGING (0 on non-EPS nodes).
 
+The telecommands name rails by `enum bac_pwr_rail`, the housekeeping byte by regulator. The two map as follows, and `roci_pwr_rail_en_bit()` in `shared/include/bac/pwr_rails.h` derives the enable bit from the rail id so the firmware and a ground decoder share one mapping:
+
+| Rail (`enum bac_pwr_rail`) | Hardware | Enable bit | PGOOD bit |
+|---|---|---|---|
+| `BAC_RAIL_5V_MAIN` (3) | VREG_1, regulator module | `BAC_PWR_ST_VREG1_EN` | `BAC_PWR_ST_VREG1_PGOOD` |
+| `BAC_RAIL_3V3_MAIN` (0) | VREG_2, regulator module | `BAC_PWR_ST_VREG2_EN` | `BAC_PWR_ST_VREG2_PGOOD` |
+| `BAC_RAIL_3V3_AUX` (1) | 3V3_AUX enable (PB0) | `BAC_PWR_ST_AUX_EN` | none |
+| `BAC_RAIL_VBAT` (2) | load switch, gated by the inhibits; `SET_RAIL` refuses it | none | none |
+| charger (`SET_CHARGER`) | BQ25306 charger module | `BAC_PWR_ST_CHG_EN` | `BAC_PWR_ST_CHARGING` (STAT low) |
+
 **Parameter read (port 13):** read-only configuration constants (monitor and HK intervals, rail recovery retries, PGOOD timeout, and the power thresholds).
 
 ---
@@ -1503,5 +1513,5 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | R10 | **RESOLVED.** Hybrid approach selected (CSP transport + SpaceCAN services) per BAC-FSW-TN-001 v0.2.1. | — | — |
 | R11 | Dual-CAN failover is one-way and one-shot: no fail-back to the primary, and the redundant bus is not monitored after switching | A second fault on the redundant bus is undetected; no return to primary when it recovers | Add redundant-bus monitoring and a fail-back policy (pending T6 on-bus validation) |
 | R12 | `bac_pwr_alert`, `bac_fdir_alert`, and `bac_time_msg` have no compile-time size assertion, unlike the HK, command, and parameter structs | A field change could silently shift the wire layout for these messages | Add `static_assert` size guards to all wire structs |
-| R13 | Two power-rail vocabularies coexist: `enum bac_pwr_rail` (3V3_MAIN / 3V3_AUX / VBAT / 5V_MAIN) used by commands, and the `BAC_PWR_ST_*` (VREG1 / VREG2 / AUX / CHG) bits used in housekeeping | Ground and reviewers must map between two naming schemes for the same rails | Reconcile the two into one rail model, or document the mapping explicitly |
+| R13 | **RESOLVED.** The rail enable bits are derived from `enum bac_pwr_rail` by `roci_pwr_rail_en_bit()` (`shared/include/bac/pwr_rails.h`), and Appendix A tables the full mapping. | — | — |
 | R14 | The EPS CSP node (1) has no CAN hardware on the v1r1 SBC dev board, and the SH-2 IMU path depends on the real carrier | CAN and IMU paths only validate on the real BAC carrier, not the stock dev board | Validate CAN and IMU on the assembled carrier; track EPS bench bring-up in #96 |

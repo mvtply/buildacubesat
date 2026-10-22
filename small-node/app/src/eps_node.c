@@ -12,6 +12,7 @@
 
 #include <bac/msg_defs.h>
 #include <bac/node_ids.h>
+#include <bac/pwr_rails.h>
 
 #include "csp_setup.h"
 #include "services/command.h"
@@ -169,9 +170,11 @@ void bac_eps_set_mode(enum bac_node_state mode)
  * raise an FDIR alert once and drop to safe mode. A rail that is commanded
  * off (e.g. 5V shed in safe mode) is left alone — its PGOOD is low by design.
  */
-static void handle_rail(enum bac_pwr_rail rail, uint8_t en_mask, bool pg, int *fail_count,
-			const char *name, uint32_t rail_id)
+static void handle_rail(enum bac_pwr_rail rail, bool pg, int *fail_count, const char *name,
+			uint32_t rail_id)
 {
+	const uint8_t en_mask = roci_pwr_rail_en_bit(rail);
+
 	/* A rail commanded off (e.g. 5V shed in safe mode) has PGOOD low by
 	 * design, so skip recovery for it. cppcheck folds bac_power_rail_state()
 	 * to 0 through the !CONFIG_BAC_POWER_RAILS stub, a config this EPS-only
@@ -432,9 +435,8 @@ static void rail_monitor_task(void *p1, void *p2, void *p3)
 
 		/* Autonomous per-rail recovery: re-enable on PGOOD loss, then
 		 * raise FDIR and drop to safe mode if it does not come back. */
-		handle_rail(BAC_RAIL_5V_MAIN, BAC_PWR_ST_VREG1_EN, pg1, &fail1, "VREG_1 (5V)", 1U);
-		handle_rail(BAC_RAIL_3V3_MAIN, BAC_PWR_ST_VREG2_EN, pg2, &fail2, "VREG_2 (3V3)",
-			    2U);
+		handle_rail(BAC_RAIL_5V_MAIN, pg1, &fail1, "VREG_1 (5V)", 1U);
+		handle_rail(BAC_RAIL_3V3_MAIN, pg2, &fail2, "VREG_2 (3V3)", 2U);
 
 		can_state_check(&prev_can_state);
 

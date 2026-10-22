@@ -10,6 +10,8 @@
 #include <zephyr/logging/log.h>
 #include <zephyr/sys/atomic.h>
 
+#include <bac/pwr_rails.h>
+
 #include "fdir.h"
 
 LOG_MODULE_REGISTER(power, CONFIG_LOG_DEFAULT_LEVEL);
@@ -156,20 +158,18 @@ int bac_power_set_rail(enum bac_pwr_rail rail, bool on)
 	switch (rail) {
 	case BAC_RAIL_5V_MAIN:
 		en = &vreg1_en;
-		bit = BAC_PWR_ST_VREG1_EN;
 		break;
 	case BAC_RAIL_3V3_MAIN:
 		en = &vreg2_en;
-		bit = BAC_PWR_ST_VREG2_EN;
 		break;
 	case BAC_RAIL_3V3_AUX:
 		en = &aux_en;
-		bit = BAC_PWR_ST_AUX_EN;
 		break;
 	default:
 		/* VBAT is gated by the load switch, not a regulator EN line. */
 		return -EINVAL;
 	}
+	bit = roci_pwr_rail_en_bit(rail);
 
 	if (!gpio_is_ready_dt(en)) {
 		return -ENODEV;
