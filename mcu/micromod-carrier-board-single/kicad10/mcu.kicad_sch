@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "bac MCU MicroMod Carrier Board Single v1")
-		(date "2026-09-30")
+		(date "2026-10-20")
 		(rev "1")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
@@ -432,7 +432,7 @@
 				)
 			)
 			(property "Datasheet" ""
-				(at 0 0 0)
+				(at 0 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -443,7 +443,7 @@
 				)
 			)
 			(property "Description" "Solder Jumper, 2-pole, open"
-				(at 0 0 0)
+				(at 0 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -481,7 +481,7 @@
 						(xy -0.254 1.016) (xy -0.254 -1.016)
 					)
 					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -493,19 +493,7 @@
 					(mid -1.2656 0)
 					(end -0.254 1.016)
 					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -0.254 -1.016)
-					(mid -1.2656 0)
-					(end -0.254 1.016)
-					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -517,19 +505,7 @@
 					(mid 1.2656 0)
 					(end 0.254 -1.016)
 					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0.254 1.016)
-					(mid 1.2656 0)
-					(end 0.254 -1.016)
-					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -541,7 +517,7 @@
 						(xy 0.254 1.016) (xy 0.254 -1.016)
 					)
 					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -551,8 +527,8 @@
 			)
 			(symbol "SolderJumper_2_Open_1_1"
 				(pin passive line
-					(at -3.81 0 0)
-					(length 2.54)
+					(at -5.08 0 0)
+					(length 3.81)
 					(name "A"
 						(effects
 							(font
@@ -569,8 +545,8 @@
 					)
 				)
 				(pin passive line
-					(at 3.81 0 180)
-					(length 2.54)
+					(at 5.08 0 180)
+					(length 3.81)
 					(name "B"
 						(effects
 							(font
@@ -2942,6 +2918,16 @@
 	)
 	(wire
 		(pts
+			(xy 71.12 49.53) (xy 88.9 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f314e83-459c-433e-95d1-39a063f86ff7")
+	)
+	(wire
+		(pts
 			(xy 134.62 92.71) (xy 137.16 92.71)
 		)
 		(stroke
@@ -3222,16 +3208,6 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 49.53) (xy 60.96 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4285f5be-99cd-4258-87c0-a76e2b1fd834")
-	)
-	(wire
-		(pts
 			(xy 229.87 74.93) (xy 227.33 74.93)
 		)
 		(stroke
@@ -3409,16 +3385,6 @@
 			(type default)
 		)
 		(uuid "6f9e7c17-32ac-4c1e-8951-32a64068aeb1")
-	)
-	(wire
-		(pts
-			(xy 68.58 49.53) (xy 88.9 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6fc0d48a-012b-4c64-90bb-a4d5e0e95310")
 	)
 	(wire
 		(pts
@@ -3839,6 +3805,16 @@
 			(type default)
 		)
 		(uuid "c0cf4f11-b040-4e9c-8672-800071956269")
+	)
+	(wire
+		(pts
+			(xy 60.96 49.53) (xy 59.69 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3256962-74be-4198-b0c3-be8b947f914c")
 	)
 	(wire
 		(pts
@@ -5555,7 +5531,7 @@
 				)
 			)
 		)
-		(property "Manufacturer PN" "FTSH-105-01-L-D-RA-K"
+		(property "Manufacturer PN" "FTSH-105-01-F-D-RA-K"
 			(at 226.06 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -6632,7 +6608,7 @@
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 64.77 49.53 0)
+		(at 66.04 49.53 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6642,7 +6618,7 @@
 		(dnp no)
 		(uuid "b1a3fd32-0b9e-42ca-8bf8-0904635b0e14")
 		(property "Reference" "JP101"
-			(at 64.77 54.61 0)
+			(at 66.04 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6652,7 +6628,7 @@
 			)
 		)
 		(property "Value" "RTC-3V3-EN"
-			(at 64.77 52.07 0)
+			(at 66.04 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6662,7 +6638,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:SolderJumper-2P-Paste-Open-D1.5mm"
-			(at 64.77 49.53 0)
+			(at 66.04 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6673,7 +6649,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 64.77 49.53 0)
+			(at 66.04 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6684,51 +6660,7 @@
 			)
 		)
 		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 64.77 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Height" ""
-			(at 64.77 49.53 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 64.77 49.53 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Digikey PN" ""
-			(at 64.77 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC PN" ""
-			(at 64.77 49.53 0)
+			(at 66.04 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

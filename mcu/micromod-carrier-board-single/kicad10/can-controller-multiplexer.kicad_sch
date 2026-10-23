@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "bac MCU MicroMod Carrier Board Single v1")
-		(date "2026-09-30")
+		(date "2026-10-20")
 		(rev "1")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
@@ -1517,7 +1517,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "bac Library Symbols v1:bac R Solder Jumper 3 Open"
+		(symbol "bac Library Symbols v1:bac R Solder Jumper 3 Down"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1530,28 +1530,30 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "R803"
-				(at -0.0508 6.985 0)
+			(property "Reference" "R"
+				(at -2.032 1.778 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Value" "10K"
-				(at -2.54 3.81 0)
+			(property "Value" "R"
+				(at 2.794 -1.778 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 0.762 0.762)
 					)
+					(justify right)
 				)
 			)
-			(property "Footprint" "bac KiCad Library Footprints v1:R-0603-Jumper"
-				(at 0 5.08 0)
+			(property "Footprint" "bac KiCad Library Footprints v1:R-0603-Jumper-12"
+				(at -0.254 -9.398 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1583,17 +1585,18 @@
 				)
 			)
 			(property "Package" "0603"
-				(at 1.27 3.81 0)
+				(at 3.302 -1.778 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 0.762 0.762)
 					)
+					(justify left)
 				)
 			)
 			(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-				(at 0 2.54 0)
+				(at 4.826 -3.048 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1635,7 +1638,7 @@
 					)
 				)
 			)
-			(property "R Rated Power" "0.2W"
+			(property "R Rated Power" "0.1W"
 				(at 0 -7.874 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1734,7 +1737,7 @@
 					)
 				)
 			)
-			(symbol "bac R Solder Jumper 3 Open_0_1"
+			(symbol "bac R Solder Jumper 3 Down_0_1"
 				(polyline
 					(pts
 						(xy 0 -0.635) (xy 0 -1.905)
@@ -1771,7 +1774,7 @@
 					)
 				)
 			)
-			(symbol "bac R Solder Jumper 3 Open_1_1"
+			(symbol "bac R Solder Jumper 3 Down_1_1"
 				(pin passive line
 					(at -2.54 0 0)
 					(length 0.762)
@@ -3949,7 +3952,7 @@
 		)
 	)
 	(symbol
-		(lib_id "bac Library Symbols v1:bac R Solder Jumper 3 Open")
+		(lib_id "bac Library Symbols v1:bac R Solder Jumper 3 Down")
 		(at 115.57 116.84 0)
 		(unit 1)
 		(body_style 1)
@@ -3960,7 +3963,7 @@
 		(dnp no)
 		(uuid "212324da-86cb-42ec-9a75-40f0514892ad")
 		(property "Reference" "R803"
-			(at 115.5192 109.855 0)
+			(at 115.57 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3979,8 +3982,9 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-Jumper"
-			(at 115.57 111.76 0)
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-Jumper-12"
+			(at 115.316 126.238 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3989,7 +3993,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" ""
 			(at 115.57 122.936 0)
 			(hide yes)
 			(show_name no)
@@ -4012,17 +4016,18 @@
 			)
 		)
 		(property "Package" "0603"
-			(at 116.84 113.03 0)
+			(at 115.316 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 0.762 0.762)
 				)
+				(justify left)
 			)
 		)
 		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 115.57 114.3 0)
+			(at 116.84 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4132,28 +4137,6 @@
 		)
 		(property "DNP" ""
 			(at 115.57 122.936 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Digikey PN" "311-10.0KHRCT-ND"
-			(at 115.57 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC PN" "C98220"
-			(at 115.57 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

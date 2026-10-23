@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "bac MCU MicroMod Carrier Board Single v1")
-		(date "2026-09-30")
+		(date "2026-10-20")
 		(rev "1")
 		(company "Build a CubeSat")
 		(comment 1 "Manuel Imboden")
@@ -182,7 +182,7 @@
 				)
 			)
 			(property "Datasheet" ""
-				(at 0 0 0)
+				(at 0 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -193,7 +193,7 @@
 				)
 			)
 			(property "Description" "Solder Jumper, 2-pole, open"
-				(at 0 0 0)
+				(at 0 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -231,7 +231,7 @@
 						(xy -0.254 1.016) (xy -0.254 -1.016)
 					)
 					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -243,19 +243,7 @@
 					(mid -1.2656 0)
 					(end -0.254 1.016)
 					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -0.254 -1.016)
-					(mid -1.2656 0)
-					(end -0.254 1.016)
-					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -267,19 +255,7 @@
 					(mid 1.2656 0)
 					(end 0.254 -1.016)
 					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0.254 1.016)
-					(mid 1.2656 0)
-					(end 0.254 -1.016)
-					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -291,7 +267,7 @@
 						(xy 0.254 1.016) (xy 0.254 -1.016)
 					)
 					(stroke
-						(width 0)
+						(width 0.1524)
 						(type default)
 					)
 					(fill
@@ -301,8 +277,8 @@
 			)
 			(symbol "SolderJumper_2_Open_1_1"
 				(pin passive line
-					(at -3.81 0 0)
-					(length 2.54)
+					(at -5.08 0 0)
+					(length 3.81)
 					(name "A"
 						(effects
 							(font
@@ -319,8 +295,8 @@
 					)
 				)
 				(pin passive line
-					(at 3.81 0 180)
-					(length 2.54)
+					(at 5.08 0 180)
+					(length 3.81)
 					(name "B"
 						(effects
 							(font
@@ -2730,7 +2706,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Note: Pin-compatible latching variants available (TPS25981L)\nand external FET driver (TPS259813*). See DS rev. C, p. 3.\nThe eFuse ships always-on; close BYP-EN to enable external control."
+	(text "Note: Pin-compatible latching variants available (TPS25981L)\nand external FET driver (TPS259813*). See DS rev. C, p. 3.\nThe eFuse ships always-on; close BYP-EN to enable MCU control."
 		(exclude_from_sim no)
 		(at 113.03 99.06 0)
 		(effects
@@ -5312,16 +5288,6 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 127) (xy 179.07 128.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aa4c8925-01ef-4641-9c5a-7d2caf040e41")
-	)
-	(wire
-		(pts
 			(xy 40.64 78.74) (xy 40.64 85.09)
 		)
 		(stroke
@@ -5869,16 +5835,6 @@
 			(type default)
 		)
 		(uuid "e9650285-4c09-4260-b2eb-f1428b4e3383")
-	)
-	(wire
-		(pts
-			(xy 179.07 118.11) (xy 179.07 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ea4d2f50-10aa-49f3-bb40-bc1fa1e1f287")
 	)
 	(wire
 		(pts
@@ -9208,7 +9164,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "bac KiCad Library Footprints v1:Thin-Film-Tech-D1CPC0306QR050FF-T50"
 			(at 202.057 140.97 90)
 			(hide yes)
 			(show_name no)
@@ -9231,6 +9187,39 @@
 			)
 		)
 		(property "Description" "Shunt resistor with Kelvin connections"
+			(at 203.835 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Thin Film Tech"
+			(at 203.835 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer PN" "D1CPC0306QR050FF-T50"
+			(at 203.835 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "Wide 0603, 0306"
 			(at 203.835 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -13480,7 +13469,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "bac KiCad Library Footprints v1:Thin-Film-Tech-D1CPC0306QR050FF-T50"
 			(at 226.822 152.4 90)
 			(hide yes)
 			(show_name no)
@@ -13503,6 +13492,39 @@
 			)
 		)
 		(property "Description" "Shunt resistor with Kelvin connections"
+			(at 228.6 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Thin Film Tech"
+			(at 228.6 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer PN" "D1CPC0306QR050FF-T50"
+			(at 228.6 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "Wide 0603, 0306"
 			(at 228.6 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -19847,50 +19869,6 @@
 				)
 			)
 		)
-		(property "Height" ""
-			(at 179.07 123.19 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 179.07 123.19 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Digikey PN" ""
-			(at 179.07 123.19 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC PN" ""
-			(at 179.07 123.19 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "ea856558-f8fd-49a7-b736-b85aabe345e9")
 		)
@@ -22674,7 +22652,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "bac KiCad Library Footprints v1:Thin-Film-Tech-D1CPC0306QR050FF-T50"
 			(at 249.047 140.97 90)
 			(hide yes)
 			(show_name no)
@@ -22697,6 +22675,39 @@
 			)
 		)
 		(property "Description" "Shunt resistor with Kelvin connections"
+			(at 250.825 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Thin Film Tech"
+			(at 250.825 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer PN" "D1CPC0306QR050FF-T50"
+			(at 250.825 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "Wide 0603, 0306"
 			(at 250.825 140.97 0)
 			(hide yes)
 			(show_name no)
