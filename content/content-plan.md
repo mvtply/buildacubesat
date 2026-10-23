@@ -44,8 +44,8 @@
 | Episode | s03e06 | Released | EPS v2 Walkthrough – Part 2: Modules, Battery Pack, Production & Cost \| EPS v2: Modularity, Challenges & What It Actually Costs to Build This | 06 Jun 2026 |
 | Episode | s03e07 | Released | Rocinante: The Build a CubeSat Flight Software Stack – Part 1/3: Architecture Overview | 10 Jul 2026 |
 | Episode | s03e08 | Released | Running Zephyr the EPS v2 (Rocinante CubeSat Flight Software Part 2/3) | 29 Aug 2026 |
-| Episode | s03e09 | Release Prep | New Boards, my First Patch Antenna & Tiny Switches: October 2026 CubeSat Hardware Update | 18 Oct 2026 |
-| Episode | s03e10 | Postproduction | The Ground Console, Tooling Repo & Resources: October 2026 CubeSat Software Update | 24 Oct 2026 |
+| Episode | s03e09 | Released | New Boards, my First Patch Antenna & Tiny Switches: October 2026 CubeSat Hardware Update | 18 Oct 2026 |
+| Episode | s03e10 | Release Prep | The Ground Console, Tooling Repo & Resources: October 2026 CubeSat Software Update | 24 Oct 2026 |
 | Episode | s03e11 | Preproduction | CM5 Carrier v2 x Blackwing | 21 Nov 2026 |
 | Episode | s03e12 | Development | MCU Carrier v2 | 04 Dec 2026 |
 | Episode | s03e13 | Idea | CubeSat Development Kit v1 \| Build a CubeSat: Dev Kit Released! | 22 Dec 2026 |
