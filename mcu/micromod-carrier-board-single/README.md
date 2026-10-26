@@ -1,8 +1,8 @@
-# bac MCU MicroMod Carrier Board Single v1
+# Build a CubeSat MCU MicroMod Carrier Board Single v1
 
 **Subsystem**: MCU carrier (small and medium nodes)</br>
 **Status**: Development</br>
-**Docs**: [bac.page/](https://bac.page/)
+**Docs**: [bac.page/micromod-single-v1r1](https://bac.page/micromod-single-v1r1)
 
 **Design Files**:
 - **Version**: v1r1
@@ -12,7 +12,7 @@
 - **Version**: v1r1
 - **KiCad**: v10
 - **Date**: Unreleased
-- **Release**:
+- **Release**: [mcu-micromod-carrier-board-single-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/mcu-micromod-carrier-board-single-v1r1)
 - **Artifacts**:
     - **Schematics**: WIP
     - **Gerbers, Drill and Centroid**: WIP
@@ -24,7 +24,7 @@
     - **3D Model**: WIP
     - **3D Render**: WIP
 
-    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/[tag]/[tag].webp)
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/mcu-micromod-carrier-board-single-v1r1/mcu-micromod-carrier-board-single-v1r1.webp)
 
 ## Table of Contents
 
@@ -74,8 +74,8 @@ flowchart TB
     subgraph bus [bacBus A1 / A2, Ym side]
         BUS5[A_VREG_5V]
         BUS3[A_VREG_3V3]
-        CANA[CAN A]
-        CANB[CAN B]
+        CANA[CAN 1]
+        CANB[CAN 2]
         CTRL[Control lines, SYNC_PULSE]
     end
     USB[USB-C J501] --> VBUS[5V_USB]
@@ -109,13 +109,19 @@ flowchart TB
 
 ## 3. Specifications
 
-- **Dimensions**: TBD mm × TBD mm
+- **Dimensions**: 85 mm × 85 mm
 - **Thickness**: 1.6 mm
-- **Layer Count**: TBD
-- **Copper Weight**: 1 oz outer
-- **Stackup**: TBD
-- **Impedance Targets**: TBD
-- **Mounting**: TBD
+- **Layer Count**: 6
+- **Copper Weight**: 1 oz outer, 1 oz inner
+- **Stackup**: [PCBWay standard 6-layer](../../../resources/pcbway-stackups/PCBWay-6L-O1oz-I1oz-stackup.pdf).
+    1. F.Cu – Signal, power
+    2. In1.Cu – GND
+    3. In2.Cu – Power (+3V3 plane, power routing)
+    4. In3.Cu – Signal, GND fill
+    5. In4.Cu – GND
+    6. B.Cu – Signal, power
+- **Impedance Targets**: Set by net class: 90 Ω differential for USB, 120 Ω differential for CAN, 50 Ω single-ended for SPI, I2C and UART.
+- **Mounting**: In the stack with PCB holders for development, or PCB clamps for qualification and flight
 - **Stacking**: bacBus connection on Ym side using bacBus pinout v4r2
 - **ECAD**: Schematic and layout created in KiCad 10.0.
 
@@ -149,11 +155,11 @@ Upgrade paths fit the existing footprint unless noted. Details, datasheet refere
 
 - **bacBus A (Ym)**: J9001 (A1, Zp) and J9002 (A2, Zm), Amphenol MDT350M01001VT, pinout v4r2. The two connectors are mirrored (J9002 rotated by 180°). B1 and B2 (Yp side) are not fitted.
 - **J101 MicroMod processor socket**: Amphenol MDT420E01001, M.2 Key E, with M2.5 solder spacer MP101.
-- **J201 MicroMod function socket**: Amphenol MDT420E01001, M.2 Key E, with M2.5 solder spacers MP201 and MP202.
+- **J201 MicroMod function socket**: Amphenol MDT420E01001, M.2 Key E, with M2.5 solder spacers MP201 and MP202. The function board's CAN-TX/CAN-RX (41/43), EEPROM_WP (40) and USB_VIN (70) are not connected.
 - **J501 USB-C**: JAE DX07S016JA1R1500, USB 2.0 device port of the processor board and 5V input. CC pull-downs R501/R502 5k1 (UFP).
 - **J102 SWD**: Cortex 10-pin, Samtec FTSH-105-01-F-D-RA-K (right-angle, through-hole) on a hybrid footprint that also takes a Tag-Connect cable. SWDIO, SWCLK, RESET; SWO is not routed.
 - **J701 UART breakout**: 1×4 2.54 mm pin header (DNP, solder one in when needed). TX1, RX1, ~SEL, GND. A 2.54 mm jumper on pins 3–4 routes UART_1 here, see 6.5.
-- **J9101 bacBus GPIO breakout**: 2×8 1.27 mm socket (DNP), A_GPIO_1 to A_GPIO_16. Non-sequential pin order due to routing.
+- **J9101 bacBus GPIO breakout**: 2×8 1.27 mm socket (DNP), A_GPIO_1 to A_GPIO_16. Non-sequential pin order due to routing; the mapping is in the table below and on the front silkscreen.
 - **Communication**:
     - CAN A and CAN B (bacBus), either from the processor's CAN controller or from the MCP2518FD, selected by the mux
     - I2C_1 (MicroMod I2C, pins 12/14): function board
@@ -161,6 +167,19 @@ Upgrade paths fit the existing footprint unless noted. Details, datasheet refere
     - SPI_1 (MicroMod SPI, pins 57/59/61): function board, MCP2518FD, FRAM, separate chip selects
     - UART_1 (MicroMod UART1, pins 17/19): function board or J701 via the UART multiplexer
     - USB device (pins 3/5) to J501, USB host (pins 35/37) to the function board
+
+**J9101 pinout**:
+
+| Pin | Net | Pin | Net |
+|---|---|---|---|
+| 1 | A_GPIO_1 | 9 | A_GPIO_5 |
+| 2 | A_GPIO_16 | 10 | A_GPIO_12 |
+| 3 | A_GPIO_2 | 11 | A_GPIO_6 |
+| 4 | A_GPIO_15 | 12 | A_GPIO_9 |
+| 5 | A_GPIO_3 | 13 | A_GPIO_7 |
+| 6 | A_GPIO_14 | 14 | A_GPIO_10 |
+| 7 | A_GPIO_4 | 15 | A_GPIO_8 |
+| 8 | A_GPIO_13 | 16 | A_GPIO_11 |
 
 ## 6. On-Board Functions
 
@@ -178,26 +197,31 @@ Upgrade paths fit the existing footprint unless noted. Details, datasheet refere
 - Both eFuses ship always-on: JP401 and JP402 are open and R408/R417 hold EN1/EN2 high.
 - **5V external control (JP401, three-pad)**: pad 1 is EN1, pad 2 is bacBus A_PAYLOAD_EN (expander P5), pad 3 is R409 10k to GND. Close 1–2 to let A_PAYLOAD_EN switch the 5V eFuse. Close 2–3 to bias A_PAYLOAD_EN low by default. Close both for external control that defaults to off.
 - With only 1–2 closed, R408 (100k to +3V3_MUX) pulls A_PAYLOAD_EN high whenever nothing drives it, so the 5V rail comes up on and the pull-up also reaches the bus line. Close 2–3 as well unless another node biases A_PAYLOAD_EN.
-- **3V3 external control (JP402)**: close to let the processor's 3.3V_EN pin switch the 3V3 eFuse.
+- **3V3 external control (JP402)**: close to let the processor's 3.3V_EN pin switch the 3V3 eFuse. This is a latch-off: the processor can only switch its own supply off, and the rail stays off until the carrier is power cycled. Full off/on cycling is being evaluated for v2.
 - Pin-compatible variants of the TPS259814A: latching (TPS25981L) and with an external FET driver (TPS259813x), see datasheet rev. C, p. 3.
 - INA3221 channel 3 (R427) is free for the user at TP401 (IN+) and TP402 (IN-). WARNING and CRITICAL of all channels are wire-ORed on PWR_ALERT to expander P6 (R429 10k pull-up).
-- bacBus 3V3_AUX is not connected on this board.
+- bacBus 3V3_BKP is not connected on this board.
 - bacBus VBAT is only brought to TP106.
 
 ### 6.2. CAN
 
-Both transceivers are TI TCAN334G. SHDN (pin 5) is tied to GND. STB (pin 8) is driven by the processor (G6 for CAN A, pin 49 for CAN B) and has an internal pull-down, so an undriven STB means normal mode.
+CAN A (U901) is bacBus CAN 1 (A_CAN_1_P/N), CAN B (U1001) is bacBus CAN 2 (A_CAN_2_P/N). Both transceivers are TI TCAN334G. SHDN (pin 5) is tied to GND. STB (pin 8) is driven by the processor (G6 for CAN A, pin 49 for CAN B) and has an internal pull-down, so an undriven STB means normal mode.
 
 **Controller multiplexer** (U801 SN74LVC157A, select CAN_MUX on G5, R803 pulls it low):
 
-| CAN_MUX | CAN A | CAN B |
+| CAN_MUX | CAN A (bus CAN 1) | CAN B (bus CAN 2) |
 |---|---|---|
 | low (default) | MCP2518FD | processor CAN |
 | high | processor CAN | MCP2518FD |
 
-Set the mux before enabling the transceivers and only switch while both controllers are stopped. STM32 and Teensy: set CAN_MUX high (native CAN on A, MCP2518FD on B). nRF52840: leave CAN_MUX low (MCP2518FD on A), enable CAN A only and keep CAN B in standby.
+Truth table: SN74LVC157A datasheet SCAS292S, Section 6.3 (p. 9). Set the mux before enabling the transceivers and only switch while both controllers are stopped.
 
-**Second controller**: U803 MCP2518FD on SPI_1 with SPI_1_~CS1 (G12) and SPI_1_~INT1 (G13), clocked by U802 SiT5000 40 MHz TCXO (OSC1 input, no crystal). INT0/INT1 and CLKO are not connected.
+- **STM32 and Teensy**: set CAN_MUX high (native CAN on A, MCP2518FD on B).
+- **nRF52840**: no CAN controller of its own, so one bus at a time through the MCP2518FD: CAN_MUX low for CAN A, high for CAN B. Keep the other transceiver in standby.
+
+**Undriven processor TX**: the mux inputs have no pull-ups on v1r1 (R801/R802 are not on the PCB, see 9.4), and the SN74LVC157A inputs must not float (SCAS292S, p. 5). The TCAN334G's internal TXD pull-up only sees the mux output, which is always driven. While the processor's CAN TX (pin 43) is high impedance (reset, boot, before the CAN driver runs, or permanently on the nRF52840), the transceiver it is muxed to sees an undefined TXD; with the default mux that is CAN B. Drive that transceiver's STB high as early as possible in firmware and release it only once the controller is configured: in standby the driver is off and TXD is ignored (TCAN334G datasheet SLLSEQ7F, Section 6.4.4, p. 23). Until firmware runs, STB's internal pull-down keeps the transceiver in normal mode, and only the TXD dominant timeout (1.2 ms to 3.8 ms, p. 9) limits a stuck dominant.
+
+**Second controller**: U803 MCP2518FD on SPI_1 with SPI_1_~CS1 (G12) and SPI_1_~INT1 (G13), clocked by U802 SiT5000 40 MHz TCXO (OSC1 input, no crystal). INT0/INT1 and CLKO are not connected; see 11. for CLKO.
 
 **Termination**: JP901 (CAN A) and JP1001 (CAN B) are three-pad solder jumpers for split termination (2 × 60.4 Ω, 1 nF to GND). Open by default. Close both gaps (A–C and B–C) on the two end nodes of each bus only.
 
@@ -218,7 +242,7 @@ All on I2C_2 (MicroMod I2C1, pull-ups R108/R109 2k2):
 |---|---|---|---|
 | P0 | A_EPS_OK | in | |
 | P1 | SAFE_MODE | in | |
-| P2 | A_3V3_AUX_EN | out | |
+| P2 | A_3V3_BKP_EN | out | |
 | P3 | HDRM_EN | out | |
 | P4 | RF_EN | out | |
 | P5 | A_PAYLOAD_EN | out | R409 10k pull-down via JP401 2–3; switches the 5V eFuse via JP401 1–2 |
@@ -227,7 +251,7 @@ All on I2C_2 (MicroMod I2C1, pull-ups R108/R109 2k2):
 
 Bias resistors R603 to R610 are three-pad resistor jumpers (pull-up or pull-down). Only R610 is fitted, as a 10k pull-down on USER_LED (pads 1–2), so the LED stays off and P7 doesn't float while the expander is in reset or unconfigured. R603 to R609 are DNP so the carrier doesn't bias bacBus lines shared with other nodes; P0 to P5 float until something on the bus or firmware drives them. For bench tests without an EPS, enable the expander's internal pull-ups on A_EPS_OK and SAFE_MODE in firmware instead of fitting R603/R604. The expander's RESET is on MicroMod A1 (pin 38) with R602 10k pull-up.
 
-**Shared interrupt line**: the RTC INT, the expander INT and the function board I2C_INT are wire-ORed on MicroMod I2C_INT (pin 16) with R201 10k as the only pull-up (R302 and R601 are DNP). All three sources are open-drain. Firmware must check every source on both I2C buses when the line goes low and keep servicing until it releases.
+**Shared interrupt line**: the RTC INT, the expander INT and the function board I2C_INT are wire-ORed on MicroMod I2C_INT (pin 16) with R201 10k as the only pull-up (R302 and R601 are redundant with R201; they are in the schematic only, not on the PCB). All three sources are open-drain. Firmware must check every source on both I2C buses when the line goes low and keep servicing until it releases.
 
 ### 6.4. SPI Peripherals
 
@@ -277,14 +301,14 @@ J501 is a USB 2.0 device port. D+/D- go to the processor's USB pins (3/5) throug
 
 ### 7.1. Pin Allocation
 
-Dir is seen from the processor board.
+Dir is seen from the processor board. Function board nets are numbered by function board slot (1-indexed) to leave room for a dual-function variant: D1, PWM1 and ADC1 on pins 10, 32 and 34 are slot 1's signals, not MicroMod D1 (18) or PWM1 (47).
 
 | Pin | MicroMod | Net | Dir | Function | Notes |
 |---|---|---|---|---|---|
 | 3, 5 | USB_D+, USB_D- | MCU_USB_DEVICE_DP/DN | IO | USB-C J501 | |
 | 4 | 3.3V_EN | MCU_3V3_EN | O | 3V3 eFuse enable | only with JP402 closed |
 | 6 | RESET | ~RESET | IO | SW101, J102, function board DFU_RST | |
-| 8 | G11 | – | – | TP111 | |
+| 8 | G11 | – | – | not connected | TP111 not on the PCB |
 | 9 | USB_VIN | +5V_USB | – | USB VBUS to the processor | |
 | 10 | D0 | D1 | I | function board F0/INT | |
 | 11 | BOOT | ~BOOT | I | SW102, function board DFU_BOOT | |
@@ -310,7 +334,8 @@ Dir is seen from the processor board.
 | 55 | SPI_CS | SPI_1_~CS2 | O | function board F1/CS | R202 10k |
 | 56, 58 | G15, G16 | – | – | TP115, TP116 | |
 | 57, 59, 61 | SPI_SCK, SPI_SDO, SPI_SDI | SPI_1 | IO | function board, MCP2518FD, FRAM | |
-| 60, 62, 64, 70 | SPI_SCK1, SDO1, SDI1, CS1 | – | – | TP121, TP119, TP120, TP122 | |
+| 60, 62, 64 | SPI_SCK1, SDO1, SDI1 | – | – | not connected | TP121, TP119, TP120 not on the PCB |
+| 70 | SPI_CS1 | – | – | TP122 | |
 | 63 | G10 | SPI_1_~CS3 | O | FRAM CS | R304 10k |
 | 65, 67, 69 | G9, G8, G7 | – | – | TP109, TP108, TP107 | |
 | 66, 68 | SDIO_DATA1, SDIO_DATA2 | – | – | TP117, TP118 (alternative PWR_EN pads) | |
@@ -348,7 +373,7 @@ Board-specific notes:
 
 - **SparkFun STM32F405**: no second SPI, UART2, flow control, 3.3V_EN, RTC_3V or G7 to G9. PB3 (pin 50) is JTDO after reset; configure it as GPIO and do not let JTAG claim it (R805 holds the CS high until then). PC13 (pin 73) is a weak-drive RTC-domain pin, fine for the static mux select. PA4 (pin 52) is SPI1_NSS; use software NSS. PB13 (pin 63) is the USB OTG HS VBUS sense; disable hardware VBUS sensing if USB host is used. Brown-out reset is off by default; set BOR level 3 in the option bytes.
 - **Teensy MicroMod**: the carrier's RESET line is the Teensy's ON/OFF pin; holding SW101 for 5 s powers the Teensy off. BOOT is the PROGRAM pin. No SWD; debug over USB or UART. RTC_3V (pin 72) is V_BATT, so JP101 may be closed.
-- **SparkFun nRF52840**: no CAN controller, only CAN B through the MCP2518FD is available (with CAN_MUX low it sits on bus A). P0.10 (pin 63) is an NFC pin; set UICR.NFCPINS for GPIO. Pin 72 is that board's 3.3 V rail; never close JP101.
+- **SparkFun nRF52840**: no CAN controller; the MCP2518FD is its only one, so one bus at a time (CAN_MUX low: CAN A, high: CAN B, see 6.2). Pin 43 is unconnected on this board, so keep the transceiver muxed to the processor in standby. P0.10 (pin 63) is an NFC pin; set UICR.NFCPINS for GPIO. Pin 72 is that board's 3.3 V rail; never close JP101.
 
 ## 8. I2C Address Table
 
@@ -388,7 +413,7 @@ No fixed devices. Function board devices only.
 | R408, R417 | 100k | EN1/EN2 pull-up to +3V3_MUX | rails on by default |
 | JP401 | open | Three-pad: 1 EN1, 2 A_PAYLOAD_EN, 3 R409 | 1–2: EN1 follows A_PAYLOAD_EN; 2–3: R409 pull-down on A_PAYLOAD_EN |
 | R409 | 10k | A_PAYLOAD_EN pull-down | only with JP401 2–3 closed |
-| JP402 | open | EN2 follows the processor's 3.3V_EN (pin 4) | |
+| JP402 | open | EN2 follows the processor's 3.3V_EN (pin 4) | latch-off, see 6.1 |
 
 ### 9.3. Power Monitor (U405, INA3221)
 
@@ -404,7 +429,7 @@ No fixed devices. Function board devices only.
 |---|---|---|---|
 | R803 | 10k, pads 1–2 (GND) | CAN_MUX default | resistor jumper; move to pads 1–3 (+3V3) for the swapped mapping without firmware |
 | JP901, JP1001 | open | Split termination CAN A, CAN B | close A–C and B–C on end nodes |
-| R801, R802 | – | TX pull-ups (MCP2518FD, processor), in the schematic only, no footprint on the PCB | not needed: the TCAN334G's internal TXD pull-up keeps the bus recessive while a controller is idle or unconfigured |
+| R801, R802 | – | TX pull-ups on the mux inputs (MCP2518FD, processor) | in the schematic only, excluded from the v1r1 board. r2 removes R801 and fits R802 (processor TX). See 6.2 for the undriven processor TX |
 | R804, R805 | 10k | MCP2518FD INT and CS pull-ups | |
 
 ### 9.5. I/O Expander (U601, TCAL9538)
@@ -414,7 +439,7 @@ No fixed devices. Function board devices only.
 | R610 | 10k, pads 1–2 (GND) | USER_LED (P7) bias | LED off until firmware drives P7 |
 | R603 to R609 | DNP | Port bias resistors | P0 to P5 are bacBus lines, leave unbiased; P6 has R429 |
 | R602 | 10k | RESET pull-up | |
-| R201 | 10k | Shared interrupt pull-up (pin 16) | R302 (RTC) and R601 (expander) are DNP |
+| R201 | 10k | Shared interrupt pull-up (pin 16) | R302 (RTC) and R601 (expander) are in the schematic only, not on the PCB |
 
 ### 9.6. RTC (U301, RV-3032-C7)
 
@@ -454,27 +479,23 @@ No fixed devices. Function board devices only.
 | TP107 | G7 | MicroMod 69 |
 | TP108 | G8 | MicroMod 67 |
 | TP109 | G9 | MicroMod 65 |
-| TP111 | G11 | MicroMod 8 |
 | TP114 | G14 | MicroMod 54 |
 | TP115 | G15 | MicroMod 56 |
 | TP116 | G16 | MicroMod 58 |
 | TP117 | SDIO_DATA1 | MicroMod 66, alternative F1 PWR_EN |
 | TP118 | SDIO_DATA2 | MicroMod 68, alternative F2 PWR_EN |
-| TP119 | SPI_SDO1 | MicroMod 62 |
-| TP120 | SPI_SDI1 | MicroMod 64 |
-| TP121 | SPI_SCK1 | MicroMod 60 |
 | TP122 | SPI_CS1 | MicroMod 70 |
 | TP123 | RX2 | MicroMod 20 |
 | TP124 | TX2 | MicroMod 22 |
-| TP125 | GND | |
+| TP125, TP126 | GND | |
 | TP401 | INA3221 IN+3 | user channel |
 | TP402 | INA3221 IN-3 | user channel |
 
 ### 10.2. Indicators
 
-- **D101** (white): +3V3 present after the eFuse. Off: 3V3 rail off, eFuse tripped or JP102 open.
-- **D102** (white): +5V present after the eFuse. Off: 5V rail off, eFuse tripped or JP103 open.
-- **D103** (green): user LED on expander P7, for firmware status (BAC LED semantics: green = nominal). Off: firmware has not set P7, expander in reset or JP104 open.
+- **D101** (white, silkscreen `3V3`): +3V3 present after the eFuse. Off: 3V3 rail off, eFuse tripped or JP102 open.
+- **D102** (white, silkscreen `5V`): +5V present after the eFuse. Off: 5V rail off, eFuse tripped or JP103 open.
+- **D103** (green, silkscreen `USR`): user LED on expander P7, for firmware status (BAC LED semantics: green = nominal). Off: firmware has not set P7, expander in reset or JP104 open.
 
 ### 10.3. Buttons
 
@@ -490,17 +511,18 @@ No fixed devices. Function board devices only.
 | JP103 | LED-5V | Closed |
 | JP104 | LED-USER | Closed |
 | JP401 | 5V-BYP-EN, three-pad. 1–2: 5V eFuse enable follows A_PAYLOAD_EN. 2–3: R409 pulls A_PAYLOAD_EN low. Close both for external control with a default-off state. | Open (5V always on) |
-| JP402 | 3V3-BYP-EN: 3V3 eFuse enable follows the processor's 3.3V_EN | Open (3V3 always on) |
+| JP402 | 3V3-BYP-EN: 3V3 eFuse enable follows the processor's 3.3V_EN. Latch-off: off until power cycled, see 6.1. | Open (3V3 always on) |
 | JP901 | CAN-TERM: CAN A split termination | Open |
 | JP1001 | CAN-TERM: CAN B split termination | Open |
 | R803 | CAN_MUX default, resistor jumper | GND pad (MCP2518FD on CAN A) |
 
 ## 11. Known Limitations & Design Decisions
 
-- **Processor board compatibility**: the core connections were revised so that the STM32F405, Teensy and nRF52840 boards all work (ESP32 dropped as a target). Signals that the SparkFun STM32 leaves unconnected (second SPI, G7 to G9, SDIO) are only on test points. The FRAM and the MCP2518FD share the function board's primary SPI bus with separate chip selects. Function board PWR_EN, CAN B standby, the expander reset and the shared interrupt sit on D1, BATT_VIN/3, A1 and I2C_INT, which all three boards connect. These pins must be configured as GPIO regardless of their MicroMod names.
+- **Processor board compatibility**: the core connections were revised so that the STM32F405, Teensy and nRF52840 boards all work (ESP32 dropped as a target). Signals that the SparkFun STM32 leaves unconnected (G7 to G9, SDIO_DATA1/2, the second SPI's CS) are only on test points; G11 and the second SPI's SCK, SDO and SDI are not connected. The FRAM and the MCP2518FD share the function board's primary SPI bus with separate chip selects. Function board PWR_EN, CAN B standby, the expander reset and the shared interrupt sit on D1, BATT_VIN/3, A1 and I2C_INT, which all three boards connect. These pins must be configured as GPIO regardless of their MicroMod names.
 - **Pin 49 (BATT_VIN/3)** carries the CAN B standby output. The carrier has no battery divider. Processor boards must not load this pin.
 - **Shared interrupt line**: one line for the RTC, the expander and the function board. The sources are open-drain and level-active; firmware must service all sources until the line releases. The RTC and expander interrupts therefore live on I2C_2 but signal on the I2C_1 INT pin.
-- **nRF52840**: CAN A is only reachable through the MCP2518FD, so only one CAN bus at a time.
+- **nRF52840**: no CAN controller of its own, so only one CAN bus at a time, through the MCP2518FD (CAN_MUX selects which, see 6.2).
+- **CAN mux inputs without pull-ups**: R801/R802 are not on the v1r1 PCB, so the processor's CAN TX floats into the mux until the CAN driver runs. Firmware holds the affected transceiver in standby until then, see 6.2. r2 fits R802 on the processor TX and removes R801 from the schematic.
 - **TCAN334 variants**: since SHDN (pin 5) is unused, several TCAN33x parts fit the footprint:
 
 | Part | Pin 8 | Pin 5 | Effect on this board |
@@ -513,7 +535,7 @@ No fixed devices. Function board devices only.
 
   All are pin-compatible, but only the TCAN334 variants preserve the standby and wake behaviour. The G variants support 5 Mbit/s instead of 1 Mbit/s.
 - **USB protection** is 24 V class (ESD751 on VBUS, ESD752 on D+/D-). The TLV75533 LDO on VBUS is rated for 5.5 V input, so use a well-behaved 5 V source. A 5 V TVS on VBUS is planned for the next revision.
-- **MCP2518FD CLKO** is unconnected and toggles at SYSCLK/10 by default; firmware should disable it. **RV-3032 CLKOUT** is not routed; firmware disables it.
+- **MCP2518FD CLKO** is unconnected and toggles at SYSCLK/10 (4 MHz) by default. It cannot be switched off: OSC.CLKODIV only sets the divider to 1, 2, 4 or 10 (MCP2518FD datasheet DS20006027B, Register 3-1, p. 17), and IOCON.SOF replaces the clock with a start-of-frame pulse (Register 3-2, p. 19). Firmware sets SOF mode (Zephyr: `sof-on-clko`), so the pin only pulses at each frame start. **RV-3032 CLKOUT** is not routed; firmware disables it.
 - **SiT5000 TCXO** draws about 32 mA, the largest 3V3 load on the carrier. If the frequency stability is not needed, a ±50 ppm XO in the same footprint draws about 4 mA: SiT8918B (pin 1 NC option) or the AEC-Q100 SiT8924B. Revision A of the SiT8918 (SiT8918AE) is NRND. ±50 ppm is well within CAN bit-timing tolerance.
 - **UART multiplexer**: U701 was an ST STG3856QTR, which ST lists as obsolete. The TMUX1309A keeps the select lines, pull-ups and truth table. The processor's RX1 floats whenever no source drives the selected path: both selects low, no function board fitted, or the function board not yet powered (F1_EN). Enable the processor's internal pull-up on RX1 in firmware.
 - **No external watchdog** on the carrier. Processor boards with an on-board watchdog (the BAC STM32F405 respin) cover this.
@@ -547,7 +569,7 @@ Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated
 ### New Designs & Community Contributions
 - Create your own repository
 - Share a link in community discussions or open an issue
-- If relevant, it will be referenced in the docs 🙌
+- If relevant, it will be referenced in the docs
 
 ## 16. Supporting This Project
 
