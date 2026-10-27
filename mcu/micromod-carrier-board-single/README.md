@@ -195,11 +195,11 @@ Upgrade paths fit the existing footprint unless noted. Details, datasheet refere
 - The eFuses auto-retry (ITIMER R402/R415 22k, C403/C411 4n7).
 - +3V3 feeds the processor board. A trip on this rail resets the node.
 - Both eFuses ship always-on: JP401 and JP402 are open and R408/R417 hold EN1/EN2 high.
-- **5V external control (JP401, three-pad)**: pad 1 is EN1, pad 2 is bacBus A_PAYLOAD_EN (expander P5), pad 3 is R409 10k to GND. Close 1–2 to let A_PAYLOAD_EN switch the 5V eFuse. Close 2–3 to bias A_PAYLOAD_EN low by default. Close both for external control that defaults to off.
+- **5V external control (JP401, three-pad)**: pad 1 is EN1, pad 2 is bacBus A_PAYLOAD_EN (expander P06), pad 3 is R409 10k to GND. Close 1–2 to let A_PAYLOAD_EN switch the 5V eFuse. Close 2–3 to bias A_PAYLOAD_EN low by default. Close both for external control that defaults to off.
 - With only 1–2 closed, R408 (100k to +3V3_MUX) pulls A_PAYLOAD_EN high whenever nothing drives it, so the 5V rail comes up on and the pull-up also reaches the bus line. Close 2–3 as well unless another node biases A_PAYLOAD_EN.
 - **3V3 external control (JP402)**: close to let the processor's 3.3V_EN pin switch the 3V3 eFuse. This is a latch-off: the processor can only switch its own supply off, and the rail stays off until the carrier is power cycled. Full off/on cycling is being evaluated for v2.
 - Pin-compatible variants of the TPS259814A: latching (TPS25981L) and with an external FET driver (TPS259813x), see datasheet rev. C, p. 3.
-- INA3221 channel 3 (R427) is free for the user at TP401 (IN+) and TP402 (IN-). WARNING and CRITICAL of all channels are wire-ORed on PWR_ALERT to expander P6 (R429 10k pull-up).
+- INA3221 channel 3 (R427) is free for the user at TP401 (IN+) and TP402 (IN-). WARNING and CRITICAL of all channels are wire-ORed on PWR_ALERT to expander P07 (R429 10k pull-up).
 - bacBus 3V3_BKP is not connected on this board.
 - bacBus VBAT is only brought to TP106.
 
@@ -240,16 +240,16 @@ All on I2C_2 (MicroMod I2C1, pull-ups R108/R109 2k2):
 
 | Port | Net | Direction | Notes |
 |---|---|---|---|
-| P0 | A_EPS_OK | in | |
-| P1 | SAFE_MODE | in | |
-| P2 | A_3V3_BKP_EN | out | |
-| P3 | HDRM_EN | out | |
-| P4 | RF_EN | out | |
-| P5 | A_PAYLOAD_EN | out | R409 10k pull-down via JP401 2–3; switches the 5V eFuse via JP401 1–2 |
-| P6 | PWR_ALERT | in | active low, INA3221 WARNING and CRITICAL, R429 10k pull-up |
-| P7 | USER_LED | out | D103 via R103, R610 10k pull-down |
+| P01 | A_EPS_OK | in | |
+| P02 | SAFE_MODE | in | |
+| P03 | A_3V3_BKP_EN | out | |
+| P04 | HDRM_EN | out | |
+| P05 | RF_EN | out | |
+| P06 | A_PAYLOAD_EN | out | R409 10k pull-down via JP401 2–3; switches the 5V eFuse via JP401 1–2 |
+| P07 | PWR_ALERT | in | active low, INA3221 WARNING and CRITICAL, R429 10k pull-up |
+| P08 | USER_LED | out | D103 via R103, R610 10k pull-down |
 
-Bias resistors R603 to R610 are three-pad resistor jumpers (pull-up or pull-down). Only R610 is fitted, as a 10k pull-down on USER_LED (pads 1–2), so the LED stays off and P7 doesn't float while the expander is in reset or unconfigured. R603 to R609 are DNP so the carrier doesn't bias bacBus lines shared with other nodes; P0 to P5 float until something on the bus or firmware drives them. For bench tests without an EPS, enable the expander's internal pull-ups on A_EPS_OK and SAFE_MODE in firmware instead of fitting R603/R604. The expander's RESET is on MicroMod A1 (pin 38) with R602 10k pull-up.
+Bias resistors R603 to R610 are three-pad resistor jumpers (pull-up or pull-down). Only R610 is fitted, as a 10k pull-down on USER_LED (pads 1–2), so the LED stays off and P08 doesn't float while the expander is in reset or unconfigured. R603 to R609 are DNP so the carrier doesn't bias bacBus lines shared with other nodes; P01 to P06 float until something on the bus or firmware drives them. For bench tests without an EPS, enable the expander's internal pull-ups on A_EPS_OK and SAFE_MODE in firmware instead of fitting R603/R604. The expander's RESET is on MicroMod A1 (pin 38) with R602 10k pull-up.
 
 **Shared interrupt line**: the RTC INT, the expander INT and the function board I2C_INT are wire-ORed on MicroMod I2C_INT (pin 16) with R201 10k as the only pull-up (R302 and R601 are redundant with R201; they are in the schematic only, not on the PCB). All three sources are open-drain. Firmware must check every source on both I2C buses when the line goes low and keep servicing until it releases.
 
@@ -436,8 +436,8 @@ No fixed devices. Function board devices only.
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
-| R610 | 10k, pads 1–2 (GND) | USER_LED (P7) bias | LED off until firmware drives P7 |
-| R603 to R609 | DNP | Port bias resistors | P0 to P5 are bacBus lines, leave unbiased; P6 has R429 |
+| R610 | 10k, pads 1–2 (GND) | USER_LED (P08) bias | LED off until firmware drives P08 |
+| R603 to R609 | DNP | Port bias resistors | P01 to P06 are bacBus lines, leave unbiased; P07 has R429 |
 | R602 | 10k | RESET pull-up | |
 | R201 | 10k | Shared interrupt pull-up (pin 16) | R302 (RTC) and R601 (expander) are in the schematic only, not on the PCB |
 
@@ -495,7 +495,7 @@ No fixed devices. Function board devices only.
 
 - **D101** (white, silkscreen `3V3`): +3V3 present after the eFuse. Off: 3V3 rail off, eFuse tripped or JP102 open.
 - **D102** (white, silkscreen `5V`): +5V present after the eFuse. Off: 5V rail off, eFuse tripped or JP103 open.
-- **D103** (green, silkscreen `USR`): user LED on expander P7, for firmware status (BAC LED semantics: green = nominal). Off: firmware has not set P7, expander in reset or JP104 open.
+- **D103** (green, silkscreen `USR`): user LED on expander P08, for firmware status (BAC LED semantics: green = nominal). Off: firmware has not set P08, expander in reset or JP104 open.
 
 ### 10.3. Buttons
 
