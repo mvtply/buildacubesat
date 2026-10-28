@@ -188,6 +188,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -199,6 +200,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -210,6 +212,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -292,7 +295,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "1"
+      "sch_revision": "2"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -498,8 +501,8 @@
       "endpoint_off_grid": "warning",
       "extra_units": "error",
       "field_name_whitespace": "warning",
-      "footprint_filter": "ignore",
-      "footprint_link_issues": "warning",
+      "footprint_filter": "warning",
+      "footprint_link_issues": "ignore",
       "four_way_junction": "ignore",
       "global_label_dangling": "warning",
       "ground_pin_not_ground": "warning",
@@ -507,7 +510,7 @@
       "isolated_pin_label": "warning",
       "label_dangling": "error",
       "label_multiple_wires": "warning",
-      "lib_symbol_issues": "warning",
+      "lib_symbol_issues": "error",
       "lib_symbol_mismatch": "warning",
       "missing_bidi_pin": "warning",
       "missing_input_pin": "warning",
@@ -519,14 +522,15 @@
       "no_connect_dangling": "warning",
       "pin_not_connected": "error",
       "pin_not_driven": "error",
-      "pin_to_pin": "error",
+      "pin_to_pin": "ignore",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
       "simulation_model_issue": "ignore",
-      "single_global_label": "ignore",
+      "single_global_label": "warning",
       "stacked_pin_name": "warning",
       "unannotated": "error",
       "unconnected_wire_endpoint": "warning",
@@ -549,12 +553,12 @@
       {
         "bus_width": 12,
         "clearance": 0.15,
-        "diff_pair_gap": 0.0,
+        "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.0,
+        "diff_pair_width": 0.2,
         "line_style": 0,
-        "microvia_diameter": 0.6,
-        "microvia_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
         "name": "Default",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
@@ -567,35 +571,17 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.5,
-        "diff_pair_gap": 0.5,
-        "diff_pair_width": 0.18,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.15,
         "line_style": 0,
-        "microvia_diameter": 0.4,
-        "microvia_drill": 0.2,
-        "name": "CAN FD",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.18,
-        "tuning_profile": "",
-        "via_diameter": 0.5,
-        "via_drill": 0.2,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.5,
-        "diff_pair_gap": 0.0,
-        "diff_pair_width": 0.0,
-        "line_style": 0,
-        "microvia_diameter": 0.4,
-        "microvia_drill": 0.2,
-        "name": "M.2 HDI",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "100Ω differential",
+        "pcb_color": "rgb(132, 196, 90)",
         "priority": 1,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "schematic_color": "rgb(132, 196, 90)",
+        "track_width": 0.15,
         "tuning_profile": "",
         "via_diameter": 0.5,
         "via_drill": 0.2,
@@ -603,116 +589,114 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.3,
-        "diff_pair_gap": 0.0,
-        "diff_pair_width": 0.0,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.1,
         "line_style": 0,
-        "microvia_diameter": 0.0,
-        "microvia_drill": 0.0,
-        "name": "Power",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.5,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "120Ω differential",
+        "pcb_color": "rgb(67, 119, 253)",
+        "priority": 0,
+        "schematic_color": "rgb(67, 119, 253)",
+        "track_width": 0.1,
         "tuning_profile": "",
-        "via_diameter": 1.0,
-        "via_drill": 0.5,
+        "via_diameter": 0.5,
+        "via_drill": 0.2,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.5,
-        "diff_pair_gap": 0.0,
-        "diff_pair_width": 0.0,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.175,
         "line_style": 0,
-        "microvia_diameter": 0.0,
-        "microvia_drill": 0.0,
-        "name": "RF",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 3,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "50Ω single-ended",
+        "pcb_color": "rgb(200, 135, 50)",
+        "priority": 4,
+        "schematic_color": "rgb(200, 135, 50)",
+        "track_width": 0.175,
         "tuning_profile": "",
-        "via_diameter": 1.0,
-        "via_drill": 0.5,
+        "via_diameter": 0.5,
+        "via_drill": 0.2,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.5,
-        "diff_pair_gap": 0.2,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
         "diff_pair_width": 0.2,
         "line_style": 0,
-        "microvia_diameter": 0.4,
-        "microvia_drill": 0.2,
-        "name": "Signal (High Speed)",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 4,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "85Ω differential",
+        "pcb_color": "rgb(200, 200, 27)",
+        "priority": 3,
+        "schematic_color": "rgb(200, 200, 27)",
         "track_width": 0.2,
         "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "via_diameter": 0.5,
+        "via_drill": 0.2,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.5,
-        "diff_pair_gap": 0.0,
-        "diff_pair_width": 0.0,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.185,
         "line_style": 0,
-        "microvia_diameter": 0.0,
-        "microvia_drill": 0.0,
-        "name": "Signal (Logic, Control)",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 5,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "90Ω differential",
+        "pcb_color": "rgb(206, 108, 99)",
+        "priority": 2,
+        "schematic_color": "rgb(206, 108, 99)",
+        "track_width": 0.185,
         "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.5,
-        "diff_pair_gap": 0.2,
-        "diff_pair_width": 0.25,
-        "line_style": 0,
-        "microvia_diameter": 0.4,
-        "microvia_drill": 0.2,
-        "name": "USB 2.0 DP",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 6,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.25,
-        "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "via_diameter": 0.5,
+        "via_drill": 0.2,
         "wire_width": 6
       }
     ],
     "meta": {
       "version": 5
     },
-    "net_colors": null,
-    "netclass_assignments": null,
+    "net_colors": {},
+    "netclass_assignments": {},
     "netclass_patterns": [
       {
-        "netclass": "USB 2.0 DP",
-        "pattern": "/USB_D*"
+        "netclass": "100Ω differential",
+        "pattern": "/ETH*"
       },
       {
-        "netclass": "CAN FD",
-        "pattern": "/BACBUS_*_CAN_*"
+        "netclass": "100Ω differential",
+        "pattern": "/DPHY*"
       },
       {
-        "netclass": "Power",
-        "pattern": "*+5V*"
+        "netclass": "90Ω differential",
+        "pattern": "/PCIE*"
       },
       {
-        "netclass": "Power",
-        "pattern": "*+3V3*"
+        "netclass": "90Ω differential",
+        "pattern": "/*USB*_?"
+      },
+      {
+        "netclass": "120Ω differential",
+        "pattern": "/*_CAN_?_?"
+      },
+      {
+        "netclass": "50Ω single-ended",
+        "pattern": "/I2C*"
+      },
+      {
+        "netclass": "50Ω single-ended",
+        "pattern": "/SPI*"
+      },
+      {
+        "netclass": "50Ω single-ended",
+        "pattern": "/*_UART*"
       }
     ]
   },
@@ -771,26 +755,20 @@
         },
         {
           "group_by": true,
-          "label": "DNP",
-          "name": "${DNP}",
-          "show": true
-        },
-        {
-          "group_by": true,
-          "label": "Exclude from BOM",
-          "name": "${EXCLUDE_FROM_BOM}",
-          "show": true
-        },
-        {
-          "group_by": true,
-          "label": "Exclude from Board",
-          "name": "${EXCLUDE_FROM_BOARD}",
-          "show": true
-        },
-        {
-          "group_by": true,
           "label": "Footprint",
           "name": "Footprint",
+          "show": true
+        },
+        {
+          "group_by": true,
+          "label": "Manufacturer PN",
+          "name": "Manufacturer PN",
+          "show": true
+        },
+        {
+          "group_by": true,
+          "label": "DNP",
+          "name": "${DNP}",
           "show": true
         },
         {
@@ -798,16 +776,67 @@
           "label": "Datasheet",
           "name": "Datasheet",
           "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Exclude from BOM",
+          "name": "${EXCLUDE_FROM_BOM}",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Exclude from Board",
+          "name": "${EXCLUDE_FROM_BOARD}",
+          "show": false
         }
       ],
       "filter_string": "",
       "group_symbols": true,
-      "include_excluded_from_bom": true,
+      "include_excluded_from_bom": false,
       "name": "Default Editing",
       "sort_asc": true,
       "sort_field": "Reference"
     },
-    "bus_aliases": {},
+    "bus_aliases": {
+      "DPHY": [
+        "D0_N",
+        "D0_P",
+        "D1_N",
+        "D1_P",
+        "D2_N",
+        "D2_P",
+        "D3_N",
+        "D3_P",
+        "C_N",
+        "C_P"
+      ],
+      "ETH": [
+        "TRD0_P",
+        "TRD0_N",
+        "TRD1_P",
+        "TRD1_N",
+        "TRD2_P",
+        "TRD2_N",
+        "TRD3_P",
+        "TRD3_N"
+      ],
+      "PCIE": [
+        "nRST",
+        "nCLKREQ",
+        "nWAKE",
+        "TX_N",
+        "TX_P",
+        "RX_N",
+        "RX_P",
+        "CLK_N",
+        "CLK_P",
+        "PWR_EN"
+      ],
+      "USB": [
+        "D_P",
+        "D_N"
+      ]
+    },
     "connection_grid_size": 50.0,
     "drawing": {
       "dashed_lines_dash_length_ratio": 12.0,
@@ -818,7 +847,7 @@
       "hop_over_size_choice": 3,
       "intersheets_ref_own_page": false,
       "intersheets_ref_prefix": "",
-      "intersheets_ref_short": false,
+      "intersheets_ref_short": true,
       "intersheets_ref_show": false,
       "intersheets_ref_suffix": "",
       "junction_size_choice": 3,
