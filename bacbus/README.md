@@ -64,17 +64,17 @@ Several control and status signals were added to simplify system coordination:
 
 ---
 
-## Pinout
+## Pinout v4r2
 
 ### Table
 
 | Pin number | Pin name | Type | Bus domain | Notes |
 | --- | --- | --- | --- | --- |
-| 1 | <span style="background-color:#6f8fbf; padding:4px 6px; border-radius:4px;">CAN_1_H</span> | Differential signal | per bus | Primary CAN bus 1, high |
-| 2 | <span style="background-color:#6f8fbf; padding:4px 6px; border-radius:4px;">CAN_1_L</span> | Differential signal | per bus | Primary CAN bus 1, low |
+| 1 | <span style="background-color:#6f8fbf; padding:4px 6px; border-radius:4px;">CAN_1_L</span> | Differential signal | per bus | Primary CAN bus 1, low |
+| 2 | <span style="background-color:#6f8fbf; padding:4px 6px; border-radius:4px;">CAN_1_H</span> | Differential signal | per bus | Primary CAN bus 1, high |
 | 3, 4 | <span style="background-color:#9e9e9e; padding:4px 6px; border-radius:4px;">GND</span> | Ground | shared | Return path |
-| 5 | <span style="background-color:#6f8fbf; padding:4px 6px; border-radius:4px;">CAN_2_H</span> | Differential signal | per bus | Secondary CAN bus 2, high |
-| 6 | <span style="background-color:#6f8fbf; padding:4px 6px; border-radius:4px;">CAN_2_L</span> | Differential signal | per bus | Secondary CAN bus 2, low |
+| 5 | <span style="background-color:#6f8fbf; padding:4px 6px; border-radius:4px;">CAN_2_L</span> | Differential signal | per bus | Secondary CAN bus 2, low |
+| 6 | <span style="background-color:#6f8fbf; padding:4px 6px; border-radius:4px;">CAN_2_H</span> | Differential signal | per bus | Secondary CAN bus 2, high |
 | 7, 8 | <span style="background-color:#9e9e9e; padding:4px 6px; border-radius:4px;">GND</span> | Ground | shared | Return path |
 | 9 | <span style="background-color:#bfa34a; padding:4px 6px; border-radius:4px;">EPS_OK</span> | Flag / status | per bus | Main power rails status flag |
 | 10 | <span style="background-color:#bfa34a; padding:4px 6px; border-radius:4px;">SYNC_PULSE</span> | Control / timing | shared | System-wide timestamp sync |
