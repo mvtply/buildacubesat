@@ -160,14 +160,6 @@
           ""
         ],
         [
-          "clearance|142000000|108800000|604c75c7-5cc1-40e1-bba6-01f7584becd5|e18f03e3-d9cd-41bb-9a05-3b557cb2c87a",
-          ""
-        ],
-        [
-          "clearance|142000000|71200000|2d0875a5-9e6e-46e3-b46c-c111b1a01365|2edf18ce-1d1b-4ba5-bf75-5909dfbcf984",
-          ""
-        ],
-        [
           "clearance|142072501|128335806|6e695e99-9f91-4167-95ce-5ac758797b67|7df03d85-9f7f-46e4-8239-1e3b4174c51f",
           ""
         ],
@@ -185,10 +177,6 @@
         ],
         [
           "clearance|143565066|130996095|78b6f25b-25e4-4a65-91a4-8d4f3ab0c997|ddc14ae5-78c4-43a3-a4d0-b630a886710e",
-          ""
-        ],
-        [
-          "clearance|152250000|117000000|0ed9fd7b-db5e-41aa-8817-fbbd98115e6e|da282a89-1242-4ed9-b84b-732bf71c6658",
           ""
         ],
         [
@@ -407,7 +395,7 @@
         "silk_over_copper": "warning",
         "silk_overlap": "warning",
         "skew_out_of_range": "error",
-        "solder_mask_bridge": "ignore",
+        "solder_mask_bridge": "error",
         "starved_thermal": "error",
         "text_height": "warning",
         "text_on_edge_cuts": "error",
@@ -856,10 +844,10 @@
       "different_unit_net": "error",
       "duplicate_reference": "error",
       "duplicate_sheet_names": "error",
-      "endpoint_off_grid": "ignore",
+      "endpoint_off_grid": "warning",
       "extra_units": "error",
       "field_name_whitespace": "warning",
-      "footprint_filter": "ignore",
+      "footprint_filter": "warning",
       "footprint_link_issues": "ignore",
       "four_way_junction": "ignore",
       "global_label_dangling": "warning",
@@ -874,7 +862,7 @@
       "missing_input_pin": "warning",
       "missing_power_pin": "error",
       "missing_unit": "warning",
-      "multiple_net_names": "ignore",
+      "multiple_net_names": "warning",
       "net_not_bus_member": "warning",
       "no_connect_connected": "warning",
       "no_connect_dangling": "warning",
@@ -882,7 +870,7 @@
       "pin_not_driven": "error",
       "pin_to_pin": "ignore",
       "power_pin_not_driven": "error",
-      "same_local_global_label": "ignore",
+      "same_local_global_label": "warning",
       "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
@@ -1057,7 +1045,7 @@
       },
       {
         "netclass": "90Ω differential",
-        "pattern": "/*USB*_D?"
+        "pattern": "/*USB*_?"
       },
       {
         "netclass": "120Ω differential",
@@ -1073,7 +1061,7 @@
       },
       {
         "netclass": "50Ω single-ended",
-        "pattern": "/UART*"
+        "pattern": "/*_UART*"
       }
     ]
   },
@@ -1131,7 +1119,7 @@
           "show": true
         },
         {
-          "group_by": true,
+          "group_by": false,
           "label": "Footprint",
           "name": "Footprint",
           "show": true
@@ -1185,7 +1173,7 @@
           "show": true
         },
         {
-          "group_by": false,
+          "group_by": true,
           "label": "Manufacturer PN",
           "name": "Manufacturer PN",
           "show": true
