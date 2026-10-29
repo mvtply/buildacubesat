@@ -386,6 +386,7 @@ EPS main v2:
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.4.2 | 2026-10-29 | `ldo-40v-dfn6`: the bootstrap rail is now named `3V3_BKP` (was `3V3_AUX`) |
 | v0.4.1 | 2026-10-29 | `STM32F405RGT7` and `HUSB238-002DD` accepted for flight for now (EPS main v2r4) |
 | v0.4.0 | 2026-10-29 | All 14 unverified rows confirmed (lookup of 2026-10-28, Mänu's answers of 2026-10-29): `TMUX1309A-Q1` → orderable `TMUX1309AQBQBRQ1`, `MCP2517FDT-H/JHA` NRND confirmed and its wettable-flank note corrected, SiT8918 temperature codes, packaging suffixes in the notes; `qualification` gains `aec-q102` and `accepted` (rule 3), `TPS2121RUXR` accepted for flight; sections 3 and 4 regenerated, which also carries the `HUSB238-002DD` spelling of 2026-10-28 |
 | v0.3.0 | 2026-10-10 | Slot `ideal-diode-vqfn10` with `LM73100RPWR` for the PV side panels |
