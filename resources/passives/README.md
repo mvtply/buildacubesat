@@ -1,6 +1,6 @@
 # Passive defaults
 
-Go-to capacitors and resistors for Build a CubeSat (BAC) boards: one part per value, package and grade, with the data a schematic needs (footprint, tolerance, ratings, datasheet) and the data a purchase needs (MPN, LCSC, DigiKey). The CSV files are the source of truth; the tables in this README are generated from them. Rules for picking and adding parts are in section 3.
+Go-to capacitors and resistors for Build a CubeSat (BAC) boards: one part per value, package and grade, with the part's data (footprint, tolerance, ratings, datasheet) and the data a purchase needs (MPN, LCSC, DigiKey). A schematic carries only value and footprint (section 2.3); the BOM tool fills in the rest from here. The CSV files are the source of truth; the tables in this README are generated from them. Rules for picking and adding parts are in section 3.
 
 ## 1. Files
 
@@ -307,6 +307,7 @@ Numbers are plain and unformatted; display formatting (thousands separator, perc
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.3.4 | 2026-10-29 | Introduction: a schematic carries only value and footprint |
 | v0.3.3 | 2026-10-29 | Section 2.3: how the catalog picks dielectric and rating, and how to deviate |
 | v0.3.2 | 2026-10-29 | Section 2.3 rewritten for thin schematics: passives carry Value and Footprint only |
 | v0.3.1 | 2026-10-29 | Flight 10p 0603 `GCM1885C1H100FA16D` released for now for the EPS main v2r4 (decision 14) |

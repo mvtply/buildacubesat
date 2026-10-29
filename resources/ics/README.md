@@ -40,14 +40,14 @@ Where the reference is already qualified (AEC-Q100/Q101/Q200 or space grade) it 
 
 ### 2.4 KiCad fields
 
-| KiCad field | CSV column |
-| --- | --- |
-| Manufacturer | `manufacturer` |
-| Manufacturer PN | `mpn` |
-| Footprint | `footprint` (as used on the reference board; blank where no BAC board file was available) |
-| Datasheet | `datasheet` |
-| LCSC PN | `lcsc` |
-| Digikey PN | `digikey` |
+Schematics stay thin (see [Schematics and BOMs](../../README.md#schematics-and-boms)): an IC carries Reference, Value, Footprint, Datasheet and Description, plus `Manufacturer PN` – the one field the BOM tool resolves the part by. Manufacturer, LCSC and DigiKey numbers, ratings and the flight candidate stay in the catalog and reach the dev and flight BOMs from there. The parts catalog follows the same rule.
+
+| KiCad field | CSV column | Note |
+| --- | --- | --- |
+| Manufacturer PN | `mpn` | Exactly as in the CSV, packaging suffix included |
+| Footprint | `footprint` | As used on the reference board; blank where no BAC board file was available |
+| Datasheet | `datasheet` | Usually set by the library symbol |
+| Value | – | Free text, house style manufacturer short name plus part (`TI INA219BIDCN`) |
 
 ### 2.5 Sourcing
 
@@ -386,6 +386,7 @@ EPS main v2:
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.4.3 | 2026-10-29 | Section 2.4 rewritten for thin schematics: an IC carries its `Manufacturer PN`, the rest stays in the catalog |
 | v0.4.2 | 2026-10-29 | `ldo-40v-dfn6`: the bootstrap rail is now named `3V3_BKP` (was `3V3_AUX`) |
 | v0.4.1 | 2026-10-29 | `STM32F405RGT7` and `HUSB238-002DD` accepted for flight for now (EPS main v2r4) |
 | v0.4.0 | 2026-10-29 | All 14 unverified rows confirmed (lookup of 2026-10-28, Mänu's answers of 2026-10-29): `TMUX1309A-Q1` → orderable `TMUX1309AQBQBRQ1`, `MCP2517FDT-H/JHA` NRND confirmed and its wettable-flank note corrected, SiT8918 temperature codes, packaging suffixes in the notes; `qualification` gains `aec-q102` and `accepted` (rule 3), `TPS2121RUXR` accepted for flight; sections 3 and 4 regenerated, which also carries the `HUSB238-002DD` spelling of 2026-10-28 |
