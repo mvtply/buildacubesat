@@ -6,5 +6,7 @@ The third collection next to the passives and the ICs: connectors, switches, LED
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 0.2.2 | 2026-10-29 | USB-C `12402054M611A`: height (9.04 mm) moved from the symbol into the notes. |
+| 0.2.1 | 2026-10-29 | Accepted for flight for now (EPS main v2r4): the 1 × 2 header `61300211021`, USB-C `12402054M611A`, crystals `12.87180` and `ECS-200-9-33B-CTP-TR`, diode `BAS116LT1G`, MOSFET `AONR21307`. |
 | 0.2.0 | 2026-10-29 | Every row confirmed (lookup of 2026-10-28, Mänu's answers of 2026-10-29) except the new Keystone 5136, DigiKey cut-tape codes and datasheet links added; `accepted` on seven slots (M.2 Key M bacBus and Key E, USB-C 16P, SWD header, coin cell retainer, side tactile switch, M2.5 spacer); Snaptron FB07 replaced by Keystone 5136; flight rows for the white (ROHM `CSL1101WBDW1(C)`), green (Vishay `TLMG1100-GS15`) and amber (Vishay `TLMO1000-GS15`) LEDs; BAT60A removed (BAS116LT1G replaces it on the EPS); `61300811821` is a 1 × 8 socket, `7443844020022` a WE-MXGI, `DX07S016JA1R1500` top-mount. |
 | 0.1.0 | 2026-10-28 | First draft: the 30 parts the boards carried on this date, taken from their symbol fields, all unverified, no LCSC or DigiKey numbers yet. |

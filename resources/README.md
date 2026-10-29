@@ -24,6 +24,9 @@ Go-to parts for BAC boards. Each catalog is a CSV file – the source of truth, 
 
 - **[Passives](passives/)**: Capacitors and resistors, one part per value, package and grade (dev and flight), with tolerance, ratings, KiCad footprint, MPN, LCSC and DigiKey numbers. The reasoning behind the choices is in `decisions.md`.
 - **[ICs](ics/)**: Commonly used ICs, grouped by function and footprint. Each group lists the part fitted on the reference board, footprint-compatible alternatives – different behavior (such as the TCAN33x transceivers), automotive, enhanced-product or space grade – and the preferred flight candidate.
+- **[Parts](parts/)**: Everything else that gets bought – connectors, switches, LEDs, holders, spacers, crystals, discretes – in the same columns as the ICs.
+
+Schematics carry value and footprint, plus the manufacturer part number on everything that is not a passive; the dev and flight BOMs are resolved against these catalogs. See [Schematics and BOMs](../README.md#schematics-and-boms) in the main README.
 
 ## PCBWay Stackups
 Stackup specifications for PCBWay 4- and 6-layer boards with 1 oz or 2 oz outer and 1 oz inner copper, as referenced in the board READMEs.

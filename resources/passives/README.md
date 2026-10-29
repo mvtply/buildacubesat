@@ -31,20 +31,16 @@ A dev part and its flight counterpart share value and package. Shunts are the ex
 
 ### 2.3 KiCad fields
 
-Suggested mapping from CSV columns to symbol fields on BAC boards:
+Schematics stay thin (see [Schematics and BOMs](../../README.md#schematics-and-boms)): a passive carries only these fields, and everything else in the CSV reaches the BOM through the BOM tool.
 
 | KiCad field | CSV column | Note |
 | --- | --- | --- |
 | Value | `value` | R-notation as written in BAC schematics: `4k7`, `60R4`, `2u2`, `4n7`; below 1 µF as `0.1u`, `0.22u` |
-| Footprint | `footprint` | KiCad standard library name; blank for four-terminal shunts, which use a board-library footprint |
-| Datasheet | `datasheet` | Manufacturer page or PDF |
-| Manufacturer | `manufacturer` | |
-| MPN | `mpn` | Exact ordering code including packaging suffix |
-| LCSC | `lcsc` | Dev parts only need this |
-| Tolerance | `tolerance` | Stored as a fraction (`0.01`); write `1%` in the field |
-| Voltage | `voltage_v` | Capacitors |
-| Power | `power_w` | Resistors; the rating to design against |
-| Package | `package` | Imperial code |
+| Footprint | `package` | A footprint whose name contains the package code – the BAC library's `R-0603`, `C-0603-0.1u`, `R-Shunt-0612-4T`; the `footprint` column gives the KiCad standard equivalent |
+| Datasheet | – | Empty; the datasheet is in the catalog row (`datasheet`) |
+| Description | – | Generic: `Resistor`, `Capacitor` |
+
+Manufacturer, MPN, LCSC, tolerance, voltage, power and package are not stored on the symbol. The `bac R` and `bac C` symbols also bring empty `BOM` and `DNP` fields; `BOM` is the field the interactive BOM reads to mark a part as not fitted.
 
 ### 2.4 Sourcing gates
 
@@ -89,7 +85,7 @@ Sorted by value, package, grade. Tolerance and voltage are the manufacturer rati
 | 10p | 0402 | dev | default | `CC0402JRNPO9BN100` | C0G | 50 | 5 % | standard | commercial | active | C106199 |
 | 10p | 0402 | flight | default | `GCM1555C1H100FA16D` | C0G | 50 | 1 % | standard | aec-q200 | proposal | C161145 |
 | 10p | 0603 | dev | default | `CC0603JRNPO9BN100` | C0G | 50 | 5 % | standard | commercial | active | C106245 |
-| 10p | 0603 | flight | default | `GCM1885C1H100FA16D` | C0G | 50 | 1 % | standard | aec-q200 | proposal | C126541 |
+| 10p | 0603 | flight | default | `GCM1885C1H100FA16D` | C0G | 50 | 1 % | standard | aec-q200 | active | C126541 |
 | 100p | 0603 | dev | default | `CC0603JRNPO9BN101` | C0G | 50 | 5 % | standard | commercial | active | C14665 |
 | 100p | 0603 | flight | default | `GCM1885C1H101JA16D` | C0G | 50 | 5 % | standard | aec-q200 | active | C126543 |
 | 470p | 0603 | dev | default | `CC0603JRNPO9BN471` | C0G | 50 | 5 % | standard | commercial | active | C106211 |
@@ -300,7 +296,7 @@ Numbers are plain and unformatted; display formatting (thousands separator, perc
 
 - Flight 62k 0603 `TNPW060362K0FHEA`: the LCSC number found (C2131650) is already on `TNPW060322K0FHEA` (22k 0603 flight). One of the two is wrong; the 62k LCSC cell stays blank until checked.
 - `GCJ21BC71E106KE02L` (flight 10u 0805 X7S): MPN confirmed at Farnell (4813849); no LCSC or DigiKey listing.
-- Flight 10p 1 % C0G (0402 and 0603) is a proposal pending the tolerance decision (decision 14).
+- Flight 10p 1 % C0G: 0603 released for now (EPS main v2r4); 0402 is still a proposal pending the tolerance decision (decision 14).
 - Flight polymer proposals `T598B476M010ATE070` (buck output, 1411) and `T598D476M025ATE060` (buck input, 2917) need a land-pattern check and converter loop/ripple validation (decision 6).
 - 5 flight rows have no LCSC number and 1 no DigiKey code. The flight gate does not need them.
 - The flight power policy (decision 25) is a proposal awaiting approval.
@@ -309,6 +305,8 @@ Numbers are plain and unformatted; display formatting (thousands separator, perc
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.3.2 | 2026-10-29 | Section 2.3 rewritten for thin schematics: passives carry Value and Footprint only |
+| v0.3.1 | 2026-10-29 | Flight 10p 0603 `GCM1885C1H100FA16D` released for now for the EPS main v2r4 (decision 14) |
 | v0.3.0 | 2026-10-29 | Decision 29 closed as an accepted exception: the TFT shunts stay, dev 20m and 50m `active` without LCSC (PCBWay, who assemble Build a CubeSat boards, source the TFT shunts outside LCSC); the 50m dev part is accepted for flight (new flight row); `qualification` gains `accepted` |
 | v0.2.0 | 2026-10-09 | Sourcing numbers filled in for 40 rows; DigiKey reel listings moved from `notes` to `digikey` (decision 31); 657k dev unified with the flight part (decision 30); dev 2m and flight 50m 1206 rows removed, 20m accepted, shunt family replacement opened (decision 29) |
 | v0.1.0 | 2026-10-08 | Initial release: 55 capacitor rows and 100 resistor rows consolidated from the EPS v2r3, CM5 carrier v2r1, buck module v2r2, charger module v1r3 and MCU carrier BOMs; decisions 1–28 |
