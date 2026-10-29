@@ -21,7 +21,7 @@ Consolidated from the EPS v2r3, CM5 carrier v2r1, buck module v2r2, charger modu
 | 11 | Flight | 10u and 22u X7S (±22 %) vs X7R (±15 %) | X7S accepted after an effective-capacitance review. X7R alternatives listed: 10u 25 V in 1210; 22u 16 V soft in 1210 for ≤5 V rails only. | Resolved, conditional |
 | 12 | Flight | 0402 and 0603 terminations | No qualified soft-termination 0402 verified; keep standard-termination automotive 0402 and review placement for board flex. Standard 0603 alternatives are listed next to the soft GCJ defaults. | Resolved |
 | 13 | All | 2u2 and 4u7 package policy | 0805 for both grades. Existing 0603 placements need PCB changes; buck C9 is already 0805. | Resolved |
-| 14 | All | 10p tolerance | 0.1 % (±0.01 pF) has no verified automotive candidate. Dev uses 5 %; flight proposes 1 % in 0402 and 0603. Validate the oscillator load and parasitic budget. | Tolerance proposal |
+| 14 | All | 10p tolerance | 0.1 % (±0.01 pF) has no verified automotive candidate. Dev uses 5 %; flight proposes 1 % in 0402 and 0603. Validate the oscillator load and parasitic budget. 2026-10-29: the 0603 1 % part is released for now for the EPS main v2r4; 0402 stays a proposal. | 0603 accepted for now; 0402 proposal |
 | 15 | All | 10p, 470p, 560p dielectric | C0G/NP0 for these small precision values (560p replaces an X7R on the CM5). | Resolved |
 | 16 | Dev | LCSC availability | Dev release requires an exact LCSC listing in the same package. Performance may change (tolerance, TCR), the footprint may not. Rows without a listing are `sourcing-open` or `proposal`. | Sourcing gate |
 | 17 | EPS shunts | 2m retained, 20m added | Keep the legacy 2m rows; add the 20m four-terminal 0612 proposal (dev `D1CPA0612QR020FF-T50`, flight `…FFA-T50`) for the next EPS revision. Check continuous current against the power policy (25). 2026-10-09: 20m accepted for now; dev 2m row removed. | Accepted (29) |
@@ -58,6 +58,7 @@ Open items are tracked in README.md section 7.
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.3.1 | 2026-10-29 | Decision 14: flight 10p 0603 released for now |
 | v0.3.0 | 2026-10-29 | Decision 29 closed as an accepted exception; decisions 17 and 18 statuses and the sourcing table follow |
 | v0.2.0 | 2026-10-09 | Decisions 17 and 18 updated; decisions 29–31 added; sourcing table updated |
 | v0.1.0 | 2026-10-08 | Initial log, decisions 1–28 |
