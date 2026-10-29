@@ -24,8 +24,8 @@ Consolidated from the EPS v2r3, CM5 carrier v2r1, buck module v2r2, charger modu
 | 14 | All | 10p tolerance | 0.1 % (±0.01 pF) has no verified automotive candidate. Dev uses 5 %; flight proposes 1 % in 0402 and 0603. Validate the oscillator load and parasitic budget. | Tolerance proposal |
 | 15 | All | 10p, 470p, 560p dielectric | C0G/NP0 for these small precision values (560p replaces an X7R on the CM5). | Resolved |
 | 16 | Dev | LCSC availability | Dev release requires an exact LCSC listing in the same package. Performance may change (tolerance, TCR), the footprint may not. Rows without a listing are `sourcing-open` or `proposal`. | Sourcing gate |
-| 17 | EPS shunts | 2m retained, 20m added | Keep the legacy 2m rows; add the 20m four-terminal 0612 proposal (dev `D1CPA0612QR020FF-T50`, flight `…FFA-T50`) for the next EPS revision. Check continuous current against the power policy (25). 2026-10-09: 20m accepted for now; dev 2m row removed. | Accepted, interim (29) |
-| 18 | MCU carrier R426, R427, R430 | 50m `D1CPC0306QR050FF-T50` | Dev part retained with the existing four-pad 0306 footprint although it has no LCSC listing (conflict with 16 recorded). Flight proposal `WRL1206L4R050DA-T5` (1206 four-pad) declined 2026-10-09: no footprint change. No flight part yet. | Retained, flight open (29) |
+| 17 | EPS shunts | 2m retained, 20m added | Keep the legacy 2m rows; add the 20m four-terminal 0612 proposal (dev `D1CPA0612QR020FF-T50`, flight `…FFA-T50`) for the next EPS revision. Check continuous current against the power policy (25). 2026-10-09: 20m accepted for now; dev 2m row removed. | Accepted (29) |
+| 18 | MCU carrier R426, R427, R430 | 50m `D1CPC0306QR050FF-T50` | Dev part retained with the existing four-pad 0306 footprint although it has no LCSC listing (conflict with 16 recorded). Flight proposal `WRL1206L4R050DA-T5` (1206 four-pad) declined 2026-10-09: no footprint change. No flight part yet. | Retained; accepted for flight (29) |
 | 19 | Buck C1, C2 | 25 V polymer category voltage 16.75 V at 125 °C | Input is 12 V and 125 °C is unlikely. Keep dev `T591D476M025ATE060`; flight `T598D476M025ATE060`. Not suitable for a future 17 V VBAT input at 125 °C. | Resolved |
 | 20 | All | Bulk capacitor height | Low profile required: output ≤2.0 mm, input ≤3.1 mm. The 8 mm hybrid aluminum can (`EEHZC1H470V`) is removed. Verify assembled clearance. | Resolved |
 | 21 | EPS C1103, R1103 | Former DNP options (`KTF350B226K55NHT00`, `D1WEL0603MR005F-T5`) | Both removed from the design and from the catalog. | Removed |
@@ -36,7 +36,7 @@ Consolidated from the EPS v2r3, CM5 carrier v2r1, buck module v2r2, charger modu
 | 26 | EPS R806 | 0R jumper is a configuration setting | Dev `RC0603JR-070RL`, flight `MCT0603MZ0000ZP500`; manufacturer current ratings apply, no high-current concern. | Resolved |
 | 27 | All | MLCC effective capacitance | Budget the minimum at maximum DC bias, tolerance, temperature and aging from manufacturer curves. A higher voltage rating alone does not guarantee capacitance. | Rule, README 3.1 |
 | 28 | All | Converter capacitors | Validate the allowed C/ESR window, ripple at actual temperature and frequency, startup, transients and loop stability before any replacement. | Rule, README 3.1 |
-| 29 | All shunts | TFT four-terminal shunts lack LCSC listings | Find a four-terminal shunt family listed at both LCSC and DigiKey, in the existing footprints (0612 for 2m/20m, 0306 for 50m), with a flight-grade member. TFT rows stay as interim parts. | Open |
+| 29 | All shunts | TFT four-terminal shunts lack LCSC listings | Find a four-terminal shunt family listed at both LCSC and DigiKey, in the existing footprints (0612 for 2m/20m, 0306 for 50m), with a flight-grade member. TFT rows stay as interim parts. 2026-10-29: closed as an accepted exception – PCBWay, who assemble Build a CubeSat boards, source the TFT shunts outside LCSC, so dev 20m and 50m are `active` without LCSC; the 50m dev part (no AEC-Q200 CPC0306 exists) is accepted for flight. | Accepted exception |
 | 30 | Charger 657k | Dev `RN73H1JTTD6573B50` (0.1 %) had no LCSC stock | Dev uses the flight part `RN73H1JTTD6573F100` (1 %, 100 ppm, AEC-Q200, LCSC C4209350); one MPN for both grades. | Resolved |
 | 31 | All | DigiKey column | `digikey` holds the cut-tape code where verified, otherwise the verified reel listing, marked in `notes`. Replaces the earlier rule of keeping reel-only codes in `notes`. | Rule, README 2.4 |
 
@@ -49,8 +49,8 @@ Open items are tracked in README.md section 7.
 | Dev 657k | Unified with flight `RN73H1JTTD6573F100`, LCSC C4209350 (2026-10-09) | `active` |
 | Dev buck input `T591D476M025ATE060` | LCSC C19941073 confirmed | `active` |
 | Dev EPS 2m `D1CPA0612RR002FF-T50` | Row removed (2026-10-09) | – |
-| Dev EPS 20m `D1CPA0612QR020FF-T50` | Accepted; DigiKey reel listing only, not at LCSC | `sourcing-open` |
-| Dev MCU carrier 50m `D1CPC0306QR050FF-T50` | Not listed at LCSC; retained by decision 18 | `sourcing-open` |
+| Dev EPS 20m `D1CPA0612QR020FF-T50` | Accepted; DigiKey reel listing only, not at LCSC; sourced by PCBWay (decision 29) | `active` |
+| Dev MCU carrier 50m `D1CPC0306QR050FF-T50` | Not listed at LCSC; retained by decision 18, sourced by PCBWay and accepted for flight (decision 29) | `active` |
 | Flight 10u 0805 `GCJ21BC71E106KE02L` | MPN confirmed at Farnell (4813849); not at LCSC or DigiKey | `conditional` |
 | Flight 62k 0603 `TNPW060362K0FHEA` | LCSC number found (C2131650) duplicates the 22k 0603 flight row; left blank | `active` |
 
@@ -58,5 +58,6 @@ Open items are tracked in README.md section 7.
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.3.0 | 2026-10-29 | Decision 29 closed as an accepted exception; decisions 17 and 18 statuses and the sourcing table follow |
 | v0.2.0 | 2026-10-09 | Decisions 17 and 18 updated; decisions 29–31 added; sourcing table updated |
 | v0.1.0 | 2026-10-08 | Initial log, decisions 1–28 |

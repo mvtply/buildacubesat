@@ -19,7 +19,7 @@ Codeberg renders the CSV files as tables in the file view. Column definitions ar
 - `dev` – commercial parts, sourced at LCSC, used on every board revision for development and education builds.
 - `flight` – AEC-Q200 parts, soft termination where a qualified part exists, swapped in by value and package for flight builds.
 
-A dev part and its flight counterpart share value and package. Shunts are the exception while a replacement family is open (decision 29): 2m has a flight row only, 50m a dev row only. Flight-only alternatives in a larger package (10u in 1210) are marked as such. Where one part meets both gates, dev and flight rows carry the same MPN (657k, decision 30).
+A dev part and its flight counterpart share value and package. Shunts are the exception (decision 29): 2m has a flight row only, and the 50m flight row is the dev part, accepted for flight. Flight-only alternatives in a larger package (10u in 1210) are marked as such. Where one part meets both gates, dev and flight rows carry the same MPN (657k, decision 30).
 
 ### 2.2 Picking a part
 
@@ -48,7 +48,7 @@ Suggested mapping from CSV columns to symbol fields on BAC boards:
 
 ### 2.4 Sourcing gates
 
-- Dev gate: the exact MPN has an LCSC listing in the same package. A row without `lcsc` is `sourcing-open` or `proposal`, never `active`. Listings do not guarantee live stock; recheck at order time.
+- Dev gate: the exact MPN has an LCSC listing in the same package. A row without `lcsc` is `sourcing-open` or `proposal`, never `active` – except the TFT shunts, an accepted exception: PCBWay, who assemble Build a CubeSat boards, source the TFT shunts outside LCSC (decision 29). Listings do not guarantee live stock; recheck at order time.
 - Flight gate: manufacturer MPN and qualification. `lcsc` and `digikey` are conveniences; a blank means not verified on the `checked` date, not unavailable.
 - `digikey` holds the cut-tape code where one was verified, otherwise the verified reel listing; `notes` then says "DigiKey code is a full-reel listing" (decision 31). Full reel is usually the cut-tape code with `-2-ND` instead of `-1-ND` (or `TR-ND` instead of `CT-ND`), Digi-Reel `-6-ND` or `DKR-ND`.
 
@@ -151,9 +151,10 @@ Sorted by value, package, grade. `P` is `power_w`, the rating to design against.
 | 0R | 0603 | dev | jumper | `RC0603JR-070RL` | jumper |  |  |  | commercial | active | C95177 |
 | 0R | 0603 | flight | jumper | `MCT0603MZ0000ZP500` | jumper |  |  |  | aec-q200 | active | C4085635 |
 | 2m | 0612 | flight | shunt | `D1CPA0612RR002FFA-T50` | metal-foil | 1 % | 100 | 1 | aec-q200 | active |  |
-| 20m | 0612 | dev | shunt | `D1CPA0612QR020FF-T50` | metal-foil | 1 % | 50 | 1 | commercial | sourcing-open |  |
+| 20m | 0612 | dev | shunt | `D1CPA0612QR020FF-T50` | metal-foil | 1 % | 50 | 1 | commercial | active |  |
 | 20m | 0612 | flight | shunt | `D1CPA0612QR020FFA-T50` | metal-foil | 1 % | 50 | 1 | aec-q200 | active |  |
-| 50m | 0306 | dev | shunt | `D1CPC0306QR050FF-T50` | metal-alloy | 1 % | 50 | 0.333 | commercial | sourcing-open |  |
+| 50m | 0306 | dev | shunt | `D1CPC0306QR050FF-T50` | metal-alloy | 1 % | 50 | 0.333 | commercial | active |  |
+| 50m | 0306 | flight | shunt | `D1CPC0306QR050FF-T50` | metal-alloy | 1 % | 50 | 0.333 | accepted | active |  |
 | 10R | 0603 | dev | default | `RT0603BRD0710RL` | thin-film | 0.1 % | 25 | 0.1 | commercial | active | C861082 |
 | 10R | 0603 | flight | default | `TNPW060310R0BEEA` | thin-film | 0.1 % | 25 | 0.11 | aec-q200 | active | C844675 |
 | 22R | 0402 | dev | default | `RC0402FR-0722RL` | thick-film | 1 % | 100 | 0.062 | commercial | active | C114765 |
@@ -264,7 +265,7 @@ Common to both files:
 | `mpn` | text | Exact manufacturer ordering code |
 | `tolerance` | number | Fraction: `0.01` = 1 % |
 | `temp_min_c`, `temp_max_c` | number | Operating temperature range in °C |
-| `qualification` | enum | `commercial`, `aec-q200` |
+| `qualification` | enum | `commercial`, `aec-q200`, `accepted` (no qualified part; fitted to flight builds by decision) |
 | `role` | enum | `default`, `alternative`, `shunt`, `jumper` |
 | `status` | enum | `active`, `conditional`, `proposal`, `sourcing-open` |
 | `lcsc` | text | LCSC part number `C…`; blank = not verified |
@@ -297,17 +298,17 @@ Numbers are plain and unformatted; display formatting (thousands separator, perc
 
 ## 7. Open items
 
-- Four-terminal shunts (decision 29): find a family listed at both LCSC and DigiKey for 2m and 20m in 0612 and 50m in 0306, keeping the existing four-pad footprints. Until then the TFT rows stay: dev 20m and 50m are `sourcing-open` (no LCSC), 2m has no dev row and 50m no flight row.
 - Flight 62k 0603 `TNPW060362K0FHEA`: the LCSC number found (C2131650) is already on `TNPW060322K0FHEA` (22k 0603 flight). One of the two is wrong; the 62k LCSC cell stays blank until checked.
 - `GCJ21BC71E106KE02L` (flight 10u 0805 X7S): MPN confirmed at Farnell (4813849); no LCSC or DigiKey listing.
 - Flight 10p 1 % C0G (0402 and 0603) is a proposal pending the tolerance decision (decision 14).
 - Flight polymer proposals `T598B476M010ATE070` (buck output, 1411) and `T598D476M025ATE060` (buck input, 2917) need a land-pattern check and converter loop/ripple validation (decision 6).
-- 4 flight rows have no LCSC number and 1 no DigiKey code. The flight gate does not need them.
+- 5 flight rows have no LCSC number and 1 no DigiKey code. The flight gate does not need them.
 - The flight power policy (decision 25) is a proposal awaiting approval.
 
 ## 8. Version history
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.3.0 | 2026-10-29 | Decision 29 closed as an accepted exception: the TFT shunts stay, dev 20m and 50m `active` without LCSC (PCBWay, who assemble Build a CubeSat boards, source the TFT shunts outside LCSC); the 50m dev part is accepted for flight (new flight row); `qualification` gains `accepted` |
 | v0.2.0 | 2026-10-09 | Sourcing numbers filled in for 40 rows; DigiKey reel listings moved from `notes` to `digikey` (decision 31); 657k dev unified with the flight part (decision 30); dev 2m and flight 50m 1206 rows removed, 20m accepted, shunt family replacement opened (decision 29) |
 | v0.1.0 | 2026-10-08 | Initial release: 55 capacitor rows and 100 resistor rows consolidated from the EPS v2r3, CM5 carrier v2r1, buck module v2r2, charger module v1r3 and MCU carrier BOMs; decisions 1–28 |
