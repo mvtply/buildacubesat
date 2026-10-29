@@ -6,13 +6,13 @@
 	(paper "A4")
 	(title_block
 		(title "Build a CubeSat Breadboard PCB v2")
-		(date "2026-09-04")
-		(rev "1.1")
-		(company "Build a CubeSat")
+		(date "2026-10-26")
+		(rev "2")
+		(company "nihil.space GmbH")
 		(comment 1 "Manuel Imboden")
 		(comment 2 "CERN OHL-S 2.0")
 		(comment 3 "https://buildacubesat.space")
-		(comment 4 "https://bac.page/breadboard-v2r1")
+		(comment 4 "https://bac.page/breadboard-v2r2")
 	)
 	(lib_symbols
 		(symbol "Mechanical:MountingHole_Pad"
@@ -9782,7 +9782,7 @@
 		)
 		(uuid "12e68717-a0a7-49f6-8760-84a8a8d0da7e")
 	)
-	(label "A_3V3_AUX_EN"
+	(label "A_3V3_BKP_EN"
 		(at 232.41 43.18 180)
 		(effects
 			(font
@@ -10042,7 +10042,7 @@
 		)
 		(uuid "ded6f67b-52b5-4c3f-b62d-4d51f4227e26")
 	)
-	(label "A_3V3_AUX_EN"
+	(label "A_3V3_BKP_EN"
 		(at 151.13 130.81 0)
 		(effects
 			(font
@@ -11764,7 +11764,7 @@
 				)
 			)
 		)
-		(property "Value" "3V3_AUX"
+		(property "Value" "3V3_BKP"
 			(at 226.695 25.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17891,7 +17891,7 @@
 				)
 			)
 		)
-		(property "Value" "3V3_AUX"
+		(property "Value" "3V3_BKP"
 			(at 156.845 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21582,7 +21582,7 @@
 				(justify left top)
 			)
 		)
-		(pin "3V3_AUX" passive
+		(pin "3V3_BKP" passive
 			(at 233.68 27.94 180)
 			(uuid "10c94cd2-8a73-4a8e-9f84-0a38fed2948c")
 			(effects
@@ -21592,7 +21592,7 @@
 				(justify left)
 			)
 		)
-		(pin "A_3V3_AUX_EN" passive
+		(pin "A_3V3_BKP_EN" passive
 			(at 233.68 43.18 180)
 			(uuid "bd98c800-44d0-4372-ba9f-578ff175821d")
 			(effects
