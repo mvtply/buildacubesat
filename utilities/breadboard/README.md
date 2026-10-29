@@ -28,7 +28,7 @@
 
 ## Overview
 
-The Utility Breadboard PCB is a development and integration tool that breaks out bacBus signals onto standard 2.54 mm header pitch for prototyping on a breadboard. It supports bacBus pinout v4 and can be populated as either a bacBus A or B variant. Power rails (VBAT, 3V3 AUX, 3V3 MAIN, 5V MAIN) and all routable system signals are exposed, making it suitable for bench bring-up, subsystem integration testing, and firmware development.
+The Utility Breadboard PCB is a development and integration tool that breaks out bacBus signals onto standard 2.54 mm header pitch for prototyping on a breadboard. It supports bacBus pinout v4 and can be populated as either a bacBus A or B variant. Power rails (VBAT, 3V3 BKP, 3V3 MAIN, 5V MAIN) and all routable system signals are exposed, making it suitable for bench bring-up, subsystem integration testing, and firmware development.
 
 Due to the 2-layer stackup, a subset of signals cannot be routed through (see [Known Limitations](#known-limitations--design-decisions)).
 
@@ -51,7 +51,7 @@ Due to the 2-layer stackup, a subset of signals cannot be routed through (see [K
 ## Connectors and Interfaces
 
 - **bacBus (A or B)**: Single bacBus connector on the Ym edge (bacBus pinout v4). The board is symmetric — install at 0° for bacBus A position, or rotate 180° for bacBus B position.
-- **Power buses**: VBAT, 3V3 AUX, 3V3 MAIN, 5V MAIN broken out to 2.54 mm spaced, 1 mm diameter PTH
+- **Power buses**: VBAT, 3V3 BKP, 3V3 MAIN, 5V MAIN broken out to 2.54 mm spaced, 1 mm diameter PTH
 - **System signals**: All routable bacBus system signals broken out to 2.54 mm spaced, 1 mm diameter PTH
 - **GPIO**: GPIO 9 and GPIO 10 broken out to 2.54 mm spaced, 1 mm diameter PTH
 
@@ -65,7 +65,7 @@ Due to the 2-layer stackup, a subset of signals cannot be routed through (see [K
 | Version | Date | Summary |
 |---|---|---|
 | v2r1.1 | 2026-09-04 | Implements solder mask changes for bacBus v4r2 (flip CAN H and L) and new docs URL |
-| v2r1 | 2026-05-07 | New PCB edge cuts v3r1 (85 mm × 85 mm); bacBus pinout v4; all routable system signals broken out; GPIO 9 and 10 broken out; VBAT, 3V3 AUX, 3V3 MAIN, 5V MAIN power rails exposed |
+| v2r1 | 2026-05-07 | New PCB edge cuts v3r1 (85 mm × 85 mm); bacBus pinout v4; all routable system signals broken out; GPIO 9 and 10 broken out; VBAT, 3V3 BKP, 3V3 MAIN, 5V MAIN power rails exposed |
 | v1r1 | 2025-05-14 | Initial release for bacBus v3rX |
 
 ## Notes

@@ -41,7 +41,7 @@ To reach from the EPS to the first board on the Zm side, the 35 or 40 mm interco
 
 *   **VBAT is now exposed for power delivery**, not only voltage sensing
 *   Improved routing for **power rails on the EPS**
-*   Dedicated auxiliary 3.3 V rail support
+*   Dedicated backup 3.3 V rail support
 
 ### System-wide control signals
 
@@ -49,7 +49,7 @@ Several control and status signals were added to simplify system coordination:
 
 *   `EPS_OK`: indicates EPS rails are enabled and nominal
 *   `SAFE_MODE`: forces nodes into safe configuration
-*   `3V3_AUX_EN`: enables auxiliary 3.3V rail
+*   `3V3_BKP_EN`: enables backup 3.3V rail
 *   `HDRM_EN`: enables hold-down release mechanism deployment
 *   `RF_EN`: enables RF subsystems
 *   `PAYLOAD_EN`: enables payload subsystem
@@ -79,14 +79,14 @@ Several control and status signals were added to simplify system coordination:
 | 9 | <span style="background-color:#bfa34a; padding:4px 6px; border-radius:4px;">EPS_OK</span> | Flag / status | per bus | Main power rails status flag |
 | 10 | <span style="background-color:#bfa34a; padding:4px 6px; border-radius:4px;">SYNC_PULSE</span> | Control / timing | shared | System-wide timestamp sync |
 | 11 | <span style="background-color:#bfa34a; padding:4px 6px; border-radius:4px;">SAFE_MODE</span> | Flag / status | shared | System safe-mode control |
-| 12 | <span style="background-color:#bfa34a; padding:4px 6px; border-radius:4px;">3V3_AUX_EN</span> | Control / power | per bus | Auxiliary 3.3V enable |
+| 12 | <span style="background-color:#bfa34a; padding:4px 6px; border-radius:4px;">3V3_BKP_EN</span> | Control / power | per bus | Backup 3.3V enable |
 | 13 | <span style="background-color:#bfa34a; padding:4px 6px; border-radius:4px;">HDRM_EN</span> | Control / inhibit | shared | Hold-down release enable |
 | 14 | <span style="background-color:#bfa34a; padding:4px 6px; border-radius:4px;">RF_EN</span> | Control / inhibit | shared | RF subsystem enable |
 | 15 | <span style="background-color:#bfa34a; padding:4px 6px; border-radius:4px;">PAYLOAD_EN</span> | Control / payload | per bus | Payload power / enable control |
 | 16-23 | <span style="background-color:#59c959; padding:4px 6px; border-radius:4px;">GPIO 1-8</span> | GPIO | per bus | User-defined |
 | 24-29 | <span style="background-color:#c96b6b; padding:4px 6px; border-radius:4px;">3V3_MAIN</span> | Power | per bus | Main 3.3V rail |
 | 30-34 | <span style="background-color:#9e9e9e; padding:4px 6px; border-radius:4px;">GND</span> | Ground | shared | Return path |
-| 35 | <span style="background-color:#c96b6b; padding:4px 6px; border-radius:4px;">3V3_AUX</span> | Power | shared | Auxiliary 3.3V rail |
+| 35 | <span style="background-color:#c96b6b; padding:4px 6px; border-radius:4px;">3V3_BKP</span> | Power | shared | Backup 3.3V rail |
 | 36-37 | <span style="background-color:#9e9e9e; padding:4px 6px; border-radius:4px;">GND</span> | Ground | shared | Return path |
 | 38-41 | <span style="background-color:#c96b6b; padding:4px 6px; border-radius:4px;">VBAT</span> | Power | shared | Battery rail, exposed for power and sense |
 | 42-43 | <span style="background-color:#9e9e9e; padding:4px 6px; border-radius:4px;">GND</span> | Ground | shared | Return path |

@@ -205,7 +205,7 @@ The CM5 itself is not part of the BOM. Upgrade paths fit the existing footprint 
 - **3V3 PoL** (U703, TDK FS1603A-3300): fixed 3.3 V output, only runs while USB VBUS is present. Enabled by the CM5's PCIE_PWR_EN (R713 100k pull-down), power good on M.2_PWR_OK (expander P7), telemetry on I2C_1 at 0x08.
 - **M.2 3V3** is switched by the load switch on PCIE_PWR_EN, so the card is off whenever the CM5 does not request it, also when the bus supplies the rail.
 - **+3V3** comes from the CM5 and is limited to 600 mA in total, 300 mA per pin (CM5 datasheet p. 19). It also feeds both CSI connectors; budget camera modules accordingly.
-- bacBus 3V3_AUX, VBAT, RBF, DEPLOYMENT_SW_1/2 and A_RESERVED_1 to 3 are passed between J9001 and J9002 only.
+- bacBus 3V3_BKP, VBAT, RBF, DEPLOYMENT_SW_1/2 and A_RESERVED_1 to 3 are passed between J9001 and J9002 only.
 - bacBus 5V is rated 0.5 A per pin: 4 pins on J9001 and 5 on J9002.
 
 ### 6.2. CAN
@@ -236,14 +236,14 @@ All on I2C_1 (GPIO2/3, 1.8k pull-ups on the CM5, CM5 datasheet p. 18):
 |---|---|---|---|
 | P0 | A_EPS_OK | in | from the EPS, R903 DNP |
 | P1 | SAFE_MODE | in | R904 DNP |
-| P2 | A_3V3_AUX_EN | out | R905 10k pull-down |
+| P2 | A_3V3_BKP_EN | out | R905 10k pull-down |
 | P3 | HDRM_EN | out | R906 10k pull-down |
 | P4 | RF_EN | out | R907 10k pull-down |
 | P5 | PMUX1_ST | in | 5V source, high = USB, low = bus; R908 10k pull-up |
 | P6 | PMUX2_ST | in | M.2 3V3 source, high = PoL, low = bus; R909 10k pull-up |
 | P7 | M.2_PWR_OK | in | PoL power good, R714 100k to 3V3_POL; R910 DNP |
 
-After power-on, all ports are inputs with the internal pulls disabled (TCAL9538 datasheet, pp. 25–26). The pull-downs keep A_3V3_AUX_EN, HDRM_EN and RF_EN low until firmware configures the outputs, and while the CM5 is off. The expander's ~RESET is on GPIO6 (R902 10k pull-up), its open-drain ~INT on GPIO15 (R901 10k pull-up).
+After power-on, all ports are inputs with the internal pulls disabled (TCAL9538 datasheet, pp. 25–26). The pull-downs keep A_3V3_BKP_EN, HDRM_EN and RF_EN low until firmware configures the outputs, and while the CM5 is off. The expander's ~RESET is on GPIO6 (R902 10k pull-up), its open-drain ~INT on GPIO15 (R901 10k pull-up).
 
 ### 6.4. SPI Peripherals
 
@@ -465,7 +465,7 @@ GPIO0/1 (ID_SD/ID_SC): no fixed devices. Camera module on J302 only.
 | Ref | Default | Function | Notes |
 |---|---|---|---|
 | R903, R904 | 10k, DNP | A_EPS_OK and SAFE_MODE bias | three-pad footprint, a fitted part lands in the pull-up position |
-| R905, R906, R907 | 10k | A_3V3_AUX_EN, HDRM_EN, RF_EN pull-downs | |
+| R905, R906, R907 | 10k | A_3V3_BKP_EN, HDRM_EN, RF_EN pull-downs | |
 | R908, R909 | 10k | PMUX1_ST, PMUX2_ST pull-ups | TPS2121 asks for 6k to 20k (p. 6) |
 | R910 | 10k, DNP | M.2_PWR_OK bias | three-pad footprint |
 | R901, R902 | 10k | ~INT and ~RESET pull-ups | |
@@ -593,7 +593,7 @@ TP104, TP704 and TP706 to TP709 are 1.2 mm through-hole pads for probes or wires
 |---|---|---|
 | v1r1 | 2025-04-03 | Respin of CM5 MINIMA Rev2 for the _Build a CubeSat_ structure: single bacBus on the Xp side, M.2 Key M for 2230/2242, two CSI connectors, 10/100 Ethernet via PicoBlade, USB-C, MCP251863 CAN, two INA260 current sensors, BNO086 IMU. |
 | v2r1 | Unreleased | Sample run of the second-generation design, not released. CM5 only; bacBus pinout v4r2 on the Ym side; one MCP251863 per bacBus CAN line; 5V eFuse with A_PAYLOAD_EN control; 3V3 PoL for the M.2 slot from USB (v1 needed the EPS for the PCIe 3.3 V); M.2 up to 2260; BNO086 on SPI with an external 32.768 kHz clock; SPI FRAM; TCAL9538 I/O expander for the bacBus control lines; external window watchdog; RTC backup cell; USB host port; INA260 current sensors removed. |
-| v2r2 | [YYYY-MM-DD] | First public release. 5V eFuse enable driven directly by A_PAYLOAD_EN with a bypass jumper; watchdog on an always-on supply with an open-drain PMIC_Enable driver; CAN STBY bias changed to 10k; activity LED driven directly, power LED inverter with TTL input; PCIe lane polarity corrected; pull-downs on A_3V3_AUX_EN, HDRM_EN and RF_EN; TPS2121 status pull-ups fitted and 1 µF on both bus inputs; M.2 3V3 load switch; SYNC_PULSE series resistor; current-limited USB host power; CAN split-termination capacitors 4n7; ITIMER resistor 30k; PoL VIN tied to VCC; eFuse PG/~FLT pull-ups; duplicate FRAM chip select pull-up removed. |
+| v2r2 | [YYYY-MM-DD] | First public release. 5V eFuse enable driven directly by A_PAYLOAD_EN with a bypass jumper; watchdog on an always-on supply with an open-drain PMIC_Enable driver; CAN STBY bias changed to 10k; activity LED driven directly, power LED inverter with TTL input; PCIe lane polarity corrected; pull-downs on A_3V3_BKP_EN, HDRM_EN and RF_EN; TPS2121 status pull-ups fitted and 1 µF on both bus inputs; M.2 3V3 load switch; SYNC_PULSE series resistor; current-limited USB host power; CAN split-termination capacitors 4n7; ITIMER resistor 30k; PoL VIN tied to VCC; eFuse PG/~FLT pull-ups; duplicate FRAM chip select pull-up removed. |
 
 ## 14. Notes
 

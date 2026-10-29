@@ -101,7 +101,7 @@ flowchart TB
     CHGR --> VBAT(("VBAT"))
     LSW --> VBAT
     MUX -. "Battery bypass jumper\n(JP401, default open)" .-> VBAT
-    VBAT --> LDO["LDO + UVLO\nLDO40L, 3V3_AUX"] & VREG["Regulator module\n2x INA219, 3V3_MAIN and 5V_MAIN"]
+    VBAT --> LDO["LDO + UVLO\nLDO40L, 3V3_BKP"] & VREG["Regulator module\n2x INA219, 3V3_MAIN and 5V_MAIN"]
     MCU["STM32F405 MCU\nWatchdog, RTC backup"] <--> LSW & CAN["2x TCAN334\nCAN FD, redundant"] & SWD["SWD / JTAG\nARM 2x5 header"] & UART["UART debug\n1x4 header"]
     MCU <== DC system signals ==> BUS["bacBus A (Ym)\nPower + signals"]
     CAN <--> BUS
@@ -134,7 +134,7 @@ flowchart TB
 |---|---|---|---|---|
 | U201 | TI TPS1HB08AQPWPRQ1 | Load switch (battery disconnect) | Automotive | – |
 | U202 | TI ADS1113IRUG | ADC, battery voltage/current sensing | Industrial | ADS1113QNKSRQ1 (automotive, different footprint: UQFN) |
-| U301 | ST LDO40LPU33RY | 3.3 V LDO (3V3_AUX bootstrap) | Automotive | – |
+| U301 | ST LDO40LPU33RY | 3.3 V LDO (3V3_BKP bootstrap) | Automotive | – |
 | U302 | TI TMP1075DSG | Temperature sensor (LDO) | Industrial | – |
 | U303 | TI TPS3842A010DRLR | Under-voltage lockout | Industrial | TPS3842A010DRLRQ1 (automotive) |
 | U401 | TI INA219BIDCN | Current sensor on charger module | Industrial | – |
@@ -188,7 +188,7 @@ Each side of the EPS main board (Xm, Xp, Ym, Yp) has a 1x14 pad array (J1201–J
   - A_EPS_OK
   - SYNC_PULSE
   - SAFE_MODE
-  - A_3V3_AUX_EN
+  - A_3V3_BKP_EN
   - HDRM_EN
   - RF_EN
   - A_PAYLOAD_EN
@@ -202,7 +202,7 @@ The EPS implements a two-stage inhibit system to prevent the satellite from powe
 
 ### 7.1. Lines
 
-- **RBF** (Remove Before Flight): Controls the LDO enable path. When pulled low, the LDO is disabled, 3V3_AUX is not generated, and the system cannot bootstrap. During development, this line can be held low by a physical jumper (JP101) that is removed before launch.
+- **RBF** (Remove Before Flight): Controls the LDO enable path. When pulled low, the LDO is disabled, 3V3_BKP is not generated, and the system cannot bootstrap. During development, this line can be held low by a physical jumper (JP101) that is removed before launch.
 - **DSW_1 / DSW_2** (Deployment Switches): Control the load switch enable path. When pulled low, the load switch disconnects the battery pack from VBAT. During development, these lines can be held low by physical jumpers (JP102, JP103) that are removed before launch. When the system is integrated in a deployer, these lines are held low by the deployment switches and released after separation. Note: Currently, DSW_1 and DSW_2 merge at the load switch input, so only one header position is needed. This is subject to change in future revisions.
 
 ### 7.2. Pull-Up and Pull-Down Logic
@@ -218,7 +218,7 @@ With no jumpers populated, all lines float high and the system powers up normall
 
 1. **RBF released** – LDO is armed but not yet powered
 2. **DSW_1 / DSW_2 released** – Load switch connects battery pack to VBAT, LDO is powered
-3. **3V3_AUX available** – MCU boots, firmware takes over power sequencing
+3. **3V3_BKP available** – MCU boots, firmware takes over power sequencing
 
 ## 8. MCU Pinout
 
@@ -253,7 +253,7 @@ Some system signal pins change direction depending on the assigned system role (
 | 23 | PA7 | A_EPS_OK | O | GPIO | EPS OK signal | Pulled low |
 | 24 | PC4 | SYNC_PULSE | I | GPIO | Sync pulse | O in OBC role, no bias |
 | 25 | PC5 | SAFE_MODE | I | GPIO | Safe mode signal | O in OBC role, pulled low |
-| 26 | PB0 | A_3V3_AUX_EN | O | GPIO | 3V3_AUX rail enable | Pulled low |
+| 26 | PB0 | A_3V3_BKP_EN | O | GPIO | 3V3_BKP rail enable | Pulled low |
 | 27 | PB1 | HDRM_EN | I | GPIO | Hold-down and release mechanism enable | O in OBC role, pulled low |
 | 28 | PB2 | RF_EN | I | GPIO | RF enable | O in OBC role, pulled low |
 | 29 | PB10 | I2C_2_SCL | IO | I2C2 | I2C bus 2 clock | |
@@ -448,13 +448,13 @@ Test points are arranged in a 2.54 mm grid from the center (KiCad parlance: grid
 | TP101 | VBAT | Battery voltage |
 | TP102 | VPV | Solar panel voltage |
 | TP103 | VIN | USB-C input voltage |
-| TP104 | +3V3 | 3.3 V rail (3V3_AUX) |
+| TP104 | +3V3 | 3.3 V rail (3V3_BKP) |
 | TP106 | GND | System ground |
 | TP107 | SAFE_MODE | Safe mode signal |
 | TP108 | SYNC_PULSE | Sync pulse signal |
 | TP109 | HDRM_EN | Hold-down and release mechanism enable |
 | TP110 | RF_EN | RF enable |
-| TP111 | A_3V3_AUX_EN | 3V3_AUX rail enable |
+| TP111 | A_3V3_BKP_EN | 3V3_BKP rail enable |
 | TP112 | A_EPS_OK | EPS OK signal |
 | TP113 | A_PAYLOAD_EN | Payload enable |
 
@@ -489,7 +489,7 @@ Test points are arranged in a 2.54 mm grid from the center (KiCad parlance: grid
 - **bacBus B is pass-through only**: The Yp side M.2 connector carries power and signals through but is not actively managed by the EPS MCU. No CAN transceiver or sensing on this side.
 - **DSW_1 and DSW_2 merge at load switch**: Currently both deployment switch lines connect to the same load switch enable input. Only one jumper header position is needed. This may change in future revisions. See 7.1.
 - **Only one VPV line**: Solar input is merged into one line (VPV). Four pins are reserved for power input at the charger module, with the idea of having a separate line for each side in the future for per-side MPPT.
-- **No LDO current limiting**: The LDO40LPU33RY (U301) does not have built-in current limiting. The 3V3_AUX rail is protected by the UVLO only.
+- **No LDO current limiting**: The LDO40LPU33RY (U301) does not have built-in current limiting. The 3V3_BKP rail is protected by the UVLO only.
 - **Side panel I2C unused**: The I2C lines routed to the side panel pogo pin pads are present but not connected to any peripheral in the current design. See 5.1.
 - **PA4 reserved**: PA4 on the MCU is reserved for LDO_MUX_STAT in v3 and is currently unconnected. See 8.
 - **INA219 shunt resistors fixed at 2 mOhm**: The current sensing shunt resistors on the charger and regulator modules are not routed for easy swapping. Changing them would require recalibrating the INA219 full-scale range in firmware.
@@ -536,7 +536,7 @@ Bench setup: multimeter, bench PSU, battery pack, adjustable load. Firmware-depe
 - Side panel electrical and mechanical interface J1201–J1204
 
 **Deferred (no oscilloscope / JouleScope available yet)**
-- Ripple/noise on VBAT, 3V3_AUX and USB VIN under load
+- Ripple/noise on VBAT, 3V3_BKP and USB VIN under load
 - Power mux switchover transient behavior (PV ↔ USB)
 - Load switch inrush and turn-on/turn-off timing
 - Watchdog timing verification (timeout window, reset pulse width)

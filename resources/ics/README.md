@@ -76,10 +76,10 @@ Where the reference is already qualified (AEC-Q100/Q101/Q200 or space grade) it 
 | `ideal-diode-vqfn10` | Ideal diode with OVP and reverse-polarity protection (PV panel ORing) | `LM73100RPWR` | `LM74700QDBVRQ1` (different-footprint) | pv-side-panel (in development) |
 | `ldo-500ma-sot23-5` | LDO 3.3 V, 500 mA, active discharge | `TLV75533PDBVR` | `TLV73333PQDBVRQ1` (drop-in-behavior) | mcu-carrier-single-v1r1 |
 | `hss-htssop16` | High-side switch (battery disconnect) | `TPS1HB08AQPWPRQ1` | reference is qualified | eps-main-v2r3 |
-| `ldo-40v-dfn6` | LDO 3.3 V, 40 V input (3V3_AUX bootstrap) | `LDO40LPU33RY` | reference is qualified | eps-main-v2r3 |
+| `ldo-40v-dfn6` | LDO 3.3 V, 40 V input (3V3_BKP bootstrap) | `LDO40LPU33RY` | reference is qualified | eps-main-v2r3 |
 | `uvlo-sot5x3` | Voltage supervisor used as UVLO | `TPS3842A010DRLR` | `TPS3842A010DRLRQ1` (drop-in) | eps-main-v2r3 |
 | `wdt-sot23-6` | Window watchdog supervisor, 3.3 V | `TPS3813K33DBVR` | `TPS3813K33MDBVREP` (drop-in) | eps-main-v2r3 |
-| `usbpd-sink-dfn10` | USB-C PD sink controller | `HUSB238-002DD` | none found | eps-main-v2r3 |
+| `usbpd-sink-dfn10` | USB-C PD sink controller | `HUSB238-002DD` | reference accepted | eps-main-v2r3 |
 | `buck-module-b0qfn51` | Dual 6 A buck power module | `TPSM5D1806RDBR` | none found | eps-buck-module-v2r2 |
 | `charger-wqfn16` | 1 to 2 cell Li-ion charger | `BQ25306RTER` | none found | eps-charger-module-v1r3 |
 | `pwr-mon-3ch-vqfn16` | Three-channel power monitor, I2C | `INA3221AIRGVR` | `INA3221AQRGVRQ1` (drop-in) | mcu-carrier-single-v1r1 |
@@ -91,7 +91,7 @@ Where the reference is already qualified (AEC-Q100/Q101/Q200 or space grade) it 
 | `osc-3225` | 40 MHz oscillator for the CAN FD controller | `SiT5000AI-2E-33N0-40.000000X` | `SiT8924BA-23-33N-40.000000D` (drop-in) | mcu-carrier-single-v1r1 |
 | `fram-soic8w` | 2 Mbit SPI F-RAM | `CY15B102Q-SXET` | `CYEL15B102Q-SXM` (drop-in) | mcu-carrier-single-v1r1 |
 | `gpio-exp-uqfn16` | 8-bit I/O expander, I2C | `TCAL9538RSVR` | `PCA9538PW/Q900` (different-footprint) | mcu-carrier-single-v1r1 |
-| `mcu-lqfp64` | MCU, Cortex-M4 (STM32F405RG) | `STM32F405RGT7` | none found | eps-main-v2r3 |
+| `mcu-lqfp64` | MCU, Cortex-M4 (STM32F405RG) | `STM32F405RGT7` | reference accepted | eps-main-v2r3 |
 
 ## 4. Catalog
 
@@ -197,7 +197,7 @@ Temperature is the operating range in °C (ambient unless `notes` says TJ). Data
 | alternative | drop-in | `TPS1HB16AQPWPRQ1` | Texas Instruments | PWP | aec-q100 G1 | -40 to 125 |  |  | 16 mΩ, ILIM 4.4 to 22 A. |
 | alternative | drop-in | `TPS1HB35AQPWPRQ1` | Texas Instruments | PWP | aec-q100 G1 | -40 to 125 |  |  | 35 mΩ, ILIM 2 to 10 A. |
 
-### `ldo-40v-dfn6` – LDO 3.3 V, 40 V input (3V3_AUX bootstrap)
+### `ldo-40v-dfn6` – LDO 3.3 V, 40 V input (3V3_BKP bootstrap)
 
 | Role | Compat | MPN | Mfr. | Pkg | Qual. | Temp | LCSC | Flags | Difference |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -225,7 +225,7 @@ Temperature is the operating range in °C (ambient unless `notes` says TJ). Data
 
 | Role | Compat | MPN | Mfr. | Pkg | Qual. | Temp | LCSC | Flags | Difference |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| reference | reference | `HUSB238-002DD` | Hynetek | DD | commercial | -40 to 85 |  |  |  |
+| reference | reference | `HUSB238-002DD` | Hynetek | DD | accepted | -40 to 85 |  |  |  |
 | alternative | drop-in-behavior | `HUSB238-006DD` | Hynetek | DD | commercial | -40 to 85 |  |  | GATE turns on only after the PD contract instead of at POR. |
 | alternative | drop-in-behavior | `HUSB238-001DD` | Hynetek | DD | commercial | -40 to 85 |  |  | Supports SOP', OTP 90/75 °C, requests 5 V on PDO mismatch. |
 
@@ -322,7 +322,7 @@ Temperature is the operating range in °C (ambient unless `notes` says TJ). Data
 
 | Role | Compat | MPN | Mfr. | Pkg | Qual. | Temp | LCSC | Flags | Difference |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| reference | reference | `STM32F405RGT7` | STMicroelectronics | LQFP64 | industrial | -40 to 105 |  |  |  |
+| reference | reference | `STM32F405RGT7` | STMicroelectronics | LQFP64 | accepted | -40 to 105 |  |  |  |
 | alternative | drop-in | `STM32F405RGT6` | STMicroelectronics | LQFP64 | industrial | -40 to 85 |  |  | −40 to 85 °C instead of −40 to 105 °C. |
 | alternative | drop-in-behavior | `STM32F415RGT6` | STMicroelectronics | LQFP64 | industrial | -40 to 85 |  |  | Adds the crypto/hash processor. |
 
@@ -386,6 +386,7 @@ EPS main v2:
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.4.1 | 2026-10-29 | `STM32F405RGT7` and `HUSB238-002DD` accepted for flight for now (EPS main v2r4) |
 | v0.4.0 | 2026-10-29 | All 14 unverified rows confirmed (lookup of 2026-10-28, Mänu's answers of 2026-10-29): `TMUX1309A-Q1` → orderable `TMUX1309AQBQBRQ1`, `MCP2517FDT-H/JHA` NRND confirmed and its wettable-flank note corrected, SiT8918 temperature codes, packaging suffixes in the notes; `qualification` gains `aec-q102` and `accepted` (rule 3), `TPS2121RUXR` accepted for flight; sections 3 and 4 regenerated, which also carries the `HUSB238-002DD` spelling of 2026-10-28 |
 | v0.3.0 | 2026-10-10 | Slot `ideal-diode-vqfn10` with `LM73100RPWR` for the PV side panels |
 | v0.2.0 | 2026-10-09 | Slot `mux-dual4-wqfn16` with `TMUX1309ABQBR` replaces the STG3856 slot; DigiKey numbers for the MCU carrier reference parts |
