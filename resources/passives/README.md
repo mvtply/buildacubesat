@@ -42,6 +42,8 @@ Schematics stay thin (see [Schematics and BOMs](../../README.md#schematics-and-b
 
 Manufacturer, MPN, LCSC, tolerance, voltage, power and package are not stored on the symbol. The `bac R` and `bac C` symbols also bring empty `BOM` and `DNP` fields; `BOM` is the field the interactive BOM reads to mark a part as not fitted.
 
+The catalog, not the symbol, decides dielectric, tolerance and rating: a CAN termination `1n` on a `C-0603` footprint is C0G because the `default` 1n 0603 rows are. When one spot needs something else, prefer changing the catalog – an `alternative` row, or a new `default` if it should apply everywhere – and record why in `decisions.md`. As a one-off, a passive can carry the exact `Manufacturer PN` of a released catalog row; the BOM tool then takes that row instead of the default, but only for that row's grade, so it pins the dev or the flight part, not both.
+
 ### 2.4 Sourcing gates
 
 - Dev gate: the exact MPN has an LCSC listing in the same package. A row without `lcsc` is `sourcing-open` or `proposal`, never `active` – except the TFT shunts, an accepted exception: PCBWay, who assemble Build a CubeSat boards, source the TFT shunts outside LCSC (decision 29). Listings do not guarantee live stock; recheck at order time.
@@ -305,6 +307,7 @@ Numbers are plain and unformatted; display formatting (thousands separator, perc
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.3.3 | 2026-10-29 | Section 2.3: how the catalog picks dielectric and rating, and how to deviate |
 | v0.3.2 | 2026-10-29 | Section 2.3 rewritten for thin schematics: passives carry Value and Footprint only |
 | v0.3.1 | 2026-10-29 | Flight 10p 0603 `GCM1885C1H100FA16D` released for now for the EPS main v2r4 (decision 14) |
 | v0.3.0 | 2026-10-29 | Decision 29 closed as an accepted exception: the TFT shunts stay, dev 20m and 50m `active` without LCSC (PCBWay, who assemble Build a CubeSat boards, source the TFT shunts outside LCSC); the 50m dev part is accepted for flight (new flight row); `qualification` gains `accepted` |
