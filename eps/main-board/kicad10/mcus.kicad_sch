@@ -3652,7 +3652,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "bac Library Symbols v1:Onsemi-BAS116"
+		(symbol "bac Library Symbols v1:Onsemi BAS116"
 			(pin_numbers
 				(hide yes)
 			)
@@ -3751,7 +3751,7 @@
 					)
 				)
 			)
-			(symbol "Onsemi-BAS116_0_1"
+			(symbol "Onsemi BAS116_0_1"
 				(polyline
 					(pts
 						(xy -0.762 1.016) (xy 0.762 0) (xy -0.762 -1.016) (xy -0.762 1.016)
@@ -3789,7 +3789,7 @@
 					)
 				)
 			)
-			(symbol "Onsemi-BAS116_1_1"
+			(symbol "Onsemi BAS116_1_1"
 				(pin passive line
 					(at -2.54 0 0)
 					(length 1.778)
@@ -4847,7 +4847,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Timeout set by 22n C0G (±5 %) on WDT.\nt_window = (C_ext / 15.55p + 1) x 6.25 ms = ~8.8 s typ, 6.3 s to 11.6 s worst case.\nDisabled by default: JP803 (solder jumper between WD_~{RESET} and NRST) is open.\nClose it to let the watchdog reset the MCU. While open, set BOR in the option\nbytes. The JP803 pads double as test point for WD_~{RESET}.\n\nWD_~{RESET} deasserts ~25 ms after 3V3 crosses 2.93 V. The first rising edge on\nWDI must follow within t_window (6.3 s worst case), otherwise WD_~{RESET} is\npulled low for ~25 ms and the MCU resets. The watchdog itself cannot be disabled.\n\nOnly rising edges count. WDI is driven push-pull by PC13 (WDI_EXT); the 100k\npull-down holds it low while the MCU is in reset or booting. Firmware pulses it\nfrom the main health loop - not a timer or PWM, which would keep running\nthrough a hang.\n\nFrom the second edge onward, each edge must land between the lower boundary\nand t_window. The lower boundary is set by WDR (solder jumper JP802):\n  WDR to GND (default): t_window / 25.8, 0.49 s worst case\n  WDR to VDD:           t_window / 64.5, 0.23 s worst case\nOne pulse every ~2.5 s (rising edges 2.5 s apart) stays clear of both limits."
+	(text "Timeout set by 22n C0G (±5 %) on WDT.\nt_window = (C_ext / 15.55p + 1) x 6.25 ms = ~8.8 s typ, 6.3 s to 11.6 s worst case.\nDisabled by default: JP803 (solder jumper between WD_~{RESET} and NRST) is open.\nClose it to let the watchdog reset the MCU. While open, set BOR in the option\nbytes. The JP803 pads double as test point for WD_~{RESET}.\n\nWD_~{RESET} deasserts ~25 ms after 3V3 crosses 2.93 V. The first rising edge on\nWDI must follow within t_window (6.3 s worst case), otherwise WD_~{RESET} is\npulled low for ~25 ms and the MCU resets. The watchdog itself cannot be disabled.\n\nOnly rising edges count. WDI is driven push-pull by PC13 (WDI_EXT); the 100k\npull-down holds it low while the MCU is in reset or booting. Firmware pulses it\nfrom the main health loop – not a timer or PWM, which would keep running\nthrough a hang.\n\nFrom the second edge onward, each edge must land between the lower boundary\nand t_window. The lower boundary is set by WDR (solder jumper JP802):\n  WDR to GND (default): t_window / 25.8, 0.49 s worst case\n  WDR to VDD:           t_window / 64.5, 0.23 s worst case\nOne pulse every ~2.5 s (rising edges 2.5 s apart) stays clear of both limits."
 		(exclude_from_sim no)
 		(at 223.52 74.295 0)
 		(effects
@@ -16169,7 +16169,7 @@
 		)
 	)
 	(symbol
-		(lib_id "bac Library Symbols v1:Onsemi-BAS116")
+		(lib_id "bac Library Symbols v1:Onsemi BAS116")
 		(at 274.32 139.7 180)
 		(unit 1)
 		(body_style 1)
