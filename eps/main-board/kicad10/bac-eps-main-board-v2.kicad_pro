@@ -212,6 +212,58 @@
           "Known issue with this footprint"
         ],
         [
+          "clearance|170603033|143250001|65a64e6b-31a5-4689-ad55-e690a77883d2|83d0fa13-dd9b-4f9b-8bfc-eeec5128fde6",
+          ""
+        ],
+        [
+          "clearance|193250001|79400000|2cbd1c64-c698-46ce-b776-ffccf8a2be2b|7f3e98c5-d255-466b-a395-74fe5bb42e9d",
+          ""
+        ],
+        [
+          "hole_clearance|114941300|95160000|248c8cb0-9375-4ec9-a23e-1f9e296881c8|32fcaa0c-cfb9-430e-a7a3-a40201ae65e6",
+          ""
+        ],
+        [
+          "hole_clearance|135653750|58200400|ce8124d5-3f11-4d47-89aa-68a52d61b324|f0aa5dfb-8798-4c2c-8242-f8a279167728",
+          ""
+        ],
+        [
+          "hole_clearance|139146250|58200400|47894631-29b3-486e-8e12-7e0e417c56e3|494890ac-fdf6-4661-93b4-76a0b0de02ad",
+          ""
+        ],
+        [
+          "hole_clearance|159340000|137140000|df3af399-b58e-4547-b21e-799b8dff3b3b|75f16d71-422c-4ae7-b548-b66630c76d34",
+          ""
+        ],
+        [
+          "hole_clearance|159340000|137140000|df3af399-b58e-4547-b21e-799b8dff3b3b|d579a22c-53a3-4c75-8e41-149712658f2b",
+          ""
+        ],
+        [
+          "hole_clearance|159340000|138860000|a1acfba3-b8ce-4945-95a0-718e0b602ed2|75f16d71-422c-4ae7-b548-b66630c76d34",
+          ""
+        ],
+        [
+          "hole_clearance|159340000|138860000|a1acfba3-b8ce-4945-95a0-718e0b602ed2|d579a22c-53a3-4c75-8e41-149712658f2b",
+          ""
+        ],
+        [
+          "hole_clearance|161000000|138000000|680f923d-b871-4763-bc68-a5801b0c2f8a|75f16d71-422c-4ae7-b548-b66630c76d34",
+          ""
+        ],
+        [
+          "hole_clearance|161000000|138000000|680f923d-b871-4763-bc68-a5801b0c2f8a|d579a22c-53a3-4c75-8e41-149712658f2b",
+          ""
+        ],
+        [
+          "hole_clearance|161000000|138000000|ba98a32f-0b33-4247-9018-ac1af4116307|75f16d71-422c-4ae7-b548-b66630c76d34",
+          ""
+        ],
+        [
+          "hole_clearance|161000000|138000000|ba98a32f-0b33-4247-9018-ac1af4116307|d579a22c-53a3-4c75-8e41-149712658f2b",
+          ""
+        ],
+        [
           "missing_courtyard|171490372|72310836|b5ea7edd-a71a-4e74-8f66-e7c87aac5e81|00000000-0000-0000-0000-000000000000",
           "It's a logo"
         ],
@@ -221,14 +273,6 @@
         ],
         [
           "shorting_items|129400000|56749999|34a925d0-dc7b-4b56-b9fa-5eb9d4bcc463|cab8b123-885d-4364-9400-1e74a15bd781",
-          "Known issue with this footprint"
-        ],
-        [
-          "shorting_items|170603033|143250001|65a64e6b-31a5-4689-ad55-e690a77883d2|83d0fa13-dd9b-4f9b-8bfc-eeec5128fde6",
-          "Known issue with this footprint"
-        ],
-        [
-          "shorting_items|193250001|79400000|2cbd1c64-c698-46ce-b776-ffccf8a2be2b|7f3e98c5-d255-466b-a395-74fe5bb42e9d",
           "Known issue with this footprint"
         ],
         [
@@ -366,6 +410,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -377,6 +422,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -388,6 +434,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -471,7 +518,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "3"
+      "sch_revision": "4"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -491,7 +538,20 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [],
+    "erc_exclusions": [
+      [
+        "power_pin_not_driven|1498600|927100|0ca52b13-8c7c-4581-a3a0-fb675d8a4bd6|00000000-0000-0000-0000-000000000000|/5fd15a71-9cc4-4835-a35e-9dc958848e90|/5fd15a71-9cc4-4835-a35e-9dc958848e90|",
+        "Ok"
+      ],
+      [
+        "power_pin_not_driven|1511300|952500|40421a18-a37b-4fdc-9059-1abc305cf813|00000000-0000-0000-0000-000000000000|/5fd15a71-9cc4-4835-a35e-9dc958848e90|/5fd15a71-9cc4-4835-a35e-9dc958848e90|",
+        "Ok"
+      ],
+      [
+        "power_pin_not_driven|914400|469900|f3e99d9b-88cc-4823-8a8c-20cc7c6a4deb|00000000-0000-0000-0000-000000000000|/5fd15a71-9cc4-4835-a35e-9dc958848e90/f8ac4dc2-3221-450d-b1fc-3f8aab760f81|/5fd15a71-9cc4-4835-a35e-9dc958848e90/f8ac4dc2-3221-450d-b1fc-3f8aab760f81|",
+        "Ok"
+      ]
+    ],
     "meta": {
       "version": 0
     },
@@ -701,6 +761,7 @@
       "pin_to_pin": "ignore",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -752,7 +813,7 @@
         "diff_pair_width": 0.0,
         "microvia_diameter": 0.0,
         "microvia_drill": 0.0,
-        "name": "Aux Power",
+        "name": "Backup Power",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
@@ -906,9 +967,9 @@
     "meta": {
       "version": 5
     },
-    "net_colors": null,
+    "net_colors": {},
     "netclass_assignments": {
-      "/A_3V3_AUX_EN": [
+      "/A_3V3_BKP_EN": [
         "M.2 HDI"
       ],
       "/A_CAN_1_N": [
@@ -971,9 +1032,6 @@
       "/Voltage Regulator Module A/VOUT2": [
         "Main Power"
       ],
-      "/bacBus Connectors/A_GPIO_1": [
-        "M.2 HDI"
-      ],
       "/bacBus Connectors/A_RESERVED_1": [
         "M.2 HDI"
       ],
@@ -1013,7 +1071,7 @@
         "pattern": "*_VREG_?V*"
       },
       {
-        "netclass": "Aux Power",
+        "netclass": "Backup Power",
         "pattern": "+3V3"
       },
       {
@@ -1058,9 +1116,21 @@
       "exclude_dnp": false,
       "fields_ordered": [
         {
-          "group_by": true,
+          "group_by": false,
+          "label": "#",
+          "name": "${ITEM_NUMBER}",
+          "show": false
+        },
+        {
+          "group_by": false,
           "label": "Reference",
           "name": "Reference",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Value",
+          "name": "Value",
           "show": true
         },
         {
@@ -1068,12 +1138,6 @@
           "label": "Qty",
           "name": "${QUANTITY}",
           "show": false
-        },
-        {
-          "group_by": true,
-          "label": "Value",
-          "name": "Value",
-          "show": true
         },
         {
           "group_by": false,
@@ -1085,66 +1149,30 @@
           "group_by": false,
           "label": "DNP",
           "name": "${DNP}",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
           "label": "Exclude from BOM",
           "name": "${EXCLUDE_FROM_BOM}",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "BOM",
-          "name": "BOM",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Package",
-          "name": "Package",
           "show": true
         },
         {
           "group_by": false,
           "label": "Footprint",
           "name": "Footprint",
-          "show": true
+          "show": false
         },
         {
           "group_by": false,
           "label": "Datasheet",
           "name": "Datasheet",
-          "show": true
-        },
-        {
-          "group_by": false,
-          "label": "C Class",
-          "name": "C Class",
           "show": false
-        },
-        {
-          "group_by": false,
-          "label": "DNP",
-          "name": "DNP",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Manufacturer",
-          "name": "Manufacturer",
-          "show": true
         },
         {
           "group_by": false,
           "label": "Manufacturer PN",
           "name": "Manufacturer PN",
-          "show": true
-        },
-        {
-          "group_by": false,
-          "label": "Max Height",
-          "name": "Max Height",
           "show": false
         },
         {
@@ -1155,57 +1183,27 @@
         },
         {
           "group_by": false,
-          "label": "R Rated Power",
-          "name": "R Rated Power",
-          "show": true
-        },
-        {
-          "group_by": false,
-          "label": "Rating",
-          "name": "Rating",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Rating Notes",
-          "name": "Rating Notes",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Tolerance",
-          "name": "Tolerance",
-          "show": true
-        },
-        {
-          "group_by": false,
           "label": "Description",
           "name": "Description",
           "show": false
         },
         {
           "group_by": false,
-          "label": "#",
-          "name": "${ITEM_NUMBER}",
+          "label": "Sim.Pins",
+          "name": "Sim.Pins",
           "show": false
         },
         {
           "group_by": false,
-          "label": "Height",
-          "name": "Height",
+          "label": "Sim.Device",
+          "name": "Sim.Device",
           "show": false
         },
         {
           "group_by": false,
-          "label": "C D Rated Voltage",
-          "name": "C D Rated Voltage",
-          "show": true
-        },
-        {
-          "group_by": false,
-          "label": "Notes",
-          "name": "Notes",
-          "show": true
+          "label": "Sim.Type",
+          "name": "Sim.Type",
+          "show": false
         }
       ],
       "filter_string": "",
@@ -1213,7 +1211,7 @@
       "include_excluded_from_bom": true,
       "name": "",
       "sort_asc": true,
-      "sort_field": "DNP"
+      "sort_field": "Datasheet"
     },
     "bus_aliases": {},
     "connection_grid_size": 50.0,
@@ -1264,7 +1262,7 @@
         "uuid": "5fd15a71-9cc4-4835-a35e-9dc958848e90"
       }
     ],
-    "used_designators": "",
+    "used_designators": "#PWR819,#PWR829-836,#PWR906,#PWR1006,BT802,C818-820,C904,C1004,D803,J205,J802,JP803,JP902,JP1002,NT201,R811-818,R905-906,R1005-1006,U803",
     "variants": []
   },
   "sheets": [
