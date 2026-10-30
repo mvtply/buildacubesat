@@ -1,7 +1,8 @@
 # bacBus Interconnect – 40mm
 
 **Subsystem**: bacBus  
-**Status**: `RELEASED` 
+**Status**: `RELEASED`  
+**Docs**: [bac.page/bacbus-interconnect](https://bac.page/bacbus-interconnect)
 
 **Latest Release**:  
 - **Version**: v2r2

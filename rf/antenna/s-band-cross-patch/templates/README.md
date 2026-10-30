@@ -5,6 +5,8 @@ Fixed S-band patch antenna for the camera face of a BAC CubeSat. A cross-shaped 
 
 **Status:** design frozen and confirmed in simulation (openEMS FDTD, {{ date }}). Layout in progress. No measurements yet – every number below is simulated until the [Measurements](#measurements) section says otherwise.
 
+**Docs:** [bac.page/s-band-cross-v1](https://bac.page/s-band-cross-v1)
+
 <!-- render: full assembly, patch side, camera bore visible -->
 ![Assembly render](docs/renders/assembly.webp)
 

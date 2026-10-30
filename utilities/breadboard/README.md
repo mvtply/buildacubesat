@@ -1,7 +1,8 @@
 # Utility Breadboard PCB
 
-**Subsystem**: Utilities
-**Status**: `RELEASED`
+**Subsystem**: Utilities<br>
+**Status**: `RELEASED`<br>
+**Docs**: [bac.page/breadboard-v2r1](https://bac.page/breadboard-v2r1)
 
 **Design Files**:
 - **Version**: v2r1.1

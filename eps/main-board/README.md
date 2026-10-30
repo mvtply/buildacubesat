@@ -1,7 +1,8 @@
 # EPS Main Board v2
 
 **Subsystem**: EPS<br>
-**Status**: `RELEASED`
+**Status**: `RELEASED`<br>
+**Docs**: [bac.page/eps-v2r3](https://bac.page/eps-v2r3)
 
 **Design Files**:
 - **Version**: v2r3
