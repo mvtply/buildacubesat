@@ -12,7 +12,7 @@
 		(comment 1 "Manuel Imboden")
 		(comment 2 "CERN-OHL-S 2.0")
 		(comment 3 "https://buildacubesat.space")
-		(comment 4 "https://tinyurl.com/bac-eps-v2")
+		(comment 4 "https://tinyurl.com/bac-eps-v2r4")
 	)
 	(lib_symbols
 		(symbol "Interface_CAN_LIN:TCAN334G"
@@ -260,10 +260,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Jumper:SolderJumper_2_Open"
-			(pin_numbers
-				(hide yes)
-			)
+		(symbol "Jumper:SolderJumper_3_Open"
 			(pin_names
 				(offset 0)
 				(hide yes)
@@ -274,7 +271,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "JP"
-				(at 0 2.032 0)
+				(at -2.54 -2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -283,8 +280,8 @@
 					)
 				)
 			)
-			(property "Value" "SolderJumper_2_Open"
-				(at 0 -2.54 0)
+			(property "Value" "SolderJumper_3_Open"
+				(at 0 2.794 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -305,7 +302,7 @@
 				)
 			)
 			(property "Datasheet" ""
-				(at 0 -7.62 0)
+				(at 0 -15.24 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -315,8 +312,8 @@
 					)
 				)
 			)
-			(property "Description" "Solder Jumper, 2-pole, open"
-				(at 0 -5.08 0)
+			(property "Description" "Solder Jumper, 3-pole, open"
+				(at 0 -12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -326,7 +323,29 @@
 					)
 				)
 			)
-			(property "ki_keywords" "solder jumper SPST"
+			(property private "KLC_S5.1" "This is a generic symbol, it has fp-filter, but no default footprint"
+				(at 0 -17.78 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property private "KLC_S3.3" "Graphical-Symbol: thickness is 6mm, fill is background"
+				(at 0 -20.32 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Solder Jumper SPDT"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -348,10 +367,22 @@
 					)
 				)
 			)
-			(symbol "SolderJumper_2_Open_0_1"
+			(symbol "SolderJumper_3_Open_0_1"
 				(polyline
 					(pts
-						(xy -0.254 1.016) (xy -0.254 -1.016)
+						(xy -2.54 0) (xy -2.032 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 1.016) (xy -1.016 -1.016)
 					)
 					(stroke
 						(width 0.1524)
@@ -362,9 +393,9 @@
 					)
 				)
 				(arc
-					(start -0.254 -1.016)
-					(mid -1.2656 0)
-					(end -0.254 1.016)
+					(start -1.016 -1.016)
+					(mid -2.0276 0)
+					(end -1.016 1.016)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -373,10 +404,9 @@
 						(type outline)
 					)
 				)
-				(arc
-					(start 0.254 1.016)
-					(mid 1.2656 0)
-					(end 0.254 -1.016)
+				(rectangle
+					(start -0.508 1.016)
+					(end 0.508 -1.016)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -387,10 +417,46 @@
 				)
 				(polyline
 					(pts
-						(xy 0.254 1.016) (xy 0.254 -1.016)
+						(xy 0 -1.27) (xy 0 -1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 1.016 1.016)
+					(mid 2.0276 0)
+					(end 1.016 -1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 1.016) (xy 1.016 -1.016)
 					)
 					(stroke
 						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 0) (xy 2.032 0)
+					)
+					(stroke
+						(width 0)
 						(type default)
 					)
 					(fill
@@ -398,10 +464,10 @@
 					)
 				)
 			)
-			(symbol "SolderJumper_2_Open_1_1"
+			(symbol "SolderJumper_3_Open_1_1"
 				(pin passive line
 					(at -5.08 0 0)
-					(length 3.81)
+					(length 2.54)
 					(name "A"
 						(effects
 							(font
@@ -418,9 +484,9 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 0 180)
-					(length 3.81)
-					(name "B"
+					(at 0 -3.81 90)
+					(length 2.54)
+					(name "C"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -428,6 +494,24 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -796,19 +880,8 @@
 					)
 				)
 			)
-			(property "BOM" ""
-				(at 0 -11.938 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "DNP" ""
-				(at 0.254 -13.97 0)
+			(property "Manufacturer PN" ""
+				(at 0 -9.652 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -974,19 +1047,8 @@
 					)
 				)
 			)
-			(property "BOM" ""
-				(at 0 -8.382 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "DNP" ""
-				(at 0 -6.096 0)
+			(property "Manufacturer PN" ""
+				(at 0 -4.572 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1363,8 +1425,8 @@
 	)
 	(text_box "Decoupling"
 		(exclude_from_sim no)
-		(at 156.21 105.41 0)
-		(size 27.94 24.13)
+		(at 144.145 105.41 0)
+		(size 40.005 24.13)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -1404,7 +1466,7 @@
 	(text_box "Switchable Split Termination"
 		(exclude_from_sim no)
 		(at 102.87 105.41 0)
-		(size 52.07 24.13)
+		(size 40.005 24.13)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -1428,6 +1490,12 @@
 		(uuid "12dc15e0-88b3-4cc4-9e8c-f221f5b665cf")
 	)
 	(junction
+		(at 110.49 78.74)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3a5fa6b3-d07d-4c43-95bd-f346f12798d6")
+	)
+	(junction
 		(at 160.02 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1440,22 +1508,16 @@
 		(uuid "58c34aa9-cc34-48f1-bf2d-37aaa6245826")
 	)
 	(junction
-		(at 167.64 111.76)
+		(at 161.925 113.665)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6d15f75b-4af8-4a39-826d-2e49d54f7775")
 	)
 	(junction
-		(at 172.72 111.76)
+		(at 167.005 113.665)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7942ae07-9e59-48c9-9606-3646c4db8754")
-	)
-	(junction
-		(at 120.65 116.84)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "859e2d68-75d4-4a88-ba92-223fcba839fa")
 	)
 	(junction
 		(at 157.48 86.36)
@@ -1470,7 +1532,7 @@
 		(uuid "996be38e-61c4-4516-afc8-42a01ffed040")
 	)
 	(junction
-		(at 170.18 119.38)
+		(at 164.465 121.285)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e82b0f16-414c-4973-839e-00bc8468a23d")
@@ -1503,7 +1565,7 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 113.03) (xy 172.72 111.76)
+			(xy 167.005 114.935) (xy 167.005 113.665)
 		)
 		(stroke
 			(width 0)
@@ -1513,23 +1575,13 @@
 	)
 	(wire
 		(pts
-			(xy 166.37 111.76) (xy 167.64 111.76)
+			(xy 160.655 113.665) (xy 161.925 113.665)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "146ae62f-55c2-43ca-8913-71941f1d2d39")
-	)
-	(wire
-		(pts
-			(xy 128.27 116.84) (xy 133.35 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "15cac1f9-c6b4-4ea4-80e8-420d27efcdc5")
 	)
 	(wire
 		(pts
@@ -1573,17 +1625,7 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 116.84) (xy 120.65 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "35c62b22-7980-468d-a89c-f084c2cd11e0")
-	)
-	(wire
-		(pts
-			(xy 167.64 111.76) (xy 167.64 113.03)
+			(xy 161.925 113.665) (xy 161.925 114.935)
 		)
 		(stroke
 			(width 0)
@@ -1603,7 +1645,7 @@
 	)
 	(wire
 		(pts
-			(xy 110.49 81.28) (xy 111.76 81.28)
+			(xy 109.22 81.28) (xy 111.76 81.28)
 		)
 		(stroke
 			(width 0)
@@ -1613,7 +1655,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 119.38) (xy 170.18 120.65)
+			(xy 164.465 121.285) (xy 164.465 122.555)
 		)
 		(stroke
 			(width 0)
@@ -1623,7 +1665,7 @@
 	)
 	(wire
 		(pts
-			(xy 173.99 110.49) (xy 173.99 111.76)
+			(xy 168.275 112.395) (xy 168.275 113.665)
 		)
 		(stroke
 			(width 0)
@@ -1633,13 +1675,33 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 118.11) (xy 172.72 119.38)
+			(xy 110.49 71.12) (xy 110.49 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b08a724-f42d-4f42-ad82-6758836c72a9")
+	)
+	(wire
+		(pts
+			(xy 167.005 120.015) (xy 167.005 121.285)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "6335e995-08fb-4fe0-93c1-f186560a8c5e")
+	)
+	(wire
+		(pts
+			(xy 129.54 115.57) (xy 128.27 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b2ce4ba-6d56-49fe-b1ab-f8afb13db129")
 	)
 	(wire
 		(pts
@@ -1670,16 +1732,6 @@
 			(type default)
 		)
 		(uuid "717f6025-f071-404a-a055-df471ed45525")
-	)
-	(wire
-		(pts
-			(xy 120.65 124.46) (xy 120.65 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "722c1c07-d326-444f-afbe-90c1b7bcff61")
 	)
 	(wire
 		(pts
@@ -1723,6 +1775,16 @@
 	)
 	(wire
 		(pts
+			(xy 110.49 78.74) (xy 111.76 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b5436bf-55c5-4d0b-b4f5-f054fc0b9313")
+	)
+	(wire
+		(pts
 			(xy 138.43 95.25) (xy 138.43 93.98)
 		)
 		(stroke
@@ -1733,13 +1795,23 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 119.38) (xy 170.18 119.38)
+			(xy 167.005 121.285) (xy 164.465 121.285)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "90140412-8285-4374-b97f-a3d6697167a5")
+	)
+	(wire
+		(pts
+			(xy 110.49 115.57) (xy 111.76 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "996f8f60-d60d-4bc5-a84c-1653c35ac201")
 	)
 	(wire
 		(pts
@@ -1753,23 +1825,13 @@
 	)
 	(wire
 		(pts
-			(xy 173.99 111.76) (xy 172.72 111.76)
+			(xy 168.275 113.665) (xy 167.005 113.665)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "9e7d29ea-feb7-4b22-9179-d4d399120ed7")
-	)
-	(wire
-		(pts
-			(xy 140.97 116.84) (xy 146.05 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9f03e684-fe8a-49bb-9e3e-881bd1357b39")
 	)
 	(wire
 		(pts
@@ -1803,27 +1865,17 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 116.84) (xy 120.65 116.84)
+			(xy 110.49 77.47) (xy 110.49 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "bf5154a8-c7f0-4697-bd9a-e52c02f8c10d")
+		(uuid "b416cc7c-d3e3-457b-a102-6c1e6a67236c")
 	)
 	(wire
 		(pts
-			(xy 120.65 116.84) (xy 123.19 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c748f0c0-0bb2-4bf3-ba86-47fe795a9d3a")
-	)
-	(wire
-		(pts
-			(xy 167.64 111.76) (xy 172.72 111.76)
+			(xy 161.925 113.665) (xy 167.005 113.665)
 		)
 		(stroke
 			(width 0)
@@ -1843,7 +1895,17 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 118.11) (xy 167.64 119.38)
+			(xy 116.84 115.57) (xy 118.11 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc3494b3-93ec-4e5b-bd29-313131876086")
+	)
+	(wire
+		(pts
+			(xy 161.925 120.015) (xy 161.925 121.285)
 		)
 		(stroke
 			(width 0)
@@ -1853,23 +1915,23 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 116.84) (xy 113.03 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "df63f3be-c86e-439d-87df-96d9ea8182cd")
-	)
-	(wire
-		(pts
-			(xy 110.49 78.74) (xy 111.76 78.74)
+			(xy 109.22 78.74) (xy 110.49 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "e2bceaae-ab45-4ae5-9e9f-6f58ed0e8e67")
+	)
+	(wire
+		(pts
+			(xy 134.62 115.57) (xy 135.89 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec002430-3355-4ea5-9de9-af14194cf73f")
 	)
 	(wire
 		(pts
@@ -1893,7 +1955,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 119.38) (xy 167.64 119.38)
+			(xy 164.465 121.285) (xy 161.925 121.285)
 		)
 		(stroke
 			(width 0)
@@ -1902,7 +1964,7 @@
 		(uuid "f9fcd249-b440-403e-9c20-c098320bf05c")
 	)
 	(label "CAN_L"
-		(at 111.76 116.84 180)
+		(at 110.49 115.57 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1922,7 +1984,7 @@
 		(uuid "473b2d78-ffef-43f5-814d-a5a9c7380683")
 	)
 	(label "TCAN_VCC"
-		(at 166.37 111.76 180)
+		(at 160.655 113.665 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1932,7 +1994,7 @@
 		(uuid "475dcc9e-6a9f-41ed-b1ed-030156a48302")
 	)
 	(label "CAN_H"
-		(at 146.05 116.84 0)
+		(at 135.89 115.57 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1996,7 +2058,7 @@
 	)
 	(hierarchical_label "RXD"
 		(shape bidirectional)
-		(at 110.49 81.28 180)
+		(at 109.22 81.28 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2007,7 +2069,7 @@
 	)
 	(hierarchical_label "TXD"
 		(shape bidirectional)
-		(at 110.49 78.74 180)
+		(at 109.22 78.74 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2177,7 +2239,7 @@
 		(dnp no)
 		(uuid "0d60daed-43f2-45dd-b29d-06ec882ce49e")
 		(property "Reference" "R901"
-			(at 114.3 73.66 0)
+			(at 115.57 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2187,7 +2249,7 @@
 			)
 		)
 		(property "Value" "100R"
-			(at 112.395 76.835 0)
+			(at 115.57 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2229,19 +2291,8 @@
 				)
 			)
 		)
-		(property "BOM" ""
-			(at 114.3 87.122 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 114.3 84.836 0)
+		(property "Manufacturer PN" ""
+			(at 114.3 82.804 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2271,8 +2322,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 137.16 116.84 0)
+		(lib_id "Jumper:SolderJumper_3_Open")
+		(at 123.19 115.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2280,10 +2331,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "12f93907-bda5-4cdb-bd2f-90e245522f9e")
 		(property "Reference" "JP901"
-			(at 137.16 110.49 0)
+			(at 123.19 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2293,7 +2343,7 @@
 			)
 		)
 		(property "Value" "CAN-TERM"
-			(at 137.16 113.03 0)
+			(at 123.19 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2302,8 +2352,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
-			(at 137.16 116.84 0)
+		(property "Footprint" ""
+			(at 123.19 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2314,7 +2364,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 137.16 116.84 0)
+			(at 123.19 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2324,8 +2374,19 @@
 				)
 			)
 		)
-		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 137.16 116.84 0)
+		(property "Description" "Solder Jumper, 3-pole, open"
+			(at 123.19 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer PN" ""
+			(at 123.19 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2340,6 +2401,9 @@
 		)
 		(pin "2"
 			(uuid "37053dc3-37b1-44d9-9903-4cea715a83e8")
+		)
+		(pin "3"
+			(uuid "398f2129-225d-47df-af2b-aa2c4e12e9ed")
 		)
 		(instances
 			(project "bac-eps-main-board-v2"
@@ -2356,7 +2420,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac C")
-		(at 120.65 120.65 0)
+		(at 123.19 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2366,7 +2430,7 @@
 		(dnp no)
 		(uuid "1a50979a-5ee5-4508-98f2-9b6465c5b33d")
 		(property "Reference" "C901"
-			(at 122.555 118.745 0)
+			(at 125.095 121.285 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2377,7 +2441,7 @@
 			)
 		)
 		(property "Value" "1n"
-			(at 123.19 120.65 0)
+			(at 125.73 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2388,7 +2452,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0603"
-			(at 120.65 131.318 0)
+			(at 123.19 132.588 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2399,7 +2463,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 120.65 132.334 0)
+			(at 123.19 133.604 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2410,7 +2474,7 @@
 			)
 		)
 		(property "Description" "Capacitor"
-			(at 120.65 130.302 0)
+			(at 123.19 131.572 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2420,19 +2484,8 @@
 				)
 			)
 		)
-		(property "BOM" ""
-			(at 120.65 132.588 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 120.904 134.62 0)
+		(property "Manufacturer PN" ""
+			(at 123.19 131.572 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2484,7 +2537,7 @@
 			)
 		)
 		(property "Value" "100R"
-			(at 116.205 85.725 0)
+			(at 114.3 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2526,19 +2579,8 @@
 				)
 			)
 		)
-		(property "BOM" ""
-			(at 114.3 72.898 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 114.3 75.184 0)
+		(property "Manufacturer PN" ""
+			(at 114.3 77.216 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2569,7 +2611,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac R")
-		(at 125.73 116.84 0)
+		(at 132.08 115.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2579,7 +2621,7 @@
 		(dnp no)
 		(uuid "302569e2-d8e1-496c-af92-e04ad37e830c")
 		(property "Reference" "R904"
-			(at 125.73 112.395 0)
+			(at 132.08 111.125 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2589,7 +2631,7 @@
 			)
 		)
 		(property "Value" "60R4"
-			(at 123.19 114.935 0)
+			(at 132.08 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2599,7 +2641,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:R-0603"
-			(at 125.476 121.92 0)
+			(at 131.826 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2610,7 +2652,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 125.73 122.936 0)
+			(at 132.08 121.666 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2621,7 +2663,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 125.73 120.904 0)
+			(at 132.08 119.634 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2631,19 +2673,8 @@
 				)
 			)
 		)
-		(property "BOM" ""
-			(at 125.73 125.222 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 125.73 122.936 0)
+		(property "Manufacturer PN" ""
+			(at 132.08 119.634 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2855,7 +2886,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 170.18 120.65 0)
+		(at 164.465 122.555 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2865,7 +2896,7 @@
 		(dnp no)
 		(uuid "4f68871e-06b8-41ce-959c-ecc69e01087e")
 		(property "Reference" "#PWR0904"
-			(at 170.18 127 0)
+			(at 164.465 128.905 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2876,7 +2907,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 170.18 124.46 0)
+			(at 164.465 126.365 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2886,7 +2917,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 170.18 120.65 0)
+			(at 164.465 122.555 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2897,7 +2928,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 120.65 0)
+			(at 164.465 122.555 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2908,7 +2939,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 170.18 120.65 0)
+			(at 164.465 122.555 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2936,17 +2967,17 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac R")
-		(at 115.57 116.84 0)
+		(at 110.49 74.93 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
-		(uuid "91621b8a-2237-4100-ad0a-ecadb13dcf53")
-		(property "Reference" "R903"
-			(at 115.57 112.395 0)
+		(dnp yes)
+		(uuid "83f4284f-2fb5-4f7a-8ad7-bfc35441e165")
+		(property "Reference" "R905"
+			(at 106.68 73.66 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2955,8 +2986,8 @@
 				)
 			)
 		)
-		(property "Value" "60R4"
-			(at 113.03 114.935 0)
+		(property "Value" "10k"
+			(at 106.68 76.2 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2965,8 +2996,8 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0603"
-			(at 115.316 121.92 0)
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-100"
+			(at 115.57 75.184 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2977,7 +3008,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 115.57 122.936 0)
+			(at 116.586 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2988,7 +3019,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 115.57 120.904 0)
+			(at 114.554 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2998,8 +3029,8 @@
 				)
 			)
 		)
-		(property "BOM" ""
-			(at 115.57 125.222 0)
+		(property "Manufacturer PN" ""
+			(at 114.554 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3009,8 +3040,91 @@
 				)
 			)
 		)
-		(property "DNP" ""
-			(at 115.57 122.936 0)
+		(pin "1"
+			(uuid "c9a64642-eed3-4632-8b4d-ea17c75a527a")
+		)
+		(pin "2"
+			(uuid "6d495a96-0c28-45ac-a0cd-4a81254db15e")
+		)
+		(instances
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/41d54fe5-da03-4871-a7ea-41503110679e"
+					(reference "R1005")
+					(unit 1)
+				)
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55b3892c-f55e-4770-8499-ee3292c7cc8d"
+					(reference "R905")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "bac Library Symbols v1:bac R")
+		(at 114.3 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "91621b8a-2237-4100-ad0a-ecadb13dcf53")
+		(property "Reference" "R903"
+			(at 114.3 111.125 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "60R4"
+			(at 114.3 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603"
+			(at 114.046 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 121.666 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 114.3 119.634 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer PN" ""
+			(at 114.3 119.634 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3034,6 +3148,88 @@
 				)
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55b3892c-f55e-4770-8499-ee3292c7cc8d"
 					(reference "R903")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 110.49 71.12 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "97d6771d-ee6f-48ff-98b0-2dabc45b48bc")
+		(property "Reference" "#PWR0906"
+			(at 110.49 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 114.3 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 110.49 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 110.49 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 110.49 76.962 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "51ee4095-1e51-4484-94f7-4d4059417676")
+		)
+		(instances
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/41d54fe5-da03-4871-a7ea-41503110679e"
+					(reference "#PWR01006")
+					(unit 1)
+				)
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/55b3892c-f55e-4770-8499-ee3292c7cc8d"
+					(reference "#PWR0906")
 					(unit 1)
 				)
 			)
@@ -3238,7 +3434,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 173.99 110.49 0)
+		(at 168.275 112.395 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -3249,7 +3445,7 @@
 		(dnp no)
 		(uuid "dcbf82b7-c0b8-4bc4-bbdd-03ae90ef2f6d")
 		(property "Reference" "#PWR0905"
-			(at 173.99 114.3 0)
+			(at 168.275 116.205 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3260,7 +3456,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 177.8 109.22 0)
+			(at 172.085 111.125 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3270,7 +3466,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 173.99 110.49 0)
+			(at 168.275 112.395 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3281,7 +3477,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 173.99 110.49 0)
+			(at 168.275 112.395 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3292,7 +3488,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 173.99 116.332 0)
+			(at 168.275 118.237 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3320,7 +3516,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac C")
-		(at 172.72 115.57 0)
+		(at 167.005 117.475 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -3331,18 +3527,18 @@
 		(dnp no)
 		(uuid "f2e165d0-b6ef-47c0-989c-470f479f2532")
 		(property "Reference" "C903"
-			(at 180.34 114.3 0)
+			(at 169.545 116.205 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "10u"
-			(at 175.26 116.205 0)
+			(at 169.545 118.745 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3353,7 +3549,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0805-10u"
-			(at 172.72 126.238 0)
+			(at 167.005 128.143 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3364,7 +3560,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 172.72 127.254 0)
+			(at 167.005 129.159 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3375,7 +3571,7 @@
 			)
 		)
 		(property "Description" "Capacitor"
-			(at 172.72 125.222 0)
+			(at 167.005 127.127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3385,19 +3581,8 @@
 				)
 			)
 		)
-		(property "BOM" ""
-			(at 172.72 127.508 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 172.466 129.54 0)
+		(property "Manufacturer PN" ""
+			(at 167.005 127.127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3428,7 +3613,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac C")
-		(at 167.64 115.57 0)
+		(at 161.925 117.475 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3438,18 +3623,18 @@
 		(dnp no)
 		(uuid "f3b0b6d3-a510-463b-9a0c-111c269d7303")
 		(property "Reference" "C902"
-			(at 160.02 113.665 0)
+			(at 159.385 116.205 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "0.1u"
-			(at 161.925 115.57 0)
+			(at 159.385 118.745 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3460,7 +3645,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0603-0.1u"
-			(at 167.64 126.238 0)
+			(at 161.925 128.143 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3471,7 +3656,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 167.64 127.254 0)
+			(at 161.925 129.159 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3482,7 +3667,7 @@
 			)
 		)
 		(property "Description" "Capacitor"
-			(at 167.64 125.222 0)
+			(at 161.925 127.127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3492,19 +3677,8 @@
 				)
 			)
 		)
-		(property "BOM" ""
-			(at 167.64 127.508 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 167.894 129.54 0)
+		(property "Manufacturer PN" ""
+			(at 161.925 127.127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3535,7 +3709,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 120.65 124.46 0)
+		(at 123.19 124.46 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3545,7 +3719,7 @@
 		(dnp no)
 		(uuid "fc0e8a69-e2d3-40a2-8af7-fed3d3894b48")
 		(property "Reference" "#PWR0901"
-			(at 120.65 130.81 0)
+			(at 123.19 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3556,7 +3730,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 120.65 128.27 0)
+			(at 123.19 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3566,7 +3740,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 120.65 124.46 0)
+			(at 123.19 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3577,7 +3751,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 120.65 124.46 0)
+			(at 123.19 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3588,7 +3762,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 120.65 124.46 0)
+			(at 123.19 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

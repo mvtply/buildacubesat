@@ -117,9 +117,13 @@ Each board subfolder is structured like this:
 
 BAC schematics are kept thin on purpose: a symbol carries what identifies the part, and the part numbers for a build are looked up in the [component catalogs](resources/) when the BOM is generated. Opening a schematic, you will find far fewer fields than in most KiCad projects – nothing is missing. The EPS main board v2r4 is the first board done this way; the other KiCad 10 boards are being moved over as they get new revisions.
 
-- **Resistors and capacitors** carry a `Value` in R-notation (`4k7`, `0.1u`, `2u2`, `20m`, `60R4`) and a `Footprint` whose name contains the package (`R-0603`, `C-0603-0.1u`, `R-Shunt-0612-4T`). No manufacturer, part number, tolerance or rating is stored on the symbol.
+Every part symbol carries these six fields: Reference, Value, Footprint, Datasheet, Description and `Manufacturer PN`.
+
+- **Resistors and capacitors** carry a `Value` in R-notation (`4k7`, `0.1u`, `2u2`, `20m`, `60R4`) and a `Footprint` whose name contains the package (`R-0603`, `C-0603-0.1u`, `R-Shunt-0612-4T`); their `Manufacturer PN` stays empty. No manufacturer, part number, tolerance or rating is stored on the symbol.
 - **All other parts in the BOM** carry value and footprint plus a `Manufacturer PN` that matches the part's catalog entry.
-- **Items excluded from the BOM** – mounting holes, test points, fiducials, solder jumpers, sockets and headers that are not ordered – carry no part number.
+- **Items excluded from the BOM** – mounting holes, test points, fiducials, solder jumpers, sockets and headers that are not ordered – leave `Manufacturer PN` empty.
+- **Parts that are not fitted** use KiCad's *Do not populate* attribute.
+- **Where one footprint takes several parts** – the EPS module landing pad, populated with four 1 × 8 sockets – a `Qty per footprint` field says how many. Multiplying the BOM quantity by it is planned for the next `bac-kicad-generate-artifacts` release; until then, count those parts by hand.
 
 Every board resolves to two builds from the same schematic:
 

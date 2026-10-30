@@ -12,7 +12,7 @@
 		(comment 1 "Manuel Imboden")
 		(comment 2 "CERN-OHL-S 2.0")
 		(comment 3 "https://buildacubesat.space")
-		(comment 4 "https://tinyurl.com/bac-eps-v2")
+		(comment 4 "https://tinyurl.com/bac-eps-v2r4")
 	)
 	(lib_symbols
 		(symbol "Jumper:SolderJumper_2_Open"
@@ -503,19 +503,8 @@
 					)
 				)
 			)
-			(property "BOM" ""
-				(at 0 -11.938 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "DNP" ""
-				(at 0.254 -13.97 0)
+			(property "Manufacturer PN" ""
+				(at 0 -9.652 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -661,7 +650,7 @@
 					)
 				)
 			)
-			(property "Description" "Pad array on the EPS main board to which 25x25mm modules can be soldered. Alternatively, it can be populated with 4 pcs of 1x08 headers (Würth Elektronik 61300811821 or similar)."
+			(property "Description" "Pad array on the EPS main board to which 25x25mm modules can be soldered. Alternatively, it can be populated with 4 pcs of 1x08 sockets (Würth Elektronik 61300811821 or similar)."
 				(at 0.762 -26.924 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -672,29 +661,18 @@
 					)
 				)
 			)
-			(property "BOM" "True"
-				(at 0 -32.258 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "DNP" "True"
-				(at 0.254 -34.29 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
 			(property "Manufacturer PN" "61300811821"
+				(at -0.254 -39.37 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Qty per footprint" "4"
 				(at -0.254 -39.37 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1362,6 +1340,17 @@
 				)
 			)
 			(property "Description" "Four-terminal shunt resistor, Kelvin connections"
+				(at 0 -7.366 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer PN" ""
 				(at 0 -7.366 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2176,6 +2165,16 @@
 	)
 	(wire
 		(pts
+			(xy 151.13 144.78) (xy 152.4 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "187489cf-1571-405a-abd9-c7e285e4343a")
+	)
+	(wire
+		(pts
 			(xy 129.54 120.65) (xy 129.54 125.73)
 		)
 		(stroke
@@ -2396,6 +2395,16 @@
 	)
 	(wire
 		(pts
+			(xy 139.7 144.78) (xy 140.97 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "518d395d-3ae0-45c0-8e88-101d2e84d410")
+	)
+	(wire
+		(pts
 			(xy 212.09 86.36) (xy 212.09 87.63)
 		)
 		(stroke
@@ -2603,16 +2612,6 @@
 			(type default)
 		)
 		(uuid "97bd78d6-8d66-46c8-9f56-64f57be4d224")
-	)
-	(wire
-		(pts
-			(xy 142.24 144.78) (xy 143.51 144.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "992f9fee-268e-4285-a38b-78b9ee08819c")
 	)
 	(wire
 		(pts
@@ -2883,16 +2882,6 @@
 			(type default)
 		)
 		(uuid "f9bf27d4-c7cb-49c3-9b47-80f7ff750a81")
-	)
-	(wire
-		(pts
-			(xy 151.13 144.78) (xy 152.4 144.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fc571f5c-1f3b-42a3-abc8-ae1b57f6ac42")
 	)
 	(table
 		(column_count 5)
@@ -4382,7 +4371,7 @@
 		(uuid "1f7e0366-5518-4ec0-8b30-862884a0d834")
 	)
 	(label "BAT"
-		(at 142.24 144.78 180)
+		(at 139.7 144.78 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4888,6 +4877,17 @@
 				)
 			)
 		)
+		(property "Manufacturer PN" ""
+			(at 175.26 84.836 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "7814e502-db5a-4800-a3f3-7e542f2f162a")
 		)
@@ -4911,7 +4911,7 @@
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 147.32 144.78 0)
+		(at 146.05 144.78 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4922,7 +4922,7 @@
 		(fields_autoplaced yes)
 		(uuid "69ba11f0-30cc-448c-8d77-7b2e96778f7b")
 		(property "Reference" "JP401"
-			(at 147.32 138.43 0)
+			(at 146.05 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4932,7 +4932,7 @@
 			)
 		)
 		(property "Value" "SolderJumper_2_Open"
-			(at 147.32 140.97 0)
+			(at 146.05 140.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4942,7 +4942,7 @@
 			)
 		)
 		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
-			(at 147.32 144.78 0)
+			(at 146.05 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4953,7 +4953,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 147.32 144.78 0)
+			(at 146.05 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4964,7 +4964,18 @@
 			)
 		)
 		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 147.32 144.78 0)
+			(at 146.05 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer PN" ""
+			(at 146.05 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5079,7 +5090,7 @@
 		(dnp no)
 		(uuid "a60c2069-530c-46df-9514-df805b8e13a6")
 		(property "Reference" "C401"
-			(at 218.44 88.265 0)
+			(at 219.71 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5090,7 +5101,7 @@
 			)
 		)
 		(property "Value" "0.1u"
-			(at 214.63 90.17 0)
+			(at 214.63 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5133,19 +5144,8 @@
 				)
 			)
 		)
-		(property "BOM" ""
-			(at 212.09 78.232 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 211.836 76.2 0)
+		(property "Manufacturer PN" ""
+			(at 212.09 80.518 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5378,7 +5378,7 @@
 				)
 			)
 		)
-		(property "Description" "Pad array on the EPS main board to which 25x25mm modules can be soldered. Alternatively, it can be populated with 4 pcs of 1x08 headers (Würth Elektronik 61300811821 or similar)."
+		(property "Description" "WR-PHD 1x8 socket, 4x per module"
 			(at 123.952 131.064 0)
 			(hide yes)
 			(show_name no)
@@ -5389,29 +5389,18 @@
 				)
 			)
 		)
-		(property "BOM" "True"
-			(at 123.19 136.398 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" "True"
-			(at 123.444 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Manufacturer PN" "61300811821"
+			(at 122.936 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Qty per footprint" "4"
 			(at 122.936 143.51 0)
 			(hide yes)
 			(show_name no)

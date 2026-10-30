@@ -6,13 +6,13 @@
 	(paper "A4")
 	(title_block
 		(title "bac EPS Main Board v2")
-		(date "2026-05-20")
-		(rev "3")
-		(company "Build a CubeSat")
+		(date "2026-10-30")
+		(rev "4")
+		(company "nihil.space GmbH")
 		(comment 1 "Manuel Imboden")
 		(comment 2 "CERN-OHL-S 2.0")
 		(comment 3 "https://buildacubesat.space")
-		(comment 4 "https://tinyurl.com/bac-eps-v2")
+		(comment 4 "https://tinyurl.com/bac-eps-v2r4")
 	)
 	(lib_symbols
 		(symbol "bac Library Symbols v1:bac M.2 Key M bacBus Connector"
@@ -77,19 +77,8 @@
 					)
 				)
 			)
-			(property "BOM" ""
-				(at 0 -62.738 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "DNP" ""
-				(at 0 -65.024 0)
+			(property "Manufacturer PN" "MDT350M01001VT"
+				(at 0 -60.198 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1508,7 +1497,7 @@
 		)
 		(uuid "14ef3c80-bc85-425b-ab62-e051cbf371c8")
 	)
-	(text "Current:\n0.5 A max per pin\n3V3: 6 pins = 3 A per connector x 4 connectors = 12 A max total\n5V: 4 pins = 2 A per connector x 4 connectors = 8 A max total\nVBAT: 4 pins = 2 A per connector x 4 connectors = 8 A max total\n"
+	(text "Current:\n0.5 A max per pin\n3V3: 6 pins = 3 A per connector x 2 connectors = 6 A max total\n5V: 4 pins = 2 A per connector x 2 connectors = 4 A max total\nVBAT: 4 pins = 2 A per connector x 2 connectors = 4 A max total\n"
 		(exclude_from_sim no)
 		(at 17.78 186.69 0)
 		(effects
@@ -3154,7 +3143,7 @@
 		)
 		(uuid "5d8460f0-d81f-4483-895b-e1bd6d3b4b2b")
 	)
-	(hierarchical_label "3V3_AUX"
+	(hierarchical_label "3V3_BKP"
 		(shape passive)
 		(at 36.83 53.34 180)
 		(effects
@@ -3297,7 +3286,7 @@
 		)
 		(uuid "727200c3-0749-4355-98e5-a23cce72fbb5")
 	)
-	(hierarchical_label "A_3V3_AUX_EN"
+	(hierarchical_label "A_3V3_BKP_EN"
 		(shape passive)
 		(at 62.23 81.28 0)
 		(effects
@@ -3462,7 +3451,7 @@
 		)
 		(uuid "9072f048-67e3-46cf-b3c7-90086de52486")
 	)
-	(hierarchical_label "A_3V3_AUX_EN"
+	(hierarchical_label "A_3V3_BKP_EN"
 		(shape passive)
 		(at 124.46 81.28 0)
 		(effects
@@ -3792,7 +3781,7 @@
 		)
 		(uuid "e1b244b5-8646-4f24-bfd4-190669933c46")
 	)
-	(hierarchical_label "3V3_AUX"
+	(hierarchical_label "3V3_BKP"
 		(shape passive)
 		(at 99.06 53.34 180)
 		(effects
@@ -3935,7 +3924,7 @@
 		)
 		(uuid "fca9e384-aa3a-4b7f-94d2-bf43f3531739")
 	)
-	(hierarchical_label "A_3V3_AUX_EN"
+	(hierarchical_label "A_3V3_BKP_EN"
 		(shape passive)
 		(at 167.64 153.67 180)
 		(effects
@@ -3969,7 +3958,7 @@
 			(justify left bottom)
 		)
 		(uuid "1baf8c9b-204d-4b1b-a533-07a435ebd7d7")
-		(property "Net Class" "M.2 HDI"
+		(property "Netclass" "M.2 HDI"
 			(at 182.3085 153.67 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4004,7 +3993,7 @@
 			(justify left bottom)
 		)
 		(uuid "1f30fa8b-c04e-4c1a-bd5b-2ebd1dfc63b4")
-		(property "Net Class" "M.2 HDI"
+		(property "Netclass" "M.2 HDI"
 			(at 172.1485 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4039,7 +4028,7 @@
 			(justify left bottom)
 		)
 		(uuid "2f413594-8ef7-4558-a0d0-8fae3f28f85b")
-		(property "Net Class" "M.2 HDI"
+		(property "Netclass" "M.2 HDI"
 			(at 173.4185 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4074,7 +4063,7 @@
 			(justify left bottom)
 		)
 		(uuid "30a5959c-bd88-44b9-bc22-b92ef2a114d8")
-		(property "Net Class" "M.2 HDI"
+		(property "Netclass" "M.2 HDI"
 			(at 184.8485 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4109,7 +4098,7 @@
 			(justify left bottom)
 		)
 		(uuid "327a3873-f7c1-48dd-bf4b-f4150ebac7de")
-		(property "Net Class" "M.2 HDI"
+		(property "Netclass" "M.2 HDI"
 			(at 183.5785 156.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4144,7 +4133,7 @@
 			(justify left bottom)
 		)
 		(uuid "335f08dc-b3d0-422c-8d80-f0ecb91446fa")
-		(property "Net Class" "M.2 HDI"
+		(property "Netclass" "M.2 HDI"
 			(at 174.6885 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4179,7 +4168,7 @@
 			(justify left bottom)
 		)
 		(uuid "3ef86c15-cd1a-46d1-9041-acf1661bc3c9")
-		(property "Net Class" "M.2 HDI"
+		(property "Netclass" "M.2 HDI"
 			(at 178.4985 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4214,7 +4203,7 @@
 			(justify left bottom)
 		)
 		(uuid "7d4e7b0a-b003-49b0-99e8-d4cb940c2b7f")
-		(property "Net Class" "M.2 HDI"
+		(property "Netclass" "M.2 HDI"
 			(at 181.0385 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4249,7 +4238,7 @@
 			(justify left bottom)
 		)
 		(uuid "85690a60-c7ed-4786-8ed5-a1e0c70ca85b")
-		(property "Net Class" "M.2 HDI"
+		(property "Netclass" "M.2 HDI"
 			(at 177.2285 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4284,7 +4273,7 @@
 			(justify left bottom)
 		)
 		(uuid "88a83415-c693-4961-935f-2dfcc8cf2b53")
-		(property "Net Class" "M.2 HDI"
+		(property "Netclass" "M.2 HDI"
 			(at 79.4385 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4319,7 +4308,7 @@
 			(justify left bottom)
 		)
 		(uuid "92fd9343-cb56-4a95-a4d5-28f973f3f29c")
-		(property "Net Class" "M.2 HDI"
+		(property "Netclass" "M.2 HDI"
 			(at 170.8785 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4354,7 +4343,7 @@
 			(justify left bottom)
 		)
 		(uuid "9b2492ee-c840-409a-bf4b-c1d26f22d664")
-		(property "Net Class" "M.2 HDI"
+		(property "Netclass" "M.2 HDI"
 			(at 179.7685 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4389,7 +4378,7 @@
 			(justify left bottom)
 		)
 		(uuid "a1c01a90-55dc-4871-b082-41f8e2056853")
-		(property "Net Class" "M.2 HDI"
+		(property "Netclass" "M.2 HDI"
 			(at 175.9585 140.97 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4424,7 +4413,7 @@
 			(justify left bottom)
 		)
 		(uuid "da936ed0-13d4-4978-afb4-361c703cf1a2")
-		(property "Net Class" "M.2 HDI"
+		(property "Netclass" "M.2 HDI"
 			(at 169.6085 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4512,51 +4501,7 @@
 				)
 			)
 		)
-		(property "BOM" ""
-			(at 111.76 161.798 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 111.76 164.084 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Amphenol"
-			(at 111.76 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Manufacturer PN" "MDT350M01001VT"
-			(at 111.76 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Notes" ""
 			(at 111.76 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -4926,51 +4871,7 @@
 				)
 			)
 		)
-		(property "BOM" ""
-			(at 49.53 161.798 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 49.53 164.084 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Amphenol"
-			(at 49.53 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Manufacturer PN" "MDT350M01001VT"
-			(at 49.53 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Notes" ""
 			(at 49.53 99.06 0)
 			(hide yes)
 			(show_name no)
