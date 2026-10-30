@@ -9,7 +9,7 @@ Consolidated from the EPS v2r3, CM5 carrier v2r1, buck module v2r2, charger modu
 | # | Scope | Topic | Decision | Status |
 | --- | --- | --- | --- | --- |
 | 1 | EPS R1111 | 18k7 with source MPN `TNPW060318R7BEEA` | The source MPN encodes 18.7 Ω. Value is 18.7 kΩ; flight part `TNPW060318K7BEEA`, dev `RT0603BRD0718K7L`. | Resolved |
-| 2 | CM5 C1002, C1010 | 1n vs 100p (`GCM1885C1H101JA16D` encodes 100 pF) | Confirmed 1 nF; the 1n rows replace the source MPN. 100p stays in the catalog as a value. | Resolved |
+| 2 | CM5 C1002, C1010 | 1n vs 100p (`GCM1885C1H101JA16D` encodes 100 pF) | Confirmed 1 nF; the 1n rows replace the source MPN. 100p stays in the catalog as a value. | Superseded by 32 |
 | 3 | Charger C6 | 47n vs 47p (`C0603C470K3RACTU` encodes 47 pF) | Confirmed 47 nF; the 47n rows replace the source MPN. | Resolved |
 | 4 | Charger C1, C3 | 2u2 labelled 25 V, source MPN `GRM188Z71C225KE43D` is 16 V | 25 V is required; use the 2u2 0805 25 V rows (see 13). | Resolved |
 | 5 | All | 2u2 and 4u7 package options | Initial 0603/0805 option set. | Superseded by 13 |
@@ -39,6 +39,7 @@ Consolidated from the EPS v2r3, CM5 carrier v2r1, buck module v2r2, charger modu
 | 29 | All shunts | TFT four-terminal shunts lack LCSC listings | Find a four-terminal shunt family listed at both LCSC and DigiKey, in the existing footprints (0612 for 2m/20m, 0306 for 50m), with a flight-grade member. TFT rows stay as interim parts. 2026-10-29: closed as an accepted exception – PCBWay, who assemble Build a CubeSat boards, source the TFT shunts outside LCSC, so dev 20m and 50m are `active` without LCSC; the 50m dev part (no AEC-Q200 CPC0306 exists) is accepted for flight. | Accepted exception |
 | 30 | Charger 657k | Dev `RN73H1JTTD6573B50` (0.1 %) had no LCSC stock | Dev uses the flight part `RN73H1JTTD6573F100` (1 %, 100 ppm, AEC-Q200, LCSC C4209350); one MPN for both grades. | Resolved |
 | 31 | All | DigiKey column | `digikey` holds the cut-tape code where verified, otherwise the verified reel listing, marked in `notes`. Replaces the earlier rule of keeping reel-only codes in `notes`. | Rule, README 2.4 |
+| 32 | All | CAN split termination capacitor | 4n7 C0G replaces 1n (decision 2): with 2 × 60R4 the common-mode corner is about 1.1 MHz, so common-mode noise over the arbitration and data-phase bands is filtered better (TI SLLA270 p. 8). The cap carries only common-mode current, so the FD data phase is unaffected; TI characterises the 8 Mbps TCAN1044A-Q1 with C_SPLIT = 4.7 nF (datasheet p. 6). This replaces the 1n rationale of the EPS ticket. 0603 for both grades: dev `CC0603JRNPO9BN472`, flight `GCM1885C1H472JA16D`; no AEC-Q200 C0G 4n7 in 0402 found. C0G becomes the 4n7 0603 default, the X7R 0603 rows move to alternative. EPS and CM5 change at their next revision (CM5 C1002/C1010 to 0603); MCU carrier v1r1 as a production change where its pads allow. | Resolved |
 
 ## 2. Sourcing items
 
@@ -58,6 +59,7 @@ Open items are tracked in README.md section 7.
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.4.0 | 2026-10-30 | Decision 32 added: CAN split termination 4n7 C0G in 0603; decision 2 superseded |
 | v0.3.1 | 2026-10-29 | Decision 14: flight 10p 0603 released for now |
 | v0.3.0 | 2026-10-29 | Decision 29 closed as an accepted exception; decisions 17 and 18 statuses and the sourcing table follow |
 | v0.2.0 | 2026-10-09 | Decisions 17 and 18 updated; decisions 29–31 added; sourcing table updated |
