@@ -14,9 +14,9 @@ Development hardware is available as part of the Dev Kit: [product page](https:/
 
 * **Rails** – 1U, 1.5U, 2U, 3U and 4U
 * **End Pieces** – End cap, end frame, end frame for antenna, and end plate
-* **EPS Bay** – Bay, inserts, insert standoffs, and battery contact PCB for a pack of four 18650 cells
+* **EPS Bay** – Bay, inserts, insert standoffs and a heatsink (WIP) for a pack of four 18650 cells; the battery contact PCBs release from bac-hardware
 * **PCB Mounting** – PCB and mezzanine PCB outlines, PCB clamps, and 3D-printed PCB holders
-* **Side Panels** – Solar panels (in development) and magnetorquer PCB placeholders (1U to 4U)
+* **Side Panels** – Solar panels (in development) and magnetorquer PCB placeholders (1U, 1.5U, 2U and 3U; the PCBs release from bac-hardware)
 * **Inhibits** – Self-contained aluminum deployment switch that fits the switch pockets at the rail ends
 * **Prototyping Tools** – Module volumes and deployment switch volume
 
@@ -33,83 +33,87 @@ Development hardware is available as part of the Dev Kit: [product page](https:/
 * Budget-friendly
 * Made of aluminum 6061-T6 with A2/304 stainless steel fasteners
 
-<!--
-## Status Legend
+## Status Labels
 
-* 🚧 Development: Not yet released
-* 🧪 Testing: Released for hardware testing; bring-up still pending
-* ✅ Released: Works as expected
-* ⛔ Do Not Use: Non-functional, fixes pending
-* 🪦 Deprecated: End of life, will not be updated or fixed
-* 📁 Archived: Moved to [archive repo URL]
-* 📦 External: Third party contributions
+Each part carries one status label (BAC Project & Tooling Guide §2.11):
 
-Manufacturing files (`.STEP` files and ordering instructions) are provided in the [Codeberg release section](https://codeberg.org/buildacubesat-project/bac-structure/releases).
+| Label | Meaning |
+| --- | --- |
+| `DEVELOPMENT` | Design in progress, no release; do not order |
+| `TESTING` | Released for testing, or sample parts ordered; may change before release |
+| `RELEASED` | Tested; works as expected |
+| `DEPRECATED` | Works, but superseded; no further revisions |
+| `DO NOT USE` | Known defect; do not build or order |
+| `ARCHIVED` | Moved out of the repository; its releases remain |
+| `EXTERNAL` | Third-party item; no design files in BAC |
 
 ## Parts Overview
 
+Manufacturing files are attached to each part's release. Parts that are PCBs – the battery contact PCBs, the magnetorquer placeholders and the deployment switch PCB – release from bac-hardware, which holds their design files; the older PCB tags in this repository (`eps-battery-contact-pcb-v1r2`, `magnetorquer-*-v1r*`) are superseded.
+
 ### Rails
 
-| Render | Part Name | Status | Latest Release | Version | Date | STEP | Ordering Info |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| ![render](URL) | [Rail 1U](URL) | [Status] | [tag](URL) | v2r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [Rail 1.5U](URL) | [Status] | [tag](URL) | v2r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [Rail 2U](URL) | [Status] | [tag](URL) | v2r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [Rail 3U](URL) | [Status] | [tag](URL) | v2r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [Rail 4U](URL) | [Status] | [tag](URL) | v2r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| Part | Status | Release | Version | Date | Files |
+| --- | --- | --- | --- | --- | --- |
+| Rail 1U | `RELEASED` | [rail-1U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-1U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
+| Rail 1.5U | `RELEASED` | [rail-1.5U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-1.5U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
+| Rail 2U | `RELEASED` | [rail-2U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-2U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
+| Rail 3U | `RELEASED` | [rail-3U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-3U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
+| Rail 4U | `RELEASED` | [rail-4U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-4U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
 
 ### EPS Bay
 
-| Render | Part Name | Status | Latest Release | Version | Date | STEP | Ordering Info |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| ![render](URL) | [EPS Bay](URL) | [Status] | [tag](URL) | v4r3 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [EPS Bay Insert](URL) | [Status] | [tag](URL) | v3r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [EPS Bay Insert Standoff](URL) | [Status] | [tag](URL) | v3r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [EPS Battery Contact PCB](URL) | [Status] | [tag](URL) | v1r2 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| Part | Status | Release | Version | Date | Files |
+| --- | --- | --- | --- | --- | --- |
+| EPS Bay | `RELEASED` | [eps-bay-v4r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-v4r3) | v4r3 | 2025-09-11 | STEP, PDF, ordering (PCBWay) |
+| EPS Bay Insert | `RELEASED` | [eps-bay-insert-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-insert-v3r1) | v3r1 | 2026-06-26 | STEP, PDF, STL (FDM), ordering (PCBWay) |
+| EPS Bay Insert Standoff | `RELEASED` | [eps-bay-insert-standoff-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-insert-standoff-v3r1) | v3r1 | 2025-09-11 | STEP, PDF, STL (FDM), ordering (PCBWay) |
+| EPS Heatsink (WIP) | `TESTING` | [eps-heatsink-v1r0](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-heatsink-v1r0) (pre-release) | v1r0 | 2025-03-15 | STEP |
+| EPS Battery Contact PCB 18650 2S2P | `TESTING` | [eps-battery-contact-18650-2s2p-v2r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-battery-contact-18650-2s2p-v2r1) (bac-hardware) | v2r1 | 2026-05-07 | STEP, DXF and manufacturing files in bac-hardware |
 
 ### End Pieces
 
-| Render | Part Name | Status | Latest Release | Version | Date | STEP | Ordering Info |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| ![render](URL) | [End Cap](URL) | [Status] | [tag](URL) | v1r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [End Frame](URL) | [Status] | [tag](URL) | v1r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [End Frame for Antenna](URL) | [Status] | [tag](URL) | v1r2 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [End Plate](URL) | [Status] | [tag](URL) | v1r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| Part | Status | Release | Version | Date | Files |
+| --- | --- | --- | --- | --- | --- |
+| End Cap | `RELEASED` | [end-cap-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-cap-v1r1) | v1r1 | 2025-09-11 | STEP, PDF |
+| End Frame | `RELEASED` | [end-frame-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-v1r1) | v1r1 | 2025-09-11 | STEP, PDF |
+| End Frame for Antenna | `TESTING` | [end-frame-antenna-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-antenna-v1r2) (pre-release) | v1r2 | 2026-08-11 | STEP (no, single and dual bacBus), volume STEP |
+| End Plate | `RELEASED` | [end-plate-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-plate-v1r1) | v1r1 | 2025-09-11 | STEP, PDF |
 
 ### PCB Edge Cuts and Mounting
 
-| Render | Part Name | Status | Latest Release | Version | Date | STEP | Ordering Info |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| ![render](URL) | [PCB](URL) | [Status] | [tag](URL) | v3r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [PCB Mezzanine with Standoff Mount](URL) | [Status] | [tag](URL) | v3r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [PCB Mezzanine with Rail Mount](URL) | [Status] | [tag](URL) | v3r2 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [PCB Clamp](URL) | [Status] | [tag](URL) | v1r6 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [PCB Holder FDM](URL) | [Status] | [tag](URL) | v1r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| Part | Status | Release | Version | Date | Files |
+| --- | --- | --- | --- | --- | --- |
+| PCB | `RELEASED` | [pcb-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-v3r1) | v3r1 | 2026-01-22 | STEP, DXF, PDF |
+| PCB Mezzanine with Standoff Mount | `TESTING` | [pcb-daughter-standoff-mount-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-daughter-standoff-mount-v3r1) (pre-release) | v3r1 | 2026-01-22 | STEP, DXF, PDF |
+| PCB Mezzanine with Rail Mount | `TESTING` | [pcb-daughter-rail-mount-v3r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-daughter-rail-mount-v3r2) (pre-release) | v3r2 | 2026-01-22 | STEP, DXF, PDF |
+| PCB Clamp | `RELEASED` | [pcb-clamp-v1r6](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-clamp-v1r6) | v1r6 | 2026-01-22 | STEP (fixed and moving jaw) |
+| PCB Holder FDM | `RELEASED` | [pcb-holder-fdm-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-fdm-v1r1) | v1r1 | 2026-01-22 | STL, 10 to 100 mm |
 
 ### Side Panels
 
-| Render | Part Name | Status | Latest Release | Version | Date | STEP | Ordering Info |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| ![render](URL) | [Solar Panel](URL) | 🚧 Development |   | [vXrX] |   |   |   |
-| ![render](URL) | [Magnetorquer PCB Placeholder 1U](URL) | [Status] | [tag](URL) | [vXrX] | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [Magnetorquer PCB Placeholder 1.5U](URL) | [Status] | [tag](URL) | [vXrX] | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [Magnetorquer PCB Placeholder 2U](URL) | [Status] | [tag](URL) | [vXrX] | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [Magnetorquer PCB Placeholder 3U](URL) | [Status] | [tag](URL) | [vXrX] | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [Magnetorquer PCB Placeholder 4U](URL) | [Status] | [tag](URL) | [vXrX] | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| Part | Status | Release | Version | Date | Files |
+| --- | --- | --- | --- | --- | --- |
+| Solar Panel | `DEVELOPMENT` | – | – | – | – |
+| Panel PCB PV | `DO NOT USE` | [panel-pcb-pv-v1r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/panel-pcb-pv-v1r3) (pre-release) | v1r3 | 2026-01-22 | STEP, DXF; redesign pending |
+| Panel PCB Hatch | `DO NOT USE` | [panel-pcb-hatch-v1r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/panel-pcb-hatch-v1r3) (pre-release) | v1r3 | 2026-01-22 | STEP, DXF; redesign pending |
+| Magnetorquer PCB Placeholder XY 1U | `RELEASED` | [adcs-magnetorquer-placeholder-xy-1U-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/adcs-magnetorquer-placeholder-xy-1U-v1r2) (bac-hardware) | v1r2 | 2025-04-03 | Manufacturing files in bac-hardware |
+| Magnetorquer PCB Placeholder XY 1.5U | `RELEASED` | [adcs-magnetorquer-placeholder-xy-1.5U-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/adcs-magnetorquer-placeholder-xy-1.5U-v1r2) (bac-hardware) | v1r2 | 2025-04-03 | Manufacturing files in bac-hardware |
+| Magnetorquer PCB Placeholder XY 2U | `RELEASED` | [adcs-magnetorquer-placeholder-xy-2U-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/adcs-magnetorquer-placeholder-xy-2U-v1r2) (bac-hardware) | v1r2 | 2025-04-03 | Manufacturing files in bac-hardware |
+| Magnetorquer PCB Placeholder XY 3U | `RELEASED` | [adcs-magnetorquer-placeholder-xy-3U-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/adcs-magnetorquer-placeholder-xy-3U-v1r2) (bac-hardware) | v1r2 | 2025-04-03 | Manufacturing files in bac-hardware |
 
 ### Inhibits
 
-| Render | Part Name | Status | Latest Release | Version | Date | STEP | Ordering Info |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| ![render](URL) | [Deployment Switch](URL) | [Status] | [tag](URL) | v1r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
+| Part | Status | Release | Version | Date | Files |
+| --- | --- | --- | --- | --- | --- |
+| Deployment Switch | `TESTING` | [deployment-switch-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/deployment-switch-v1r1) (pre-release) | v1r1 | 2026-09-25 | STEP per part, PCB DXF and STEP, render |
 
 ### Prototyping Tools
 
-| Render | Part Name | Status | Latest Release | Version | Date | STEP | Ordering Info |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| ![render](URL) | [Module Volumes](URL) | [Status] | [tag](URL) | v1r1 | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
-| ![render](URL) | [Deployment Switch Volume](URL) | [Status] | [tag](URL) | [vXrX] | [YYYY-MM-DD] | [STEP](URL) | [Yes/No] |
--->
+| Part | Status | Release | Version | Date | Files |
+| --- | --- | --- | --- | --- | --- |
+| Module Volumes | `RELEASED` | [module-volume-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/module-volume-v1r1) | v1r1 | 2026-01-22 | STEP, 10 to 100 mm |
+| Deployment Switch Volume | `RELEASED` | [deployment-switch-volume-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/deployment-switch-volume-v1r1) | v1r1 | 2026-08-05 | STEP |
 
 <!--
 ## Masses
@@ -294,7 +298,11 @@ CDS 14.1 defines low-outgassing materials as having a total mass loss (TML) of a
 
 ## Licensing
 
-The designs in this repository are licensed under [CC BY-SA 4.0](LICENSE). Forks may carry their own licenses.
+The designs in this repository and the documents that belong to them are licensed under [CERN OHL-S 2.0](LICENSE). All earlier releases, first published under CC BY-SA 4.0, were relicensed to CERN OHL-S 2.0 on 2026-10-24; copies downloaded before then stay usable under CC BY-SA 4.0. While only `.STEP` files are released, they are the Source in the sense of CERN OHL-S 2.0; the FreeCAD files follow with the [switch to FreeCAD](#switch-to-freecad). Forks may carry their own licenses.
+
+Copyright (c) 2025–2026 nihil.space GmbH and Build a CubeSat contributors.
+
+The Build a CubeSat name and logo are not covered by this repository's licenses; see the [BAC Trademark Policy](https://github.com/buildacubesat/bac-design/blob/main/guides/bac-trademark-policy.md).
 
 ## Community
 
@@ -308,7 +316,7 @@ Have questions, suggestions, or bug reports? [Open an issue](https://codeberg.or
 
 ## Contributing
 
-Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated! To keep things structured, here's how you can contribute:
+Contributions to the _Build a CubeSat_ structure are highly appreciated! To keep things structured, here's how you can contribute:
 
 ### Fixes & Improvements to Existing Designs
 
@@ -326,7 +334,7 @@ If you're **fixing a bug, optimizing an existing design, or making incremental i
     * Feel free to **share a link** in our community discussions or open an issue to let us know about it!
     * If your project is relevant to the community, I will gladly **reference it in the docs**.
 
-This approach helps keep the core project focused while encouraging community-driven innovation. Thanks for contributing! 🙌
+This approach helps keep the core project focused while encouraging community-driven innovation. Thanks for contributing!
 
 ## Supporting This Project
 
@@ -335,5 +343,5 @@ I am truly grateful for your insights about how these designs could be improved.
 If you'd like to support the _Build a CubeSat_ project further, consider these options:
 
 * [Patreon](https://www.patreon.com/buildacubesat)
-* [KoFi](https://ko-fi.com/buildacubesat)
+* [Ko-fi](https://ko-fi.com/buildacubesat)
 * [PayPal](https://tinyurl.com/bac-paypal-donation)
