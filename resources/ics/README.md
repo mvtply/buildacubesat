@@ -92,9 +92,9 @@ Schematics stay thin (see [Schematics and BOMs](../../README.md#schematics-and-b
 | `fram-soic8w` | 2 Mbit SPI F-RAM | `CY15B102Q-SXET` | `CYEL15B102Q-SXM` (drop-in) | mcu-carrier-single-v1r1 |
 | `gpio-exp-uqfn16` | 8-bit I/O expander, I2C | `TCAL9538RSVR` | `PCA9538PW/Q900` (different-footprint) | mcu-carrier-single-v1r1 |
 | `mcu-lqfp64` | MCU, Cortex-M4 (STM32F405RG) | `STM32F405RGT7` | reference accepted | eps-main-v2r3 |
-| `imu-lga28` | 9-axis IMU with sensor fusion, I2C/SPI | `BNO086` | not looked up yet | cm5-carrier-v2 |
-| `can-ctrl-xcvr-vqfn28` | CAN FD controller with integrated transceiver, SPI | `MCP251863T-E/9PX` | not looked up yet | cm5-carrier-v2 |
-| `pol-lga` | Point-of-load buck module, 3.3 V, 3 A | `FS1603A-3300-AL` | not looked up yet | cm5-carrier-v2 |
+| `imu-lga28` | 9-axis IMU with sensor fusion, I2C/SPI | `BNO086` | none found | cm5-carrier-v2 |
+| `can-ctrl-xcvr-vqfn28` | CAN FD controller with integrated transceiver, SPI | `MCP251863T-E/9PX` | `MCP251863T-E/9PXVAO` (drop-in) | cm5-carrier-v2 |
+| `pol-lga` | Point-of-load buck module, 3.3 V, 3 A | `FS1603A-3300-AL` | none found | cm5-carrier-v2 |
 
 ## 4. Catalog
 
@@ -333,19 +333,20 @@ Temperature is the operating range in °C (ambient unless `notes` says TJ). Data
 
 | Role | Compat | MPN | Mfr. | Pkg | Qual. | Temp | LCSC | Flags | Difference |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| reference | reference | `BNO086` | CEVA | LGA-28 |  |  |  | unverified |  |
+| reference | reference | `BNO086` | CEVA | LGA-28 | commercial | -40 to 85 | C5264422 |  |  |
 
 ### `can-ctrl-xcvr-vqfn28` – CAN FD controller with integrated transceiver, SPI
 
 | Role | Compat | MPN | Mfr. | Pkg | Qual. | Temp | LCSC | Flags | Difference |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| reference | reference | `MCP251863T-E/9PX` | Microchip | 9PX |  | -40 to 125 | C20295647 | unverified |  |
+| reference | reference | `MCP251863T-E/9PX` | Microchip | 9PX | industrial | -40 to 125 | C20295647 |  |  |
+| flight | drop-in | `MCP251863T-E/9PXVAO` | Microchip | 9PX | aec-q100 | -40 to 125 |  |  | Automotive (AEC-Q100) version of the reference. |
 
 ### `pol-lga` – Point-of-load buck module, 3.3 V, 3 A
 
 | Role | Compat | MPN | Mfr. | Pkg | Qual. | Temp | LCSC | Flags | Difference |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| reference | reference | `FS1603A-3300-AL` | TDK | µPOL LGA |  |  |  | unverified |  |
+| reference | reference | `FS1603A-3300-AL` | TDK | LGA-17 3.3 × 3.3, open top | commercial | -40 to 125 |  |  |  |
 
 ## 5. Column reference
 
@@ -397,16 +398,19 @@ EPS main v2:
 
 ## 7. Open items
 
-- Reference parts without an LCSC number: `TMUX1309ABQBR`, `TPS1HB08AQPWPRQ1`, `LDO40LPU33RY`, `HUSB238-002DD`, `TPSM5D1806RDBR`, `BQ25306RTER`, `CY15B102Q-SXET`, `STM32F405RGT7`, `BNO086`, `FS1603A-3300-AL`.
+- Reference parts without an LCSC number: `TMUX1309ABQBR`, `TPS1HB08AQPWPRQ1`, `LDO40LPU33RY`, `HUSB238-002DD`, `TPSM5D1806RDBR`, `BQ25306RTER`, `CY15B102Q-SXET`, `STM32F405RGT7`, `FS1603A-3300-AL`.
 - Overlay the TI DDF0008A land pattern on the DCN pads (TCAN3404-Q1 on a TCAN334 footprint) and WBQB on BQB (SN74LVC157A-Q1).
 - `TPS1HB16AQPWPRQ1` and `TPS1HB35AQPWPRQ1` on a TPS1HB08 layout: their NC pins 9 to 11 sit on VOUT copper. Confirm with TI.
 - `TPS3842A010DRLR`: the pin table and the pin figure in SNVSCK5B disagree; check against the package drawing.
-- CM5 carrier v2 ICs: the IMU, the CAN FD controller-transceiver and the 3.3 V point-of-load module are in as drafts (unverified, 2026-10-30); the rest of the carrier's ICs are still to add.
+- CM5 carrier v2 ICs: the IMU, the CAN FD controller-transceiver and the 3.3 V point-of-load module are in (lookup of 2026-10-30); the rest of the carrier's ICs are still to add.
+- `FS1603A-3300-AL` on the `TDK-FS1606` footprint: check its pads against TDK's P11F1 land pattern.
+- `MCP251863T-E/9PXVAO`: LCSC and DigiKey codes.
 
 ## 8. Version history
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.5.1 | 2026-10-30 | Lookup of 2026-10-30 applied: `BNO086` and `FS1603A-3300-AL` commercial, `MCP251863T-E/9PX` industrial with `MCP251863T-E/9PXVAO` as its flight row; temperature and supply ranges, LCSC and DigiKey codes, manufacturer datasheets; FS1603A against FS1603 in the notes |
 | v0.5.0 | 2026-10-30 | Three slots drafted from the library (unverified): `imu-lga28` (BNO086), `can-ctrl-xcvr-vqfn28` (MCP251863T-E/9PX), `pol-lga` (FS1603A-3300-AL) |
 | v0.4.3 | 2026-10-29 | Section 2.4 rewritten for thin schematics: an IC carries its `Manufacturer PN`, the rest stays in the catalog |
 | v0.4.2 | 2026-10-29 | `ldo-40v-dfn6`: the bootstrap rail is now named `3V3_BKP` (was `3V3_AUX`) |
