@@ -1,7 +1,7 @@
 # [Board Name]
 
-**Subsystem**: [Subsystem]</br>
-**Status**: [Status]</br>
+**Subsystem**: [Subsystem]<br>
+**Status**: `[DEVELOPMENT | TESTING | RELEASED | DEPRECATED | DO NOT USE]` (one label, Project & Tooling Guide §2.11)<br>
 **Docs**: [bac.page/](https://bac.page/)
 
 **Design Files**:
@@ -13,16 +13,16 @@
 - **Version**: [vXrX]
 - **KiCad**: [vXX]
 - **Date**: [YYYY-MM-DD]
-- **Release**:
+- **Release**: [tag](URL)
 - **Artifacts**:
     - **Schematics**: [Included (PDF) / WIP / Not Included]
     - **Gerbers, Drill and Centroid**: [Included (ZIP) / WIP / Not Included]
     - **BOM**: [Included (CSV, HTML) / WIP / Not Included]
     - **Panel File**: [Included / WIP / Not Included]
-    - **Instruction**:
-        - **Ordering**: [Included (PCBWay: TXT) / WIP / Not Included]
-        - **Sourcing**: [Included (Digikey: CSV, URL) / Included (PCBWay list) / WIP / Not Included]
-        - **Assembly**: [Included (PCBWay: TXT) / WIP / Not Included]
+    - **Instructions**:
+        - **Ordering**: [Included (PCBWay: MD) / WIP / Not Included]
+        - **Sourcing**: [Included (DigiKey: CSV, URL) / Included (PCBWay list) / WIP / Not Included]
+        - **Assembly**: [Included (PCBWay: MD) / WIP / Not Included]
     - **3D Model**: [Included (STEP) / WIP / Not Included]
     - **3D Render**: [Included (WebP) / WIP / Not Included]
 
@@ -78,7 +78,7 @@ flowchart TB
 - **Dimensions**: [Width] mm × [Height] mm
 - **Thickness**: [X] mm
 - **Layer Count**: [X]
-- **Copper Weight**: [e.g. 1oz outer, 1oz inner, 70% residual]
+- **Copper Weight**: [e.g. 1 oz outer, 1 oz inner, 70% residual]
 - **Stackup**: [PCBWay standard XL](../../resources/pcbway-stackups/[stackup].pdf).
     1. F.Cu-[role]
     2. In1.Cu-[role]
@@ -86,8 +86,8 @@ flowchart TB
     4. B.Cu-[role]
 - **Impedance Targets**: [Not controlled / controlled, with details]
 - **Panelization**: [Yes, boards per panel / No]
-- **Mounting**: [e.g. "Top of EPS bay with standoffs and M3x30 bolts and nuts"]
-- **Stacking**: bacBus connection on [Xm and/or Xp] side using bacBus pinout [vXrX]
+- **Mounting**: [e.g. "Top of EPS bay with standoffs and M3×30 bolts and nuts"]
+- **Stacking**: bacBus A on the Ym edge and/or bacBus B on the Yp edge, bacBus pinout [v4r2]
 - **ECAD**: [Schematic and layout created in KiCad X.X.X.]
 
 ## 4. Key Components
@@ -98,11 +98,12 @@ flowchart TB
 
 ## 5. Connectors and Interfaces
 
-- **bacBus A ([Xm/Xp])**: [Connector type, pinout version, integration notes]
+- **bacBus A (Ym)**: [Connector type, pinout version, integration notes]
+- **bacBus B (Yp)**: [Connector type, pinout version, integration notes]
 - **[Connector Name]**: [Description, part number if relevant]
 - **Communication**: [I2C / SPI / UART / CAN / GPIO – with bus references where relevant]
 
-### 5.1. Side Panel Connectors
+### 5.1 Side Panel Connectors
 
 [Optional: describe side panel pad arrays if present. Remove this subsection if the board has none.]
 
@@ -120,15 +121,15 @@ flowchart TB
 
 [Describe the inhibit system if the board implements one. Otherwise remove this section.]
 
-### 7.1. Lines
+### 7.1 Lines
 
 - **[Line Name]**: [Description of behavior]
 
-### 7.2. Pull-Up and Pull-Down Logic
+### 7.2 Pull-Up and Pull-Down Logic
 
 [Describe the pull-up/pull-down resistors and jumper behavior.]
 
-### 7.3. Power-Up Sequence
+### 7.3 Power-Up Sequence
 
 1. **[Step 1]** – [Description]
 2. **[Step 2]** – [Description]
@@ -149,11 +150,11 @@ MCU: [Manufacturer Part Number] ([Package])
 
 [Brief description of the watchdog part and its role.]
 
-### 9.1. Default Configuration
+### 9.1 Default Configuration
 
 [Describe the default jumper configuration and timing behavior.]
 
-### 9.2. Optional Configuration
+### 9.2 Optional Configuration
 
 [Describe alternative configurations and their behavior.]
 
@@ -163,13 +164,13 @@ MCU: [Manufacturer Part Number] ([Package])
 
 [Brief description of which buses are used and where pull-ups live.]
 
-### 10.1. I2C Bus 1
+### 10.1 I2C Bus 1
 
 | Device | Designator | Function | Binary | Hex | Dec |
 |---|---|---|---|---|---|
 | [Part] | [UXXX] | [Function] | [0000000] | [0xXX] | [0] |
 
-### 10.2. I2C Bus 2
+### 10.2 I2C Bus 2
 
 | Device | Designator | Function | Binary | Hex | Dec |
 |---|---|---|---|---|---|
@@ -177,7 +178,7 @@ MCU: [Manufacturer Part Number] ([Package])
 
 ## 11. Configurable Components
 
-### 11.1. [Component Name (UXXX, Part)]
+### 11.1 [Component Name (UXXX, Part)]
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
@@ -185,7 +186,7 @@ MCU: [Manufacturer Part Number] ([Package])
 
 ## 12. Test Points, Indicators & Buttons
 
-### 12.1. Test Points
+### 12.1 Test Points
 
 [Describe the test point grid convention if applicable.]
 
@@ -193,15 +194,15 @@ MCU: [Manufacturer Part Number] ([Package])
 |---|---|---|
 | [TPXXX] | [Net] | [Function] |
 
-### 12.2. Indicators
+### 12.2 Indicators
 
-- **[DXXX]**: [Description, active condition]
+- **[DXXX]** ([color], silkscreen [LABEL]): on – [active condition]; off – [what unlit means: unpowered, disabled or idle] (Interface Design Guide §12)
 
-### 12.3. Buttons
+### 12.3 Buttons
 
 - **[SWXXX]**: [Description, part number, integration notes]
 
-### 12.4. Jumpers
+### 12.4 Jumpers
 
 | Ref | Function | Default |
 |---|---|---|
@@ -223,7 +224,7 @@ MCU: [Manufacturer Part Number] ([Package])
 
 ## 16. License
 
-[CERN OHL-S 2.0](../../../LICENSE)
+[CERN OHL-S 2.0](../../LICENSE) (one `../` per folder level: `../../LICENSE` two levels deep, `../../../LICENSE` three)
 
 ## 17. Contributing
 
@@ -238,11 +239,11 @@ Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated
 ### New Designs & Community Contributions
 - Create your own repository
 - Share a link in community discussions or open an issue
-- If relevant, it will be referenced in the docs 🙌
+- If relevant, it will be referenced in the docs
 
 ## 18. Supporting This Project
 
 If you'd like to support the _Build a CubeSat_ project further, consider these options:
 - [Patreon](https://www.patreon.com/buildacubesat)
-- [KoFi](https://ko-fi.com/buildacubesat)
+- [Ko-fi](https://ko-fi.com/buildacubesat)
 - [PayPal](https://tinyurl.com/bac-paypal-donation)

@@ -13,8 +13,8 @@ Number of Unique Parts: <UNIQUE_PARTS>
 Number of SMD Parts: <SMD_TOTAL>  
 Number of THT Parts: <THT_TOTAL> (default: 0)  
 Sourcing: Turnkey (PCBWay sources all components, alternatives: Kitted or Consigned | Mix)  
-BOM File: <BOM_FILE> 
-Centroid File: <CENTROID_FILE>
+BOM File: <BOM_FILE>  
+Centroid File: <CENTROID_FILE> (.pos)
 
 ## Stencil
 

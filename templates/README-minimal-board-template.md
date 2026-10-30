@@ -1,7 +1,7 @@
 # [Board Name]
 
-**Subsystem**: [Subsystem]</br>
-**Status**: [Status]</br>
+**Subsystem**: [Subsystem]<br>
+**Status**: `[DEVELOPMENT | TESTING | RELEASED | DEPRECATED | DO NOT USE]` (one label, Project & Tooling Guide §2.11)<br>
 **Docs**: [bac.page/](https://bac.page/)
 
 **Design Files**:
@@ -18,10 +18,10 @@
     - **Gerbers, Drill and Centroid**: [Included (ZIP) / WIP / Not Included]
     - **BOM**: [Included (CSV, HTML) / WIP / Not Included]
     - **Panel File**: [Included / WIP / Not Included]
-    - **Instruction**:
-        - **Ordering**: [Included (PCBWay: TXT) / WIP / Not Included]
-        - **Sourcing**: [Included (Digikey: CSV, URL) / Included (PCBWay list) / WIP / Not Included]
-        - **Assembly**: [Included (PCBWay: TXT) / WIP / Not Included]
+    - **Instructions**:
+        - **Ordering**: [Included (PCBWay: MD) / WIP / Not Included]
+        - **Sourcing**: [Included (DigiKey: CSV, URL) / Included (PCBWay list) / WIP / Not Included]
+        - **Assembly**: [Included (PCBWay: MD) / WIP / Not Included]
     - **3D Model**: [Included (STEP) / WIP / Not Included]
     - **3D Render**: [Included (WebP) / WIP / Not Included]
 
@@ -36,26 +36,26 @@
 - **Dimensions**: [Width] mm × [Height] mm
 - **Thickness**: [X] mm
 - **Layer Count**: [X]
-- **Copper Weight**: [e.g. 1oz outer, 1oz inner, 70% residual]
+- **Copper Weight**: [e.g. 1 oz outer, 1 oz inner, 70% residual]
 - **Stackup**: [PCBWay standard XL](../../resources/pcbway-stackups/[stackup].pdf).
     1. F.Cu-[role]
     2. B.Cu-[role]
 - **Impedance Targets**: [Not controlled / controlled, with details]
 - **Panelization**: [Yes, boards per panel / No]
-- **Mounting**: [e.g. "Standoff mounts on 4x M2 holes, aligns with SBC"]
-- **Stacking**: bacBus connection on [Xm and/or Xp] side using bacBus pinout [vXrX]
+- **Mounting**: [e.g. "Standoff mounts on 4× M2 holes, aligns with SBC"]
+- **Stacking**: bacBus A on the Ym edge and/or bacBus B on the Yp edge, bacBus pinout [v4r2]
 - **ECAD**: [Schematic and layout created in KiCad X.X.X.]
 
 ## Connectors and Interfaces
 
-- **bacBus [A/B] ([Xm/Xp])**: [Connector type, pinout version, integration notes]
+- **bacBus [A (Ym) / B (Yp)]**: [Connector type, pinout version, integration notes]
 - **[Connector Name]**: [Description, part number if relevant]
 - **Communication**: [I2C / SPI / UART / GPIO]
 
 ## Test Points, Indicators & Buttons
 
 - **[TPXXX]**: [Net, function]
-- **[DXXX]**: [Description, active condition]
+- **[DXXX]** ([color], silkscreen [LABEL]): on – [active condition]; off – [what unlit means: unpowered, disabled or idle] (Interface Design Guide §12)
 - **[SWXXX]**: [Description, part number, integration notes]
 - **[JPXXX]**: [Function, default state]
 
@@ -75,7 +75,7 @@
 
 ## License
 
-[CERN OHL-S 2.0](../../../LICENSE)
+[CERN OHL-S 2.0](../../LICENSE) (one `../` per folder level: `../../LICENSE` two levels deep, `../../../LICENSE` three)
 
 ## Contributing
 
@@ -90,11 +90,11 @@ Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated
 ### New Designs & Community Contributions
 - Create your own repository
 - Share a link in community discussions or open an issue
-- If relevant, it will be referenced in the docs 🙌
+- If relevant, it will be referenced in the docs
 
 ## Supporting This Project
 
 If you'd like to support the _Build a CubeSat_ project further, consider these options:
 - [Patreon](https://www.patreon.com/buildacubesat)
-- [KoFi](https://ko-fi.com/buildacubesat)
+- [Ko-fi](https://ko-fi.com/buildacubesat)
 - [PayPal](https://tinyurl.com/bac-paypal-donation)

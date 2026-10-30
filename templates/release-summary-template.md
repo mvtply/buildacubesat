@@ -3,7 +3,7 @@
 ## [vXrX] – [YYYY-MM-DD]
 
 **Subsystem**: [Subsystem]
-**Status**: [Status]
+**Status**: `[DEVELOPMENT | TESTING | RELEASED | DEPRECATED | DO NOT USE]` (one label, Project & Tooling Guide §2.11)
 **Docs**: [bac.page/](https://bac.page/)
 
 ### Overview
@@ -34,15 +34,15 @@
 * [Compatible board or system, e.g. "Intended for use with EPS Main Board v1r2."]
 * [Any known incompatibilities.]
 
-### Files in this release
+### Files in This Release
 
 * Gerbers, Drill and Centroid: [Included (ZIP) | Not Included]
 * Schematics: [Included (PDF) | Not Included]
 * BOM: [Included (CSV, HTML) | Not Included]
 * Panel File: [Included | Not Included]
-* Ordering instructions: [Included (PCBWay: TXT) | Not Included]
-* Sourcing instructions: [Included (DigiKey: TXT) | Not Included]
-* Assembly instructions: [Included (PCBWay: TXT) | Not Included]
+* Ordering instructions: [Included (PCBWay: MD) | Not Included]
+* Sourcing instructions: [Included (DigiKey: CSV, URL) | Not Included]
+* Assembly instructions: [Included (PCBWay: MD) | Not Included]
 * Pinout diagram: [Included (WebP) | Not Included]
 * 3D Render: [Included (WebP) | Not Included]
 * 3D Model: [Included (STEP) | Not Included]
@@ -58,31 +58,31 @@
 
 ### Testing Progress, Bugs and Future Enhancements
 
-#### [vXrX] Test Report
+### [vXrX] Test Report
 
-##### Confirmed working
-
-* 
-
-##### Bugs found
+**Confirmed Working**
 
 * 
 
-##### Deferred
+**Bugs Found**
 
 * 
 
-#### [vXrX.X] Hardware Patch
+**Deferred**
+
+* 
+
+### [vXrX.X] Hardware Patch
 
 *
 
-#### [vXrX+1] To-Do
+### [vXrX+1] To-Do
 
-##### Bug fixes
+**Bug Fixes**
 
 *
 
-##### Enhancements
+**Enhancements**
 
 *
 
