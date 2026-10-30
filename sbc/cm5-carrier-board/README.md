@@ -1,7 +1,7 @@
 # bac SBC CM5 Carrier Board v2
 
-**Subsystem**: SBC carrier (large node)</br>
-**Status**: Released</br>
+**Subsystem**: SBC carrier (large node)<br>
+**Status**: `DEVELOPMENT`<br>
 **Docs**: [bac.page/cm5-carrier-v2](https://bac.page/cm5-carrier-v2)
 
 **Design Files**:
@@ -19,7 +19,7 @@
     - **BOM**: Included (CSV, HTML)
     - **Instruction**:
         - **Ordering**: Included (PCBWay: TXT)
-        - **Sourcing**: Included (Digikey: CSV, URL)
+        - **Sourcing**: Included (DigiKey: CSV, URL)
         - **Assembly**: Included (PCBWay: TXT)
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
@@ -621,11 +621,11 @@ Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated
 ### New Designs & Community Contributions
 - Create your own repository
 - Share a link in community discussions or open an issue
-- If relevant, it will be referenced in the docs 🙌
+- If relevant, it will be referenced in the docs
 
 ## 18. Supporting This Project
 
 If you'd like to support the _Build a CubeSat_ project further, consider these options:
 - [Patreon](https://www.patreon.com/buildacubesat)
-- [KoFi](https://ko-fi.com/buildacubesat)
+- [Ko-fi](https://ko-fi.com/buildacubesat)
 - [PayPal](https://tinyurl.com/bac-paypal-donation)

@@ -11,11 +11,11 @@ Consolidated from the EPS v2r3, CM5 carrier v2r1, buck module v2r2, charger modu
 | 1 | EPS R1111 | 18k7 with source MPN `TNPW060318R7BEEA` | The source MPN encodes 18.7 Ω. Value is 18.7 kΩ; flight part `TNPW060318K7BEEA`, dev `RT0603BRD0718K7L`. | Resolved |
 | 2 | CM5 C1002, C1010 | 1n vs 100p (`GCM1885C1H101JA16D` encodes 100 pF) | Confirmed 1 nF; the 1n rows replace the source MPN. 100p stays in the catalog as a value. | Superseded by 32 |
 | 3 | Charger C6 | 47n vs 47p (`C0603C470K3RACTU` encodes 47 pF) | Confirmed 47 nF; the 47n rows replace the source MPN. | Resolved |
-| 4 | Charger C1, C3 | 2u2 labelled 25 V, source MPN `GRM188Z71C225KE43D` is 16 V | 25 V is required; use the 2u2 0805 25 V rows (see 13). | Resolved |
+| 4 | Charger C1, C3 | 2u2 labeled 25 V, source MPN `GRM188Z71C225KE43D` is 16 V | 25 V is required; use the 2u2 0805 25 V rows (see 13). | Resolved |
 | 5 | All | 2u2 and 4u7 package options | Initial 0603/0805 option set. | Superseded by 13 |
 | 6 | Buck C1, C2 and outputs | Polymer capacitor cases | 2917 is allowed for inputs only; outputs stay ≤1411. Input proposal `T598D476M025ATE060`; output proposal `T598B476M010ATE070` (1411, ≤5 V). Verify land patterns. | Proposal, fit check open |
 | 7 | EPS R804, R805 | Declared quantity 1 for two references | Both are populated; consolidated quantity is 2. The board BOM needs the fix. | Resolved |
-| 8 | All | Precision resistors labelled 1 % with 0.1 % MPNs (`B` code) | Flight keeps 0.1 %. Dev may relax tolerance where LCSC availability requires it (see 16); 4k53 dev is the 1 % compromise. | Resolved |
+| 8 | All | Precision resistors labeled 1 % with 0.1 % MPNs (`B` code) | Flight keeps 0.1 %. Dev may relax tolerance where LCSC availability requires it (see 16); 4k53 dev is the 1 % compromise. | Resolved |
 | 9 | Buck R2, R8, R12, R14, R15 | Nominal 90k, fitted `TNPW060390K9FEEA` (90.9 kΩ) | 90.9 kΩ is accepted; the catalog carries 90k9 only. Reconfirm the divider result before any future substitution. | Resolved |
 | 10 | Dev | 10u 0805 X5R, 85 °C limit | Accepted for dev. The new 2u2 0805 dev default is X7R, 125 °C. | Resolved |
 | 11 | Flight | 10u and 22u X7S (±22 %) vs X7R (±15 %) | X7S accepted after an effective-capacitance review. X7R alternatives listed: 10u 25 V in 1210; 22u 16 V soft in 1210 for ≤5 V rails only. | Resolved, conditional |

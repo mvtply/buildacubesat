@@ -1,7 +1,7 @@
 # Utility Breadboard PCB
 
 **Subsystem**: Utilities
-**Status**: ✅ Released
+**Status**: `RELEASED`
 
 **Design Files**:
 - **Version**: v2r1.1
@@ -39,8 +39,8 @@ Due to the 2-layer stackup, a subset of signals cannot be routed through (see [K
 - **Layer Count**: 2
 - **Copper Weight**: 1 oz
 - **Stackup**: PCBWay standard 2L
-    1. F.Cu — Mix
-    2. B.Cu — Mix
+    1. F.Cu – Mix
+    2. B.Cu – Mix
 - **Impedance Targets**: Not controlled
 - **Panelization**: No
 - **Edge Cuts**: PCB edge cuts v3r1 (DXF: [`graphics/bac-pcb-v3r1-edgecuts.dxf`](graphics/bac-pcb-v3r1-edgecuts.dxf))
@@ -50,15 +50,15 @@ Due to the 2-layer stackup, a subset of signals cannot be routed through (see [K
 
 ## Connectors and Interfaces
 
-- **bacBus (A or B)**: Single bacBus connector on the Ym edge (bacBus pinout v4). The board is symmetric — install at 0° for bacBus A position, or rotate 180° for bacBus B position.
+- **bacBus (A or B)**: Single bacBus connector on the Ym edge (bacBus pinout v4). The board is symmetric – install at 0° for bacBus A position, or rotate 180° for bacBus B position.
 - **Power buses**: VBAT, 3V3 BKP, 3V3 MAIN, 5V MAIN broken out to 2.54 mm spaced, 1 mm diameter PTH
 - **System signals**: All routable bacBus system signals broken out to 2.54 mm spaced, 1 mm diameter PTH
 - **GPIO**: GPIO 9 and GPIO 10 broken out to 2.54 mm spaced, 1 mm diameter PTH
 
 ## Known Limitations & Design Decisions
 
-- **2-layer routing constraints — reserved signals 2 and 3**: bacBus reserved signals 2 and 3 are not passed through due to routing constraints.
-- **2-layer routing constraints — GPIO 3, 4, 11, 12**: GPIO lines 3, 4, 11, and 12 are not passed through for the same reason.
+- **2-layer routing constraints – reserved signals 2 and 3**: bacBus reserved signals 2 and 3 are not passed through due to routing constraints.
+- **2-layer routing constraints – GPIO 3, 4, 11, 12**: GPIO lines 3, 4, 11, and 12 are not passed through for the same reason.
 
 ## Revision History
 
@@ -89,11 +89,11 @@ Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated
 ### New Designs & Community Contributions
 - Create your own repository
 - Share a link in community discussions or open an issue
-- If relevant, it will be referenced in the docs 🙌
+- If relevant, it will be referenced in the docs
 
 ## Supporting This Project
 
 If you'd like to support the _Build a CubeSat_ project further, consider these options:
 - [Patreon](https://www.patreon.com/buildacubesat)
-- [KoFi](https://ko-fi.com/buildacubesat)
+- [Ko-fi](https://ko-fi.com/buildacubesat)
 - [PayPal](https://tinyurl.com/bac-paypal-donation)

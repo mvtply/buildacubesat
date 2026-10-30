@@ -12,16 +12,16 @@ Fixed S-band patch antenna for the camera face of a BAC CubeSat. A cross-shaped 
 
 | Parameter | {{ 2200.label }} | {{ 2400.label }} | Note |
 |---|---|---|---|
-| Centre frequency | {{ 2200.centre_mhz }} MHz | {{ 2400.centre_mhz }} MHz | probe S11 minimum {{ 2200.probe_res_ghz }} / {{ 2400.probe_res_ghz }} GHz |
+| Center frequency | {{ 2200.centre_mhz }} MHz | {{ 2400.centre_mhz }} MHz | probe S11 minimum {{ 2200.probe_res_ghz }} / {{ 2400.probe_res_ghz }} GHz |
 | Polarization | {{ 2200.hand }} | {{ 2400.hand }} | LHCP by swapping the hybrid's input and isolated port (two 0 Ω links) |
-| Realized gain, boresight, band minimum | {{ 2200.gain_min }} dBic | {{ 2400.gain_min }} dBic | {{ 2200.gain_centre }} / {{ 2400.gain_centre }} dBic at band centre |
+| Realized gain, boresight, band minimum | {{ 2200.gain_min }} dBic | {{ 2400.gain_min }} dBic | {{ 2200.gain_centre }} / {{ 2400.gain_centre }} dBic at band center |
 | Axial ratio, boresight, band maximum | {{ 2200.ar_max }} dB | {{ 2400.ar_max }} dB | AR < 3 dB from 2.0 to 2.45 GHz: set by the hybrid, not the patch |
 | 3 dB beamwidth | {{ 2200.bw3 }}° | {{ 2400.bw3 }}° | ±{{ 2200.half_bw3 }}° |
 | Realized gain at 30° / 45° / 60° off boresight | {{ 2200.g30 }} / {{ 2200.g45 }} / {{ 2200.g60 }} dBic | {{ 2400.g30 }} / {{ 2400.g45 }} / {{ 2400.g60 }} dBic | worst plane |
 | Axial ratio at 45° / 60° | {{ 2200.ar45 }} / {{ 2200.ar60 }} dB | {{ 2400.ar45 }} / {{ 2400.ar60 }} dB | worst plane; AR < 3 dB to {{ 2200.ar3_angle }}° |
 | Front-to-back | {{ 2200.fb }} dB | {{ 2400.fb }} dB | {{ 2200.back_pct }} % of the power in the rear hemisphere; the conducting bus behind the panel improves both |
 | Return loss at the hybrid input, in band | ≥ {{ 2200.rl_min }} dB | ≥ {{ 2400.rl_min }} dB | |
-| Hybrid load dissipation at band centre | {{ 2200.load_pct }} % ({{ 2200.load_db }} dB) | {{ 2400.load_pct }} % ({{ 2400.load_db }} dB) | {{ 2200.load_mw_2w }} mW at 2 W; per-probe return loss {{ 2200.probe_rl }} dB |
+| Hybrid load dissipation at band center | {{ 2200.load_pct }} % ({{ 2200.load_db }} dB) | {{ 2400.load_pct }} % ({{ 2400.load_db }} dB) | {{ 2200.load_mw_2w }} mW at 2 W; per-probe return loss {{ 2200.probe_rl }} dB |
 | Radiation efficiency | {{ 2200.eff_pct }} % ({{ 2200.eff_db }} dB) | {{ 2400.eff_pct }} % ({{ 2400.eff_db }} dB) | RO4003C stack |
 | Impedance | 50 Ω | 50 Ω | |
 | Power | 2 W CW design point | | hybrid rated 300 W; load 1 W (worst-case detuned excursion) |
@@ -38,18 +38,18 @@ Values are openEMS results ({{ tool }} {{ tool_tag }}; reference cases `{{ 2200.
 
 ## How it works
 
-A cross-shaped patch ({{ 2200.arm }} × {{ 2200.width }} mm arms for {{ 2200.centre_mhz }} MHz, {{ 2400.arm }} × {{ 2400.width }} for {{ 2400.centre_mhz }} MHz) sits {{ gap }} mm above a ground plane on an air gap. The cross has two orthogonal half-wave modes, one per arm; two probes at {{ 2200.feed }} mm from the centre, one on each arm, excite them through capacitive pads (r {{ 2200.pad }} mm) on the underside of the patch board. An {{ hybrid }} 90° hybrid on the underside of the ground board drives the probes in quadrature, which gives circular polarization over a bandwidth set by the hybrid rather than by the patch, and absorbs whatever the two probes reflect in a 50 Ω load instead of sending it back to the radio. The camera tube passes through the centre of both boards, where the field of both modes is zero, and is soldered to the patch and to the ground plane.
+A cross-shaped patch ({{ 2200.arm }} × {{ 2200.width }} mm arms for {{ 2200.centre_mhz }} MHz, {{ 2400.arm }} × {{ 2400.width }} for {{ 2400.centre_mhz }} MHz) sits {{ gap }} mm above a ground plane on an air gap. The cross has two orthogonal half-wave modes, one per arm; two probes at {{ 2200.feed }} mm from the center, one on each arm, excite them through capacitive pads (r {{ 2200.pad }} mm) on the underside of the patch board. An {{ hybrid }} 90° hybrid on the underside of the ground board drives the probes in quadrature, which gives circular polarization over a bandwidth set by the hybrid rather than by the patch, and absorbs whatever the two probes reflect in a 50 Ω load instead of sending it back to the radio. The camera tube passes through the center of both boards, where the field of both modes is zero, and is soldered to the patch and to the ground plane.
 
 Design rationale, in the order the decisions were made:
 
-- **Cross patch, not an annular ring or a horn.** The cross fills the {{ panel }} mm face with two clean linear modes and leaves the centre free for the bore; the annular ring was the starting point and was dropped for its poor use of the area.
+- **Cross patch, not an annular ring or a horn.** The cross fills the {{ panel }} mm face with two clean linear modes and leaves the center free for the bore; the annular ring was the starting point and was dropped for its poor use of the area.
 - **Air gap.** {{ gap }} mm of air gives ~4 % bandwidth for the 90 MHz Tx band and about 4 dB more gain than a patch on laminate, at the price of a narrow beam (next point) and an assembly with two boards.
 - **Narrow beam is accepted.** The half-wave patch in air has its radiating slots 0.56 λ apart, so gain is about 16 dB down at 60° off boresight. The mission points the camera face at the ground station during passes, which makes the +4 dB at boresight worth more than coverage. A dielectric-filled gap (PTFE or PEEK) was simulated as the broad-beam alternative and rejected: on this small ground it narrows the beam further and moves a quarter of the power sideways and backward.
 - **Dual feed and hybrid.** A single-feed CP patch needs corner truncation and holds AR < 3 dB over ~1 % bandwidth; the hybrid-fed cross holds it across 2.0–2.45 GHz, tolerates arm and gap asymmetry, and keeps the radio matched regardless of the antenna's own return loss.
 - **Feed at {{ 2200.feed }} mm.** Moved in from the first design (13.97 mm) so each probe sits near 50 Ω: load dissipation went from 14 % to {{ 2200.load_pct }} %, gain up 0.2 dB, AR better. The {{ 2400.centre_mhz }} MHz patch has flat enough impedance that the same offset works, so both bands share the ground board.
 - **Through-board pin.** The pin passes through a plated hole in the patch board and is soldered on the pad side before the boards are stacked; the patch copper is cleared {{ clearance }} mm around it. The clearance costs nothing measurable (3 MHz, 0.1 % load), and the joint is a proper one.
-- **Tube soldered to the patch.** The tube shorting the patch to ground at the centre is part of the design: with the tube grounded but not bonded to the patch the resonance drops 130 MHz and 40 % of the power goes into the load. The solder ring is a build check, not a cosmetic one.
-- **Chamfered square boards, screws allowed.** Board outline and copper follow the mounting face; metal screws through both boards change nothing (simulated), PEEK standoffs are the default.
+- **Tube soldered to the patch.** The tube shorting the patch to ground at the center is part of the design: with the tube grounded but not bonded to the patch the resonance drops 130 MHz and 40 % of the power goes into the load. The solder ring is a build check, not a cosmetic one.
+- **Chamfered square boards, bolts allowed.** Board outline and copper follow the mounting face; metal bolts through both boards change nothing (simulated), PEEK standoffs are the default.
 
 ## Boards
 
@@ -104,9 +104,9 @@ The patch is ordered 3 % long and trimmed to length on the bench with the VNA co
 
 1. Ground board: reflow hybrid, load, links; solder the SMP jack; solder the tube into the ground plane from the top side (hot plate or 100 W iron – the pour is a heat sink).
 2. Patch board: insert the two {{ pin }} × {{ pin_len }} mm pins from the patch side, solder on the pad side.
-3. Stack: PEEK standoffs (or M3 screws) at the four holes, pins through the ground board, solder the pins on the underside.
+3. Stack: PEEK standoffs (or M3 bolts) at the four holes, pins through the ground board, solder the pins on the underside.
 4. Solder the tube to the patch (bare ring around the bore).
-5. Check: probe S11 minimum on centre, and the tube bond (see Measurements).
+5. Check: probe S11 minimum on center, and the tube bond (see Measurements).
 
 ## Bill of materials
 
@@ -122,7 +122,7 @@ Per antenna, both bands identical except the patch board.
 | J1 | 1 | SMP jack, right angle, THT, gold contact, PTFE insulator; full detent (flight) / limited detent (bench) | vendor part to be chosen; same footprint family for both |
 | P1, P2 | 2 | pin {{ pin }} mm × {{ pin_len }} mm, brass or BeCu, tin/gold | through both boards |
 | T1 | 1 | brass tube {{ tube_od }} mm OD × {{ bore }} mm ID, ~14 mm long | soldered to patch and ground; {{ sleeve }} mm sleeve into the camera module |
-| – | 4 | PEEK standoff {{ post_d }} mm × {{ gap }} mm, M3 female/female, or M3 screws with spacers | metal screws simulated, no effect |
+| – | 4 | PEEK standoff {{ post_d }} mm × {{ gap }} mm, M3 female/female, or M3 bolts with spacers | metal bolts simulated, no effect |
 | – | 1 | ground board, {{ gb }} mm RO4003C ({{ ground_proto }} prototype) | |
 | – | 1 | patch board, {{ top }} mm RO4003C ({{ patch_proto_mm }} mm FR4 prototype), 2200 or 2400 variant | |
 
@@ -145,7 +145,7 @@ The report with every figure and its discussion – reflection and coupling, pro
 
 ## Measurements
 
-Planned; nothing measured yet. The programme and the pass criteria are in [docs/test-plan.md](docs/test-plan.md). This table gets one row per measurement as results come in.
+Planned; nothing measured yet. The program and the pass criteria are in [docs/test-plan.md](docs/test-plan.md). This table gets one row per measurement as results come in.
 
 | Measurement | Setup | Status |
 |---|---|---|
@@ -206,7 +206,7 @@ design/                 2200.toml, 2200.json, 2400.toml, 2400.json, plans/, sens
 sim/runs/               simulation results (not tracked; archived with each release without the field data)
 sim/report.py           marimo notebook over generated/charts/*/data
 docs/simulation.md      generated from templates/simulation.md
-docs/test-plan.md       measurement programme
+docs/test-plan.md       measurement program
 docs/renders/           KiCad 3D renders as WebP (placeholders until the project exists)
 generated/              drawings/, charts/, boards/, values.json, STATUS.md – never edited by hand;
                         sensitivity*/ and *-pack.zip are the visualizer's packs, not tracked
@@ -215,4 +215,4 @@ kicad/                  the KiCad project built from generated/boards
 
 ## License
 
-Hardware: CERN-OHL-S v2. Documentation: CC BY-SA 4.0.
+CERN OHL-S 2.0, as the repository ([LICENSE](../../../LICENSE)); the README and the documents in `docs/` belong to the design and follow it.

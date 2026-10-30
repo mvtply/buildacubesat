@@ -1,7 +1,7 @@
 # bacBus Interconnect – 45mm
 
 **Subsystem**: bacBus  
-**Status**: ✅ Released 
+**Status**: `RELEASED` 
 
 **Latest Release**:  
 - **Version**: v2r2

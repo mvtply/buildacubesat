@@ -1,7 +1,7 @@
 # EPS Battery Contact PCB 18650 2S2P
 
 **Subsystem**: EPS
-**Status**: 🧪 Sample boards ordered for testing
+**Status**: `TESTING`
 
 **Design Files**:
 - **Version**: v2r1
@@ -20,7 +20,7 @@
     - **Instruction**:
         - **Ordering**: Included (PCBWay: TXT, separate files for snap-apart and 1×4 panel variants)
         - **Sourcing**: Included (DigiKey: URL; Snaptron: URL)
-        - **Assembly**: Not Included (hand assembly — see Notes)
+        - **Assembly**: Not Included (hand assembly – see Notes)
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
 
@@ -30,7 +30,7 @@
 
 The EPS Battery Contact PCB sits below the EPS main board and provides contact domes for the terminals of four 18650 cells. The board is held in place by the cells themselves and by the EPS bay inserts, which fit snugly around the cells and the contact PCBs and have pockets that allow the contact PCB to reach up to the EPS main board, where 4 pins per side interface with corresponding receptacles on the main board.
 
-Two contact PCBs are required per battery pack — one on the Ym side and one on the Yp side. The same mechanical concept supports 4P, 4S, and 2S2P configurations: the pack topology is set entirely by the contact PCB pair. This v2r1 is the 2S2P variant.
+Two contact PCBs are required per battery pack – one on the Ym side and one on the Yp side. The same mechanical concept supports 4P, 4S, and 2S2P configurations: the pack topology is set entirely by the contact PCB pair. This v2r1 is the 2S2P variant.
 
 ## Specifications
 
@@ -39,16 +39,16 @@ Two contact PCBs are required per battery pack — one on the Ym side and one on
 - **Layer Count**: 2
 - **Copper Weight**: 1 oz
 - **Stackup**: PCBWay standard 2L
-    1. F.Cu — Power
-    2. B.Cu — Power
+    1. F.Cu – Power
+    2. B.Cu – Power
 - **Impedance Targets**: Not controlled
-- **Panelization**: Released in two variants — single snap-apart (Ym+Yp manufactured as one, separated with a C-cut or by manual scoring) and 1×4 panel (4 snap-apart pairs = 8 individual PCBs after separation)
+- **Panelization**: Released in two variants – single snap-apart (Ym+Yp manufactured as one, separated with a C-cut or by manual scoring) and 1×4 panel (4 snap-apart pairs = 8 individual PCBs after separation)
 - **Mounting**: Held in place by 18650 cells and EPS bay inserts; no fasteners
 - **ECAD**: Schematic and layout created in KiCad 9.0.8 and migrated to KiCad 10 for release
 
 ## Connectors and Interfaces
 
-- **Contact domes**: Snaptron FB07 (4 per PCB). Not stocked at DigiKey — order samples or bulk from [Snaptron](https://www.snaptron.com/part-number/fb07n/) directly.
+- **Contact domes**: Snaptron FB07 (4 per PCB). Not stocked at DigiKey – order samples or bulk from [Snaptron](https://www.snaptron.com/part-number/fb07n/) directly.
 - **Vertical interconnect pins**: Mill-Max 3320-0-00-15-00-00-03-0 (up to 4 per PCB as 2× 2-pin groups). Hand-soldered coplanar with the PCB; mate with the EPS main board above.
 - **Cell balancing footprint**: 0603 DNP resistor footprint (populate with 100R for passive balancing) and a 5 mm wide central area reserved for future active balancing components. Aligns with the corresponding pocket in EPS Bay Insert v4.
 
@@ -102,11 +102,11 @@ Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated
 ### New Designs & Community Contributions
 - Create your own repository
 - Share a link in community discussions or open an issue
-- If relevant, it will be referenced in the docs 🙌
+- If relevant, it will be referenced in the docs
 
 ## Supporting This Project
 
 If you'd like to support the _Build a CubeSat_ project further, consider these options:
 - [Patreon](https://www.patreon.com/buildacubesat)
-- [KoFi](https://ko-fi.com/buildacubesat)
+- [Ko-fi](https://ko-fi.com/buildacubesat)
 - [PayPal](https://tinyurl.com/bac-paypal-donation)

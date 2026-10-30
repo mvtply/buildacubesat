@@ -2,7 +2,7 @@
 
 **Subsystem**: ADCS
 
-**Status**: ✅ Released
+**Status**: `RELEASED`
 
 **Latest Release**:  
 - **Version**: v1r2  
@@ -10,7 +10,7 @@
 - **KiCad**: v9
 
 ## Overview
-This is a placeholder PCB for XY-plane magnetorquer coil panels in a 1U configuration. It is used for mechanical fit testing and structural development. These panels are attached on each side of the CubeSat underneath the PV panels with M3 screws. The board matches the mechanical footprint of a real ADCS magnetorquer board but contains no coils or connectors.
+This is a placeholder PCB for XY-plane magnetorquer coil panels in a 1U configuration. It is used for mechanical fit testing and structural development. These panels are attached on each side of the CubeSat underneath the PV panels with M3 bolts. The board matches the mechanical footprint of a real ADCS magnetorquer board but contains no coils or connectors.
 
 ## Specifications
 - **Dimensions**: 108.4 mm × 79.2 mm  
@@ -35,5 +35,5 @@ This is a placeholder PCB for XY-plane magnetorquer coil panels in a 1U configur
 This board contains no active circuitry and is not intended for flight or functional testing.
 
 ## License
-[CC BY-SA 4.0](../../../LICENSE)
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 

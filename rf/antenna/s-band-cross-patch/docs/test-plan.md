@@ -15,7 +15,7 @@ Uses the FR4 prototype: 1.0 mm FR4 ground board, 0.6 mm FR4 patch board at 62.5 
 | # | Measurement | Setup | Compare with | Pass |
 |---|---|---|---|---|
 | 1.1 | Probe S11, each probe alone, other probe terminated | hybrid unpopulated; coax pigtails soldered to the pin 3 and pin 4 traces with the braid on a ground via; 50 Ω on the other pigtail | `sparams.csv` s11/s22; probe minimum 2.208 GHz | minimum within ±25 MHz of prediction, depth ≥ 8 dB |
-| 1.2 | Probe-to-probe coupling S21 | as 1.1, both pigtails on the VNA | `sparams.csv` s21 (−33 dB at centre) | ≤ −25 dB |
+| 1.2 | Probe-to-probe coupling S21 | as 1.1, both pigtails on the VNA | `sparams.csv` s21 (−33 dB at center) | ≤ −25 dB |
 | 1.3 | Resonance vs arm length | trim both arms 0.3 mm at a time from 62.5 to 58.9 mm, S11 after each step | 26 MHz/mm | slope within ±20 % |
 | 1.4 | Gap sensitivity | washers under the standoffs: −0.3 / 0 / +0.3 mm | −32 MHz/mm | slope within ±20 % |
 | 1.5 | Tube bond | S11 with the tube soldered to ground only, then to the patch | −130 MHz and ~40 % load when unbonded | the bonded state is the one that matches 1.1; the unbonded signature is the acceptance check for every built unit |
@@ -23,11 +23,11 @@ Uses the FR4 prototype: 1.0 mm FR4 ground board, 0.6 mm FR4 patch board at 62.5 
 | 1.7 | Load dissipation | thermal camera or thermocouple on R_L2 at 2 W CW (needs a transmitter) | 3 % → 65 mW | no visible rise beyond a few K |
 | 1.8 | Hand-select links | repeat 1.6 with R_in2/R_L1 instead of R_in1/R_L2 | same S11 | identical within 1 dB |
 
-1.3 doubles as the trim procedure: stop at the arm length where the measured minimum sits 39 MHz below band centre for the FR4 board (that offset is the FR4 stack, and the flight board on RO4003C lands on centre at the same arm length), or trim to centre for a bench-optimised FR4 unit.
+1.3 doubles as the trim procedure: stop at the arm length where the measured minimum sits 39 MHz below band center for the FR4 board (that offset is the FR4 stack, and the flight board on RO4003C lands on center at the same arm length), or trim to center for a bench-optimised FR4 unit.
 
 ## 2. Range (pattern and gain)
 
-Any university antenna lab or EMC test house with a chamber; a small anechoic room is enough at this size. Bring the prototype on a 3U-sized aluminium box, since the bus behind the panel changes the rear lobe.
+Any university antenna lab or EMC test house with a chamber; a small anechoic room is enough at this size. Bring the prototype on a 3U-sized aluminum box, since the bus behind the panel changes the rear lobe.
 
 | # | Measurement | Compare with | Note |
 |---|---|---|---|

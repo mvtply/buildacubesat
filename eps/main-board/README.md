@@ -1,7 +1,7 @@
 # EPS Main Board v2
 
-**Subsystem**: EPS</br>
-**Status**: ✅ Released
+**Subsystem**: EPS<br>
+**Status**: `RELEASED`
 
 **Design Files**:
 - **Version**: v2r3
@@ -615,11 +615,11 @@ Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated
 ### New Designs & Community Contributions
 - Create your own repository
 - Share a link in community discussions or open an issue
-- If relevant, it will be referenced in the docs 🙌
+- If relevant, it will be referenced in the docs
 
 ## 20. Supporting This Project
 
 If you'd like to support the _Build a CubeSat_ project further, consider these options:
 - [Patreon](https://www.patreon.com/buildacubesat)
-- [KoFi](https://ko-fi.com/buildacubesat)
+- [Ko-fi](https://ko-fi.com/buildacubesat)
 - [PayPal](https://tinyurl.com/bac-paypal-donation)

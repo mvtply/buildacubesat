@@ -1,4 +1,4 @@
-# Z End Antenna Development — KiCad Template
+# Z End Antenna Development – KiCad Template
 
 KiCad 10 project template for Zm (nadir) or Zp (zenith) antenna development, part of the [Build a CubeSat](https://buildacubesat.space/) project.
 
@@ -11,7 +11,7 @@ Compatible with the **End Frame for Deployable Antenna v1r2** structural part ([
 ## Layer stack-up
 
 - Ships with the **default 6-layer stack-up**.
-- Antenna development may require a different layer count — edit this in KiCad's Stack-Up Editor as needed for your design.
+- Antenna development may require a different layer count – edit this in KiCad's Stack-Up Editor as needed for your design.
 
 ## Mounting
 
@@ -47,7 +47,7 @@ Along the coax routing markings, the template includes a set of raised openings 
 
 ## License
 
-[CERN OHL-S 2.0](../../../LICENSE).
+[CERN OHL-S 2.0](../../../../../LICENSE).
 ## Revision History
 
 | Version | Date | Summary |

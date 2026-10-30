@@ -1,7 +1,7 @@
 # EPS Charger Module – BQ25306
 
-**Subsystem**: EPS</br>
-**Status**: ✅ Released
+**Subsystem**: EPS<br>
+**Status**: `RELEASED`
 
 **Design Files**:
 - **Version**: v1r3
@@ -35,7 +35,7 @@ The BQ25306 features "Input Voltage Dynamic Power Management (VINDPM) tracking":
 
 > When the input current of the device exceeds the current capability of the power supply, the charger device regulates PMID voltage by reducing charge current to avoid crashing the input power supply. VINDPM dynamically tracks the battery voltage. The actual VINDPM is the higher of V INDPM\_MIN and (1.044\*VBAT + 125mV)."
 >
-> — Datasheet Rev A, p. 18
+> – Datasheet Rev A, p. 18
 
 ## Pinout Diagram
 
@@ -48,8 +48,8 @@ The BQ25306 features "Input Voltage Dynamic Power Management (VINDPM) tracking":
 - **Layer Count**: 2
 - **Copper Weight**: 1 oz
 - **Stackup**: PCBWay standard 2L
-    1. F.Cu — Mix
-    2. B.Cu — Mix
+    1. F.Cu – Mix
+    2. B.Cu – Mix
 - **Impedance Targets**: Not controlled
 - **Panelization**: No
 - **Mounting**: Castellated edges or THT pin headers for modular integration
@@ -90,7 +90,7 @@ The datasheet specifies a Semitec 103AT-2 thermistor for monitoring of battery t
 > - Fault report on STAT pin
 > - Reverse discharge protection (automatic sleep mode when input voltage falls below battery voltage)
 >
-> — Datasheet Rev A, p. 18
+> – Datasheet Rev A, p. 18
 
 ## Status and Fault Reporting
 
@@ -167,11 +167,11 @@ Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated
 ### New Designs & Community Contributions
 - Create your own repository
 - Share a link in community discussions or open an issue
-- If relevant, it will be referenced in the docs 🙌
+- If relevant, it will be referenced in the docs
 
 ## Supporting This Project
 
 If you'd like to support the _Build a CubeSat_ project further, consider these options:
 - [Patreon](https://www.patreon.com/buildacubesat)
-- [KoFi](https://ko-fi.com/buildacubesat)
+- [Ko-fi](https://ko-fi.com/buildacubesat)
 - [PayPal](https://tinyurl.com/bac-paypal-donation)
