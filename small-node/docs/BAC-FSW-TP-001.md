@@ -17,9 +17,9 @@
 5. [Application Architecture](#5-application-architecture)
 6. [Test Procedures](#6-test-procedures)
 7. [Monitoring and Verification](#7-monitoring-and-verification)
-- [Appendix A — File Structure](#appendix-a--file-structure)
-- [Appendix B — Kconfig Reference](#appendix-b--kconfig-reference)
-- [Appendix C — Revision History](#appendix-c--revision-history)
+- [Appendix A – File Structure](#appendix-a--file-structure)
+- [Appendix B – Kconfig Reference](#appendix-b--kconfig-reference)
+- [Appendix C – Revision History](#appendix-c--revision-history)
 
 ---
 
@@ -40,14 +40,14 @@ The PoC covers six tests of increasing complexity:
 | T3 | Heartbeat 2 Hz / 10 min | Application service (CSP port 8) |
 | T4 | Fragmented HK (64-byte) | CSP fragmentation (CFP) |
 | T5 | Bus Error Recovery | CAN error management |
-| T6 | CAN Pair Failover | Deferred — procedure not yet written; the dual-CAN hardware now exists |
+| T6 | CAN Pair Failover | Deferred – procedure not yet written; the dual-CAN hardware now exists |
 
 ### 1.3 Reference Documents
 
 | ID | Document | Source |
 |----|----------|--------|
-| RD-1 | BAC-FSW-SDD-001 — Flight Software Architecture | BAC Project |
-| RD-2 | BAC-FSW-TN-001 — Communication Protocol Trade Study | BAC Project |
+| RD-1 | BAC-FSW-SDD-001 – Flight Software Architecture | BAC Project |
+| RD-2 | BAC-FSW-TN-001 – Communication Protocol Trade Study | BAC Project |
 | RD-3 | CubeSat Space Protocol (CSP) v2.1 | libcsp |
 | RD-4 | Zephyr RTOS v3.7.1 Documentation | Zephyr Project |
 
@@ -63,7 +63,7 @@ The PoC covers six tests of increasing complexity:
 | 2 | SparkFun MicroMod carrier board | USB-serial console |
 | 2 | ATA6571 CAN transceiver breakout | External, 3.3 V logic |
 | 2 | 120 ohm resistor | CAN bus termination |
-| — | Jumper wires, breadboard | Point-to-point wiring |
+| – | Jumper wires, breadboard | Point-to-point wiring |
 
 ### 2.2 Wiring Diagram
 
@@ -109,7 +109,7 @@ The PoC covers six tests of increasing complexity:
 | west | 1.3+ | Zephyr build/workspace tool |
 | Python | 3.10+ | Required by Zephyr 3.7.x |
 | CMake | 3.20+ | Build system |
-| DFU-util / STM32CubeProgrammer / J-Link | — | For flashing firmware |
+| DFU-util / STM32CubeProgrammer / J-Link | – | For flashing firmware |
 
 ### 3.2 Workspace Initialization
 
@@ -212,7 +212,7 @@ The PoC application (`app/`) uses a Kconfig choice to select exactly one test mo
 
 ## 6. Test Procedures
 
-### 6.1 T1 — Raw CAN TX/RX
+### 6.1 T1 – Raw CAN TX/RX
 
 **Objective:** Validate CAN bus connectivity at 500 kbps using Zephyr CAN API directly (no CSP overhead).
 
@@ -236,7 +236,7 @@ The PoC application (`app/`) uses a Kconfig choice to select exactly one test mo
 
 **Success criteria:** 100/100 frames received without error.
 
-### 6.2 T2 — CSP Ping
+### 6.2 T2 – CSP Ping
 
 **Objective:** Validate CSP transport over CAN using the built-in ping service.
 
@@ -259,7 +259,7 @@ The PoC application (`app/`) uses a Kconfig choice to select exactly one test mo
 
 **Success criteria:** 10/10 pings return valid RTT, all below 50 ms.
 
-### 6.3 T3 — Heartbeat 2 Hz / 10 min
+### 6.3 T3 – Heartbeat 2 Hz / 10 min
 
 **Objective:** Validate continuous heartbeat supervision over an extended window.
 
@@ -281,7 +281,7 @@ The PoC application (`app/`) uses a Kconfig choice to select exactly one test mo
 
 **Success criteria:** Heartbeat counter increments without gaps over 10 minutes.
 
-### 6.4 T4 — Fragmented HK (64-byte)
+### 6.4 T4 – Fragmented HK (64-byte)
 
 **Objective:** Validate CSP fragmentation (CFP) with a multi-frame housekeeping transfer.
 
@@ -294,7 +294,7 @@ The PoC application (`app/`) uses a Kconfig choice to select exactly one test mo
 
 **Success criteria:** All 5 requests return 64-byte packets with byte-level match.
 
-### 6.5 T5 — Bus Error Recovery
+### 6.5 T5 – Bus Error Recovery
 
 **Objective:** Validate CAN bus error recovery after physical disconnect/reconnect.
 
@@ -309,9 +309,9 @@ The PoC application (`app/`) uses a Kconfig choice to select exactly one test mo
 
 **Success criteria:** Communication resumes within heartbeat timeout (1.5 s) after reconnect.
 
-### 6.6 T6 — CAN Pair Failover (Deferred)
+### 6.6 T6 – CAN Pair Failover (Deferred)
 
-**Status:** Deferred — the procedure is not written yet. The hardware dependency is met: the EPS Main Board v2r3 carries two TCAN334G transceivers on CAN1 (PB8/PB9) and CAN2 (PB12/PB13) of the STM32F405, and the firmware opens both CSP interfaces.
+**Status:** Deferred – the procedure is not written yet. The hardware dependency is met: the EPS Main Board v2r3 carries two TCAN334G transceivers on CAN1 (PB8/PB9) and CAN2 (PB12/PB13) of the STM32F405, and the firmware opens both CSP interfaces.
 
 The test stub logs a warning and exits. Implementation will follow when the procedure is written; the EPS Main Board v2r3 already provides the two transceivers it needs.
 
@@ -340,7 +340,7 @@ All tests produce structured log output with PASS/FAIL results.
 | T3 | 10 min, 0 sequence gaps | Gap counter in UART log |
 | T4 | 5/5 requests, byte-level match | Byte comparison in UART log |
 | T5 | Resume within 1.5 s | CAN state transitions in UART log |
-| T6 | Deferred | — |
+| T6 | Deferred | – |
 
 ### 7.3 Build Verification
 
@@ -355,11 +355,11 @@ All test configurations have been verified to compile successfully:
 | T5 | 57.0 KB (5.4%) | 25.2 KB (19.2%) |
 | T6 | 52.5 KB (5.0%) | 21.1 KB (16.1%) |
 
-Target: STM32F405RGT6 — 1 MB Flash, 128 KB SRAM, 64 KB CCM.
+Target: STM32F405RGT6 – 1 MB Flash, 128 KB SRAM, 64 KB CCM.
 
 ---
 
-## Appendix A — File Structure
+## Appendix A – File Structure
 
 ```
 small-node/
@@ -403,7 +403,7 @@ small-node/
 
 ---
 
-## Appendix B — Kconfig Reference
+## Appendix B – Kconfig Reference
 
 ### Test Selection
 
@@ -422,14 +422,14 @@ small-node/
 |--------|------|---------|-------|-------------|
 | `BAC_NODE_ADDRESS` | int | 2 | 1-30 | CSP node address |
 | `BAC_PEER_ADDRESS` | int | 3 | 1-30 | CSP peer address |
-| `BAC_NODE_ROLE_SERVER` | bool | y | — | Server (listener) role |
+| `BAC_NODE_ROLE_SERVER` | bool | y | – | Server (listener) role |
 | `BAC_HEARTBEAT_INTERVAL_MS` | int | 500 | 100-5000 | Heartbeat interval (ms) |
 | `BAC_HEARTBEAT_MISS_THRESHOLD` | int | 3 | 1-10 | Consecutive misses before loss |
 
 ---
 
-## Appendix C — Revision History
+## Appendix C – Revision History
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
-| 0.1.0 | 2026-02-28 | BAC Contributors | Initial draft — PoC test procedures, hardware setup, build instructions |
+| 0.1.0 | 2026-02-28 | BAC Contributors | Initial draft – PoC test procedures, hardware setup, build instructions |

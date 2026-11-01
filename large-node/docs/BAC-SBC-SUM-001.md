@@ -1,4 +1,6 @@
-# BAC-SBC-SUM-001 — SBC Build, Flash and Bring-up Guide
+# BAC-SBC-SUM-001 – SBC Build, Flash and Bring-up Guide
+
+**License:** CC BY-SA 4.0
 
 Step-by-step guide to go from a clean checkout to the F Prime flight software
 running on the Raspberry Pi Compute Module 5 (CM5), first from a USB stick and
@@ -44,7 +46,7 @@ git -C large-node/fprime submodule update --init --recursive    # NASA F Prime v
 
 The flight software (`BacSbc`) is cross-compiled **outside Yocto**, using F Prime's
 built-in `aarch64-linux` toolchain plus the ARM GNU toolchain. (Doing it on the
-x86 host avoids the FPP autocoder bug on 16 KB-page kernels — the CM5 kernel is
+x86 host avoids the FPP autocoder bug on 16 KB-page kernels – the CM5 kernel is
 `-16k`.)
 
 ```bash
@@ -78,7 +80,7 @@ ninja -C build-aarch64 install
 ```
 
 > libcsp v2.2 has no meson `socketcan` option, so `can_socketcan.c` is compiled
-> *inside* CspBridge with a no-op `libsocketcan` shim — `can0` is brought up by
+> *inside* CspBridge with a no-op `libsocketcan` shim – `can0` is brought up by
 > the OS (systemd-networkd), not by libcsp. See `large-node/fprime/BacSbc/Components/CspBridge/`.
 
 Re-run `fprime-util build aarch64-linux` after libcsp is installed so the
@@ -158,7 +160,7 @@ Get `<ptuuid>` (the disk identifier) with:
 sudo blkid -s PTUUID -o value /dev/sdX
 ```
 
-> On the **eMMC** these fixups are not needed — `mmcblk0p1`/`mmcblk0p2` are the
+> On the **eMMC** these fixups are not needed – `mmcblk0p1`/`mmcblk0p2` are the
 > real devices there. This step is only because we boot the eMMC-targeted image
 > from USB.
 
@@ -178,7 +180,7 @@ ip -br addr                       # wlan0 has the static IP
 ip -d link show can0              # CAN interface (see "Known issues")
 ```
 
-To see telemetry, run the GDS on the host (step 8) before/while the CM5 boots —
+To see telemetry, run the GDS on the host (step 8) before/while the CM5 boots –
 `bac-sbc` is an F Prime TcpClient that connects out to the GDS.
 
 ---

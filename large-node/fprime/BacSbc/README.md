@@ -16,7 +16,7 @@ The next step is to build the BacSbc application's code.
 fprime-util build
 ```
 
-## Running the application and F' GDS
+## Running the Application and F' GDS
 
 The following command will spin up the F' GDS as well as run the application binary and the components necessary for the GDS and application to communicate.
 
@@ -41,7 +41,7 @@ cd BacSbc/build-artifacts/<platform>/bin/
 ```
 
 
-## This deployment uses F' **core subtopologies** for a modular, reusable architecture:
+## This Deployment Uses F' **Core Subtopologies** for a Modular, Reusable Architecture:
 
 - **CdhCore**: Command & Data Handling
   - Command dispatching and event management

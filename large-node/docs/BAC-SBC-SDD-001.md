@@ -1,9 +1,9 @@
-# BAC-SBC-SDD-001 — SBC Software Design Description
+# BAC-SBC-SDD-001 – SBC Software Design Description
 
 **Document ID:** BAC-SBC-SDD-001
 **Version:** 0.9.1 (Draft)
 **Date:** 2026-08-28
-**Status:** Draft — aarch64 Yocto image, networking, GDS and RAUC A/B OTA validated on CM5 hardware
+**Status:** Draft – aarch64 Yocto image, networking, GDS and RAUC A/B OTA validated on CM5 hardware
 **License:** CC BY-SA 4.0
 
 ---
@@ -21,7 +21,7 @@
 9. [Ground Interface](#9-ground-interface)
 10. [Platform, Boot and OTA (meta-bac)](#10-platform-boot-and-ota-meta-bac)
 11. [Open Items](#11-open-items)
-- [Appendix A — Revision History](#appendix-a--revision-history)
+- [Appendix A – Revision History](#appendix-a--revision-history)
 
 ---
 
@@ -37,14 +37,14 @@ Yocto Linux image on the Raspberry Pi CM5 carrier board.
 
 | Component | Part | Interface | I2C Address |
 |-----------|------|-----------|-------------|
-| Processor | Raspberry Pi CM5 (BCM2712, Cortex-A76 × 4, 2.4 GHz) | — | — |
-| CAN controller | MCP251863T-H/SS | SPI0, GPIO25 (INT) | — |
+| Processor | Raspberry Pi CM5 (BCM2712, Cortex-A76 × 4, 2.4 GHz) | – | – |
+| CAN controller | MCP251863T-H/SS | SPI0, GPIO25 (INT) | – |
 | IMU | BNO086 | I2C bus 1 | 0x4A |
 | Current monitor (5V_MAIN) | INA260 | I2C bus 1 | 0x40 |
 | Current monitor (3V3_AUX) | INA260 | I2C bus 1 | 0x41 |
-| Camera 0 | CSI (payload) | MIPI CSI-2 | — |
-| Camera 1 | CSI (star tracker) | MIPI CSI-2 | — |
-| Storage | eMMC / SD | — | — |
+| Camera 0 | CSI (payload) | MIPI CSI-2 | – |
+| Camera 1 | CSI (star tracker) | MIPI CSI-2 | – |
+| Storage | eMMC / SD | – | – |
 
 I2C addresses are defined in `shared/include/bac/i2c_addrs.h` and must match
 the carrier board schematic (bac-hardware).
@@ -69,7 +69,7 @@ board-to-board communication in the BAC CubeSat stack. The current revision is
 v4r2 (released 2026-04-21), which keeps the v4r1 architecture below and swaps
 the CAN H and L pin assignment for PCB layout reasons:
 
-**Inter-node communication — CAN only:**
+**Inter-node communication – CAN only:**
 
 | Signal | Pins | Type | Description |
 |--------|------|------|-------------|
@@ -79,7 +79,7 @@ the CAN H and L pin assignment for PCB layout reasons:
 > **Pin order changed in v4r2.** The low line comes first: pin 1 is CAN_1_L
 > and pin 2 is CAN_1_H, pin 5 is CAN_2_L and pin 6 is CAN_2_H. A harness or
 > breakout built against the v4r1 order has H and L swapped, which presents as
-> a transmitter that never receives an acknowledgement while the analyser sees
+> a transmitter that never receives an acknowledgement while the analyzer sees
 > no traffic at all.
 
 > **Important:** bacBus v4r1 removed I2C and SPI from the interconnect.
@@ -113,11 +113,11 @@ the CAN H and L pin assignment for PCB layout reasons:
 
 | Limitation | Impact | Resolution |
 |------------|--------|------------|
-| Single CAN controller (CAN_1 only) | No CAN_2 failover | Hardware limitation — single MCP251863 |
+| Single CAN controller (CAN_1 only) | No CAN_2 failover | Hardware limitation – single MCP251863 |
 | Single bacBus connector (Xp only) | Cannot use bacBus B | Hardware limitation |
-| BNO086 IMU not functional | No orientation telemetry | Suspected clock issue — TBD |
+| BNO086 IMU not functional | No orientation telemetry | Suspected clock issue – TBD |
 | CAN bus untested on carrier | CspBridge untested on target | Requires Yocto image + CM5 hardware |
-| No GPIO connection to bacBus control signals | Cannot read EPS_OK, SYNC_PULSE, etc. | Hardware limitation — signals not routed to CM5 GPIO |
+| No GPIO connection to bacBus control signals | Cannot read EPS_OK, SYNC_PULSE, etc. | Hardware limitation – signals not routed to CM5 GPIO |
 
 ## 3. Software Stack
 
@@ -156,7 +156,7 @@ Encodes and decodes the BAC protocol for the MCU nodes. The CSP transport
 
 - **RX path**: `Roci::CspInterface` delivers each packet on `cspRecv`; the bridge routes it by CSP port and decodes it
 - **TX path**: `cspSend` (one way) and `cspTransact` (request and reply) on `Roci::CspInterface`
-- **Packet routing**: switch on destination port — heartbeat (8), HK (11), FDIR (17), power alert (16) — per `csp_ports.h`
+- **Packet routing**: switch on destination port – heartbeat (8), HK (11), FDIR (17), power alert (16) – per `csp_ports.h`
 - **FDIR**: emits NODE_LOST when a tracked node sends no heartbeat for `HEARTBEAT_TIMEOUT_S`, NODE_RECOVERED on the next one
 - **Stub mode**: builds without libcsp (native x86) run `Roci::CspInterface` in stub mode, which reports `TRANSPORT_STUB`
 - **Alerts**: FDIR (port 17) and power (port 16) alerts become `MCU_FDIR_ALERT` and `MCU_POWER_ALERT`
@@ -373,7 +373,7 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 ## 11. Open Items
 
 - [ ] IMU driver: the machine autoloads the wrong `bno055` (Bosch) module for the BNO086, so the IMU is non-functional. Resolution: **keep the BNO086**, drop the `bno055` autoload, and read the part via an F´ component using CEVA's open-source SH-2 driver (no kernel driver). v2r1 moves it to SPI or UART to avoid I2C clock stretching (tracked in #86)
-- [x] `can0` enumeration (#71) — root cause was a missing kernel driver, not the overlay: on the CM5 the 40-pin SPI0 lives on the RP1 southbridge and is a DesignWare controller (`snps,dw-apb-ssi`), so without `CONFIG_SPI_DW_MMIO` no `spi_master` registered and the `mcp251xfd@0` node was never instantiated. Fixed in `recipes-kernel/linux/files/bac-can.cfg`. `can0` still only appears on a carrier that actually fits the MCP251863
+- [x] `can0` enumeration (#71) – root cause was a missing kernel driver, not the overlay: on the CM5 the 40-pin SPI0 lives on the RP1 southbridge and is a DesignWare controller (`snps,dw-apb-ssi`), so without `CONFIG_SPI_DW_MMIO` no `spi_master` registered and the `mcp251xfd@0` node was never instantiated. Fixed in `recipes-kernel/linux/files/bac-can.cfg`. `can0` still only appears on a carrier that actually fits the MCP251863
 - [ ] Imagery downlink budget: how much of a pass an image may take depends on the link chosen in [BAC-SBC-TN-002](BAC-SBC-TN-002.md)
 - [ ] FDIR behavior when CspBridge loses CAN connectivity (NODE_LOST event exists, autonomous safing TBD)
 - [ ] Watchdog timer configuration for F Prime process
@@ -383,22 +383,22 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
       missing pieces are the byte stream driver and the radio itself
 - [ ] Sensor addresses: v2r1 moves current sensing to INA228 (2 of its 16 addresses, TBD pending the v2 I2C bus map) and the BNO086 IMU off I2C to SPI/UART; refresh `i2c_addrs.h` and freeze the INA228 calibration constants once the bus map is assigned (bac-hardware #44)
 - [x] CspBridge to HkCollector forwarding: not needed, heartbeat counts are CspBridge channels
-- [x] Validate v4 subtopology names and accessor syntax (CdhCore, ComCcsds, DataProducts, FileHandling) — validated by the native and aarch64 builds
-- [x] Validate autocoded function API (configureTopology, setBaseIds, etc.) — validated by the builds
-- [ ] CAN_2 failover — not available (v1r1 has single MCP251863)
-- [ ] bacBus control signals (EPS_OK, SYNC_PULSE, SAFE_MODE, HDRM_EN, RF_EN, PAYLOAD_EN) — not routed to CM5 GPIO on v1r1
-- [ ] PAYLOAD_EN integration with CamCapture — blocked by missing GPIO routing
+- [x] Validate v4 subtopology names and accessor syntax (CdhCore, ComCcsds, DataProducts, FileHandling) – validated by the native and aarch64 builds
+- [x] Validate autocoded function API (configureTopology, setBaseIds, etc.) – validated by the builds
+- [ ] CAN_2 failover – not available (v1r1 has single MCP251863)
+- [ ] bacBus control signals (EPS_OK, SYNC_PULSE, SAFE_MODE, HDRM_EN, RF_EN, PAYLOAD_EN) – not routed to CM5 GPIO on v1r1
+- [ ] PAYLOAD_EN integration with CamCapture – blocked by missing GPIO routing
 
 ---
 
-## Appendix A — Revision History
+## Appendix A – Revision History
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
-| 0.1.0 | 2026-03-04 | Gui (community) | Initial draft — component descriptions and topology |
+| 0.1.0 | 2026-03-04 | Gui (community) | Initial draft – component descriptions and topology |
 | 0.2.0 | 2026-03-04 | Gui (community) | Added shared headers section, data flow diagram |
 | 0.3.0 | 2026-03-05 | Gui (community) | Added hardware context table, I2C address references |
-| 0.4.0 | 2026-03-06 | Gui (community) | Migrated to F Prime v4 patterns — subtopologies, v4 component names, pattern specifiers |
+| 0.4.0 | 2026-03-06 | Gui (community) | Migrated to F Prime v4 patterns – subtopologies, v4 component names, pattern specifiers |
 | 0.5.0 | 2026-03-07 | Gui (community) | Phase 1 validated (native build + fprime-gds, 12/12 tests). Added ToC, header fields, framing note, revision history |
 | 0.6.0 | 2026-03-11 | Gui (community) | bacBus v4r1 conformance: hardware context expanded (dual CAN, control signals, power rails), CSP port numbers aligned to TN-001, open items for CAN_2 and GPIO signals |
 | 0.7.0 | 2026-06-09 | Gui (community) | Added §10 Platform, Boot and OTA (meta-bac image, firmware/tryboot boot without U-Boot, RAUC A/B OTA + rollback); updated software-stack diagram; refreshed status and open items (BNO086 driver, can0 probe). Refs #76, #77, #78, #79, #84 |

@@ -1,4 +1,4 @@
-# SBC — Single Board Computer
+# SBC – Single Board Computer
 
 NASA F Prime (v4.1.1) flight software on Yocto Linux for the Raspberry Pi CM5
 carrier board.
@@ -187,7 +187,7 @@ No `--framing-selection` flag is needed. The deployment imports the
 `ComCcsds` subtopology, which frames CCSDS space packets inside TM and TC
 transfer frames, and that is the fprime-gds default.
 
-## Unit tests and coverage
+## Unit Tests and Coverage
 
 ```bash
 cd large-node/fprime
@@ -222,7 +222,7 @@ the commands above pass it. The end to end run in `tests/e2e/` exercises it
 against a bus as well, but that harness is not instrumented, so how much of it
 the run covers is unmeasured.
 
-## Build and run on the CM5
+## Build and Run on the CM5
 
 Full procedure (clone, aarch64 cross-compile, libcsp, Yocto image, flash, boot,
 eMMC deploy, GDS) is in **[BAC-SBC-SUM-001](docs/BAC-SBC-SUM-001.md)**. Summary:

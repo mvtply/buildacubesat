@@ -10,7 +10,7 @@ The GDS decodes with the dictionary of the deployment build:
 large-node/fprime/build-artifacts/<platform>/BacSbc/dict/BacSbcTopologyDictionary.json
 ```
 
-## Option A: container
+## Option A: Container
 
 Needs Docker Compose 2.17 or newer.
 
@@ -29,7 +29,7 @@ The dictionary is mounted from the aarch64 build of this checkout. For another b
 | `ground/gds/files/` | Downlinked and uplinked files |
 | `ground/gds/logs/` | Session logs |
 
-## Option B: virtual environment
+## Option B: Virtual Environment
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
@@ -40,7 +40,7 @@ fprime-gds --no-app --gui-addr 0.0.0.0 \
     --logs ./logs
 ```
 
-## Receiving an image
+## Receiving an Image
 
 1. `camCapture.CAPTURE camId=Primary`. `CAPTURE_COMPLETE` reports the path and size, `CAPTURE_FAIL` the reason.
 2. Downlink the preview named by `THUMBNAIL_READY`, then the full frame if it is worth the pass:
@@ -59,7 +59,7 @@ fprime-gds --no-app --gui-addr 0.0.0.0 \
 
 `systemd-tmpfiles` deletes images older than 30 days, and a capture is refused with `STORAGE_LOW` when `/data` falls below the reserve. The `storageFreeKiB` channel reports the free space.
 
-## Commands without the GUI
+## Commands Without the GUI
 
 The GDS REST endpoint sends a command to the connected deployment. Neither it nor the GUI authenticates, and `--gui-addr 0.0.0.0` binds both to every interface, so anyone who reaches port 5000 can command the deployment: keep it on an isolated bench, or bind to `127.0.0.1` and reach it through an SSH tunnel.
 

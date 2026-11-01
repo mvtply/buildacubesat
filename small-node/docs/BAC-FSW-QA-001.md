@@ -19,10 +19,10 @@
 7. [Usage](#7-usage)
 8. [Configuration Files](#8-configuration-files)
 9. [CI Integration](#9-ci-integration)
-- [Appendix A — Tool Version Matrix](#appendix-a--tool-version-matrix)
-- [Appendix B — Suppressed Checks](#appendix-b--suppressed-checks)
-- [Appendix C — Reference Documents](#appendix-c--reference-documents)
-- [Appendix D — Revision History](#appendix-d--revision-history)
+- [Appendix A – Tool Version Matrix](#appendix-a--tool-version-matrix)
+- [Appendix B – Suppressed Checks](#appendix-b--suppressed-checks)
+- [Appendix C – Reference Documents](#appendix-c--reference-documents)
+- [Appendix D – Revision History](#appendix-d--revision-history)
 
 ---
 
@@ -50,13 +50,13 @@ All C source code under `small-node/app/` and `small-node/boards/` must pass the
 
 | ID | Document | Source |
 |----|----------|--------|
-| RD-1 | BAC-FSW-SDD-001 — Flight Software Architecture | BAC Project |
-| RD-2 | MISRA C:2012 — Guidelines for the use of the C language in critical systems | MISRA |
+| RD-1 | BAC-FSW-SDD-001 – Flight Software Architecture | BAC Project |
+| RD-2 | MISRA C:2012 – Guidelines for the use of the C language in critical systems | MISRA |
 | RD-3 | SEI CERT C Coding Standard | Carnegie Mellon SEI |
 | RD-4 | JPL Institutional Coding Standard for the C Programming Language (DOCID D-60411) | NASA/JPL |
-| RD-5 | Zephyr Coding Guidelines — MISRA-C subset | Zephyr Project |
-| RD-6 | NASA NPR 7150.2 — Software Engineering Requirements | NASA |
-| RD-7 | ECSS-E-ST-40C Rev.1 — Space Engineering: Software | ECSS |
+| RD-5 | Zephyr Coding Guidelines – MISRA-C subset | Zephyr Project |
+| RD-6 | NASA NPR 7150.2 – Software Engineering Requirements | NASA |
+| RD-7 | ECSS-E-ST-40C Rev.1 – Space Engineering: Software | ECSS |
 
 ---
 
@@ -64,7 +64,7 @@ All C source code under `small-node/app/` and `small-node/boards/` must pass the
 
 The BAC project adopts three complementary coding standards, prioritized by enforcement level.
 
-### 2.1 MISRA-C:2012 — Safety-Critical C Rules
+### 2.1 MISRA-C:2012 – Safety-Critical C Rules
 
 **What:** 224 guidelines (rules + directives) for writing safe, portable, and reliable C code. Originally developed for the automotive industry, now the de facto standard across aerospace, medical, and space applications.
 
@@ -84,7 +84,7 @@ The BAC project adopts three complementary coding standards, prioritized by enfo
 | 20.7 | Required | Expressions resulting from macro expansion shall be enclosed in parentheses |
 | 21.3 | Required | The memory allocation and deallocation functions of `<stdlib.h>` shall not be used |
 
-### 2.2 JPL Power of 10 — Design Rules for Safety-Critical Code
+### 2.2 JPL Power of 10 – Design Rules for Safety-Critical Code
 
 **What:** 10 rules created by Gerard J. Holzmann at NASA/JPL's Laboratory for Reliable Software. Designed to be simple, memorable, and verifiable by static analysis.
 
@@ -107,7 +107,7 @@ The BAC project adopts three complementary coding standards, prioritized by enfo
 | 9 | Restrict pointer use (max 1 level of dereferencing) | Code review (relaxed for Zephyr APIs) |
 | 10 | Compile with all warnings enabled; use static analysis with zero warnings | `-Wall -Wextra -Werror` + cppcheck + clang-tidy |
 
-### 2.3 CERT-C — Secure Coding Standard
+### 2.3 CERT-C – Secure Coding Standard
 
 **What:** 89 rules and 132 recommendations from the Software Engineering Institute (SEI) at Carnegie Mellon University. Focuses on preventing security vulnerabilities in C code.
 
@@ -150,18 +150,18 @@ Several Zephyr RTOS patterns deviate from strict MISRA-C and JPL Power of 10 rul
 The BAC project uses a layered static analysis approach:
 
 ```
-Layer 1 — Compiler (every build)
+Layer 1 – Compiler (every build)
   GCC warnings: -Wall -Wextra -Werror + targeted flags
 
-Layer 2 — Pre-commit (every commit)
+Layer 2 – Pre-commit (every commit)
   clang-format: code formatting
   cppcheck:     bug detection, style, MISRA-C
 
-Layer 3 — Manual / CI (planned)
+Layer 3 – Manual / CI (planned)
   clang-tidy:   CERT-C, bugprone, clang static analyzer
   west build:   compilation check (all test modes)
 
-Layer 4 — CI (future, on every PR)
+Layer 4 – CI (future, on every PR)
   CodeChecker:  orchestrates cppcheck + clang-tidy + clangsa
   GCC -fanalyzer: interprocedural path-sensitive analysis
   Coverity Scan: deep analysis (free for open-source)
@@ -280,7 +280,7 @@ The project uses the [pre-commit framework](https://pre-commit.com/) (v3.5.0+) t
 In exceptional cases, hooks can be bypassed:
 
 ```bash
-# Skip pre-commit hooks (use sparingly — document the reason in the commit message)
+# Skip pre-commit hooks (use sparingly – document the reason in the commit message)
 git commit --no-verify -m "WIP: reason for skipping hooks"
 
 # Skip pre-push hooks
@@ -299,17 +299,17 @@ The following GCC flags are set in `small-node/app/CMakeLists.txt`:
 |------|----------|---------|
 | `-Wall` | Baseline | Enable most common warnings |
 | `-Wextra` | Baseline | Enable additional warnings not covered by `-Wall` |
-| `-Werror` | JPL Rule 10 | Treat all warnings as errors — no code ships with warnings |
+| `-Werror` | JPL Rule 10 | Treat all warnings as errors – no code ships with warnings |
 | `-Wshadow` | MISRA-C | Detect variable shadowing (inner scope hides outer variable) |
 | `-Wdouble-promotion` | MISRA-C | Detect implicit `float` → `double` promotion (wastes cycles on Cortex-M4) |
 | `-Wformat=2` | CERT-C | Strict format string checking for `printf`/`scanf` family |
 | `-Wformat-truncation` | CERT-C | Detect `snprintf` output truncation |
 | `-Wundef` | MISRA-C | Warn on undefined macro in `#if` expressions |
 | `-Wconversion` | MISRA-C | Detect implicit type conversions that may change value |
-| `-Wno-error=conversion` | — | Downgrade conversion warnings to non-fatal — Zephyr headers trigger false positives |
-| `-Wno-error=sign-conversion` | — | Downgrade sign-conversion warnings to non-fatal — same reason |
-| `-Wno-unused-parameter` | — | Suppress unused parameter warnings (Zephyr callbacks have mandatory signatures) |
-| `-fno-common` | MISRA-C | Reject tentative definitions — catch duplicate global variables |
+| `-Wno-error=conversion` | – | Downgrade conversion warnings to non-fatal – Zephyr headers trigger false positives |
+| `-Wno-error=sign-conversion` | – | Downgrade sign-conversion warnings to non-fatal – same reason |
+| `-Wno-unused-parameter` | – | Suppress unused parameter warnings (Zephyr callbacks have mandatory signatures) |
+| `-fno-common` | MISRA-C | Reject tentative definitions – catch duplicate global variables |
 | `-fstack-usage` | Safety | Generate `.su` files reporting stack usage per function |
 
 ### 5.1 Stack Usage Analysis
@@ -423,7 +423,7 @@ After installation, hooks run automatically:
 # Edit code
 vim small-node/app/src/services/heartbeat.c
 
-# Stage and commit — hooks run automatically
+# Stage and commit – hooks run automatically
 git add small-node/app/src/services/heartbeat.c
 git commit -m "Fix heartbeat timeout calculation"
 
@@ -544,8 +544,8 @@ Check selection:
 | `bugprone-*` | All | `easily-swappable-parameters`, `reserved-identifier` |
 | `cert-*` | All | `dcl37-c`, `dcl51-cpp` (alias for reserved-identifier) |
 | `clang-analyzer-*` | All | `security.insecureAPI.DeprecatedOrUnsafeBufferHandling` |
-| `performance-*` | All | — |
-| `readability-*` | — | All (too noisy with Zephyr macros) |
+| `performance-*` | All | – |
+| `readability-*` | – | All (too noisy with Zephyr macros) |
 
 Warnings from `bugprone-*`, `cert-*`, and `clang-analyzer-*` are treated as errors (`WarningsAsErrors`).
 
@@ -561,7 +561,7 @@ Per-filetype settings applied by editors that support EditorConfig:
 | CMake | Space | 2 | LF |
 | DTS | Tab | 8 | LF |
 | Kconfig | Tab | 8 | LF |
-| Markdown | Space | — | LF |
+| Markdown | Space | – | LF |
 | Shell | Space | 4 | LF |
 
 ---
@@ -577,19 +577,19 @@ CI integration is planned but not yet implemented. The current quality gates are
 The following CI stages are planned for implementation on Codeberg CI or GitHub Actions:
 
 ```
-Stage 1 — Build
+Stage 1 – Build
   west build (all 6 test modes, GCC warnings as errors)
 
-Stage 2 — Static Analysis (cppcheck)
+Stage 2 – Static Analysis (cppcheck)
   west build -- -DZEPHYR_SCA_VARIANT=cppcheck
 
-Stage 3 — Static Analysis (CodeChecker)
+Stage 3 – Static Analysis (CodeChecker)
   west build -- -DZEPHYR_SCA_VARIANT=codechecker
 
-Stage 4 — Static Analysis (GCC -fanalyzer)
+Stage 4 – Static Analysis (GCC -fanalyzer)
   west build -- -DZEPHYR_SCA_VARIANT=gcc
 
-Stage 5 — Deep Analysis (periodic, not per-commit)
+Stage 5 – Deep Analysis (periodic, not per-commit)
   Coverity Scan (free for open-source projects)
 ```
 
@@ -605,7 +605,7 @@ Coverity provides path-sensitive analysis with very low false-positive rates, ca
 
 ---
 
-## Appendix A — Tool Version Matrix
+## Appendix A – Tool Version Matrix
 
 | Tool | Minimum | Tested | Install Method |
 |------|---------|--------|----------------|
@@ -615,11 +615,11 @@ Coverity provides path-sensitive analysis with very low false-positive rates, ca
 | clang-format | 18 | 18.1.8 | `apt install clang-format` or `brew install llvm` |
 | GCC (ARM) | 12 | Zephyr SDK 0.16.8 | Zephyr SDK |
 | Python | 3.8 | 3.8.10 | System package |
-| west | 1.3 | — | `pip install west` |
+| west | 1.3 | – | `pip install west` |
 
 ---
 
-## Appendix B — Suppressed Checks
+## Appendix B – Suppressed Checks
 
 The following checks are suppressed in the default configuration. Each suppression is justified:
 
@@ -636,15 +636,15 @@ The following checks are suppressed in the default configuration. Each suppressi
 
 | Check ID | Reason |
 |----------|--------|
-| `bugprone-easily-swappable-parameters` | Zephyr and CSP APIs have multiple parameters of the same type (e.g., `csp_connect(prio, addr, port, timeout, opts)`) — cannot be changed |
+| `bugprone-easily-swappable-parameters` | Zephyr and CSP APIs have multiple parameters of the same type (e.g., `csp_connect(prio, addr, port, timeout, opts)`) – cannot be changed |
 | `bugprone-reserved-identifier` | Zephyr macros use `__` prefixed identifiers (e.g., `__packed`, `__aligned`, `__syscall`) |
-| `cert-dcl37-c` | Alias for `reserved-identifier` — same reason as above |
-| `cert-dcl51-cpp` | Alias for `reserved-identifier` — same reason as above |
+| `cert-dcl37-c` | Alias for `reserved-identifier` – same reason as above |
+| `cert-dcl51-cpp` | Alias for `reserved-identifier` – same reason as above |
 | `clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling` | `memset`/`memcpy` are standard and necessary in embedded C for packet construction and buffer operations |
 
 ---
 
-## Appendix C — Reference Documents
+## Appendix C – Reference Documents
 
 | Document | URL |
 |----------|-----|
@@ -667,8 +667,8 @@ The following checks are suppressed in the default configuration. Each suppressi
 
 ---
 
-## Appendix D — Revision History
+## Appendix D – Revision History
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
-| 0.1.0 | 2026-03-01 | BAC Contributors | Initial draft — coding standards, tool configuration, installation guide |
+| 0.1.0 | 2026-03-01 | BAC Contributors | Initial draft – coding standards, tool configuration, installation guide |

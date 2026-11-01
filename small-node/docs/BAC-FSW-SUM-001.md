@@ -1,9 +1,9 @@
-# BAC-FSW-SUM-001 — EPS Build, Flash and Bring-up Guide
+# BAC-FSW-SUM-001 – EPS Build, Flash and Bring-up Guide
 
 **Document ID:** BAC-FSW-SUM-001
 **Version:** 0.2.1 (Draft)
 **Date:** 2026-10-21
-**Status:** Draft — bring-up in progress on EPS Main Board v2r3.1
+**Status:** Draft – bring-up in progress on EPS Main Board v2r3.1
 **License:** CC BY-SA 4.0
 
 ---
@@ -317,7 +317,7 @@ bacBus pin assignment, **v4r2**:
 > **The low line comes first.** v4r2 swapped CAN H and L relative to v4r1 for
 > layout reasons, so a harness built against the older pinout has the pair
 > inverted. Inverted H and L presents as a transmitter whose error counter
-> climbs while the analyser sees no traffic at all.
+> climbs while the analyzer sees no traffic at all.
 
 Connect the adapter to the broken-out CAN_1 pins: CANH, CANL, **and a ground
 reference to the system**. Do not skip the ground.
@@ -450,7 +450,7 @@ The receive asymmetry is worth knowing during bring-up. The small node's
 controller accepts only frames whose CFP2 destination field equals its own
 address, so a CSP broadcast (destination `0x3FFF`) never reaches it. The large
 node accepts every frame and discards in software. Every BAC service is
-unicast, so this does not change behaviour, but it does mean an analyser and
+unicast, so this does not change behavior, but it does mean an analyzer and
 the large node see traffic the small node does not.
 
 Note also that the sample point is not pinned on either side. The DTS asks for
@@ -634,7 +634,7 @@ by someone actually trying this end to end.
 
 ---
 
-## Appendix A — Revision History
+## Appendix A – Revision History
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|

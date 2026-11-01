@@ -64,7 +64,7 @@ covered by BAC-FSW-SDD-001 and is not revisited here.
   SX127x, LoRa or Notecard.
 - No RF path in the flight software. The only communications adapter compiled
   into `BacSbc` is the TCP client.
-- No link budget, no band selection, no licence, no ground station.
+- No link budget, no band selection, no license, no ground station.
 
 ### 2.3 What is written but not built
 
@@ -205,7 +205,7 @@ This is the constraint that decides the band, and it is not a software
 decision.
 
 - **Amateur satellite service** (VHF 145 MHz, UHF 435 to 438 MHz) is the
-  normal path for a university CubeSat. It requires an amateur licence for the
+  normal path for a university CubeSat. It requires an amateur license for the
   operators, IARU frequency coordination before launch, and a filing with the
   national administration (Anatel in Brazil). It gives access to the SatNOGS
   network and to a large community of receivers.
@@ -241,7 +241,7 @@ is what the 0 dB column counts. The Yagi row carries 4.6 dB of polarization
 loss, linear against our circular turnstile with the ellipses crossed; averaged
 over alignment it is −3.0 dB and 991 kB/day.
 
-Current telemetry behaviour, one packet per channel per second, does not fit
+Current telemetry behavior, one packet per channel per second, does not fit
 any of those. This is a software consequence of the link decision and is
 handled in section 9.
 
@@ -453,7 +453,7 @@ decisions belong on the tracking issue,
    board.
 3. Does the radio live on the bacBus as a node, or on the SBC carrier.
 4. Do we keep the CBOR pipeline described in BAC-FSW-SDD-001 6.3.2, or retire
-   it in favour of CCSDS end to end.
+   it in favor of CCSDS end to end.
 5. What is the beacon: content, cadence, and whether it must work with the SBC
    powered off.
 6. Which ground stations do we count on for the first six months, and does that

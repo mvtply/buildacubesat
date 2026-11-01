@@ -1,4 +1,4 @@
-# Small Node — MCU Firmware
+# Small Node – MCU Firmware
 
 Zephyr-based flight software for the small (STM32F405) nodes of the Build a
 CubeSat project.
@@ -21,14 +21,14 @@ CSP-over-UART). Bench validation on the powered board is in progress (issue #96)
 | [PoC Test Report](docs/BAC-FSW-TR-001.md) | BAC-FSW-TR-001 | CSP over CAN PoC results (T1-T5) |
 | [Code Quality Guide](docs/BAC-FSW-QA-001.md) | BAC-FSW-QA-001 | Coding standards (MISRA-C, CERT-C, JPL), static analysis, hooks |
 | [EPS Build and Bring-up Guide](docs/BAC-FSW-SUM-001.md) | BAC-FSW-SUM-001 | Clean checkout to firmware running on the EPS Main Board v2r3.1 |
-| [Renode MCU Simulation](renode/README.md) | — | Platform, scripts, and Robot Framework tests for hardware-free simulation |
+| [Renode MCU Simulation](renode/README.md) | – | Platform, scripts, and Robot Framework tests for hardware-free simulation |
 
 ## Development Sequence
 
-1. ~~Architecture definition~~ — complete (SDD-001 v0.4.0)
-2. ~~Protocol decision~~ — CSP over redundant CAN with BAC-defined services (TN-001 v0.2.1)
-3. ~~Zephyr workspace + PoC validation~~ — complete (T1-T5, see TP-001 / TR-001)
-4. ~~Protocol implementation~~ — complete (heartbeat, time sync, housekeeping, telecommand, parameters, SYNC)
-5. ~~Application integration~~ — complete (EPS power control, FDIR, NOMINAL/SAFE mode management)
-6. **Bench validation** (current) — power, safe mode, RTC, alerts and commands on v2r3 (issue #96)
-7. **Simulation and testing** — Renode (MCU), vCAN, SIL, HIL, dev kit
+1. ~~Architecture definition~~ – complete (SDD-001 v0.4.0)
+2. ~~Protocol decision~~ – CSP over redundant CAN with BAC-defined services (TN-001 v0.2.1)
+3. ~~Zephyr workspace + PoC validation~~ – complete (T1-T5, see TP-001 / TR-001)
+4. ~~Protocol implementation~~ – complete (heartbeat, time sync, housekeeping, telecommand, parameters, SYNC)
+5. ~~Application integration~~ – complete (EPS power control, FDIR, NOMINAL/SAFE mode management)
+6. **Bench validation** (current) – power, safe mode, RTC, alerts and commands on v2r3 (issue #96)
+7. **Simulation and testing** – Renode (MCU), vCAN, SIL, HIL, dev kit

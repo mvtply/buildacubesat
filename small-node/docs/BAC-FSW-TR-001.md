@@ -2,6 +2,7 @@
 
 **Document ID:** BAC-FSW-TR-001
 **Version:** 0.1.0 (Draft)
+**License:** CC BY-SA 4.0
 
 ---
 
@@ -12,15 +13,15 @@
 3. [Software and Versions](#3-software-and-versions)
 4. [Protocol and Architecture](#4-protocol-and-architecture)
 5. [Test Results](#5-test-results)
-   - [T1 — Raw CAN TX/RX](#t1--raw-can-txrx)
-   - [T2 — CSP Ping](#t2--csp-ping)
-   - [T3 — Heartbeat 2 Hz](#t3--heartbeat-2-hz)
-   - [T4 — Fragmented HK (64-byte)](#t4--fragmented-hk-64-byte)
-   - [T5 — Bus Error Recovery](#t5--bus-error-recovery)
+   - [T1 – Raw CAN TX/RX](#t1--raw-can-txrx)
+   - [T2 – CSP Ping](#t2--csp-ping)
+   - [T3 – Heartbeat 2 Hz](#t3--heartbeat-2-hz)
+   - [T4 – Fragmented HK (64-byte)](#t4--fragmented-hk-64-byte)
+   - [T5 – Bus Error Recovery](#t5--bus-error-recovery)
 6. [Zephyr + libcsp Compliance](#6-zephyr--libcsp-compliance)
 7. [Build and Flash Commands](#7-build-and-flash-commands)
 8. [Conclusion](#8-conclusion)
-- [Appendix A — Revision History](#appendix-a--revision-history)
+- [Appendix A – Revision History](#appendix-a--revision-history)
 
 ---
 
@@ -52,17 +53,17 @@ Five progressive tests (T1–T5) were executed on two physical STM32F405 nodes c
 | Item | Detail |
 |---|---|
 | **MCU** | 2× WeAct STM32F405RGT6 Core Board **V1.1** |
-| **SoC** | STM32F405RGT6 — ARM Cortex-M4F, 168 MHz, 1 MB Flash, 192 KB SRAM |
+| **SoC** | STM32F405RGT6 – ARM Cortex-M4F, 168 MHz, 1 MB Flash, 192 KB SRAM |
 | **HSE** | 8 MHz crystal → PLL → 168 MHz SYSCLK |
-| **LED** | **PB2** (GPIO_ACTIVE_HIGH) — Blue LED |
+| **LED** | **PB2** (GPIO_ACTIVE_HIGH) – Blue LED |
 | **Button** | PA0 (not used in tests) |
-| **USB** | USB-C (PA11/PA12) — not used (bare-metal firmware) |
+| **USB** | USB-C (PA11/PA12) – not used (bare-metal firmware) |
 
 ### 2.2 CAN Transceiver
 
 | Item | Detail |
 |---|---|
-| **Module** | SN65HVD230 (VP230) — 3.3V CAN transceiver |
+| **Module** | SN65HVD230 (VP230) – 3.3V CAN transceiver |
 | **IC** | Texas Instruments SN65HVD230 |
 | **Voltage** | 3.3V (powered from WeAct 3V3 pin) |
 | **Bitrate** | 500 kbps, sample point 87.5% |
@@ -149,9 +150,9 @@ graph LR
 A new Zephyr board definition was created at `boards/weact/stm32f405_core/` (7 files):
 
 - `board.yml`, `board.cmake`, `Kconfig.stm32f405_core`, `Kconfig.defconfig`
-- `stm32f405_core_defconfig` — clock, serial, CAN, GPIO, MPU, flash, log
-- `stm32f405_core.dts` — device tree: PB2 LED (active high), PA0 button, USART1 PA9/PA10, CAN1 PB8/PB9, HSE 8 MHz → 168 MHz PLL
-- `stm32f405_core-pinctrl.dtsi` — pin control overrides (empty, uses HAL defaults)
+- `stm32f405_core_defconfig` – clock, serial, CAN, GPIO, MPU, flash, log
+- `stm32f405_core.dts` – device tree: PB2 LED (active high), PA0 button, USART1 PA9/PA10, CAN1 PB8/PB9, HSE 8 MHz → 168 MHz PLL
+- `stm32f405_core-pinctrl.dtsi` – pin control overrides (empty, uses HAL defaults)
 
 ---
 
@@ -226,7 +227,7 @@ graph LR
 
 ## 5. Test Results
 
-### T1 — Raw CAN TX/RX
+### T1 – Raw CAN TX/RX
 
 | Item | Detail |
 |---|---|
@@ -272,26 +273,26 @@ Data: [00 00 BA C0]  (frame 0)
 
 | Metric | Client | Server |
 |---|---|---|
-| Frames TX | 100 | — |
-| TX Errors | 0 | — |
-| Frames RX | — | 100 |
+| Frames TX | 100 | – |
+| TX Errors | 0 | – |
+| Frames RX | – | 100 |
 | CAN ESR (Error Status) | 0x00000000 | 0x00000000 |
 | TEC/REC | 0/0 | 0/0 |
 | **Verdict** | **PASS** | **PASS** |
 
 #### LED Visual
 
-Client blinks fast (250 ms), Server blinks slow (1000 ms) — to identify boards.
+Client blinks fast (250 ms), Server blinks slow (1000 ms) – to identify boards.
 
 ---
 
-### T2 — CSP Ping
+### T2 – CSP Ping
 
 | Item | Detail |
 |---|---|
 | **Objective** | Validate CSP transport layer over CAN (connect, send, receive, close) |
 | **Layer tested** | libcsp (routing, CFP v2 fragmentation, service handler) |
-| **Protocol** | CSP Ping — port 1 (built-in), 10-byte echo |
+| **Protocol** | CSP Ping – port 1 (built-in), 10-byte echo |
 | **Mode** | Infinite, LED ping-pong visual |
 
 #### Flow
@@ -341,7 +342,7 @@ Server LED on 500 ms when ping received → Client LED on 500 ms when pong recei
 
 ---
 
-### T3 — Heartbeat 2 Hz
+### T3 – Heartbeat 2 Hz
 
 | Item | Detail |
 |---|---|
@@ -359,7 +360,7 @@ sequenceDiagram
     participant BUS as CAN Bus
     participant B as Node B
 
-    par Symmetric — both TX and RX simultaneously
+    par Symmetric – both TX and RX simultaneously
         loop Every 500 ms (2 Hz)
             A->>BUS: Heartbeat [state, err, uptime, seq]
             BUS->>B: RX → validate sequence
@@ -422,7 +423,7 @@ Lub-dub (double pulse like a real heartbeat) when peer alive, flatline (LED off)
 
 ---
 
-### T4 — Fragmented HK (64-byte)
+### T4 – Fragmented HK (64-byte)
 
 | Item | Detail |
 |---|---|
@@ -521,7 +522,7 @@ Client does accelerating wave (9 blinks getting faster, simulating fragments arr
 
 ---
 
-### T5 — Bus Error Recovery
+### T5 – Bus Error Recovery
 
 | Item | Detail |
 |---|---|
@@ -724,8 +725,8 @@ graph TB
 
 ---
 
-## Appendix A — Revision History
+## Appendix A – Revision History
 
 | Version | Date | Author | Changes |
 |---|---|---|---|
-| 0.1.0 | 2026-03-22 | Gui | Initial release — T1–T5 hardware validation results |
+| 0.1.0 | 2026-03-22 | Gui | Initial release – T1–T5 hardware validation results |

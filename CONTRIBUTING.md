@@ -19,13 +19,13 @@ If you do not have write access:
 
 3. Add the upstream repository:
 
-   git remote add upstream git@codeberg.org:buildacubesat/bac-software.git
+   git remote add upstream git@codeberg.org:buildacubesat-project/bac-software.git
 
 ---
 
 ### 2. Create a Feature Branch
 
-All changes must be made in a branch — never directly in `main`.
+All changes must be made in a branch – never directly in `main`.
 
 Create a descriptive branch name:
 
@@ -50,7 +50,7 @@ When your work is ready:
 
 2. Open a Pull Request targeting:
 
-   buildacubesat/bac-software:main
+   buildacubesat-project/bac-software:main
 
 In your PR description, clearly explain:
 
@@ -59,7 +59,7 @@ In your PR description, clearly explain:
 - Any architectural decisions involved
 - Whether this is documentation, refactoring, or functional code
 
-All contributions — including those from collaborators — are merged via PR.
+All contributions – including those from collaborators – are merged via PR.
 
 ---
 

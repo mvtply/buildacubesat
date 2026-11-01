@@ -1,4 +1,4 @@
-# Small node unit tests
+# Small Node Unit Tests
 
 Host tests for the EPS firmware, run on `native_sim`. This is the harness
 issue #129 asked for: before it, nothing about the small node could be
@@ -23,7 +23,7 @@ suite, since it discovers them from `testcase.yaml` and runs them in parallel:
 zephyr/scripts/twister -T small-node/tests --platform native_sim/native/64
 ```
 
-### The 64 bit variant is not optional here
+### The 64 Bit Variant Is Not Optional Here
 
 Plain `-b native_sim` builds 32 bit (`-m32`), which needs gcc multilib with
 32 bit libasan and libubsan. The project build container does not have them,
@@ -57,7 +57,7 @@ Only files a suite pulls in emit counters, so the number moves when a suite is
 added and says nothing about modules that have none yet. A percentage over the
 whole tree would be the wrong measure here, for the reason in the next section.
 
-### The ceiling
+### The Ceiling
 
 Each measured source file has a ceiling on its uncovered lines in
 `coverage.toml` next to this README. `scripts/check-coverage.py` reads the
@@ -72,7 +72,7 @@ function that no suite calls would trip one. A file over its ceiling is a
 warning for now, and `--strict` makes it a failure once the CI runner has been
 stable for a while.
 
-### What the number does and does not cover
+### What the Number Does and Does Not Cover
 
 Covered by the suites: the rail to GPIO mapping and the state bitfield in
 `power.c`, with the bits the switched rails take from `roci_pwr_rail_en_bit`,
@@ -115,7 +115,7 @@ permissive than the firmware build hides exactly the class of defect the
 firmware build would have caught, and then the test suite is the reason it
 shipped.
 
-## The overlay
+## The Overlay
 
 `common/eps_emul.overlay` recreates every `gpio-keys` and `gpio-leds` node
 label the firmware resolves with `GPIO_DT_SPEC_GET`, against `native_sim`'s
@@ -142,7 +142,7 @@ changes there has to change here too.
 hardware it is `bac_power_rails_up` that configures the PGOOD lines. Suites
 configure them in their `before` hook so each test stands on its own.
 
-## What the sensors do here
+## What the Sensors Do Here
 
 No `emul` backend is registered against the ADS1115 node. The emulated I2C
 controller answers `-EIO` for an unclaimed address, which is the sensor-absent
@@ -154,7 +154,7 @@ controller itself still has to be built (`CONFIG_EMUL`, `CONFIG_I2C_EMUL`),
 because the ADS1115 driver takes a build-time device reference to its bus and
 the link fails without it.
 
-## Writing a suite
+## Writing a Suite
 
 Assert the things the bench cannot report back. A rail mapped to the wrong
 pin, a charger standby driven the wrong way round, or a divider ratio off by a

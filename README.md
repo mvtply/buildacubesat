@@ -22,14 +22,16 @@ West/Zephyr for the small nodes, CMake/F Prime plus Yocto for the large node.
 
 ```
 bac-software/
-├── small-node/          MCU firmware — Zephyr RTOS on STM32F405
+├── small-node/          MCU firmware – Zephyr RTOS on STM32F405
 │   ├── app/             Application source (EPS node, CSP + CAN)
 │   ├── boards/          Custom board definitions (BAC EPS, WeAct, SparkFun)
 │   ├── docs/            System-level engineering documents
+│   ├── renode/          Renode simulation of the MCU nodes
+│   ├── tests/           Host unit tests on native_sim
 │   ├── west.yml         West manifest (Zephyr, libcsp, HALs)
 │   └── zephyr/          Zephyr module glue
 │
-├── large-node/          SBC software — NASA F Prime on Yocto Linux (CM5)
+├── large-node/          SBC software – NASA F Prime on Yocto Linux (CM5)
 │   ├── fprime/          F Prime project root
 │   │   ├── lib/fprime/  NASA F Prime v4.1.1 (submodule)
 │   │   └── BacSbc/      Deployment (CspBridge, HkCollector, CamCapture)
@@ -40,13 +42,16 @@ bac-software/
 ├── shared/              The inter-node contract (MCU ↔ SBC)
 │   └── include/bac/     CSP port numbers, node IDs, message structs
 │
-├── ground/              Ground station software (future)
+├── ground/              Ground segment: fprime-gds for the BacSbc deployment
+│   └── gds/             Container setup for the GDS
 │
 ├── scripts/             Development tools (hooks, linters)
+├── tests/
+│   └── e2e/             End-to-end protocol tests: EPS firmware against the F Prime deployment on virtual CAN
 └── CONTRIBUTING.md      Contribution workflow and branch policy
 ```
 
-### Why this layout
+### Why This Layout
 
 Rocinante spans the node classes of the BAC architecture. The classes that
 exist in code today each map to one top-level directory:
@@ -62,12 +67,12 @@ direction; the directory will appear when the first one does.
 
 The node classes are kept in one repository because:
 
-1. **Shared protocol definitions** — `shared/include/bac/` contains CSP port
+1. **Shared protocol definitions** – `shared/include/bac/` contains CSP port
    numbers, node addresses, and message structures used by both sides.
    A single source of truth prevents ID drift between MCU and SBC firmware.
-2. **Atomic changes** — a protocol change that touches both MCU and SBC lands
+2. **Atomic changes** – a protocol change that touches both MCU and SBC lands
    in one commit / one PR, so the two sides never go out of sync.
-3. **Independent builds** — West/Zephyr only touches `small-node/` and its
+3. **Independent builds** – West/Zephyr only touches `small-node/` and its
    dependencies; F Prime/Yocto only touches `large-node/`. Neither build system interferes
    with the other.
 
@@ -100,9 +105,10 @@ the wire-format message structures, owned by no single node. Both build
 systems include this directory, so a protocol change that touches both sides
 lands in one commit and the nodes cannot drift apart.
 
-### ground/
-Reserved for future ground station software — telemetry processing,
-command uplink, and mission simulation. *(Not yet implemented.)*
+### [ground/](ground/)
+The ground segment as it stands: `fprime-gds` for the `BacSbc` deployment, over
+TCP on the lab network. The flight link is tracked in
+[BAC-SBC-TN-002](large-node/docs/BAC-SBC-TN-002.md).
 
 ### [CONTRIBUTING.md](CONTRIBUTING.md)
 Contribution workflow and branch policy.
@@ -153,7 +159,7 @@ Quick setup:
 
 ```bash
 pip install --user pre-commit
-# cppcheck and clang-tidy/clang-format are native tools — install via:
+# cppcheck and clang-tidy/clang-format are native tools – install via:
 #   Debian/Ubuntu: sudo apt install cppcheck clang-tidy clang-format
 #   macOS:         brew install cppcheck llvm
 ./scripts/setup-hooks.sh
@@ -210,9 +216,13 @@ Stable releases will be tagged once a validated flight baseline exists.
 
 ## License
 
-Source code in this repository is licensed under the [MIT License](LICENSE).
+Source code in this repository is licensed under the [MIT License](LICENSE). The engineering documents – the BAC-FSW-\* documents in `small-node/docs/` and the BAC-SBC-\* documents in `large-node/docs/` – are licensed under [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0). READMEs that describe the code follow the code.
 
-Note: Hardware, CAD, and documentation repositories are licensed separately.
+Copyright (c) 2025–2026 nihil.space GmbH and Build a CubeSat contributors.
+
+The modules fetched into the workspace (Zephyr, the HALs, libcsp, F Prime) keep their own licenses. Hardware, CAD and project documentation live in their own repositories and are licensed there.
+
+The Build a CubeSat and Rocinante names and logos are not covered by these licenses; see the [BAC Trademark Policy](https://github.com/buildacubesat/bac-design/blob/main/guides/bac-trademark-policy.md).
 
 ## Disclaimer
 
@@ -231,8 +241,9 @@ resulting from its use.
 
 The most impactful way to support this project is by contributing to the code.
 
-If you’d like to support the _Build a CubeSat_ project financially, consider these options:
+If you'd like to support the _Build a CubeSat_ project financially, consider these options:
 
-*   [Patreon](https://www.patreon.com/buildacubesat)
-*   [KoFi](https://ko-fi.com/buildacubesat)
-*   [PayPal](https://tinyurl.com/bac-donate)
+*   [Patreon](https://bac.page/patreon)
+*   [YouTube Membership](https://bac.page/youtube-join)
+*   [Ko-fi](https://bac.page/kofi)
+*   [PayPal](https://bac.page/paypal-donate)

@@ -1,11 +1,11 @@
-# Renode — MCU Simulation
+# Renode – MCU Simulation
 
 Renode platform, scripts, and automated tests for simulating the BAC CubeSat
 MCU nodes (STM32F405) without physical hardware.
 
 ## Status
 
-**Functional** — Zephyr boots correctly in Renode and the repository-local
+**Functional** – Zephyr boots correctly in Renode and the repository-local
 `BacStmCan` compatibility wrapper supports bxCAN initialization and receive
 callback dispatch without patching firmware binaries.
 
@@ -34,32 +34,32 @@ callback dispatch without patching firmware binaries.
 - Zephyr SDK 0.17.x, west
 - Python dependencies from Renode's `tests/requirements.txt`
 
-### Build firmware
+### Build Firmware
 
 ```bash
 # From bac-software/ root; builds all ten T1-T5 role images plus EPS.
 small-node/renode/tools/build-renode-images.sh
 ```
 
-### Interactive simulation (headless, 3 terminals)
+### Interactive Simulation (Headless, 3 Terminals)
 
 ```bash
-# Terminal 1 — Renode (stays running with interactive monitor)
+# Terminal 1 – Renode (stays running with interactive monitor)
 cd small-node
 ~/.local/renode/renode --console --disable-xwt --plain \
     renode/scripts/dual-node-headless.resc
 # Type 'start' in the Renode monitor
 
-# Terminal 2 — MCU-1 UART (server, Node A)
+# Terminal 2 – MCU-1 UART (server, Node A)
 nc localhost 3457
 
-# Terminal 3 — MCU-2 UART (client, Node B)
+# Terminal 3 – MCU-2 UART (client, Node B)
 nc localhost 3458
 ```
 
 The simulation takes ~3–4 minutes wall time for 16 virtual seconds.
 
-### GUI simulation
+### GUI Simulation
 
 ```bash
 cd small-node
@@ -67,7 +67,7 @@ renode renode/scripts/dual-node.resc
 # (monitor) start
 ```
 
-### EPS Main Board bring-up
+### EPS Main Board Bring-Up
 
 ```bash
 # From bac-software/ root, build the EPS node app
@@ -91,7 +91,7 @@ nominal trace the PGOOD pins can be forced high in the Renode monitor
 with `sysbus.gpioPortC WritePin 1 true; sysbus.gpioPortC WritePin 2 true`
 before `start`.
 
-### Automated tests
+### Automated Tests
 
 ```bash
 cd small-node
@@ -118,10 +118,10 @@ renode/
 │   ├── eps_stm32f405.repl            Extends stm32f4.repl (CCM RAM, Cortex-M4F, 72 MHz)
 │   └── bac_stmcan.repl               Replaces CAN1 with BacStmCan
 ├── scripts/
-│   ├── single-node.resc              1 MCU (MicroMod) — debug and unit testing
-│   ├── single-node-eps.resc          1 MCU (EPS Main Board v2r3) — EPS node app
+│   ├── single-node.resc              1 MCU (MicroMod) – debug and unit testing
+│   ├── single-node-eps.resc          1 MCU (EPS Main Board v2r3) – EPS node app
 │   ├── dual-node.resc                2 MCUs via virtual CAN bus (GUI mode)
-│   ├── dual-node-headless.resc       2 MCUs headless — UART via TCP sockets
+│   ├── dual-node-headless.resc       2 MCUs headless – UART via TCP sockets
 │   └── dual-node-socketcan.resc      2 MCUs + SocketCAN bridge to host
 ├── tests/
 │   ├── t1_can_raw.robot              T1: Raw CAN TX/RX (100 frames)
@@ -143,7 +143,7 @@ renode/
 | `dual-node-headless.resc` | 2 (MicroMod) | CANHub | TCP sockets (3457/3458) | Headless CI/WSL testing |
 | `dual-node-socketcan.resc` | 2 (MicroMod) | CANHub + vcan0 | GUI | SBC integration, Wireshark |
 
-### Headless mode
+### Headless Mode
 
 The headless script uses `--console --disable-xwt --plain` to run Renode
 without a GUI.  UART output is available via TCP sockets (`nc localhost 3457`
@@ -163,7 +163,7 @@ official `stm32f4.repl` with STM32F405-specific overrides. They differ
 only on the systick frequency, which mirrors the per-board DTS clock
 configuration.
 
-### `micromod_stm32f405.repl` (and shared with `stm32f405_core`)
+### `micromod_stm32f405.repl` (and Shared with `stm32f405_core`)
 
 Dev-kit class boards used during the PoC validation (T1–T5). Same
 silicon (F405RGT6), 168 MHz SYSCLK.
@@ -194,12 +194,12 @@ lower dynamic power and reduced thermal load on the EPS board).
 
 External devices on the EPS board (TMP1075, INA219 x3, ADS1115,
 TCAN334G x2, TPS3813K33 watchdog, TPS1HB08 load switch) are not
-modelled in the .repl — they are off-chip peripherals reached through
+modelled in the .repl – they are off-chip peripherals reached through
 the STM32 I2C / CAN / GPIO controllers that the upstream stm32f4.repl
 already provides. The simulation boots fine; sensor reads return errors
 which the firmware's `-ENODEV` fallbacks tolerate.
 
-### Peripherals inherited from `stm32f4.repl`
+### Peripherals Inherited from `stm32f4.repl`
 
 CAN1, CAN2, USART1-3, UART4-5, SPI1-3, I2C1-3, DMA1-2, GPIO A-F, RTC,
 RCC, IWDG, RNG, EXTI, timers.
@@ -208,17 +208,17 @@ RCC, IWDG, RNG, EXTI, timers.
 
 | Test | Description | Timeout |
 |------|-------------|---------|
-| `t1_can_raw.robot` | Raw CAN TX/RX — 100 frames between 2 nodes | 300 s |
-| `t2_csp_ping.robot` | CSP ping — 10 request/reply exchanges | 300 s |
-| `t3_heartbeat.robot` | Heartbeat 2 Hz — validates 20+ exchanges | 300 s |
-| `t4_fragmented.robot` | Fragmented HK — 64-byte CSP packets over CAN | 300 s |
-| `t5_bus_error.robot` | Bus error recovery — CAN error state monitoring | 300 s |
+| `t1_can_raw.robot` | Raw CAN TX/RX – 100 frames between 2 nodes | 300 s |
+| `t2_csp_ping.robot` | CSP ping – 10 request/reply exchanges | 300 s |
+| `t3_heartbeat.robot` | Heartbeat 2 Hz – validates 20+ exchanges | 300 s |
+| `t4_fragmented.robot` | Fragmented HK – 64-byte CSP packets over CAN | 300 s |
+| `t5_bus_error.robot` | Bus error recovery – CAN error state monitoring | 300 s |
 
 Tests use Robot Framework and the `renode-test` runner. Each test creates two
 machines with `BacStmCan`, connects them through a CANHub, and validates UART
 output from unmodified Zephyr firmware.
 
-### Robot Framework notes
+### Robot Framework Notes
 
 - **Version**: the suite is validated with Renode 1.16.1 and the Python
   dependencies shipped in its `tests/requirements.txt`.
@@ -233,7 +233,7 @@ output from unmodified Zephyr firmware.
   Wait For Line On Uart  T1 PASS  testerId=${MCU1}
   ```
 
-## Renode bxCAN compatibility wrapper
+## Renode bxCAN Compatibility Wrapper
 
 The simulation loads `peripherals/BacStmCan.cs` and replaces the CAN1 and CAN2
 instances from Renode's STM32F4 platform with `platforms/bac_stmcan.repl`.
@@ -266,9 +266,9 @@ wrapper can be removed once upstream STMCAN handles both compatibility cases.
 
 ## Limitations
 
-- Not cycle-accurate — functional emulation only
+- Not cycle-accurate – functional emulation only
 - CAN error injection (BUS_OFF) depends on STMCAN model completeness
-- Virtual time != wall clock — ~10-15x slower (16 s virtual ≈ 200 s wall)
+- Virtual time != wall clock – ~10-15x slower (16 s virtual ≈ 200 s wall)
 - SocketCAN bridge requires Linux `vcan` kernel module (not available in stock WSL2)
 - picolibc module required (`CONFIG_PICOLIBC_USE_MODULE=y`) due to SDK 0.17.0 missing `struct itimerspec`
-- WSL2 NTFS (drvfs) file stability — files on `/mnt/` may occasionally disappear; prefer native Linux filesystem for scripts
+- WSL2 NTFS (drvfs) file stability – files on `/mnt/` may occasionally disappear; prefer native Linux filesystem for scripts

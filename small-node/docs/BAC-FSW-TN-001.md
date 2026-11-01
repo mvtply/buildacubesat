@@ -3,7 +3,7 @@
 **Document ID:** BAC-FSW-TN-001
 **Version:** 0.2.1 (Draft)
 **Date:** 2026-02-27
-**Status:** Draft — Community Review
+**Status:** Draft – Community Review
 **License:** CC BY-SA 4.0
 
 ---
@@ -23,11 +23,11 @@
    - 4.7 Proof-of-Concept Validation Approach
 5. [Recommendation](#5-recommendation)
 6. [Implementation Roadmap](#6-implementation-roadmap)
-- [Appendix A — SpaceCAN CAN ID Allocation](#appendix-a--spacecan-can-id-allocation)
-- [Appendix B — CSP Port Allocation (Hybrid Proposal)](#appendix-b--csp-port-allocation-hybrid-proposal)
-- [Appendix C — SpaceCAN Service Protocol Summary](#appendix-c--spacecan-service-protocol-summary)
-- [Appendix D — References](#appendix-d--references)
-- [Appendix E — Revision History](#appendix-e--revision-history)
+- [Appendix A – SpaceCAN CAN ID Allocation](#appendix-a--spacecan-can-id-allocation)
+- [Appendix B – CSP Port Allocation (Hybrid Proposal)](#appendix-b--csp-port-allocation-hybrid-proposal)
+- [Appendix C – SpaceCAN Service Protocol Summary](#appendix-c--spacecan-service-protocol-summary)
+- [Appendix D – References](#appendix-d--references)
+- [Appendix E – Revision History](#appendix-e--revision-history)
 
 ---
 
@@ -171,13 +171,13 @@ Each service uses a (service_id, subtype) encoding in the CAN payload. See Appen
 | micropython-spacecan | MicroPython | Microcontrollers | Active |
 | freertos-spacecan | C | FreeRTOS | Archived (16 commits, last activity 2020) |
 | mbed-spacecan | C++ | Mbed | Archived (3 commits) |
-| rust-spacecan | Rust | Embedded / host | Active — https://github.com/s7g4/rust-spacecan |
+| rust-spacecan | Rust | Embedded / host | Active – https://github.com/s7g4/rust-spacecan |
 
 **Zephyr RTOS support: None.**
 
 ---
 
-### 3.2 CSP — CubeSat Space Protocol
+### 3.2 CSP – CubeSat Space Protocol
 
 **Source:** Aalborg University / GomSpace
 **Repository:** https://github.com/libcsp/libcsp
@@ -276,12 +276,12 @@ On CAN, this header is partially encoded in the 29-bit extended CAN ID (CFP v2):
 **Zephyr RTOS support: Official module** with Kconfig integration, CAN driver support, and west manifest compatibility.
 
 Relevant Kconfig options for Zephyr:
-- `CONFIG_CSP_HAVE_CAN` — enable CAN driver
-- `CONFIG_CSP_CAN_RX_MSGQ_DEPTH` — CAN receive queue depth (default 64)
-- `CONFIG_CSP_CAN_RX_THREAD_PRIORITY` — CAN RX thread priority (default -1)
-- `CONFIG_CSP_CAN_RX_THREAD_STACK_SIZE` — CAN RX stack size (default 512)
-- `CONFIG_CSP_BUFFER_SIZE` — packet buffer size (default 256)
-- `CONFIG_CSP_BUFFER_COUNT` — number of buffers (default 15)
+- `CONFIG_CSP_HAVE_CAN` – enable CAN driver
+- `CONFIG_CSP_CAN_RX_MSGQ_DEPTH` – CAN receive queue depth (default 64)
+- `CONFIG_CSP_CAN_RX_THREAD_PRIORITY` – CAN RX thread priority (default -1)
+- `CONFIG_CSP_CAN_RX_THREAD_STACK_SIZE` – CAN RX stack size (default 512)
+- `CONFIG_CSP_BUFFER_SIZE` – packet buffer size (default 256)
+- `CONFIG_CSP_BUFFER_COUNT` – number of buffers (default 15)
 
 ---
 
@@ -299,7 +299,7 @@ A third option uses CSP as the transport layer and implements SpaceCAN-style ser
 
 | CSP Port | Service | SpaceCAN Equivalent |
 |----------|---------|---------------------|
-| 0-6 | CSP built-in (ping, reboot, memfree, uptime) | — |
+| 0-6 | CSP built-in (ping, reboot, memfree, uptime) | – |
 | 8 | Heartbeat broadcast | CAN ID 0x700 |
 | 9 | SYNC trigger | CAN ID 0x080 |
 | 10 | Time distribution (SCET/UTC) | CAN ID 0x180 / 0x200 |
@@ -308,7 +308,7 @@ A third option uses CSP as the transport layer and implements SpaceCAN-style ser
 | 13 | Parameter management | SSP Service 20 |
 | 14 | Function management | SSP Service 08 |
 | 15 | Request verification | SSP Service 01 |
-| 16 | Power alert (EPS broadcast) | — (new, not in SpaceCAN) |
+| 16 | Power alert (EPS broadcast) | – (new, not in SpaceCAN) |
 | 17-47 | Application-specific | TBD |
 
 **Important:** SpaceCAN (11-bit CAN IDs) and CSP (29-bit CAN IDs) use incompatible CAN frame formats. They cannot coexist on the same physical bus. The hybrid approach implements SpaceCAN's service *semantics*, not its wire format.
@@ -501,7 +501,7 @@ This aligns with findings from other small CubeSat projects. The OreSat project 
 
 ### 4.5 Implementation Effort Comparison
 
-This section compares the engineering scope required to bring each protocol to operational status on the BAC Zephyr platform. Per project convention, no calendar-time estimates are provided — only scope and dependency analysis.
+This section compares the engineering scope required to bring each protocol to operational status on the BAC Zephyr platform. Per project convention, no calendar-time estimates are provided – only scope and dependency analysis.
 
 #### 4.5.1 SpaceCAN on Zephyr: Full Port
 
@@ -519,11 +519,11 @@ No Zephyr implementation of SpaceCAN exists. The only C reference is `freertos-s
 
 **Risk factors:**
 - The FreeRTOS reference uses FreeRTOS-specific APIs (tasks, queues, semaphores) that have no 1:1 mapping to Zephyr primitives
-- The CM5 uses MCP251863 SPI-to-CAN (not native bxCAN) — the reference implementation assumes native CAN. STM32 nodes (MCU-1, MCU-2, EPS) use native bxCAN + ATA6571 transceiver, which is a closer match to the reference
+- The CM5 uses MCP251863 SPI-to-CAN (not native bxCAN) – the reference implementation assumes native CAN. STM32 nodes (MCU-1, MCU-2, EPS) use native bxCAN + ATA6571 transceiver, which is a closer match to the reference
 - No existing test suite or CI infrastructure for validation
 - Single developer creating a new module increases bus factor risk
 
-**Precedent:** The UPSat project (University of Patras, 2017) implemented an ECSS-derived CAN protocol on FreeRTOS for a 1U CubeSat. The communication subsystem was developed by a dedicated team over the course of the project's 3-year development cycle [R19]. Their implementation was specific to STM32F4 with native bxCAN — not transferable to SPI-based CAN controllers.
+**Precedent:** The UPSat project (University of Patras, 2017) implemented an ECSS-derived CAN protocol on FreeRTOS for a 1U CubeSat. The communication subsystem was developed by a dedicated team over the course of the project's 3-year development cycle [R19]. Their implementation was specific to STM32F4 with native bxCAN – not transferable to SPI-based CAN controllers.
 
 #### 4.5.2 CSP on Zephyr: Module Integration
 
@@ -540,7 +540,7 @@ libcsp provides an official Zephyr module (integrated in the main libcsp reposit
 **Risk factors:**
 - The CM5 MCP251863 SPI-to-CAN driver in Zephyr (`mcp251xfd`) needs validation for CAN 2.0B extended frame mode (CM5-specific risk; STM32 nodes use native bxCAN which is well-tested in Zephyr)
 - libcsp Zephyr module test coverage is limited (test harness exists but not comprehensive)
-- Application services (heartbeat, time, HK) are not provided by CSP — they must be designed and implemented
+- Application services (heartbeat, time, HK) are not provided by CSP – they must be designed and implemented
 
 **Precedent:** The GomSpace NanoMind A3200 SBC runs CSP on FreeRTOS and has been integrated into 11+ missions [R20]. The libcsp Zephyr module was contributed to support next-generation GomSpace hardware. The AlbertaSat Ex-Alta 2 mission (3U, 2023) uses CSP with FreeRTOS across 5 CAN nodes [R21].
 
@@ -586,7 +586,7 @@ In SpaceCAN, the SBC is the sole controller. If the SBC fails:
 
 | Failure | SpaceCAN Impact | CSP / Hybrid Impact |
 |---------|----------------|---------------------|
-| SBC software crash | All inter-node communication halts. Responders detect heartbeat loss after `max_miss_heartbeat x 500ms` and switch to Bus B — but SBC is still down on Bus B. | Other nodes continue communicating. EPS can command MCU safe mode. |
+| SBC software crash | All inter-node communication halts. Responders detect heartbeat loss after `max_miss_heartbeat x 500ms` and switch to Bus B – but SBC is still down on Bus B. | Other nodes continue communicating. EPS can command MCU safe mode. |
 | SBC kernel panic | Same as above. No recovery path without hardware watchdog reset. | Same as above. MCU nodes can attempt SBC reset via hardware watchdog. |
 | SBC power-off (CM5 voltage rail failure) | Total communication loss. EPS cannot notify MCUs. | EPS broadcasts power alert. MCUs enter safe mode autonomously. |
 
@@ -605,7 +605,7 @@ Both protocols share the same physical layer, but their error handling differs:
 | Bit rate mismatch | Clock drift causes framing errors | Affected node enters error-passive, then bus-off |
 | EMI-induced errors | Radiation or EMI corrupts frames | CRC detects errors; retransmission handles transient events |
 
-**SpaceCAN dual-bus handling:** SpaceCAN specifies automatic failover — when heartbeat loss is detected on Bus A, responders switch to Bus B. This is a well-defined mechanism but requires that both buses are physically operational and the controller is alive on Bus B.
+**SpaceCAN dual-bus handling:** SpaceCAN specifies automatic failover – when heartbeat loss is detected on Bus A, responders switch to Bus B. This is a well-defined mechanism but requires that both buses are physically operational and the controller is alive on Bus B.
 
 **CSP dual-bus handling:** CSP supports multiple CAN interfaces through its routing table. Failover logic is application-defined (not built into the protocol). The application must implement bus health monitoring and route switching.
 
@@ -622,7 +622,7 @@ Regardless of protocol selection, the heartbeat mechanism must address:
 | Recovery action | Enter SAFE mode, attempt bus switch | ECSS-E-ST-70-41C recommends graduated response [R22] |
 | Heartbeat payload | Node state (u8) + error count (u16) + uptime (u32) + seq (u32) = 11 bytes | Provides diagnostic information beyond simple liveness; requires CSP fragmentation (2 CAN frames) |
 
-**ECSS-E-ST-10-04C (Space engineering — Space environment)** recommends that watchdog and heartbeat mechanisms account for radiation-induced single-event upsets (SEU) that can cause transient software faults [R25]. A miss threshold of 1 (immediate failover) is too aggressive for LEO environments where transient bus errors are expected during South Atlantic Anomaly (SAA) passes.
+**ECSS-E-ST-10-04C (Space engineering – Space environment)** recommends that watchdog and heartbeat mechanisms account for radiation-induced single-event upsets (SEU) that can cause transient software faults [R25]. A miss threshold of 1 (immediate failover) is too aggressive for LEO environments where transient bus errors are expected during South Atlantic Anomaly (SAA) passes.
 
 **Real mission data:** The PhilaSat-1 mission (6U, ESA, 2021) uses a heartbeat interval of 1 second with a 3-miss threshold across its CAN network. The AMSAT-DL Phase 4B project adopted 500 ms heartbeat with 5-miss threshold for its CAN-based architecture [R26].
 
@@ -712,10 +712,10 @@ This alternative becomes more attractive if:
 
 Based on the analysis in Section 4.7, the recommended path forward is:
 
-1. **PoC validation** — Build a minimal CSP-over-CAN prototype on two STM32F405 nodes with bxCAN + ATA6571 to validate the transport layer (tests T1-T6 from Section 4.7.2)
-2. **Community review** — Present the PoC results and this trade study to the BAC community in #flight-software
-3. **Protocol decision** — Select the final approach (CSP, Hybrid, or SpaceCAN) based on PoC results and community input
-4. **Service implementation** — Implement application-layer services incrementally
+1. **PoC validation** – Build a minimal CSP-over-CAN prototype on two STM32F405 nodes with bxCAN + ATA6571 to validate the transport layer (tests T1-T6 from Section 4.7.2)
+2. **Community review** – Present the PoC results and this trade study to the BAC community in #flight-software
+3. **Protocol decision** – Select the final approach (CSP, Hybrid, or SpaceCAN) based on PoC results and community input
+4. **Service implementation** – Implement application-layer services incrementally
 
 This PoC-first approach de-risks the protocol decision by providing empirical data on the target hardware before committing to a development path.
 
@@ -776,7 +776,7 @@ Regardless of the protocol selection, the implementation follows the sequence pr
 
 ---
 
-## Appendix A — SpaceCAN CAN ID Allocation
+## Appendix A – SpaceCAN CAN ID Allocation
 
 For the BAC 4-node configuration (SBC=24, EPS=1, MCU-1=2, MCU-2=3):
 
@@ -795,7 +795,7 @@ For the BAC 4-node configuration (SBC=24, EPS=1, MCU-1=2, MCU-2=3):
 
 ---
 
-## Appendix B — CSP Port Allocation (Hybrid Proposal)
+## Appendix B – CSP Port Allocation (Hybrid Proposal)
 
 | Port | Service | Direction | Payload Format |
 |------|---------|-----------|----------------|
@@ -829,7 +829,7 @@ For the BAC 4-node configuration (SBC=24, EPS=1, MCU-1=2, MCU-2=3):
 
 ---
 
-## Appendix C — SpaceCAN Service Protocol Summary
+## Appendix C – SpaceCAN Service Protocol Summary
 
 ### Service 01: Request Verification
 
@@ -883,70 +883,70 @@ For the BAC 4-node configuration (SBC=24, EPS=1, MCU-1=2, MCU-2=3):
 
 ---
 
-## Appendix D — References
+## Appendix D – References
 
 ### Protocol Specifications
 
-1. LibreCube, "SpaceCAN Standard" — https://librecube.gitlab.io/standards/spacecan/
-2. libcsp, "CubeSat Space Protocol v2.1" — https://github.com/libcsp/libcsp
-3. libcsp, "libcsp Zephyr module" — https://github.com/libcsp/libcsp (integrated in main repo, commit `aceef30a`)
-4. LibreCube, "python-spacecan" — https://gitlab.com/librecube/lib/python-spacecan
-5. LibreCube, "freertos-spacecan" — https://gitlab.com/librecube/prototypes/freertos-spacecan
+1. LibreCube, "SpaceCAN Standard" – https://librecube.gitlab.io/standards/spacecan/
+2. libcsp, "CubeSat Space Protocol v2.1" – https://github.com/libcsp/libcsp
+3. libcsp, "libcsp Zephyr module" – https://github.com/libcsp/libcsp (integrated in main repo, commit `aceef30a`)
+4. LibreCube, "python-spacecan" – https://gitlab.com/librecube/lib/python-spacecan
+5. LibreCube, "freertos-spacecan" – https://gitlab.com/librecube/prototypes/freertos-spacecan
 
 ### Standards
 
-6. ECSS, "ECSS-E-ST-50-15C — CAN bus extension protocol" — https://ecss.nl/standard/ecss-e-st-50-15c/
-7. ECSS, "ECSS-E-ST-70-41C — Packet Utilization Standard"
+6. ECSS, "ECSS-E-ST-50-15C – CAN bus extension protocol" – https://ecss.nl/standard/ecss-e-st-50-15c/
+7. ECSS, "ECSS-E-ST-70-41C – Packet Utilization Standard"
 
 ### Platforms and Tools
 
-8. Zephyr Project — https://zephyrproject.org/
-9. cubesat-resources.space, "Flight Software" — https://cubesat-resources.space/development/flight-software/
+8. Zephyr Project – https://zephyrproject.org/
+9. cubesat-resources.space, "Flight Software" – https://cubesat-resources.space/development/flight-software/
 
 ### BAC Project Documents
 
-10. BAC Project, "BAC-FSW-SDD-001 — Flight Software Architecture"
-11. BAC Project, "bac-hardware" — https://codeberg.org/buildacubesat-project/bac-hardware
-12. BAC Project, "bac-docs" — https://codeberg.org/buildacubesat-project/bac-docs
+10. BAC Project, "BAC-FSW-SDD-001 – Flight Software Architecture"
+11. BAC Project, "bac-hardware" – https://codeberg.org/buildacubesat-project/bac-hardware
+12. BAC Project, "bac-docs" – https://codeberg.org/buildacubesat-project/bac-docs
 
 ### Reference CubeSat Projects
 
-13. SatNOGS-COMMS — https://gitlab.com/librespacefoundation/satnogs-comms
-14. Space Cubics SBC — https://github.com/spacecubics
+13. SatNOGS-COMMS – https://gitlab.com/librespacefoundation/satnogs-comms
+14. Space Cubics SBC – https://github.com/spacecubics
 
 ### Bandwidth and CAN Bus Analysis (Section 4.4)
 
-15. Bosch, "CAN Specification Version 2.0" — Robert Bosch GmbH, 1991
-16. Corrigan, S., "Introduction to the Controller Area Network (CAN)" — Texas Instruments, Application Report SLOA101B, 2016
-17. OreSat Project, "OreSat CAN Bus Architecture" — Portland State Aerospace Society, https://github.com/oresat
-18. Vinther, K. et al., "AAUSAT3 Communication System Design" — Aalborg University, 2013
+15. Bosch, "CAN Specification Version 2.0" – Robert Bosch GmbH, 1991
+16. Corrigan, S., "Introduction to the Controller Area Network (CAN)" – Texas Instruments, Application Report SLOA101B, 2016
+17. OreSat Project, "OreSat CAN Bus Architecture" – Portland State Aerospace Society, https://github.com/oresat
+18. Vinther, K. et al., "AAUSAT3 Communication System Design" – Aalborg University, 2013
 
 ### Implementation Effort and Heritage (Section 4.5)
 
-19. Karapidis, G. et al., "UPSat: An Open-Source CubeSat" — University of Patras / Libre Space Foundation, 2017
-20. GomSpace, "NanoMind A3200 SBC — Product Datasheet" — https://gomspace.com
-21. AlbertaSat, "Ex-Alta 2 Flight Software Architecture" — University of Alberta, 2022
+19. Karapidis, G. et al., "UPSat: An Open-Source CubeSat" – University of Patras / Libre Space Foundation, 2017
+20. GomSpace, "NanoMind A3200 SBC – Product Datasheet" – https://gomspace.com
+21. AlbertaSat, "Ex-Alta 2 Flight Software Architecture" – University of Alberta, 2022
 
 ### Failure Modes and FDIR (Section 4.6)
 
-22. ECSS, "ECSS-E-ST-70-41C — Packet Utilization Standard" — Section 5.4: Fault Management
-23. NASA, "CubeSat 101: Basic Concepts and Processes for First-Time CubeSat Developers" — NASA CubeSat Launch Initiative, 2017
-24. Kepko, L. et al., "Dellingr: NASA Goddard Space Flight Center's First 6U CubeSat" — 31st AIAA/USU Conference on Small Satellites, SSC17-VII-04, 2017
-25. ECSS, "ECSS-E-ST-10-04C — Space environment" — Section on Single Event Effects
-26. AMSAT-DL, "Phase 4B CAN Bus Communication Architecture" — AMSAT-DL Technical Report, 2020
+22. ECSS, "ECSS-E-ST-70-41C – Packet Utilization Standard" – Section 5.4: Fault Management
+23. NASA, "CubeSat 101: Basic Concepts and Processes for First-Time CubeSat Developers" – NASA CubeSat Launch Initiative, 2017
+24. Kepko, L. et al., "Dellingr: NASA Goddard Space Flight Center's First 6U CubeSat" – 31st AIAA/USU Conference on Small Satellites, SSC17-VII-04, 2017
+25. ECSS, "ECSS-E-ST-10-04C – Space environment" – Section on Single Event Effects
+26. AMSAT-DL, "Phase 4B CAN Bus Communication Architecture" – AMSAT-DL Technical Report, 2020
 
 ### PoC and Validation Approach (Section 4.7)
 
-27. NASA, "NASA-HDBK-4009A — Software Reuse Handbook" — NASA Office of Safety and Mission Assurance, 2013
-28. ECSS, "ECSS-E-HB-40A — Software Engineering Handbook" — European Cooperation for Space Standardization, 2013
-29. CalPoly, "CubeSat Design Specification Rev. 14.1" — California Polytechnic State University, 2022
+27. NASA, "NASA-HDBK-4009A – Software Reuse Handbook" – NASA Office of Safety and Mission Assurance, 2013
+28. ECSS, "ECSS-E-HB-40A – Software Engineering Handbook" – European Cooperation for Space Standardization, 2013
+29. CalPoly, "CubeSat Design Specification Rev. 14.1" – California Polytechnic State University, 2022
 
 ---
 
-## Appendix E — Revision History
+## Appendix E – Revision History
 
 | Version | Date | Author | Description |
 |---------|------|--------|-------------|
-| 0.1.0 | 2026-02-24 | G. Ito | Initial draft — SpaceCAN vs CSP evaluation with hybrid recommendation |
+| 0.1.0 | 2026-02-24 | G. Ito | Initial draft – SpaceCAN vs CSP evaluation with hybrid recommendation |
 | 0.2.0 | 2026-02-26 | G. Ito | Add bandwidth analysis, implementation effort comparison, failure modes, PoC recommendation. Rename document ID to BAC-FSW-TN-001. Add references [R15]-[R29]. |
-| 0.2.1 | 2026-02-27 | G. Ito | PR #7 corrections — CAN hardware split (bxCAN + ATA6571 for STM32, MCP251863 for CM5 only), add Rust SpaceCAN reference, CAN_1/CAN_2 failover terminology |
+| 0.2.1 | 2026-02-27 | G. Ito | PR #7 corrections – CAN hardware split (bxCAN + ATA6571 for STM32, MCP251863 for CM5 only), add Rust SpaceCAN reference, CAN_1/CAN_2 failover terminology |

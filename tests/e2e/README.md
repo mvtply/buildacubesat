@@ -1,11 +1,11 @@
-# End-to-end protocol validation
+# End-To-End Protocol Validation
 
 Runs the real EPS firmware image against the real F Prime deployment over a
 virtual CAN bus, with no CubeSat hardware.
 
 Refs #128.
 
-## What this proves
+## What This Proves
 
 The two nodes are separate implementations of one protocol. The small node
 frames CSP with the Zephyr CAN driver; the large node frames it with the
@@ -31,7 +31,7 @@ The checks are deliberately split between the wire and the deployment log. A
 failure on one side and not the other says which of the two implementations is
 wrong, which a single end-to-end assertion would not.
 
-## What this does not prove
+## What This Does Not Prove
 
 Nothing below the frame. Bit timing on real silicon, the transceivers,
 termination, the bacBus wiring and the MCP251863 SPI path are all outside a
@@ -40,7 +40,7 @@ simulation. Those belong to #22 and the bench work in #96.
 The claim this run supports is narrow and worth stating precisely: if the wire
 works, the software on both ends agrees.
 
-## Why it is possible now
+## Why It Is Possible Now
 
 Three things had to land first:
 
@@ -74,7 +74,7 @@ The `BAC_ENABLE_NATIVE_LIBCSP` option is not on by default and is the whole
 point: without it the deployment builds in stub mode and the run fails on the
 stub-mode check rather than silently passing.
 
-## Running it
+## Running It
 
 ```sh
 docker build -t bac-e2e:local tests/e2e
@@ -92,7 +92,7 @@ ports are published; nothing is reachable from outside the container.
 The exit status is the result: zero when every check passes, one otherwise.
 Logs and the CAN capture are left in `e2e-out/` for inspection.
 
-## Checking the checker
+## Checking the Checker
 
 `check_protocol.py` is exercised against synthetic captures during
 development, both a well-formed one and three fault injections: a wrong
@@ -100,7 +100,7 @@ destination address, a truncated housekeeping packet, and a deployment log
 from a stub-mode build. Each is detected by the check it should be detected
 by, which is what makes a green run mean something.
 
-## Scope of the current suite
+## Scope of the Current Suite
 
 This run covers the unsolicited direction, EPS to SBC: heartbeat, housekeeping
 and the framing underneath them. The commanded direction (telecommand on port

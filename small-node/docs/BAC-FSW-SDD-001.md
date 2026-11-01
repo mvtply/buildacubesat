@@ -1,14 +1,14 @@
-# Build a CubeSat — Flight Software Architecture
+# Build a CubeSat – Flight Software Architecture
 
 **Document ID:** BAC-FSW-SDD-001
 **Version:** 0.4.1 (Draft)
 **Date:** 2026-08-28
-**Status:** Draft — Community Review
+**Status:** Draft – Community Review
 **License:** CC BY-SA 4.0
 
 ---
 
-> **Implementation status (v0.4.0):** Much of this architecture has moved from design to implemented and (for the SBC and EPS) building cleanly. The EPS is now an active controller: the STM32F405 EPS firmware (Zephyr) implements power rail control, charger and load switch handling, a NOMINAL/SAFE state machine, autonomous FDIR, dual CAN failover, RTC and time distribution, power threshold alerts, telecommands, and parameter read, and it boots on the EPS Main Board v2r3. The SBC runs NASA F Prime with a CspBridge component bridging CSP to F Prime telemetry and commands. Items still marked [PLANNED] are genuinely not yet implemented; items now real are noted inline. Bench validation on the real EPS board is in progress, so behaviour described here is verified in build and logic, not yet on orbit.
+> **Implementation status (v0.4.0):** Much of this architecture has moved from design to implemented and (for the SBC and EPS) building cleanly. The EPS is now an active controller: the STM32F405 EPS firmware (Zephyr) implements power rail control, charger and load switch handling, a NOMINAL/SAFE state machine, autonomous FDIR, dual CAN failover, RTC and time distribution, power threshold alerts, telecommands, and parameter read, and it boots on the EPS Main Board v2r3. The SBC runs NASA F Prime with a CspBridge component bridging CSP to F Prime telemetry and commands. Items still marked [PLANNED] are genuinely not yet implemented; items now real are noted inline. Bench validation on the real EPS board is in progress, so behavior described here is verified in build and logic, not yet on orbit.
 
 ## Table of Contents
 
@@ -23,11 +23,11 @@
 9. [Fault Detection, Isolation, and Recovery](#9-fault-detection-isolation-and-recovery)
 10. [Testing and Simulation Strategy](#10-testing-and-simulation-strategy)
 11. [Implementation Roadmap](#11-implementation-roadmap)
-- [Appendix A — Housekeeping Parameter Catalog](#appendix-a--housekeeping-parameter-catalog)
-- [Appendix B — Telecommand Catalog](#appendix-b--telecommand-catalog)
-- [Appendix C — Reference Documents](#appendix-c--reference-documents)
-- [Appendix D — Revision History](#appendix-d--revision-history)
-- [Appendix E — Risks and Open Questions](#appendix-e--risks-and-open-questions)
+- [Appendix A – Housekeeping Parameter Catalog](#appendix-a--housekeeping-parameter-catalog)
+- [Appendix B – Telecommand Catalog](#appendix-b--telecommand-catalog)
+- [Appendix C – Reference Documents](#appendix-c--reference-documents)
+- [Appendix D – Revision History](#appendix-d--revision-history)
+- [Appendix E – Risks and Open Questions](#appendix-e--risks-and-open-questions)
 
 ---
 
@@ -39,7 +39,7 @@ This document defines the flight software architecture for the Build a CubeSat (
 
 This document serves as the baseline for community-driven development. All design decisions are subject to review and refinement as hardware matures and the community contributes.
 
-> **Dev Kit Configuration:** This document describes the architecture for the BAC Dev Kit v1 — a 2U form factor with 2× STM32F405 MCU nodes, 1× Raspberry Pi CM5 (serving as SBC), and 1× EPS controller. The Dev Kit configuration is intended for development and validation. Flight hardware configuration (node count, SBC selection, form factor) is TBD and may differ. Where the CM5 is described as the SBC, this reflects the Dev Kit v1 decision; flight SBC selection is an open architectural decision.
+> **Dev Kit Configuration:** This document describes the architecture for the BAC Dev Kit v1 – a 2U form factor with 2× STM32F405 MCU nodes, 1× Raspberry Pi CM5 (serving as SBC), and 1× EPS controller. The Dev Kit configuration is intended for development and validation. Flight hardware configuration (node count, SBC selection, form factor) is TBD and may differ. Where the CM5 is described as the SBC, this reflects the Dev Kit v1 decision; flight SBC selection is an open architectural decision.
 
 ### 1.2 Scope
 
@@ -56,14 +56,14 @@ Items outside this scope are listed in Section 1.6.
 | ID | Document | Source |
 |----|----------|--------|
 | AD-1 | CubeSat Design Specification Rev. 14.1 | CalPoly |
-| AD-2 | ECSS-E-ST-70-41C — Packet Utilization Standard | ESA / ECSS |
+| AD-2 | ECSS-E-ST-70-41C – Packet Utilization Standard | ESA / ECSS |
 | AD-3 | SpaceCAN Standard | LibreCube |
 | AD-4 | CubeSat Space Protocol (CSP) v2.1 | libcsp |
-| AD-5 | BAC Hardware Design — bac-hardware | BAC Project |
-| AD-6 | BAC Structure Design — bac-structure | BAC Project |
-| AD-7 | BAC Documentation — bac-docs | BAC Project |
+| AD-5 | BAC Hardware Design – bac-hardware | BAC Project |
+| AD-6 | BAC Structure Design – bac-structure | BAC Project |
+| AD-7 | BAC Documentation – bac-docs | BAC Project |
 | AD-8 | bacBus Pinout v4r2 (released 2026-04-21) | BAC Project |
-| AD-9 | BAC-FSW-TN-001 — Communication Protocol Trade Study | BAC Project |
+| AD-9 | BAC-FSW-TN-001 – Communication Protocol Trade Study | BAC Project |
 
 ### 1.4 Definitions and Acronyms
 
@@ -183,15 +183,15 @@ graph TD
 | Node | Processor | Carrier Board | CAN Interface | OS | Status |
 |------|-----------|---------------|---------------|----|--------|
 | SBC (Dev Kit v1) | Raspberry Pi CM5 | CM5 Carrier v1r1 | MCP251863T-H/SS (SPI CAN FD) | Linux | Released (known issues) |
-| MCU-1 | STM32F405RGT6 (MicroMod) | MCU-1 Carrier (redesign pending) | bxCAN (native) + ATA6571 transceiver | Zephyr RTOS | Archived — redesign in progress |
-| MCU-2 | STM32F405RGT6 (MicroMod) | MCU-2 Carrier (redesign pending) | bxCAN (native) + ATA6571 transceiver | Zephyr RTOS | Archived — redesign in progress |
-| EPS | STM32F405RGT7 | EPS Main Board v2r3 | bxCAN (native) + 2× TCAN334G transceivers (CAN_1 + CAN_2) | Zephyr RTOS | In development — sample boards being tested |
+| MCU-1 | STM32F405RGT6 (MicroMod) | MCU-1 Carrier (redesign pending) | bxCAN (native) + ATA6571 transceiver | Zephyr RTOS | Archived – redesign in progress |
+| MCU-2 | STM32F405RGT6 (MicroMod) | MCU-2 Carrier (redesign pending) | bxCAN (native) + ATA6571 transceiver | Zephyr RTOS | Archived – redesign in progress |
+| EPS | STM32F405RGT7 | EPS Main Board v2r3 | bxCAN (native) + 2× TCAN334G transceivers (CAN_1 + CAN_2) | Zephyr RTOS | In development – sample boards being tested |
 
 > **Note:** MCU-1 and MCU-2 are separate carrier boards, each hosting a single SparkFun MicroMod processor slot. The MCU Carrier Board v1r1 (which hosted two slots on a single PCB) has been archived and is under redesign as separate boards. The EPS Main Board v2r3 (released 2026-05-20) integrates an STM32F405RGT7 controller, USB-C PD, a charger module, a buck regulator module, external watchdog (TPS3813K33), and on-board sensors (TMP1075 on I2C1; INA219 ×3 on I2C2 for charger/3V3/5V; ADS1115 ADC on I2C1 for battery voltage). The firmware target is `eps_stm32f405` and the application overlay is `eps_node.conf`. Sample boards are being characterised; flight qualification is not yet in scope. On the v2r3.1 sample boards the manual ADS1113 to ADS1115 rework (bac-hardware #41) is not reliable on every sample board: on some the part does not respond on the bus, so battery voltage over the ADC should be treated as unavailable there; v2r4 specifies the ADS1115 directly. The previous EPS Main Board v1r1 was a passive power distribution board with no microcontroller and is superseded by v2r3.
 
 ### 2.3 Interconnect Topology
 
-All inter-node communication uses the bacBus system — a custom interconnect standard based on the M.2 Key-M mechanical form factor with a project-specific pinout (v4r2, released 2026-04-21).
+All inter-node communication uses the bacBus system – a custom interconnect standard based on the M.2 Key-M mechanical form factor with a project-specific pinout (v4r2, released 2026-04-21).
 
 **bacBus v4r2 Signal Allocation (flight software relevant):**
 
@@ -199,7 +199,7 @@ All inter-node communication uses the bacBus system — a custom interconnect st
 |--------|------|-------------|
 | CAN_1_L / CAN_1_H | 1, 2 | Primary CAN bus (500 kbps, inter-node communication) |
 | CAN_2_L / CAN_2_H | 5, 6 | Redundant CAN bus (automatic failover) |
-| EPS_OK | 9 | EPS status — high when main rails stable |
+| EPS_OK | 9 | EPS status – high when main rails stable |
 | SYNC_PULSE | 10 | System-wide timing reference (OBC output, 0.1–1 Hz) |
 | SAFE_MODE | 11 | Safe mode control (OBC output) |
 | 3V3_AUX_EN | 12 | Auxiliary power enable (OBC output) |
@@ -218,7 +218,7 @@ All inter-node communication uses the bacBus system — a custom interconnect st
 > **Pin order changed in v4r2.** The low line comes first: pin 1 is CAN_1_L
 > and pin 2 is CAN_1_H, pin 5 is CAN_2_L and pin 6 is CAN_2_H. A harness or
 > breakout built against the v4r1 order has H and L swapped, which presents as
-> a transmitter whose error counter climbs while the analyser sees no traffic.
+> a transmitter whose error counter climbs while the analyzer sees no traffic.
 
 > **Key change in v4:** I2C and SPI have been **removed** from the bacBus interconnect. All inter-node communication uses CAN exclusively. I2C on each node is local only (on-board sensors). The Dev Kit uses bacBus A only; failover occurs between CAN_1 and CAN_2 on the same bacBus. bacBus B is present on the EPS as a pass-through but is not actively used in the Dev Kit.
 
@@ -338,11 +338,11 @@ For the Dev Kit the SBC holds the OBC role. The OBC is a role, not a node: small
 
 > **Note:** The Hybrid protocol decision (CSP transport + SpaceCAN services, per BAC-FSW-TN-001 v0.2.1) uses CSP addressing. CSP address 0 is reserved and cannot be assigned to nodes. Address 1 is the EPS: the EPS Main Board v2r3 (STM32F405RGT7) runs the EPS node firmware at CSP address 1 and is on the bench. The "no CAN hardware yet" caveat applies to the SBC dev board (a stock CM4 IO board with no MCP251863), not to the EPS, so the SBC-to-EPS CAN path only exercises on the real BAC carrier.
 
-### 3.2 SBC — Single Board Computer (CM5) [Dev Kit v1]
+### 3.2 SBC – Single Board Computer (CM5) [Dev Kit v1]
 
 **Role:** Central command authority, mission scheduler, payload operator, ground link manager, time authority.
 
-> **Dev Kit v1 Decision:** The Raspberry Pi CM5 serves as the SBC in the Dev Kit configuration. The CM5 was originally intended as a payload computer; its role as the central SBC is a Dev Kit v1 decision to enable early software development. Flight SBC selection is an open architectural decision — the CM5 may not be suitable as the permanent SBC due to power constraints (CM5 cannot run from the 3V3_AUX LDO rail and requires MAIN power rails to be active). See Assumption A11.
+> **Dev Kit v1 Decision:** The Raspberry Pi CM5 serves as the SBC in the Dev Kit configuration. The CM5 was originally intended as a payload computer; its role as the central SBC is a Dev Kit v1 decision to enable early software development. Flight SBC selection is an open architectural decision – the CM5 may not be suitable as the permanent SBC due to power constraints (CM5 cannot run from the 3V3_AUX LDO rail and requires MAIN power rails to be active). See Assumption A11.
 
 **Responsibilities:**
 
@@ -382,7 +382,7 @@ For the Dev Kit the SBC holds the OBC role. The OBC is a role, not a node: small
 | HkCollector | Reads the carrier power monitors (INA260 main + aux) over I2C and the BNO086 IMU rotation vector (quaternion) over SHTP / SH-2, and publishes them as F Prime telemetry | INA260 implemented; BNO086 rotation-vector read implemented (PR #93). `imuTemp` is reserved (the SH-2 rotation-vector report carries no ambient temperature). IMU reliability is a hardware-validation item: SH-2 uses I2C clock stretching, which the RP1 I2C controller is known to mishandle, so it is validated only on the real carrier (the dev board exposes no `/dev/i2c-1`). |
 | CamCapture | Dual CSI camera control (capture, set-camera) modeled around libcamera | Modeled (component, commands, telemetry, dual Primary/Secondary cameras), but the libcamera initialization and capture sequence are not yet implemented (scaffold). |
 
-### 3.3 MCU-1 — Microcontroller Unit 1
+### 3.3 MCU-1 – Microcontroller Unit 1
 
 **Role:** Primary radio communications and navigation subsystem.
 
@@ -398,7 +398,7 @@ For the Dev Kit the SBC holds the OBC role. The OBC is a role, not a node: small
 | Sensor Acquisition | Read local sensors (IMU, current sensors, temperature) |
 | Time Backup | Maintain DS3231 RTC as secondary time source |
 
-**Hardware Interfaces (MCU Carrier Board — redesign pending):**
+**Hardware Interfaces (MCU Carrier Board – redesign pending):**
 
 | Interface | Controller | Connected To |
 |-----------|-----------|--------------|
@@ -408,7 +408,7 @@ For the Dev Kit the SBC holds the OBC role. The OBC is a role, not a node: small
 | I2C | STM32F405 native | BNO086 IMU, 2x INA260, DS3231 RTC |
 | SPI | STM32F405 native | FRAM (16 kbit) |
 
-### 3.4 MCU-2 — Microcontroller Unit 2
+### 3.4 MCU-2 – Microcontroller Unit 2
 
 **Role:** Secondary communications and telemetry subsystem.
 
@@ -423,7 +423,7 @@ For the Dev Kit the SBC holds the OBC role. The OBC is a role, not a node: small
 
 **Hardware Interfaces:** Identical to MCU-1 except UART is connected to Blues Wireless Notecard instead of a standalone GNSS receiver.
 
-### 3.5 EPS — Electrical Power System
+### 3.5 EPS – Electrical Power System
 
 **Role:** Power authority, battery management, power distribution, autonomous protection, system watchdog.
 
@@ -475,7 +475,7 @@ graph TD
     style BUS3 fill:#5ba55b,stroke:#3a7a3a,color:#fff
 ```
 
-> **Power Sequencing:** When the battery is connected, the LDO regulator produces 3V3_AUX immediately. The EPS MCU boots from 3V3_AUX, initializes its watchdog and CAN bus, and then enables the TPSM5D1806 buck converter to produce 5V_MAIN and 3V3_MAIN. All other nodes (MCU-1, MCU-2, CM5) require MAIN rails to operate. In SAFE mode, the MAIN rail status is TBD — they may be disabled to conserve power [PLANNED].
+> **Power Sequencing:** When the battery is connected, the LDO regulator produces 3V3_AUX immediately. The EPS MCU boots from 3V3_AUX, initializes its watchdog and CAN bus, and then enables the TPSM5D1806 buck converter to produce 5V_MAIN and 3V3_MAIN. All other nodes (MCU-1, MCU-2, CM5) require MAIN rails to operate. In SAFE mode, the MAIN rail status is TBD – they may be disabled to conserve power [PLANNED].
 
 **Hardware Interfaces (planned):**
 
@@ -492,10 +492,10 @@ This matrix defines data flows between nodes. Entries indicate the type of data 
 
 | Source / Destination | SBC | MCU-1 | MCU-2 | EPS |
 |----------------------|-----|-------|-------|-----|
-| **SBC** | — | TC, Time, SYNC | TC, Time, SYNC | TC, Time, SYNC |
-| **MCU-1** | TM, HK, GNSS, RF status | — | (via SBC or direct*) | (via SBC or direct*) |
-| **MCU-2** | TM, HK, Cell status | (via SBC or direct*) | — | (via SBC or direct*) |
-| **EPS** | HK, Power alerts | (via SBC or direct*) | (via SBC or direct*) | — |
+| **SBC** | – | TC, Time, SYNC | TC, Time, SYNC | TC, Time, SYNC |
+| **MCU-1** | TM, HK, GNSS, RF status | – | (via SBC or direct*) | (via SBC or direct*) |
+| **MCU-2** | TM, HK, Cell status | (via SBC or direct*) | – | (via SBC or direct*) |
+| **EPS** | HK, Power alerts | (via SBC or direct*) | (via SBC or direct*) | – |
 
 > *Direct node-to-node communication is available only with CSP (peer-to-peer). With SpaceCAN (controller/responder), all data routes through the SBC. See AD-9 for protocol selection details.
 
@@ -530,7 +530,7 @@ This matrix clarifies which node is responsible for each key function. Where bou
 
 ### 4.1 System-Level Modes
 
-The CubeSat operates in one of the following system-level modes. The SBC is responsible for managing mode transitions. The EPS can autonomously force transitions to SAFE or LOW_POWER when power conditions require it **[PLANNED — requires active EPS controller]**.
+The CubeSat operates in one of the following system-level modes. The SBC is responsible for managing mode transitions. The EPS can autonomously force transitions to SAFE or LOW_POWER when power conditions require it **[PLANNED – requires active EPS controller]**.
 
 | Mode | Description | Active Subsystems | Power Profile |
 |------|-------------|-------------------|---------------|
@@ -578,7 +578,7 @@ stateDiagram-v2
 
 | # | From | To | Trigger | Guard Condition |
 |---|------|----|---------|-----------------|
-| T1 | — | BOOT | Power on or system reset | Always |
+| T1 | – | BOOT | Power on or system reset | Always |
 | T2 | BOOT | SAFE | Boot sequence complete | All nodes report ready |
 | T3 | SAFE | DETUMBLE | Ground command | Deployment switches active |
 | T4 | SAFE | NOMINAL | Ground command | No critical faults active |
@@ -637,7 +637,7 @@ stateDiagram-v2
 
 | Parameter | Value |
 |-----------|-------|
-| Bus Standard | CAN 2.0B (29-bit extended ID) — CSP CFP v2 |
+| Bus Standard | CAN 2.0B (29-bit extended ID) – CSP CFP v2 |
 | CAN Interface (CM5) | MCP251863T-H/SS (SPI CAN FD controller with integrated transceiver) |
 | CAN Interface (MCU-1, MCU-2) | bxCAN (STM32F405 native) + ATA6571 transceiver |
 | CAN Interface (EPS) | bxCAN (STM32F405 native) + 2x TCAN334G transceivers (CAN_1 + CAN_2) |
@@ -858,7 +858,7 @@ Each node maintains a set of housekeeping parameters reported periodically or on
 | System uptime | u32 | seconds | 1 Hz |
 | CAN bus error count | u16 | count | 1 Hz |
 | System mode | u8 | enum | 1 Hz |
-| IMU quaternion (w,x,y,z) | 4 x f32 | — | 10 Hz |
+| IMU quaternion (w,x,y,z) | 4 x f32 | – | 10 Hz |
 | IMU acceleration (x,y,z) | 3 x f32 | m/s2 | 10 Hz |
 | 5V rail voltage (INA260-1) | f32 | V | 1 Hz |
 | 5V rail current (INA260-1) | f32 | A | 1 Hz |
@@ -879,7 +879,7 @@ Each node maintains a set of housekeeping parameters reported periodically or on
 | GNSS altitude | f32 | m | 1 Hz |
 | LoRa TX count | u32 | count | 0.1 Hz |
 | LoRa last RSSI | i8 | dBm | 0.1 Hz |
-| IMU quaternion (w,x,y,z) | 4 x f32 | — | 10 Hz |
+| IMU quaternion (w,x,y,z) | 4 x f32 | – | 10 Hz |
 | Bus voltage (INA260) | f32 | V | 1 Hz |
 | Bus current (INA260) | f32 | A | 1 Hz |
 | RTC time | u32 | UNIX epoch | 1 Hz |
@@ -899,7 +899,7 @@ Each node maintains a set of housekeeping parameters reported periodically or on
 | Notecard GNSS altitude | f32 | m | 1 Hz |
 | Notecard cellular signal | i8 | dBm | 0.1 Hz |
 | Notecard TX count | u32 | count | 0.1 Hz |
-| IMU quaternion (w,x,y,z) | 4 x f32 | — | 10 Hz |
+| IMU quaternion (w,x,y,z) | 4 x f32 | – | 10 Hz |
 | Bus voltage (INA260) | f32 | V | 1 Hz |
 | Bus current (INA260) | f32 | A | 1 Hz |
 | RTC time | u32 | UNIX epoch | 1 Hz |
@@ -954,7 +954,7 @@ Fixed binary encoding is used on the CAN bus because CAN frames have small paylo
 > telemetry as CCSDS Space Packets inside TM frames and is decoded by fprime-gds without configuration.
 > Re-encoding to CBOR would mean maintaining a second ground decoder. See BAC-SBC-TN-002 section 7.
 
-Telemetry frames destined for RF downlink (LoRa or Notecard) are encoded using **CBOR (RFC 8949)** — Concise Binary Object Representation.
+Telemetry frames destined for RF downlink (LoRa or Notecard) are encoded using **CBOR (RFC 8949)** – Concise Binary Object Representation.
 
 **Rationale:**
 - CBOR is a self-describing binary format, allowing ground segment tools to decode frames without compile-time schema knowledge
@@ -972,11 +972,11 @@ Telemetry frames destined for RF downlink (LoRa or Notecard) are encoded using *
 
 #### 6.3.3 Future UHF Radio and SatNOGS COMMS Compatibility
 
-The current architecture uses LoRa (SX1276, 868 MHz) on MCU-1 and LTE (Notecard) on MCU-2 for RF links. A future upgrade to a dedicated UHF transceiver — such as the SatNOGS COMMS board — is anticipated.
+The current architecture uses LoRa (SX1276, 868 MHz) on MCU-1 and LTE (Notecard) on MCU-2 for RF links. A future upgrade to a dedicated UHF transceiver – such as the SatNOGS COMMS board – is anticipated.
 
 **Architectural provisions for UHF upgrade:**
 
-- **Encoding is radio-agnostic:** The CBOR encoding pipeline (Section 6.3.2) operates entirely on the SBC. The SBC produces encoded telemetry frames and passes them to a radio node via CAN. Replacing the LoRa transceiver on MCU-1 with a UHF radio requires no changes to the encoding layer — only the MCU-1 radio driver changes.
+- **Encoding is radio-agnostic:** The CBOR encoding pipeline (Section 6.3.2) operates entirely on the SBC. The SBC produces encoded telemetry frames and passes them to a radio node via CAN. Replacing the LoRa transceiver on MCU-1 with a UHF radio requires no changes to the encoding layer – only the MCU-1 radio driver changes.
 - **CDDL schema supports SatNOGS decoding:** The same CDDL schema used to generate the zcbor encoder can generate a Kaitai Struct decoder for the SatNOGS DB, enabling any SatNOGS ground station to decode BAC telemetry regardless of the RF link used.
 - **SatNOGS COMMS integration path:** The SatNOGS COMMS board runs Zephyr RTOS with CAN-FD and could connect directly to the bacBus as a fifth CAN node, or replace MCU-1's radio subsystem. In either case, the CAN-side interface (fixed binary HK + CBOR telemetry frames) remains unchanged.
 - **No architectural changes required:** The separation between CAN-side encoding (fixed binary) and RF-side encoding (CBOR) ensures that adding or replacing a radio subsystem is a hardware and driver change, not an architectural change.
@@ -989,7 +989,7 @@ The current architecture uses LoRa (SX1276, 868 MHz) on MCU-1 and LTE (Notecard)
 
 ### 7.1 Power-On Sequence
 
-The EPS controls power distribution to all nodes **[PLANNED — requires active EPS controller]**. The boot sequence is ordered to ensure safe and deterministic system startup. Until the active EPS is available, development testing uses external power with all nodes starting simultaneously.
+The EPS controls power distribution to all nodes **[PLANNED – requires active EPS controller]**. The boot sequence is ordered to ensure safe and deterministic system startup. Until the active EPS is available, development testing uses external power with all nodes starting simultaneously.
 
 ```mermaid
 sequenceDiagram
@@ -1045,9 +1045,9 @@ sequenceDiagram
 
 After successful initialization, the system enters SAFE mode by default. In SAFE mode:
 
-- EPS keeps 3V3_AUX active (always on); MAIN rails (5V_MAIN, 3V3_MAIN) status is TBD — may be disabled to conserve power [PLANNED]
-- SBC runs minimal processes (no payload, no scheduled tasks) — requires MAIN rails active
-- MCU-1 transmits beacon-only telemetry (minimal LoRa packets at low duty cycle) — requires MAIN rails active
+- EPS keeps 3V3_AUX active (always on); MAIN rails (5V_MAIN, 3V3_MAIN) status is TBD – may be disabled to conserve power [PLANNED]
+- SBC runs minimal processes (no payload, no scheduled tasks) – requires MAIN rails active
+- MCU-1 transmits beacon-only telemetry (minimal LoRa packets at low duty cycle) – requires MAIN rails active
 - MCU-2 enters idle (Notecard in low-power sleep mode)
 - All non-essential peripherals powered down
 - System awaits ground command to transition to NOMINAL or DETUMBLE
@@ -1351,7 +1351,7 @@ The following criteria define the minimum acceptance threshold for the first fli
 
 This section defines the development milestones for the flight software. Each milestone has clear entry/exit criteria and is designed to be achievable with the currently available hardware.
 
-### 11.1 Milestone 1 — First CAN Message (M1)
+### 11.1 Milestone 1 – First CAN Message (M1)
 
 **Objective:** Demonstrate CAN bus communication between two nodes.
 
@@ -1365,7 +1365,7 @@ This section defines the development milestones for the flight software. Each mi
 **Exit Criteria:** IT-01 and IT-02 pass on physical hardware or vCAN simulation
 **Hardware Required:** Two STM32F405 MicroMod boards + CAN wiring (or vCAN on host)
 
-### 11.2 Milestone 2 — Four-Node vCAN System (M2)
+### 11.2 Milestone 2 – Four-Node vCAN System (M2)
 
 **Objective:** Demonstrate heartbeat, time sync, and housekeeping across all four nodes on a virtual CAN bus.
 
@@ -1380,7 +1380,7 @@ This section defines the development milestones for the flight software. Each mi
 **Exit Criteria:** IT-03, IT-04, IT-05, IT-06, IT-08 pass on vCAN (S1 tier)
 **Hardware Required:** None (host PC with vCAN)
 
-### 11.3 Milestone 3 — End-to-End TC/TM with Ground Simulation (M3)
+### 11.3 Milestone 3 – End-to-End TC/TM with Ground Simulation (M3)
 
 **Objective:** Demonstrate full telecommand and telemetry chain from a ground simulator through the SBC to target nodes and back.
 
@@ -1398,7 +1398,7 @@ This section defines the development milestones for the flight software. Each mi
 
 ---
 
-## Appendix A — Housekeeping Parameter Catalog
+## Appendix A – Housekeeping Parameter Catalog
 
 Parameter IDs are allocated per node in blocks of 256.
 
@@ -1440,7 +1440,7 @@ The telecommands name rails by `enum bac_pwr_rail`, the housekeeping byte by reg
 
 ---
 
-## Appendix B — Telecommand Catalog
+## Appendix B – Telecommand Catalog
 
 Telecommand IDs are allocated per node in blocks of 256.
 
@@ -1468,50 +1468,50 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 
 ---
 
-## Appendix C — Reference Documents
+## Appendix C – Reference Documents
 
 1. CalPoly, "CubeSat Design Specification Rev. 14.1"
-2. ECSS, "ECSS-E-ST-70-41C — Space engineering: Telemetry and telecommand packet utilization"
-3. LibreCube, "SpaceCAN Standard" — https://librecube.gitlab.io/standards/spacecan/
-4. libcsp, "CubeSat Space Protocol v2.1" — https://github.com/libcsp/libcsp
-5. BAC Project, "bac-hardware" — https://codeberg.org/buildacubesat-project/bac-hardware
-6. BAC Project, "bac-structure" — https://codeberg.org/buildacubesat-project/bac-structure
-7. BAC Project, "bac-docs" — https://codeberg.org/buildacubesat-project/bac-docs
-8. BAC Project, "bacBus Pinout v4r2" — bac-hardware/bacbus/
-9. Zephyr Project — https://zephyrproject.org/
-10. cubesat-resources.space, "Flight Software" — https://cubesat-resources.space/development/flight-software/
-11. IETF, "RFC 8949 — Concise Binary Object Representation (CBOR)" — https://www.rfc-editor.org/rfc/rfc8949
-12. NordicSemiconductor, "zcbor — CDDL-based CBOR library for Zephyr" — https://github.com/NordicSemiconductor/zcbor
+2. ECSS, "ECSS-E-ST-70-41C – Space engineering: Telemetry and telecommand packet utilization"
+3. LibreCube, "SpaceCAN Standard" – https://librecube.gitlab.io/standards/spacecan/
+4. libcsp, "CubeSat Space Protocol v2.1" – https://github.com/libcsp/libcsp
+5. BAC Project, "bac-hardware" – https://codeberg.org/buildacubesat-project/bac-hardware
+6. BAC Project, "bac-structure" – https://codeberg.org/buildacubesat-project/bac-structure
+7. BAC Project, "bac-docs" – https://codeberg.org/buildacubesat-project/bac-docs
+8. BAC Project, "bacBus Pinout v4r2" – bac-hardware/bacbus/
+9. Zephyr Project – https://zephyrproject.org/
+10. cubesat-resources.space, "Flight Software" – https://cubesat-resources.space/development/flight-software/
+11. IETF, "RFC 8949 – Concise Binary Object Representation (CBOR)" – https://www.rfc-editor.org/rfc/rfc8949
+12. NordicSemiconductor, "zcbor – CDDL-based CBOR library for Zephyr" – https://github.com/NordicSemiconductor/zcbor
 
 ---
 
-## Appendix D — Revision History
+## Appendix D – Revision History
 
 | Version | Date | Author | Description |
 |---------|------|--------|-------------|
-| 0.1.0 | 2026-02-24 | G. Ito | Initial draft — node roles, modes, communication, FDIR |
-| 0.2.0 | 2026-02-26 | G. Ito | Issue #6 response — assumptions, [PLANNED] tags, CBOR encoding, time fallback chain, responsibility matrix, roadmap, risks, acceptance criteria |
-| 0.3.0 | 2026-02-27 | G. Ito | PR #7 review corrections — CM5 as Dev Kit v1 SBC (B1), 3V3_AUX power rail (B2), CAN hardware split bxCAN/MCP251863 (B3), bacBus v4r1 CAN_1/CAN_2 (B4), separate MCU carrier boards (B5) |
+| 0.1.0 | 2026-02-24 | G. Ito | Initial draft – node roles, modes, communication, FDIR |
+| 0.2.0 | 2026-02-26 | G. Ito | Issue #6 response – assumptions, [PLANNED] tags, CBOR encoding, time fallback chain, responsibility matrix, roadmap, risks, acceptance criteria |
+| 0.3.0 | 2026-02-27 | G. Ito | PR #7 review corrections – CM5 as Dev Kit v1 SBC (B1), 3V3_AUX power rail (B2), CAN hardware split bxCAN/MCP251863 (B3), bacBus v4r1 CAN_1/CAN_2 (B4), separate MCU carrier boards (B5) |
 | 0.4.0 | 2026-06-24 | G. Ito | Design-to-implemented update. Active EPS controller now real (rail control, charger, NOMINAL/SAFE FSM, autonomous FDIR, dual-CAN failover, RTC and time, power alerts, telecommands, parameter read; boots on EPS v2r3). SBC F Prime framework documented (CspBridge with per-node NodeHk telemetry, C&DH/CCSDS backbone, HkCollector, CamCapture scaffold). Added the CSP application port allocation (including port 14 FUNC), the 64-byte HK packet layout, and the EPS telecommand set. New open questions in Appendix E. |
 | 0.4.1 | 2026-08-28 | G. Ito | Corrections against the current hardware: bacBus updated to v4r2 (AD-8, § signal allocation, references) with the CAN H and L pin order corrected, the EPS ADC named as the ADS1115, and the v2r3.1 sample-board caveat recorded (the manual ADS1115 rework does not bind consistently). |
 
 ---
 
-## Appendix E — Risks and Open Questions
+## Appendix E – Risks and Open Questions
 
 | # | Risk / Open Question | Impact | Mitigation / Next Step |
 |---|---------------------|--------|----------------------|
-| R1 | MCP251863 Zephyr driver (`can_mcp251xfd`) has a silent init failure bug ([Zephyr #73586](https://github.com/zephyrproject-rtos/zephyr/issues/73586)) — affects CM5 only; MCU/EPS use bxCAN native | CAN bus may not initialize on CM5 | Monitor Zephyr issue; test with latest main; prepare workaround patch if needed |
+| R1 | MCP251863 Zephyr driver (`can_mcp251xfd`) has a silent init failure bug ([Zephyr #73586](https://github.com/zephyrproject-rtos/zephyr/issues/73586)) – affects CM5 only; MCU/EPS use bxCAN native | CAN bus may not initialize on CM5 | Monitor Zephyr issue; test with latest main; prepare workaround patch if needed |
 | R2 | **Largely RESOLVED.** Active EPS controller (EPS Main Board v2r3 + Zephyr firmware) now implements rail control, autonomous SAFE mode, FDIR, and the local watchdog kick. Remaining gap: EPS power-cycling of other nodes is not wired. | Autonomous protection now exists; inter-node power switching still [PLANNED] | Bench-validate the EPS firmware (#96); design inter-node power switching for flight |
-| R3 | MCU Carrier Boards (separate MCU-1 and MCU-2 boards) — redesign pending | Cannot test MCU CAN topology on flight hardware | Use dev kit boards (MicroMod ATP + CAN breakout) for initial testing |
+| R3 | MCU Carrier Boards (separate MCU-1 and MCU-2 boards) – redesign pending | Cannot test MCU CAN topology on flight hardware | Use dev kit boards (MicroMod ATP + CAN breakout) for initial testing |
 | R4 | CAN bus never tested on CM5 Carrier Board | SBC CAN integration may have unknown issues | Prioritize CAN loopback test (IT-01) on CM5 board |
 | R5 | SpaceCAN FreeRTOS reference implementation is archived, no Zephyr port exists | 3-6 month porting effort if SpaceCAN is selected | Evaluate CSP (existing Zephyr module) vs SpaceCAN porting cost before protocol decision |
 | R6 | No link budget analysis for LoRa 868 MHz in LEO | RF link may not close at desired data rate | Perform link margin calculation before finalizing LoRa parameters |
 | R7 | SBC (CM5) has no battery-backed RTC | Time is lost on every SBC power cycle | Rely on GNSS time via CAN from MCU-1; DS3231 RTC on MCU boards as fallback |
 | R8 | Power budget not yet analyzed | All four nodes may not run simultaneously | Perform power budget analysis after EPS design; define power modes per subsystem |
 | R9 | BNO086 IMU not functional on CM5 Carrier v1r1 (suspected clock issue) | No attitude data from SBC | Debug hardware issue; MCU-1/MCU-2 IMU can serve as backup |
-| R10 | **RESOLVED.** Hybrid approach selected (CSP transport + SpaceCAN services) per BAC-FSW-TN-001 v0.2.1. | — | — |
+| R10 | **RESOLVED.** Hybrid approach selected (CSP transport + SpaceCAN services) per BAC-FSW-TN-001 v0.2.1. | – | – |
 | R11 | Dual-CAN failover is one-way and one-shot: no fail-back to the primary, and the redundant bus is not monitored after switching | A second fault on the redundant bus is undetected; no return to primary when it recovers | Add redundant-bus monitoring and a fail-back policy (pending T6 on-bus validation) |
 | R12 | `bac_pwr_alert`, `bac_fdir_alert`, and `bac_time_msg` have no compile-time size assertion, unlike the HK, command, and parameter structs | A field change could silently shift the wire layout for these messages | Add `static_assert` size guards to all wire structs |
-| R13 | **RESOLVED.** The rail enable bits are derived from `enum bac_pwr_rail` by `roci_pwr_rail_en_bit()` (`shared/include/bac/pwr_rails.h`), and Appendix A tables the full mapping. | — | — |
+| R13 | **RESOLVED.** The rail enable bits are derived from `enum bac_pwr_rail` by `roci_pwr_rail_en_bit()` (`shared/include/bac/pwr_rails.h`), and Appendix A tables the full mapping. | – | – |
 | R14 | The EPS CSP node (1) has no CAN hardware on the v1r1 SBC dev board, and the SH-2 IMU path depends on the real carrier | CAN and IMU paths only validate on the real BAC carrier, not the stock dev board | Validate CAN and IMU on the assembled carrier; track EPS bench bring-up in #96 |
