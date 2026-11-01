@@ -255,7 +255,7 @@ void CspBridgeTester ::test_heartbeat_loss_recovery() {
     this->injectHeartbeat(BAC_NODE_EPS, 1);
     this->invoke_to_schedIn(0, 0);
     ASSERT_EVENTS_NODE_LOST_SIZE(0);
-    ASSERT_TLM_aliveNodes(0, static_cast<U8>(1U << BAC_NODE_EPS));
+    ASSERT_TLM_aliveNodes(0, CspBridge::aliveBit(BAC_NODE_EPS));
     this->clearHistory();
 
     // Phase 2: silence past the timeout latches NODE_LOST exactly once
@@ -275,7 +275,21 @@ void CspBridgeTester ::test_heartbeat_loss_recovery() {
     ASSERT_EVENTS_NODE_RECOVERED_SIZE(1);
     ASSERT_EVENTS_NODE_RECOVERED(0, McuNode(McuNode::EPS));
     this->invoke_to_schedIn(0, 0);
-    ASSERT_TLM_aliveNodes(0, static_cast<U8>(1U << BAC_NODE_EPS));
+    ASSERT_TLM_aliveNodes(0, CspBridge::aliveBit(BAC_NODE_EPS));
+}
+
+void CspBridgeTester ::test_alive_bit() {
+    EXPECT_EQ(CspBridge::aliveBit(1), 0x2ULL);
+    EXPECT_EQ(CspBridge::aliveBit(8), 0x100ULL);
+    EXPECT_EQ(CspBridge::aliveBit(32), 0x100000000ULL);
+    EXPECT_EQ(CspBridge::aliveBit(63), 0x8000000000000000ULL);
+}
+
+void CspBridgeTester ::test_heartbeat_untracked_address() {
+    this->injectHeartbeat(63, 1);
+    this->injectHeartbeat(64, 1);
+    this->invoke_to_schedIn(0, 0);
+    ASSERT_TLM_aliveNodes(0, 0);
 }
 
 void CspBridgeTester ::test_send_mcu_cmd_ok() {

@@ -69,7 +69,7 @@ compile-time asserts in `CspBridge.cpp`.
 | Name | Description |
 |---|---|
 | `rxCount` / `txCount` / `errCount` / `lastRxNode` | Bridge counters |
-| `aliveNodes` | Bitmask of nodes with a live heartbeat |
+| `aliveNodes` | 64-bit mask of nodes with a live heartbeat, bit n = CSP address n |
 | `mcu1Hk` / `mcu2Hk` / `epsHk` | Decoded 64-byte MCU housekeeping, one channel per node |
 
 ## Unit Tests
@@ -82,6 +82,8 @@ Run with `fprime-util check` (native).
 | `Decode.HkPerNodeChannels` | 64-byte HK decode and per-node channel routing |
 | `Decode.ShortPackets` | Undersized packets rejected on every port, `errCount` bumped |
 | `Fdir.HeartbeatLossRecovery` | NODE_LOST latch after silence, NODE_RECOVERED edge, `aliveNodes` |
+| `Fdir.AliveBit` | `aliveNodes` bit positions up to address 63 |
+| `Fdir.HeartbeatUntrackedAddress` | A heartbeat from an untracked address, inside or past the 64 slots, stays out of `aliveNodes` |
 | `Uplink.SendMcuCmdOk` | Byte-exact `bac_cmd_msg` on the bus, ack event, OK response |
 | `Uplink.SendMcuCmdRefused` | Negative echoed status fails the F Prime command |
 | `Uplink.SendMcuCmdNoReply` | Timeout and wrong-echo replies both report `MCU_CMD_NO_REPLY` |

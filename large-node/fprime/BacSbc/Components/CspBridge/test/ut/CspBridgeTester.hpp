@@ -49,6 +49,12 @@ class CspBridgeTester : public CspBridgeGTestBase {
     //! Heartbeat-loss latch and recovery edge
     void test_heartbeat_loss_recovery();
 
+    //! aliveNodes bit positions across the 64-bit mask
+    void test_alive_bit();
+
+    //! A heartbeat from an untracked address, inside or past the slots, stays out of aliveNodes
+    void test_heartbeat_untracked_address();
+
     //! SEND_MCU_CMD happy path: TX bytes + ack + OK response
     void test_send_mcu_cmd_ok();
 

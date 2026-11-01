@@ -161,7 +161,7 @@ module BacSbc {
 
         @ Bitmask of MCU nodes currently alive (bit n = CSP node n has a
         @ heartbeat within the timeout window).
-        telemetry aliveNodes: U8 \
+        telemetry aliveNodes: U64 \
             format "0x{x}"
 
         # --- MCU housekeeping, decoded from the 64-byte bac_mcu_hk_pkt on

@@ -21,8 +21,8 @@ namespace BacSbc {
 
 class CspBridge final : public CspBridgeComponentBase {
   public:
-    //! Maximum number of CSP nodes tracked for heartbeat monitoring.
-    static constexpr U32 MAX_NODES = 32;
+    //! CSP addresses covered by the per-node arrays and the aliveNodes mask.
+    static constexpr U32 MAX_NODES = 64;
 
     //! Heartbeat timeout — if no heartbeat for this many seconds, node is lost.
     static constexpr U32 HEARTBEAT_TIMEOUT_S = 5;
@@ -64,6 +64,9 @@ class CspBridge final : public CspBridgeComponentBase {
     //! MCU echoes id 0 for a malformed request).
     //! @return true if the reply is valid; status and value are set on success
     static bool parseParamResp(const U8* data, I32 size, U16 expectParamId, I8& status, I32& value);
+
+    //! aliveNodes bit of a CSP address below MAX_NODES.
+    static constexpr U64 aliveBit(U8 node) { return 1ULL << node; }
 
   private:
     // ----------------------------------------------------------------------

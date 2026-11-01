@@ -51,11 +51,7 @@
  *   16383   Broadcast     0x3FFF, defined by CFP2
  *
  * MCU-1 and MCU-2 sit at 2 and 3 provisionally, until they move into the
- * small node band (see #159 and #160).
- *
- * The SBC publishes liveness as an 8-bit mask with bit n meaning node n, so a
- * tracked node above 7 has no bit there until the mask is widened, see #159.
- * CspBridge.cpp turns that into a build failure.
+ * small node band.
  */
 
 #ifndef BAC_NODE_IDS_H

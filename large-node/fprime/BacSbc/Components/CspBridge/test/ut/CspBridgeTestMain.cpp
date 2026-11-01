@@ -29,6 +29,16 @@ TEST(Fdir, HeartbeatLossRecovery) {
     tester.test_heartbeat_loss_recovery();
 }
 
+TEST(Fdir, AliveBit) {
+    BacSbc::CspBridgeTester tester;
+    tester.test_alive_bit();
+}
+
+TEST(Fdir, HeartbeatUntrackedAddress) {
+    BacSbc::CspBridgeTester tester;
+    tester.test_heartbeat_untracked_address();
+}
+
 TEST(Uplink, SendMcuCmdOk) {
     BacSbc::CspBridgeTester tester;
     tester.test_send_mcu_cmd_ok();

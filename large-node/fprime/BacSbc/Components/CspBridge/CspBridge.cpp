@@ -90,8 +90,10 @@ static_assert(BAC_PORT_FILE <= BAC_PORT_MAX, "file port out of bind range");
 
 //! CSP node addresses monitored for heartbeat loss.
 static constexpr U8 TRACKED_NODES[] = {BAC_NODE_MCU1, BAC_NODE_MCU2, BAC_NODE_EPS};
-static_assert((BAC_NODE_MCU1 < 8) && (BAC_NODE_MCU2 < 8) && (BAC_NODE_EPS < 8),
-              "aliveNodes is 8 bits with bit n = node n");
+static_assert((BAC_NODE_MCU1 < CspBridge::MAX_NODES) && (BAC_NODE_MCU2 < CspBridge::MAX_NODES) &&
+                  (BAC_NODE_EPS < CspBridge::MAX_NODES),
+              "a tracked node needs a per-node slot and an aliveNodes bit");
+static_assert(CspBridge::MAX_NODES <= 64, "aliveNodes is 64 bits with bit n = node n");
 
 //! Wrap a raw CSP node address in the FPP enum for event reporting. Only used
 //! for MCU-node addresses (TRACKED_NODES / command targets), which the enum
@@ -150,7 +152,7 @@ void CspBridge ::schedIn_handler(FwIndexType portNum, U32 context) {
 
     // Heartbeat-loss scan: latch NODE_LOST once per outage for every tracked
     // node that has been seen but stayed silent past the timeout window.
-    U8 alive = 0;
+    U64 alive = 0;
     for (const U8 node : TRACKED_NODES) {
         const U32 lastTick = m_lastHeartbeatTick[node].load();
         if (lastTick == 0) {
@@ -162,7 +164,7 @@ void CspBridge ::schedIn_handler(FwIndexType portNum, U32 context) {
                 this->log_WARNING_HI_NODE_LOST(toMcuNode(node));
             }
         } else if (!m_nodeLost[node].load()) {
-            alive = static_cast<U8>(alive | (1U << node));
+            alive |= aliveBit(node);
         }
     }
 
@@ -172,7 +174,7 @@ void CspBridge ::schedIn_handler(FwIndexType portNum, U32 context) {
     // The attempt tick advances even on failure so a dead link retries at the
     // sync interval instead of every second.
     for (const U8 node : TRACKED_NODES) {
-        if ((alive & (1U << node)) == 0U) {
+        if ((alive & aliveBit(node)) == 0U) {
             continue;
         }
         const bool resyncDue = m_timeSyncDue[node].exchange(false);
