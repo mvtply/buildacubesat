@@ -47,8 +47,8 @@ jobs:
           fi
 
           echo "Cache miss — creating new west workspace at ${WEST_CACHE}"
-          mkdir -p "${WEST_CACHE}"
-          cp -r small-node "${WEST_CACHE}/small-node"
+          mkdir -p "${WEST_CACHE}/small-node"
+          cp small-node/west.yml "${WEST_CACHE}/small-node/"
 
           cd "${WEST_CACHE}"
           uv run west init -l small-node/
@@ -159,16 +159,24 @@ jobs:
           MANIFEST_HASH=$(sha256sum small-node/west.yml | cut -d' ' -f1)
           WEST_CACHE="${WEST_CACHE_BASE}/${MANIFEST_HASH}"
 
-          # Board discovery flows through the cached `small-node`
-          # Zephyr module (`board_root: .` in `small-node/zephyr/
-          # module.yml`). Adding a new board file requires a cache
-          # invalidation; the manifest-hash bust on `small-node/
-          # west.yml` is how we do that today.
           ZEPHYR_BASE="${WEST_CACHE}/zephyr" \
           uv run west -z "${WEST_CACHE}/zephyr" build -b ${{ matrix.board }} \
             small-node/app --pristine \
             -- -DOVERLAY_CONFIG="${{ matrix.overlay }}" \
+            -DEXTRA_ZEPHYR_MODULES="${PWD}/small-node" \
             -DEXTRA_CFLAGS="-Wno-conversion -Wno-sign-conversion"
+
+      - name: Fail unless the board comes from the checkout
+        run: |
+          BOARD_DIR="$(sed -n 's/^BOARD_DIR:[A-Z]*=//p' build/CMakeCache.txt)"
+          echo "BOARD_DIR=${BOARD_DIR}"
+          case "$(cd "${BOARD_DIR}" && pwd -P)" in
+            "$(pwd -P)"/*) ;;
+            *)
+              echo "BOARD_DIR is outside the checkout $(pwd -P)"
+              exit 1
+              ;;
+          esac
 
   static_analysis:
     runs-on: self-hosted
