@@ -132,7 +132,7 @@ config BAC_POWER_RAILS
 	default y if BAC_NODE_EPS
 	help
 	  Drive the regulator-module enable lines (vreg1_en / vreg2_en) and
-	  the 3V3_AUX enable from firmware, and run a power-up sequence that
+	  the 3V3_BKP enable from firmware, and run a power-up sequence that
 	  brings the rails up and confirms PGOOD before the rail-health
 	  monitor starts. Without this the EN pins sit at the board default
 	  and the rails are not under firmware control. The PGOOD monitor

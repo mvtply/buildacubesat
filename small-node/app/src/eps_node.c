@@ -121,7 +121,7 @@ enum bac_node_state bac_eps_get_mode(void)
 /*
  * Apply the power policy for a mode. NOTE: this is a fixed policy, not a
  * targeted fault mitigation. SAFE always sheds the 5V rail (treated as
- * non-essential) and keeps 3V3 + AUX (the bus and MCU rails); NOMINAL restores
+ * non-essential) and keeps 3V3 + BKP (the bus and MCU rails); NOMINAL restores
  * 5V. So if SAFE is entered because the 3V3 rail failed, the response still
  * sheds the healthy 5V rail and does nothing to the failed 3V3 rail beyond
  * reporting it. The rail-health monitor skips recovery for a rail that is

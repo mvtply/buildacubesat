@@ -177,7 +177,7 @@ void CspBridgeTester ::test_hk_decode() {
     hk.can_rx_count = 43;
     hk.can_err_count = 2;
     hk.node_state = BAC_STATE_NOMINAL;
-    hk.pwr_rail_state = BAC_PWR_ST_VREG1_EN | BAC_PWR_ST_VREG1_PGOOD | BAC_PWR_ST_AUX_EN;
+    hk.pwr_rail_state = BAC_PWR_ST_VREG1_EN | BAC_PWR_ST_VREG1_PGOOD | BAC_PWR_ST_BKP_EN;
     hk.seq = 4321;
     hk.error_count = 7;
 
@@ -203,13 +203,13 @@ void CspBridgeTester ::test_power_alert_units() {
     struct bac_pwr_alert ot;
     std::memset(&ot, 0, sizeof(ot));
     ot.alert_type = BAC_PWR_OVER_TEMP;
-    ot.rail_id = BAC_RAIL_3V3_AUX;
+    ot.rail_id = BAC_RAIL_3V3_BKP;
     ot.measured = 710;
     ot.threshold = 700;
     this->injectPacket(BAC_NODE_EPS, BAC_PORT_PWR_ALERT, reinterpret_cast<const U8*>(&ot),
                        static_cast<U32>(sizeof(ot)));
     ASSERT_EVENTS_MCU_POWER_ALERT_SIZE(1);
-    ASSERT_EVENTS_MCU_POWER_ALERT(0, McuNode(McuNode::EPS), PwrRail(PwrRail::RAIL_3V3_AUX),
+    ASSERT_EVENTS_MCU_POWER_ALERT(0, McuNode(McuNode::EPS), PwrRail(PwrRail::RAIL_3V3_BKP),
                                   PwrAlertType(PwrAlertType::OVER_TEMP), 710, 700, "dC");
     this->clearHistory();
 

@@ -31,11 +31,11 @@ LOG_MODULE_REGISTER(power, CONFIG_LOG_DEFAULT_LEVEL);
  * driving the EN output active turns the rail on.
  *   vreg1_en (PC0)  -> VREG_1 = 5V_MAIN   (PGOOD on PC2)
  *   vreg2_en (PC3)  -> VREG_2 = 3V3_MAIN  (PGOOD on PC1)
- *   aux_3v3_en (PB0)-> 3V3_AUX            (no PGOOD line)
+ *   bkp_3v3_en (PB0)-> 3V3_BKP            (no PGOOD line)
  */
 static const struct gpio_dt_spec vreg1_en = GPIO_DT_SPEC_GET(DT_NODELABEL(vreg1_en), gpios);
 static const struct gpio_dt_spec vreg2_en = GPIO_DT_SPEC_GET(DT_NODELABEL(vreg2_en), gpios);
-static const struct gpio_dt_spec aux_en = GPIO_DT_SPEC_GET(DT_NODELABEL(aux_3v3_en), gpios);
+static const struct gpio_dt_spec bkp_en = GPIO_DT_SPEC_GET(DT_NODELABEL(bkp_3v3_en), gpios);
 static const struct gpio_dt_spec vreg1_pg = GPIO_DT_SPEC_GET(DT_NODELABEL(vreg1_pgood), gpios);
 static const struct gpio_dt_spec vreg2_pg = GPIO_DT_SPEC_GET(DT_NODELABEL(vreg2_pgood), gpios);
 
@@ -98,23 +98,23 @@ int bac_power_rails_up(void)
 	int ret = 0;
 
 	if (!gpio_is_ready_dt(&vreg1_en) || !gpio_is_ready_dt(&vreg2_en) ||
-	    !gpio_is_ready_dt(&aux_en) || !gpio_is_ready_dt(&vreg1_pg) ||
+	    !gpio_is_ready_dt(&bkp_en) || !gpio_is_ready_dt(&vreg1_pg) ||
 	    !gpio_is_ready_dt(&vreg2_pg)) {
 		LOG_ERR("power rail GPIOs not ready");
 		return -ENODEV;
 	}
 
 	/* Start from a known state. The two switchable regulator rails start
-	 * deasserted; 3V3_AUX is configured ACTIVE and is never driven inactive,
+	 * deasserted; 3V3_BKP is configured ACTIVE and is never driven inactive,
 	 * because it may feed the MCU's own supply (the LDO bootstrap rail) and
 	 * deasserting it even momentarily could brown out the running firmware. */
 	(void)gpio_pin_configure_dt(&vreg1_en, GPIO_OUTPUT_INACTIVE);
 	(void)gpio_pin_configure_dt(&vreg2_en, GPIO_OUTPUT_INACTIVE);
-	(void)gpio_pin_configure_dt(&aux_en, GPIO_OUTPUT_ACTIVE);
+	(void)gpio_pin_configure_dt(&bkp_en, GPIO_OUTPUT_ACTIVE);
 	(void)gpio_pin_configure_dt(&vreg1_pg, GPIO_INPUT);
 	(void)gpio_pin_configure_dt(&vreg2_pg, GPIO_INPUT);
 	atomic_clear(&en_bits);
-	atomic_or(&en_bits, BAC_PWR_ST_AUX_EN);
+	atomic_or(&en_bits, BAC_PWR_ST_BKP_EN);
 
 	/* Then the two regulator rails, each confirmed by PGOOD before moving on. */
 
@@ -162,8 +162,8 @@ int bac_power_set_rail(enum bac_pwr_rail rail, bool on)
 	case BAC_RAIL_3V3_MAIN:
 		en = &vreg2_en;
 		break;
-	case BAC_RAIL_3V3_AUX:
-		en = &aux_en;
+	case BAC_RAIL_3V3_BKP:
+		en = &bkp_en;
 		break;
 	default:
 		/* VBAT is gated by the load switch, not a regulator EN line. */

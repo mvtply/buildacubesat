@@ -95,7 +95,7 @@ class HkCollector final : public HkCollectorComponentBase {
     I16 m_mainCurrent_mA;
     U32 m_mainPower_mW;
 
-    // INA260 — aux rail (3V3_AUX)
+    // INA260 — aux rail (3V3_BKP)
     U16 m_auxVoltage_mV;
     I16 m_auxCurrent_mA;
     U32 m_auxPower_mW;

@@ -71,7 +71,7 @@ enum bac_pwr_alert_type {
 /** Power rail identifiers (bacBus v4r2). */
 enum bac_pwr_rail {
 	BAC_RAIL_3V3_MAIN = 0,  /**< Regulated 3.3 V (pins 24–29)       */
-	BAC_RAIL_3V3_AUX  = 1,  /**< Always-on auxiliary 3.3 V (pin 35)  */
+	BAC_RAIL_3V3_BKP  = 1,  /**< Always-on backup 3.3 V (pin 35)     */
 	BAC_RAIL_VBAT     = 2,  /**< Raw battery voltage (pins 38–41)    */
 	BAC_RAIL_5V_MAIN  = 3,  /**< Regulated 5 V (pins 64–67)          */
 };
@@ -163,7 +163,7 @@ static_assert(sizeof(struct bac_mcu_hk_pkt) == 64, "bac_mcu_hk_pkt must be exact
 #define BAC_PWR_ST_VREG1_PGOOD (1U << 1) /* VREG_1 PGOOD asserted          */
 #define BAC_PWR_ST_VREG2_EN    (1U << 2) /* VREG_2 (3V3) enable commanded  */
 #define BAC_PWR_ST_VREG2_PGOOD (1U << 3) /* VREG_2 PGOOD asserted          */
-#define BAC_PWR_ST_AUX_EN      (1U << 4) /* 3V3_AUX enable commanded       */
+#define BAC_PWR_ST_BKP_EN      (1U << 4) /* 3V3_BKP enable commanded       */
 #define BAC_PWR_ST_CHG_EN      (1U << 5) /* Battery charger enabled        */
 #define BAC_PWR_ST_CHARGING    (1U << 6) /* Charger STAT low (charging)    */
 

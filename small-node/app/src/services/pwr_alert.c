@@ -123,7 +123,7 @@ void bac_pwr_alert_check(void)
 
 	if (bac_tmp1075_read_mC(&v) == 0) {
 		/* deci-Celsius in the alert fields so the value fits uint16_t. */
-		eval(v > CONFIG_BAC_PWR_OT_MC, ALERT_TEMP_OT, BAC_PWR_OVER_TEMP, BAC_RAIL_3V3_AUX,
+		eval(v > CONFIG_BAC_PWR_OT_MC, ALERT_TEMP_OT, BAC_PWR_OVER_TEMP, BAC_RAIL_3V3_BKP,
 		     (uint16_t)(v / 100), (uint16_t)(CONFIG_BAC_PWR_OT_MC / 100));
 	}
 }

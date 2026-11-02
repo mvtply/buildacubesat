@@ -71,8 +71,8 @@ static_assert(static_cast<int>(PwrAlertType::OVER_TEMP) == BAC_PWR_OVER_TEMP,
               "PwrAlertType::OVER_TEMP must match bac_pwr_alert_type");
 static_assert(static_cast<int>(PwrRail::RAIL_3V3_MAIN) == BAC_RAIL_3V3_MAIN,
               "PwrRail::RAIL_3V3_MAIN must match bac_pwr_rail");
-static_assert(static_cast<int>(PwrRail::RAIL_3V3_AUX) == BAC_RAIL_3V3_AUX,
-              "PwrRail::RAIL_3V3_AUX must match bac_pwr_rail");
+static_assert(static_cast<int>(PwrRail::RAIL_3V3_BKP) == BAC_RAIL_3V3_BKP,
+              "PwrRail::RAIL_3V3_BKP must match bac_pwr_rail");
 static_assert(static_cast<int>(PwrRail::RAIL_VBAT) == BAC_RAIL_VBAT, "PwrRail::RAIL_VBAT must match bac_pwr_rail");
 static_assert(static_cast<int>(PwrRail::RAIL_5V_MAIN) == BAC_RAIL_5V_MAIN,
               "PwrRail::RAIL_5V_MAIN must match bac_pwr_rail");

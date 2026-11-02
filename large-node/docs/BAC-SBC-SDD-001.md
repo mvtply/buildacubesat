@@ -41,7 +41,7 @@ Yocto Linux image on the Raspberry Pi CM5 carrier board.
 | CAN controller | MCP251863T-H/SS | SPI0, GPIO25 (INT) | – |
 | IMU | BNO086 | I2C bus 1 | 0x4A |
 | Current monitor (5V_MAIN) | INA260 | I2C bus 1 | 0x40 |
-| Current monitor (3V3_AUX) | INA260 | I2C bus 1 | 0x41 |
+| Current monitor (3V3_BKP) | INA260 | I2C bus 1 | 0x41 |
 | Camera 0 | CSI (payload) | MIPI CSI-2 | – |
 | Camera 1 | CSI (star tracker) | MIPI CSI-2 | – |
 | Storage | eMMC / SD | – | – |
@@ -93,7 +93,7 @@ the CAN H and L pin assignment for PCB layout reasons:
 | EPS_OK | 9 | EPS → all | High when main rails stable; low = shutdown imminent |
 | SYNC_PULSE | 10 | OBC → all | System-wide timing reference (rising edge, 0.1–1 Hz) |
 | SAFE_MODE | 11 | OBC → all | High = enter safe mode, shutdown non-essential functions |
-| 3V3_AUX_EN | 12 | OBC → all | Indicates main rails unavailable, use AUX power |
+| 3V3_BKP_EN | 12 | OBC → all | Indicates main rails unavailable, use BKP power |
 | HDRM_EN | 13 | OBC → all | High = deploy hold-down release (30 min after BOOT) |
 | RF_EN | 14 | OBC → all | High = enable RF comms (45 min after BOOT) |
 | PAYLOAD_EN | 15 | OBC → all | High = enable payload operations (per bus) |
@@ -103,7 +103,7 @@ the CAN H and L pin assignment for PCB layout reasons:
 | Rail | Pins | Current (per bus) | Description |
 |------|------|-------------------|-------------|
 | 3V3_MAIN | 24–29 | 3A (6 × 0.5A) | Regulated 3.3V (enabled after EPS boot) |
-| 3V3_AUX | 35 | 0.5A | Always-on auxiliary 3.3V (EPS bootstrap) |
+| 3V3_BKP | 35 | 0.5A | Always-on backup 3.3V (EPS bootstrap) |
 | VBAT | 38–41 | 2A (4 × 0.5A) | Raw battery voltage (power delivery) |
 | 5V_MAIN | 64–67 | 2A (4 × 0.5A) | Regulated 5V (enabled after EPS boot) |
 

@@ -7,7 +7,7 @@
  * EPS power-rail control.
  *
  * Drives the regulator-module enable lines (vreg1_en = VREG_1/5V,
- * vreg2_en = VREG_2/3V3) and the 3V3_AUX enable on the EPS Main Board v2,
+ * vreg2_en = VREG_2/3V3) and the 3V3_BKP enable on the EPS Main Board v2,
  * and reads the PGOOD inputs back. This is what turns the EPS from a
  * passive monitor into an actuator: without it the EN pins sit at the
  * board default and the rails are not under firmware control.
@@ -16,7 +16,7 @@
  * GPIOs:
  *   BAC_RAIL_5V_MAIN  -> vreg1_en  (+ vreg1_pgood)
  *   BAC_RAIL_3V3_MAIN -> vreg2_en  (+ vreg2_pgood)
- *   BAC_RAIL_3V3_AUX  -> aux_3v3_en (no PGOOD line)
+ *   BAC_RAIL_3V3_BKP  -> bkp_3v3_en (no PGOOD line)
  * BAC_RAIL_VBAT is not a switchable regulator rail here (it is gated by the
  * load switch, handled separately) and returns -EINVAL.
  *
@@ -34,7 +34,7 @@
 #if defined(CONFIG_BAC_POWER_RAILS)
 
 /**
- * Configure the rail GPIOs and run the power-up sequence: enable 3V3_AUX,
+ * Configure the rail GPIOs and run the power-up sequence: enable 3V3_BKP,
  * then the two regulator rails, waiting up to CONFIG_BAC_RAIL_PGOOD_TIMEOUT_MS
  * for each PGOOD to assert. Logs and raises an FDIR alert on a PGOOD timeout.
  *

@@ -7,7 +7,7 @@
 
 /**
  * Set the EPS operating mode (NOMINAL or SAFE) and apply the matching power
- * policy: SAFE sheds the non-essential 5V rail and keeps 3V3 + AUX up;
+ * policy: SAFE sheds the non-essential 5V rail and keeps 3V3 + BKP up;
  * NOMINAL restores the 5V rail. Idempotent. Called from the SAFE_MODE input
  * edge, the telecommand handler, and autonomous FDIR.
  */

@@ -30,15 +30,15 @@ module BacSbc {
         telemetry mainPower: U32 \
             format "{} mW"
 
-        @ 3V3_AUX rail voltage in millivolts.
+        @ 3V3_BKP rail voltage in millivolts.
         telemetry auxVoltage: U16 \
             format "{} mV"
 
-        @ 3V3_AUX rail current in milliamps.
+        @ 3V3_BKP rail current in milliamps.
         telemetry auxCurrent: I16 \
             format "{} mA"
 
-        @ 3V3_AUX rail power in milliwatts.
+        @ 3V3_BKP rail power in milliwatts.
         telemetry auxPower: U32 \
             format "{} mW"
 

@@ -17,7 +17,7 @@
 
 static const struct gpio_dt_spec vreg1_en = SPEC(vreg1_en);
 static const struct gpio_dt_spec vreg2_en = SPEC(vreg2_en);
-static const struct gpio_dt_spec aux_en = SPEC(aux_3v3_en);
+static const struct gpio_dt_spec bkp_en = SPEC(bkp_3v3_en);
 static const struct gpio_dt_spec vreg1_pg = SPEC(vreg1_pgood);
 static const struct gpio_dt_spec vreg2_pg = SPEC(vreg2_pgood);
 static const struct gpio_dt_spec chg_stb = SPEC(chg_stb);
@@ -47,7 +47,7 @@ static void power_before(void *fixture)
 
 	zassert_ok(gpio_pin_configure_dt(&vreg1_en, GPIO_OUTPUT_INACTIVE));
 	zassert_ok(gpio_pin_configure_dt(&vreg2_en, GPIO_OUTPUT_INACTIVE));
-	zassert_ok(gpio_pin_configure_dt(&aux_en, GPIO_OUTPUT_INACTIVE));
+	zassert_ok(gpio_pin_configure_dt(&bkp_en, GPIO_OUTPUT_INACTIVE));
 	zassert_ok(gpio_pin_configure_dt(&chg_stb, GPIO_OUTPUT_INACTIVE));
 	zassert_ok(gpio_pin_configure_dt(&lsw_dia_en, GPIO_OUTPUT_INACTIVE));
 
@@ -63,13 +63,13 @@ ZTEST(roci_power, test_rail_to_pin_mapping)
 	zassert_ok(bac_power_set_rail(BAC_RAIL_5V_MAIN, true));
 	zassert_equal(phys(&vreg1_en), 1, "5V_MAIN must drive VREG_1_EN");
 	zassert_equal(phys(&vreg2_en), 0, "5V_MAIN must not touch VREG_2_EN");
-	zassert_equal(phys(&aux_en), 0, "5V_MAIN must not touch 3V3_AUX_EN");
+	zassert_equal(phys(&bkp_en), 0, "5V_MAIN must not touch 3V3_BKP_EN");
 
 	zassert_ok(bac_power_set_rail(BAC_RAIL_3V3_MAIN, true));
 	zassert_equal(phys(&vreg2_en), 1, "3V3_MAIN must drive VREG_2_EN");
 
-	zassert_ok(bac_power_set_rail(BAC_RAIL_3V3_AUX, true));
-	zassert_equal(phys(&aux_en), 1, "3V3_AUX must drive 3V3_AUX_EN");
+	zassert_ok(bac_power_set_rail(BAC_RAIL_3V3_BKP, true));
+	zassert_equal(phys(&bkp_en), 1, "3V3_BKP must drive 3V3_BKP_EN");
 
 	zassert_ok(bac_power_set_rail(BAC_RAIL_5V_MAIN, false));
 	zassert_equal(phys(&vreg1_en), 0, "clearing 5V_MAIN must clear VREG_1_EN");
@@ -114,7 +114,7 @@ ZTEST(roci_power, test_rail_state_bitfield)
 {
 	zassert_ok(bac_power_set_rail(BAC_RAIL_5V_MAIN, true));
 	zassert_ok(bac_power_set_rail(BAC_RAIL_3V3_MAIN, false));
-	zassert_ok(bac_power_set_rail(BAC_RAIL_3V3_AUX, true));
+	zassert_ok(bac_power_set_rail(BAC_RAIL_3V3_BKP, true));
 	zassert_ok(bac_power_set_charger(true));
 	drive_input(&vreg1_pg, 1);
 	drive_input(&vreg2_pg, 0);
@@ -124,7 +124,7 @@ ZTEST(roci_power, test_rail_state_bitfield)
 
 	zassert_true(st & BAC_PWR_ST_VREG1_EN, "VREG1 was commanded on");
 	zassert_false(st & BAC_PWR_ST_VREG2_EN, "VREG2 was commanded off");
-	zassert_true(st & BAC_PWR_ST_AUX_EN, "AUX was commanded on");
+	zassert_true(st & BAC_PWR_ST_BKP_EN, "BKP was commanded on");
 	zassert_true(st & BAC_PWR_ST_VREG1_PGOOD, "VREG1 PGOOD is high");
 	zassert_false(st & BAC_PWR_ST_VREG2_PGOOD, "VREG2 PGOOD is low");
 	zassert_true(st & BAC_PWR_ST_CHG_EN, "charger was enabled");
@@ -146,13 +146,13 @@ ZTEST(roci_power, test_rails_up_with_pgood)
 
 	zassert_equal(phys(&vreg1_en), 1, "VREG_1 enabled");
 	zassert_equal(phys(&vreg2_en), 1, "VREG_2 enabled");
-	zassert_equal(phys(&aux_en), 1, "3V3_AUX must be left asserted");
+	zassert_equal(phys(&bkp_en), 1, "3V3_BKP must be left asserted");
 
 	const uint8_t st = bac_power_rail_state();
 
 	zassert_true(st & BAC_PWR_ST_VREG1_EN);
 	zassert_true(st & BAC_PWR_ST_VREG2_EN);
-	zassert_true(st & BAC_PWR_ST_AUX_EN);
+	zassert_true(st & BAC_PWR_ST_BKP_EN);
 }
 
 ZTEST(roci_power, test_rails_up_times_out_without_pgood)

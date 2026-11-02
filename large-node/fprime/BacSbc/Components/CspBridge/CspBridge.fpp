@@ -71,7 +71,7 @@ module BacSbc {
     @ bacBus power rail (enum bac_pwr_rail)
     enum PwrRail: U8 {
         RAIL_3V3_MAIN = 0
-        RAIL_3V3_AUX = 1
+        RAIL_3V3_BKP = 1
         RAIL_VBAT = 2
         RAIL_5V_MAIN = 3
     } default RAIL_3V3_MAIN

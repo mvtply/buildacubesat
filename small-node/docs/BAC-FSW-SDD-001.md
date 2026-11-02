@@ -202,12 +202,12 @@ All inter-node communication uses the bacBus system – a custom interconnect st
 | EPS_OK | 9 | EPS status – high when main rails stable |
 | SYNC_PULSE | 10 | System-wide timing reference (OBC output, 0.1–1 Hz) |
 | SAFE_MODE | 11 | Safe mode control (OBC output) |
-| 3V3_AUX_EN | 12 | Auxiliary power enable (OBC output) |
+| 3V3_BKP_EN | 12 | Backup power enable (OBC output) |
 | HDRM_EN | 13 | Hold-down release enable (30 min after BOOT) |
 | RF_EN | 14 | RF subsystem enable (45 min after BOOT) |
 | PAYLOAD_EN | 15 | Payload operations enable (per bus) |
 | 3V3_MAIN | 24–29 | Regulated 3.3V (3A per bus, enabled after EPS boot) |
-| 3V3_AUX | 35 | Always-on auxiliary 3.3V (EPS bootstrap) |
+| 3V3_BKP | 35 | Always-on backup 3.3V (EPS bootstrap) |
 | VBAT | 38–41 | Raw battery voltage (2A per bus, power delivery) |
 | RBF | 44 | Remove Before Flight safety inhibit |
 | DEPLOY_SW_1 | 45 | Deployment switch group 1 |
@@ -342,7 +342,7 @@ For the Dev Kit the SBC holds the OBC role. The OBC is a role, not a node: small
 
 **Role:** Central command authority, mission scheduler, payload operator, ground link manager, time authority.
 
-> **Dev Kit v1 Decision:** The Raspberry Pi CM5 serves as the SBC in the Dev Kit configuration. The CM5 was originally intended as a payload computer; its role as the central SBC is a Dev Kit v1 decision to enable early software development. Flight SBC selection is an open architectural decision – the CM5 may not be suitable as the permanent SBC due to power constraints (CM5 cannot run from the 3V3_AUX LDO rail and requires MAIN power rails to be active). See Assumption A11.
+> **Dev Kit v1 Decision:** The Raspberry Pi CM5 serves as the SBC in the Dev Kit configuration. The CM5 was originally intended as a payload computer; its role as the central SBC is a Dev Kit v1 decision to enable early software development. Flight SBC selection is an open architectural decision – the CM5 may not be suitable as the permanent SBC due to power constraints (CM5 cannot run from the 3V3_BKP LDO rail and requires MAIN power rails to be active). See Assumption A11.
 
 **Responsibilities:**
 
@@ -433,7 +433,7 @@ For the Dev Kit the SBC holds the OBC role. The OBC is a role, not a node: small
 
 | Category | Function | Status |
 |----------|----------|--------|
-| Power Distribution | Drive the regulator enables (VREG_1 = 5V, VREG_2 = 3V3) and 3V3_AUX with a PGOOD-gated power-up sequence; per-rail enable/disable by command | Implemented |
+| Power Distribution | Drive the regulator enables (VREG_1 = 5V, VREG_2 = 3V3) and 3V3_BKP with a PGOOD-gated power-up sequence; per-rail enable/disable by command | Implemented |
 | Battery Management | Monitor battery voltage (ADS1115), charger and rail current/voltage (INA219), and temperature (TMP1075); enable/disable the BQ25306 charger | Implemented (monitor + charger enable) |
 | Autonomous Protection | NOMINAL/SAFE state machine; edge-triggered power threshold alerts (UV/OV/OC/OT) on the power-alert port; autonomous rail-loss recovery then local safing | Implemented |
 | Solar Charging | Manage MPPT for solar panel strings | [PLANNED] (flight; dev kit uses the BQ25306 charger module) |
@@ -448,8 +448,8 @@ graph TD
     BAT["Battery Pack 2s2p 18650 LG MJ1 - 7.4V nominal"]
     CHG["Solar Charger - BQ25306 dev kit / MPPT flight - solar input"]
     LDO["LDO Regulator"]
-    AUX["3V3_AUX - always on when battery connected"]
-    EPSMCU["EPS MCU - powered from 3V3_AUX"]
+    BKP["3V3_BKP - always on when battery connected"]
+    EPSMCU["EPS MCU - powered from 3V3_BKP"]
     BUCK["TPSM5D1806 Buck Module - enabled by EPS MCU"]
     R5V["5V_MAIN at 4A"]
     R3V3["3V3_MAIN at 4A"]
@@ -457,7 +457,7 @@ graph TD
     BUS3["bacBus 3V3_MAIN rail - MCU-1, MCU-2, CM5"]
 
     CHG --> BAT
-    BAT --> LDO --> AUX --> EPSMCU
+    BAT --> LDO --> BKP --> EPSMCU
     EPSMCU -.->|enable| BUCK
     BAT --> BUCK
     BUCK --> R5V --> BUS5
@@ -466,7 +466,7 @@ graph TD
     style BAT fill:#f0ad4e,stroke:#c77c25,color:#000
     style CHG fill:#5bc0de,stroke:#31b0d5,color:#000
     style LDO fill:#8e6bb5,stroke:#5e3d85,color:#fff
-    style AUX fill:#8e6bb5,stroke:#5e3d85,color:#fff
+    style BKP fill:#8e6bb5,stroke:#5e3d85,color:#fff
     style EPSMCU fill:#d9534f,stroke:#a33a37,color:#fff
     style BUCK fill:#5bc0de,stroke:#31b0d5,color:#000
     style R5V fill:#d9534f,stroke:#a33a37,color:#fff
@@ -475,7 +475,7 @@ graph TD
     style BUS3 fill:#5ba55b,stroke:#3a7a3a,color:#fff
 ```
 
-> **Power Sequencing:** When the battery is connected, the LDO regulator produces 3V3_AUX immediately. The EPS MCU boots from 3V3_AUX, initializes its watchdog and CAN bus, and then enables the TPSM5D1806 buck converter to produce 5V_MAIN and 3V3_MAIN. All other nodes (MCU-1, MCU-2, CM5) require MAIN rails to operate. In SAFE mode, the MAIN rail status is TBD – they may be disabled to conserve power [PLANNED].
+> **Power Sequencing:** When the battery is connected, the LDO regulator produces 3V3_BKP immediately. The EPS MCU boots from 3V3_BKP, initializes its watchdog and CAN bus, and then enables the TPSM5D1806 buck converter to produce 5V_MAIN and 3V3_MAIN. All other nodes (MCU-1, MCU-2, CM5) require MAIN rails to operate. In SAFE mode, the MAIN rail status is TBD – they may be disabled to conserve power [PLANNED].
 
 **Hardware Interfaces (planned):**
 
@@ -535,7 +535,7 @@ The CubeSat operates in one of the following system-level modes. The SBC is resp
 | Mode | Description | Active Subsystems | Power Profile |
 |------|-------------|-------------------|---------------|
 | **BOOT** | System initialization after power-on or reset | EPS, then sequential node startup | Minimal |
-| **SAFE** | Minimum operations; default after deployment or critical fault | EPS (3V3_AUX always on; MAIN rails TBD [PLANNED]) | Low |
+| **SAFE** | Minimum operations; default after deployment or critical fault | EPS (3V3_BKP always on; MAIN rails TBD [PLANNED]) | Low |
 | **DETUMBLE** | Post-deployment attitude stabilization (ADCS actuators TBD) | EPS, SBC, ADCS | Low-Medium |
 | **COMMISSIONING** | Post-deployment checkout and subsystem calibration | All subsystems, reduced duty cycle | Medium |
 | **NOMINAL** | Standard orbital operations | All subsystems, normal duty cycle | Medium |
@@ -919,7 +919,7 @@ Each node maintains a set of housekeeping parameters reported periodically or on
 | 5V_MAIN rail current (per bacBus) | f32 | A | 1 Hz |
 | 3V3_MAIN rail voltage (per bacBus) | f32 | V | 1 Hz |
 | 3V3_MAIN rail current (per bacBus) | f32 | A | 1 Hz |
-| 3V3_AUX rail voltage | f32 | V | 1 Hz |
+| 3V3_BKP rail voltage | f32 | V | 1 Hz |
 | Power switch states | u8 | bitmask | 1 Hz |
 | EPS temperature | f32 | deg C | 1 Hz |
 | Charger status | u8 | enum | 1 Hz |
@@ -998,8 +998,8 @@ sequenceDiagram
     participant MCU2 as MCU-2
     participant SBC
 
-    Note over EPS: Battery connected - 3V3_AUX LDO powers EPS MCU
-    EPS->>EPS: Init from 3V3_AUX (always-on LDO rail)
+    Note over EPS: Battery connected - 3V3_BKP LDO powers EPS MCU
+    EPS->>EPS: Init from 3V3_BKP (always-on LDO rail)
     EPS->>EPS: Init watchdog, ADC, power monitoring
     EPS->>EPS: Initialize bxCAN + 2x TCAN334G
     EPS->>EPS: Begin bootstrap heartbeat transmission
@@ -1045,7 +1045,7 @@ sequenceDiagram
 
 After successful initialization, the system enters SAFE mode by default. In SAFE mode:
 
-- EPS keeps 3V3_AUX active (always on); MAIN rails (5V_MAIN, 3V3_MAIN) status is TBD – may be disabled to conserve power [PLANNED]
+- EPS keeps 3V3_BKP active (always on); MAIN rails (5V_MAIN, 3V3_MAIN) status is TBD – may be disabled to conserve power [PLANNED]
 - SBC runs minimal processes (no payload, no scheduled tasks) – requires MAIN rails active
 - MCU-1 transmits beacon-only telemetry (minimal LoRa packets at low duty cycle) – requires MAIN rails active
 - MCU-2 enters idle (Notecard in low-power sleep mode)
@@ -1424,7 +1424,7 @@ A node reports housekeeping as one fixed 64-byte packet on port 11 (the SBC deco
 | Subsystem (8 B) | `error_count` (u16), `fram_usage` (u16), `node_state` (u8), `gnss_fix` (u8), `seq` (u16) |
 | EPS rail state + pad (8 B) | `pwr_rail_state` (u8), `_reserved[7]` |
 
-`pwr_rail_state` is a bitfield (`BAC_PWR_ST_*`): VREG1_EN/PGOOD, VREG2_EN/PGOOD, AUX_EN, CHG_EN, CHARGING (0 on non-EPS nodes).
+`pwr_rail_state` is a bitfield (`BAC_PWR_ST_*`): VREG1_EN/PGOOD, VREG2_EN/PGOOD, BKP_EN, CHG_EN, CHARGING (0 on non-EPS nodes).
 
 The telecommands name rails by `enum bac_pwr_rail`, the housekeeping byte by regulator. The two map as follows, and `roci_pwr_rail_en_bit()` in `shared/include/bac/pwr_rails.h` derives the enable bit from the rail id so the firmware and a ground decoder share one mapping:
 
@@ -1432,7 +1432,7 @@ The telecommands name rails by `enum bac_pwr_rail`, the housekeeping byte by reg
 |---|---|---|---|
 | `BAC_RAIL_5V_MAIN` (3) | VREG_1, regulator module | `BAC_PWR_ST_VREG1_EN` | `BAC_PWR_ST_VREG1_PGOOD` |
 | `BAC_RAIL_3V3_MAIN` (0) | VREG_2, regulator module | `BAC_PWR_ST_VREG2_EN` | `BAC_PWR_ST_VREG2_PGOOD` |
-| `BAC_RAIL_3V3_AUX` (1) | 3V3_AUX enable (PB0) | `BAC_PWR_ST_AUX_EN` | none |
+| `BAC_RAIL_3V3_BKP` (1) | 3V3_BKP enable (PB0) | `BAC_PWR_ST_BKP_EN` | none |
 | `BAC_RAIL_VBAT` (2) | load switch, gated by the inhibits; `SET_RAIL` refuses it | none | none |
 | charger (`SET_CHARGER`) | BQ25306 charger module | `BAC_PWR_ST_CHG_EN` | `BAC_PWR_ST_CHARGING` (STAT low) |
 

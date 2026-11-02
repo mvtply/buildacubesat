@@ -15,8 +15,8 @@ static inline uint8_t roci_pwr_rail_en_bit(enum bac_pwr_rail rail)
 		return BAC_PWR_ST_VREG1_EN;
 	case BAC_RAIL_3V3_MAIN:
 		return BAC_PWR_ST_VREG2_EN;
-	case BAC_RAIL_3V3_AUX:
-		return BAC_PWR_ST_AUX_EN;
+	case BAC_RAIL_3V3_BKP:
+		return BAC_PWR_ST_BKP_EN;
 	default:
 		return 0U;
 	}
