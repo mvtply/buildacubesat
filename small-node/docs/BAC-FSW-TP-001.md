@@ -157,8 +157,8 @@ A custom Zephyr board definition (`micromod_stm32f405`) is provided for the Spar
 | Core | ARM Cortex-M4 (168 MHz) |
 | Flash | 1 MB |
 | SRAM | 192 KB (128 KB main + 64 KB CCM) |
-| HSE | 8 MHz crystal |
-| PLL | 8 MHz / 8 * 336 / 2 = 168 MHz |
+| HSE | 12 MHz crystal |
+| PLL | 12 MHz / 6 * 168 / 2 = 168 MHz |
 
 ### 4.2 Peripheral Configuration
 
