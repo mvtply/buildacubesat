@@ -73,6 +73,21 @@ repos:
         pass_filenames: false
         always_run: true
 
+  - repo: local
+    hooks:
+      - id: check-wire-structs
+        name: packed struct size assertion
+        entry: python3 scripts/check-wire-structs.py
+        language: system
+        types_or: [c, c++]
+        files: ^(shared|small-node/app|large-node/fprime/BacSbc)/
+      - id: check-wire-structs-test
+        name: packed struct hook table test
+        entry: python3 scripts/check-wire-structs-test.py
+        language: system
+        pass_filenames: false
+        files: ^scripts/check-wire-structs
+
 # Note: west build check and clang-tidy require a full Zephyr build
 # environment with compile_commands.json. These are suited for CI
 # pipelines, not local pre-push hooks. See docs/BAC-FSW-QA-001.md

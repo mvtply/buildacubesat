@@ -5,6 +5,7 @@
  *
  * All structs in this file are packed and use fixed-width types to ensure
  * identical layout on ARM Cortex-M4 (MCU) and ARM Cortex-A76 (SBC).
+ * Every packed struct carries a static_assert on its wire size.
  *
  * Integer fixed-point units are used throughout (millivolts, milliamps, etc.)
  * to avoid floating-point representation issues across architectures.
@@ -93,26 +94,6 @@ struct __attribute__((packed)) bac_heartbeat_msg {
 };
 
 static_assert(sizeof(struct bac_heartbeat_msg) == 11, "bac_heartbeat_msg must be exactly 11 bytes (TN-001 §5.3.2 wire format)");
-
-/* ------------------------------------------------------------------ */
-/*  Housekeeping — basic (BAC_PORT_HK — 24 bytes)                     */
-/* ------------------------------------------------------------------ */
-
-/**
- * @brief Basic housekeeping telemetry packet (24 bytes).
- *
- * Lightweight HK for quick status polling. All MCU nodes support this.
- */
-struct __attribute__((packed)) bac_hk_tlm {
-	uint32_t uptime_s;     /**< Node uptime in seconds                     */
-	uint16_t error_count;  /**< Cumulative error counter                   */
-	int16_t  temp_mC;      /**< Board temperature in milli-Celsius         */
-	uint16_t vbus_mV;      /**< Bus voltage in millivolts                  */
-	uint16_t ibus_mA;      /**< Bus current in milliamps                   */
-	uint32_t can_tx_count; /**< CAN frames transmitted                     */
-	uint32_t can_rx_count; /**< CAN frames received                        */
-	uint32_t can_err;      /**< CAN error counter                          */
-};
 
 /* ------------------------------------------------------------------ */
 /*  Housekeeping — full MCU packet (BAC_PORT_HK — 64 bytes)           */
@@ -274,6 +255,8 @@ struct __attribute__((packed)) bac_cmd_msg {
 	uint8_t  payload[16];  /**< Command-specific payload                  */
 };
 
+static_assert(sizeof(struct bac_cmd_msg) == 20, "bac_cmd_msg must be 20 bytes");
+
 /** Telecommand identifiers carried in bac_cmd_msg.cmd_id. */
 enum bac_cmd_id {
 	BAC_CMD_NOP          = 0,  /**< No-op; just acknowledged             */
@@ -329,6 +312,8 @@ enum bac_param_id {
 struct __attribute__((packed)) bac_param_req {
 	uint16_t param_id; /**< Parameter identifier (enum bac_param_id) */
 };
+
+static_assert(sizeof(struct bac_param_req) == 2, "bac_param_req must be 2 bytes");
 
 /** Parameter read response (8 bytes), MCU -> SBC reply. */
 struct __attribute__((packed)) bac_param_resp {

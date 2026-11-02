@@ -255,6 +255,8 @@ The project uses the [pre-commit framework](https://pre-commit.com/) (v3.5.0+) t
 | `clang-format` | mirrors-clang-format | Formats C/H files to Zephyr style |
 | `cppcheck` | local | Static analysis (warning, style, performance, portability) |
 | `check-nesting` | local | Nesting depth ≤ 4 levels (JPL D-60411 Rule 14) |
+| `check-wire-structs` | local | Every `packed` sits on a named struct with a size assertion |
+| `check-wire-structs-test` | local | Table test of `check-wire-structs` |
 
 **Manual / CI checks** (not yet automated as hooks):
 
