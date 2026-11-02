@@ -153,6 +153,7 @@ jobs:
 
       - name: Build (${{ matrix.board }} / ${{ matrix.overlay }})
         run: |
+          set -o pipefail
           source .venv/bin/activate
 
           WEST_CACHE_BASE="$HOME/bac-west"
@@ -164,7 +165,15 @@ jobs:
             small-node/app --pristine \
             -- -DOVERLAY_CONFIG="${{ matrix.overlay }}" \
             -DEXTRA_ZEPHYR_MODULES="${PWD}/small-node" \
-            -DEXTRA_CFLAGS="-Wno-conversion -Wno-sign-conversion"
+            -DEXTRA_CFLAGS="-Wno-conversion -Wno-sign-conversion" 2>&1 | tee build.log
+
+      # kconfig.py prints a symbol it could not set as "warning: ..." and exits 0.
+      - name: Fail on a Kconfig warning
+        run: |
+          if grep -A3 '^warning: ' build.log; then
+            exit 1
+          fi
+          echo "No Kconfig warning in $(wc -l < build.log) lines of build output"
 
       - name: Fail unless the board comes from the checkout
         run: |
