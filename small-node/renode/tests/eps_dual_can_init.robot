@@ -28,3 +28,8 @@ EPS Primary And Redundant CAN Initialize
     ${eps_uart}=             Create Terminal Tester  sysbus.uart4  machine=eps  timeout=30
     Start Emulation
     Wait For Line On Uart    Redundant CAN interface ready (standby)  testerId=${eps_uart}
+
+    # GPIOB ODR: STB (PB4, PB14) and SHDN (PB5, PB15) low on both transceivers.
+    ${odr}=                  Execute Command  sysbus ReadDoubleWord 0x40020414
+    ${control}=              Evaluate  int("""${odr}""".strip(), 16) & 0xC030
+    Should Be Equal As Integers  ${control}  0

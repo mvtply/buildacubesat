@@ -91,7 +91,8 @@ every rail reaches. `handle_rail` in `eps_node.c` belongs here too, but it is
 Outside unit test scope on purpose, covered by the Renode suites and the bench
 procedures instead: thread bodies that block forever on `csp_accept` or
 `k_sleep`, and driver glue that only means something against real silicon such
-as the transceiver standby lines and the watchdog kick.
+as the transceiver standby lines, which the Zephyr CAN driver owns, and the
+watchdog kick.
 
 ## Layout
 
@@ -134,9 +135,9 @@ firmware drives "on" reads back as whatever the hardware would actually see,
 and writing it the wrong way round fails here rather than on a scope.
 
 Every label here is active high because every one is active high in
-`eps_stm32f405.dts`; the board's only active low GPIOs are the four CAN
-transceiver standby and shutdown lines, which no suite drives. A flag that
-changes there has to change here too.
+`eps_stm32f405.dts`; the board's only active low GPIOs are the two CAN
+transceiver shutdown lines, which no suite drives. A flag that changes there
+has to change here too.
 
 `gpio_emul` refuses to drive a pin that is not configured as an input, and on
 hardware it is `bac_power_rails_up` that configures the PGOOD lines. Suites

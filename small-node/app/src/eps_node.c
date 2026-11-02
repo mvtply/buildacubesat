@@ -30,10 +30,6 @@ LOG_MODULE_REGISTER(eps_node, CONFIG_LOG_DEFAULT_LEVEL);
 /*
  * Devicetree-bound GPIOs (see bac/eps_stm32f405.dts).
  *
- *   can1_stb  / can1_shdn  : TCAN334G #1 control. Both ACTIVE_LOW.
- *   can2_stb  / can2_shdn  : TCAN334G #2 control. Both ACTIVE_LOW.
- *                            Board pulls up by default, so firmware must
- *                            drive them low to bring CAN2 out of standby.
  *   eps_ok                 : EPS_OK system signal (PA7, ACTIVE_HIGH).
  *                            Driven high by the rail-health monitor when
  *                            both regulator rails report PGOOD.
@@ -43,10 +39,6 @@ LOG_MODULE_REGISTER(eps_node, CONFIG_LOG_DEFAULT_LEVEL);
  *                            indicator (init blink / nominal solid /
  *                            safe fast blink).
  */
-static const struct gpio_dt_spec can1_stb = GPIO_DT_SPEC_GET(DT_NODELABEL(can1_stb), gpios);
-static const struct gpio_dt_spec can1_shdn = GPIO_DT_SPEC_GET(DT_NODELABEL(can1_shdn), gpios);
-static const struct gpio_dt_spec can2_stb = GPIO_DT_SPEC_GET(DT_NODELABEL(can2_stb), gpios);
-static const struct gpio_dt_spec can2_shdn = GPIO_DT_SPEC_GET(DT_NODELABEL(can2_shdn), gpios);
 static const struct gpio_dt_spec eps_ok = GPIO_DT_SPEC_GET(DT_NODELABEL(eps_ok), gpios);
 static const struct gpio_dt_spec vreg1_pgood = GPIO_DT_SPEC_GET(DT_NODELABEL(vreg1_pgood), gpios);
 static const struct gpio_dt_spec vreg2_pgood = GPIO_DT_SPEC_GET(DT_NODELABEL(vreg2_pgood), gpios);
@@ -247,56 +239,6 @@ static void led_state_task(void *p1, void *p2, void *p3)
 	}
 }
 
-/*
- * Take one TCAN334G out of standby and out of shutdown.
- *
- * GPIO_OUTPUT_ACTIVE on an ACTIVE_LOW pin drives the line low, which is what
- * both control inputs need to enable the transceiver.
- */
-static int enable_transceiver(const char *name, const struct gpio_dt_spec *stb,
-			      const struct gpio_dt_spec *shdn)
-{
-	int ret;
-
-	if (!gpio_is_ready_dt(stb) || !gpio_is_ready_dt(shdn)) {
-		LOG_ERR("%s control GPIOs not ready", name);
-		return -ENODEV;
-	}
-
-	ret = gpio_pin_configure_dt(stb, GPIO_OUTPUT_ACTIVE);
-	if (ret != 0) {
-		LOG_ERR("%s STB configure failed: %d", name, ret);
-		return ret;
-	}
-	ret = gpio_pin_configure_dt(shdn, GPIO_OUTPUT_ACTIVE);
-	if (ret != 0) {
-		LOG_ERR("%s SHDN configure failed: %d", name, ret);
-		return ret;
-	}
-
-	LOG_INF("%s enabled (STB and SHDN driven low)", name);
-	return 0;
-}
-
-static int enable_can2(void)
-{
-	return enable_transceiver("CAN2", &can2_stb, &can2_shdn);
-}
-
-/*
- * Enable the primary transceiver before anything opens a CAN interface.
- *
- * PB4 leaves reset as the JTAG NJTRST alternate function with the internal
- * pull-up enabled, which overrides the board pull-down on STB; claiming the pin
- * as an output is what releases it. See the devicetree for the pin map.
- */
-static int eps_can1_phy_init(void)
-{
-	return enable_transceiver("CAN1", &can1_stb, &can1_shdn);
-}
-
-SYS_INIT(eps_can1_phy_init, POST_KERNEL, CONFIG_KERNEL_INIT_PRIORITY_DEVICE);
-
 static int rail_monitor_init(void)
 {
 	int ret;
@@ -476,25 +418,8 @@ void bac_eps_node_run(void)
 			led_state_task, NULL, NULL, NULL, LED_PRIORITY, 0, K_NO_WAIT);
 	k_thread_name_set(&led_thread_data, "eps_led");
 
-	/* CAN1 left standby in eps_can1_phy_init, before the CSP interfaces
-	 * were opened. CAN2 is enabled here because its failover status is
-	 * reported together with the CSP side of the same feature. */
-	/*
-	 * Failover needs two independent things to work: the CAN2 transceiver
-	 * has to leave standby, and bac_csp_init (which ran before this
-	 * function) has to have opened the second CSP interface. Either one
-	 * failing leaves the node on the primary bus with no fallback for the
-	 * rest of the power cycle, so report the consequence once, naming which
-	 * half failed, rather than one warning per layer. The only evidence
-	 * used to be a line in the boot log, which nobody reads after the fact.
-	 */
-	const bool can2_phy_ok = (enable_can2() == 0);
-	const bool can2_csp_ok = bac_csp_redundant_ready();
-
-	if (!can2_phy_ok || !can2_csp_ok) {
-		LOG_ERR("redundant CAN unavailable (transceiver %s, CSP interface %s); "
-			"failover is disabled",
-			can2_phy_ok ? "ok" : "failed", can2_csp_ok ? "ok" : "failed");
+	if (!bac_csp_redundant_ready()) {
+		LOG_ERR("redundant CAN unavailable; failover is disabled");
 		bac_fdir_send(BAC_FDIR_ERROR, BAC_FDIR_SS_EPS_CAN, BAC_FDIR_ERR_CAN2_UNAVAILABLE,
 			      0U);
 	}
