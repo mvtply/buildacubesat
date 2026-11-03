@@ -66,7 +66,25 @@ config BAC_NODE_EPS
 	  publishing and EPS_OK / FDIR triggers land in follow-up PRs
 	  (#56 and #57).
 
+config ROCI_NODE_RADIO
+	bool "Radio node application (no radio backend yet)"
+	depends on LIBCSP && GPIO
+	select ROCI_RADIO_SERVICE
+	help
+	  Run CSP heartbeat and housekeeping services while the LR2021 driver
+	  is being developed (issue #172). The radio reports unavailable and
+	  cannot transmit. No radio hardware is required to run this mode.
+
 endchoice
+
+config ROCI_RADIO_SERVICE
+	bool "Radio service foundation"
+	depends on GPIO
+	help
+	  Provide the radio init, send, receive and status interface. This
+	  foundation has no radio backend. An optional radio-rf-en devicetree
+	  alias identifies a GPIO input to read; an absent or unreadable input
+	  denies TX. The service never drives the EPS-owned enable line.
 
 config BAC_NODE_ADDRESS
 	int "CSP node address"
