@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 #
 # BAC CubeSat CM5 - boot/firmware partition image (vfat) for RAUC OTA.
 #

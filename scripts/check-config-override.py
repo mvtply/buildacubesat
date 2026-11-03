@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Fail if an fprime config override differs from upstream beyond its intended lines."""
 
 import difflib

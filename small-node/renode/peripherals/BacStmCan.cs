@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 //
 // Derived from Antmicro Renode's STMCAN peripheral (MIT licensed).
 // Copyright (c) 2010-2025 Antmicro

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 #
 # RAUC update bundle for the BAC CM5 (A/B OTA). Ships BOTH the rootfs and the
 # boot/firmware partition (kernel, dtbs, overlays, config.txt, cmdline), so a

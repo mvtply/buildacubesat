@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: Apache-2.0 */
 
 #ifndef BAC_PWR_RAILS_H
 #define BAC_PWR_RAILS_H
