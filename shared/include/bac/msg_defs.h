@@ -306,6 +306,10 @@ enum bac_param_id {
 	BAC_PARAM_BAT_UV_MV = 0x26,
 	BAC_PARAM_BAT_OV_MV = 0x27,
 	BAC_PARAM_OT_MC = 0x28,
+	/* INA219 current-sense range (0x30..), full scale in mA */
+	BAC_PARAM_3V3_RANGE_MA = 0x30,
+	BAC_PARAM_CHG_RANGE_MA = 0x31,
+	BAC_PARAM_5V_RANGE_MA = 0x32,
 };
 
 /** Parameter read request (2 bytes), SBC -> MCU on BAC_PORT_PARAM. */

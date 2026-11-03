@@ -548,6 +548,20 @@ void CspBridgeTester ::test_read_mcu_param() {
     this->dispatchOne();
     ASSERT_EVENTS_MCU_PARAM_NO_REPLY_SIZE(1);
     ASSERT_CMD_RESPONSE(0, CspBridge::OPCODE_READ_MCU_PARAM, 42, Fw::CmdResponse::EXECUTION_ERROR);
+    this->clearHistory();
+
+    resp.param_id = BAC_PARAM_CHG_RANGE_MA;
+    resp.status = 0;
+    resp.value = 2000;
+    std::memcpy(this->replyData, &resp, sizeof(resp));
+    this->replySize = static_cast<I32>(sizeof(resp));
+    this->sendCmd_READ_MCU_PARAM(0, 43, McuNode(McuNode::EPS), McuParamId(McuParamId::RANGE_CHG_MA));
+    this->dispatchOne();
+    EXPECT_EQ(this->lastTxData[0], 0x31);
+    EXPECT_EQ(this->lastTxData[1], 0x00);
+    ASSERT_EVENTS_MCU_PARAM_VALUE_SIZE(1);
+    ASSERT_EVENTS_MCU_PARAM_VALUE(0, McuNode(McuNode::EPS), McuParamId(McuParamId::RANGE_CHG_MA), 2000);
+    ASSERT_CMD_RESPONSE(0, CspBridge::OPCODE_READ_MCU_PARAM, 43, Fw::CmdResponse::OK);
 }
 
 void CspBridgeTester ::test_fdir_alert() {

@@ -93,6 +93,9 @@ module BacSbc {
         BAT_UV_MV = 0x26
         BAT_OV_MV = 0x27
         OT_MC = 0x28
+        RANGE_3V3_MA = 0x30
+        RANGE_CHG_MA = 0x31
+        RANGE_5V_MA = 0x32
     } default RAIL_MON_MS
 
     @ CSP-to-F-Prime bridge component.

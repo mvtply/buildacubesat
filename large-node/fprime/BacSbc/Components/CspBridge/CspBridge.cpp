@@ -53,6 +53,12 @@ static_assert(static_cast<int>(McuParamId::BAT_UV_MV) == BAC_PARAM_BAT_UV_MV,
 static_assert(static_cast<int>(McuParamId::BAT_OV_MV) == BAC_PARAM_BAT_OV_MV,
               "McuParamId::BAT_OV_MV must match bac_param_id");
 static_assert(static_cast<int>(McuParamId::OT_MC) == BAC_PARAM_OT_MC, "McuParamId::OT_MC must match bac_param_id");
+static_assert(static_cast<int>(McuParamId::RANGE_3V3_MA) == BAC_PARAM_3V3_RANGE_MA,
+              "McuParamId::RANGE_3V3_MA must match bac_param_id");
+static_assert(static_cast<int>(McuParamId::RANGE_CHG_MA) == BAC_PARAM_CHG_RANGE_MA,
+              "McuParamId::RANGE_CHG_MA must match bac_param_id");
+static_assert(static_cast<int>(McuParamId::RANGE_5V_MA) == BAC_PARAM_5V_RANGE_MA,
+              "McuParamId::RANGE_5V_MA must match bac_param_id");
 
 static_assert(static_cast<int>(FdirSeverity::INFO) == BAC_FDIR_INFO, "FdirSeverity::INFO must match bac_fdir_severity");
 static_assert(static_cast<int>(FdirSeverity::WARNING) == BAC_FDIR_WARNING,
