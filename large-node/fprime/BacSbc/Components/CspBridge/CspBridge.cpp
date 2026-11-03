@@ -102,10 +102,14 @@ static_assert((BAC_NODE_MCU1 < CspBridge::MAX_NODES) && (BAC_NODE_MCU2 < CspBrid
               "a tracked node needs a per-node slot and an aliveNodes bit");
 static_assert(CspBridge::MAX_NODES <= 64, "aliveNodes is 64 bits with bit n = node n");
 
-//! Wrap a raw CSP node address in the FPP enum for event reporting. Only used
-//! for MCU-node addresses (TRACKED_NODES / command targets), which the enum
-//! covers by construction.
+//! True when a CSP node address is a value of the McuNode enum.
+static bool isMcuNode(U8 node) {
+    return McuNode(static_cast<McuNode::T>(node)).isValid();
+}
+
+//! Wrap a CSP node address that isMcuNode() accepts in the FPP enum for event reporting.
 static McuNode toMcuNode(U8 node) {
+    FW_ASSERT(isMcuNode(node), static_cast<FwAssertArgType>(node));
     return McuNode(static_cast<McuNode::T>(node));
 }
 
@@ -248,7 +252,7 @@ void CspBridge ::handleHeartbeat(U8 srcNode, const U8* data, U32 size) {
 
     if (srcNode < MAX_NODES) {
         const U32 lastUptime = m_lastHeartbeatUptime[srcNode];
-        const bool rebooted = (hb->uptime_s < lastUptime);
+        const bool rebooted = isMcuNode(srcNode) && (hb->uptime_s < lastUptime);
 
         m_lastHeartbeatSeq[srcNode] = hb->seq;
         m_lastHeartbeatUptime[srcNode] = hb->uptime_s;
@@ -334,6 +338,16 @@ void CspBridge ::handleFdirAlert(U8 srcNode, const U8* data, U32 size) {
         return;
     }
 
+    if (!isMcuNode(srcNode)) {
+        m_errCount++;
+        Fw::String msg;
+        (void)msg.format("FDIR alert from node %u outside McuNode: level %u, code 0x%04x",
+                         static_cast<unsigned int>(srcNode), static_cast<unsigned int>(alert->severity),
+                         static_cast<unsigned int>(alert->error_code));
+        this->log_WARNING_HI_ERROR(msg);
+        return;
+    }
+
     m_fdirAlertCount++;
     this->tlmWrite_fdirAlertCount(m_fdirAlertCount);
     this->log_WARNING_HI_MCU_FDIR_ALERT(toMcuNode(srcNode),
@@ -354,6 +368,16 @@ void CspBridge ::handlePowerAlert(U8 srcNode, const U8* data, U32 size) {
         (alert->alert_type > static_cast<U8>(PwrAlertType::OVER_TEMP))) {
         m_errCount++;
         this->log_WARNING_HI_ERROR(Fw::String("power alert with unknown rail or type"));
+        return;
+    }
+
+    if (!isMcuNode(srcNode)) {
+        m_errCount++;
+        Fw::String msg;
+        (void)msg.format("power alert from node %u outside McuNode: rail %u, type %u",
+                         static_cast<unsigned int>(srcNode), static_cast<unsigned int>(alert->rail_id),
+                         static_cast<unsigned int>(alert->alert_type));
+        this->log_WARNING_HI_ERROR(msg);
         return;
     }
 

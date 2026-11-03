@@ -88,16 +88,16 @@ config ROCI_RADIO_SERVICE
 
 config BAC_NODE_ADDRESS
 	int "CSP node address"
-	default 2
-	range 1 30
+	default 8
+	range 1 62
 	help
 	  CSP address for this node (see shared/include/bac/node_ids.h).
-	  PoC: MCU-1 = 2 (Node A / server), MCU-2 = 3 (Node B / client).
+	  PoC: MCU-1 = 8 (Node A / server), MCU-2 = 9 (Node B / client).
 
 config BAC_PEER_ADDRESS
 	int "CSP peer node address"
-	default 3
-	range 1 30
+	default 9
+	range 1 62
 	help
 	  CSP address of the peer node: the OBC on a flight node, which receives
 	  the heartbeat, HK, FDIR and power alerts, or the other board in the

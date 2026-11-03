@@ -778,7 +778,7 @@ Regardless of the protocol selection, the implementation follows the sequence pr
 
 ## Appendix A – SpaceCAN CAN ID Allocation
 
-For the BAC 4-node configuration (SBC=24, EPS=1, MCU-1=2, MCU-2=3):
+For the BAC 4-node configuration (SBC=24, EPS=1, MCU-1=8, MCU-2=9):
 
 | CAN ID (hex) | Object | Direction | Data |
 |--------------|--------|-----------|------|
@@ -786,11 +786,11 @@ For the BAC 4-node configuration (SBC=24, EPS=1, MCU-1=2, MCU-2=3):
 | 0x180 | SCET Time | Controller (SBC) -> All | 4-8 bytes |
 | 0x200 | UTC Time | Controller (SBC) -> All | 6-8 bytes |
 | 0x281 | REQ to EPS | SBC -> EPS | Up to 8 bytes |
-| 0x282 | REQ to MCU-1 | SBC -> MCU-1 | Up to 8 bytes |
-| 0x283 | REQ to MCU-2 | SBC -> MCU-2 | Up to 8 bytes |
+| 0x288 | REQ to MCU-1 | SBC -> MCU-1 | Up to 8 bytes |
+| 0x289 | REQ to MCU-2 | SBC -> MCU-2 | Up to 8 bytes |
 | 0x301 | REP from EPS | EPS -> SBC | Up to 8 bytes |
-| 0x302 | REP from MCU-1 | MCU-1 -> SBC | Up to 8 bytes |
-| 0x303 | REP from MCU-2 | MCU-2 -> SBC | Up to 8 bytes |
+| 0x308 | REP from MCU-1 | MCU-1 -> SBC | Up to 8 bytes |
+| 0x309 | REP from MCU-2 | MCU-2 -> SBC | Up to 8 bytes |
 | 0x700 | Heartbeat | Controller (SBC) -> All | None |
 
 ---
@@ -822,8 +822,8 @@ For the BAC 4-node configuration (SBC=24, EPS=1, MCU-1=2, MCU-2=3):
 | CSP Address | Node |
 |-------------|------|
 | 1 | EPS |
-| 2 | MCU-1 |
-| 3 | MCU-2 |
+| 8 | MCU-1 |
+| 9 | MCU-2 |
 | 24 | SBC (CM5) |
 | 40 | Ground station |
 

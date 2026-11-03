@@ -52,8 +52,8 @@ module BacSbc {
     @ Addressable MCU nodes on the CSP bus. Values are CSP node addresses;
     @ compile-time checked against bac/node_ids.h in CspBridge.cpp.
     enum McuNode: U8 {
-        MCU1 = 2
-        MCU2 = 3
+        MCU1 = 8
+        MCU2 = 9
         EPS = 1
     } default EPS
 
@@ -176,10 +176,10 @@ module BacSbc {
         #     BAC_PORT_HK. One NodeHk channel per source node so each node's
         #     telemetry is unambiguous on the ground side. ---
 
-        @ Decoded housekeeping from MCU-1 (CSP node 2).
+        @ Decoded housekeeping from MCU-1 (CSP node 8).
         telemetry mcu1Hk: NodeHk
 
-        @ Decoded housekeeping from MCU-2 (CSP node 3).
+        @ Decoded housekeeping from MCU-2 (CSP node 9).
         telemetry mcu2Hk: NodeHk
 
         @ Decoded housekeeping from the EPS node (CSP node 1).

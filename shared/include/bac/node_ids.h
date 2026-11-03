@@ -41,7 +41,7 @@
  *
  *   0-7     System        0 reserved by libcsp, 1 power and safety authority,
  *                         2-7 spare authorities
- *   8-15    Small nodes   unallocated
+ *   8-15    Small nodes   8 MCU-1, 9 MCU-2, 10-15 unallocated
  *   16-23   Medium nodes  unallocated
  *   24-31   Large nodes   24 SBC
  *   32-39   Spare         user-defined
@@ -49,17 +49,14 @@
  *   48-62   Spare         future use
  *   63      System        reserved
  *   16383   Broadcast     0x3FFF, defined by CFP2
- *
- * MCU-1 and MCU-2 sit at 2 and 3 provisionally, until they move into the
- * small node band.
  */
 
 #ifndef BAC_NODE_IDS_H
 #define BAC_NODE_IDS_H
 
 #define BAC_NODE_SBC    24  /**< CM5 Single Board Computer (F Prime)           */
-#define BAC_NODE_MCU1   2   /**< STM32F405 MCU-1 carrier board                */
-#define BAC_NODE_MCU2   3   /**< STM32F405 MCU-2 carrier board                */
+#define BAC_NODE_MCU1   8   /**< STM32F405 MCU-1 carrier board                */
+#define BAC_NODE_MCU2   9   /**< STM32F405 MCU-2 carrier board                */
 #define BAC_NODE_EPS    1   /**< EPS MCU on the EPS Main Board                */
 #define BAC_NODE_GND    40  /**< Ground station (via radio link)              */
 

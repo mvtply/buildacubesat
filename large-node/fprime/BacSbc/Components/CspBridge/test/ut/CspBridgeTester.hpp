@@ -55,6 +55,9 @@ class CspBridgeTester : public CspBridgeGTestBase {
     //! A heartbeat from an untracked address, inside or past the slots, stays out of aliveNodes
     void test_heartbeat_untracked_address();
 
+    //! A node outside McuNode gets no node event: a reboot is not reported, alerts become errors
+    void test_outside_mcu_node();
+
     //! SEND_MCU_CMD happy path: TX bytes + ack + OK response
     void test_send_mcu_cmd_ok();
 

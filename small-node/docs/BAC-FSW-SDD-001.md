@@ -329,8 +329,8 @@ Each node on the CAN bus is assigned a unique CSP address. Address 0 is reserved
 | CSP Address | Node | Rationale |
 |-------------|------|-----------|
 | 1 | EPS | Power and safety authority; present in every configuration (firmware implemented on EPS Main Board v2r3; bench validation in progress) |
-| 2 | MCU-1 | Primary MCU subsystem |
-| 3 | MCU-2 | Secondary MCU subsystem |
+| 8 | MCU-1 | Primary MCU subsystem, small node band |
+| 9 | MCU-2 | Secondary MCU subsystem, small node band |
 | 24 | SBC (CM5) | Large node band |
 | 40 | GND | Ground station (via radio link) |
 

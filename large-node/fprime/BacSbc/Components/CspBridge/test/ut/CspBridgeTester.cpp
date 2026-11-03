@@ -294,6 +294,35 @@ void CspBridgeTester ::test_heartbeat_untracked_address() {
     ASSERT_TLM_aliveNodes(0, 0);
 }
 
+void CspBridgeTester ::test_outside_mcu_node() {
+    const U8 node = 10;
+    ASSERT_FALSE(McuNode(static_cast<McuNode::T>(node)).isValid());
+
+    this->injectHeartbeat(node, 1, 500);
+    this->injectHeartbeat(node, 2, 3);
+    ASSERT_EVENTS_NODE_REBOOTED_SIZE(0);
+
+    struct bac_fdir_alert fdir;
+    std::memset(&fdir, 0, sizeof(fdir));
+    fdir.severity = BAC_FDIR_ERROR;
+    fdir.error_code = 0x0102;
+    this->injectPacket(node, BAC_PORT_FDIR, reinterpret_cast<const U8*>(&fdir), static_cast<U32>(sizeof(fdir)));
+
+    struct bac_pwr_alert pwr;
+    std::memset(&pwr, 0, sizeof(pwr));
+    pwr.alert_type = BAC_PWR_UNDER_VOLTAGE;
+    pwr.rail_id = BAC_RAIL_5V_MAIN;
+    this->injectPacket(node, BAC_PORT_PWR_ALERT, reinterpret_cast<const U8*>(&pwr), static_cast<U32>(sizeof(pwr)));
+
+    ASSERT_EVENTS_MCU_FDIR_ALERT_SIZE(0);
+    ASSERT_EVENTS_MCU_POWER_ALERT_SIZE(0);
+    ASSERT_EVENTS_ERROR_SIZE(2);
+    ASSERT_EVENTS_ERROR(0, "FDIR alert from node 10 outside McuNode: level 2, code 0x0102");
+    ASSERT_EVENTS_ERROR(1, "power alert from node 10 outside McuNode: rail 3, type 0");
+    ASSERT_TLM_fdirAlertCount_SIZE(0);
+    ASSERT_TLM_pwrAlertCount_SIZE(0);
+}
+
 void CspBridgeTester ::test_send_mcu_cmd_ok() {
     const U16 seq = 0;  // fresh component: bac_cmd_msg sequence starts at zero
 
@@ -635,7 +664,7 @@ void CspBridgeTester ::test_heartbeat_counts() {
     ASSERT_TLM_mcu1HbCount(0, 1);
     ASSERT_TLM_mcu2HbCount_SIZE(0);
 
-    this->injectHeartbeat(9, 8);
+    this->injectHeartbeat(10, 8);
     ASSERT_TLM_epsHbCount_SIZE(2);
     ASSERT_TLM_mcu1HbCount_SIZE(1);
 

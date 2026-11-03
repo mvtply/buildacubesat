@@ -590,12 +590,19 @@ housekeeping to appear as telemetry.
 | Address | Node |
 |---|---|
 | 1 | EPS |
-| 2 | MCU-1 |
-| 3 | MCU-2 |
+| 8 | MCU-1 |
+| 9 | MCU-2 |
 | 24 | SBC (CM5, F Prime) |
 | 40 | Ground station |
 
 The header is the authority.
+
+Addresses come in bands, one per node class: 0 to 7 system (1 is the EPS, the
+power and safety authority), 8 to 15 small nodes, 16 to 23 medium nodes, 24 to
+31 large nodes, 40 to 47 ground, and 32 to 39 and 48 to 62 spare. A new node
+takes a free address in the band of its class, between 1 and 62: CFP2 carries
+the sender in 6 bits, so two addresses that differ only above bit 5 would
+alias in fragment reassembly, and 63 is reserved.
 
 **CSP application ports:**
 

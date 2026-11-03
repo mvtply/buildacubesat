@@ -4,8 +4,8 @@
 #
 # Simulates two STM32F405 nodes (MCU-1 and MCU-2) communicating over a
 # virtual CAN bus.  This matches the BAC PoC hardware setup:
-#   MCU-1 (Node A, CSP addr 2, server)
-#   MCU-2 (Node B, CSP addr 3, client)
+#   MCU-1 (Node A, CSP addr 8, server)
+#   MCU-2 (Node B, CSP addr 9, client)
 #
 # Usage (from small-node/):
 #   renode renode/scripts/dual-node.resc
@@ -29,7 +29,7 @@ $fixed_can ?= @renode/platforms/bac_stmcan.repl
 
 emulation CreateCANHub "canHub"
 
-# --- MCU-1 (Node A — server, CSP addr 2) ---
+# --- MCU-1 (Node A — server, CSP addr 8) ---
 
 mach create "mcu1"
 machine LoadPlatformDescription $platform
@@ -41,7 +41,7 @@ connector Connect sysbus.can1 canHub
 cpu PerformanceInMips 168
 showAnalyzer usart1
 
-# --- MCU-2 (Node B — client, CSP addr 3) ---
+# --- MCU-2 (Node B — client, CSP addr 9) ---
 
 mach create "mcu2"
 machine LoadPlatformDescription $platform
@@ -60,8 +60,8 @@ emulation SetGlobalQuantum "0.000025"
 
 echo "=== BAC CubeSat — Dual Node CAN Simulation ==="
 echo ""
-echo "  mcu1: Node A (server, CSP addr 2) — $node_a"
-echo "  mcu2: Node B (client, CSP addr 3) — $node_b"
+echo "  mcu1: Node A (server, CSP addr 8) — $node_a"
+echo "  mcu2: Node B (client, CSP addr 9) — $node_b"
 echo "  CAN:  canHub (500 kbps virtual bus)"
 echo ""
 echo "Commands:"
