@@ -146,9 +146,11 @@ struct __attribute__((packed)) bac_mcu_hk_pkt {
 	uint8_t  gnss_fix;      /**< GNSS fix status (enum bac_gnss_fix)      */
 	uint16_t seq;           /**< Monotonic sequence number                */
 
-	/* EPS power-rail state + padding (8 bytes) */
+	/* EPS power-rail and inhibit state + padding (8 bytes) */
 	uint8_t  pwr_rail_state; /**< EPS rail enable+PGOOD bitfield (see BAC_PWR_ST_* below); 0 on non-EPS nodes */
-	uint8_t  _reserved[7];  /**< Reserved for future use — pad to 64      */
+	uint8_t  inhibit_state;  /**< EPS inhibit lines (BAC_INHIBIT_ST_* below); 0 on non-EPS nodes */
+	uint16_t rf_inhibit_left_s; /**< Uptime left before RF_EN may rise (s); 0 once over */
+	uint8_t  _reserved[4];  /**< Reserved for future use — pad to 64      */
 };
 
 static_assert(sizeof(struct bac_mcu_hk_pkt) == 64, "bac_mcu_hk_pkt must be exactly 64 bytes (forces CSP fragmentation over CAN)");
@@ -166,6 +168,10 @@ static_assert(sizeof(struct bac_mcu_hk_pkt) == 64, "bac_mcu_hk_pkt must be exact
 #define BAC_PWR_ST_BKP_EN      (1U << 4) /* 3V3_BKP enable commanded       */
 #define BAC_PWR_ST_CHG_EN      (1U << 5) /* Battery charger enabled        */
 #define BAC_PWR_ST_CHARGING    (1U << 6) /* Charger STAT low (charging)    */
+
+/* Inhibit line bitfield carried in bac_mcu_hk_pkt.inhibit_state (0 on non-EPS nodes). */
+#define BAC_INHIBIT_ST_RF_EN         (1U << 0) /* RF_EN driven high              */
+#define BAC_INHIBIT_ST_RF_FORCED_LOW (1U << 1) /* RF_EN forced low by command    */
 
 /* ------------------------------------------------------------------ */
 /*  FDIR alert (BAC_PORT_FDIR — 12 bytes)                             */
@@ -266,6 +272,7 @@ enum bac_cmd_id {
 	BAC_CMD_ENTER_SAFE   = 4,  /**< Enter safe mode                      */
 	BAC_CMD_EXIT_SAFE    = 5,  /**< Return to nominal                    */
 	BAC_CMD_REBOOT       = 6,  /**< Reboot the MCU                       */
+	BAC_CMD_SET_RF_EN    = 7,  /**< payload[0]=0 forces RF_EN low, 1 lifts it */
 };
 
 /**

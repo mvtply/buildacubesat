@@ -94,8 +94,8 @@ the CAN H and L pin assignment for PCB layout reasons:
 | SYNC_PULSE | 10 | OBC → all | System-wide timing reference (rising edge, 0.1–1 Hz) |
 | SAFE_MODE | 11 | OBC → all | High = enter safe mode, shutdown non-essential functions |
 | 3V3_BKP_EN | 12 | OBC → all | Indicates main rails unavailable, use BKP power |
-| HDRM_EN | 13 | OBC → all | High = deploy hold-down release (30 min after BOOT) |
-| RF_EN | 14 | OBC → all | High = enable RF comms (45 min after BOOT) |
+| HDRM_EN | 13 | EPS → all | High = deploy hold-down release; held low by the EPS until its delay is defined |
+| RF_EN | 14 | EPS → all | High = enable RF comms; the EPS holds it low for 45 min of uptime, and the OBC can force it low by command |
 | PAYLOAD_EN | 15 | OBC → all | High = enable payload operations (per bus) |
 
 **Power rails:**

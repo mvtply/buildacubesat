@@ -20,6 +20,7 @@
 #include "services/fdir.h"
 #include "services/heartbeat.h"
 #include "services/hk.h"
+#include "services/inhibit.h"
 #include "services/param.h"
 #include "services/power.h"
 #include "services/pwr_alert.h"
@@ -438,6 +439,7 @@ void bac_eps_node_run(void)
 	}
 #endif
 
+	bac_inhibit_start();
 	bac_heartbeat_tx_start();
 	bac_hk_server_start();
 	bac_hk_publish_start();

@@ -42,6 +42,7 @@ target_sources_ifdef(CONFIG_BAC_WATCHDOG_EXT app PRIVATE src/services/watchdog.c
 target_sources_ifdef(CONFIG_BAC_FDIR app PRIVATE src/services/fdir.c)
 target_sources_ifdef(CONFIG_BAC_POWER_RAILS app PRIVATE src/services/power.c)
 target_sources_ifdef(CONFIG_BAC_PWR_ALERT app PRIVATE src/services/pwr_alert.c)
+target_sources_ifdef(CONFIG_BAC_RF_INHIBIT app PRIVATE src/services/inhibit.c)
 target_sources_ifdef(CONFIG_BAC_TIME app PRIVATE src/services/timekeep.c)
 target_sources_ifdef(CONFIG_ROCI_RADIO_SERVICE app PRIVATE src/services/roci_radio.c)
 

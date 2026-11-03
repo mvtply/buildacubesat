@@ -30,6 +30,10 @@ module BacSbc {
         seq: U16
         @ Anomalies raised since boot, delivered or not
         errorCount: U16
+        @ EPS inhibit line bitfield (BAC_INHIBIT_ST_*)
+        inhibitState: U8 format "0x{x}"
+        @ Uptime left before RF_EN may rise
+        rfInhibitLeft: U16 format "{} s"
     }
 
     @ MCU telecommand identifiers carried in bac_cmd_msg.cmd_id. Values are
@@ -42,6 +46,7 @@ module BacSbc {
         ENTER_SAFE = 4
         EXIT_SAFE = 5
         REBOOT = 6
+        SET_RF_EN = 7
     } default NOP
 
     @ Addressable MCU nodes on the CSP bus. Values are CSP node addresses;

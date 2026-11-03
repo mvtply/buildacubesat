@@ -28,6 +28,7 @@ static_assert(static_cast<int>(McuCmdId::ENTER_SAFE) == BAC_CMD_ENTER_SAFE,
               "McuCmdId::ENTER_SAFE must match bac_cmd_id");
 static_assert(static_cast<int>(McuCmdId::EXIT_SAFE) == BAC_CMD_EXIT_SAFE, "McuCmdId::EXIT_SAFE must match bac_cmd_id");
 static_assert(static_cast<int>(McuCmdId::REBOOT) == BAC_CMD_REBOOT, "McuCmdId::REBOOT must match bac_cmd_id");
+static_assert(static_cast<int>(McuCmdId::SET_RF_EN) == BAC_CMD_SET_RF_EN, "McuCmdId::SET_RF_EN must match bac_cmd_id");
 static_assert(static_cast<int>(McuParamId::RAIL_MON_MS) == BAC_PARAM_RAIL_MON_MS,
               "McuParamId::RAIL_MON_MS must match bac_param_id");
 static_assert(static_cast<int>(McuParamId::RAIL_RETRIES) == BAC_PARAM_RAIL_RETRIES,
@@ -298,7 +299,8 @@ void CspBridge ::handleHkPacket(U8 srcNode, const U8* data, U32 size) {
 
     const NodeHk tlm(hk->vbus_mV, hk->ibus_mA, hk->power_mW, hk->mcu_temp_mC, hk->pwr_rail_state,
                      hk->node_state, hk->uptime_s, hk->rtc_epoch, hk->can_tx_count,
-                     hk->can_rx_count, hk->can_err_count, hk->seq, hk->error_count);
+                     hk->can_rx_count, hk->can_err_count, hk->seq, hk->error_count, hk->inhibit_state,
+                     hk->rf_inhibit_left_s);
 
     switch (srcNode) {
         case BAC_NODE_MCU1:

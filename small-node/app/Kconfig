@@ -245,6 +245,33 @@ config BAC_PWR_OT_MC
 
 endif # BAC_PWR_ALERT
 
+config BAC_RF_INHIBIT
+	bool "EPS drives RF_EN and HDRM_EN, with the RF_EN inhibit timer"
+	depends on GPIO
+	default y if BAC_NODE_EPS
+	help
+	  RF_EN (PB2) and HDRM_EN (PB1) become EPS outputs, driven low during
+	  init. RF_EN rises once the uptime reaches BAC_RF_INHIBIT_S, unless a
+	  BAC_CMD_SET_RF_EN command forces it low, and a request to lift the
+	  force is refused until then. The deployment switch powers the EPS,
+	  so the uptime counts from deployment, and a reset starts it again.
+	  HDRM_EN stays low until its own delay is defined.
+
+config BAC_BENCH_IMAGE
+	bool "Bench image, never flown"
+	help
+	  Set by eps_bench.conf. Allows a shorter BAC_RF_INHIBIT_S.
+
+config BAC_RF_INHIBIT_S
+	int "Uptime before RF_EN may rise (s)"
+	depends on BAC_RF_INHIBIT
+	default 2700
+	range 0 2700 if BAC_BENCH_IMAGE
+	range 2700 2700
+	help
+	  45 minutes. A shorter value needs BAC_BENCH_IMAGE: in any other
+	  image it is outside the active range and the build stops.
+
 config BAC_TIME
 	bool "EPS real-time clock and time distribution (port 10)"
 	depends on LIBCSP

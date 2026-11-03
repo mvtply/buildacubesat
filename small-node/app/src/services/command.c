@@ -17,6 +17,7 @@
 #include "csp_setup.h"
 
 #include "eps_node.h"
+#include "inhibit.h"
 #include "power.h"
 
 LOG_MODULE_REGISTER(command, CONFIG_LOG_DEFAULT_LEVEL);
@@ -85,6 +86,8 @@ static int8_t exec_cmd(const struct bac_cmd_msg *cmd)
 	case BAC_CMD_EXIT_SAFE:
 		bac_eps_set_mode(BAC_STATE_NOMINAL);
 		return 0;
+	case BAC_CMD_SET_RF_EN:
+		return clamp_status(bac_rf_en_set(cmd->payload[0] != 0U));
 	case BAC_CMD_REBOOT:
 		LOG_WRN("reboot commanded");
 		return 0;
