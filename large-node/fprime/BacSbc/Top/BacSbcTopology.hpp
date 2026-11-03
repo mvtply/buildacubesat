@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
 // ======================================================================
 // \title  BacSbcTopology.hpp
 // \brief header file containing the topology instantiation definitions

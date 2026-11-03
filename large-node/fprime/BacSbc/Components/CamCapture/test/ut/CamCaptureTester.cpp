@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
 // ======================================================================
 // \title  CamCaptureTester.cpp
 // \brief  cpp file for CamCapture unit tests

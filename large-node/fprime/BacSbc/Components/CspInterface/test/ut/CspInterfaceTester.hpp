@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
 // ======================================================================
 // \title  CspInterfaceTester.hpp
 // \brief  hpp file for CspInterface unit test harness

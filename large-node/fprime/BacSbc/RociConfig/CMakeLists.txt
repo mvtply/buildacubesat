@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+
 register_fprime_config(
     "RociConfig"
     CONFIGURATION_OVERRIDES

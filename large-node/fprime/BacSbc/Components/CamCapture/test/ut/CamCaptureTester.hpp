@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
 // ======================================================================
 // \title  CamCaptureTester.hpp
 // \brief  hpp file for CamCapture unit test harness

@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
 // ======================================================================
 // \title  BacSbcTopologyDefs.hpp
 // \brief required header file containing the required definitions for the topology autocoder

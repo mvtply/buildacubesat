@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
 // ======================================================================
 // \title  CspBridgeTester.hpp
 // \brief  hpp file for CspBridge unit test harness
