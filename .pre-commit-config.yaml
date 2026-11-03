@@ -22,6 +22,12 @@ repos:
       - id: check-added-large-files
         args: [--maxkb=256]
 
+  # ── Licensing — REUSE (SPDX tag on every file, see REUSE.toml) ───
+  - repo: https://github.com/fsfe/reuse-tool
+    rev: v6.3.0
+    hooks:
+      - id: reuse
+
   # ── Code formatting — Zephyr/Linux kernel style ──────────────────
   - repo: https://github.com/pre-commit/mirrors-clang-format
     rev: v18.1.8
