@@ -97,13 +97,16 @@ Logs and the CAN capture are left in `e2e-out/` for inspection.
 The radio-node foundation (#172) can also run against native F Prime over
 virtual CAN using `small-node/renode/scripts/radio-socketcan.resc`. See the
 [radio build and simulation guide](../../small-node/docs/BAC-FSW-SUM-002.md#7-renode-to-native-f-prime-over-can)
-for build and launch commands. In Dev Kit v1 the radio occupies the MCU1 slot
+for build and launch commands. In Dev Kit v1 the radio occupies an MCU slot
 fitted with the LR2021 function board, not an extra node alongside MCU1/MCU2.
-It uses that slot's current address 2 (SBC address 24), so do not run a second
-MCU1/address-2 instance on the same bus.
+Its address comes from the slot overlay, 8 with `slot_mcu1.conf` and 9 with
+`slot_mcu2.conf` (SBC address 24), so do not run two images for the same slot
+on the bus.
 
 Check heartbeats and 64-byte housekeeping packets through the existing
-`BacSbc.cspBridge.mcu1HbCount`, `mcu1Hk` and `aliveNodes` channels. This
+`BacSbc.cspBridge.mcu1HbCount`, `mcu1Hk` and `aliveNodes` (bit 8, `0x100`)
+channels in the MCU1 slot, or `mcu2HbCount`, `mcu2Hk` and bit 9 (`0x200`) in
+the MCU2 slot. This
 validates CAN/CSP integration only: sensor values are placeholders, no LoRa
 link is modeled, and RF transmission remains disabled. Renode running slower
 than wall clock can cause native F Prime liveness warnings.

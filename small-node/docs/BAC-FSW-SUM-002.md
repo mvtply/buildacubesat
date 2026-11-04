@@ -1,7 +1,7 @@
 # BAC-FSW-SUM-002 – Radio Node Build and Simulation Guide
 
 **Document ID:** BAC-FSW-SUM-002
-**Version:** 0.2.0 (Draft)
+**Version:** 0.3.0 (Draft)
 **Date:** 2026-11-03
 **Status:** Draft – software foundation; no radio backend or carrier validation
 **License:** CC BY-SA 4.0
@@ -35,23 +35,25 @@ From the repository root, in the initialized Zephyr/west environment:
 
 ```sh
 west build -b micromod_stm32f405 small-node/app -d build-radio -- \
-  -DBOARD_ROOT="$PWD/small-node" -DEXTRA_CONF_FILE=radio_node.conf
+  -DBOARD_ROOT="$PWD/small-node" \
+  -DEXTRA_CONF_FILE="radio_node.conf;slot_mcu1.conf"
 ```
 
-In Dev Kit v1, `radio_node.conf` fills the MCU1 slot with the LR2021 function
-board, rather than adding a node alongside MCU1 and MCU2. It uses that slot's
-current address **2**, with the SBC at **24**. This adds no permanent radio
-address allocation. Do not run a second MCU1/address-2 instance on the same
-CAN bus. Override the address/peer for an isolated bench if needed. The CI
-build matrix includes this configuration; a future slot-address migration
-must update this configuration and its examples together (#160).
+In Dev Kit v1 the radio is one of the MCU slots, fitted with the LR2021
+function board, rather than a node alongside MCU1 and MCU2. It has no address
+of its own: `radio_node.conf` holds the radio features, and a slot overlay
+sets the address allocated to that slot in `shared/include/bac/node_ids.h`,
+**8** with `slot_mcu1.conf` and **9** with `slot_mcu2.conf`. The SBC is at
+**24**. Do not run two images for the same slot on one CAN bus. Override the
+address or peer for an isolated bench if needed. The CI build matrix builds
+the radio in the MCU1 slot.
 
 ## 4. Startup and Operating Limits
 
 Expected console output includes:
 
 ```text
-Radio node starting, CSP address 2, peer 24
+Radio node starting, CSP address 8, peer 24
 Radio unavailable (-19); RF_EN=-19, TX disabled
 Radio node bus services started
 Heartbeat TX started
@@ -59,7 +61,8 @@ HK server started on port 11
 HK publish started
 ```
 
-Thread startup messages may appear in a different order. `-19` is `-ENODEV`:
+Thread startup messages may appear in a different order, and the address
+reads 9 in the MCU2 slot. `-19` is `-ENODEV`:
 the default configuration has neither a radio backend nor RF_EN input wiring.
 CSP initialization failures remain fatal; an unavailable radio is non-fatal.
 
@@ -126,7 +129,7 @@ To boot the complete runtime without a MicroMod or a radio:
 
 ```sh
 west build -b native_sim/native/64 small-node/app -d build-radio-native -- \
-  -DEXTRA_CONF_FILE=radio_node.conf -DCONFIG_PICOLIBC=y
+  -DEXTRA_CONF_FILE="radio_node.conf;slot_mcu1.conf" -DCONFIG_PICOLIBC=y
 build-radio-native/zephyr/zephyr.exe -stop_at=2
 ```
 
@@ -167,13 +170,15 @@ large-node/fprime/build-artifacts/Linux/BacSbc/bin/BacSbc -c vcan0
 
 To connect to a separately running GDS IP server, append
 `-a 127.0.0.1 -p 50000`, adjusting the address and port as needed. All processes
-must share the same network namespace. The default firmware appears in the
-existing `BacSbc.cspBridge.mcu1HbCount` and `mcu1Hk` channels; `aliveNodes` bit 2
-(`0x4`) indicates node 2 is alive. Do not run another node with address 2 on
-this bus. `candump vcan0` shows CAN traffic and `nc localhost 3461` reads UART.
+must share the same network namespace. In the MCU1 slot the firmware appears
+in the existing `BacSbc.cspBridge.mcu1HbCount` and `mcu1Hk` channels, and
+`aliveNodes` bit 8 (`0x100`) shows node 8 alive. In the MCU2 slot it appears
+in `mcu2HbCount` and `mcu2Hk`, with bit 9 (`0x200`). Do not run another image
+for the same slot on this bus. `candump vcan0` shows CAN traffic and
+`nc localhost 3461` reads UART.
 
 Check that F Prime receives heartbeats and 64-byte HK packets and that the
-MCU1 heartbeat count and HK sequence advance. Sensor values remain the existing
+heartbeat count and HK sequence of the slot advance. Sensor values remain the existing
 placeholders. This is a manual CAN/CSP integration entry point, not
 an automated E2E assertion suite or a LoRa/RF simulation. The existing
 `tests/e2e/run.sh` and checker remain EPS-specific. When launching Renode from
@@ -213,3 +218,4 @@ bench validation. Renode radio modeling is discussed separately in issue #173.
 |---------|------|---------|
 | 0.1.0 | 2026-10-28 | Initial draft: radio-node foundation build, inhibit behavior, native verification and manual Renode/F Prime CAN integration (#172). |
 | 0.2.0 | 2026-11-03 | Confirmed document ID; MCU1-slot framing; safe RF_EN input property; large RX buffers and LED-driver regression; confirmed 12 MHz HSE (#191); EPS inhibit ownership (#192). |
+| 0.3.0 | 2026-11-03 | Address from the slot overlay, `slot_mcu1.conf` (8) or `slot_mcu2.conf` (9), after the MCU band move (#160): build commands, console line, channels and `aliveNodes` bits. |

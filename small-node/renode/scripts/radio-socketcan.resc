@@ -2,9 +2,9 @@
 #
 # Radio-node foundation bridged to native F Prime over SocketCAN (#172).
 # Models the MicroMod processor and CAN, not a LoRa peripheral or RF link.
-# The default firmware fills the Dev Kit v1 MCU1 slot (address 2), fitted
-# with the LR2021 function board, with the SBC at 24. It is not an extra node;
-# do not run a second MCU1/address-2 instance on the same bus.
+# The firmware fills a Dev Kit v1 MCU slot fitted with the LR2021 function
+# board, at the address of its slot overlay (slot_mcu1.conf 8, slot_mcu2.conf 9),
+# with the SBC at 24. Do not run two images for the same slot on the bus.
 #
 # Run from small-node/ after creating a Linux vcan interface:
 #   sudo ./renode/tools/setup-vcan.sh
@@ -12,7 +12,7 @@
 #       -e "include @renode/scripts/radio-socketcan.resc" -e "start"
 #
 # Override variables with `-e` commands before including this script:
-#   $bin       – radio_node.conf firmware ELF (default: ../build-radio/...)
+#   $bin       – radio_node.conf plus slot overlay ELF (default: ../build-radio/...)
 #   $platform  – processor platform description
 #   $fixed_can – repository-local bxCAN replacement description
 #   $vcan      – existing host SocketCAN interface (default: vcan0)
