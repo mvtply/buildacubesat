@@ -1,8 +1,8 @@
 # BAC-FSW-SUM-001 – EPS Build, Flash and Bring-up Guide
 
 **Document ID:** BAC-FSW-SUM-001
-**Version:** 0.2.1 (Draft)
-**Date:** 2026-10-21
+**Version:** 0.3.0 (Draft)
+**Date:** 2026-11-02
 **Status:** Draft – bring-up in progress on EPS Main Board v2r3.1
 **License:** CC BY-SA 4.0
 
@@ -165,6 +165,20 @@ west build -b eps_stm32f405 small-node/app -p always -- \
 ```
 
 Output: `build/zephyr/zephyr.hex` and `.elf`.
+
+**Board revision.** The `eps_stm32f405` target defaults to board revision
+2.4.0, the EPS Main Board v2r4, whose INA219 shunts (R401, R601, R602) are
+20 mΩ. A v2r3.1 board has 2 mΩ shunts and needs revision 2.3.1, which keeps
+their calibration:
+
+```sh
+west build -b eps_stm32f405@2.3.1 small-node/app -p always -- \
+  -DDTC=/usr/bin/dtc \
+  -DEXTRA_CONF_FILE="eps_node.conf"
+```
+
+The default build reads the currents of a v2r3.1 board ten times too low. The
+current-sense ranges are in section 10.
 
 ---
 
@@ -576,12 +590,19 @@ housekeeping to appear as telemetry.
 | Address | Node |
 |---|---|
 | 1 | EPS |
-| 2 | MCU-1 |
-| 3 | MCU-2 |
+| 8 | MCU-1 |
+| 9 | MCU-2 |
 | 24 | SBC (CM5, F Prime) |
 | 40 | Ground station |
 
 The header is the authority.
+
+Addresses come in bands, one per node class: 0 to 7 system (1 is the EPS, the
+power and safety authority), 8 to 15 small nodes, 16 to 23 medium nodes, 24 to
+31 large nodes, 40 to 47 ground, and 32 to 39 and 48 to 62 spare. A new node
+takes a free address in the band of its class, between 1 and 62: CFP2 carries
+the sender in 6 bits, so two addresses that differ only above bit 5 would
+alias in fragment reassembly, and 63 is reserved.
 
 **CSP application ports:**
 
@@ -611,6 +632,50 @@ Ports 14, 15 and 18 are allocated but have no server yet.
 | I2C2 (`i2c@40005800`) | 0x42 | INA219, charger |
 | I2C2 (`i2c@40005800`) | 0x45 | INA219, 5V rail |
 
+**INA219 current-sense ranges.** The range of each channel is a devicetree
+setting: `pg` sets the gain and `lsb-microamp` the current LSB, which the
+Zephyr 3.7.1 driver counts in units of 10 µA despite its name. Revision 2.4.0
+(v2r4, 20 mΩ shunts) sets:
+
+| Channel | Address | Range | `pg` | `lsb-microamp` | Calibration |
+|---|---|---|---|---|---|
+| 3V3 regulator output (U602) | 0x40 | 4 A | 1 (±80 mV) | 13 (130 µA) | 15753 |
+| Charger input (U401) | 0x42 | 2 A | 0 (±40 mV) | 7 (70 µA) | 29257 |
+| 5V regulator output (U601) | 0x45 | 4 A | 1 (±80 mV) | 13 (130 µA) | 15753 |
+
+The bus range is 16 V on the regulator outputs and 32 V on the charger input,
+since the USB-C PD request can be set up to 20 V. Revision 2.3.1 (v2r3.1, 2 mΩ)
+keeps the INA219 power-on gain and bus range, with `lsb-microamp` 500.
+
+A board with a different module can select another range for a channel in an
+overlay passed with `-DEXTRA_DTC_OVERLAY_FILE`:
+
+| Range | `pg` | `lsb-microamp` | Status |
+|---|---|---|---|
+| 2 A | 0 | 7 | default on the charger input |
+| 4 A | 1 | 13 | default on the regulator outputs |
+| 8 A | 2 | 25 | experimental |
+
+```dts
+&ina219_5v {
+	pg = <2>;
+	lsb-microamp = <25>;
+};
+```
+
+Limits of the larger ranges: the shunts are rated 1 W, so continuous current
+tops out near 7 A and 8 A is for peaks only. The resolution stays at 0.5 mA in
+every range, set by the 10 µV shunt-voltage step, and the larger ranges bring
+larger offset and gain error, so small currents read less accurately. Above
+4 A, the module's own current path (pads, traces, the socket pins of a
+development build) is the user's responsibility. The build fails when
+`lsb-microamp` is too small to cover the range set by `pg`.
+
+The boot log prints the shunt, range and LSB of each channel, and the
+parameter service returns the range in mA: 0x30 for the 3V3 output, 0x31 for
+the charger input and 0x32 for the 5V output (`RANGE_3V3_MA`, `RANGE_CHG_MA`
+and `RANGE_5V_MA` in the `READ_MCU_PARAM` command of F Prime).
+
 ---
 
 ## 11. Related documents
@@ -638,6 +703,7 @@ by someone actually trying this end to end.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 0.3.0 | 2026-11-02 | Gui (community) | Board revisions of the EPS target in section 5: 2.4.0 (v2r4, 20 mΩ INA219 shunts) is the default and 2.3.1 keeps the 2 mΩ calibration of v2r3.1. INA219 current-sense ranges in section 10: the defaults, the selectable ranges with their limits, and where the active range shows. |
 | 0.2.1 | 2026-10-21 | Manuel | Corrected section 4 (JP102 only matters on battery power), section 8 (the split termination is fitted but its solder jumpers ship open on v2r3.x and v2r4; the slcan bitrate is set by `-s6`) and the prerequisite wording; noted the command-line Kconfig override and its caching in section 5. |
 | 0.2.0 | 2026-08-30 | Gui (community) | Added the protocol-agreement and traffic tables to section 8: what is symmetric by construction (same libcsp module, CFP2, shared message structs) and what has to be set consistently by hand (bit rate, frame format, address, RX acceptance), the receive asymmetry between the two transports, and the note that the sample point is not pinned on either side. |
 | 0.1.0 | 2026-08-29 | Gui (community), from the maintainer's bench draft | Initial release. Build, flash and bring-up for the EPS Main Board v2r3.1; USB shell and CSP-over-UART bench interfaces; CAN over bacBus v4r2 with the corrected pin order and the termination jumper defaults; native F Prime ground segment. Supersedes the bring-up notes in issue #96. |

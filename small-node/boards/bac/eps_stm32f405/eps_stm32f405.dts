@@ -7,6 +7,7 @@
  * Dual CAN via 2x TCAN334G transceivers (bacBus v4r1, single M.2).
  * I2C1: ADS1115 (0x48), TMP1075 (0x49).
  * I2C2: INA219 x3 (0x40 regulator 3V3, 0x42 charger module, 0x45 regulator 5V).
+ * Revision 2.4.0 is EPS v2r4 (20 mOhm shunts), 2.3.1 is v2r3.1 (2 mOhm, eps_stm32f405_2_3_1.overlay).
  * Battery voltage is measured via ADS1115 AIN0 (single-ended through GND)
  * with the R207/R208 divider on the battery-pack sheet, not via an INA219.
  *
@@ -100,23 +101,11 @@
 		};
 
 		/*
-		 * HDRM_EN, RF_EN and PAYLOAD_EN are inputs in the EPS role
+		 * PAYLOAD_EN is an input in the EPS role
 		 * per bac-hardware/eps/main-board/README.md §8 (Dir column),
 		 * driven by the OBC across bacBus. Pull-down resistors live
 		 * on the schematic, so no bias property here.
 		 */
-		hdrm_en_in: hdrm-en-in {
-			gpios = <&gpiob 1 GPIO_ACTIVE_HIGH>;
-			label = "HDRM_EN (PB1)";
-			zephyr,code = <26>;
-		};
-
-		rf_en_in: rf-en-in {
-			gpios = <&gpiob 2 GPIO_ACTIVE_HIGH>;
-			label = "RF_EN (PB2)";
-			zephyr,code = <27>;
-		};
-
 		payload_en_in: payload-en-in {
 			gpios = <&gpiod 2 GPIO_ACTIVE_HIGH>;
 			label = "PAYLOAD_EN (PD2)";
@@ -200,6 +189,16 @@
 		wdi_ext: wdi-ext {
 			gpios = <&gpioc 13 GPIO_ACTIVE_HIGH>;
 			label = "WDI_EXT (PC13)";
+		};
+
+		hdrm_en: hdrm-en {
+			gpios = <&gpiob 1 GPIO_ACTIVE_HIGH>;
+			label = "HDRM_EN (PB1)";
+		};
+
+		rf_en: rf-en {
+			gpios = <&gpiob 2 GPIO_ACTIVE_HIGH>;
+			label = "RF_EN (PB2)";
 		};
 	};
 };
@@ -333,24 +332,32 @@
 	clock-frequency = <I2C_BITRATE_FAST>;
 	status = "okay";
 
+	/* lsb-microamp counts 10 uA in the 3.7.1 driver (INA219_SI_MUL); R401, R601, R602 are 20 mOhm */
+
 	ina219_3v3: ina219@40 {
 		compatible = "ti,ina219";
 		reg = <0x40>;
-		shunt-milliohm = <2>;
-		lsb-microamp = <500>;
+		shunt-milliohm = <20>;
+		lsb-microamp = <13>; /* 130 uA, cal 15753 */
+		pg = <1>; /* 80 mV, 4 A */
+		brng = <0>; /* 16 V */
 	};
 
 	ina219_chg: ina219@42 {
 		compatible = "ti,ina219";
 		reg = <0x42>;
-		shunt-milliohm = <2>;
-		lsb-microamp = <500>;
+		shunt-milliohm = <20>;
+		lsb-microamp = <7>; /* 70 uA, cal 29257 */
+		pg = <0>; /* 40 mV, 2 A */
+		brng = <1>; /* 32 V, VIN from USB-C PD up to 20 V */
 	};
 
 	ina219_5v: ina219@45 {
 		compatible = "ti,ina219";
 		reg = <0x45>;
-		shunt-milliohm = <2>;
-		lsb-microamp = <500>;
+		shunt-milliohm = <20>;
+		lsb-microamp = <13>; /* 130 uA, cal 15753 */
+		pg = <1>; /* 80 mV, 4 A */
+		brng = <0>; /* 16 V */
 	};
 };

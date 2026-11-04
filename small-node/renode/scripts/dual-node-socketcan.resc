@@ -39,7 +39,7 @@ $vcan     ?= "vcan0"
 
 emulation CreateCANHub "canHub"
 
-# --- MCU-1 (Node A — server, CSP addr 2) ---
+# --- MCU-1 (Node A — server, CSP addr 8) ---
 
 mach create "mcu1"
 machine LoadPlatformDescription $platform
@@ -51,7 +51,7 @@ connector Connect sysbus.can1 canHub
 cpu PerformanceInMips 168
 showAnalyzer usart1
 
-# --- MCU-2 (Node B — client, CSP addr 3) ---
+# --- MCU-2 (Node B — client, CSP addr 9) ---
 
 mach create "mcu2"
 machine LoadPlatformDescription $platform
@@ -75,8 +75,8 @@ emulation SetGlobalQuantum "0.000025"
 
 echo "=== BAC CubeSat — Dual Node + SocketCAN Bridge ==="
 echo ""
-echo "  mcu1: Node A (server, CSP addr 2) — $node_a"
-echo "  mcu2: Node B (client, CSP addr 3) — $node_b"
+echo "  mcu1: Node A (server, CSP addr 8) — $node_a"
+echo "  mcu2: Node B (client, CSP addr 9) — $node_b"
 echo "  CAN:  canHub → host $vcan"
 echo ""
 echo "Host integration:"

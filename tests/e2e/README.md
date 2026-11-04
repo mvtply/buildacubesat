@@ -92,6 +92,26 @@ ports are published; nothing is reachable from outside the container.
 The exit status is the result: zero when every check passes, one otherwise.
 Logs and the CAN capture are left in `e2e-out/` for inspection.
 
+## Radio-Node Integration (Manual)
+
+The radio-node foundation (#172) can also run against native F Prime over
+virtual CAN using `small-node/renode/scripts/radio-socketcan.resc`. See the
+[radio build and simulation guide](../../small-node/docs/BAC-FSW-SUM-002.md#7-renode-to-native-f-prime-over-can)
+for build and launch commands. In Dev Kit v1 the radio occupies the MCU1 slot
+fitted with the LR2021 function board, not an extra node alongside MCU1/MCU2.
+It uses that slot's current address 2 (SBC address 24), so do not run a second
+MCU1/address-2 instance on the same bus.
+
+Check heartbeats and 64-byte housekeeping packets through the existing
+`BacSbc.cspBridge.mcu1HbCount`, `mcu1Hk` and `aliveNodes` channels. This
+validates CAN/CSP integration only: sensor values are placeholders, no LoRa
+link is modeled, and RF transmission remains disabled. Renode running slower
+than wall clock can cause native F Prime liveness warnings.
+
+`run.sh` and `check_protocol.py` remain EPS-specific; do not pass the radio
+firmware as `--eps-elf`. The radio scenario is not yet part of the automated
+suite or its pass/fail result.
+
 ## Checking the Checker
 
 `check_protocol.py` is exercised against synthetic captures during

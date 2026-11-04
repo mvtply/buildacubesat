@@ -15,10 +15,12 @@
 #include <bac/pwr_rails.h>
 
 #include "csp_setup.h"
+#include "sensors/ina219.h"
 #include "services/command.h"
 #include "services/fdir.h"
 #include "services/heartbeat.h"
 #include "services/hk.h"
+#include "services/inhibit.h"
 #include "services/param.h"
 #include "services/power.h"
 #include "services/pwr_alert.h"
@@ -409,6 +411,7 @@ void bac_eps_node_run(void)
 {
 	LOG_INF("EPS node starting, CSP address %d, peer %d", CONFIG_BAC_NODE_ADDRESS,
 		CONFIG_BAC_PEER_ADDRESS);
+	bac_ina219_log_ranges();
 
 	atomic_set(&led_state, (atomic_val_t)BAC_EPS_LED_INIT);
 	atomic_set(&node_mode, (atomic_val_t)BAC_STATE_NOMINAL);
@@ -436,6 +439,7 @@ void bac_eps_node_run(void)
 	}
 #endif
 
+	bac_inhibit_start();
 	bac_heartbeat_tx_start();
 	bac_hk_server_start();
 	bac_hk_publish_start();

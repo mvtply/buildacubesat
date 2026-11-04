@@ -98,6 +98,8 @@ jobs:
           - board: micromod_stm32f405
             overlay: node_b.conf
           - board: micromod_stm32f405
+            overlay: radio_node.conf
+          - board: micromod_stm32f405
             overlay: weact_t2_server.conf
           - board: micromod_stm32f405
             overlay: weact_t2_client.conf
@@ -143,6 +145,8 @@ jobs:
             overlay: eps_t4.conf
           - board: eps_stm32f405
             overlay: "eps_node.conf;eps_bench.conf"
+          - board: eps_stm32f405@2.3.1
+            overlay: eps_node.conf
 
     steps:
       - name: Checkout

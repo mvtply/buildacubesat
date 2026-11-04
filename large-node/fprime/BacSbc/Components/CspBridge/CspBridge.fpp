@@ -32,6 +32,10 @@ module BacSbc {
         seq: U16
         @ Anomalies raised since boot, delivered or not
         errorCount: U16
+        @ EPS inhibit line bitfield (BAC_INHIBIT_ST_*)
+        inhibitState: U8 format "0x{x}"
+        @ Uptime left before RF_EN may rise
+        rfInhibitLeft: U16 format "{} s"
     }
 
     @ MCU telecommand identifiers carried in bac_cmd_msg.cmd_id. Values are
@@ -44,13 +48,14 @@ module BacSbc {
         ENTER_SAFE = 4
         EXIT_SAFE = 5
         REBOOT = 6
+        SET_RF_EN = 7
     } default NOP
 
     @ Addressable MCU nodes on the CSP bus. Values are CSP node addresses;
     @ compile-time checked against bac/node_ids.h in CspBridge.cpp.
     enum McuNode: U8 {
-        MCU1 = 2
-        MCU2 = 3
+        MCU1 = 8
+        MCU2 = 9
         EPS = 1
     } default EPS
 
@@ -95,6 +100,9 @@ module BacSbc {
         BAT_UV_MV = 0x26
         BAT_OV_MV = 0x27
         OT_MC = 0x28
+        RANGE_3V3_MA = 0x30
+        RANGE_CHG_MA = 0x31
+        RANGE_5V_MA = 0x32
     } default RAIL_MON_MS
 
     @ CSP-to-F-Prime bridge component.
@@ -170,10 +178,10 @@ module BacSbc {
         #     BAC_PORT_HK. One NodeHk channel per source node so each node's
         #     telemetry is unambiguous on the ground side. ---
 
-        @ Decoded housekeeping from MCU-1 (CSP node 2).
+        @ Decoded housekeeping from MCU-1 (CSP node 8).
         telemetry mcu1Hk: NodeHk
 
-        @ Decoded housekeeping from MCU-2 (CSP node 3).
+        @ Decoded housekeeping from MCU-2 (CSP node 9).
         telemetry mcu2Hk: NodeHk
 
         @ Decoded housekeeping from the EPS node (CSP node 1).

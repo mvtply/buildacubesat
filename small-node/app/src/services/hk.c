@@ -24,6 +24,7 @@
 #include "sensors/tmp1075.h"
 #include "sensors/ina219.h"
 #include "sensors/ads1115.h"
+#include "inhibit.h"
 #include "power.h"
 #include "timekeep.h"
 
@@ -273,6 +274,8 @@ void bac_hk_fill(struct bac_mcu_hk_pkt *pkt, uint16_t seq)
 
 	/* EPS power-rail enable + PGOOD bits (0 on non-EPS nodes; see msg_defs.h). */
 	pkt->pwr_rail_state = bac_power_rail_state();
+	pkt->inhibit_state = bac_inhibit_state();
+	pkt->rf_inhibit_left_s = (uint16_t)MIN(bac_rf_inhibit_left_s(), UINT16_MAX);
 }
 
 static void hk_server_task(void *p1, void *p2, void *p3)

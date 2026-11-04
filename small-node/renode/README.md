@@ -91,6 +91,13 @@ nominal trace the PGOOD pins can be forced high in the Renode monitor
 with `sysbus.gpioPortC WritePin 1 true; sysbus.gpioPortC WritePin 2 true`
 before `start`.
 
+### Radio-Node Foundation with SocketCAN
+
+`scripts/radio-socketcan.resc` connects one radio-node firmware instance to
+native F Prime over virtual CAN, with UART on TCP port 3461. See the
+[radio-node guide](../docs/BAC-FSW-SUM-002.md#7-renode-to-native-f-prime-over-can)
+for build and launch commands. This models CAN/CSP integration, not LoRa RF.
+
 ### Automated Tests
 
 ```bash
@@ -122,7 +129,8 @@ renode/
 │   ├── single-node-eps.resc          1 MCU (EPS Main Board v2r3) – EPS node app
 │   ├── dual-node.resc                2 MCUs via virtual CAN bus (GUI mode)
 │   ├── dual-node-headless.resc       2 MCUs headless – UART via TCP sockets
-│   └── dual-node-socketcan.resc      2 MCUs + SocketCAN bridge to host
+│   ├── dual-node-socketcan.resc      2 MCUs + SocketCAN bridge to host
+│   └── radio-socketcan.resc          Radio foundation + SocketCAN (see ../docs/BAC-FSW-SUM-002.md)
 ├── tests/
 │   ├── t1_can_raw.robot              T1: Raw CAN TX/RX (100 frames)
 │   ├── t2_csp_ping.robot             T2: CSP Ping (10 exchanges)

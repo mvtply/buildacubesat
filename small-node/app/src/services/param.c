@@ -13,6 +13,7 @@
 #include <bac/csp_ports.h>
 #include <bac/msg_defs.h>
 #include "csp_setup.h"
+#include "sensors/ina219.h"
 
 LOG_MODULE_REGISTER(param, CONFIG_LOG_DEFAULT_LEVEL);
 
@@ -50,6 +51,11 @@ static const struct param_entry param_table[] = {
 	{BAC_PARAM_BAT_UV_MV, CONFIG_BAC_PWR_BAT_UV_MV},
 	{BAC_PARAM_BAT_OV_MV, CONFIG_BAC_PWR_BAT_OV_MV},
 	{BAC_PARAM_OT_MC, CONFIG_BAC_PWR_OT_MC},
+#endif
+#if defined(CONFIG_BAC_SENSOR_INA219)
+	{BAC_PARAM_3V3_RANGE_MA, BAC_INA219_RANGE_MA(DT_NODELABEL(ina219_3v3))},
+	{BAC_PARAM_CHG_RANGE_MA, BAC_INA219_RANGE_MA(DT_NODELABEL(ina219_chg))},
+	{BAC_PARAM_5V_RANGE_MA, BAC_INA219_RANGE_MA(DT_NODELABEL(ina219_5v))},
 #endif
 };
 

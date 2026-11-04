@@ -182,9 +182,11 @@ void CspBridgeTester ::test_hk_decode() {
     hk.pwr_rail_state = BAC_PWR_ST_VREG1_EN | BAC_PWR_ST_VREG1_PGOOD | BAC_PWR_ST_BKP_EN;
     hk.seq = 4321;
     hk.error_count = 7;
+    hk.inhibit_state = BAC_INHIBIT_ST_RF_FORCED_LOW;
+    hk.rf_inhibit_left_s = 1234;
 
     const NodeHk expected(7400, -150, 1110, 25500, hk.pwr_rail_state, BAC_STATE_NOMINAL, 3600, 1800000123U, 42, 43, 2,
-                          4321, 7);
+                          4321, 7, BAC_INHIBIT_ST_RF_FORCED_LOW, 1234);
 
     // EPS node routes to the epsHk channel
     this->injectPacket(BAC_NODE_EPS, BAC_PORT_HK, reinterpret_cast<const U8*>(&hk), static_cast<U32>(sizeof(hk)));
@@ -292,6 +294,35 @@ void CspBridgeTester ::test_heartbeat_untracked_address() {
     this->injectHeartbeat(64, 1);
     this->invoke_to_schedIn(0, 0);
     ASSERT_TLM_aliveNodes(0, 0);
+}
+
+void CspBridgeTester ::test_outside_mcu_node() {
+    const U8 node = 10;
+    ASSERT_FALSE(McuNode(static_cast<McuNode::T>(node)).isValid());
+
+    this->injectHeartbeat(node, 1, 500);
+    this->injectHeartbeat(node, 2, 3);
+    ASSERT_EVENTS_NODE_REBOOTED_SIZE(0);
+
+    struct bac_fdir_alert fdir;
+    std::memset(&fdir, 0, sizeof(fdir));
+    fdir.severity = BAC_FDIR_ERROR;
+    fdir.error_code = 0x0102;
+    this->injectPacket(node, BAC_PORT_FDIR, reinterpret_cast<const U8*>(&fdir), static_cast<U32>(sizeof(fdir)));
+
+    struct bac_pwr_alert pwr;
+    std::memset(&pwr, 0, sizeof(pwr));
+    pwr.alert_type = BAC_PWR_UNDER_VOLTAGE;
+    pwr.rail_id = BAC_RAIL_5V_MAIN;
+    this->injectPacket(node, BAC_PORT_PWR_ALERT, reinterpret_cast<const U8*>(&pwr), static_cast<U32>(sizeof(pwr)));
+
+    ASSERT_EVENTS_MCU_FDIR_ALERT_SIZE(0);
+    ASSERT_EVENTS_MCU_POWER_ALERT_SIZE(0);
+    ASSERT_EVENTS_ERROR_SIZE(2);
+    ASSERT_EVENTS_ERROR(0, "FDIR alert from node 10 outside McuNode: level 2, code 0x0102");
+    ASSERT_EVENTS_ERROR(1, "power alert from node 10 outside McuNode: rail 3, type 0");
+    ASSERT_TLM_fdirAlertCount_SIZE(0);
+    ASSERT_TLM_pwrAlertCount_SIZE(0);
 }
 
 void CspBridgeTester ::test_send_mcu_cmd_ok() {
@@ -550,6 +581,20 @@ void CspBridgeTester ::test_read_mcu_param() {
     this->dispatchOne();
     ASSERT_EVENTS_MCU_PARAM_NO_REPLY_SIZE(1);
     ASSERT_CMD_RESPONSE(0, CspBridge::OPCODE_READ_MCU_PARAM, 42, Fw::CmdResponse::EXECUTION_ERROR);
+    this->clearHistory();
+
+    resp.param_id = BAC_PARAM_CHG_RANGE_MA;
+    resp.status = 0;
+    resp.value = 2000;
+    std::memcpy(this->replyData, &resp, sizeof(resp));
+    this->replySize = static_cast<I32>(sizeof(resp));
+    this->sendCmd_READ_MCU_PARAM(0, 43, McuNode(McuNode::EPS), McuParamId(McuParamId::RANGE_CHG_MA));
+    this->dispatchOne();
+    EXPECT_EQ(this->lastTxData[0], 0x31);
+    EXPECT_EQ(this->lastTxData[1], 0x00);
+    ASSERT_EVENTS_MCU_PARAM_VALUE_SIZE(1);
+    ASSERT_EVENTS_MCU_PARAM_VALUE(0, McuNode(McuNode::EPS), McuParamId(McuParamId::RANGE_CHG_MA), 2000);
+    ASSERT_CMD_RESPONSE(0, CspBridge::OPCODE_READ_MCU_PARAM, 43, Fw::CmdResponse::OK);
 }
 
 void CspBridgeTester ::test_fdir_alert() {
@@ -621,7 +666,7 @@ void CspBridgeTester ::test_heartbeat_counts() {
     ASSERT_TLM_mcu1HbCount(0, 1);
     ASSERT_TLM_mcu2HbCount_SIZE(0);
 
-    this->injectHeartbeat(9, 8);
+    this->injectHeartbeat(10, 8);
     ASSERT_TLM_epsHbCount_SIZE(2);
     ASSERT_TLM_mcu1HbCount_SIZE(1);
 

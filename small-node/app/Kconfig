@@ -66,20 +66,38 @@ config BAC_NODE_EPS
 	  publishing and EPS_OK / FDIR triggers land in follow-up PRs
 	  (#56 and #57).
 
+config ROCI_NODE_RADIO
+	bool "Radio node application (no radio backend yet)"
+	depends on LIBCSP && GPIO
+	select ROCI_RADIO_SERVICE
+	help
+	  Run CSP heartbeat and housekeeping services while the LR2021 driver
+	  is being developed (issue #172). The radio reports unavailable and
+	  cannot transmit. No radio hardware is required to run this mode.
+
 endchoice
+
+config ROCI_RADIO_SERVICE
+	bool "Radio service foundation"
+	depends on GPIO
+	help
+	  Provide the radio init, send, receive and status interface. This
+	  foundation has no radio backend. An optional radio-rf-en devicetree
+	  alias identifies a GPIO input to read; an absent or unreadable input
+	  denies TX. The service never drives the EPS-owned enable line.
 
 config BAC_NODE_ADDRESS
 	int "CSP node address"
-	default 2
-	range 1 30
+	default 8
+	range 1 62
 	help
 	  CSP address for this node (see shared/include/bac/node_ids.h).
-	  PoC: MCU-1 = 2 (Node A / server), MCU-2 = 3 (Node B / client).
+	  PoC: MCU-1 = 8 (Node A / server), MCU-2 = 9 (Node B / client).
 
 config BAC_PEER_ADDRESS
 	int "CSP peer node address"
-	default 3
-	range 1 30
+	default 9
+	range 1 62
 	help
 	  CSP address of the peer node: the OBC on a flight node, which receives
 	  the heartbeat, HK, FDIR and power alerts, or the other board in the
@@ -226,6 +244,33 @@ config BAC_PWR_OT_MC
 	default 70000
 
 endif # BAC_PWR_ALERT
+
+config BAC_RF_INHIBIT
+	bool "EPS drives RF_EN and HDRM_EN, with the RF_EN inhibit timer"
+	depends on GPIO
+	default y if BAC_NODE_EPS
+	help
+	  RF_EN (PB2) and HDRM_EN (PB1) become EPS outputs, driven low during
+	  init. RF_EN rises once the uptime reaches BAC_RF_INHIBIT_S, unless a
+	  BAC_CMD_SET_RF_EN command forces it low, and a request to lift the
+	  force is refused until then. The deployment switch powers the EPS,
+	  so the uptime counts from deployment, and a reset starts it again.
+	  HDRM_EN stays low until its own delay is defined.
+
+config BAC_BENCH_IMAGE
+	bool "Bench image, never flown"
+	help
+	  Set by eps_bench.conf. Allows a shorter BAC_RF_INHIBIT_S.
+
+config BAC_RF_INHIBIT_S
+	int "Uptime before RF_EN may rise (s)"
+	depends on BAC_RF_INHIBIT
+	default 2700
+	range 0 2700 if BAC_BENCH_IMAGE
+	range 2700 2700
+	help
+	  45 minutes. A shorter value needs BAC_BENCH_IMAGE: in any other
+	  image it is outside the active range and the build stops.
 
 config BAC_TIME
 	bool "EPS real-time clock and time distribution (port 10)"

@@ -203,8 +203,8 @@ All inter-node communication uses the bacBus system – a custom interconnect st
 | SYNC_PULSE | 10 | System-wide timing reference (OBC output, 0.1–1 Hz) |
 | SAFE_MODE | 11 | Safe mode control (OBC output) |
 | 3V3_BKP_EN | 12 | Backup power enable (OBC output) |
-| HDRM_EN | 13 | Hold-down release enable (30 min after BOOT) |
-| RF_EN | 14 | RF subsystem enable (45 min after BOOT) |
+| HDRM_EN | 13 | Hold-down release enable, driven low by the EPS until its delay is defined |
+| RF_EN | 14 | RF subsystem enable, driven by the EPS: low until 45 min of EPS uptime, and low while a command forces it |
 | PAYLOAD_EN | 15 | Payload operations enable (per bus) |
 | 3V3_MAIN | 24–29 | Regulated 3.3V (3A per bus, enabled after EPS boot) |
 | 3V3_BKP | 35 | Always-on backup 3.3V (EPS bootstrap) |
@@ -329,8 +329,8 @@ Each node on the CAN bus is assigned a unique CSP address. Address 0 is reserved
 | CSP Address | Node | Rationale |
 |-------------|------|-----------|
 | 1 | EPS | Power and safety authority; present in every configuration (firmware implemented on EPS Main Board v2r3; bench validation in progress) |
-| 2 | MCU-1 | Primary MCU subsystem |
-| 3 | MCU-2 | Secondary MCU subsystem |
+| 8 | MCU-1 | Primary MCU subsystem, small node band |
+| 9 | MCU-2 | Secondary MCU subsystem, small node band |
 | 24 | SBC (CM5) | Large node band |
 | 40 | GND | Ground station (via radio link) |
 
@@ -1422,9 +1422,11 @@ A node reports housekeeping as one fixed 64-byte packet on port 11 (the SBC deco
 | IMU (8 B) | `imu_quat_w/x/y/z` (i16, BNO086 Q14 fixed point) |
 | CAN stats (10 B) | `can_tx_count` (u32), `can_rx_count` (u32), `can_err_count` (u16) |
 | Subsystem (8 B) | `error_count` (u16), `fram_usage` (u16), `node_state` (u8), `gnss_fix` (u8), `seq` (u16) |
-| EPS rail state + pad (8 B) | `pwr_rail_state` (u8), `_reserved[7]` |
+| EPS rail and inhibit state + pad (8 B) | `pwr_rail_state` (u8), `inhibit_state` (u8), `rf_inhibit_left_s` (u16), `_reserved[4]` |
 
 `pwr_rail_state` is a bitfield (`BAC_PWR_ST_*`): VREG1_EN/PGOOD, VREG2_EN/PGOOD, BKP_EN, CHG_EN, CHARGING (0 on non-EPS nodes).
+
+`inhibit_state` is a bitfield (`BAC_INHIBIT_ST_*`): RF_EN high, RF_EN forced low by command. `rf_inhibit_left_s` is the uptime left before RF_EN may rise, 0 once the 45 minutes are over. Both are 0 on non-EPS nodes.
 
 The telecommands name rails by `enum bac_pwr_rail`, the housekeeping byte by regulator. The two map as follows, and `roci_pwr_rail_en_bit()` in `shared/include/bac/pwr_rails.h` derives the enable bit from the rail id so the firmware and a ground decoder share one mapping:
 
@@ -1465,6 +1467,7 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | 4 | ENTER_SAFE | none |
 | 5 | EXIT_SAFE | none |
 | 6 | REBOOT | none (acked, then resets) |
+| 7 | SET_RF_EN | `[0]` 0 forces RF_EN low, 1 lifts the force; lifting before 45 min of uptime is refused with `-EACCES` |
 
 ---
 

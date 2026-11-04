@@ -85,6 +85,16 @@
 			gpios = <&gpio0 15 GPIO_ACTIVE_HIGH>;
 			label = "WDI_EXT";
 		};
+
+		hdrm_en: hdrm-en {
+			gpios = <&gpio0 16 GPIO_ACTIVE_HIGH>;
+			label = "HDRM_EN";
+		};
+
+		rf_en: rf-en {
+			gpios = <&gpio0 17 GPIO_ACTIVE_HIGH>;
+			label = "RF_EN";
+		};
 	};
 };
 

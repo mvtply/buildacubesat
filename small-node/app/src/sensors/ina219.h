@@ -6,6 +6,11 @@
 #include <errno.h>
 #include <stdint.h>
 
+#include <zephyr/devicetree.h>
+
+/** Full-scale current in mA of a ti,ina219 node: 40 mV << pg across shunt-milliohm. */
+#define BAC_INA219_RANGE_MA(node) ((40000 << DT_PROP(node, pg)) / DT_PROP(node, shunt_milliohm))
+
 /**
  * On-board INA219 power-rail monitor wrappers (EPS I2C2).
  *
@@ -93,6 +98,9 @@ struct bac_ina219_reading {
  */
 int bac_ina219_read(enum bac_ina219_rail rail, struct bac_ina219_reading *out);
 
+/** Log the shunt, range and current LSB of each channel. */
+void bac_ina219_log_ranges(void);
+
 #else /* !CONFIG_BAC_SENSOR_INA219 */
 
 static inline int bac_ina219_read(enum bac_ina219_rail rail, struct bac_ina219_reading *out)
@@ -100,6 +108,10 @@ static inline int bac_ina219_read(enum bac_ina219_rail rail, struct bac_ina219_r
 	(void)rail;
 	(void)out;
 	return -ENODEV;
+}
+
+static inline void bac_ina219_log_ranges(void)
+{
 }
 
 #endif /* CONFIG_BAC_SENSOR_INA219 */

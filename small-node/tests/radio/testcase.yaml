@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+common:
+  platform_allow:
+    - native_sim/native/64
+  tags:
+    - small-node
+    - radio
+tests:
+  bac.small_node.radio.inhibit: {}
+  bac.small_node.radio.inhibit_with_led_driver:
+    extra_configs:
+      - CONFIG_LED=y
+      - CONFIG_LED_GPIO=y
+  bac.small_node.radio.missing_input:
+    extra_args: DTC_OVERLAY_FILE=no_rf_en.overlay

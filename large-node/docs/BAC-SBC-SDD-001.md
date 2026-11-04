@@ -94,8 +94,8 @@ the CAN H and L pin assignment for PCB layout reasons:
 | SYNC_PULSE | 10 | OBC → all | System-wide timing reference (rising edge, 0.1–1 Hz) |
 | SAFE_MODE | 11 | OBC → all | High = enter safe mode, shutdown non-essential functions |
 | 3V3_BKP_EN | 12 | OBC → all | Indicates main rails unavailable, use BKP power |
-| HDRM_EN | 13 | OBC → all | High = deploy hold-down release (30 min after BOOT) |
-| RF_EN | 14 | OBC → all | High = enable RF comms (45 min after BOOT) |
+| HDRM_EN | 13 | EPS → all | High = deploy hold-down release; held low by the EPS until its delay is defined |
+| RF_EN | 14 | EPS → all | High = enable RF comms; the EPS holds it low for 45 min of uptime, and the OBC can force it low by command |
 | PAYLOAD_EN | 15 | OBC → all | High = enable payload operations (per bus) |
 
 **Power rails:**
@@ -270,7 +270,7 @@ All CSP protocol definitions are in `shared/include/bac/`:
 
 | Header | Contents |
 |--------|----------|
-| `node_ids.h` | CSP node addresses (EPS=1, MCU1=2, MCU2=3, SBC=24, GND=40) |
+| `node_ids.h` | CSP node addresses (EPS=1, MCU1=8, MCU2=9, SBC=24, GND=40) |
 | `csp_ports.h` | CSP port assignments per TN-001 (HB=8, SYNC=9, TIME=10, HK=11, CMD=12, PARAM=13, FUNC=14, VERIFY=15, PWR_ALERT=16, FDIR=17, FILE=18) |
 | `msg_defs.h` | Packed message structs (heartbeat 11B, full MCU HK 64B, FDIR 12B, time 10B, power alert 10B, telecommand 20B), enums |
 | `i2c_addrs.h` | I2C device addresses (INA260 main 0x40, aux 0x41, BNO086 0x4A) and register addresses |

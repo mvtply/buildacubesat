@@ -41,6 +41,11 @@ TEST(Fdir, HeartbeatUntrackedAddress) {
     tester.test_heartbeat_untracked_address();
 }
 
+TEST(Fdir, OutsideMcuNode) {
+    BacSbc::CspBridgeTester tester;
+    tester.test_outside_mcu_node();
+}
+
 TEST(Uplink, SendMcuCmdOk) {
     BacSbc::CspBridgeTester tester;
     tester.test_send_mcu_cmd_ok();
