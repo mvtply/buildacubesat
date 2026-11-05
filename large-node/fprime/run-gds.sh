@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 # run-gds.sh : launch the F Prime Ground Data System (GDS) for the CM5 SBC.
 #
 # The served ports, usage, and commanding (uplink) notes live in

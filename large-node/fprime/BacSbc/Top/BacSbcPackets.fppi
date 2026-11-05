@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+
 telemetry packets BacSbcPackets {
 
   packet CDH id 1 group 1 {

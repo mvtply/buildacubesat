@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+
 # F Prime never frees the component message queue storage allocated in
 # init() (Os::Generic::PriorityQueue has an empty destructor), so every
 # Tester-created component instance leaks its queue. Suppress that single

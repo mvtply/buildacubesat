@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+
 ####
 # This sets up the build system for the 'BacSbc' project, including
 # components and deployments from project.cmake. In addition, it imports the core F Prime components.

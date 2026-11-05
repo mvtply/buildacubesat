@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
 // ======================================================================
 // \title  CspInterfaceTester.cpp
 // \brief  cpp file for CspInterface unit tests

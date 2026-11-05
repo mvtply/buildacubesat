@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
 // ======================================================================
 // \title  Main.cpp
 // \brief main program for the F' application. Intended for CLI-based systems (Linux, macOS)

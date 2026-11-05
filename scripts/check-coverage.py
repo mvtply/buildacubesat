@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 """Compare uncovered lines per file from a gcovr JSON summary with the ceilings on a git ref.
 
 Usage: check-coverage.py --report cov.json --baseline path/coverage.toml [--ref origin/main] [--strict]

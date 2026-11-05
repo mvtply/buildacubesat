@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 # Measure line coverage of both nodes and check it against the per-file ceilings on a ref.
 # Usage: scripts/coverage.sh [small] [large] [--ref <ref>] [--strict]
 # Needs Linux (native_sim, setarch), the west workspace, the F Prime tools and gcovr.

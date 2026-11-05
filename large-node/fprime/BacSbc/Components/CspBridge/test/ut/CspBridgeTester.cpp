@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
 // ======================================================================
 // \title  CspBridgeTester.cpp
 // \brief  cpp file for CspBridge unit tests

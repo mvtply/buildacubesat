@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+
 # This CMake file is intended to register project-wide objects.
 # This allows for reuse between deployments, or other projects.
 

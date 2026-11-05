@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
 // ======================================================================
 // \title  CspInterface.cpp
 // \brief  cpp file for the CSP transport driver component

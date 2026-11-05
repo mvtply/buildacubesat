@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+
 module BacSbc {
     @ Housekeeping telemetry collector component.
     @ Reads local I2C sensors and consolidates with MCU data forwarded

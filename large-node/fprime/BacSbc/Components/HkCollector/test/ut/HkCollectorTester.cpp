@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
 // ======================================================================
 // \title  HkCollectorTester.cpp
 // \brief  cpp file for HkCollector unit tests

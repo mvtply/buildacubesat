@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 # Generate DEV-ONLY RAUC signing keys for the BAC CM5 OTA (issue #83).
 #
 # These keys are gitignored and MUST NOT be committed. Run this once before

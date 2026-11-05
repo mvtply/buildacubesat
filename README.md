@@ -217,7 +217,7 @@ Stable releases will be tagged once a validated flight baseline exists.
 
 ## License
 
-Source code in this repository is licensed under the [MIT License](LICENSE). The engineering documents – the BAC-FSW-\* documents in `small-node/docs/` and the BAC-SBC-\* documents in `large-node/docs/` – are licensed under [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0). READMEs that describe the code follow the code.
+Source code, build files and configuration in this repository are licensed under the [Apache License 2.0](LICENSE). Every source file carries an `SPDX-License-Identifier` line; the repository follows the [REUSE](https://reuse.software) specification, with the remaining files and the copyright statement in `REUSE.toml`. The engineering documents – the BAC-FSW-\* documents in `small-node/docs/` and the BAC-SBC-\* documents in `large-node/docs/` – are licensed under [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0). READMEs that describe the code follow the code.
 
 Copyright (c) 2025–2026 nihil.space GmbH and Build a CubeSat contributors.
 

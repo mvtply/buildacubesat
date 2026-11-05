@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+
 module BacSbc {
 
     @ Decoded MCU housekeeping (one telemetry sample, reported per node on its

@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
 // ======================================================================
 // \title  HkCollectorTester.hpp
 // \brief  hpp file for HkCollector unit test harness

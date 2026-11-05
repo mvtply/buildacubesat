@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 #
 # RAUC custom bootloader backend for the Raspberry Pi firmware (autoboot.txt +
 # tryboot). Installs the Rtone backend script that RAUC calls as
