@@ -6,13 +6,13 @@
 	(paper "A4")
 	(title_block
 		(title "bac EPS Main Board v2")
-		(date "2026-10-30")
+		(date "2026-11-06")
 		(rev "4")
 		(company "nihil.space GmbH")
 		(comment 1 "Manuel Imboden")
 		(comment 2 "CERN-OHL-S 2.0")
 		(comment 3 "https://buildacubesat.space")
-		(comment 4 "https://tinyurl.com/bac-eps-v2r4")
+		(comment 4 "https://bac.page/eps-v2r4")
 	)
 	(lib_symbols
 		(symbol "Jumper:SolderJumper_2_Open"
@@ -2038,12 +2038,6 @@
 		(uuid "a1c7e943-b3b5-43fe-9106-7892d35666c5")
 	)
 	(junction
-		(at 104.14 113.03)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a4b067ec-8d37-4235-9549-a432a4329290")
-	)
-	(junction
 		(at 116.84 85.09)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2073,11 +2067,9 @@
 		(color 0 0 0 0)
 		(uuid "c3bac14d-3844-4868-ae1f-392b23997bb2")
 	)
-	(junction
-		(at 104.14 110.49)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e61b4500-90c8-47dc-bf29-e93659fd7cc8")
+	(no_connect
+		(at 106.68 110.49)
+		(uuid "0d647fb5-5869-40c0-8efd-66b7e30d50a5")
 	)
 	(no_connect
 		(at 132.08 87.63)
@@ -2086,6 +2078,10 @@
 	(no_connect
 		(at 139.7 97.79)
 		(uuid "2008801a-9a56-4aca-abde-c6ed42807bb8")
+	)
+	(no_connect
+		(at 106.68 113.03)
+		(uuid "69fc2ecf-7209-46ef-aa16-63b64e328a42")
 	)
 	(no_connect
 		(at 139.7 95.25)
@@ -2282,16 +2278,6 @@
 			(type default)
 		)
 		(uuid "2f6f7295-37ab-4014-8dfe-1553bd241999")
-	)
-	(wire
-		(pts
-			(xy 104.14 110.49) (xy 104.14 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2fde7b44-c1a0-4f1c-ba65-f40ec1eb8994")
 	)
 	(wire
 		(pts
@@ -2505,16 +2491,6 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 107.95) (xy 104.14 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "79748e74-ee5e-45e7-9496-351d0bc0e022")
-	)
-	(wire
-		(pts
 			(xy 129.54 86.36) (xy 129.54 87.63)
 		)
 		(stroke
@@ -2655,16 +2631,6 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 113.03) (xy 106.68 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a32394f3-e0fb-4951-9f83-c86e8a1bff95")
-	)
-	(wire
-		(pts
 			(xy 114.3 120.65) (xy 114.3 123.19)
 		)
 		(stroke
@@ -2725,7 +2691,7 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 113.03) (xy 104.14 123.19)
+			(xy 104.14 107.95) (xy 104.14 123.19)
 		)
 		(stroke
 			(width 0)
@@ -2772,16 +2738,6 @@
 			(type default)
 		)
 		(uuid "c24fb14f-0d55-4c7d-a794-b3b6ccdfed39")
-	)
-	(wire
-		(pts
-			(xy 104.14 110.49) (xy 106.68 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ce10455e-335e-4635-bc82-fb0b5454236a")
 	)
 	(wire
 		(pts
@@ -4931,7 +4887,7 @@
 				)
 			)
 		)
-		(property "Value" "SolderJumper_2_Open"
+		(property "Value" "BAT-BYP"
 			(at 146.05 140.97 0)
 			(show_name no)
 			(do_not_autoplace no)

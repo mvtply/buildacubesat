@@ -50,7 +50,23 @@
         "silk_text_thickness": 0.1,
         "silk_text_upright": false,
         "zones": {
-          "min_clearance": 0.25
+          "border_display_style": 2,
+          "border_hatch_pitch": 0.5,
+          "corner_radius": 0.0,
+          "corner_smoothing": 0,
+          "fill_mode": 0,
+          "hatch_gap": 1.5,
+          "hatch_orientation": 0.0,
+          "hatch_smoothing_level": 0,
+          "hatch_smoothing_value": 0.1,
+          "hatch_thickness": 1.0,
+          "min_clearance": 0.25,
+          "min_island_area": 10.0,
+          "min_thickness": 0.25,
+          "pad_connection": 1,
+          "remove_islands": 0,
+          "thermal_relief_gap": 0.5,
+          "thermal_relief_spoke_width": 0.5
         }
       },
       "diff_pair_dimensions": [
@@ -72,8 +88,12 @@
       ],
       "drc_exclusions": [
         [
-          "copper_edge_clearance|162700000|90350000|c5f1589f-2d5c-4176-8d12-0cb7123def0a|75317d78-9643-4312-8cda-c86a85cf4994",
-          "Known issue with this footprint"
+          "copper_edge_clearance|162700000|90350000|287f0152-8b49-4d90-9746-c9f2f4bd96bb|75317d78-9643-4312-8cda-c86a85cf4994",
+          ""
+        ],
+        [
+          "silk_overlap|144150000|96700000|257d41db-ae5b-4a7e-b60f-c4c9eafd6322|6f4aea69-6861-491a-8dc6-5b13cdcd8a51",
+          ""
         ]
       ],
       "meta": {
@@ -177,6 +197,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -188,6 +209,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -199,6 +221,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -281,7 +304,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "3"
+      "sch_revision": "4"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -307,8 +330,16 @@
         ""
       ],
       [
+        "multiple_net_names|1143000|850900|668282e8-3061-46e8-a34c-0478f675f9b3|17afc6e6-583f-4bba-8d3b-75513a1ded65|/5fd15a71-9cc4-4835-a35e-9dc958848e90|/5fd15a71-9cc4-4835-a35e-9dc958848e90|/5fd15a71-9cc4-4835-a35e-9dc958848e90",
+        "Ok"
+      ],
+      [
         "power_pin_not_driven|1206500|1041400|a512d4b3-1cca-4c3e-83dd-265e0b3573bf|00000000-0000-0000-0000-000000000000|/5fd15a71-9cc4-4835-a35e-9dc958848e90|/5fd15a71-9cc4-4835-a35e-9dc958848e90|",
         ""
+      ],
+      [
+        "power_pin_not_driven|609600|1473200|df423e1b-03e0-400b-9f99-b58571125894|00000000-0000-0000-0000-000000000000|/5fd15a71-9cc4-4835-a35e-9dc958848e90|/5fd15a71-9cc4-4835-a35e-9dc958848e90|",
+        "Ok"
       ]
     ],
     "meta": {
@@ -520,6 +551,7 @@
       "pin_to_pin": "warning",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -693,8 +725,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": null,
-    "netclass_assignments": null,
+    "net_colors": {},
+    "netclass_assignments": {},
     "netclass_patterns": [
       {
         "netclass": "USB 2.0 DP",
@@ -781,18 +813,6 @@
         },
         {
           "group_by": false,
-          "label": "DNP",
-          "name": "DNP",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "BOM",
-          "name": "BOM",
-          "show": false
-        },
-        {
-          "group_by": false,
           "label": "Exclude from Board",
           "name": "${EXCLUDE_FROM_BOARD}",
           "show": true
@@ -811,81 +831,15 @@
         },
         {
           "group_by": false,
-          "label": "Equivalent Series Resistance",
-          "name": "Equivalent Series Resistance",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Manufacturer",
-          "name": "Manufacturer",
-          "show": true
-        },
-        {
-          "group_by": false,
           "label": "Manufacturer PN",
           "name": "Manufacturer PN",
           "show": true
         },
         {
           "group_by": false,
-          "label": "Max Height",
-          "name": "Max Height",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "R Rated Power",
-          "name": "R Rated Power",
-          "show": true
-        },
-        {
-          "group_by": false,
-          "label": "Rated Voltage",
-          "name": "Rated Voltage",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Rating",
-          "name": "Rating",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Rating Notes",
-          "name": "Rating Notes",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Series",
-          "name": "Series",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Temperature Coefficient",
-          "name": "Temperature Coefficient",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Tolerance",
-          "name": "Tolerance",
-          "show": true
-        },
-        {
-          "group_by": false,
-          "label": "C Class",
-          "name": "C Class",
-          "show": false
-        },
-        {
-          "group_by": false,
           "label": "Description",
           "name": "Description",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
@@ -895,21 +849,9 @@
         },
         {
           "group_by": false,
-          "label": "Package",
-          "name": "Package",
-          "show": true
-        },
-        {
-          "group_by": false,
-          "label": "C D Rated Voltage",
-          "name": "C D Rated Voltage",
-          "show": true
-        },
-        {
-          "group_by": false,
-          "label": "Notes",
-          "name": "Notes",
-          "show": true
+          "label": "Qty per footprint",
+          "name": "Qty per footprint",
+          "show": false
         }
       ],
       "filter_string": "",
@@ -968,7 +910,7 @@
         "uuid": "5fd15a71-9cc4-4835-a35e-9dc958848e90"
       }
     ],
-    "used_designators": "",
+    "used_designators": "#FLG1-3,#FLG101-103,#PWR1-19,#PWR101-119,C1-6,C101-106,D1,D101,J1,J101,L1,L101,R1-10,R101-110,TH1,TH101,TP1-6,TP101-106,U1,U101",
     "variants": []
   },
   "sheets": [
