@@ -163,7 +163,7 @@ flowchart TB
 | D401, D402, D801, D803, D804, D1001, D1002 | TI ESD752 | Ethernet, USB and CAN ESD protection | Industrial | ESD2CAN24DBZRQ1 (automotive) |
 | D802, D805 | TI ESD751 | USB VBUS ESD protection | Industrial | ESD751DYARQ1 (automotive) |
 
-The CM5 itself is not part of the BOM. Upgrade paths fit the existing footprint unless noted. Details, datasheet references and further alternatives are in the [IC catalog](../../resources/ics/).
+The CM5 itself is not part of the BOM. Upgrade paths fit the existing footprint unless noted. Details, datasheet references and further alternatives are in the [IC catalog](../../resources/catalog/ics/).
 
 ## 5. Connectors and Interfaces
 

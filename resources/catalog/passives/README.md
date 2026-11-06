@@ -31,7 +31,7 @@ A dev part and its flight counterpart share value and package. Shunts are the ex
 
 ### 2.3 KiCad fields
 
-Schematics stay thin (see [Schematics and BOMs](../../README.md#schematics-and-boms)): a passive carries only these fields, and everything else in the CSV reaches the BOM through the BOM tool.
+Schematics stay thin (see [Schematics and BOMs](../../../README.md#schematics-and-boms)): a passive carries only these fields, and everything else in the CSV reaches the BOM through the BOM tool.
 
 | KiCad field | CSV column | Note |
 | --- | --- | --- |
@@ -311,6 +311,7 @@ Numbers are plain and unformatted; display formatting (thousands separator, perc
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.3.8 | 2026-11-05 | Moved to `resources/catalog/passives/`; the link to the main README follows |
 | v0.3.7 | 2026-11-05 | 100u 1206 X5R dev row (`GRM31CR61A107MEA8L`) for the buck module v2r3 output caps; section 3.1 voltage and dielectric exceptions; 47u 1411 notes (decision 34) |
 | v0.3.6 | 2026-11-03 | 4p7 0603 C0G dev (`CC0603BRNPO9BN4R7`) and flight (`GCM1885C1H4R7BA16D`) rows for the EPS main v2r4 LSE load caps (decision 33) |
 | v0.3.5 | 2026-10-30 | Section 2.3: `Manufacturer PN` present and empty on passives; no `BOM`/`DNP` fields, KiCad's DNP attribute instead |
