@@ -2,18 +2,18 @@
 
 **Subsystem**: bacBus  
 **Status**: `RELEASED`  
-**Docs**: [bac.page/bacbus-interconnect](https://bac.page/bacbus-interconnect)
+**Docs**: [bac.page/bacbus-pcb-v2r3](https://bac.page/bacbus-pcb-v2r3)
 
 **Latest Release**:  
-- **Version**: v2r2
-- **Date**: 2026-08-07
+- **Version**: v2r3
+- **Date**: 2026-11-06
 - **KiCad**: v10
 
 ## Overview
-22.5 mm-long M.2-based bacBus interconnect for bridging a 25 mm gap between _Build a CubeSat_ boards. Compatible with [bacBus pinout v4](https://bac.page/bacbus-v4-pinout).
+17.5 mm-long M.2-based bacBus interconnect for bridging a 25 mm gap between _Build a CubeSat_ boards. Compatible with [bacBus pinout v4](https://bac.page/bacbus-v4-pinout).
 
 ## Specifications
-- **Dimensions**: 22 mm × 22.5 mm  
+- **Dimensions**: 22 mm × 17.5 mm  
 - **Layer Count**: 2  
 - **Panelization**: Yes  
   - **Panel File**: Included in release  
@@ -21,12 +21,12 @@
 
 ## Files
 - **Design files**: Located in the `kicad10/` folder  
-- **Schematics**: [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/bacbus-interconnect-25mm-v2r2/bac-bacbus-interconnect-25mm-v2r2-schematic.pdf)  
+- **Schematics**: [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/bacbus-interconnect-25mm-v2r3/bac-bacbus-interconnect-25mm-v2r3-schematic.pdf)  
 - **3D Render**:  
-  ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/bacbus-interconnect-25mm-v2r2/bac-bacbus-interconnect-25mm-v2r2.webp)
+  ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/bacbus-interconnect-25mm-v2r3/bac-bacbus-interconnect-25mm-v2r3-render.webp)
 
 ## Manufacturing
-- **Release**: [bacbus-interconnect-25mm-v2r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/bacbus-interconnect-25mm-v2r2)  
+- **Release**: [bacbus-interconnect-25mm-v2r3](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/bacbus-interconnect-25mm-v2r3)  
 - **BOM**: Not Included  
 - **Instruction**:  
   - **Ordering**: Included (PCBWay)  
