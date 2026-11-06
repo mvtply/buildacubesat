@@ -62,8 +62,8 @@ The catalog, not the symbol, decides dielectric, tolerance and rating: a CAN ter
 
 ### 3.1 Capacitors
 
-- Rated voltage: 25 V MLCCs for ≤5 V rails; the 50 V rows for 12–17 V input rails. 16 V rows are conditional and for ≤5 V rails only. Polymer capacitors have their own category voltage at temperature (in `notes`).
-- Dielectric: C0G/NP0 for small precision values (crystal load, filters, compensation). X7R elsewhere. Flight X7S (±22 % over temperature) is accepted after an effective-capacitance review; dev 10u 0805 X5R only within 85 °C.
+- Rated voltage: 25 V MLCCs for ≤5 V rails; the 50 V rows for 12–17 V input rails. 16 V rows are conditional and for ≤5 V rails only. Exception: the 100u 1206 buck output rows are 10 V, chosen on effective capacitance at bias (decision 34). Polymer capacitors have their own category voltage at temperature (in `notes`).
+- Dielectric: C0G/NP0 for small precision values (crystal load, filters, compensation). X7R elsewhere. Flight X7S (±22 % over temperature) is accepted after an effective-capacitance review; dev 10u 0805 and 100u 1206 X5R only within 85 °C.
 - Package: 2u2 and 4u7 are 0805 in both grades (decision 13). 0402 only where the board needs the density (CM5 carrier); no qualified soft-termination 0402 was verified, so flight 0402 uses standard termination and the placement gets a board-flex review.
 - Termination: the flight default in 0603, 0805 and 1210 is Murata GCJ soft termination. Standard-termination alternatives (KEMET AUTO, Murata GCM) are listed for 0603 where placement allows.
 - Effective capacitance: budget the minimum at maximum DC bias, tolerance, temperature and aging from the manufacturer curves. A higher voltage rating alone does not guarantee more capacitance.
@@ -85,6 +85,8 @@ Sorted by value, package, grade. Tolerance and voltage are the manufacturer rati
 
 | Value | Pkg | Grade | Role | MPN | Dielectric | V | Tol. | Term. | Qual. | Status | LCSC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4p7 | 0603 | dev | default | `CC0603BRNPO9BN4R7` | C0G | 50 | ±0.1 pF | standard | commercial | active | C327022 |
+| 4p7 | 0603 | flight | default | `GCM1885C1H4R7BA16D` | C0G | 50 | ±0.1 pF | standard | aec-q200 | active | C5749586 |
 | 10p | 0402 | dev | default | `CC0402JRNPO9BN100` | C0G | 50 | 5 % | standard | commercial | active | C106199 |
 | 10p | 0402 | flight | default | `GCM1555C1H100FA16D` | C0G | 50 | 1 % | standard | aec-q200 | proposal | C161145 |
 | 10p | 0603 | dev | default | `CC0603JRNPO9BN100` | C0G | 50 | 5 % | standard | commercial | active | C106245 |
@@ -140,6 +142,7 @@ Sorted by value, package, grade. Tolerance and voltage are the manufacturer rati
 | 47u | 1411 | flight | default | `T598B476M010ATE070` | polymer-tantalum | 10 | 20 % | standard | aec-q200 | proposal | C2158185 |
 | 47u | 2917 | dev | default | `T591D476M025ATE060` | polymer-tantalum | 25 | 20 % | standard | commercial | active | C19941073 |
 | 47u | 2917 | flight | default | `T598D476M025ATE060` | polymer-tantalum | 25 | 20 % | standard | aec-q200 | proposal | C2158951 |
+| 100u | 1206 | dev | default | `GRM31CR61A107MEA8L` | X5R | 10 | 20 % | standard | commercial | conditional | C883598 |
 
 ## 5. Resistors
 
@@ -308,6 +311,8 @@ Numbers are plain and unformatted; display formatting (thousands separator, perc
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.3.7 | 2026-11-05 | 100u 1206 X5R dev row (`GRM31CR61A107MEA8L`) for the buck module v2r3 output caps; section 3.1 voltage and dielectric exceptions; 47u 1411 notes (decision 34) |
+| v0.3.6 | 2026-11-03 | 4p7 0603 C0G dev (`CC0603BRNPO9BN4R7`) and flight (`GCM1885C1H4R7BA16D`) rows for the EPS main v2r4 LSE load caps (decision 33) |
 | v0.3.5 | 2026-10-30 | Section 2.3: `Manufacturer PN` present and empty on passives; no `BOM`/`DNP` fields, KiCad's DNP attribute instead |
 | v0.3.4 | 2026-10-29 | Introduction: a schematic carries only value and footprint |
 | v0.3.3 | 2026-10-29 | Section 2.3: how the catalog picks dielectric and rating, and how to deviate |
