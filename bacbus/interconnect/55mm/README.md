@@ -2,7 +2,7 @@
 
 **Subsystem**: bacBus  
 **Status**: `RELEASED`  
-**Docs**: [bac.page/bacbus-interconnect](https://bac.page/bacbus-interconnect)
+**Docs**: [bac.page/bacbus-pcb-v2r3](https://bac.page/bacbus-pcb-v2r3)
 
 **Latest Release**:  
 - **Version**: v2r3
