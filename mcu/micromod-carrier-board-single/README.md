@@ -149,7 +149,7 @@ flowchart TB
 | U701 | TI TMUX1309ABQBR | UART multiplexer, dual 4:1 (function board DFU and breakout) | Industrial | TMUX1309A-Q1 (automotive) |
 | D501, D502, D901, D1001 | TI ESD751, ESD752 | USB and CAN ESD protection | Industrial | ESD751DYARQ1, ESD2CAN24DBZRQ1 (automotive) |
 
-Upgrade paths fit the existing footprint unless noted. Details, datasheet references and further alternatives are in the [IC catalog](../../../resources/ics/).
+Upgrade paths fit the existing footprint unless noted. Details, datasheet references and further alternatives are in the [IC catalog](../../../resources/catalog/ics/).
 
 ## 5. Connectors and Interfaces
 
