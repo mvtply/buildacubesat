@@ -89,18 +89,6 @@
       ],
       "drc_exclusions": [
         [
-          "hole_clearance|161010000|137992000|562a9185-d836-4bd0-8c84-56a00cb84454|8ad8b6d3-8bf5-4c2f-bc2f-930fc6ee5841",
-          "Known issue with this footprint"
-        ],
-        [
-          "holes_co_located|140010000|137992000|a8d5b1dd-665c-447d-a185-0904fceae4ea|e37419a8-17c3-4367-abd0-3f407d7b0aeb",
-          "Known issue with this footprint"
-        ],
-        [
-          "holes_co_located|160010000|137992000|75dc6d5f-c2a2-4a9e-8243-213e1c68e9e7|8ad8b6d3-8bf5-4c2f-bc2f-930fc6ee5841",
-          "Known issue with this footprint"
-        ],
-        [
           "lib_footprint_mismatch|115863604|134136396|88a6d6be-5b49-4778-9be3-dace391374ac|00000000-0000-0000-0000-000000000000",
           "Ok"
         ],
@@ -115,62 +103,6 @@
         [
           "lib_footprint_mismatch|184136396|65863604|45e45d2a-9010-4cf3-b415-1eaf479f6919|00000000-0000-0000-0000-000000000000",
           "Ok"
-        ],
-        [
-          "padstack|140010000|137992000|a8d5b1dd-665c-447d-a185-0904fceae4ea|00000000-0000-0000-0000-000000000000",
-          "Known issue with this footprint"
-        ],
-        [
-          "padstack|140010000|137992000|e37419a8-17c3-4367-abd0-3f407d7b0aeb|00000000-0000-0000-0000-000000000000",
-          "Known issue with this footprint"
-        ],
-        [
-          "padstack|160010000|137992000|75dc6d5f-c2a2-4a9e-8243-213e1c68e9e7|00000000-0000-0000-0000-000000000000",
-          "Known issue with this footprint"
-        ],
-        [
-          "padstack|160010000|137992000|8ad8b6d3-8bf5-4c2f-bc2f-930fc6ee5841|00000000-0000-0000-0000-000000000000",
-          "Known issue with this footprint"
-        ],
-        [
-          "solder_mask_bridge|161010000|137992000|75dc6d5f-c2a2-4a9e-8243-213e1c68e9e7|1e6c4287-4917-4829-b561-72d29d0a2b4d",
-          "Known issue with this footprint"
-        ],
-        [
-          "solder_mask_bridge|161010000|137992000|75dc6d5f-c2a2-4a9e-8243-213e1c68e9e7|562a9185-d836-4bd0-8c84-56a00cb84454",
-          "Known issue with this footprint"
-        ],
-        [
-          "solder_mask_bridge|161010000|137992000|8ad8b6d3-8bf5-4c2f-bc2f-930fc6ee5841|1e6c4287-4917-4829-b561-72d29d0a2b4d",
-          "Known issue with this footprint"
-        ],
-        [
-          "solder_mask_bridge|161010000|137992000|8ad8b6d3-8bf5-4c2f-bc2f-930fc6ee5841|562a9185-d836-4bd0-8c84-56a00cb84454",
-          "Known issue with this footprint"
-        ],
-        [
-          "unconnected_items|147260000|139392000|F.Cu|4|fe6a399b-2b45-4487-baca-b0946ae9ec76|512f580c-847b-4d17-870d-1759bbaef78b",
-          "Intentional and documented in README"
-        ],
-        [
-          "unconnected_items|147760000|139392000|F.Cu|4|f774c6e6-dd43-4fc8-85e2-a0ad994e1be0|8732ddd5-5cb2-4d98-aa66-803fabed2601",
-          "Intentional and documented in README"
-        ],
-        [
-          "unconnected_items|149260000|136592000|F.Cu|4|10187391-79db-4995-ac9a-60f02d66cf02|ea12142f-ea12-442f-aa12-142fea12142f",
-          "Intentional and documented in README"
-        ],
-        [
-          "unconnected_items|149260000|139392000|F.Cu|4|88009ca6-ea12-442f-aa12-142fea12142f|7571b213-3c5e-450b-b18c-d7843c5e250b",
-          "Intentional and documented in README"
-        ],
-        [
-          "unconnected_items|149760000|136592000|F.Cu|4|318cd784-9755-4d8b-8ac3-b3a7c29ad40e|465de638-695b-4807-974d-c4d5feb1f820",
-          "Intentional and documented in README"
-        ],
-        [
-          "unconnected_items|149760000|139392000|F.Cu|4|ce3df174-21f3-463a-b95e-a4b0bf2226bb|253a880f-d2c8-4b6e-a8ed-0f4ddaec1786",
-          "Intentional and documented in README"
         ]
       ],
       "meta": {
@@ -952,18 +884,12 @@
           "group_by": false,
           "label": "DNP",
           "name": "${DNP}",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
           "label": "#",
           "name": "${ITEM_NUMBER}",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Height",
-          "name": "Height",
           "show": false
         },
         {
@@ -974,51 +900,9 @@
         },
         {
           "group_by": false,
-          "label": "Rating",
-          "name": "Rating",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Rating Notes",
-          "name": "Rating Notes",
-          "show": true
-        },
-        {
-          "group_by": false,
-          "label": "R Rated Power",
-          "name": "R Rated Power",
-          "show": true
-        },
-        {
-          "group_by": false,
-          "label": "C Rated Voltage",
-          "name": "C Rated Voltage",
-          "show": true
-        },
-        {
-          "group_by": false,
-          "label": "Tolerance",
-          "name": "Tolerance",
-          "show": true
-        },
-        {
-          "group_by": false,
-          "label": "C Class",
-          "name": "C Class",
-          "show": false
-        },
-        {
-          "group_by": false,
-          "label": "Manufacturer",
-          "name": "Manufacturer",
-          "show": false
-        },
-        {
-          "group_by": false,
           "label": "Manufacturer PN",
           "name": "Manufacturer PN",
-          "show": false
+          "show": true
         }
       ],
       "filter_string": "",
