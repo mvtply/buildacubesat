@@ -1,14 +1,14 @@
-# Build a CubeSat: Hardware Design Resources
+# Build a CubeSat – Hardware Design Resources
 
 ## KiCad Library
-This contains a unified library of curated symbols, footprints, 3D models and KiCad blocks. Currently, there are only a few KiCad 9 schematic blocks available, but should become more populated with the switch to KiCad 10.
+A unified library of curated symbols, footprints, 3D models and KiCad 10 design blocks (bacBus connectors, CAN controllers and transceivers, FRAM, RTC, current sensor).
 It's kept as up to date as possible, but if anything is wrong, obsolete, or missing, don't hesitate to [let me know](mailto:hello@buildacubesat.space).
 
 ## KiCad Templates
 KiCad project template files for the most common boards. Currently includes the following:
 
 - **Blank**: No edge cuts.
-- **Z End Antenna**: Zm (nadir) or Zp (zenith) antenna development board for the End Frame for Deployable Antenna v1r2. See its [README](kicad-templates/z-end-antenna/README.md).
+- **Z-End Antenna**: Zm (nadir) or Zp (zenith) antenna development board for the End Frame for Deployable Antenna v1r2. See its [README](kicad-templates/z-end-antenna/README.md).
 
 **Work in progress:**
 - **PCB Main, single bacBus**: Main PCB for stacking with bacBus on the Xp side, pass-through on the Xm side. Mechanical connection: board clamps or holders.
