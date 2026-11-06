@@ -23,7 +23,7 @@ New designs are licensed under [CERN OHL-S 2.0](LICENSE) going forward. Older de
 ### Interconnect & Utilities
 
 * **bacBus** – Custom M.2-based interconnect standard (M.2 Key-M form factor)
-* **Utilities** – Breadboard PCB for development and testing
+* **Utilities** – Breadboard PCB and Z-end breadboard plate for development and testing
 
 ## Status Labels
 
@@ -107,6 +107,7 @@ Manufacturing files (Gerbers, BOMs, ordering instructions for PCBWay) are provid
 | Render | Board Name | Status | Latest Release | Version | Date | Schematic | BOM | Ordering Info |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-breadboard-v2r2/bac-utilities-breadboard-v2r2-render.webp) | [Utility Breadboard](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/utilities/breadboard) | `RELEASED` | [utils-breadboard-v2r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-breadboard-v2r2) | v2r2 | 2026-11-06 | No | Yes | Yes (PCBWay) |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-z-end-breadboard-v1r1/bac-utilities-z-end-breadboard-v1r1-render.webp) | [Z-End Breadboard](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/utilities/z-end-breadboard) | `TESTING` | [utils-z-end-breadboard-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-z-end-breadboard-v1r1) | v1r1 | 2026-11-06 | No | No | Yes (PCBWay) |
 
 ## Repository Notes
 
