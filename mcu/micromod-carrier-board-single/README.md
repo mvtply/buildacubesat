@@ -1,7 +1,7 @@
 # Build a CubeSat MCU MicroMod Carrier Board Single v1
 
 **Subsystem**: MCU carrier (small and medium nodes)<br>
-**Status**: `DEVELOPMENT`<br>
+**Status**: `TESTING`<br>
 **Docs**: [bac.page/micromod-single-v1r1](https://bac.page/micromod-single-v1r1)
 
 **Design Files**:
@@ -11,20 +11,20 @@
 **Manufacturing Files**:
 - **Version**: v1r1
 - **KiCad**: v10
-- **Date**: Unreleased
+- **Date**: 2026-11-06
 - **Release**: [mcu-micromod-carrier-board-single-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/mcu-micromod-carrier-board-single-v1r1)
 - **Artifacts**:
-    - **Schematics**: WIP
-    - **Gerbers, Drill and Centroid**: WIP
-    - **BOM**: WIP
+    - **Schematics**: Included (PDF)
+    - **Gerbers, Drill and Centroid**: Included (ZIP)
+    - **BOM**: Included (CSV, HTML)
     - **Instruction**:
-        - **Ordering**: WIP
-        - **Sourcing**: WIP
-        - **Assembly**: WIP
-    - **3D Model**: WIP
-    - **3D Render**: WIP
+        - **Ordering**: Included (PCBWay: TXT)
+        - **Sourcing**: Included (DigiKey: CSV, URL)
+        - **Assembly**: Included (PCBWay: TXT)
+    - **3D Model**: Included (STEP)
+    - **3D Render**: Included (WebP)
 
-    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/mcu-micromod-carrier-board-single-v1r1/mcu-micromod-carrier-board-single-v1r1.webp)
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/mcu-micromod-carrier-board-single-v1r1/bac-mcu-micromod-carrier-board-single-v1r1-render.webp)
 
 ## Table of Contents
 
@@ -545,7 +545,7 @@ No fixed devices. Function board devices only.
 
 | Version | Date | Summary |
 |---|---|---|
-| v1r1 | Unreleased | Initial design. |
+| v1r1 | 2026-11-06 | Initial design; sample boards for testing. |
 
 ## 13. Notes
 

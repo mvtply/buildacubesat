@@ -2,7 +2,7 @@
 
 **Subsystem**: Utilities<br>
 **Status**: `RELEASED`<br>
-**Docs**: [bac.page/breadboard-v2r1](https://bac.page/breadboard-v2r1)
+**Docs**: [bac.page/breadboard-v2r2](https://bac.page/breadboard-v2r2)
 
 **Design Files**:
 - **Version**: v2r2

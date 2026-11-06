@@ -100,7 +100,7 @@ Several control and status signals were added to simplify system coordination:
 
 ### Diagram
 
-![bacBus Assembly Render](./bacbus-v4r2-pinout.webp)
+![bacBus Pinout](./bacbus-v4r2-pinout.webp)
 
 ---
 
@@ -110,14 +110,14 @@ The following files are provided to simplify hardware design using bacBus.
 
 ### Pinout definition
 
-- [bacBus-v4r2-pinout.pdf](./bacBus-v4r2-pinout.pdf)
-- [bacBus-v4r2-pinout.csv](./bacBus-v4r2-pinout.csv)
+- [bacbus-v4r2-pinout.pdf](./bacbus-v4r2-pinout.pdf)
+- [bacbus-v4r2-pinout.csv](./bacbus-v4r2-pinout.csv)
 
 Contains the full pin definition including signal descriptions and electrical constraints.
 
 ### Pin-to-position lookup table
 
-- [bacBus-v4r2-pin-lut.csv](./bacBus-v4r2-pin-lut.csv)
+- [bacbus-v4r2-pin-lut.csv](./bacbus-v4r2-pin-lut.csv)
 
 Provides mappings between:
 

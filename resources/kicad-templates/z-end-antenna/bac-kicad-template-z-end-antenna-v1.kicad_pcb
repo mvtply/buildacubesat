@@ -8,7 +8,7 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "bac PCB Template Z-End Antenna v1")
+		(title "Build a CubeSat PCB Template Z-End Antenna v1")
 		(date "2026-10-28")
 		(rev "2")
 		(company "nihil.space GmbH")
@@ -5440,40 +5440,16 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "${ISSUE_DATE}"
-		(at 17.977878 24.785837 0)
-		(layer "Cmts.User")
-		(uuid "61d24969-eab6-4d92-b614-430a01fef818")
-		(effects
-			(font
-				(size 5 5)
-				(thickness 0.15)
-			)
-			(justify left bottom)
-		)
-	)
-	(gr_text "r${REVISION}"
-		(at 267 25 0)
-		(layer "Cmts.User")
-		(uuid "f3dac07c-1314-4db8-b63a-c0ebfbe0c944")
-		(effects
-			(font
-				(size 5 5)
-				(thickness 0.15)
-			)
-			(justify left bottom)
-		)
-	)
-	(gr_text "${TITLE}"
-		(at 266.864803 24.921045 0)
+	(gr_text "${TITLE}r${REVISION}, ${ISSUE_DATE}"
+		(at 15 15 0)
 		(layer "Cmts.User")
 		(uuid "095d6fac-2fca-449e-a4e8-20ed14f60d8e")
 		(effects
 			(font
 				(size 5 5)
-				(thickness 0.15)
+				(thickness 0.5)
 			)
-			(justify right bottom)
+			(justify left top)
 		)
 	)
 	(gr_text "F.Cu max. component height:\n6 - PCB-Thickness - Standoff height - 0.5"

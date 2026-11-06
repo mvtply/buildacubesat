@@ -8,8 +8,8 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "bac CM5 Carrier Board v2")
-		(date "2026-09-24")
+		(title "Build a CubeSat CM5 Carrier Board v2")
+		(date "2026-11-06")
 		(rev "1")
 		(company "nihil.space GmbH")
 		(comment 1 "M. Imboden, source: P. Colangeli")
@@ -84229,6 +84229,18 @@
 		(layer "F.SilkS")
 		(uuid "d9f8b235-6088-49d5-879d-de3e7e5d6e76")
 	)
+	(gr_rect
+		(start 158.2 75.8)
+		(end 168.2 77.8)
+		(radius 0.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "c99438a7-2e42-41d5-adb1-73e48911b955")
+	)
 	(gr_line
 		(start 158.386846 65.588879)
 		(end 158.186846 65.388879)
@@ -87219,40 +87231,16 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "${ISSUE_DATE}"
-		(at 25 25 0)
-		(layer "Cmts.User")
-		(uuid "61d24969-eab6-4d92-b614-430a01fef818")
-		(effects
-			(font
-				(size 5 5)
-				(thickness 0.15)
-			)
-			(justify left bottom)
-		)
-	)
-	(gr_text "${TITLE}"
-		(at 150 25 0)
+	(gr_text "${TITLE}r${REVISION}, ${ISSUE_DATE}"
+		(at 15 15 0)
 		(layer "Cmts.User")
 		(uuid "095d6fac-2fca-449e-a4e8-20ed14f60d8e")
 		(effects
 			(font
 				(size 5 5)
-				(thickness 0.15)
+				(thickness 0.5)
 			)
-			(justify bottom)
-		)
-	)
-	(gr_text "r${REVISION}"
-		(at 275 25 0)
-		(layer "Cmts.User")
-		(uuid "f3dac07c-1314-4db8-b63a-c0ebfbe0c944")
-		(effects
-			(font
-				(size 5 5)
-				(thickness 0.15)
-			)
-			(justify right bottom)
+			(justify left top)
 		)
 	)
 	(segment
@@ -90314,7 +90302,7 @@
 		(uuid "a1e5708c-47fd-4af8-b7d7-d553c3b5dcd8")
 	)
 	(via
-		(at 163.9 76.3)
+		(at 163.9 75.4)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")

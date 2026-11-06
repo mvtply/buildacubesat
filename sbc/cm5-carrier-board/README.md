@@ -1,18 +1,18 @@
-# bac SBC CM5 Carrier Board v2
+# SBC CM5 Carrier Board v2
 
 **Subsystem**: SBC carrier (large node)<br>
-**Status**: `DEVELOPMENT`<br>
+**Status**: `TESTING`<br>
 **Docs**: [bac.page/cm5-carrier-v2](https://bac.page/cm5-carrier-v2)
 
 **Design Files**:
-- **Version**: v2r2
+- **Version**: v2r1
 - **KiCad**: [`kicad10/`](kicad10/)
 
 **Manufacturing Files**:
-- **Version**: v2r2
+- **Version**: v2r1
 - **KiCad**: v10
-- **Date**: [YYYY-MM-DD]
-- **Release**: [sbc-cm5-carrier-board-v2r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/sbc-cm5-carrier-board-v2r2)
+- **Date**: 2026-11-06
+- **Release**: [sbc-cm5-carrier-board-v2r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/sbc-cm5-carrier-board-v2r1)
 - **Artifacts**:
     - **Schematics**: Included (PDF)
     - **Gerbers, Drill and Centroid**: Included (ZIP)
@@ -24,7 +24,7 @@
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
 
-    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/sbc-cm5-carrier-board-v2r2/bac-sbc-cm5-carrier-board-v2r2.webp)
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/sbc-cm5-carrier-board-v2r1/bac-sbc-cm5-carrier-board-v2r1-render.webp)
 
 ## Table of Contents
 
@@ -592,8 +592,7 @@ TP104, TP704 and TP706 to TP709 are 1.2 mm through-hole pads for probes or wires
 | Version | Date | Summary |
 |---|---|---|
 | v1r1 | 2025-04-03 | Respin of CM5 MINIMA Rev2 for the _Build a CubeSat_ structure: single bacBus on the Xp side, M.2 Key M for 2230/2242, two CSI connectors, 10/100 Ethernet via PicoBlade, USB-C, MCP251863 CAN, two INA260 current sensors, BNO086 IMU. |
-| v2r1 | Unreleased | Sample run of the second-generation design, not released. CM5 only; bacBus pinout v4r2 on the Ym side; one MCP251863 per bacBus CAN line; 5V eFuse with A_PAYLOAD_EN control; 3V3 PoL for the M.2 slot from USB (v1 needed the EPS for the PCIe 3.3 V); M.2 up to 2260; BNO086 on SPI with an external 32.768 kHz clock; SPI FRAM; TCAL9538 I/O expander for the bacBus control lines; external window watchdog; RTC backup cell; USB host port; INA260 current sensors removed. |
-| v2r2 | [YYYY-MM-DD] | First public release. 5V eFuse enable driven directly by A_PAYLOAD_EN with a bypass jumper; watchdog on an always-on supply with an open-drain PMIC_Enable driver; CAN STBY bias changed to 10k; activity LED driven directly, power LED inverter with TTL input; PCIe lane polarity corrected; pull-downs on A_3V3_BKP_EN, HDRM_EN and RF_EN; TPS2121 status pull-ups fitted and 1 µF on both bus inputs; M.2 3V3 load switch; SYNC_PULSE series resistor; current-limited USB host power; CAN split-termination capacitors 4n7; ITIMER resistor 30k; PoL VIN tied to VCC; eFuse PG/~FLT pull-ups; duplicate FRAM chip select pull-up removed. |
+| v2r1 | 2026-11-06 | First public release of the second-generation design. CM5 only; bacBus pinout v4r2 on the Ym side; one MCP251863 per bacBus CAN line; 5V eFuse with A_PAYLOAD_EN control; 3V3 PoL for the M.2 slot from USB (v1 needed the EPS for the PCIe 3.3 V); M.2 up to 2260; BNO086 on SPI with an external 32.768 kHz clock; SPI FRAM; TCAL9538 I/O expander for the bacBus control lines; external window watchdog; RTC backup cell; USB host port; INA260 current sensors removed. Changes after the unreleased sample run: 5V eFuse enable driven directly by A_PAYLOAD_EN with a bypass jumper; watchdog on an always-on supply with an open-drain PMIC_Enable driver; CAN STBY bias changed to 10k; activity LED driven directly, power LED inverter with TTL input; PCIe lane polarity corrected; pull-downs on A_3V3_BKP_EN, HDRM_EN and RF_EN; TPS2121 status pull-ups fitted and 1 µF on both bus inputs; M.2 3V3 load switch; SYNC_PULSE series resistor; current-limited USB host power; CAN split-termination capacitors 4n7; ITIMER resistor 30k; PoL VIN tied to VCC; eFuse PG/~FLT pull-ups; duplicate FRAM chip select pull-up removed. |
 
 ## 14. Notes
 
