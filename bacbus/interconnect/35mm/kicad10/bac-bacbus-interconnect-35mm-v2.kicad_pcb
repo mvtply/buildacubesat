@@ -8,7 +8,7 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "bac bacBus Interconnect 35mm v2")
+		(title "Build a CubeSat bacBus Interconnect 35mm v2")
 		(date "2026-11-06")
 		(rev "3")
 		(company "nihil.space GmbH")
@@ -4213,20 +4213,8 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "${ISSUE_DATE}"
-		(at 25 25 0)
-		(layer "Dwgs.User")
-		(uuid "61d24969-eab6-4d92-b614-430a01fef818")
-		(effects
-			(font
-				(size 5 5)
-				(thickness 0.5)
-			)
-			(justify left bottom)
-		)
-	)
-	(gr_text "${TITLE}"
-		(at 150 25 0)
+	(gr_text "${TITLE}r${REVISION}, ${ISSUE_DATE}"
+		(at 15 15 0)
 		(layer "Dwgs.User")
 		(uuid "095d6fac-2fca-449e-a4e8-20ed14f60d8e")
 		(effects
@@ -4234,19 +4222,7 @@
 				(size 5 5)
 				(thickness 0.5)
 			)
-			(justify bottom)
-		)
-	)
-	(gr_text "r${REVISION}"
-		(at 275 25 0)
-		(layer "Dwgs.User")
-		(uuid "f3dac07c-1314-4db8-b63a-c0ebfbe0c944")
-		(effects
-			(font
-				(size 5 5)
-				(thickness 0.5)
-			)
-			(justify right bottom)
+			(justify left top)
 		)
 	)
 	(dimension

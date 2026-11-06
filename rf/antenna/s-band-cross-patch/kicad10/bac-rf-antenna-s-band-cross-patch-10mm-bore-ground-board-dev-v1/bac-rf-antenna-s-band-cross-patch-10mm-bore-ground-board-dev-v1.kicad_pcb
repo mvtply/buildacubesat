@@ -8,7 +8,7 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "bac RF Antenna S-Band Cross Patch 10mm Bore Ground Board Dev v1")
+		(title "Build a CubeSat RF Antenna S-Band Cross Patch 10mm Bore Ground Board Dev v1")
 		(date "2026-09-28")
 		(rev "1")
 		(company "nihil.space GmbH")
@@ -8872,40 +8872,16 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "${ISSUE_DATE}"
-		(at 40.5 30.5 0)
-		(layer "Cmts.User")
-		(uuid "61d24969-eab6-4d92-b614-430a01fef818")
-		(effects
-			(font
-				(size 4 4)
-				(thickness 0.15)
-			)
-			(justify left bottom)
-		)
-	)
-	(gr_text "${TITLE}"
-		(at 150 23 0)
+	(gr_text "${TITLE}r${REVISION}, ${ISSUE_DATE}"
+		(at 15 15 0)
 		(layer "Cmts.User")
 		(uuid "095d6fac-2fca-449e-a4e8-20ed14f60d8e")
 		(effects
 			(font
 				(size 4 4)
-				(thickness 0.15)
+				(thickness 0.5)
 			)
-			(justify bottom)
-		)
-	)
-	(gr_text "r${REVISION}"
-		(at 266.5 23 0)
-		(layer "Cmts.User")
-		(uuid "f3dac07c-1314-4db8-b63a-c0ebfbe0c944")
-		(effects
-			(font
-				(size 4 4)
-				(thickness 0.15)
-			)
-			(justify right bottom)
+			(justify left top)
 		)
 	)
 	(gr_text "Assembly order:\n\n1. Solder the two pins into the patch board, from the bottom (pad side), square to the board. A jig or the ground board itself as a guide helps.\n2. Solder the tube to the ground board, on the top (ground-plane side).\n3. Lower the patch board over the tube, with the pins going through the ground board holes, and seat it on the standoffs.\n4. Solder the tube on the patch top, and the pins to the traces on the ground board bottom.\n5. Populate the hybrid and resistors last, or before step 3 if the hotplate would reflow them. Once the pins are in, the probe traces are easier to inspect without the hybrid in place.\n\nPolarization (step 5): the two 0 Ω links choose which hybrid port is the input; the 50 Ω load goes on the other one.\n\n- RHCP (default): fit R1 (0 Ω, RF_IN - pin 1) and R3 (50 Ω, pin 2 - GND); leave R2 and R4 unfitted.\n- LHCP: fit R2 (0 Ω, RF_IN - pin 2) and R4 (50 Ω, pin 1 - GND); leave R1 and R3 unfitted.\n\nNever fit both 0 Ω links or both loads. Check the hand before flight: it rests on the simulation's calibration and the hybrid's pin table, and the bench or chamber measurement is what confirms it."
