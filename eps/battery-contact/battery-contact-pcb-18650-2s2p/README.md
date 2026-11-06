@@ -1,17 +1,18 @@
 # EPS Battery Contact PCB 18650 2S2P
 
-**Subsystem**: EPS
-**Status**: `TESTING`
+**Subsystem**: EPS<br>
+**Status**: `RELEASED`<br>
+**Docs**: [bac.page/eps-18650-2s2p-v2r2](https://bac.page/eps-18650-2s2p-v2r2)
 
 **Design Files**:
-- **Version**: v2r1
+- **Version**: v2r2
 - **KiCad**: [`kicad10/`](kicad10/)
 
 **Manufacturing Files**:
-- **Version**: v2r1
+- **Version**: v2r2
 - **KiCad**: v10
-- **Date**: 2026-05-07
-- **Release**: [eps-battery-contact-18650-2s2p-v2r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-battery-contact-18650-2s2p-v2r1)
+- **Date**: 2026-11-06
+- **Release**: [eps-battery-contact-18650-2s2p-v2r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-battery-contact-18650-2s2p-v2r2)
 - **Artifacts**:
     - **Schematics**: Included (PDF)
     - **Gerbers, Drill and Centroid**: Included (ZIP)
@@ -19,18 +20,18 @@
     - **Panel File**: Included
     - **Instruction**:
         - **Ordering**: Included (PCBWay: TXT, separate files for snap-apart and 1×4 panel variants)
-        - **Sourcing**: Included (DigiKey: URL; Snaptron: URL)
+        - **Sourcing**: Included (DigiKey: URL)
         - **Assembly**: Not Included (hand assembly – see Notes)
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
 
-    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-battery-contact-18650-2s2p-v2r1/bac-eps-battery-contact-pcb-18650-2s2p-v2r1-render.webp)
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-battery-contact-18650-2s2p-v2r2/bac-eps-battery-contact-pcb-18650-2s2p-v2r2-render.webp)
 
 ## Overview
 
 The EPS Battery Contact PCB sits below the EPS main board and provides contact domes for the terminals of four 18650 cells. The board is held in place by the cells themselves and by the EPS bay inserts, which fit snugly around the cells and the contact PCBs and have pockets that allow the contact PCB to reach up to the EPS main board, where 4 pins per side interface with corresponding receptacles on the main board.
 
-Two contact PCBs are required per battery pack – one on the Ym side and one on the Yp side. The same mechanical concept supports 4P, 4S, and 2S2P configurations: the pack topology is set entirely by the contact PCB pair. This v2r1 is the 2S2P variant.
+Two contact PCBs are required per battery pack – one on the Ym side and one on the Yp side. The same mechanical concept supports 4P, 4S, and 2S2P configurations: the pack topology is set entirely by the contact PCB pair. This v2r2 is the 2S2P variant.
 
 ## Specifications
 
@@ -48,7 +49,7 @@ Two contact PCBs are required per battery pack – one on the Ym side and one on
 
 ## Connectors and Interfaces
 
-- **Contact domes**: Snaptron FB07 (4 per PCB). Not stocked at DigiKey – order samples or bulk from [Snaptron](https://www.snaptron.com/part-number/fb07n/) directly.
+- **Contact domes**: Keystone 5136 (4 per PCB), stocked at DigiKey (36-5136-ND) and LCSC. Replaces the Snaptron FB07 of v2r1 – same geometry and materials, better availability.
 - **Vertical interconnect pins**: Mill-Max 3320-0-00-15-00-00-03-0 (up to 4 per PCB as 2× 2-pin groups). Hand-soldered coplanar with the PCB; mate with the EPS main board above.
 - **Cell balancing footprint**: 0603 DNP resistor footprint (populate with 100R for passive balancing) and a 5 mm wide central area reserved for future active balancing components. Aligns with the corresponding pocket in EPS Bay Insert v4.
 
@@ -67,13 +68,14 @@ KiKit configuration for panelizing battery contact boards:
 
 - **Hand assembly required**: Mill-Max pins must be placed and soldered manually, coplanar with the PCB. Tedious but proven to work.
 - **No active balancing in this revision**: Only a DNP 0603 footprint for passive balancing (100R) is included, plus a 5 mm central reserved area for a future active balancing implementation.
-- **Snaptron-only sourcing for contact domes**: Snaptron FB07 is not available from DigiKey.
 - **Centroid file does not include pins**: The centroid file lists contact dome positions only. Mill-Max pins are hand-placed and are not on the centroid.
+- **Schematic standard**: thin schematic – passives carry Value and Footprint only; the BOM resolves parts from the catalogs in [`resources/`](../../../resources/).
 
 ## Revision History
 
 | Version | Date | Summary |
 |---|---|---|
+| v2r2 | 2026-11-06 | Thin schematic; contact domes Keystone 5136 instead of Snaptron FB07; unused Ym-side pin groups (J3/J4) removed from the schematic; balancing resistor R1 (was R101) on the R-0603-100 footprint; new worksheet; docs link bac.page/eps-18650-2s2p-v2r2 in title blocks and silkscreen |
 | v2r1 | 2026-05-07 | New contact pair spacing fits a 2.54 mm grid; passive balancing changed from solder jumper to DNP 0603 resistor footprint (100R); 5 mm central area reserved for active balancing (matches EPS Bay Insert v4 pocket) |
 | v1r2 | 2025-03-19 | Introduced 1×4 panel variant; added passive balancing solder jumper |
 | v1r1 | 2024 | Initial release |
