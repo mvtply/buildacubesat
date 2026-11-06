@@ -1947,24 +1947,6 @@
 						(type background)
 					)
 				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
 			)
 			(embedded_fonts no)
 		)
@@ -3282,16 +3264,6 @@
 	)
 	(wire
 		(pts
-			(xy 232.41 156.21) (xy 232.41 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7e35fc79-97ff-4efa-a0b6-ad60cc8c43dc")
-	)
-	(wire
-		(pts
 			(xy 163.83 69.85) (xy 137.16 69.85)
 		)
 		(stroke
@@ -3949,16 +3921,6 @@
 			(type solid)
 		)
 		(uuid "fa2cd74a-89fe-4558-a6b7-3def98c62181")
-	)
-	(wire
-		(pts
-			(xy 231.14 154.94) (xy 232.41 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fdc16384-dbcf-4db7-b331-e08dc6c3fce3")
 	)
 	(wire
 		(pts
@@ -5359,83 +5321,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 232.41 156.21 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "16aa499f-c763-4070-a237-6930268188af")
-		(property "Reference" "#PWR0128"
-			(at 232.41 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 232.41 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 232.41 156.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 232.41 156.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 232.41 156.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ff25383d-6743-4777-be07-ea9f092a03a7")
-		)
-		(instances
-			(project "bac-mcu-micromod-carrier-board-single-v1"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/3c1806dd-03a9-4252-ad13-f1945d0bcc9e"
-					(reference "#PWR0128")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "bac Library Symbols v1:WE 9774025151R SPACER M2.5 2.5MM")
 		(at 226.06 154.94 180)
 		(unit 1)
@@ -5558,9 +5443,6 @@
 				)
 				(justify bottom)
 			)
-		)
-		(pin "1"
-			(uuid "b9fba62d-cd40-41fc-9822-dd3219839a11")
 		)
 		(instances
 			(project "bac-mcu-micromod-carrier-board-single-v1"

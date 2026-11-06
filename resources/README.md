@@ -20,11 +20,11 @@ KiCad project template files for the most common boards. Currently includes the 
 - **Panel PCB**: Side panels for the Xm, Xp, Ym, Yp sides of the satellite. 0.5U size. Mechanical connection: M3 bolts to structure.
 
 ## Component Catalogs
-Go-to parts for BAC boards. Each catalog is a CSV file – the source of truth, for scripts and BOM tooling – plus a README with the same data as tables and the rules for picking a part.
+Go-to parts for BAC boards, in `catalog/`. Each catalog is a CSV file – the source of truth, for scripts and BOM tooling – plus a README with the same data as tables and the rules for picking a part.
 
-- **[Passives](passives/)**: Capacitors and resistors, one part per value, package and grade (dev and flight), with tolerance, ratings, KiCad footprint, MPN, LCSC and DigiKey numbers. The reasoning behind the choices is in `decisions.md`.
-- **[ICs](ics/)**: Commonly used ICs, grouped by function and footprint. Each group lists the part fitted on the reference board, footprint-compatible alternatives – different behavior (such as the TCAN33x transceivers), automotive, enhanced-product or space grade – and the preferred flight candidate.
-- **[Parts](parts/)**: Everything else that gets bought – connectors, switches, LEDs, holders, spacers, crystals, discretes – in the same columns as the ICs.
+- **[Passives](catalog/passives/)**: Capacitors and resistors, one part per value, package and grade (dev and flight), with tolerance, ratings, KiCad footprint, MPN, LCSC and DigiKey numbers. The reasoning behind the choices is in `decisions.md`.
+- **[ICs](catalog/ics/)**: Commonly used ICs, grouped by function and footprint. Each group lists the part fitted on the reference board, footprint-compatible alternatives – different behavior (such as the TCAN33x transceivers), automotive, enhanced-product or space grade – and the preferred flight candidate.
+- **[Other](catalog/other/)**: Everything else that gets bought – connectors, switches, LEDs, holders, spacers, crystals, discretes – in the same columns as the ICs.
 
 Schematics carry value and footprint, plus the manufacturer part number on everything that is not a passive; the dev and flight BOMs are resolved against these catalogs. See [Schematics and BOMs](../README.md#schematics-and-boms) in the main README.
 

@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Round Standoff Threaded M2x2.50mm Steel")
+	(descr "Round Spacer Threaded M2.5 Steel 0.098\" (2.50mm)")
 	(tags "9774025151R")
 	(property "Reference" "REF**"
 		(at 0 -3.8 0)
@@ -40,7 +40,7 @@
 			)
 		)
 	)
-	(property "Description" "Round Standoff Threaded M2.5x2.5mm Steel"
+	(property "Description" "Round Spacer Threaded M2.5 Steel 0.098\" (2.50mm)"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -324,11 +324,17 @@
 	)
 	(pad "" np_thru_hole circle
 		(at 0 0)
+		(size 3.7 3.7)
+		(drill 3)
+		(layers "*.Cu" "*.Mask")
+		(uuid "06d7e9f3-4edb-48c8-b8d8-d019623e820f")
+	)
+	(pad "1" smd circle
+		(at 0 0)
 		(size 6 6)
-		(drill 3.7)
 		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.102)
-		(uuid "06d7e9f3-4edb-48c8-b8d8-d019623e820f")
+		(uuid "467df2ee-3cce-4fb0-9a58-a2888066c29f")
 	)
 	(embedded_fonts no)
 	(model "${BAC_LIB_DIR}/3d/WE-9774025151R-SPACER-M2.5-2.5MM.step"
