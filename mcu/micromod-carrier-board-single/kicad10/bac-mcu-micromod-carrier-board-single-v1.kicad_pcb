@@ -3739,14 +3739,14 @@
 			)
 		)
 	)
-	(footprint "bac KiCad Library Footprints v1:R-0603-Jumper"
+	(footprint "bac KiCad Library Footprints v1:R-0603-Jumper-DNP"
 		(layer "F.Cu")
 		(uuid "2ff111f4-85c9-433d-8ce3-d58993f727b2")
 		(at 134 127.090488)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal.")
 		(tags "resistor solder jumper")
 		(property "Reference" "R609"
-			(at 1.4 1.859512 180)
+			(at 0 -1.43 0)
 			(layer "F.SilkS")
 			(uuid "252cf52c-971c-4b63-b470-6bd841f9ea88")
 			(effects
@@ -3767,7 +3767,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3780,38 +3780,12 @@
 				)
 			)
 		)
-		(property "Description" "Resistor Solder Jumper"
+		(property "Description" "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal."
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "afb77c91-3138-455f-b019-466d761ea9e7")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6c33399f-0aa6-427e-9138-1d64345f3ae6")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "DNP" "True"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "82945a49-cf98-4363-8d8e-dc5bef5e0cf4")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -3829,11 +3803,11 @@
 				(pins "1" "2" "3")
 			)
 		)
-		(attr smd exclude_from_bom dnp)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.47 1.082258)
-			(end -1.469999 0.607742)
+			(end -1.47 0.607742)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -3841,17 +3815,46 @@
 			(layer "F.SilkS")
 			(uuid "94628651-ea33-41de-bb7c-397d0a7f89a7")
 		)
-		(fp_poly
-			(pts
-				(xy 1.29 -0.76) (xy -1.575 -0.76) (xy -1.575 2.115) (xy 1.29 2.115)
+		(fp_line
+			(start -0.237258 -0.65)
+			(end 0.237258 -0.65)
+			(stroke
+				(width 0.12)
+				(type solid)
 			)
+			(layer "F.SilkS")
+			(uuid "1b7028df-96f0-41e2-9466-c5fee9b90463")
+		)
+		(fp_line
+			(start -0.17 0.65)
+			(end 0.237258 0.65)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "caad39d9-c719-4a22-b2e5-fab1ffb3737d")
+		)
+		(fp_line
+			(start -0.17 1.082258)
+			(end -0.17 0.65)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "3818a9c1-3934-4864-b322-d8b5b359c1d0")
+		)
+		(fp_rect
+			(start -1.575 -0.76)
+			(end 1.29 2.115)
 			(stroke
 				(width 0.05)
 				(type default)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "ed85c2ea-faf7-4608-a6be-5f9a626f08ab")
+			(uuid "cbe5d0cf-e58f-423d-a8fd-80dba6c3c0cf")
 		)
 		(fp_line
 			(start -1.24 1.68)
@@ -3952,18 +3955,6 @@
 			(uuid "405330d8-69fb-44c3-aa87-e566e5d79b6a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
-			(hide yes)
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "bac KiCad Library Footprints v1:SolderJumper-2P-Paste-Bridged-D1.5mm"
 		(layer "F.Cu")
@@ -5378,14 +5369,14 @@
 			)
 		)
 	)
-	(footprint "bac KiCad Library Footprints v1:R-0603-Jumper"
+	(footprint "bac KiCad Library Footprints v1:R-0603-Jumper-DNP"
 		(layer "F.Cu")
 		(uuid "37e1a2a9-ce10-4c54-b61b-696c95481592")
 		(at 126.5 120.890488)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal.")
 		(tags "resistor solder jumper")
 		(property "Reference" "R603"
-			(at -3.2 0.059512 0)
+			(at 0 -1.43 0)
 			(layer "F.SilkS")
 			(uuid "363805c2-46b1-4fc6-82d2-382e26041d5e")
 			(effects
@@ -5406,7 +5397,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5419,38 +5410,12 @@
 				)
 			)
 		)
-		(property "Description" "Resistor Solder Jumper"
+		(property "Description" "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal."
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7fef4452-3903-48f3-b203-38da46319438")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c676c816-1c0c-458b-9d04-1d34603f3089")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "DNP" "True"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7835107c-dbc0-4800-afe3-cbf1dc217aa2")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -5468,11 +5433,11 @@
 				(pins "1" "2" "3")
 			)
 		)
-		(attr smd exclude_from_bom dnp)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.47 1.082258)
-			(end -1.469999 0.607742)
+			(end -1.47 0.607742)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -5510,17 +5475,16 @@
 			(layer "F.SilkS")
 			(uuid "830c2d57-f77c-4fd0-b0d0-9011ee19f9b1")
 		)
-		(fp_poly
-			(pts
-				(xy 1.29 -0.76) (xy -1.575 -0.76) (xy -1.575 2.115) (xy 1.29 2.115)
-			)
+		(fp_rect
+			(start -1.575 -0.76)
+			(end 1.29 2.115)
 			(stroke
 				(width 0.05)
 				(type default)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "e861fee8-0168-4729-9280-8e7f5789e0f7")
+			(uuid "b9206549-b516-446b-9dd1-fe442733c004")
 		)
 		(fp_line
 			(start -1.24 1.68)
@@ -5621,18 +5585,6 @@
 			(uuid "f4c45ceb-53c2-499b-bed6-28ce0dbed3d1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
-			(hide yes)
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "bac KiCad Library Footprints v1:SolderJumper-2P-Paste-Open-D1.5mm"
 		(layer "F.Cu")
@@ -7810,14 +7762,14 @@
 			)
 		)
 	)
-	(footprint "bac KiCad Library Footprints v1:R-0603-Jumper"
+	(footprint "bac KiCad Library Footprints v1:R-0603-Jumper-DNP"
 		(layer "F.Cu")
 		(uuid "4bb8b83a-af2e-4aeb-b02f-ba9d4da9856e")
 		(at 126.5 127.090488)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal.")
 		(tags "resistor solder jumper")
 		(property "Reference" "R605"
-			(at -3.2 0.059512 0)
+			(at 0 -1.43 0)
 			(layer "F.SilkS")
 			(uuid "5b8245e3-5176-4130-a380-cdf37157d9d1")
 			(effects
@@ -7838,7 +7790,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7851,38 +7803,12 @@
 				)
 			)
 		)
-		(property "Description" "Resistor Solder Jumper"
+		(property "Description" "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal."
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1a3d718b-c476-4759-8163-2a71fe390f2d")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2690f11f-d0b8-4845-a8a9-c3e59d45d460")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "DNP" "True"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "233442d1-3866-4ba7-b8b0-e028250982da")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -7900,17 +7826,27 @@
 				(pins "1" "2" "3")
 			)
 		)
-		(attr smd exclude_from_bom dnp)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.47 1.082258)
-			(end -1.469999 0.607742)
+			(end -1.47 0.607742)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
 			(uuid "5ec37420-69da-485d-a116-b227419532a6")
+		)
+		(fp_line
+			(start -0.237258 -0.65)
+			(end 0.237258 -0.65)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "76cdce43-ccb0-439d-9927-c008a85865e1")
 		)
 		(fp_line
 			(start -0.17 0.65)
@@ -7932,17 +7868,16 @@
 			(layer "F.SilkS")
 			(uuid "f13002cc-6dec-4607-9e4a-8d8df26b99a9")
 		)
-		(fp_poly
-			(pts
-				(xy 1.29 -0.76) (xy -1.575 -0.76) (xy -1.575 2.115) (xy 1.29 2.115)
-			)
+		(fp_rect
+			(start -1.575 -0.76)
+			(end 1.29 2.115)
 			(stroke
 				(width 0.05)
 				(type default)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "5a205217-b15e-4aa3-9fc0-4a5a1fe6106a")
+			(uuid "1ee05f7d-45f6-4118-bd1b-87002888e789")
 		)
 		(fp_line
 			(start -1.24 1.68)
@@ -8043,18 +7978,6 @@
 			(uuid "f01a2796-9cdc-4ca9-9a2f-4dfc33c52028")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
-			(hide yes)
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "bac KiCad Library Footprints v1:C-0603-0.1u"
 		(layer "F.Cu")
@@ -8437,7 +8360,7 @@
 		(units
 			(unit
 				(name "A")
-				(pins "1")
+				(pins)
 			)
 		)
 		(attr smd)
@@ -9112,7 +9035,7 @@
 		(units
 			(unit
 				(name "A")
-				(pins "1")
+				(pins)
 			)
 		)
 		(attr smd)
@@ -12188,14 +12111,14 @@
 			)
 		)
 	)
-	(footprint "bac KiCad Library Footprints v1:R-0603-Jumper"
+	(footprint "bac KiCad Library Footprints v1:R-0603-Jumper-DNP"
 		(layer "F.Cu")
 		(uuid "7f7e63da-2b9d-4fbd-b94e-dfacb23e41f1")
 		(at 126.5 130.190488)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal.")
 		(tags "resistor solder jumper")
 		(property "Reference" "R606"
-			(at -3.2 0.059512 0)
+			(at 0 -1.43 0)
 			(layer "F.SilkS")
 			(uuid "1632d086-ab08-4ccc-9152-4433c0e1b371")
 			(effects
@@ -12216,7 +12139,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12229,38 +12152,12 @@
 				)
 			)
 		)
-		(property "Description" "Resistor Solder Jumper"
+		(property "Description" "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal."
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "84fd1685-2059-497a-8067-be579b9052a2")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a6e9fb5c-88b9-4eaa-8b34-5ce2d5fa7639")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "DNP" "True"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fa27ff1b-f4a5-4e89-8b98-ab92d22aae4c")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -12278,7 +12175,7 @@
 				(pins "1" "2" "3")
 			)
 		)
-		(attr smd exclude_from_bom dnp)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.47 1.082258)
@@ -12299,6 +12196,26 @@
 			)
 			(layer "F.SilkS")
 			(uuid "fa508cf9-a9e7-4d13-8da5-78783dc090b4")
+		)
+		(fp_line
+			(start -0.17 0.65)
+			(end 0.237258 0.65)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "b01ab9dc-8da8-475b-aed3-35c9f30ee6e3")
+		)
+		(fp_line
+			(start -0.17 1.082258)
+			(end -0.17 0.65)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "ea4d732b-56af-445c-8109-207081bca4af")
 		)
 		(fp_rect
 			(start -1.575 -0.76)
@@ -12410,18 +12327,6 @@
 			(uuid "96cd5a2a-f116-427b-bfcd-3acd79e48ce1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
-			(hide yes)
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "bac KiCad Library Footprints v1:WE-150060WS75000-LED-W"
 		(layer "F.Cu")
@@ -16448,7 +16353,7 @@
 		(units
 			(unit
 				(name "A")
-				(pins "1")
+				(pins)
 			)
 		)
 		(attr smd)
@@ -20972,14 +20877,14 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "bac KiCad Library Footprints v1:R-0603-Jumper"
+	(footprint "bac KiCad Library Footprints v1:R-0603-Jumper-DNP"
 		(layer "F.Cu")
 		(uuid "b78f32ca-495a-493a-ae0f-76879a9ba227")
 		(at 130.3425 130.190488)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal.")
 		(tags "resistor solder jumper")
 		(property "Reference" "R607"
-			(at -1.0925 2.959512 0)
+			(at 0 -1.43 0)
 			(layer "F.SilkS")
 			(uuid "fd84ce86-7e31-4f76-8e2b-63a235603c94")
 			(effects
@@ -21000,7 +20905,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21013,38 +20918,12 @@
 				)
 			)
 		)
-		(property "Description" "Resistor Solder Jumper"
+		(property "Description" "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal."
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0829dd17-14bc-4752-918f-8052df5895f2")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f6545c73-d788-4ed3-9a88-fc9812c39646")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "DNP" "True"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "645031ec-bcb0-4385-90aa-d2f05a8e809f")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -21062,7 +20941,7 @@
 				(pins "1" "2" "3")
 			)
 		)
-		(attr smd exclude_from_bom dnp)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.47 1.082258)
@@ -21073,6 +20952,16 @@
 			)
 			(layer "F.SilkS")
 			(uuid "cf553447-59c5-4d45-b106-b4d78d1a0818")
+		)
+		(fp_line
+			(start -0.237258 -0.65)
+			(end 0.237258 -0.65)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "f675b079-a273-49f5-a652-9657c5c4b044")
 		)
 		(fp_line
 			(start -0.17 0.65)
@@ -21204,18 +21093,6 @@
 			(uuid "e5908ef7-51b3-430a-ba20-5523501d8f8a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
-			(hide yes)
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "bac KiCad Library Footprints v1:R-0402"
 		(layer "F.Cu")
@@ -27438,14 +27315,14 @@
 			)
 		)
 	)
-	(footprint "bac KiCad Library Footprints v1:R-0603-Jumper"
+	(footprint "bac KiCad Library Footprints v1:R-0603-Jumper-DNP"
 		(layer "F.Cu")
 		(uuid "dd615783-52d9-4086-bc7b-3bc28dc3bb92")
 		(at 134 130.190488)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal.")
 		(tags "resistor solder jumper")
 		(property "Reference" "R608"
-			(at 2.7 2.009512 0)
+			(at 0 -1.43 0)
 			(layer "F.SilkS")
 			(uuid "c68192fa-8809-4b8d-9648-1b3b21e1cfa5")
 			(effects
@@ -27466,7 +27343,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27479,38 +27356,12 @@
 				)
 			)
 		)
-		(property "Description" "Resistor Solder Jumper"
+		(property "Description" "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal."
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e5b81fdc-e8c7-4949-a0e4-41c30c727ca2")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2a14d32c-b2e8-494f-b295-9738109b9181")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "DNP" "True"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ab9dd51c-18af-4746-a4ca-d5c9f812afb7")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -27528,7 +27379,7 @@
 				(pins "1" "2" "3")
 			)
 		)
-		(attr smd exclude_from_bom dnp)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.47 1.082258)
@@ -27680,18 +27531,6 @@
 			(uuid "f9c166dd-fb4f-41eb-bf84-ce079767453b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
-			(hide yes)
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "bac KiCad Library Footprints v1:C-0805"
 		(layer "F.Cu")
@@ -28312,14 +28151,14 @@
 			)
 		)
 	)
-	(footprint "bac KiCad Library Footprints v1:R-0603-Jumper"
+	(footprint "bac KiCad Library Footprints v1:R-0603-Jumper-DNP"
 		(layer "F.Cu")
 		(uuid "f7e00eaa-0715-438d-945e-658f7deaba8f")
 		(at 126.5 123.990488)
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal.")
 		(tags "resistor solder jumper")
 		(property "Reference" "R604"
-			(at -3.2 0.059512 0)
+			(at 0 -1.43 0)
 			(layer "F.SilkS")
 			(uuid "1407c56e-ebb1-447e-8b38-9162a495fdaa")
 			(effects
@@ -28340,7 +28179,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -28353,38 +28192,12 @@
 				)
 			)
 		)
-		(property "Description" "Resistor Solder Jumper"
+		(property "Description" "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC_7351 nominal."
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "62308cc7-c9ea-434d-9045-dc8856f74476")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4b5f6afd-5af4-4849-8154-c6693bbff564")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "DNP" "True"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9820df10-e4f0-4f6b-94ac-b2706e79ed69")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -28402,11 +28215,11 @@
 				(pins "1" "2" "3")
 			)
 		)
-		(attr smd exclude_from_bom dnp)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.47 1.082258)
-			(end -1.469999 0.607742)
+			(end -1.47 0.607742)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -28444,17 +28257,16 @@
 			(layer "F.SilkS")
 			(uuid "5acfaac9-0623-4807-9d5c-970ea83031d8")
 		)
-		(fp_poly
-			(pts
-				(xy 1.29 -0.76) (xy -1.575 -0.76) (xy -1.575 2.115) (xy 1.29 2.115)
-			)
+		(fp_rect
+			(start -1.575 -0.76)
+			(end 1.29 2.115)
 			(stroke
 				(width 0.05)
 				(type default)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "47706c55-e63c-4679-a3cf-8eba8c333222")
+			(uuid "3a022e6a-241b-400a-a04f-cb1aa6bbec65")
 		)
 		(fp_line
 			(start -1.24 1.68)
@@ -28555,18 +28367,6 @@
 			(uuid "b8181f9e-1823-4053-86b0-5fb6d14d74a2")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
-			(hide yes)
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
