@@ -40,6 +40,8 @@ Consolidated from the EPS v2r3, CM5 carrier v2r1, buck module v2r2, charger modu
 | 30 | Charger 657k | Dev `RN73H1JTTD6573B50` (0.1 %) had no LCSC stock | Dev uses the flight part `RN73H1JTTD6573F100` (1 %, 100 ppm, AEC-Q200, LCSC C4209350); one MPN for both grades. | Resolved |
 | 31 | All | DigiKey column | `digikey` holds the cut-tape code where verified, otherwise the verified reel listing, marked in `notes`. Replaces the earlier rule of keeping reel-only codes in `notes`. | Rule, README 2.4 |
 | 32 | All | CAN split termination capacitor | 4n7 C0G replaces 1n (decision 2): with 2 × 60R4 the common-mode corner is about 1.1 MHz, so common-mode noise over the arbitration and data-phase bands is filtered better (TI SLLA270 p. 8). The cap carries only common-mode current, so the FD data phase is unaffected; TI characterises the 8 Mbps TCAN1044A-Q1 with C_SPLIT = 4.7 nF (datasheet p. 6). This replaces the 1n rationale of the EPS ticket. 0603 for both grades: dev `CC0603JRNPO9BN472`, flight `GCM1885C1H472JA16D`; no AEC-Q200 C0G 4n7 in 0402 found. C0G becomes the 4n7 0603 default, the X7R 0603 rows move to alternative. EPS and CM5 change at their next revision (CM5 C1002/C1010 to 0603); MCU carrier v1r1 as a production change where its pads allow. | Resolved |
+| 33 | EPS C804, C808 | LSE load capacitors for the 6 pF crystal | 4p7 C0G 0603, ±0.1 pF in both grades (dev `CC0603BRNPO9BN4R7`, flight `GCM1885C1H4R7BA16D`), for the Epson `X1A0001410006` (CL 6 pF) that replaces the 9 pF Geyer `12.87180` on the EPS main v2r4. CL = 2 × (CLO − Cs) gives ~5 pF per capacitor at an assumed ~3.5 pF stray; 4p7 is the nearest E12 value. Gain margin ~6.7 on the STM32F405 LSE (AN2867 asks ≥ 5). | Resolved |
+| 34 | Buck C7, C8, C10–C13 | Output capacitors | The TPSM5D1806 needs its Table 7-3 minimum output capacitance (5 V: 50 µF, 3.3 V: 75 µF, effective) as ceramic; polymer only adds to it (DS SLUSDV8B §7.3.7, p. 17; Table 7-3, p. 15). The 47u 1411 polymer outputs had no ceramic share. Dev `GRM31CR61A107MEA8L` (100 µF, 10 V, X5R, 1206), three per rail: 55 µF effective at 3.3 V and 35 µF at 5 V (Murata SimSurfing, 2026-11-05); with −20 % tolerance and −15 % X5R at 85 °C about 112 µF (3.3 V) and 71 µF (5 V). Exceptions to section 3.1: 10 V instead of 25 V on ≤5 V rails, chosen on effective capacitance at bias; X5R instead of X7R, 85 °C maximum. No flight row – the buck module is not flight-rated. | Resolved (dev) |
 
 ## 2. Sourcing items
 
@@ -59,6 +61,8 @@ Open items are tracked in README.md section 7.
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.4.2 | 2026-11-05 | Decision 34 added: ceramic 100u 1206 buck output caps (TPSM5D1806 ceramic minimum) |
+| v0.4.1 | 2026-11-03 | Decision 33 added: 4p7 C0G LSE load caps for the 6 pF crystal (EPS main v2r4) |
 | v0.4.0 | 2026-10-30 | Decision 32 added: CAN split termination 4n7 C0G in 0603; decision 2 superseded |
 | v0.3.1 | 2026-10-29 | Decision 14: flight 10p 0603 released for now |
 | v0.3.0 | 2026-10-29 | Decision 29 closed as an accepted exception; decisions 17 and 18 statuses and the sourcing table follow |

@@ -6,13 +6,13 @@
 	(paper "A4")
 	(title_block
 		(title "bac EPS Main Board v2")
-		(date "2026-10-30")
+		(date "2026-11-06")
 		(rev "4")
 		(company "nihil.space GmbH")
 		(comment 1 "Manuel Imboden")
 		(comment 2 "CERN-OHL-S 2.0")
 		(comment 3 "https://buildacubesat.space")
-		(comment 4 "https://tinyurl.com/bac-eps-v2r4")
+		(comment 4 "https://bac.page/eps-v2r4")
 	)
 	(lib_symbols
 		(symbol "Sensor_Temperature:TMP1075DSG"
@@ -1336,7 +1336,7 @@
 		)
 		(uuid "4f39a429-8b9d-4462-bc58-1970b1a02a2e")
 	)
-	(text "100100 (bin), 0x49 (hex), 73 (dec)\n\nA0: 3v3, A1: GND, A2: GND\n\nFull table on DS rev. F, p. 14"
+	(text "1001001 (bin), 0x49 (hex), 73 (dec)\n\nA0: 3v3, A1: GND, A2: GND\n\nFull table on DS rev. F, p. 14"
 		(exclude_from_sim no)
 		(at 102.87 165.735 0)
 		(effects
@@ -1347,9 +1347,9 @@
 		)
 		(uuid "66dfc7b3-2573-4ec4-8b7c-620323926829")
 	)
-	(text "UVLO (TPS3842A010, 10% hysteresis)\n\nR_top = 90k, R_bottom = 10k → divider ratio = 0.1\n\nThresholds (2S Li-ion):\n- Turn-off (falling): 0.7 V / 0.1 = 7.0 V  (~3.50 V/cell)\n- Turn-on (rising): 0.77 V / 0.1 = 7.7 V (~3.85 V/cell)\n\nNotes:\n- TPS3842 RESET (open-drain) pulls LDO EN/UV\n  low on undervoltage\n- R404 provides pull-up to VBAT for EN/UV\n- 10% hysteresis provides stable recovery and\n  prevents chatter near cutoff\n- CTS sets undervoltage deglitch time,\n  CTR sets reset-release delay.\n  Currently, both are set to 2.86s,"
+	(text "UVLO (TPS3842A010, 10% hysteresis)\n\nR_top = 100k (R303), R_bottom = 10k + 1k (R304 + R305)\nDivider ratio = 11 / (100 + 11) = 0.0991\n\nThresholds (2S Li-ion):\n- Turn-off (falling): 0.70 V / 0.0991 = 7.06 V (~3.53 V/cell)\n- Turn-on (rising):   0.77 V / 0.0991 = 7.77 V (~3.88 V/cell)\n\nNotes:\n- TPS3842 RESET (open-drain) pulls LDO EN/UV\n  low on undervoltage\n- R301, R302 provide pull-up to VBAT for EN/UV\n- 10% hysteresis provides stable recovery and\n  prevents chatter near cutoff\n- CTS sets undervoltage deglitch time,\n  CTR sets reset-release delay.\n  Currently, both are set to 2.86 s.\n- SW101 (UVLO BYP) ties SENSE to VBAT: UVLO\n  released, e.g. for 5 V flashing without a pack.\n  Default OFF."
 		(exclude_from_sim no)
-		(at 182.88 93.98 0)
+		(at 179.07 93.98 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -1357,6 +1357,17 @@
 			(justify left)
 		)
 		(uuid "8e515805-d1bb-46ab-9d38-341be561eb45")
+	)
+	(text "LDO thermal budget (U301, LDO40L, DFN6)\nRthJA 42 °C/W, TJ max 125 °C\n(DS12711 Table 3, p. 5; Table 4, p. 6)\n\nI_max = (125 °C - Ta) / (42 °C/W x (VIN - 3.3 V))\n\nVIN 8.4 V (2S full):  303 mA @ 60 °C, 187 mA @ 85 °C\nVIN 12 V (PD, JP401): 274 mA @ 25 °C, 178 mA @ 60 °C\nVIN 16.8 V (4S full): 115 mA @ 60 °C, 70 mA @ 85 °C\n\nEPS load: ~45 mA typ, ~100 mA peak (MCU ~30 mA est.,\nTCAN334G 3.5 mA recessive / 55 mA dominant, DS p. 6,\nINA219 / ADS1115 / TMP1075 ~3 mA).\nThe rest is the 3V3_BKP budget for bacBus and panels.\nRthJA is a JEDEC still-air figure; in vacuum it is\nworse – confirm with a thermal test."
+		(exclude_from_sim no)
+		(at 12.7 21.59 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "b13be0eb-47ad-4218-bae6-5efe11356118")
 	)
 	(text_box "Undervoltage Lockout: TPS3842"
 		(exclude_from_sim no)
@@ -1419,7 +1430,7 @@
 		)
 		(uuid "345976ba-252e-4cab-855a-cdf640b094f5")
 	)
-	(text_box "Low Dropout Regulator: ST LDO40L\n400 mA Iout, 36-270 mV Vdrop, 45 uA Iq, no current limiting"
+	(text_box "Low Dropout Regulator: ST LDO40L\n400 mA, 45 uA typ no-load Iq, current limit and thermal shutdown"
 		(exclude_from_sim no)
 		(at 81.28 33.02 0)
 		(size 73.66 80.01)
@@ -1550,7 +1561,7 @@
 		(uuid "dc8ad950-f430-48ef-bb89-febef4fecc39")
 	)
 	(junction
-		(at 170.18 92.71)
+		(at 168.91 92.71)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e02bcb39-226a-4c7f-9c41-c62a57027a8d")
@@ -1659,16 +1670,6 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 57.15) (xy 181.61 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "185a9666-8793-4502-8716-4342177ab1a6")
-	)
-	(wire
-		(pts
 			(xy 170.18 63.5) (xy 170.18 67.31)
 		)
 		(stroke
@@ -1746,6 +1747,16 @@
 			(type default)
 		)
 		(uuid "3444af0a-ded3-405c-ad38-85eed1066da2")
+	)
+	(wire
+		(pts
+			(xy 181.61 57.15) (xy 181.61 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "364b57ca-af4d-4144-aab7-9c1e7d41c94c")
 	)
 	(wire
 		(pts
@@ -1849,7 +1860,7 @@
 	)
 	(wire
 		(pts
-			(xy 168.91 92.71) (xy 170.18 92.71)
+			(xy 167.64 92.71) (xy 168.91 92.71)
 		)
 		(stroke
 			(width 0)
@@ -1859,7 +1870,17 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 92.71) (xy 170.18 90.17)
+			(xy 168.91 100.33) (xy 168.91 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e17794e-43f0-4b39-845b-9c0bfbffb027")
+	)
+	(wire
+		(pts
+			(xy 168.91 92.71) (xy 168.91 90.17)
 		)
 		(stroke
 			(width 0)
@@ -1876,16 +1897,6 @@
 			(type default)
 		)
 		(uuid "6c0e8c12-31cf-43f2-8c8a-07d364e94414")
-	)
-	(wire
-		(pts
-			(xy 170.18 100.33) (xy 170.18 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "729a6c81-778f-44bf-9241-42b7e7ea4df0")
 	)
 	(wire
 		(pts
@@ -1949,7 +1960,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 83.82) (xy 170.18 85.09)
+			(xy 168.91 83.82) (xy 168.91 85.09)
 		)
 		(stroke
 			(width 0)
@@ -1989,7 +2000,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 92.71) (xy 170.18 95.25)
+			(xy 168.91 92.71) (xy 168.91 95.25)
 		)
 		(stroke
 			(width 0)
@@ -2066,6 +2077,16 @@
 			(type default)
 		)
 		(uuid "aaa957f7-6e5d-4f32-a483-41987276d78a")
+	)
+	(wire
+		(pts
+			(xy 168.91 107.95) (xy 168.91 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aafa531e-3181-4438-92cf-9cbdee871836")
 	)
 	(wire
 		(pts
@@ -2209,7 +2230,7 @@
 	)
 	(wire
 		(pts
-			(xy 168.91 83.82) (xy 170.18 83.82)
+			(xy 167.64 83.82) (xy 168.91 83.82)
 		)
 		(stroke
 			(width 0)
@@ -2267,6 +2288,16 @@
 		)
 		(uuid "f53466e3-0f44-4f13-82d6-eda4ac87d601")
 	)
+	(wire
+		(pts
+			(xy 181.61 58.42) (xy 180.34 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fadfc442-119d-434e-8b6b-e257d845c033")
+	)
 	(label "LDO_EN"
 		(at 102.87 57.15 180)
 		(effects
@@ -2278,7 +2309,7 @@
 		(uuid "0c5f86e5-6358-4ee6-959c-69f45ecb1a79")
 	)
 	(label "LDO_EN"
-		(at 180.34 57.15 180)
+		(at 180.34 58.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2318,7 +2349,7 @@
 		(uuid "740be98b-cf6f-4f47-8ffc-5158e8da8f14")
 	)
 	(label "UV_SNS"
-		(at 168.91 92.71 180)
+		(at 167.64 92.71 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2336,16 +2367,6 @@
 			(justify left bottom)
 		)
 		(uuid "890d55b9-825d-477b-ad33-53db016b1a15")
-	)
-	(label "UV_SNS"
-		(at 180.34 54.61 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8c6e9d9a-874a-4a57-8ac4-a6383a707831")
 	)
 	(label "VIN"
 		(at 102.87 52.07 180)
@@ -2391,7 +2412,7 @@
 	)
 	(hierarchical_label "VBAT"
 		(shape input)
-		(at 168.91 83.82 180)
+		(at 167.64 83.82 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2422,6 +2443,17 @@
 		)
 		(uuid "91b3c1cb-bfb6-4d64-b5c4-9dab3a8f555c")
 	)
+	(hierarchical_label "UV_SNS"
+		(shape input)
+		(at 180.34 54.61 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c8e23dea-dbea-4a61-89ac-b2a92300fffb")
+	)
 	(hierarchical_label "3V3_BKP"
 		(shape output)
 		(at 130.81 52.07 0)
@@ -2446,7 +2478,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 170.18 101.6 0)
+		(at 168.91 107.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2456,7 +2488,7 @@
 		(dnp no)
 		(uuid "10302cff-d0bd-4f91-9da5-069bac63c27f")
 		(property "Reference" "#PWR0310"
-			(at 170.18 107.95 0)
+			(at 168.91 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2467,7 +2499,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 170.18 105.41 0)
+			(at 165.1 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2477,7 +2509,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 170.18 101.6 0)
+			(at 168.91 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2488,7 +2520,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 101.6 0)
+			(at 168.91 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2499,7 +2531,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 170.18 101.6 0)
+			(at 168.91 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2523,7 +2555,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac R")
-		(at 170.18 87.63 270)
+		(at 168.91 104.14 270)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -2532,9 +2564,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "19feecac-fdf1-4328-8266-1da8e1ec81b9")
-		(property "Reference" "R303"
-			(at 172.72 86.36 90)
+		(uuid "17893d9f-08a5-4de2-9ce8-6e6024da5eee")
+		(property "Reference" "R305"
+			(at 171.45 102.87 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2544,8 +2576,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "90k9"
-			(at 172.72 88.9 90)
+		(property "Value" "1k"
+			(at 171.45 105.41 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2555,8 +2587,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0603"
-			(at 170.18 89.408 90)
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-1k"
+			(at 168.91 105.918 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2567,7 +2599,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 87.63 0)
+			(at 168.91 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2578,7 +2610,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 170.18 87.63 0)
+			(at 168.91 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2589,7 +2621,100 @@
 			)
 		)
 		(property "Manufacturer PN" ""
-			(at 170.18 87.63 0)
+			(at 168.91 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "caf8000e-716a-47c4-a020-78e3d0cf2d0f")
+		)
+		(pin "1"
+			(uuid "33c9d836-e0db-4450-819c-91403e16c0b1")
+		)
+		(instances
+			(project "bac-eps-main-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/96f54440-2040-4bea-abdd-09cc82b3c8e4"
+					(reference "R305")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "bac Library Symbols v1:bac R")
+		(at 168.91 87.63 270)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "19feecac-fdf1-4328-8266-1da8e1ec81b9")
+		(property "Reference" "R303"
+			(at 171.45 86.36 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 171.45 88.9 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-100k"
+			(at 168.91 89.408 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 168.91 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 168.91 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer PN" ""
+			(at 168.91 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3031,7 +3156,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac R")
-		(at 170.18 97.79 270)
+		(at 168.91 97.79 270)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -3042,7 +3167,7 @@
 		(dnp no)
 		(uuid "73d03fb4-7e0f-425a-af8c-2f103e56438e")
 		(property "Reference" "R304"
-			(at 172.72 96.52 90)
+			(at 171.45 96.52 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3053,7 +3178,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 172.72 99.06 90)
+			(at 171.45 99.06 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3064,7 +3189,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-10k"
-			(at 170.18 99.568 90)
+			(at 168.91 99.568 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3075,7 +3200,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 97.79 0)
+			(at 168.91 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3086,7 +3211,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 170.18 97.79 0)
+			(at 168.91 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3097,7 +3222,7 @@
 			)
 		)
 		(property "Manufacturer PN" ""
-			(at 170.18 97.79 0)
+			(at 168.91 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

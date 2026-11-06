@@ -6,6 +6,8 @@ The third collection next to the passives and the ICs: connectors, switches, LED
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 0.5.1 | 2026-11-03 | `crystal-32k-3215-6pf`: Epson `X1A0001410006` (reference, LCSC C94673) and Geyer `12.87081` (drop-in alternative) for the EPS main v2r4 LSE; the `12.87180` notes say why v2r4 moved on. `eps-main-v2r4` added to `used_on` of `FTSH-105-01-F-D-RA-K` and `BAS116LT1G`. |
+| 0.5.0 | 2026-11-03 | EPS v2r4 and module rows (unverified unless noted): DIP switches `switch-dip-1-hp` (YE `DSHP01TSGET`, Nidec `CHS-01TB` flight) and `switch-dip-2-hp` (YE `DSHP02TSGET`, Nidec `CHS-02TB` flight); module pin header `61300811121` (`conn-module-32p-header`, dev only); TEWA `TT6-10KC8-9-50` as `thermistor-10k-probe` reference and `TT6-10KC8-9-25` as `drop-in-behavior` alternative (verified on the v1r3 samples, leads too short on headers), both on the new `TEWA-TT6-10KC8-9` footprint. |
 | 0.4.0 | 2026-10-30 | Lookup of 2026-10-30 applied: `SMA-J-P-H-RA-TH1` and `X3C22E3-03S` confirmed with DigiKey codes, the coupler's power rating at 2.4 GHz in its notes; the M2.5 spacer's wrong inner diameter removed. Mill-Max `0337-0-67-80-15-27-10-0` drafted (unverified) as the EPS v2r4 battery-contact receptacle; the `0630-0-15-15-30-27-10-0` becomes its first `alternative`. |
 | 0.3.0 | 2026-10-30 | Drafted from the library (unverified): Samtec `SMA-J-P-H-RA-TH1` and TTM `X3C22E3-03S`, heights in their notes; the spacers' former symbol fields (thread, OD, ID, length) recorded in the notes, unchecked. |
 | 0.2.2 | 2026-10-29 | USB-C `12402054M611A`: height (9.04 mm) moved from the symbol into the notes. |

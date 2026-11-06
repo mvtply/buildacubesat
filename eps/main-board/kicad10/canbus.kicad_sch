@@ -6,13 +6,13 @@
 	(paper "A4")
 	(title_block
 		(title "bac EPS Main Board v2")
-		(date "2026-10-30")
+		(date "2026-11-06")
 		(rev "4")
 		(company "nihil.space GmbH")
 		(comment 1 "Manuel Imboden")
 		(comment 2 "CERN-OHL-S 2.0")
 		(comment 3 "https://buildacubesat.space")
-		(comment 4 "https://tinyurl.com/bac-eps-v2r4")
+		(comment 4 "https://bac.page/eps-v2r4")
 	)
 	(lib_symbols
 		(symbol "Interface_CAN_LIN:TCAN334G"
@@ -1401,7 +1401,7 @@
 		)
 		(uuid "67248345-71cb-4229-88b1-03b64443c947")
 	)
-	(text "Future versions could use one TCAN334 and one \nSN65HVD233-EP for dissimilar redundnacy"
+	(text "Future versions could use one TCAN334 and one \nSN65HVD233-EP for dissimilar redundancy"
 		(exclude_from_sim no)
 		(at 101.6 134.62 0)
 		(effects
@@ -1412,7 +1412,7 @@
 		)
 		(uuid "889eda9d-6f2d-4eba-a8ee-6aab62191b40")
 	)
-	(text "Nonstandard N/P naming forKiCad\ndifferential pair recognition."
+	(text "Nonstandard N/P naming for KiCad\ndifferential pair recognition."
 		(exclude_from_sim no)
 		(at 173.355 97.155 0)
 		(effects
@@ -2352,7 +2352,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Open_RoundedPad1.0x1.5mm"
 			(at 123.19 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -2974,7 +2974,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "83f4284f-2fb5-4f7a-8ad7-bfc35441e165")
 		(property "Reference" "R905"
 			(at 106.68 73.66 90)
@@ -2996,7 +2996,7 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-100"
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-10k"
 			(at 115.57 75.184 0)
 			(hide yes)
 			(show_name no)
