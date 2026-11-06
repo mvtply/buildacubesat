@@ -106,7 +106,7 @@ Manufacturing files (Gerbers, BOMs, ordering instructions for PCBWay) are provid
 
 | Render | Board Name | Status | Latest Release | Version | Date | Schematic | BOM | Ordering Info |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-breadboard-v2r1/bac-utilities-breadboard-v2r1-render.webp) | [Utility Breadboard](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/utilities/breadboard) | `RELEASED` | [utils-breadboard-v2r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-breadboard-v2r1) | v2r1.1 | 2026-09-04 | No | Yes | Yes (PCBWay) |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-breadboard-v2r2/bac-utilities-breadboard-v2r2-render.webp) | [Utility Breadboard](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/utilities/breadboard) | `RELEASED` | [utils-breadboard-v2r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-breadboard-v2r2) | v2r2 | 2026-11-06 | No | Yes | Yes (PCBWay) |
 
 ## Repository Notes
 
