@@ -6,22 +6,22 @@ The system is designed to have two largely identical and independent buses: **ba
 
 The currently available boards support a single bacBus only; future iterations will include dual-bacBus capable boards.
 
-The BAC architecture supports a 5 mm PCB pitch. Interconnect boards are named according to the PCB-to-PCB spacing they bridge, from 15 mm to 50 mm in increments of 5 mm. The physical interconnect PCB is 2.5 mm shorter than its nominal spacing:
+The BAC architecture supports a 5 mm PCB pitch. Interconnect boards are named according to the PCB-to-PCB spacing they bridge, from 20 mm to 55 mm in increments of 5 mm. The physical interconnect PCB is 7.5 mm shorter than its nominal spacing:
 
 | Nominal spacing | Interconnect PCB                  | Physical length |
 | --------------- | --------------------------------- | --------------- |
-| 15 mm           | [15 mm v2r2](./interconnect/15mm) | 12.5 mm         |
-| 20 mm           | [20 mm v2r2](./interconnect/20mm) | 17.5 mm         |
-| 25 mm           | [25 mm v2r2](./interconnect/25mm) | 22.5 mm         |
-| 30 mm           | [30 mm v2r2](./interconnect/30mm) | 27.5 mm         |
-| 35 mm           | [35 mm v2r2](./interconnect/35mm) | 32.5 mm         |
-| 40 mm           | [40 mm v2r2](./interconnect/40mm) | 37.5 mm         |
-| 45 mm           | [45 mm v2r2](./interconnect/45mm) | 42.5 mm         |
-| 50 mm           | [50 mm v2r2](./interconnect/50mm) | 47.5 mm         |
+| 20 mm           | [20 mm v2r3](./interconnect/20mm) | 12.5 mm         |
+| 25 mm           | [25 mm v2r3](./interconnect/25mm) | 17.5 mm         |
+| 30 mm           | [30 mm v2r3](./interconnect/30mm) | 22.5 mm         |
+| 35 mm           | [35 mm v2r3](./interconnect/35mm) | 27.5 mm         |
+| 40 mm           | [40 mm v2r3](./interconnect/40mm) | 32.5 mm         |
+| 45 mm           | [45 mm v2r3](./interconnect/45mm) | 37.5 mm         |
+| 50 mm           | [50 mm v2r3](./interconnect/50mm) | 42.5 mm         |
+| 55 mm           | [55 mm v2r3](./interconnect/55mm) | 47.5 mm         |
 
 Longer lengths are possible (feel free to open an [issue](https://codeberg.org/buildacubesat-project/bac-hardware/issues)). KiCad projects for the currently available lengths are linked above; manufacturing files are available in the [releases tab](https://codeberg.org/buildacubesat-project/bac-hardware/releases).
 
-To reach from the EPS to the first board on the Zm side, the 35 or 40 mm interconnects are adequate. Single-bacBus PCBs offer a passthrough on the unconnected side – the same can be implemented on custom boards or models. For PCB-to-PCB distances of less than 5 mm, the use of common board-to-board connectors is recommended (pin headers, mezzanine connectors). Search the [structure repo release section](https://codeberg.org/buildacubesat-project/bac-structure/releases) for "PCB", "Mezzanine" and "Module Volume" for starting points.
+To reach from the EPS to the first board on the Zm side, the 40 or 45 mm interconnects are adequate. Single-bacBus PCBs offer a passthrough on the unconnected side – the same can be implemented on custom boards or models. For PCB-to-PCB distances of less than 5 mm, the use of common board-to-board connectors is recommended (pin headers, mezzanine connectors). Search the [structure repo release section](https://codeberg.org/buildacubesat-project/bac-structure/releases) for "PCB", "Mezzanine" and "Module Volume" for starting points.
 
 ![bacBus Assembly Render](./bacbus-assembly-render.webp)
 
