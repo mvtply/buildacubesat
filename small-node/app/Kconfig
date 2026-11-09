@@ -333,10 +333,10 @@ config BAC_SENSOR_ADS1115
 	  Enable the application-level ADS1115 ADC wrapper. Requires an
 	  `ads1115` node label in the board devicetree (EPS I2C1 @ 0x48).
 
-	  The wrapper configures ±2.048 V FSR (gain = 1) on all four
-	  AIN0–AIN3 single-ended channels and exposes raw 16-bit counts,
-	  the exact LSB constant (62.5 µV), and a battery-voltage helper
-	  that applies the v2r3 R207/R208 divider (90 kΩ / 16 kΩ).
+	  The wrapper reads BAT_VSNS and LSW_VSNS single-ended. The AIN
+	  pin and PGA range of each, the battery divider and the
+	  load-switch sense resistor come from the zephyr,user node of
+	  the board devicetree, once per board revision.
 
 	  The ADS1115 replaces the ADS1113 originally specified on the
 	  EPS Main Board v2r3 (sample boards are manually reworked per
@@ -350,20 +350,6 @@ config BAC_SENSOR_ADS1115
 	  even with this symbol enabled. The wrapper degrades to
 	  -ENODEV and housekeeping falls back to the placeholder
 	  battery voltage.
-
-config BAC_ADS1115_BAT_CHANNEL
-	int "ADS1115 AIN channel carrying the battery-voltage divider"
-	depends on BAC_SENSOR_ADS1115
-	default 0
-	range 0 3
-	help
-	  AIN pin (0–3) connected to the BAT_VSNS net through the
-	  R207/R208 divider. On v2r3 with the manual ADS1115 swap the
-	  BAT_VSNS divider lands on AIN0, so the default is 0.
-
-	  The knob exists so v2r4 (or any future routing change) can
-	  pick a different pin without code edits. ``bac_ads1115_read_
-	  battery_mV`` uses this channel internally.
 
 config BAC_WATCHDOG_EXT
 	bool "External hardware watchdog kick service"

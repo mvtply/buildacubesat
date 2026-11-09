@@ -13,6 +13,7 @@
 #include <bac/pwr_rails.h>
 
 #include "fdir.h"
+#include "sensors/ads1115.h"
 
 LOG_MODULE_REGISTER(power, CONFIG_LOG_DEFAULT_LEVEL);
 
@@ -25,6 +26,8 @@ LOG_MODULE_REGISTER(power, CONFIG_LOG_DEFAULT_LEVEL);
  */
 #define BAC_FDIR_SS_EPS_RAIL            0x10
 #define BAC_FDIR_ERR_RAIL_PGOOD_TIMEOUT 0x0002
+/* LSW_VSNS at full scale (TPS1HB08 fault); `context` is the SNS voltage in µV. */
+#define BAC_FDIR_ERR_LSW_SNS_FAULT      0x0003
 
 /*
  * Devicetree-bound rail GPIOs (see bac/eps_stm32f405.dts). All ACTIVE_HIGH:
@@ -55,6 +58,17 @@ static const struct gpio_dt_spec lsw_dia_en = GPIO_DT_SPEC_GET(DT_NODELABEL(lsw_
 static const struct gpio_dt_spec lsw_sel = GPIO_DT_SPEC_GET(DT_NODELABEL(lsw_sel), gpios);
 /* TPS2121 ST (PA10): high = power mux on USB, low = on VPV */
 static const struct gpio_dt_spec vin_stat = GPIO_DT_SPEC_GET(DT_NODELABEL(usb_mux_stat), gpios);
+
+/* TPS1HB08 SNS current ratio: 0.2 V/A through R206 1 kΩ on v2r4 (DS rev. E, pp. 40-41) */
+#define TPS1HB08_K_SNS 5000
+#define LSW_SENSE_OHM  DT_PROP(DT_PATH(zephyr_user), lsw_vsns_sense_ohms)
+BUILD_ASSERT(LSW_SENSE_OHM > 0, "zephyr,user: lsw-vsns-sense-ohms must be positive");
+
+/* Commanded LSW diagnostics state (DIA_EN), and the SNS fault latch for the FDIR edge. */
+static atomic_t lsw_diag_on;
+static atomic_t lsw_fault;
+/* Holds DIA_EN and SEL1 steady from the pin setup through the LSW_VSNS conversion. */
+K_MUTEX_DEFINE(lsw_lock);
 
 /* Commanded charger-enable state (mirrors BAC_PWR_ST_CHG_EN). */
 static atomic_t chg_en;
@@ -253,7 +267,12 @@ int bac_power_set_lsw_diag(bool enable)
 		return -ENODEV;
 	}
 
+	k_mutex_lock(&lsw_lock, K_FOREVER);
 	ret = gpio_pin_set_dt(&lsw_dia_en, enable ? 1 : 0);
+	if (ret == 0) {
+		atomic_set(&lsw_diag_on, enable ? 1 : 0);
+	}
+	k_mutex_unlock(&lsw_lock);
 	if (ret != 0) {
 		LOG_ERR("load-switch diag set failed: %d", ret);
 		return ret;
@@ -261,6 +280,49 @@ int bac_power_set_lsw_diag(bool enable)
 
 	LOG_INF("load-switch diagnostics %s", enable ? "on" : "off");
 	return 0;
+}
+
+int roci_power_lsw_sns_to_mA(int32_t sns_uV, bool saturated, int32_t *out_mA)
+{
+	if (saturated) {
+		if (atomic_set(&lsw_fault, 1) == 0) {
+			LOG_WRN("load switch SNS at full scale: TPS1HB08 fault");
+			bac_fdir_send(BAC_FDIR_WARNING, BAC_FDIR_SS_EPS_RAIL,
+				      BAC_FDIR_ERR_LSW_SNS_FAULT, (uint32_t)sns_uV);
+		}
+		return -EIO;
+	}
+	if (atomic_set(&lsw_fault, 0) == 1) {
+		LOG_INF("load switch SNS fault cleared");
+	}
+	*out_mA = (int32_t)(((int64_t)sns_uV * TPS1HB08_K_SNS) / ((int64_t)LSW_SENSE_OHM * 1000));
+	return 0;
+}
+
+int roci_power_read_lsw_mA(int32_t *out_mA)
+{
+	int32_t sns_uV = 0;
+	bool saturated = false;
+	int ret;
+
+	if (out_mA == NULL) {
+		return -EINVAL;
+	}
+	if (atomic_get(&lsw_diag_on) == 0) {
+		return -ENODATA;
+	}
+
+	/* SEL1 low: SNS carries the load current, not the temperature. */
+	k_mutex_lock(&lsw_lock, K_FOREVER);
+	ret = gpio_pin_set_dt(&lsw_sel, 0);
+	if (ret == 0) {
+		ret = gpio_pin_set_dt(&lsw_dia_en, 1);
+	}
+	if (ret == 0) {
+		ret = roci_ads1115_read_lsw_uV(&sns_uV, &saturated);
+	}
+	k_mutex_unlock(&lsw_lock);
+	return (ret != 0) ? ret : roci_power_lsw_sns_to_mA(sns_uV, saturated, out_mA);
 }
 
 uint8_t bac_power_rail_state(void)

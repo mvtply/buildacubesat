@@ -3,6 +3,15 @@
 // Node labels and active levels from eps_stm32f405.dts, pins remapped onto gpio0.
 
 / {
+	zephyr,user {
+		bat-vsns-ain = <1>;
+		bat-vsns-fsr-mv = <1024>;
+		bat-vsns-divider-ohms = <105100 5100>;
+		lsw-vsns-ain = <0>;
+		lsw-vsns-fsr-mv = <2048>;
+		lsw-vsns-sense-ohms = <1000>;
+	};
+
 	gpio_keys {
 		compatible = "gpio-keys";
 

@@ -9,6 +9,7 @@
 #include <zephyr/drivers/adc.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/sys/__assert.h>
 #include <zephyr/sys/util.h>
 
 LOG_MODULE_REGISTER(ads1115, CONFIG_LOG_DEFAULT_LEVEL);
@@ -19,6 +20,25 @@ LOG_MODULE_REGISTER(ads1115, CONFIG_LOG_DEFAULT_LEVEL);
 #if !DT_NODE_EXISTS(DT_NODELABEL(ads1115))
 #error "CONFIG_BAC_SENSOR_ADS1115 requires an `ads1115` node label in the board devicetree"
 #endif
+
+#define EPS_ADC_INPUTS DT_PATH(zephyr_user)
+#define BAT_AIN        DT_PROP(EPS_ADC_INPUTS, bat_vsns_ain)
+#define BAT_FSR_MV     DT_PROP(EPS_ADC_INPUTS, bat_vsns_fsr_mv)
+#define BAT_FULL_OHM   DT_PROP_BY_IDX(EPS_ADC_INPUTS, bat_vsns_divider_ohms, 0)
+#define BAT_OUT_OHM    DT_PROP_BY_IDX(EPS_ADC_INPUTS, bat_vsns_divider_ohms, 1)
+#define LSW_AIN        DT_PROP(EPS_ADC_INPUTS, lsw_vsns_ain)
+#define LSW_FSR_MV     DT_PROP(EPS_ADC_INPUTS, lsw_vsns_fsr_mv)
+
+#define FSR_SUPPORTED(mv)                                                                          \
+	((mv) == 6144 || (mv) == 4096 || (mv) == 2048 || (mv) == 1024 || (mv) == 512 || (mv) == 256)
+
+BUILD_ASSERT(BAT_AIN < BAC_ADS1115_AIN_COUNT && LSW_AIN < BAC_ADS1115_AIN_COUNT &&
+		     BAT_AIN != LSW_AIN,
+	     "zephyr,user: bat-vsns-ain and lsw-vsns-ain must be two different pins, 0 to 3");
+BUILD_ASSERT(FSR_SUPPORTED(BAT_FSR_MV) && FSR_SUPPORTED(LSW_FSR_MV),
+	     "zephyr,user: unsupported ADS1115 full-scale range");
+BUILD_ASSERT(BAT_FULL_OHM > BAT_OUT_OHM && BAT_OUT_OHM > 0,
+	     "zephyr,user: bat-vsns-divider-ohms is <total bottom>");
 
 static const struct device *const ads1115_dev = DEVICE_DT_GET(DT_NODELABEL(ads1115));
 
@@ -40,10 +60,13 @@ static const struct device *const ads1115_dev = DEVICE_DT_GET(DT_NODELABEL(ads11
  *
  * The driver rescales each conversion by `1 << (16 - chip_resolution)`, which
  * is a no-op on the ADS1115, so the value returned here is still the full
- * signed 16-bit register content and the 62.5 uV LSB maths below is unchanged.
+ * signed 16-bit register content.
  */
 #define ADS1115_DRIVER_CHANNEL 0
 #define ADS1115_SEQ_RESOLUTION 15
+
+/* Counts per full-scale range (signed 16 bit). */
+#define ADS1115_FULL_SCALE_COUNTS 32768
 
 /*
  * Serialises the multiplexer-select and convert pair. Three threads read this
@@ -57,12 +80,37 @@ K_MUTEX_DEFINE(ads1115_lock);
 /* How long a read waits for the lock before giving up with -EBUSY. */
 #define ADS1115_LOCK_TIMEOUT_MS 50
 
-/* Point the internal multiplexer at one single-ended input. Callers hold
- * ads1115_lock. */
-static int ads1115_select(enum bac_ads1115_channel ch)
+int roci_ads1115_fsr_gain(uint16_t fsr_mV, enum adc_gain *gain)
+{
+	switch (fsr_mV) {
+	case 6144:
+		*gain = ADC_GAIN_1_3;
+		return 0;
+	case 4096:
+		*gain = ADC_GAIN_1_2;
+		return 0;
+	case 2048:
+		*gain = ADC_GAIN_1;
+		return 0;
+	case 1024:
+		*gain = ADC_GAIN_2;
+		return 0;
+	case 512:
+		*gain = ADC_GAIN_4;
+		return 0;
+	case 256:
+		*gain = ADC_GAIN_8;
+		return 0;
+	default:
+		return -EINVAL;
+	}
+}
+
+/* Point the internal multiplexer at one single-ended input. Callers hold ads1115_lock. */
+static int ads1115_select(enum bac_ads1115_channel ch, enum adc_gain gain)
 {
 	const struct adc_channel_cfg cfg = {
-		.gain = ADC_GAIN_1,
+		.gain = gain,
 		.reference = ADC_REF_INTERNAL,
 		.acquisition_time = ADC_ACQ_TIME_DEFAULT,
 		.channel_id = ADS1115_DRIVER_CHANNEL,
@@ -75,6 +123,7 @@ static int ads1115_select(enum bac_ads1115_channel ch)
 
 int bac_ads1115_init(void)
 {
+	enum adc_gain gain = ADC_GAIN_1;
 	int ret;
 
 	if (!device_is_ready(ads1115_dev)) {
@@ -82,30 +131,28 @@ int bac_ads1115_init(void)
 		return -ENODEV;
 	}
 
-	/* Select the battery input once so a mismatch with the driver contract
-	 * surfaces at boot rather than at the first housekeeping cycle. Every
-	 * read selects its own pin, so this is a probe and not a latch. */
+	(void)roci_ads1115_fsr_gain(BAT_FSR_MV, &gain);
 	k_mutex_lock(&ads1115_lock, K_FOREVER);
-	ret = ads1115_select((enum bac_ads1115_channel)CONFIG_BAC_ADS1115_BAT_CHANNEL);
+	ret = ads1115_select((enum bac_ads1115_channel)BAT_AIN, gain);
 	k_mutex_unlock(&ads1115_lock);
 	if (ret != 0) {
 		LOG_ERR("ADS1115 channel setup failed: %d", ret);
 		return ret;
 	}
 
-	LOG_INF("ADS1115 ready: AIN0-AIN3 single-ended, ±2.048 V FSR, LSB=62.5 µV");
+	LOG_INF("ADS1115 ready: BAT_VSNS AIN%d ±%d mV, LSW_VSNS AIN%d ±%d mV", BAT_AIN, BAT_FSR_MV,
+		LSW_AIN, LSW_FSR_MV);
 	return 0;
 }
 
-int bac_ads1115_read_raw(enum bac_ads1115_channel ch, int16_t *out_raw)
+int bac_ads1115_read_raw(enum bac_ads1115_channel ch, uint16_t fsr_mV, int16_t *out_raw)
 {
+	enum adc_gain gain = ADC_GAIN_1;
 	int16_t sample = 0;
 	int ret;
 
-	if (out_raw == NULL) {
-		return -EINVAL;
-	}
-	if (ch >= BAC_ADS1115_AIN_COUNT) {
+	if (out_raw == NULL || ch >= BAC_ADS1115_AIN_COUNT ||
+	    roci_ads1115_fsr_gain(fsr_mV, &gain) != 0) {
 		return -EINVAL;
 	}
 	if (!device_is_ready(ads1115_dev)) {
@@ -123,7 +170,7 @@ int bac_ads1115_read_raw(enum bac_ads1115_channel ch, int16_t *out_raw)
 		LOG_WRN("ADS1115 busy, AIN%u read skipped", (unsigned)ch);
 		return -EBUSY;
 	}
-	ret = ads1115_select(ch);
+	ret = ads1115_select(ch, gain);
 	if (ret == 0) {
 		ret = adc_read(ads1115_dev, &seq);
 	}
@@ -138,43 +185,45 @@ int bac_ads1115_read_raw(enum bac_ads1115_channel ch, int16_t *out_raw)
 	return 0;
 }
 
-int32_t bac_ads1115_raw_to_uV(int16_t raw)
+int32_t bac_ads1115_raw_to_uV(int16_t raw, uint16_t fsr_mV)
 {
-	/* LSB = 62.5 µV. Keep integer math: 62.5 = 125/2. */
-	return ((int32_t)raw * 125) / 2;
+	return (int32_t)(((int64_t)raw * fsr_mV * 1000) / ADS1115_FULL_SCALE_COUNTS);
 }
 
-int32_t bac_ads1115_raw_to_battery_mV(int16_t raw)
+int32_t roci_ads1115_divider_mV(int16_t raw, uint16_t fsr_mV, uint32_t full_ohm, uint32_t out_ohm)
 {
-	/* V_BAT_mV = raw * LSB_uV  * (R_TOP + R_BOT) / (R_BOT * 1000)
-	 *          = raw * 62.5    * (90k  + 16k)    / (16k   * 1000)
-	 *          = raw * (125/2) * 106k            / 16000k
-	 *          = raw * 6625    / 16000
-	 *
-	 * The numerator constant 6625 collapses 62.5 * 106 to one multiply,
-	 * preserving sub-mV resolution with a single integer division. Max
-	 * product |raw| * 6625 = 32767 * 6625 = 2.17e8, well inside int32.
-	 *
-	 * TODO(#25 plan step 3): swap 6625/16000 for the v2r4 ratio
-	 * (100k / 5k1 → 105.1k / 5.1k) once the new boards are in hand.
-	 */
-	return ((int32_t)raw * 6625) / 16000;
+	__ASSERT_NO_MSG(out_ohm > 0U);
+	return (int32_t)(((int64_t)raw * fsr_mV * full_ohm) /
+			 ((int64_t)ADS1115_FULL_SCALE_COUNTS * out_ohm));
 }
 
 int bac_ads1115_read_battery_mV(int32_t *out_mV)
 {
-	int16_t raw;
+	int16_t raw = 0;
 	int ret;
 
 	if (out_mV == NULL) {
 		return -EINVAL;
 	}
-
-	ret = bac_ads1115_read_raw((enum bac_ads1115_channel)CONFIG_BAC_ADS1115_BAT_CHANNEL, &raw);
-	if (ret != 0) {
-		return ret;
+	ret = bac_ads1115_read_raw((enum bac_ads1115_channel)BAT_AIN, BAT_FSR_MV, &raw);
+	if (ret == 0) {
+		*out_mV = roci_ads1115_divider_mV(raw, BAT_FSR_MV, BAT_FULL_OHM, BAT_OUT_OHM);
 	}
+	return ret;
+}
 
-	*out_mV = bac_ads1115_raw_to_battery_mV(raw);
-	return 0;
+int roci_ads1115_read_lsw_uV(int32_t *out_uV, bool *saturated)
+{
+	int16_t raw = 0;
+	int ret;
+
+	if (out_uV == NULL || saturated == NULL) {
+		return -EINVAL;
+	}
+	ret = bac_ads1115_read_raw((enum bac_ads1115_channel)LSW_AIN, LSW_FSR_MV, &raw);
+	if (ret == 0) {
+		*out_uV = bac_ads1115_raw_to_uV(raw, LSW_FSR_MV);
+		*saturated = raw == INT16_MAX;
+	}
+	return ret;
 }

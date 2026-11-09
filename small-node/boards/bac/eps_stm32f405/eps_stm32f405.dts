@@ -8,8 +8,7 @@
  * I2C1: ADS1115 (0x48), TMP1075 (0x49).
  * I2C2: INA219 x3 (0x40 regulator 3V3, 0x42 charger module, 0x45 regulator 5V).
  * Revision 2.4.0 is EPS v2r4 (20 mOhm shunts), 2.3.1 is v2r3.1 (2 mOhm, eps_stm32f405_2_3_1.overlay).
- * Battery voltage is measured via ADS1115 AIN0 (single-ended through GND)
- * with the R207/R208 divider on the battery-pack sheet, not via an INA219.
+ * Battery voltage and load-switch current: ADS1115 inputs in zephyr,user, not an INA219.
  *
  * The U202 footprint takes either ADS1113 or ADS1115 (pin-compatible).
  * v2r3 sample boards ship with manual ADS1115 swap per
@@ -111,6 +110,16 @@
 			label = "PAYLOAD_EN (PD2)";
 			zephyr,code = <28>;
 		};
+	};
+
+	/* U202 ADS1115 on v2r4: AIN, PGA full scale mV, BAT divider <total bottom>, LSW R206 */
+	zephyr,user {
+		bat-vsns-ain = <1>;
+		bat-vsns-fsr-mv = <1024>;
+		bat-vsns-divider-ohms = <105100 5100>;
+		lsw-vsns-ain = <0>;
+		lsw-vsns-fsr-mv = <2048>;
+		lsw-vsns-sense-ohms = <1000>;
 	};
 
 	aliases {

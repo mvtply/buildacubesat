@@ -75,6 +75,18 @@ int bac_power_set_lsw_diag(bool enable);
 /** @return true if the input power mux (TPS2121) runs the board from USB, false from VPV. */
 bool roci_power_input_usb(void);
 
+/**
+ * Load-switch current from LSW_VSNS; saturated is a TPS1HB08 fault, one FDIR warning per fault.
+ * @return 0 with *out_mA set, or -EIO.
+ */
+int roci_power_lsw_sns_to_mA(int32_t sns_uV, bool saturated, int32_t *out_mA);
+
+/**
+ * Load-switch current in mA: SEL1 low and DIA_EN high, then one LSW_VSNS conversion.
+ * @return 0, -EINVAL, -ENODATA (diagnostics off by command), -EIO (fault) or the ADS1115 error.
+ */
+int roci_power_read_lsw_mA(int32_t *out_mA);
+
 #else /* !CONFIG_BAC_POWER_RAILS — no-op stubs */
 
 static inline int bac_power_rails_up(void)
@@ -114,6 +126,20 @@ static inline int bac_power_set_lsw_diag(bool enable)
 static inline bool roci_power_input_usb(void)
 {
 	return false;
+}
+
+static inline int roci_power_lsw_sns_to_mA(int32_t sns_uV, bool saturated, int32_t *out_mA)
+{
+	(void)sns_uV;
+	(void)saturated;
+	(void)out_mA;
+	return -ENODEV;
+}
+
+static inline int roci_power_read_lsw_mA(int32_t *out_mA)
+{
+	(void)out_mA;
+	return -ENODEV;
 }
 
 #endif /* CONFIG_BAC_POWER_RAILS */
