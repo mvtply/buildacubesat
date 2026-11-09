@@ -92,6 +92,67 @@ ports are published; nothing is reachable from outside the container.
 The exit status is the result: zero when every check passes, one otherwise.
 Logs and the CAN capture are left in `e2e-out/` for inspection.
 
+## Detecting an Early Failure
+
+The runner waits for the SBC's successful `CspInterface: initialized` message,
+emitted after opening SocketCAN and starting its workers, before recording the
+start checkpoint. It fails if readiness is not reported within 60 host seconds
+or the SBC exits first. It records independent host and Renode virtual times
+at that point and at the end. SBC startup is outside the observation period.
+CAN capture uses `candump -ta` (absolute host timestamps). `--seconds` remains
+the host observation duration, with 20 seconds as the default.
+
+Address, port, fragmentation and link-quality checks examine the whole capture,
+including EPS boot traffic before the SBC starts. Duration/count and recent
+activity checks use only the observation window. Alert delivery is checked
+within that window so boot alerts sent before the SBC listens need not be decoded.
+
+The checker fails on any exception reported in `renode.txt`, including an RTC
+model exception even if the protocol checks otherwise pass. Heartbeat requires
+at least `max(2, floor(virtual_seconds / heartbeat_period) - 2)` complete packets,
+and the same minimum number decoded by the SBC. Two publications are allowed
+for phase and packets cut by the observation boundaries.
+
+Housekeeping sleeps after collecting sensors, so its configured interval is
+not its full publication period. Unmodeled I2C sensors can add about 500 ms per
+cycle in Renode. Its count is a loose floor at half the nominal rate:
+`max(2, floor(virtual_seconds / (2 * hk_interval)) - 2)`. Gapless HK sequence
+checks and the recent-HK check below detect interrupted publication without
+requiring the publisher to meet a fixed-rate deadline. The virtual observation
+must span at least three of the slower configured intervals; if a loaded host
+cannot simulate that much time, increase `--seconds`.
+
+A complete EPS heartbeat must also arrive near the independently recorded end.
+The allowed age is the larger of two heartbeat periods translated to host time
+using the measured simulation speed, or 20% of the host observation window.
+This prevents an initial burst from passing a run after the EPS stops sending.
+A complete housekeeping packet must also arrive near the end, allowing four
+configured HK intervals translated to host time or 20% of the window, whichever
+is larger, capped at half the window. Thus an early HK burst cannot pass even
+if heartbeats continue. These are coarse continuity checks, not real-time
+deadline guarantees.
+
+The defaults match the EPS firmware: 500 ms heartbeats and 1000 ms periodic HK.
+For an image built with different intervals, pass matching `--heartbeat-ms`
+and `--hk-ms` values to `run.sh`; disabled periodic HK is not supported by this
+scenario. The native deployment and capture must remain running throughout
+observation. All launched process groups are stopped on completion or interruption.
+
+To check retained artifacts directly:
+
+```sh
+python3 tests/e2e/check_protocol.py \
+    --candump e2e-out/candump.txt --sbc-log e2e-out/bac-sbc.txt \
+    --renode-log e2e-out/renode.txt
+```
+
+Older `candump -td` captures lack the absolute timeline and monitor checkpoints
+required for these checks; rerun the scenario to produce compatible artifacts.
+
+This implements the checker-hardening part of #161. The Renode 1.16.1 RTC date
+bug remains separate: a run that encounters it must fail, rather than hide it.
+E2E execution remains a local Linux check pending a suitable CI runner.
+
 ## Radio-Node Integration (Manual)
 
 The radio-node foundation (#172) can also run against native F Prime over
@@ -122,6 +183,21 @@ development, both a well-formed one and three fault injections: a wrong
 destination address, a truncated housekeeping packet, and a deployment log
 from a stub-mode build. Each is detected by the check it should be detected
 by, which is what makes a green run mean something.
+
+Run the committed checker regression tests without Docker or hardware:
+
+```sh
+python3 -m unittest discover -s tests/e2e -p 'test_*.py' -v
+```
+
+These cover healthy traffic at different simulator speeds, Renode exceptions,
+an early burst followed by silence, duration-scaled counts, incomplete packets,
+startup/end exclusion from timed checks, malformed boot frames through the CLI,
+delayed SBC readiness, long runs with 1.5-second HK cycles, timing boundaries,
+custom intervals, invalid checkpoints and the checker's command-line exit status.
+On Linux, lightweight process
+doubles also exercise the real runner's SIGINT/SIGTERM cleanup and early
+deployment-exit handling, including child processes and the monitor FIFO.
 
 ## Scope of the Current Suite
 

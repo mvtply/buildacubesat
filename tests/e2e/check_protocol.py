@@ -32,6 +32,7 @@ payload of the frame whose begin bit is set.
 """
 
 import argparse
+import math
 import re
 import sys
 from collections import Counter
@@ -74,7 +75,7 @@ CFP2_SRC_MASK = 0x3FFF
 CFP2_DPORT_OFFSET = 12
 CFP2_DPORT_MASK = 0x3F
 
-# candump -td output: "(0.000123)  vcan0  1F334455   [8]  00 11 ..."
+# candump -ta output: "(1793700000.000123) vcan0 1F334455 [8] 00 11 ..."
 CANDUMP_RE = re.compile(
     r"\((?P<ts>[0-9.]+)\)\s+(?P<iface>\S+)\s+(?P<canid>[0-9A-Fa-f]+)\s+\[(?P<dlc>\d+)\]\s*(?P<data>[0-9A-Fa-f ]*)"
 )
@@ -293,6 +294,11 @@ def check_delivery(rep, frames, log):
 
 def _reassemble(frames, dport):
     """Payloads of every complete packet that began on this destination port."""
+    return [payload for _, payload in _reassemble_timed(frames, dport)]
+
+
+def _reassemble_timed(frames, dport):
+    """Complete packets with the host timestamp of their final CAN frame."""
     packets = []
     current = None
     for f in frames:
@@ -302,9 +308,89 @@ def _reassemble(frames, dport):
         elif current is not None:
             current += f.data
         if current is not None and f.end:
-            packets.append(bytes(current))
+            packets.append((f.ts, bytes(current)))
             current = None
     return packets
+
+
+CHECKPOINT_RE = re.compile(r"E2E_CHECKPOINT (start|end) ([0-9.]+) ([0-9.]+)")
+EXCEPTION_RE = re.compile(r"\b(?:\w+\.)*\w*Exception\b", re.I)
+
+
+def required_packets(virtual_seconds, period_ms):
+    return max(2, math.floor(virtual_seconds * 1000 / period_ms) - 2)
+
+
+def observation_window(renode_log):
+    """The monitor measures the window independently of CAN traffic.
+
+    A stopped node must not shorten its own observation period. Virtual time
+    determines expected counts; host time locates packets within the capture.
+    """
+    points = {label: [] for label in ("start", "end")}
+    for label, host, virtual in CHECKPOINT_RE.findall(renode_log):
+        points[label].append((float(host), float(virtual)))
+    if any(len(p) != 1 for p in points.values()):
+        raise ValueError("expected exactly one start and end monitor checkpoint")
+    start, end = points["start"][0], points["end"][0]
+    if not all(math.isfinite(t) for p in (start, end) for t in p):
+        raise ValueError("non-finite observation time")
+    if end[0] <= start[0] or end[1] <= start[1]:
+        raise ValueError("host and virtual clocks must advance during observation")
+    return start, end
+
+
+def check_run_health(rep, frames, renode_log, heartbeat_ms, hk_ms):
+    """Reject simulator exceptions, sparse traffic and an early-dead EPS."""
+    exceptions = [line.strip() for line in renode_log.splitlines() if EXCEPTION_RE.search(line)]
+    detail = next((line for line in exceptions if re.search(r"\b\w+Exception\b", line)),
+                  exceptions[0] if exceptions else "")
+    rep.check("Renode reported no exceptions", not exceptions,
+              detail[:200])
+    try:
+        start, end = observation_window(renode_log)
+    except ValueError as exc:
+        rep.check("independent observation window recorded", False, str(exc))
+        return frames
+
+    host_seconds = end[0] - start[0]
+    virtual_seconds = end[1] - start[1]
+    hb_period, hk_period = heartbeat_ms / 1000, hk_ms / 1000
+    rep.check("observation covers at least three publication periods",
+              virtual_seconds >= 3 * max(hb_period, hk_period),
+              f"{virtual_seconds:.3f}s virtual / {host_seconds:.3f}s host; "
+              "increase --seconds if too short")
+    # Exclude startup traffic, which preceded the native deployment. Absolute
+    # candump timestamps are required: -td deltas cannot locate this window.
+    observed = [f for f in frames if start[0] <= f.ts <= end[0]]
+    uplink = [f for f in observed if f.sender == NODE_EPS and f.dst == NODE_SBC]
+    for name, port, size, period in (
+        ("heartbeat", PORT_HEARTBEAT, SIZEOF_HEARTBEAT, hb_period),
+        ("housekeeping", PORT_HK, SIZEOF_MCU_HK_PKT, hk_period),
+    ):
+        packets = [(ts, p) for ts, p in _reassemble_timed(uplink, port) if len(p) == size]
+        # Heartbeat sleeps at a fixed cadence. HK sleeps *after* collecting
+        # sensors, so its configured sleep is not its publication period.
+        # Use half the nominal HK rate as a loose floor, complemented by
+        # sequence continuity and a recent complete HK packet below.
+        count_period = period * (2 if port == PORT_HK else 1)
+        required = required_packets(virtual_seconds, count_period * 1000)
+        rep.check(f"{name} count scales with observation", len(packets) >= required,
+                  f"{len(packets)} complete packets, need >= {required} "
+                  f"over {virtual_seconds:.3f}s virtual")
+        # Translate two publication periods to host time using measured speed;
+        # allow 20% of the window for scheduling jitter. The relaxed HK period
+        # accounts for sensor reads, but cannot allow a packet only in the
+        # first half of the window to establish continued publication.
+        grace = max(2 * count_period * host_seconds / virtual_seconds, host_seconds * 0.2)
+        if port == PORT_HK:
+            grace = min(grace, host_seconds / 2)
+        last = packets[-1][0] if packets else None
+        age = end[0] - last if last is not None else None
+        rep.check(f"EPS {name} near observation end", age is not None and age <= grace,
+                  f"last {name} {age:.3f}s before end, limit {grace:.3f}s"
+                  if age is not None else f"no complete {name} in observation window")
+    return observed
 
 
 def check_link_quality(rep, frames):
@@ -358,7 +444,7 @@ def check_link_quality(rep, frames):
     )
 
 
-def check_deployment(rep, log):
+def check_deployment(rep, log, minimum_heartbeats=1):
     """Everything provable from the large node's own decode."""
     rep.check(
         "deployment opened the interface",
@@ -373,6 +459,9 @@ def check_deployment(rep, log):
 
     hb = re.findall(r"CspBridge: heartbeat node=(\d+) state=(\d+) uptime=(\d+)s seq=(\d+)", log)
     rep.check("deployment decoded heartbeats", len(hb) > 0, f"{len(hb)} decoded")
+    eps_hb = [h for h in hb if int(h[0]) == NODE_EPS]
+    rep.check("decoded EPS heartbeat count scales with observation", len(eps_hb) >= minimum_heartbeats,
+              f"{len(eps_hb)} decoded, need >= {minimum_heartbeats}")
     if hb:
         nodes = {int(n) for n, _, _, _ in hb}
         rep.check("heartbeats attributed to the EPS", nodes == {NODE_EPS}, f"nodes {nodes}")
@@ -410,21 +499,35 @@ def check_deployment(rep, log):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--candump", required=True, help="candump -td capture of the run")
+    ap.add_argument("--candump", required=True, help="candump -ta capture of the run")
     ap.add_argument("--sbc-log", required=True, help="native BacSbc stdout")
+    ap.add_argument("--renode-log", required=True, help="Renode stdout with observation checkpoints")
+    ap.add_argument("--heartbeat-ms", type=int, default=500, help="firmware heartbeat interval (default: 500)")
+    ap.add_argument("--hk-ms", type=int, default=1000, help="firmware HK publication interval (default: 1000)")
     args = ap.parse_args()
+    if args.heartbeat_ms <= 0 or args.hk_ms <= 0:
+        ap.error("publication intervals must be positive")
 
     frames = parse_candump(args.candump)
     with open(args.sbc_log, "r", encoding="utf-8", errors="replace") as fh:
         log = fh.read()
 
     rep = Report()
+    rep.begin("Run health, from independent timing and the Renode log:")
+    renode_log = Path(args.renode_log).read_text(encoding="utf-8", errors="replace")
+    observed = check_run_health(rep, frames, renode_log, args.heartbeat_ms, args.hk_ms)
     rep.begin("Wire, from the candump capture:")
     check_bus(rep, frames)
     rep.begin("Decode, from the deployment log:")
-    check_deployment(rep, log)
+    minimum_heartbeats = 1
+    try:
+        start, end = observation_window(renode_log)
+        minimum_heartbeats = required_packets(end[1] - start[1], args.heartbeat_ms)
+    except ValueError:
+        pass  # The independent-window check already reports the failure.
+    check_deployment(rep, log, minimum_heartbeats)
     rep.begin("Delivery, wire against decode:")
-    check_delivery(rep, frames, log)
+    check_delivery(rep, observed, log)
 
     rep.begin("Link quality, from the reassembled housekeeping:")
     check_link_quality(rep, frames)
