@@ -3,22 +3,18 @@
 #include "timekeep.h"
 
 #include <errno.h>
-#include <time.h>
 
-#include <zephyr/device.h>
-#include <zephyr/drivers/rtc.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
-#include <zephyr/sys/timeutil.h>
 
 #include <csp/csp.h>
 
 #include <bac/csp_ports.h>
 #include <bac/msg_defs.h>
 
-LOG_MODULE_REGISTER(timekeep, CONFIG_LOG_DEFAULT_LEVEL);
+#include "roci_rtc.h"
 
-static const struct device *const rtc_dev = DEVICE_DT_GET(DT_NODELABEL(rtc));
+LOG_MODULE_REGISTER(timekeep, CONFIG_LOG_DEFAULT_LEVEL);
 
 #define TIME_STACK_SIZE 1024
 #define TIME_PRIORITY   9
@@ -28,55 +24,23 @@ static struct k_thread time_thread;
 
 uint32_t bac_time_get_epoch(void)
 {
-	struct rtc_time rt;
+	uint32_t epoch = 0U;
 
-	if (!device_is_ready(rtc_dev)) {
-		return 0U;
-	}
-	/* -ENODATA when the RTC has never been set since cold start. */
-	if (rtc_get_time(rtc_dev, &rt) != 0) {
-		return 0U;
-	}
-
-	const time_t epoch = timeutil_timegm(rtc_time_to_tm(&rt));
-	if (epoch < 0) {
-		return 0U;
-	}
-	return (uint32_t)epoch;
+	/* cppcheck-suppress knownConditionTrueFalse ; stub without CONFIG_ROCI_RTC */
+	return roci_rtc_get_epoch(&epoch) == 0 ? epoch : 0U;
 }
 
 /* The epoch validity floor (BAC_TIME_EPOCH_MIN) is shared with the SBC via
  * bac/msg_defs.h so both sides of the time service agree on what counts as an
  * obviously-bogus epoch. */
-
 int bac_time_set_epoch(uint32_t epoch)
 {
-	struct tm tmv;
-	struct rtc_time rt = {0};
-	const time_t t = (time_t)epoch;
-
 	if (epoch < BAC_TIME_EPOCH_MIN) {
 		LOG_WRN("time set rejected: epoch %u below floor %u", epoch,
 			(uint32_t)BAC_TIME_EPOCH_MIN);
 		return -EINVAL;
 	}
-
-	if (!device_is_ready(rtc_dev)) {
-		return -ENODEV;
-	}
-
-	(void)gmtime_r(&t, &tmv);
-	rt.tm_sec = tmv.tm_sec;
-	rt.tm_min = tmv.tm_min;
-	rt.tm_hour = tmv.tm_hour;
-	rt.tm_mday = tmv.tm_mday;
-	rt.tm_mon = tmv.tm_mon;
-	rt.tm_year = tmv.tm_year;
-	rt.tm_wday = tmv.tm_wday;
-	rt.tm_yday = tmv.tm_yday;
-	rt.tm_isdst = -1;
-
-	return rtc_set_time(rtc_dev, &rt);
+	return roci_rtc_set_epoch(epoch);
 }
 
 static void time_server_task(void *p1, void *p2, void *p3)

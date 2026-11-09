@@ -1,7 +1,7 @@
 # BAC-FSW-SUM-001 – EPS Build, Flash and Bring-up Guide
 
 **Document ID:** BAC-FSW-SUM-001
-**Version:** 0.3.4 (Draft)
+**Version:** 0.3.5 (Draft)
 **Date:** 2026-11-09
 **Status:** Draft – bring-up in progress on EPS Main Board v2r3.1
 **License:** CC BY-SA 4.0
@@ -322,9 +322,12 @@ log disable ads1115
 
 `kernel threads` shows every RTOS thread by name (heartbeat, housekeeping, CAN
 router and so on) with its priority, where a lower number runs first under
-contention. `date get` reads the RTC; on reworked sample boards the backup cell
-is not charged in circuit, so time does not survive a power cycle and
-`rtc_epoch` reads 0 until the SBC sets the clock over CSP port 10. The `log`
+contention. The RTC comes up before `main()`: the firmware starts the LSE
+(Y802) and waits up to 3 s for it, falls back to the LSI if it does not start,
+and the boot log says which (`RTC on LSE` or `RTC on LSI`) and whether the time
+survived the reset. On the LSI, or with no backup cell (dev kits ship without
+the MS621T), the time does not survive a power cycle and `rtc_epoch` reads 0
+until the SBC sets the clock over CSP port 10. The `log`
 commands come from `CONFIG_LOG_CMDS` in `eps_bench.conf` and let you mute a
 noisy module in place instead of rebuilding.
 
@@ -733,6 +736,7 @@ by someone actually trying this end to end.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 0.3.5 | 2026-11-09 | Gui (community) | Section 7: the RTC starts on the LSE with a 3 s timeout and an LSI fallback, and the boot log reports the source and whether the time survived. |
 | 0.3.4 | 2026-11-09 | Gui (community) | Section 6: the rail-health monitor pulses the external watchdog, JP803 while debugging, and the `wdt_park` bench check of the reset. |
 | 0.3.3 | 2026-11-09 | Gui (community) | Section 6: set the brown-out reset to level 3 in the option bytes once per board with STM32CubeProgrammer, and the boot check that reports it. |
 | 0.3.2 | 2026-11-09 | Gui (community) | Section 7: the ADS1115 inputs of each revision (BAT_VSNS on AIN1 at ±1.024 V through 100k/5k1 on v2r4, AIN0 on v2r3.1) and the load-switch current in the debug log. |

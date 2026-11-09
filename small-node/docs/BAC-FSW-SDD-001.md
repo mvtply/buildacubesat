@@ -439,7 +439,7 @@ For the Dev Kit the SBC holds the OBC role. The OBC is a role, not a node: small
 | Solar Charging | Manage MPPT for solar panel strings | [PLANNED] (flight; dev kit uses the BQ25306 charger module) |
 | System Watchdog | Kick the external TPS3813K33 watchdog (WDI on PC13); raise FDIR on CAN bus faults | Implemented (local kick + FDIR); node power-cycling of others is SBC-coordinated [PLANNED] |
 | Deployment Control | Load switch is gated by the deployment-switch inhibit hardware; firmware drives the load-switch diagnostics only | Implemented (diag enable); inhibit is hardware |
-| Time and Telemetry | RTC on the LSE crystal with backup battery, time distribution listener, periodic 64-byte HK packet and HK responder, telecommands, read-only parameter read | Implemented |
+| Time and Telemetry | RTC on the LSE crystal with backup battery, brought up with a 3 s LSE timeout and an LSI fallback and left running across resets (`roci_rtc`), time distribution listener, periodic 64-byte HK packet and HK responder, telecommands, read-only parameter read | Implemented |
 
 **Power Distribution Architecture:**
 

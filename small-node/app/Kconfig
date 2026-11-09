@@ -287,13 +287,34 @@ config BAC_RF_INHIBIT_S
 config BAC_TIME
 	bool "EPS real-time clock and time distribution (port 10)"
 	depends on LIBCSP
-	select RTC
 	default y if BAC_NODE_EPS
 	help
-	  Read the STM32 RTC (LSE-backed, kept alive by the board's RTC backup
-	  battery) for the HK rtc_epoch, and run a listener on BAC_PORT_TIME that
-	  lets the SBC set the clock from its GNSS-disciplined time. Without this
-	  the HK rtc_epoch is a placeholder.
+	  Read the RTC that ROCI_RTC brings up for the HK rtc_epoch, and run a
+	  listener on BAC_PORT_TIME that lets the SBC set the clock from its
+	  GNSS-disciplined time. Without this the HK rtc_epoch is a placeholder.
+
+config ROCI_RTC
+	bool "RTC bring-up with an LSE timeout and an LSI fallback"
+	depends on SOC_SERIES_STM32F4X
+	default y if BAC_TIME
+	select USE_STM32_LL_RTC
+	help
+	  Bring up the RTC with LL calls instead of the Zephyr RTC driver. That
+	  driver needs clk_lse in the devicetree, and with it the Zephyr 3.7.1
+	  clock driver waits for LSERDY with no timeout before main(), so a dead
+	  crystal stops the board. This service waits ROCI_RTC_LSE_TIMEOUT_MS
+	  for the LSE and falls back to the LSI, leaves a running RTC alone
+	  across resets (marker in RTC_BKP0R), and reports the source and
+	  whether the time survived the reset.
+
+config ROCI_RTC_LSE_TIMEOUT_MS
+	int "LSE start-up timeout (ms)"
+	depends on ROCI_RTC
+	default 3000
+	range 500 10000
+	help
+	  The STM32F405 LSE takes about 2 s to start (DS8626, LSE oscillator
+	  characteristics).
 
 config BAC_HK_PUBLISH_INTERVAL_MS
 	int "Periodic HK publish interval (ms)"
