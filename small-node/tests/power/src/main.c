@@ -23,6 +23,7 @@ static const struct gpio_dt_spec vreg2_pg = SPEC(vreg2_pgood);
 static const struct gpio_dt_spec chg_stb = SPEC(chg_stb);
 static const struct gpio_dt_spec chg_stat = SPEC(chg_stat);
 static const struct gpio_dt_spec lsw_dia_en = SPEC(lsw_dia_en);
+static const struct gpio_dt_spec vin_stat = SPEC(usb_mux_stat);
 
 /* Physical pin level, ignoring GPIO_ACTIVE_LOW. */
 static int phys(const struct gpio_dt_spec *spec)
@@ -44,6 +45,7 @@ static void power_before(void *fixture)
 	zassert_ok(gpio_pin_configure_dt(&vreg1_pg, GPIO_INPUT));
 	zassert_ok(gpio_pin_configure_dt(&vreg2_pg, GPIO_INPUT));
 	zassert_ok(gpio_pin_configure_dt(&chg_stat, GPIO_INPUT));
+	zassert_ok(gpio_pin_configure_dt(&vin_stat, GPIO_INPUT));
 
 	zassert_ok(gpio_pin_configure_dt(&vreg1_en, GPIO_OUTPUT_INACTIVE));
 	zassert_ok(gpio_pin_configure_dt(&vreg2_en, GPIO_OUTPUT_INACTIVE));
@@ -99,6 +101,25 @@ ZTEST(roci_power, test_charging_sense_is_inverted)
 
 	drive_input(&chg_stat, 1);
 	zassert_false(bac_power_charging(), "STAT high means not charging");
+}
+
+ZTEST(roci_power, test_input_source_follows_vin_stat)
+{
+	drive_input(&vin_stat, 1);
+	zassert_true(roci_power_input_usb(), "VIN_STAT high means the mux runs from USB");
+
+	drive_input(&vin_stat, 0);
+	zassert_false(roci_power_input_usb(), "VIN_STAT low means the mux runs from VPV");
+}
+
+ZTEST(roci_power, test_rails_up_leaves_vin_stat_readable)
+{
+	zassert_ok(bac_power_rails_up());
+
+	drive_input(&vin_stat, 1);
+	zassert_true(roci_power_input_usb());
+	drive_input(&vin_stat, 0);
+	zassert_false(roci_power_input_usb());
 }
 
 ZTEST(roci_power, test_load_switch_diagnostics)

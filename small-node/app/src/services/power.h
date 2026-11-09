@@ -72,6 +72,9 @@ bool bac_power_charging(void);
  */
 int bac_power_set_lsw_diag(bool enable);
 
+/** @return true if the input power mux (TPS2121) runs the board from USB, false from VPV. */
+bool roci_power_input_usb(void);
+
 #else /* !CONFIG_BAC_POWER_RAILS — no-op stubs */
 
 static inline int bac_power_rails_up(void)
@@ -106,6 +109,11 @@ static inline int bac_power_set_lsw_diag(bool enable)
 {
 	(void)enable;
 	return -ENODEV;
+}
+
+static inline bool roci_power_input_usb(void)
+{
+	return false;
 }
 
 #endif /* CONFIG_BAC_POWER_RAILS */

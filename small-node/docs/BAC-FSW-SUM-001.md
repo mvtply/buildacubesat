@@ -1,8 +1,8 @@
 # BAC-FSW-SUM-001 – EPS Build, Flash and Bring-up Guide
 
 **Document ID:** BAC-FSW-SUM-001
-**Version:** 0.3.0 (Draft)
-**Date:** 2026-11-02
+**Version:** 0.3.1 (Draft)
+**Date:** 2026-11-09
 **Status:** Draft – bring-up in progress on EPS Main Board v2r3.1
 **License:** CC BY-SA 4.0
 
@@ -224,6 +224,10 @@ picocom -b 115200 /dev/serial/by-id/<your-eps-device>
 
 The console is a USB CDC device: it only exists once the board has enumerated,
 and it disappears on every reset. Exit picocom with `Ctrl-A` then `Ctrl-X`.
+On a v2r4 board PA9 is not connected, so revision 2.4.0 leaves VBUS sensing off
+and the board enumerates without it; revision 2.3.1 keeps sensing VBUS on PA9.
+The boot log names the input the power mux runs from (`input USB` or
+`input VPV`, from VIN_STAT on PA10).
 
 > The interactive shell used in the rest of this section comes from
 > `eps_bench.conf`, not from `eps_node.conf`. A plain `eps_node.conf` build
@@ -703,6 +707,7 @@ by someone actually trying this end to end.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 0.3.1 | 2026-11-09 | Gui (community) | Section 7: revision 2.4.0 enumerates without VBUS sensing, since PA9 is not connected on v2r4, and the boot log names the input source from VIN_STAT. |
 | 0.3.0 | 2026-11-02 | Gui (community) | Board revisions of the EPS target in section 5: 2.4.0 (v2r4, 20 mΩ INA219 shunts) is the default and 2.3.1 keeps the 2 mΩ calibration of v2r3.1. INA219 current-sense ranges in section 10: the defaults, the selectable ranges with their limits, and where the active range shows. |
 | 0.2.1 | 2026-10-21 | Manuel | Corrected section 4 (JP102 only matters on battery power), section 8 (the split termination is fitted but its solder jumpers ship open on v2r3.x and v2r4; the slcan bitrate is set by `-s6`) and the prerequisite wording; noted the command-line Kconfig override and its caching in section 5. |
 | 0.2.0 | 2026-08-30 | Gui (community) | Added the protocol-agreement and traffic tables to section 8: what is symmetric by construction (same libcsp module, CFP2, shared message structs) and what has to be set consistently by hand (bit rate, frame format, address, RX acceptance), the receive asymmetry between the two transports, and the note that the sample point is not pinned on either side. |

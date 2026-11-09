@@ -53,6 +53,8 @@ static const struct gpio_dt_spec chg_stb = GPIO_DT_SPEC_GET(DT_NODELABEL(chg_stb
 static const struct gpio_dt_spec chg_stat = GPIO_DT_SPEC_GET(DT_NODELABEL(chg_stat), gpios);
 static const struct gpio_dt_spec lsw_dia_en = GPIO_DT_SPEC_GET(DT_NODELABEL(lsw_dia_en), gpios);
 static const struct gpio_dt_spec lsw_sel = GPIO_DT_SPEC_GET(DT_NODELABEL(lsw_sel), gpios);
+/* TPS2121 ST (PA10): high = power mux on USB, low = on VPV */
+static const struct gpio_dt_spec vin_stat = GPIO_DT_SPEC_GET(DT_NODELABEL(usb_mux_stat), gpios);
 
 /* Commanded charger-enable state (mirrors BAC_PWR_ST_CHG_EN). */
 static atomic_t chg_en;
@@ -75,6 +77,11 @@ K_MUTEX_DEFINE(rail_lock);
 
 /* PGOOD poll granularity during the power-up wait. */
 #define PGOOD_POLL_STEP_MS 5
+
+static bool input_usb(void)
+{
+	return gpio_is_ready_dt(&vin_stat) && gpio_pin_get_dt(&vin_stat) > 0;
+}
 
 static int wait_pgood(const struct gpio_dt_spec *pg, const char *name, uint32_t rail_id)
 {
@@ -144,9 +151,18 @@ int bac_power_rails_up(void)
 		(void)gpio_pin_configure_dt(&lsw_dia_en, GPIO_OUTPUT_INACTIVE);
 		(void)bac_power_set_lsw_diag(true);
 	}
+	if (gpio_is_ready_dt(&vin_stat)) {
+		(void)gpio_pin_configure_dt(&vin_stat, GPIO_INPUT);
+	}
 
-	LOG_INF("power-up sequence done (rail_state=0x%02x)", bac_power_rail_state());
+	LOG_INF("power-up sequence done (rail_state=0x%02x, input %s)", bac_power_rail_state(),
+		input_usb() ? "USB" : "VPV");
 	return ret;
+}
+
+bool roci_power_input_usb(void)
+{
+	return input_usb();
 }
 
 int bac_power_set_rail(enum bac_pwr_rail rail, bool on)
