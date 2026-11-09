@@ -88,6 +88,8 @@ static int8_t exec_cmd(const struct bac_cmd_msg *cmd)
 		return 0;
 	case BAC_CMD_SET_RF_EN:
 		return clamp_status(bac_rf_en_set(cmd->payload[0] != 0U));
+	case BAC_CMD_SET_HDRM_EN:
+		return clamp_status(roci_hdrm_en_set(cmd->payload[0] != 0U));
 	case BAC_CMD_REBOOT:
 		LOG_WRN("reboot commanded");
 		return 0;

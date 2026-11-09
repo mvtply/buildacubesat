@@ -36,6 +36,10 @@ module BacSbc {
         inhibitState: U8 format "0x{x}"
         @ Uptime left before RF_EN may rise
         rfInhibitLeft: U16 format "{} s"
+        @ Uptime left before HDRM_EN may rise
+        hdrmInhibitLeft: U16 format "{} s"
+        @ EPS input, RTC and BOR state (BAC_EPS_ST_*)
+        epsStatus: U8 format "0x{x}"
     }
 
     @ MCU telecommand identifiers carried in bac_cmd_msg.cmd_id. Values are
@@ -49,6 +53,7 @@ module BacSbc {
         EXIT_SAFE = 5
         REBOOT = 6
         SET_RF_EN = 7
+        SET_HDRM_EN = 8
     } default NOP
 
     @ Addressable MCU nodes on the CSP bus. Values are CSP node addresses;

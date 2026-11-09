@@ -24,6 +24,8 @@
 #include "sensors/tmp1075.h"
 #include "sensors/ina219.h"
 #include "sensors/ads1115.h"
+#include "services/roci_bor.h"
+#include "services/roci_rtc.h"
 #include "inhibit.h"
 #include "power.h"
 #include "timekeep.h"
@@ -249,6 +251,20 @@ static void hk_read_can_stats(struct bac_mcu_hk_pkt *pkt)
 	pkt->can_err_count = (uint16_t)(can_err > UINT16_MAX ? UINT16_MAX : can_err);
 }
 
+static uint8_t hk_eps_status(void)
+{
+	const unsigned int usb = (unsigned int)roci_power_input_usb();
+	const unsigned int src = (unsigned int)roci_rtc_source();
+	const unsigned int kept = (unsigned int)roci_rtc_kept();
+	const unsigned int bor = (unsigned int)roci_bor_level();
+
+	/* cppcheck-suppress badBitmaskCheck ; zero through the !CONFIG stubs */
+	return (uint8_t)((usb * BAC_EPS_ST_VIN_USB) |
+			 ((src << BAC_EPS_ST_RTC_SRC_SHIFT) & BAC_EPS_ST_RTC_SRC_MASK) |
+			 (kept * BAC_EPS_ST_RTC_KEPT) |
+			 ((bor << BAC_EPS_ST_BOR_SHIFT) & BAC_EPS_ST_BOR_MASK));
+}
+
 void bac_hk_fill(struct bac_mcu_hk_pkt *pkt, uint16_t seq)
 {
 	if (pkt == NULL) {
@@ -286,6 +302,8 @@ void bac_hk_fill(struct bac_mcu_hk_pkt *pkt, uint16_t seq)
 	pkt->pwr_rail_state = bac_power_rail_state();
 	pkt->inhibit_state = bac_inhibit_state();
 	pkt->rf_inhibit_left_s = (uint16_t)MIN(bac_rf_inhibit_left_s(), UINT16_MAX);
+	pkt->hdrm_inhibit_left_s = (uint16_t)MIN(roci_hdrm_inhibit_left_s(), UINT16_MAX);
+	pkt->eps_status = hk_eps_status();
 }
 
 static void hk_server_task(void *p1, void *p2, void *p3)

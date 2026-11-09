@@ -150,7 +150,9 @@ struct __attribute__((packed)) bac_mcu_hk_pkt {
 	uint8_t  pwr_rail_state; /**< EPS rail enable+PGOOD bitfield (see BAC_PWR_ST_* below); 0 on non-EPS nodes */
 	uint8_t  inhibit_state;  /**< EPS inhibit lines (BAC_INHIBIT_ST_* below); 0 on non-EPS nodes */
 	uint16_t rf_inhibit_left_s; /**< Uptime left before RF_EN may rise (s); 0 once over */
-	uint8_t  _reserved[4];  /**< Reserved for future use — pad to 64      */
+	uint16_t hdrm_inhibit_left_s; /**< Uptime left before HDRM_EN may rise (s); 0 once over */
+	uint8_t  eps_status;     /**< EPS input, RTC and BOR state (BAC_EPS_ST_* below); 0 on non-EPS nodes */
+	uint8_t  _reserved[1];  /**< Reserved for future use — pad to 64      */
 };
 
 static_assert(sizeof(struct bac_mcu_hk_pkt) == 64, "bac_mcu_hk_pkt must be exactly 64 bytes (forces CSP fragmentation over CAN)");
@@ -172,6 +174,16 @@ static_assert(sizeof(struct bac_mcu_hk_pkt) == 64, "bac_mcu_hk_pkt must be exact
 /* Inhibit line bitfield carried in bac_mcu_hk_pkt.inhibit_state (0 on non-EPS nodes). */
 #define BAC_INHIBIT_ST_RF_EN         (1U << 0) /* RF_EN driven high              */
 #define BAC_INHIBIT_ST_RF_FORCED_LOW (1U << 1) /* RF_EN forced low by command    */
+#define BAC_INHIBIT_ST_HDRM_EN         (1U << 2) /* HDRM_EN driven high           */
+#define BAC_INHIBIT_ST_HDRM_FORCED_LOW (1U << 3) /* HDRM_EN forced low by command */
+
+/* EPS status bitfield carried in bac_mcu_hk_pkt.eps_status (0 on non-EPS nodes). */
+#define BAC_EPS_ST_VIN_USB       (1U << 0) /* Power mux on USB (VIN_STAT), else on VPV  */
+#define BAC_EPS_ST_RTC_SRC_SHIFT 1U        /* 2 bits: 0 no clock, 1 LSE, 2 LSI, 3 HSE   */
+#define BAC_EPS_ST_RTC_SRC_MASK  (3U << BAC_EPS_ST_RTC_SRC_SHIFT)
+#define BAC_EPS_ST_RTC_KEPT      (1U << 3) /* RTC time survived the last reset          */
+#define BAC_EPS_ST_BOR_SHIFT     4U        /* 2 bits: BOR level, 0 off, 1 to 3          */
+#define BAC_EPS_ST_BOR_MASK      (3U << BAC_EPS_ST_BOR_SHIFT)
 
 /* ------------------------------------------------------------------ */
 /*  FDIR alert (BAC_PORT_FDIR — 12 bytes)                             */
@@ -273,6 +285,7 @@ enum bac_cmd_id {
 	BAC_CMD_EXIT_SAFE    = 5,  /**< Return to nominal                    */
 	BAC_CMD_REBOOT       = 6,  /**< Reboot the MCU                       */
 	BAC_CMD_SET_RF_EN    = 7,  /**< payload[0]=0 forces RF_EN low, 1 lifts it */
+	BAC_CMD_SET_HDRM_EN  = 8,  /**< payload[0]=0 forces HDRM_EN low, 1 lifts it */
 };
 
 /**

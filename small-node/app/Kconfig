@@ -284,6 +284,19 @@ config BAC_RF_INHIBIT_S
 	  45 minutes. A shorter value needs BAC_BENCH_IMAGE: in any other
 	  image it is outside the active range and the build stops.
 
+config ROCI_HDRM_INHIBIT_S
+	int "Uptime before HDRM_EN may rise (s)"
+	depends on BAC_RF_INHIBIT
+	default 1800
+	range 0 86400 if BAC_BENCH_IMAGE
+	range 1800 86400
+	help
+	  30 minutes by default, the minimum the CubeSat Design Specification
+	  sets before deployables may act after ejection; the mission value is
+	  still open. HDRM_EN follows RF_EN: low from boot, a command can
+	  force it low at any time, and a request to lift it before this
+	  time is refused. A value under 1800 needs BAC_BENCH_IMAGE.
+
 config BAC_TIME
 	bool "EPS real-time clock and time distribution (port 10)"
 	depends on LIBCSP
