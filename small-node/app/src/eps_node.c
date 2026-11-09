@@ -174,7 +174,7 @@ static void handle_rail(enum bac_pwr_rail rail, bool pg, int *fail_count, const 
 	 * to 0 through the !CONFIG_BAC_POWER_RAILS stub, a config this EPS-only
 	 * file is never compiled in, hence the suppression. */
 	/* cppcheck-suppress knownConditionTrueFalse */
-	if ((bac_power_rail_state() & en_mask) == 0U) {
+	if ((bac_power_rail_state() & en_mask) == 0U || !roci_power_pgood_valid(rail)) {
 		*fail_count = 0;
 		return;
 	}

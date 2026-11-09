@@ -330,3 +330,61 @@ ZTEST(roci_power, test_lsw_read_sets_current_sense)
 	zassert_equal(phys(&lsw_sel), 0, "SEL1 low selects the current sense");
 	zassert_equal(phys(&lsw_dia_en), 1, "DIA_EN high enables SNS");
 }
+
+ZTEST(roci_power, test_pgood_blanked_after_an_enable_edge)
+{
+	zassert_ok(bac_power_set_rail(BAC_RAIL_5V_MAIN, false));
+	zassert_false(roci_power_pgood_valid(BAC_RAIL_5V_MAIN), "a rail that is off has no PGOOD");
+
+	zassert_ok(bac_power_set_rail(BAC_RAIL_5V_MAIN, true));
+	zassert_false(roci_power_pgood_valid(BAC_RAIL_5V_MAIN), "blanked right after the edge");
+
+	k_sleep(K_MSEC(CONFIG_ROCI_RAIL_PGOOD_BLANK_MS));
+	zassert_true(roci_power_pgood_valid(BAC_RAIL_5V_MAIN), "valid once the blanking is over");
+
+	zassert_ok(bac_power_set_rail(BAC_RAIL_5V_MAIN, true));
+	zassert_true(roci_power_pgood_valid(BAC_RAIL_5V_MAIN),
+		     "re-asserting an enable that is already high is no edge");
+
+	zassert_false(roci_power_pgood_valid(BAC_RAIL_3V3_BKP), "3V3_BKP has no PGOOD line");
+	zassert_false(roci_power_pgood_valid(BAC_RAIL_VBAT));
+}
+
+ZTEST(roci_power, test_pgood_blanked_after_power_up)
+{
+	zassert_ok(bac_power_rails_up());
+	zassert_false(roci_power_pgood_valid(BAC_RAIL_5V_MAIN), "blanked right after power-up");
+	zassert_false(roci_power_pgood_valid(BAC_RAIL_3V3_MAIN), "blanked right after power-up");
+	k_sleep(K_MSEC(CONFIG_ROCI_RAIL_PGOOD_BLANK_MS));
+	zassert_true(roci_power_pgood_valid(BAC_RAIL_5V_MAIN));
+	zassert_true(roci_power_pgood_valid(BAC_RAIL_3V3_MAIN));
+}
+
+ZTEST(roci_power, test_pgood_high_without_output_is_a_missing_module)
+{
+	zassert_ok(bac_power_set_rail(BAC_RAIL_5V_MAIN, false));
+	zassert_ok(bac_power_set_rail(BAC_RAIL_3V3_MAIN, false));
+	zassert_ok(bac_power_set_rail(BAC_RAIL_5V_MAIN, true));
+	zassert_ok(bac_power_set_rail(BAC_RAIL_3V3_MAIN, true));
+	drive_input(&vreg1_pg, 1);
+	drive_input(&vreg2_pg, 1);
+
+	zassert_false(roci_power_check_rail_output(BAC_RAIL_5V_MAIN, 0), "PGOOD is still blanked");
+	k_sleep(K_MSEC(CONFIG_ROCI_RAIL_PGOOD_BLANK_MS));
+
+	zassert_false(roci_power_check_rail_output(BAC_RAIL_5V_MAIN, 4950));
+	zassert_true(roci_power_check_rail_output(BAC_RAIL_5V_MAIN, 120), "PGOOD high, no output");
+	zassert_true(roci_power_check_rail_output(BAC_RAIL_5V_MAIN, 120), "still missing");
+	zassert_false(roci_power_check_rail_output(BAC_RAIL_5V_MAIN, 2500),
+		      "half the nominal counts as present");
+	zassert_true(roci_power_check_rail_output(BAC_RAIL_3V3_MAIN, 1649));
+	zassert_false(roci_power_check_rail_output(BAC_RAIL_3V3_MAIN, 3290));
+
+	drive_input(&vreg1_pg, 0);
+	zassert_false(roci_power_check_rail_output(BAC_RAIL_5V_MAIN, 0),
+		      "PGOOD low is a rail fault for the monitor, not a missing module");
+	zassert_ok(bac_power_set_rail(BAC_RAIL_5V_MAIN, false));
+	drive_input(&vreg1_pg, 1);
+	zassert_false(roci_power_check_rail_output(BAC_RAIL_5V_MAIN, 0), "a rail that is off");
+	zassert_false(roci_power_check_rail_output(BAC_RAIL_3V3_BKP, 0), "3V3_BKP has no PGOOD");
+}

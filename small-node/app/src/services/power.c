@@ -28,6 +28,8 @@ LOG_MODULE_REGISTER(power, CONFIG_LOG_DEFAULT_LEVEL);
 #define BAC_FDIR_ERR_RAIL_PGOOD_TIMEOUT 0x0002
 /* LSW_VSNS at full scale (TPS1HB08 fault); `context` is the SNS voltage in µV. */
 #define BAC_FDIR_ERR_LSW_SNS_FAULT      0x0003
+/* PGOOD high with the output under half its nominal: module missing or PGOOD stuck high. */
+#define BAC_FDIR_ERR_RAIL_NO_OUTPUT     0x0004
 
 /*
  * Devicetree-bound rail GPIOs (see bac/eps_stm32f405.dts). All ACTIVE_HIGH:
@@ -72,6 +74,32 @@ K_MUTEX_DEFINE(lsw_lock);
 
 /* Commanded charger-enable state (mirrors BAC_PWR_ST_CHG_EN). */
 static atomic_t chg_en;
+
+/* k_uptime_get_32() of the last enable edge of VREG_1 and VREG_2, for the PGOOD blanking. */
+static atomic_t vreg_on_ms[2];
+/* BAC_PWR_ST_*_EN bits of the rails latched as "PGOOD without output" for the FDIR edge. */
+static atomic_t no_output_bits;
+
+static atomic_t *vreg_on_slot(enum bac_pwr_rail rail)
+{
+	switch (rail) {
+	case BAC_RAIL_5V_MAIN:
+		return &vreg_on_ms[0];
+	case BAC_RAIL_3V3_MAIN:
+		return &vreg_on_ms[1];
+	default:
+		return NULL;
+	}
+}
+
+static void note_enable_edge(enum bac_pwr_rail rail)
+{
+	atomic_t *slot = vreg_on_slot(rail);
+
+	if (slot != NULL) {
+		atomic_set(slot, (atomic_val_t)k_uptime_get_32());
+	}
+}
 
 /*
  * Commanded enable state (BAC_PWR_ST_*_EN bits), held in an atomic so the HK
@@ -141,12 +169,14 @@ int bac_power_rails_up(void)
 
 	(void)gpio_pin_set_dt(&vreg1_en, 1);
 	atomic_or(&en_bits, BAC_PWR_ST_VREG1_EN);
+	note_enable_edge(BAC_RAIL_5V_MAIN);
 	if (wait_pgood(&vreg1_pg, "VREG_1 (5V)", 1U) != 0) {
 		ret = -ETIMEDOUT;
 	}
 
 	(void)gpio_pin_set_dt(&vreg2_en, 1);
 	atomic_or(&en_bits, BAC_PWR_ST_VREG2_EN);
+	note_enable_edge(BAC_RAIL_3V3_MAIN);
 	if (wait_pgood(&vreg2_pg, "VREG_2 (3V3)", 2U) != 0) {
 		ret = -ETIMEDOUT;
 	}
@@ -208,12 +238,17 @@ int bac_power_set_rail(enum bac_pwr_rail rail, bool on)
 	/* GPIO write + bit update as one critical section so the pin and the
 	 * reported state never disagree under concurrent callers. */
 	k_mutex_lock(&rail_lock, K_FOREVER);
+	const bool rising = on && (atomic_get(&en_bits) & bit) == 0;
+
 	ret = gpio_pin_set_dt(en, on ? 1 : 0);
 	if (ret == 0) {
 		if (on) {
 			atomic_or(&en_bits, bit);
 		} else {
 			atomic_and(&en_bits, ~bit);
+		}
+		if (rising) {
+			note_enable_edge(rail);
 		}
 	}
 	k_mutex_unlock(&rail_lock);
@@ -323,6 +358,60 @@ int roci_power_read_lsw_mA(int32_t *out_mA)
 	}
 	k_mutex_unlock(&lsw_lock);
 	return (ret != 0) ? ret : roci_power_lsw_sns_to_mA(sns_uV, saturated, out_mA);
+}
+
+static bool pgood_valid(enum bac_pwr_rail rail)
+{
+	const atomic_t *slot = vreg_on_slot(rail);
+
+	if (slot == NULL || (atomic_get(&en_bits) & roci_pwr_rail_en_bit(rail)) == 0) {
+		return false;
+	}
+	return (uint32_t)(k_uptime_get_32() - (uint32_t)atomic_get(slot)) >=
+	       CONFIG_ROCI_RAIL_PGOOD_BLANK_MS;
+}
+
+bool roci_power_pgood_valid(enum bac_pwr_rail rail)
+{
+	return pgood_valid(rail);
+}
+
+bool roci_power_check_rail_output(enum bac_pwr_rail rail, uint16_t bus_mV)
+{
+	const struct gpio_dt_spec *pg;
+	uint16_t nominal_mV;
+	uint32_t rail_id;
+
+	switch (rail) {
+	case BAC_RAIL_5V_MAIN:
+		pg = &vreg1_pg;
+		nominal_mV = 5000U;
+		rail_id = 1U;
+		break;
+	case BAC_RAIL_3V3_MAIN:
+		pg = &vreg2_pg;
+		nominal_mV = 3300U;
+		rail_id = 2U;
+		break;
+	default:
+		return false;
+	}
+
+	const atomic_val_t bit = roci_pwr_rail_en_bit(rail);
+	const bool missing =
+		pgood_valid(rail) && gpio_pin_get_dt(pg) > 0 && bus_mV < nominal_mV / 2U;
+
+	if (!missing) {
+		atomic_and(&no_output_bits, ~bit);
+		return false;
+	}
+	if ((atomic_or(&no_output_bits, bit) & bit) == 0) {
+		LOG_ERR("rail %d: PGOOD high at %u mV, regulator module missing or PGOOD stuck",
+			(int)rail, bus_mV);
+		bac_fdir_send(BAC_FDIR_ERROR, BAC_FDIR_SS_EPS_RAIL, BAC_FDIR_ERR_RAIL_NO_OUTPUT,
+			      rail_id);
+	}
+	return true;
 }
 
 uint8_t bac_power_rail_state(void)

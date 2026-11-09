@@ -433,7 +433,7 @@ For the Dev Kit the SBC holds the OBC role. The OBC is a role, not a node: small
 
 | Category | Function | Status |
 |----------|----------|--------|
-| Power Distribution | Drive the regulator enables (VREG_1 = 5V, VREG_2 = 3V3) and 3V3_BKP with a PGOOD-gated power-up sequence; per-rail enable/disable by command | Implemented |
+| Power Distribution | Drive the regulator enables (VREG_1 = 5V, VREG_2 = 3V3) and 3V3_BKP with a PGOOD-gated power-up sequence; per-rail enable/disable by command. PGOOD (open drain, 100k pull-ups on the main board) counts only with the rail enabled and `CONFIG_ROCI_RAIL_PGOOD_BLANK_MS` (5 ms) after its enable edge; PGOOD high while the rail's INA219 reads under half the nominal voltage raises FDIR 0x10/0x0004 (regulator module missing or PGOOD stuck high) | Implemented |
 | Battery Management | Monitor battery voltage (ADS1115), charger and rail current/voltage (INA219), and temperature (TMP1075); enable/disable the BQ25306 charger | Implemented (monitor + charger enable) |
 | Autonomous Protection | NOMINAL/SAFE state machine; edge-triggered power threshold alerts (UV/OV/OC/OT) on the power-alert port; autonomous rail-loss recovery then local safing | Implemented |
 | Solar Charging | Manage MPPT for solar panel strings | [PLANNED] (flight; dev kit uses the BQ25306 charger module) |

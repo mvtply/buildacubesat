@@ -53,6 +53,16 @@ int bac_power_set_rail(enum bac_pwr_rail rail, bool on);
 /** @return the current pwr_rail_state bitfield (BAC_PWR_ST_*). */
 uint8_t bac_power_rail_state(void);
 
+/** @return true if the rail is on and past CONFIG_ROCI_RAIL_PGOOD_BLANK_MS since its enable edge.
+ */
+bool roci_power_pgood_valid(enum bac_pwr_rail rail);
+
+/**
+ * Cross-check a regulator rail against its INA219 bus voltage; one FDIR error per episode.
+ * @return true while PGOOD is valid and high but the output is under half its nominal.
+ */
+bool roci_power_check_rail_output(enum bac_pwr_rail rail, uint16_t bus_mV);
+
 /**
  * Enable or disable the battery charger (BQ25306 STB line). The charger is
  * enabled by default on the module (STB pulled low); driving STB high asserts
@@ -104,6 +114,19 @@ static inline int bac_power_set_rail(enum bac_pwr_rail rail, bool on)
 static inline uint8_t bac_power_rail_state(void)
 {
 	return 0U;
+}
+
+static inline bool roci_power_pgood_valid(enum bac_pwr_rail rail)
+{
+	(void)rail;
+	return false;
+}
+
+static inline bool roci_power_check_rail_output(enum bac_pwr_rail rail, uint16_t bus_mV)
+{
+	(void)rail;
+	(void)bus_mV;
+	return false;
 }
 
 static inline int bac_power_set_charger(bool enable)
