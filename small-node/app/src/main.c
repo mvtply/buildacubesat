@@ -91,9 +91,7 @@ int main(void)
 	LOG_INF("Role: %s", IS_ENABLED(CONFIG_BAC_NODE_ROLE_SERVER) ? "SERVER" : "CLIENT");
 	LOG_INF("========================================");
 
-	/* External watchdog kick must start before any long-running init so
-	 * the first WDI edge lands inside the TPS3813K33 2.5 s timeout.
-	 * Resolves to a no-op when CONFIG_BAC_WATCHDOG_EXT is disabled. */
+	/* First WDI_EXT pulse before any long init: U802 needs it within 6.3 s of reset. */
 	bac_watchdog_start();
 
 	/* ADS1115 channel setup (all four single-ended AINs). Resolves to

@@ -26,6 +26,7 @@
 #include "services/pwr_alert.h"
 #include "services/sync.h"
 #include "services/timekeep.h"
+#include "services/watchdog.h"
 
 LOG_MODULE_REGISTER(eps_node, CONFIG_LOG_DEFAULT_LEVEL);
 
@@ -353,8 +354,12 @@ static void rail_monitor_task(void *p1, void *p2, void *p3)
 #endif
 
 	if (rail_monitor_init() != 0) {
-		LOG_WRN("Rail monitor disabled (init failed)");
-		return;
+		LOG_WRN("Rail monitor disabled (init failed); the health loop only feeds the "
+			"watchdog");
+		while (1) {
+			roci_watchdog_service();
+			k_sleep(K_MSEC(CONFIG_BAC_RAIL_MONITOR_INTERVAL_MS));
+		}
 	}
 
 	LOG_INF("Rail monitor started — interval %d ms", CONFIG_BAC_RAIL_MONITOR_INTERVAL_MS);
@@ -403,6 +408,8 @@ static void rail_monitor_task(void *p1, void *p2, void *p3)
 		atomic_set(&led_state, (in_safe || !ok) ? (atomic_val_t)BAC_EPS_LED_SAFE
 							: (atomic_val_t)BAC_EPS_LED_NOMINAL);
 
+		/* Stays last in the loop, after every check. */
+		roci_watchdog_service();
 		k_sleep(K_MSEC(CONFIG_BAC_RAIL_MONITOR_INTERVAL_MS));
 	}
 }
