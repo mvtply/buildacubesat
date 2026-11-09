@@ -39,6 +39,7 @@ target_sources_ifdef(CONFIG_BAC_SENSOR_TMP1075 app PRIVATE src/sensors/tmp1075.c
 target_sources_ifdef(CONFIG_BAC_SENSOR_INA219 app PRIVATE src/sensors/ina219.c)
 target_sources_ifdef(CONFIG_BAC_SENSOR_ADS1115 app PRIVATE src/sensors/ads1115.c)
 target_sources_ifdef(CONFIG_BAC_WATCHDOG_EXT app PRIVATE src/services/watchdog.c)
+target_sources_ifdef(CONFIG_ROCI_BOR_CHECK app PRIVATE src/services/roci_bor.c)
 target_sources_ifdef(CONFIG_BAC_FDIR app PRIVATE src/services/fdir.c)
 target_sources_ifdef(CONFIG_BAC_POWER_RAILS app PRIVATE src/services/power.c)
 target_sources_ifdef(CONFIG_BAC_PWR_ALERT app PRIVATE src/services/pwr_alert.c)

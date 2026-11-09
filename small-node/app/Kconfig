@@ -362,6 +362,26 @@ config BAC_SENSOR_ADS1115
 	  -ENODEV and housekeeping falls back to the placeholder
 	  battery voltage.
 
+config ROCI_BOR_CHECK
+	bool "Check the brown-out reset level in the option bytes at boot"
+	default y if BAC_NODE_EPS
+	help
+	  Read BOR_LEV from FLASH_OPTCR at boot, log it, and raise an FDIR
+	  warning (0x12/0x0001) when it is not ROCI_BOR_LEVEL. The level is
+	  set once at production with STM32CubeProgrammer, as
+	  BAC-FSW-SUM-001 describes; the firmware does not write the option
+	  bytes. With JP803 open, the default on the dev kits, U802 no
+	  longer holds NRST low below 2.93 V and the MCU's own BOR has to.
+
+config ROCI_BOR_LEVEL
+	int "Expected BOR level (0 = off, 1 to 3)"
+	depends on ROCI_BOR_CHECK
+	default 3
+	range 0 3
+	help
+	  Level 3 resets the MCU below the 2.70 V supply range
+	  (OB_BOR_LEVEL3 in the STM32F4 HAL, RM0090 FLASH_OPTCR).
+
 config BAC_WATCHDOG_EXT
 	bool "External hardware watchdog kick service"
 	depends on GPIO
