@@ -1262,7 +1262,7 @@ graph TD
     style TIER3 fill:#5bc0de,stroke:#31b0d5,color:#000
 ```
 
-> **Status:** The active EPS controller now exists, so Tier 1 is partially realized. The EPS firmware kicks its own external hardware watchdog (TPS3813K33, a ~2.5 s supervisor) and performs autonomous protection locally: on a power-rail PGOOD loss it re-enables the rail up to a configured number of retries and then drops itself to SAFE (shedding the 5V rail), and it raises FDIR alerts on CAN bus faults, all without the SBC in the loop. What remains [PLANNED] is the EPS power-cycling or isolating other nodes on the SBC's request (no inter-node power switching is wired yet). Tier 2 (SBC) and Tier 3 (per-node hardware watchdog) are as described.
+> **Status:** The active EPS controller now exists, so Tier 1 is partially realized. The EPS rail-health monitor pulses its own external hardware watchdog (TPS3813K33, U802) every 2.5 s as the last step of each loop, inside the 0.49 s to 6.3 s worst-case window, so a hang of that loop resets the MCU once JP803 is closed and performs autonomous protection locally: on a power-rail PGOOD loss it re-enables the rail up to a configured number of retries and then drops itself to SAFE (shedding the 5V rail), and it raises FDIR alerts on CAN bus faults, all without the SBC in the loop. What remains [PLANNED] is the EPS power-cycling or isolating other nodes on the SBC's request (no inter-node power switching is wired yet). Tier 2 (SBC) and Tier 3 (per-node hardware watchdog) are as described.
 
 ---
 

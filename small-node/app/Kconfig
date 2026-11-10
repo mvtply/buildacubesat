@@ -294,7 +294,8 @@ config BAC_RF_INHIBIT
 config BAC_BENCH_IMAGE
 	bool "Bench image, never flown"
 	help
-	  Set by eps_bench.conf. Allows a shorter BAC_RF_INHIBIT_S.
+	  Set by eps_bench.conf. Allows a shorter BAC_RF_INHIBIT_S and the
+	  `wdt_park` shell command, which stops the external watchdog pulses.
 
 config BAC_RF_INHIBIT_S
 	int "Uptime before RF_EN may rise (s)"
@@ -406,13 +407,14 @@ config ROCI_BOR_LEVEL
 	  (OB_BOR_LEVEL3 in the STM32F4 HAL, RM0090 FLASH_OPTCR).
 
 config BAC_WATCHDOG_EXT
-	bool "External hardware watchdog kick service"
+	bool "External hardware watchdog (TPS3813K33) on WDI_EXT"
 	depends on GPIO
 	help
-	  Enable the BAC external hardware watchdog kick service. Spawns
-	  a dedicated thread that toggles the `wdi_ext` GPIO at a sub-
-	  2.5 s period to keep the on-board TPS3813K33 supervisor from
-	  asserting RESET.
+	  Configure the `wdi_ext` GPIO early in boot and send the first
+	  pulse; after that the EPS rail-health monitor pulses it every
+	  2.5 s, last in each loop. A hang of that loop stops the pulses,
+	  and with JP803 closed U802 resets the MCU after 6.3 to 11.6 s.
+	  Keep JP803 open while the core is halted in a debugger.
 
 	  Requires a `wdi_ext` node label in the board devicetree (PC13
 	  on the EPS board). Boards without that label keep the default

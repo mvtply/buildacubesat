@@ -1,7 +1,7 @@
 # BAC-FSW-SUM-001 – EPS Build, Flash and Bring-up Guide
 
 **Document ID:** BAC-FSW-SUM-001
-**Version:** 0.3.3 (Draft)
+**Version:** 0.3.4 (Draft)
 **Date:** 2026-11-09
 **Status:** Draft – bring-up in progress on EPS Main Board v2r3.1
 **License:** CC BY-SA 4.0
@@ -218,6 +218,14 @@ STM32_Programmer_CLI -c port=SWD -ob displ | grep BOR_LEV
 shows `BOR level 3`, and any other level logs a warning and raises an FDIR
 warning (subsystem 0x12, code 0x0001). Flashing new firmware leaves the option
 bytes as they are.
+
+**External watchdog (U802, JP803).** The firmware sends the first WDI_EXT pulse
+early in boot, and from then on the rail-health monitor pulses it every 2.5 s
+as the last step of each loop. JP803 ships open, so U802 cannot reset the MCU.
+With JP803 closed, a board halted at a breakpoint resets after 6 to 12 s, so
+keep it open while debugging. To check the reset on the bench, close JP803, run
+a build with `eps_bench.conf` and type `wdt_park` in the shell: the pulses
+stop and the board resets 6.3 to 11.6 s later.
 
 ---
 
@@ -725,6 +733,7 @@ by someone actually trying this end to end.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 0.3.4 | 2026-11-09 | Gui (community) | Section 6: the rail-health monitor pulses the external watchdog, JP803 while debugging, and the `wdt_park` bench check of the reset. |
 | 0.3.3 | 2026-11-09 | Gui (community) | Section 6: set the brown-out reset to level 3 in the option bytes once per board with STM32CubeProgrammer, and the boot check that reports it. |
 | 0.3.2 | 2026-11-09 | Gui (community) | Section 7: the ADS1115 inputs of each revision (BAT_VSNS on AIN1 at ±1.024 V through 100k/5k1 on v2r4, AIN0 on v2r3.1) and the load-switch current in the debug log. |
 | 0.3.1 | 2026-11-09 | Gui (community) | Section 7: revision 2.4.0 enumerates without VBUS sensing, since PA9 is not connected on v2r4, and the boot log names the input source from VIN_STAT. |

@@ -6,6 +6,11 @@
 #include <zephyr/devicetree.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/sys/atomic.h>
+
+#if defined(CONFIG_BAC_BENCH_IMAGE) && defined(CONFIG_SHELL)
+#include <zephyr/shell/shell.h>
+#endif
 
 LOG_MODULE_REGISTER(watchdog, CONFIG_LOG_DEFAULT_LEVEL);
 
@@ -18,53 +23,69 @@ LOG_MODULE_REGISTER(watchdog, CONFIG_LOG_DEFAULT_LEVEL);
 
 static const struct gpio_dt_spec wdi_ext = GPIO_DT_SPEC_GET(DT_NODELABEL(wdi_ext), gpios);
 
-/* TPS3813K33 timeout is 2.5 s, edge-triggered. 1.0 s gives 1.5 s of
- * grace if a higher-priority storm briefly preempts this thread. */
-#define WDI_KICK_PERIOD_MS 1000
+/* One rising edge per 2.5 s: TPS3813 window 0.49 s to 6.3 s worst case (DS p. 6, p. 12) */
+#define WDI_PERIOD_MS 2500U
 
-#define WDI_THREAD_STACK_SIZE 384
-/* Higher priority than HK (9) and LED (14) so a busy app cannot starve
- * the kick. Stays preemptible so it can be debugged from a shell. */
-#define WDI_THREAD_PRIORITY   5
+/* k_uptime_get_32() of the last rising edge, pulses sent, and the bench-only stop. */
+static atomic_t last_edge_ms;
+static atomic_t pulses;
+static atomic_t parked;
 
-static K_THREAD_STACK_DEFINE(wdi_thread_stack, WDI_THREAD_STACK_SIZE);
-static struct k_thread wdi_thread;
-
-static void wdi_kick_task(void *p1, void *p2, void *p3)
+/* Low, high, low: only the rising edge counts. */
+static void pulse(void)
 {
-	ARG_UNUSED(p1);
-	ARG_UNUSED(p2);
-	ARG_UNUSED(p3);
-
-	LOG_INF("WDI kick thread started, period=%d ms", WDI_KICK_PERIOD_MS);
-	while (1) {
-		int ret = gpio_pin_toggle_dt(&wdi_ext);
-		if (ret != 0) {
-			/* A toggle failure means the supervisor is no longer being
-			 * fed; the TPS3813K33 will assert RESET within 2.5 s. Log
-			 * loudly so the operator has context before the reset hits. */
-			LOG_ERR("WDI_EXT toggle failed: %d (TPS3813K33 RESET in <2.5 s)", ret);
-		}
-		k_sleep(K_MSEC(WDI_KICK_PERIOD_MS));
+	if (gpio_pin_set_dt(&wdi_ext, 1) != 0 || gpio_pin_set_dt(&wdi_ext, 0) != 0) {
+		LOG_ERR("WDI_EXT pulse failed, U802 resets the MCU within 6.3 s");
+		return;
 	}
+	atomic_set(&last_edge_ms, (atomic_val_t)k_uptime_get_32());
+	atomic_inc(&pulses);
 }
 
 void bac_watchdog_start(void)
 {
-	int ret;
-
-	if (!gpio_is_ready_dt(&wdi_ext)) {
-		LOG_ERR("WDI_EXT GPIO not ready; external watchdog will not be fed");
+	if (!gpio_is_ready_dt(&wdi_ext) ||
+	    gpio_pin_configure_dt(&wdi_ext, GPIO_OUTPUT_INACTIVE) != 0) {
+		LOG_ERR("WDI_EXT unusable; the external watchdog is not fed");
 		return;
 	}
-
-	ret = gpio_pin_configure_dt(&wdi_ext, GPIO_OUTPUT_INACTIVE);
-	if (ret != 0) {
-		LOG_ERR("WDI_EXT pin configure failed: %d", ret);
-		return;
-	}
-
-	k_thread_create(&wdi_thread, wdi_thread_stack, K_THREAD_STACK_SIZEOF(wdi_thread_stack),
-			wdi_kick_task, NULL, NULL, NULL, WDI_THREAD_PRIORITY, 0, K_NO_WAIT);
-	k_thread_name_set(&wdi_thread, "wdi_kick");
+	pulse();
+	LOG_INF("WDI_EXT first pulse; the health loop pulses every %u ms", WDI_PERIOD_MS);
 }
+
+void roci_watchdog_service(void)
+{
+	if (atomic_get(&parked) != 0) {
+		return;
+	}
+	if ((uint32_t)(k_uptime_get_32() - (uint32_t)atomic_get(&last_edge_ms)) >= WDI_PERIOD_MS) {
+		pulse();
+	}
+}
+
+uint32_t roci_watchdog_pulses(void)
+{
+	return (uint32_t)atomic_get(&pulses);
+}
+
+#if defined(CONFIG_BAC_BENCH_IMAGE)
+void roci_watchdog_park(void)
+{
+	atomic_set(&parked, 1);
+	LOG_WRN("WDI_EXT pulses stopped: with JP803 closed U802 resets the MCU in 6.3 to 11.6 s");
+}
+
+#if defined(CONFIG_SHELL)
+static int cmd_wdt_park(const struct shell *sh, size_t argc, char **argv)
+{
+	ARG_UNUSED(argc);
+	ARG_UNUSED(argv);
+
+	roci_watchdog_park();
+	shell_print(sh, "WDI_EXT pulses stopped");
+	return 0;
+}
+
+SHELL_CMD_REGISTER(wdt_park, NULL, "Stop the WDI_EXT pulses (bench image)", cmd_wdt_park);
+#endif /* CONFIG_SHELL */
+#endif /* CONFIG_BAC_BENCH_IMAGE */
