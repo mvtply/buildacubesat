@@ -152,12 +152,7 @@ static void hk_read_temperature(struct bac_mcu_hk_pkt *pkt)
 	}
 }
 
-/*
- * Battery voltage from the ADS1115 single-ended channel selected by
- * CONFIG_BAC_ADS1115_BAT_CHANNEL (default AIN0) through the v2r3 R207/R208
- * divider (see ads1115.h). The ADS1115 is the pin-compatible replacement for
- * the ADS1113 originally specified on v2r3; only the wrapper API changed.
- */
+/* Battery voltage from the ADS1115 BAT_VSNS input of the board devicetree (see ads1115.h). */
 static void hk_read_battery(struct bac_mcu_hk_pkt *pkt)
 {
 	int32_t bat_mV = 0;
@@ -226,6 +221,20 @@ static void hk_log_rail(enum bac_ina219_rail rail, atomic_t *flag, const char *n
 	}
 }
 
+/* Load-switch current, logged at DEBUG; the power service raises a TPS1HB08 fault (-EIO). */
+static void hk_log_lsw(void)
+{
+	int32_t mA = 0;
+	const int ret = roci_power_read_lsw_mA(&mA);
+
+	/* cppcheck-suppress knownConditionTrueFalse ; stub without CONFIG_BAC_POWER_RAILS */
+	if (ret == 0) {
+		LOG_DBG("load switch: %d mA", mA);
+	} else if (ret != -ENODEV && ret != -ENODATA && ret != -EIO) {
+		LOG_WRN("load switch current read failed (ret=%d)", ret);
+	}
+}
+
 /* CAN bus counters from the active CSP interface (tx/rx packets and summed
  * tx+rx errors). */
 static void hk_read_can_stats(struct bac_mcu_hk_pkt *pkt)
@@ -270,6 +279,7 @@ void bac_hk_fill(struct bac_mcu_hk_pkt *pkt, uint16_t seq)
 	hk_read_charger(pkt);
 	hk_log_rail(BAC_INA219_RAIL_3V3, &ina219_3v3_last_ok, "3V3", BAC_FDIR_ERR_INA219_3V3_READ);
 	hk_log_rail(BAC_INA219_RAIL_5V, &ina219_5v_last_ok, "5V", BAC_FDIR_ERR_INA219_5V_READ);
+	hk_log_lsw();
 	hk_read_can_stats(pkt);
 
 	/* EPS power-rail enable + PGOOD bits (0 on non-EPS nodes; see msg_defs.h). */

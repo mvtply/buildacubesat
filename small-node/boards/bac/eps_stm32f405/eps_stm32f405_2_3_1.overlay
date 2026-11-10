@@ -27,3 +27,15 @@
 &usbotg_fs {
 	pinctrl-0 = <&usb_otg_fs_vbus_pa9 &usb_otg_fs_dm_pa11 &usb_otg_fs_dp_pa12>;
 };
+
+/* EPS v2r3.1 rework: BAT_VSNS on AIN0 through R207/R208 90k/16k, LSW_VSNS on AIN1 with R206 2k4 */
+/ {
+	zephyr,user {
+		bat-vsns-ain = <0>;
+		bat-vsns-fsr-mv = <2048>;
+		bat-vsns-divider-ohms = <106000 16000>;
+		lsw-vsns-ain = <1>;
+		lsw-vsns-fsr-mv = <2048>;
+		lsw-vsns-sense-ohms = <2400>;
+	};
+};

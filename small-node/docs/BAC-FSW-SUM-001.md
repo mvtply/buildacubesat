@@ -1,7 +1,7 @@
 # BAC-FSW-SUM-001 – EPS Build, Flash and Bring-up Guide
 
 **Document ID:** BAC-FSW-SUM-001
-**Version:** 0.3.1 (Draft)
+**Version:** 0.3.2 (Draft)
 **Date:** 2026-11-09
 **Status:** Draft – bring-up in progress on EPS Main Board v2r3.1
 **License:** CC BY-SA 4.0
@@ -282,9 +282,11 @@ sensor get ina219@45      # 5V rail
 > i2c read i2c@40005400 48 0 2
 > ```
 >
-> That reads the raw conversion register on I2C1. Convert to millivolts with
-> `raw * 6625 / 16000`. The ratio is specific to the v2r3.x R207/R208 divider;
-> v2r4 changes it.
+> That reads the raw conversion register on I2C1, for the input the firmware
+> selected last. BAT_VSNS is on AIN1 at ±1.024 V through 100k/5k1 on v2r4,
+> `raw * 1024 * 105100 / (32768 * 5100)` mV, and on AIN0 at ±2.048 V through
+> 90k/16k on v2r3.1, `raw * 6625 / 16000` mV. The board devicetree carries the
+> mapping of each revision in its `zephyr,user` node.
 
 **Other useful commands:**
 
@@ -307,7 +309,7 @@ noisy module in place instead of rebuilding.
 | Symptom | Cause and status |
 |---|---|
 | `ADS1X1X[0x48]: error writing/reading register 0x1 (-5)` | I2C transaction failure, most likely the part itself. The manual ADS1115 rework on v2r3.1 sample boards has proven inconsistent and some boards do not respond at all. Run `i2c scan i2c@40005400`: you should see both `0x48` and `0x49`. If `0x48` is absent, treat the battery reading on that board as unavailable. |
-| AIN1 to AIN3 unused | The load-switch sense (LSW_VSNS) is wired to AIN1 but the firmware does not read it yet. |
+| Load-switch current only in the debug log | The firmware reads LSW_VSNS (AIN0 on v2r4, AIN1 on v2r3.1) every housekeeping cycle and logs it at debug level (`log enable dbg hk`); it is not in the HK packet. A reading at full scale is a TPS1HB08 fault and raises an FDIR warning. AIN2 and AIN3 are not connected. |
 
 ---
 
@@ -707,6 +709,7 @@ by someone actually trying this end to end.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 0.3.2 | 2026-11-09 | Gui (community) | Section 7: the ADS1115 inputs of each revision (BAT_VSNS on AIN1 at ±1.024 V through 100k/5k1 on v2r4, AIN0 on v2r3.1) and the load-switch current in the debug log. |
 | 0.3.1 | 2026-11-09 | Gui (community) | Section 7: revision 2.4.0 enumerates without VBUS sensing, since PA9 is not connected on v2r4, and the boot log names the input source from VIN_STAT. |
 | 0.3.0 | 2026-11-02 | Gui (community) | Board revisions of the EPS target in section 5: 2.4.0 (v2r4, 20 mΩ INA219 shunts) is the default and 2.3.1 keeps the 2 mΩ calibration of v2r3.1. INA219 current-sense ranges in section 10: the defaults, the selectable ranges with their limits, and where the active range shows. |
 | 0.2.1 | 2026-10-21 | Manuel | Corrected section 4 (JP102 only matters on battery power), section 8 (the split termination is fitted but its solder jumpers ship open on v2r3.x and v2r4; the slcan bitrate is set by `-s6`) and the prerequisite wording; noted the command-line Kconfig override and its caching in section 5. |
