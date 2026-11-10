@@ -363,7 +363,7 @@ All 28 GPIOs are in use.
 ### 7.3. Software Requirements
 
 - **SPI**: both buses use the stock `spi0-2cs` and `spi1-2cs` overlays.
-- **CAN**: `mcp251xfd` with 40 MHz (CAN 1) and 20 MHz (CAN 2) clocks, interrupts on GPIO25/26. Drive GPIO27 and GPIO13 low for normal mode. Disable CLKO on both controllers; it toggles at SYSCLK/10 by default.
+- **CAN**: `mcp251xfd` with 40 MHz (CAN 1) and 20 MHz (CAN 2) clocks, interrupts on GPIO25/26. Drive GPIO27 and GPIO13 low for normal mode. CLKO stays enabled at SYSCLK/10 (4 MHz on CAN 1, 2 MHz on CAN 2): the driver always sets this divider and has no option to turn it off. The pin is not connected.
 - **UART**: UART2 on GPIO4/5 for the M.2 slot. GPIO14/15 must not be used as UART0 (console): GPIO14 is SYNC_PULSE, GPIO15 the expander interrupt.
 - **Fan_PWM**: must not be claimed by the fan driver or any PWM function. The watchdog is toggled in software only, see 8.
 - **IMU**: drive GPIO24 (WAKE) high before releasing GPIO16 (NRST).
