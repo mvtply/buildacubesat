@@ -35,6 +35,7 @@ target_sources(app PRIVATE
 )
 
 target_sources_ifdef(CONFIG_LIBCSP app PRIVATE src/csp_setup.c)
+target_sources_ifdef(CONFIG_ROCI_CAN_PHY_QUIET app PRIVATE src/services/roci_can_phy.c)
 target_sources_ifdef(CONFIG_BAC_SENSOR_TMP1075 app PRIVATE src/sensors/tmp1075.c)
 target_sources_ifdef(CONFIG_BAC_SENSOR_INA219 app PRIVATE src/sensors/ina219.c)
 target_sources_ifdef(CONFIG_BAC_SENSOR_ADS1115 app PRIVATE src/sensors/ads1115.c)

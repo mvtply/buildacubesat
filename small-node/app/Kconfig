@@ -440,6 +440,18 @@ config ROCI_BOR_LEVEL
 	  Level 3 resets the MCU below the 2.70 V supply range
 	  (OB_BOR_LEVEL3 in the STM32F4 HAL, RM0090 FLASH_OPTCR).
 
+config ROCI_CAN_PHY_QUIET
+	bool "Both CAN transceivers in standby and shutdown from PRE_KERNEL_1"
+	depends on GPIO
+	default y if BAC_NODE_EPS
+	help
+	  Drive STB and SHDN of can1_phy and can2_phy high right after the
+	  GPIO ports come up, instead of waiting for can_transceiver_gpio at
+	  POST_KERNEL. The TCAN334G pulls STB and SHDN low inside, so a
+	  floating pin means normal mode, and the TXD pull-ups R901 and R1001
+	  are not fitted. can_start() releases both through the transceiver
+	  driver as before.
+
 config BAC_WATCHDOG_EXT
 	bool "External hardware watchdog (TPS3813K33) on WDI_EXT"
 	depends on GPIO
