@@ -226,7 +226,7 @@ With no jumpers fitted and the deployment switches released, the lines float hig
 
 ### 7.4. Timed Inhibits
 
-Once the MCU boots, the EPS firmware holds RF_EN and HDRM_EN low. RF_EN rises after 45 minutes of EPS uptime, counted from deployment, since the deployment switches gate the EPS supply; an EPS reset restarts the count. HDRM_EN stays low until its delay is defined. The pull-downs keep both lines low from reset until the firmware drives them. Caveat: the count is tied to deployment only on the battery path. With an input on VPV or USB-C, the charger can feed VBAT behind the load switch (its STB floats while the MCU is off), so the EPS can boot with the deployment switches still pressed and start the count early – in practice only with lit panels or USB inside the deployer. Moving the charger to the cell side (planned for v3r1, see 14.) removes this path. The node each line enables is expected to latch it once it rises (see [bac-hardware#63](https://codeberg.org/buildacubesat-project/bac-hardware/issues/63)).
+Once the MCU boots, the EPS firmware holds RF_EN and HDRM_EN low. RF_EN rises after 45 minutes of EPS uptime, counted from deployment, since the deployment switches gate the EPS supply; an EPS reset restarts the count. HDRM_EN rises the same way after `CONFIG_ROCI_HDRM_INHIBIT_S`, 30 minutes by default, the CubeSat Design Specification minimum; the mission value is open on [bac-software#192](https://codeberg.org/buildacubesat-project/bac-software/issues/192). The pull-downs keep both lines low from reset until the firmware drives them. Caveat: the count is tied to deployment only on the battery path. With an input on VPV or USB-C, the charger can feed VBAT behind the load switch (its STB floats while the MCU is off), so the EPS can boot with the deployment switches still pressed and start the count early – in practice only with lit panels or USB inside the deployer. Moving the charger to the cell side (planned for v3r1, see 14.) removes this path. The node each line enables is expected to latch it once it rises (see [bac-hardware#63](https://codeberg.org/buildacubesat-project/bac-hardware/issues/63)).
 
 ## 8. MCU Pinout
 
@@ -307,7 +307,7 @@ The external watchdog (TPS3813K33, U802) monitors the MCU and resets it if the f
 
 ### 9.1. Enabling the Watchdog (JP803)
 
-The watchdog is disabled by default: solder jumper JP803 (WD-BYP) between the watchdog output and NRST is open. Close it to let the watchdog reset the MCU. The JP803 pads double as a test point for the watchdog reset output. While JP803 is open, U802 does not supervise 3V3 either – set the STM32 brown-out reset (BOR) level in the option bytes.
+The watchdog is disabled by default: solder jumper JP803 (WD-BYP) between the watchdog output and NRST is open. Close it to let the watchdog reset the MCU. The JP803 pads double as a test point for the watchdog reset output. While JP803 is open, U802 does not supervise 3V3 either, and only the STM32 brown-out reset (BOR) does. BOR level 3 is set in the option bytes at production with STM32CubeProgrammer; the firmware only checks it at boot and reports the level in housekeeping ([bac-software#180](https://codeberg.org/buildacubesat-project/bac-software/issues/180)).
 
 ### 9.2. Timing
 
@@ -592,20 +592,26 @@ The schematic values are the short forms of these labels (BAT-BYP, WD-WINDOW, WD
 
 ## 15. Open Verification
 
-Not yet verified on v2r4 hardware:
+Not yet verified on v2r4 hardware. Checks that need the EPS firmware name the bac-software issue that tracks them.
 
-- Watchdog: JP803 closed, pulses stopped → reset after 6.3–11.6 s; pulsing at 2.5 s → no resets over 10 min
+- Watchdog: JP803 closed, pulses stopped (`wdt_park`) → reset after 6.3–11.6 s; pulsing at 2.5 s → no resets over 10 min
+- Watchdog with the EPS firmware, JP803 closed: a REBOOT telecommand → one clean reset, no second one; nothing acknowledging on CAN1 at boot (SBC not up yet, no other node) → no reset loop; the longest stall of the rail-health loop measured ([bac-software#179](https://codeberg.org/buildacubesat-project/bac-software/issues/179))
 - RTC without cell: VBAT ≈ 2.7–3.0 V with 3V3 present, RTC runs and survives an MCU reset
-- RTC with MS621T: charge from empty (charge current, settling voltage); hold-up with power removed
-- LSE start-up (LSERDY), including cold
+- RTC with MS621T: charge from empty (charge current, settling voltage); hold-up with power removed; the time survives a power cycle, `eps_status` bit 3 set ([bac-software#205](https://codeberg.org/buildacubesat-project/bac-software/issues/205))
+- LSE start-up (LSERDY), including cold: at room temperature `eps_status` bits 1–2 read 1; with Y802 shorted the EPS boots on the LSI with FDIR 0x12/0x0002, bits 1–2 read 2, and with JP803 closed without a reset loop ([bac-software#205](https://codeberg.org/buildacubesat-project/bac-software/issues/205))
 - Charging with the deployment switches held: current into the cells
-- TPS2121 switchover with USB 5 V and 12 V PD vs. VPV: ST/PA10 and the switchover point (~4.39 V / ~4.30 V)
+- TPS2121 switchover with USB 5 V and 12 V PD vs. VPV: ST/PA10 and the switchover point (~4.39 V / ~4.30 V); VIN_STAT follows the input in housekeeping, `eps_status` bit 0 ([bac-software#202](https://codeberg.org/buildacubesat-project/bac-software/issues/202))
+- USB-C: the CDC console enumerates at 5 V and at 12 V PD with VBUS sensing off, PA9 not connected ([bac-software#202](https://codeberg.org/buildacubesat-project/bac-software/issues/202))
 - LDO temperature at maximum VIN and full 3V3_BKP load (bench, then TVAC if available)
 - UVLO bypass: 5 V USB, no pack, JP401 closed – the LDO starts with SW101 ON (after ~2.9 s) and stays off with OFF
 - UVLO thresholds: ramp VBAT down and up – off at ~7.06 V, on at ~7.77 V
-- Buck PGOOD with a v2r3 module: PC1/PC2 low with the channel disabled, high after enable, low on an output fault
+- Buck PGOOD with a v2r3 module: PC1/PC2 low with the channel disabled, high after enable, low on an output fault; module removed → FDIR 0x10/0x0004 ([bac-software#204](https://codeberg.org/buildacubesat-project/bac-software/issues/204))
 - Buck v2r3 EN mapping: PC0 switches 5 V, PC3 switches 3.3 V
-- BAT_VSNS: ADS1115 reading against a DMM at several pack voltages
+- BAT_VSNS: ADS1115 reading against a DMM at several pack voltages ([bac-software#203](https://codeberg.org/buildacubesat-project/bac-software/issues/203))
+- LSW_VSNS: load-switch current against a meter ([bac-software#203](https://codeberg.org/buildacubesat-project/bac-software/issues/203))
+- BOR: level 3 set with STM32CubeProgrammer → boot log `BOR level 3`, `eps_status` bits 4–5 read 3 ([bac-software#180](https://codeberg.org/buildacubesat-project/bac-software/issues/180))
+- HDRM_EN (PB1): rises after `CONFIG_ROCI_HDRM_INHIBIT_S`, `hdrm_inhibit_left_s` counts down, `SET_HDRM_EN` 0 forces it low ([bac-software#192](https://codeberg.org/buildacubesat-project/bac-software/issues/192))
+- CAN: the boot log shows no "broadcast filter failed" on either bus ([bac-software#220](https://codeberg.org/buildacubesat-project/bac-software/issues/220))
 
 ## 16. Revision History
 
