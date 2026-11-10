@@ -1,7 +1,7 @@
 # EPS Battery Contact PCB 18650 2S2P
 
 **Subsystem**: EPS<br>
-**Status**: `RELEASED`<br>
+**Status**: `TESTING`<br>
 **Docs**: [bac.page/eps-18650-2s2p-v2r2](https://bac.page/eps-18650-2s2p-v2r2)
 
 **Design Files**:
@@ -17,10 +17,10 @@
     - **Schematics**: Included (PDF)
     - **Gerbers, Drill and Centroid**: Included (ZIP)
     - **BOM**: Included (CSV)
-    - **Panel File**: Included
-    - **Instruction**:
-        - **Ordering**: Included (PCBWay: TXT, separate files for snap-apart and 1×4 panel variants)
-        - **Sourcing**: Included (DigiKey: URL)
+    - **Panel File**: Included in release
+    - **Instructions**:
+        - **Ordering**: Included (PCBWay: MD, separate files for snap-apart and 1×4 panel variants)
+        - **Sourcing**: Not Included
         - **Assembly**: Not Included (hand assembly – see Notes)
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
@@ -43,7 +43,7 @@ Two contact PCBs are required per battery pack – one on the Ym side and one on
     1. F.Cu – Power
     2. B.Cu – Power
 - **Impedance Targets**: Not controlled
-- **Panelization**: Released in two variants – single snap-apart (Ym+Yp manufactured as one, separated with a C-cut or by manual scoring) and 1×4 panel (4 snap-apart pairs = 8 individual PCBs after separation)
+- **Panelization**: Released in two variants – single snap-apart (Ym+Yp manufactured as one, V-scored by PCBWay on the break line) and 1×4 panel (4 snap-apart pairs = 8 individual PCBs after separation)
 - **Mounting**: Held in place by 18650 cells and EPS bay inserts; no fasteners
 - **ECAD**: Schematic and layout created in KiCad 9.0.8 and migrated to KiCad 10 for release
 
@@ -62,11 +62,11 @@ Two contact PCBs are required per battery pack – one on the Ym side and one on
 
 KiKit configuration for panelizing battery contact boards:
 
-- [battery-contact-panel-4x1-kikit-conf.json](../battery-contact-panel-4x1-kikit-conf.json)
+- [battery-contact-panel-4x1-kikit-v1.8-conf.json](../battery-contact-panel-4x1-kikit-v1.8-conf.json)
 
 ## Known Limitations & Design Decisions
 
-- **Hand assembly required**: Mill-Max pins must be placed and soldered manually, coplanar with the PCB. Tedious but proven to work.
+- **Hand assembly required**: reflow the contact domes first, then separate the Ym and Yp halves along the V-score, then place and solder the Mill-Max pins manually, coplanar with the PCB. Tedious but proven to work.
 - **No active balancing in this revision**: Only a DNP 0603 footprint for passive balancing (100R) is included, plus a 5 mm central reserved area for a future active balancing implementation.
 - **Centroid file does not include pins**: The centroid file lists contact dome positions only. Mill-Max pins are hand-placed and are not on the centroid.
 - **Schematic standard**: thin schematic – passives carry Value and Footprint only; the BOM resolves parts from the catalogs in [`resources/`](../../../resources/).

@@ -1,7 +1,7 @@
 # EPS Main Board v2
 
 **Subsystem**: EPS<br>
-**Status**: `RELEASED`<br>
+**Status**: `TESTING`<br>
 **Docs**: [bac.page/eps-v2r4](https://bac.page/eps-v2r4)
 
 **Design Files**:
@@ -18,11 +18,10 @@
     - **Schematics**: Included (PDF)
     - **Gerbers, Drill and Centroid**: Included (ZIP)
     - **BOM**: Included (CSV, HTML)
-    - **Panel File**: Not Included
-    - **Instruction**:
-        - **Ordering**: Included (PCBWay: TXT)
-        - **Sourcing**: Included (DigiKey: CSV, URL)
-        - **Assembly**: Included (PCBWay: TXT)
+    - **Instructions**:
+        - **Ordering**: Included (PCBWay: MD)
+        - **Sourcing**: Not Included
+        - **Assembly**: Included (PCBWay: MD)
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
 
@@ -612,7 +611,7 @@ Not yet verified on v2r4 hardware:
 
 | Version | Date | Summary |
 |---|---|---|
-| v2r4 | 2026-11-06 | ADS1115 (U202) with two single-ended channels and RC filters after the series resistors, BAT divider 100k / 5k1 for 2S and 4S (#41). TPS2121 in VREF priority mode (R1111 16k, CP2 to GND via solder jumper JP1101 USB-BYP, which can be opened to override the priority; ST pull-up R1101) and UVLO divider 100k / 10k + 1k with UVLO bypass DIP switch SW101 (#48). Watchdog timeout 8.8 s (C818 22n C0G), WD-BYP jumper JP803, JP802 centre pad = WDR, long window by default (#49). BAS116 RTC diode, R805 10k (#50). LSE crystal Epson X1A0001410006 with 4p7 load caps. PGOOD pull-ups for the regulator module (R818/R819). TPS2121 current limit 26k (R1102 + R1130, ~3.9 A). CAN split termination 2x 60R4 + 4n7, TXD pull-ups fitted. PA9 VBUS sensing removed. TP105 on VBUS. R1107 16k (USB LED). J1204 magnetorquer pins aligned with the other sides. Mill-Max 0337 battery receptacles. SWD header fitted, UART footprint 1x4 2.54 mm (not fitted). Charger module pads 25/26 reserved (not connected). Thin schematic with the BOM from the parts catalogs. |
+| v2r4 | 2026-11-06 | ADS1115 (U202) with two single-ended channels and RC filters after the series resistors, BAT divider 100k / 5k1 for 2S and 4S (#41). TPS2121 in VREF priority mode (R1111 16k, CP2 to GND via solder jumper JP1101 USB-BYP, which can be opened to override the priority; ST pull-up R1101) and UVLO divider 100k / 10k + 1k with UVLO bypass DIP switch SW101 (#48). Watchdog timeout 8.8 s (C818 22n C0G), WD-BYP jumper JP803, JP802 centre pad = WDR, long window by default (#49). BAS116 RTC diode, R805 10k (#50). LSE crystal Epson X1A0001410006 with 4p7 load caps. PGOOD pull-ups for the regulator module (R818/R819). TPS2121 current limit 26k (R1102 + R1130, ~3.9 A). CAN split termination 2x 60R4 + 4n7, TXD pull-ups fitted. PA9 VBUS sensing removed. TP105 on VBUS. R1107 16k (USB LED). J1204 magnetorquer pins aligned with the other sides. Mill-Max 0337 battery receptacles. Reset button SW801 rewired (#53). B.Cu fiducials added, BT801 rotated 180°. SWD header fitted, UART footprint 1x4 2.54 mm (not fitted). Charger module pads 25/26 reserved (not connected). Thin schematic with the BOM from the parts catalogs. |
 | v2r3.1 | 2026-07-15 | Bench rework of v2r3 sample boards: U202 ADS1113 → ADS1115 (#41), power mux to VREF priority mode (R1111 16.5kΩ, R1113 DNP) and UVLO bypassed (R304 DNP) for 5V USB operation (#48), U802 removed (#49), D802 jumpered and R805 removed (#50), BT801 removed (#53). Reworked boards are development-only. |
 | v2r3 | 2026-05-20 | Replaced AP33771C USB-C PD sink controller (U1101) with Hynetek HUSB238 (U1103) due to AP33771C sourcing issues. VBUS power path changed from back-to-back NMOS (Q1101, Q1102) to single PMOS (Q1104, AONR21307). Default PD current request changed from 2.5 A to 2.75 A. TPS2121 output current limit raised from 3.2 A to ~4.2 A (R1130 24k3, DS rev. F Eq. 2; the v2r3 release notes said 3.7 A). Battery contact receptacle footprints updated to accept both press-fit (Mill-Max 0630) and solderable (Mill-Max 8874, 1.5 mm hole) variants. |
 | v2r2 | 2026-05-04 | New edge cuts and minor fixes versus the never-released v2r1 |

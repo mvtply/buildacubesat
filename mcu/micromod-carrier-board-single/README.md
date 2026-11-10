@@ -17,10 +17,10 @@
     - **Schematics**: Included (PDF)
     - **Gerbers, Drill and Centroid**: Included (ZIP)
     - **BOM**: Included (CSV, HTML)
-    - **Instruction**:
-        - **Ordering**: Included (PCBWay: TXT)
-        - **Sourcing**: Included (DigiKey: CSV, URL)
-        - **Assembly**: Included (PCBWay: TXT)
+    - **Instructions**:
+        - **Ordering**: Included (PCBWay: MD)
+        - **Sourcing**: Not Included
+        - **Assembly**: Included (PCBWay: MD)
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
 
@@ -113,7 +113,7 @@ flowchart TB
 - **Thickness**: 1.6 mm
 - **Layer Count**: 6
 - **Copper Weight**: 1 oz outer, 1 oz inner
-- **Stackup**: [PCBWay standard 6-layer](../../../resources/pcbway-stackups/PCBWay-6L-O1oz-I1oz-stackup.pdf).
+- **Stackup**: [PCBWay standard 6-layer](../../resources/pcbway-stackups/PCBWay-6L-O1oz-I1oz-stackup.pdf).
     1. F.Cu – Signal, power
     2. In1.Cu – GND
     3. In2.Cu – Power (+3V3 plane, power routing)
@@ -149,7 +149,7 @@ flowchart TB
 | U701 | TI TMUX1309ABQBR | UART multiplexer, dual 4:1 (function board DFU and breakout) | Industrial | TMUX1309A-Q1 (automotive) |
 | D501, D502, D901, D1001 | TI ESD751, ESD752 | USB and CAN ESD protection | Industrial | ESD751DYARQ1, ESD2CAN24DBZRQ1 (automotive) |
 
-Upgrade paths fit the existing footprint unless noted. Details, datasheet references and further alternatives are in the [IC catalog](../../../resources/catalog/ics/).
+Upgrade paths fit the existing footprint unless noted. Details, datasheet references and further alternatives are in the [IC catalog](../../resources/catalog/ics/).
 
 ## 5. Connectors and Interfaces
 
@@ -545,7 +545,7 @@ No fixed devices. Function board devices only.
 
 | Version | Date | Summary |
 |---|---|---|
-| v1r1 | 2026-11-06 | Initial design; sample boards for testing. |
+| v1r1 | 2026-11-06 | Initial design; ships with Dev Kit v1r1. |
 
 ## 13. Notes
 

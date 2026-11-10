@@ -1,7 +1,7 @@
 # EPS Charger Module – BQ25306
 
 **Subsystem**: EPS<br>
-**Status**: `RELEASED`<br>
+**Status**: `TESTING`<br>
 **Docs**: [bac.page/eps-bq25306-v1r4](https://bac.page/eps-bq25306-v1r4)
 
 **Design Files**:
@@ -17,10 +17,10 @@
     - **Schematics**: Included (PDF)
     - **Gerbers, Drill and Centroid**: Included (ZIP)
     - **BOM**: Included (CSV, HTML)
-    - **Instruction**:
-        - **Ordering**: Included (PCBWay: TXT)
-        - **Sourcing**: Included (DigiKey: CSV, URL)
-        - **Assembly**: Included (PCBWay: TXT)
+    - **Instructions**:
+        - **Ordering**: Included (PCBWay: MD)
+        - **Sourcing**: Not Included
+        - **Assembly**: Included (PCBWay: MD)
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
 

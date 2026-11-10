@@ -17,10 +17,10 @@
     - **Schematics**: Included (PDF)
     - **Gerbers, Drill and Centroid**: Included (ZIP)
     - **BOM**: Included (CSV, HTML)
-    - **Instruction**:
-        - **Ordering**: Included (PCBWay: TXT)
-        - **Sourcing**: Included (DigiKey: CSV, URL)
-        - **Assembly**: Included (PCBWay: TXT)
+    - **Instructions**:
+        - **Ordering**: Included (PCBWay: MD)
+        - **Sourcing**: Not Included
+        - **Assembly**: Included (PCBWay: MD)
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
 

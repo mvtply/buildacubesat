@@ -28,8 +28,8 @@
 ## Manufacturing
 - **Release**: [bacbus-interconnect-25mm-v2r3](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/bacbus-interconnect-25mm-v2r3)  
 - **BOM**: Not Included  
-- **Instruction**:  
-  - **Ordering**: Included (PCBWay)  
+- **Instructions**:  
+  - **Ordering**: Included (PCBWay: MD)  
   - **Sourcing**: Not Included  
   - **Assembly**: Not Included
 
