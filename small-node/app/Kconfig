@@ -190,6 +190,17 @@ config BAC_RAIL_PGOOD_TIMEOUT_MS
 	  The TPSM5D1806 asserts PGOOD within ~50 us of regulation, so 100 ms
 	  is generous and tolerates soft-start.
 
+config ROCI_RAIL_PGOOD_BLANK_MS
+	int "Rail PGOOD blanking after an enable edge (ms)"
+	depends on BAC_POWER_RAILS
+	default 5
+	range 2 1000
+	help
+	  The rail-health monitor ignores a rail's PGOOD for this long after
+	  its enable goes high. The TPSM5D1806 soft start takes 1 ms and
+	  PGOOD follows 50 us after the output enters its window (DS SLUSDV8B
+	  p. 19), so the default leaves a margin.
+
 config BAC_RAIL_RECOVERY_RETRIES
 	int "Rail PGOOD-loss recovery attempts before safing"
 	depends on BAC_POWER_RAILS

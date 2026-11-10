@@ -14,6 +14,7 @@
 #include <bac/msg_defs.h>
 #include <bac/node_ids.h>
 
+#include "power.h"
 #include "sensors/ads1115.h"
 #include "sensors/ina219.h"
 #include "sensors/tmp1075.h"
@@ -97,6 +98,7 @@ void bac_pwr_alert_check(void)
 	int32_t v;
 
 	if (bac_ina219_read(BAC_INA219_RAIL_3V3, &r) == 0) {
+		(void)roci_power_check_rail_output(BAC_RAIL_3V3_MAIN, r.bus_mV);
 		eval(r.bus_mV < CONFIG_BAC_PWR_3V3_UV_MV, ALERT_3V3_UV, BAC_PWR_UNDER_VOLTAGE,
 		     BAC_RAIL_3V3_MAIN, r.bus_mV, CONFIG_BAC_PWR_3V3_UV_MV);
 		eval(r.bus_mV > CONFIG_BAC_PWR_3V3_OV_MV, ALERT_3V3_OV, BAC_PWR_OVER_VOLTAGE,
@@ -106,6 +108,7 @@ void bac_pwr_alert_check(void)
 	}
 
 	if (bac_ina219_read(BAC_INA219_RAIL_5V, &r) == 0) {
+		(void)roci_power_check_rail_output(BAC_RAIL_5V_MAIN, r.bus_mV);
 		eval(r.bus_mV < CONFIG_BAC_PWR_5V_UV_MV, ALERT_5V_UV, BAC_PWR_UNDER_VOLTAGE,
 		     BAC_RAIL_5V_MAIN, r.bus_mV, CONFIG_BAC_PWR_5V_UV_MV);
 		eval(r.bus_mV > CONFIG_BAC_PWR_5V_OV_MV, ALERT_5V_OV, BAC_PWR_OVER_VOLTAGE,
