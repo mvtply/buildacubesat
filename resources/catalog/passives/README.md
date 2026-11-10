@@ -19,7 +19,7 @@ Codeberg renders the CSV files as tables in the file view. Column definitions ar
 - `dev` – commercial parts, sourced at LCSC, used on every board revision for development and education builds.
 - `flight` – AEC-Q200 parts, soft termination where a qualified part exists, swapped in by value and package for flight builds.
 
-A dev part and its flight counterpart share value and package. Shunts are the exception (decision 29): 2m has a flight row only, and the 50m flight row is the dev part, accepted for flight. Flight-only alternatives in a larger package (10u in 1210) are marked as such. Where one part meets both gates, dev and flight rows carry the same MPN (657k, decision 30).
+A dev part and its flight counterpart share value and package. Shunts are the exception (decision 35): the 50m flight row is the dev part, accepted for flight. Flight-only alternatives in a larger package (10u in 1210) are marked as such. Where one part meets both gates, dev and flight rows carry the same MPN (657k, decision 30).
 
 ### 2.2 Picking a part
 
@@ -47,7 +47,7 @@ The catalog, not the symbol, decides dielectric, tolerance and rating: a CAN ter
 
 ### 2.4 Sourcing gates
 
-- Dev gate: the exact MPN has an LCSC listing in the same package. A row without `lcsc` is `sourcing-open` or `proposal`, never `active` – except the TFT shunts, an accepted exception: PCBWay, who assemble Build a CubeSat boards, source the TFT shunts outside LCSC (decision 29). Listings do not guarantee live stock; recheck at order time.
+- Dev gate: the exact MPN has an LCSC listing in the same package. A row without `lcsc` is `sourcing-open` or `proposal`, never `active`. Listings do not guarantee live stock; recheck at order time.
 - Flight gate: manufacturer MPN and qualification. `lcsc` and `digikey` are conveniences; a blank means not verified on the `checked` date, not unavailable.
 - `digikey` holds the cut-tape code where one was verified, otherwise the verified reel listing; `notes` then says "DigiKey code is a full-reel listing" (decision 31). Full reel is usually the cut-tape code with `-2-ND` instead of `-1-ND` (or `TR-ND` instead of `CT-ND`), Digi-Reel `-6-ND` or `DKR-ND`.
 
@@ -72,10 +72,10 @@ The catalog, not the symbol, decides dielectric, tolerance and rating: a CAN ter
 
 ### 3.2 Resistors
 
-- Dev: Yageo RC 1 % thick film as the default; Yageo RT 0.1 % / 25 ppm thin film where the value needs it or where the RC listing was out of stock (same footprint); KOA RN73H for 657k (same part as flight, decision 30); TFT four-terminal shunts until a family listed at both LCSC and DigiKey is chosen (decision 29).
-- Flight: Vishay TNPW thin film, AEC-Q200 – 1 % / 50 ppm (F…H codes) for general values, 0.1 % / 25 ppm (B…E codes) where the dev part is 0.1 %; Vishay MCT automotive jumper; TFT A-suffix shunts (interim, decision 29); KOA RN73H for 657k, which is outside the TNPW0603 range.
+- Dev: Yageo RC 1 % thick film as the default; Yageo RT 0.1 % / 25 ppm thin film where the value needs it or where the RC listing was out of stock (same footprint); KOA RN73H for 657k (same part as flight, decision 30); Littelfuse L4CA (0612) and L4CC (0306) four-terminal shunts (decision 35).
+- Flight: Vishay TNPW thin film, AEC-Q200 – 1 % / 50 ppm (F…H codes) for general values, 0.1 % / 25 ppm (B…E codes) where the dev part is 0.1 %; Vishay MCT automotive jumper; Littelfuse L4CA -A (AEC-Q200) for the 20m shunt and the L4CC dev part, accepted, for 50m (decision 35); KOA RN73H for 657k, which is outside the TNPW0603 range.
 - Power: `power_w` is the rating to design against (for TNPW the general-mode P70). `power_max_w` is the manufacturer's advanced-mode ceiling and not a design budget. Continuous voltage at rated power is min(`voltage_max_v`, √(`power_w` × R)).
-- Proposed flight power policy (approval pending, decision 25): design to ≤50 % of the temperature-derated general-mode rating. TNPW derates linearly from 70 °C to zero at 125 °C, so at ≤70 °C the budgets are 35 / 55 / 70 mW for 0402 / 0603 / 0805 and at a local 85 °C reference 25 / 40 / 51 mW. Shunts use their own curve: the CPA0612 20m at 1 W (zero at 155 °C) gives a 0.5 W budget and 5 A at ≤70 °C, about 4.5 A at 85 °C; 6 A continuous dissipates 0.72 W and exceeds the policy. Validate local PCB temperature, self-heating and heat removal in thermal vacuum, and pulses against the manufacturer pulse curves.
+- Proposed flight power policy (approval pending, decision 25): design to ≤50 % of the temperature-derated general-mode rating. TNPW derates linearly from 70 °C to zero at 125 °C, so at ≤70 °C the budgets are 35 / 55 / 70 mW for 0402 / 0603 / 0805 and at a local 85 °C reference 25 / 40 / 51 mW. Shunts use their own curve: the 20m 0612 at 1 W, if it derates from 70 °C to zero at 155 °C (to be confirmed on the L4CA curve, decision 35), gives a 0.5 W budget and 5 A at ≤70 °C, about 4.5 A at 85 °C; 6 A continuous dissipates 0.72 W and exceeds the policy. Validate local PCB temperature, self-heating and heat removal in thermal vacuum, and pulses against the manufacturer pulse curves.
 - Kelvin shunts need the four-pad footprint with independent sense routing. The rated voltage is the drop across the element, not the rail.
 - CAN split termination is 60.4 Ω on all boards (decision 24); 59 Ω is retired.
 
@@ -152,11 +152,10 @@ Sorted by value, package, grade. `P` is `power_w`, the rating to design against.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0R | 0603 | dev | jumper | `RC0603JR-070RL` | jumper |  |  |  | commercial | active | C95177 |
 | 0R | 0603 | flight | jumper | `MCT0603MZ0000ZP500` | jumper |  |  |  | aec-q200 | active | C4085635 |
-| 2m | 0612 | flight | shunt | `D1CPA0612RR002FFA-T50` | metal-foil | 1 % | 100 | 1 | aec-q200 | active |  |
-| 20m | 0612 | dev | shunt | `D1CPA0612QR020FF-T50` | metal-foil | 1 % | 50 | 1 | commercial | active |  |
-| 20m | 0612 | flight | shunt | `D1CPA0612QR020FFA-T50` | metal-foil | 1 % | 50 | 1 | aec-q200 | active |  |
-| 50m | 0306 | dev | shunt | `D1CPC0306QR050FF-T50` | metal-alloy | 1 % | 50 | 0.333 | commercial | active |  |
-| 50m | 0306 | flight | shunt | `D1CPC0306QR050FF-T50` | metal-alloy | 1 % | 50 | 0.333 | accepted | active |  |
+| 20m | 0612 | dev | shunt | `L4CA0612LR020FNR` | metal-foil | 1 % | 50 | 1 | commercial | active | C20349386 |
+| 20m | 0612 | flight | shunt | `L4CA0612LR020FNR-A` | metal-foil | 1 % | 50 | 1 | aec-q200 | active |  |
+| 50m | 0306 | dev | shunt | `L4CC0306QLR050FNR` | metal-foil | 1 % | 50 | 0.33 | commercial | active | C20349409 |
+| 50m | 0306 | flight | shunt | `L4CC0306QLR050FNR` | metal-foil | 1 % | 50 | 0.33 | accepted | active | C20349409 |
 | 10R | 0603 | dev | default | `RT0603BRD0710RL` | thin-film | 0.1 % | 25 | 0.1 | commercial | active | C861082 |
 | 10R | 0603 | flight | default | `TNPW060310R0BEEA` | thin-film | 0.1 % | 25 | 0.11 | aec-q200 | active | C844675 |
 | 22R | 0402 | dev | default | `RC0402FR-0722RL` | thick-film | 1 % | 100 | 0.062 | commercial | active | C114765 |
@@ -304,13 +303,15 @@ Numbers are plain and unformatted; display formatting (thousands separator, perc
 - `GCJ21BC71E106KE02L` (flight 10u 0805 X7S): MPN confirmed at Farnell (4813849); no LCSC or DigiKey listing.
 - Flight 10p 1 % C0G: 0603 released for now (EPS main v2r4); 0402 is still a proposal pending the tolerance decision (decision 14).
 - Flight polymer proposals `T598B476M010ATE070` (buck output, 1411) and `T598D476M025ATE060` (buck input, 2917) need a land-pattern check and converter loop/ripple validation (decision 6).
-- 5 flight rows have no LCSC number and 1 no DigiKey code. The flight gate does not need them.
+- Littelfuse shunts (decision 35): confirm the L4CA 0612 derating curve (DS p. 2) against the decision 25 numbers and the operating temperature range, which the datasheets do not state; LCSC stock is thin (20m) or out (50m); the DigiKey codes are full-reel listings, cut-tape codes not yet found; the 20m flight `L4CA0612LR020FNR-A` has no verified LCSC or DigiKey code.
+- 3 flight rows have no LCSC number and 2 no DigiKey code. The flight gate does not need them.
 - The flight power policy (decision 25) is a proposal awaiting approval.
 
 ## 8. Version history
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.4.0 | 2026-11-09 | Shunts move to Littelfuse (decision 35): 20m `L4CA0612LR020FNR` / `…-A`, 50m `L4CC0306QLR050FNR` for both grades; TFT rows replaced; 2m flight row removed; dev gate exception for the TFT shunts dropped |
 | v0.3.8 | 2026-11-05 | Moved to `resources/catalog/passives/`; the link to the main README follows |
 | v0.3.7 | 2026-11-05 | 100u 1206 X5R dev row (`GRM31CR61A107MEA8L`) for the buck module v2r3 output caps; section 3.1 voltage and dielectric exceptions; 47u 1411 notes (decision 34) |
 | v0.3.6 | 2026-11-03 | 4p7 0603 C0G dev (`CC0603BRNPO9BN4R7`) and flight (`GCM1885C1H4R7BA16D`) rows for the EPS main v2r4 LSE load caps (decision 33) |
