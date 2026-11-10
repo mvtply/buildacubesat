@@ -452,6 +452,25 @@ config ROCI_CAN_PHY_QUIET
 	  are not fitted. can_start() releases both through the transceiver
 	  driver as before.
 
+config ROCI_CSP_BROADCAST_RX
+	bool "Receive CSP broadcasts (CFP2 destination 0x3FFF)"
+	depends on LIBCSP && CSP_HAVE_CAN
+	default y
+	help
+	  The libcsp Zephyr driver installs one exact-match destination
+	  filter, so a node never received a frame sent to 0x3FFF. This adds
+	  a second CAN filter for that destination, on each CAN interface,
+	  feeding a shadow CSP interface with its own fragment buffers and RX
+	  thread, and delivers the packet as addressed to this node, as the
+	  large node's SocketCAN driver does. Only broadcast frames pass the
+	  extra filter: the node does not become promiscuous.
+
+config ROCI_CSP_BROADCAST_RX_DEPTH
+	int "CAN frames queued for broadcast reception, per interface"
+	depends on ROCI_CSP_BROADCAST_RX
+	default 16
+	range 4 64
+
 config BAC_WATCHDOG_EXT
 	bool "External hardware watchdog (TPS3813K33) on WDI_EXT"
 	depends on GPIO

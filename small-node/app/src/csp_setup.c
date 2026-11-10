@@ -5,11 +5,13 @@
 #include <zephyr/kernel.h>
 #include <zephyr/device.h>
 #include <zephyr/devicetree.h>
+#include <zephyr/drivers/can.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/sys/atomic.h>
 
 #include <csp/csp.h>
 #include <csp/drivers/can_zephyr.h>
+#include <csp/interfaces/csp_if_can.h>
 #if defined(CONFIG_BAC_CSP_UART)
 #include <csp/drivers/usart.h>
 #endif
@@ -31,6 +33,68 @@ static struct k_thread router_thread;
 /* Primary CAN interface (the chosen zephyr,canbus); kept for runtime stats
  * and, on boards with a redundant bus, for failover. */
 static csp_iface_t *g_can_iface;
+
+#if defined(CONFIG_ROCI_CSP_BROADCAST_RX)
+#define BCAST_RX_COUNT (IS_ENABLED(CONFIG_BAC_NODE_EPS) ? 2 : 1)
+
+/* Own pbufs and RX thread, so reassembly never races the driver's thread on the unicast iface. */
+struct bcast_rx {
+	csp_iface_t iface;
+	csp_can_interface_data_t ifdata;
+	struct k_msgq msgq;
+	char msgq_buf[CONFIG_ROCI_CSP_BROADCAST_RX_DEPTH * sizeof(struct can_frame)];
+	struct k_thread thread;
+};
+
+static struct bcast_rx bcast[BCAST_RX_COUNT];
+static K_THREAD_STACK_ARRAY_DEFINE(bcast_stack, BCAST_RX_COUNT,
+				   CONFIG_CSP_CAN_RX_THREAD_STACK_SIZE);
+
+static void bcast_rx_task(void *p1, void *p2, void *p3)
+{
+	struct bcast_rx *rx = p1;
+	struct can_frame frame;
+
+	ARG_UNUSED(p2);
+	ARG_UNUSED(p3);
+
+	while (k_msgq_get(&rx->msgq, &frame, K_FOREVER) == 0) {
+		(void)csp_can_rx(&rx->iface, frame.id, frame.data, frame.dlc, NULL);
+	}
+}
+
+/* A second filter for CFP2 destination BAC_ADDR_BROADCAST next to the driver's exact-match one. */
+static int bcast_rx_open(const struct device *dev, const csp_iface_t *unicast, size_t slot,
+			 const char *name)
+{
+	struct bcast_rx *rx = &bcast[slot];
+	const csp_can_interface_data_t *uni = unicast->interface_data;
+	const struct can_filter filter = {
+		.id = (uint32_t)BAC_ADDR_BROADCAST << CFP2_DST_OFFSET,
+		.mask = (uint32_t)CFP2_DST_MASK << CFP2_DST_OFFSET,
+		.flags = CAN_FILTER_IDE,
+	};
+
+	rx->ifdata.tx_func = uni->tx_func;
+	rx->iface.name = name;
+	rx->iface.addr = unicast->addr;
+	rx->iface.interface_data = &rx->ifdata;
+	rx->iface.driver_data = unicast->driver_data;
+	k_msgq_init(&rx->msgq, rx->msgq_buf, sizeof(struct can_frame),
+		    CONFIG_ROCI_CSP_BROADCAST_RX_DEPTH);
+
+	const int ret = can_add_rx_filter_msgq(dev, &rx->msgq, &filter);
+
+	if (ret < 0) {
+		return ret;
+	}
+	k_thread_create(&rx->thread, bcast_stack[slot], K_THREAD_STACK_SIZEOF(bcast_stack[slot]),
+			bcast_rx_task, rx, NULL, NULL, CONFIG_CSP_CAN_RX_THREAD_PRIORITY, 0,
+			K_NO_WAIT);
+	k_thread_name_set(&rx->thread, name);
+	return 0;
+}
+#endif /* CONFIG_ROCI_CSP_BROADCAST_RX */
 
 /*
  * Redundant CAN failover. The EPS node app (the only build with a second
@@ -92,6 +156,12 @@ int bac_csp_init(void)
 	can_iface->is_default = 1;
 	g_can_iface = can_iface;
 
+#if defined(CONFIG_ROCI_CSP_BROADCAST_RX)
+	if (bcast_rx_open(can_dev, can_iface, 0U, "CAN_BC") != 0) {
+		LOG_ERR("CAN broadcast filter failed: broadcasts to this node are lost");
+	}
+#endif
+
 #if defined(BAC_HAVE_REDUNDANT_CAN)
 	/* Open the redundant bus in standby (not default). It only carries
 	 * traffic after bac_csp_failover() flips the default route. */
@@ -104,6 +174,12 @@ int bac_csp_init(void)
 		if (ret == CSP_ERR_NONE) {
 			g_can2_iface = iface2;
 			LOG_INF("Redundant CAN interface ready (standby)");
+#if defined(CONFIG_ROCI_CSP_BROADCAST_RX)
+			if (bcast_rx_open(can2_dev, iface2, 1U, "CAN2_BC") != 0) {
+				LOG_ERR("CAN2 broadcast filter failed: broadcasts on CAN2 are "
+					"lost");
+			}
+#endif
 		} else {
 			LOG_ERR("Redundant CAN open failed: %d (failover disabled)", ret);
 		}
@@ -214,8 +290,7 @@ void roci_csp_send(csp_conn_t *conn, csp_packet_t *packet)
 {
 	/* Peer as client or server: a reply to a packet from 0x3FFF is refused on purpose. */
 	if (csp_conn_src(conn) == BAC_ADDR_BROADCAST) {
-		LOG_ERR("send to 0x%04X refused: Zephyr nodes filter it and would not receive it",
-			BAC_ADDR_BROADCAST);
+		LOG_ERR("send to 0x%04X refused: broadcast is reserved", BAC_ADDR_BROADCAST);
 		csp_buffer_free(packet);
 		return;
 	}

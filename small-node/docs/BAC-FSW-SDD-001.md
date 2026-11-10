@@ -687,7 +687,7 @@ SYNC is per-node unicast: across N nodes the k-th trigger leaves the OBC after t
 
 CSP application traffic uses fixed destination ports (defined in `shared/include/bac/csp_ports.h`). Ports 0 to 7 are reserved by libcsp and the project, 8 to 18 are BAC application services, and 19 to 31 are reserved for future use.
 
-Broadcast is defined by CFP2 at address `0x3FFF` and is reserved rather than in use. Zephyr nodes install an exact-match destination filter and do not receive it; the large node accepts it. A send to `0x3FFF` from a Zephyr node would reach the SBC but not the other MCU nodes, so the firmware refuses it. Tracked in issue #125.
+Broadcast is defined by CFP2 at address `0x3FFF` and is reserved rather than in use. Both node types receive it: the large node's SocketCAN driver installs a filter for it, and the Zephyr nodes add a second CAN filter for `0x3FFF` next to the driver's exact-match one, on each CAN interface, feeding a shadow CSP interface with its own fragment buffers and RX thread (`CONFIG_ROCI_CSP_BROADCAST_RX`). A broadcast is delivered as addressed to the receiving node. The firmware still refuses to send one, since no BAC service uses broadcast yet. Tracked in issue #125.
 
 | Port | Name | Direction | Purpose |
 |------|------|-----------|---------|
