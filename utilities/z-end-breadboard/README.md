@@ -15,8 +15,8 @@
 - **Release**: [utils-z-end-breadboard-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-z-end-breadboard-v1r1)
 - **Artifacts**:
     - **Gerbers and Drill**: Included (ZIP)
-    - **Instruction**:
-        - **Ordering**: Included (PCBWay: TXT)
+    - **Instructions**:
+        - **Ordering**: Included (PCBWay: MD)
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
 
@@ -24,7 +24,7 @@
 
 ## Overview
 
-The Z-End Breadboard PCB is a purely mechanical board for either Z end (Zp or Zm) of the CubeSat. It mounts in the End Frame for Deployable Antenna and offers a pattern of holes and slots for attaching RF connectors, cables and small hardware during development. It will be introduced with Dev Kit R2; Dev Kit R1 ships with the legacy Z-end plate.
+The Z-End Breadboard PCB is a mechanical board for either Z end (Zp or Zm) of the CubeSat. It mounts in the End Frame for Deployable Antenna and offers a pattern of holes and slots for attaching RF connectors, cables and small hardware during development. Notches on the Xm and Xp edges let bacBus interconnects pass by the board. The board has no bacBus connector, so its ground pour is tied to system ground through a wire soldered to one of the four ground pads on the back. It is planned for the next dev kit revision; Dev Kit v1r1 ships with the legacy Z-end plate.
 
 This first revision is in testing: a sample round is being ordered to check the fit in the end frame and the hole and slot sizes with actual connectors and cables.
 
@@ -33,10 +33,11 @@ This first revision is in testing: a sample round is being ordered to check the 
 - **Dimensions**: 81.1 mm × 81.1 mm
 - **Thickness**: 1.6 mm
 - **Layer Count**: 2
-- **Copper**: no copper pour; copper only on the plated mounting-hole pads
+- **Copper**: GND pour on both sides, stitched with vias; the four plated mounting holes are on GND
+- **Ground connection**: 4× 2 × 4 mm exposed GND pads on the back (TP101–TP104), one in each quadrant, for soldering a ground lead – the board takes no ground from bacBus
 - **Solder mask**: red – marks the board as prototype only
 - **Panelization**: No
-- **Edge Cuts**: Z-end PCB edge cuts v1r1 (DXF: [`kicad10/graphics/bac-z-end-pcb-v1r1-edgecuts.dxf`](kicad10/graphics/bac-z-end-pcb-v1r1-edgecuts.dxf))
+- **Edge Cuts**: Z-end PCB edge cuts v1r1 (DXF: [`kicad10/graphics/bac-z-end-pcb-v1r1-edgecuts.dxf`](kicad10/graphics/bac-z-end-pcb-v1r1-edgecuts.dxf)), with the two bacBus pass-through notches added
 - **Mounting**: 4× M3 to the End Frame for Deployable Antenna v1r2 ([release](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-antenna-v1r2)); the frame takes nuts for these holes
 - **ECAD**: KiCad 10
 
@@ -48,6 +49,7 @@ This first revision is in testing: a sample round is being ordered to check the 
 - **SMP**: 4× 5.3 mm holes for SMP connectors
 - **Cable-tie slots**: 4 groups of 4 slots for securing RF cables
 - **Mounting holes**: 4× M3, plated with pads
+- **bacBus pass-through**: one notch on each of the Xm and Xp edges for a bacBus interconnect, about 31 mm wide at the edge, 20.7 mm at the bottom and 3.55 mm deep, with 45° sides
 
 ## Revision History
 
