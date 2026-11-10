@@ -1,7 +1,7 @@
 # BAC-FSW-SUM-001 – EPS Build, Flash and Bring-up Guide
 
 **Document ID:** BAC-FSW-SUM-001
-**Version:** 0.3.2 (Draft)
+**Version:** 0.3.3 (Draft)
 **Date:** 2026-11-09
 **Status:** Draft – bring-up in progress on EPS Main Board v2r3.1
 **License:** CC BY-SA 4.0
@@ -202,6 +202,22 @@ Verify, then Start Programming.
 
 Fallback runners if you are not using an ST-Link: `--runner jlink`,
 `--runner openocd`, `--runner dfu-util`.
+
+**Brown-out reset level, once per board.** The STM32 ships with its brown-out
+reset off (BOR_LEV = 11 in FLASH_OPTCR). With JP803 open, the default on the
+dev kits, U802 does not hold NRST low below 2.93 V either, so set BOR level 3
+in the option bytes before the first flight-like run:
+
+```sh
+STM32_Programmer_CLI -c port=SWD -ob BOR_LEV=0
+STM32_Programmer_CLI -c port=SWD -ob displ | grep BOR_LEV
+```
+
+`BOR_LEV=0` is level 3 (reset below the 2.70 V supply range), 1 is level 2,
+2 is level 1 and 3 is off. The firmware only reads the level: the boot log
+shows `BOR level 3`, and any other level logs a warning and raises an FDIR
+warning (subsystem 0x12, code 0x0001). Flashing new firmware leaves the option
+bytes as they are.
 
 ---
 
@@ -709,6 +725,7 @@ by someone actually trying this end to end.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 0.3.3 | 2026-11-09 | Gui (community) | Section 6: set the brown-out reset to level 3 in the option bytes once per board with STM32CubeProgrammer, and the boot check that reports it. |
 | 0.3.2 | 2026-11-09 | Gui (community) | Section 7: the ADS1115 inputs of each revision (BAT_VSNS on AIN1 at ±1.024 V through 100k/5k1 on v2r4, AIN0 on v2r3.1) and the load-switch current in the debug log. |
 | 0.3.1 | 2026-11-09 | Gui (community) | Section 7: revision 2.4.0 enumerates without VBUS sensing, since PA9 is not connected on v2r4, and the boot log names the input source from VIN_STAT. |
 | 0.3.0 | 2026-11-02 | Gui (community) | Board revisions of the EPS target in section 5: 2.4.0 (v2r4, 20 mΩ INA219 shunts) is the default and 2.3.1 keeps the 2 mΩ calibration of v2r3.1. INA219 current-sense ranges in section 10: the defaults, the selectable ranges with their limits, and where the active range shows. |

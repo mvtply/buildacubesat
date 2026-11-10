@@ -17,6 +17,7 @@
 /* Watchdog header resolves to a no-op static inline when the Kconfig
  * symbol is off, so no #ifdef guard around the include or the call.
  * Same pattern for the ADS1115 sensor wrapper. */
+#include "services/roci_bor.h"
 #include "services/watchdog.h"
 #include "sensors/ads1115.h"
 
@@ -117,6 +118,8 @@ int main(void)
 		return ret;
 	}
 #endif
+
+	(void)roci_bor_check();
 
 	/* Dispatch to selected runtime mode */
 #ifdef CONFIG_BAC_TEST_T1
