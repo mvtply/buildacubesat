@@ -14,7 +14,7 @@
 Library          String
 Suite Setup      Setup
 Suite Teardown   Teardown
-Test Timeout     120 seconds
+Test Timeout     600 seconds
 
 *** Variables ***
 ${NODE_A_ELF}    ${CURDIR}/../../app/build_t4_a/zephyr/zephyr.elf

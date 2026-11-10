@@ -217,11 +217,17 @@ RCC, IWDG, RNG, EXTI, timers.
 
 | Test | Description | Timeout |
 |------|-------------|---------|
-| `t1_can_raw.robot` | Raw CAN TX/RX – 100 frames between 2 nodes | 300 s |
-| `t2_csp_ping.robot` | CSP ping – 10 request/reply exchanges | 300 s |
+| `t1_can_raw.robot` | Raw CAN TX/RX – 100 frames between 2 nodes | 120 s |
+| `t2_csp_ping.robot` | CSP ping – 10 request/reply exchanges | 120 s |
 | `t3_heartbeat.robot` | Heartbeat 2 Hz – validates 20+ exchanges | 300 s |
-| `t4_fragmented.robot` | Fragmented HK – 64-byte CSP packets over CAN | 300 s |
+| `t4_fragmented.robot` | Fragmented HK – 64-byte CSP packets over CAN | 600 s |
 | `t5_bus_error.robot` | Bus error recovery – CAN error state monitoring | 300 s |
+| `eps_dual_can_init.robot` | EPS image opens both CAN interfaces | 60 s |
+
+The timeout is the `Test Timeout` each suite sets. T4 is the slow one: the
+5 µs global quantum lets the receiving CPU drain the three-entry bxCAN FIFO
+during each nine-frame CSP/CFP response, and a shared Linux host took up to
+348 s for its five exchanges.
 
 Tests use Robot Framework and the `renode-test` runner. Each test creates two
 machines with `BacStmCan`, connects them through a CANHub, and validates UART
