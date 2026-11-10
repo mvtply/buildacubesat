@@ -25,6 +25,7 @@ callback dispatch without patching firmware binaries.
 | Document | ID | Description |
 |----------|----|-------------|
 | [PoC Test Procedure](../docs/BAC-FSW-TP-001.md) | BAC-FSW-TP-001 | Test definitions (T1–T5) that the Robot Framework tests validate |
+| [Radio Node Guide](../docs/BAC-FSW-SUM-002.md#71-lr2021-driver-smoke-test) | BAC-FSW-SUM-002 | Build/run the LR2021 driver smoke test with SPI/GPIO model, packet logs and fault checks |
 
 ## Quick Start
 

@@ -78,13 +78,36 @@ config ROCI_NODE_RADIO
 endchoice
 
 config ROCI_RADIO_SERVICE
-	bool "Radio service foundation"
+	bool "Radio service"
 	depends on GPIO
 	help
 	  Provide the radio init, send, receive and status interface. This
-	  foundation has no radio backend. An optional radio-rf-en devicetree
-	  alias identifies a GPIO input to read; an absent or unreadable input
+	  service is backend-free unless ROCI_RADIO_LORA_BACKEND is enabled.
+	  The optional zephyr,user rf-en-gpios property identifies an input;
+	  an absent or unreadable input
 	  denies TX. The service never drives the EPS-owned enable line.
+
+config ROCI_RADIO_LORA_BACKEND
+	bool "Connect radio service to the lora0 Zephyr device"
+	depends on ROCI_RADIO_SERVICE && LORA
+	help
+	  Opt-in real backend. The devicetree must supply a lora0 alias.
+	  RF_EN remains required for TX; an absent input denies permission.
+
+if ROCI_RADIO_LORA_BACKEND
+config ROCI_LORA_FREQUENCY
+	int "LoRa frequency (Hz)"
+	default 436000000
+	range 410000000 493000000
+config ROCI_LORA_SF
+	int "LoRa spreading factor"
+	default 7
+	range 7 12
+config ROCI_LORA_TX_POWER
+	int "Module-validated TX power point (dBm)"
+	default 0
+	range -9 22
+endif
 
 config BAC_NODE_ADDRESS
 	int "CSP node address"

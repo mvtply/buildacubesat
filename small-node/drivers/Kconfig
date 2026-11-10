@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+menuconfig ROCI_LR2021
+	bool "BAC LR2021 synchronous LoRa driver"
+	depends on LORA && SPI && GPIO
+	help
+	  Uses the pinned Semtech command library. Requires an explicit board
+	  configuration and TX permission callback. Async and CW are unsupported.

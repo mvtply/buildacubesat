@@ -32,6 +32,13 @@ path = [
 SPDX-FileCopyrightText = "2025–2026 nihil.space GmbH and Build a CubeSat contributors"
 SPDX-License-Identifier = "Apache-2.0"
 
+# Unmodified pinned Semtech code. Its copyright and Clear BSD notices remain.
+[[annotations]]
+path = ["third-party/semtech/lr20xx/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2022–2026 Semtech Corporation"
+SPDX-License-Identifier = "BSD-3-Clause-Clear"
+
 # Engineering documents BAC-FSW-* and BAC-SBC-* with their figures. Listed
 # after the block above, so it wins for the Markdown files in these folders.
 [[annotations]]

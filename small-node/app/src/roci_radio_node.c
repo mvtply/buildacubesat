@@ -18,7 +18,12 @@ void roci_radio_node_run(void)
 	LOG_INF("Radio node starting, CSP address %d, peer %d", CONFIG_BAC_NODE_ADDRESS,
 		CONFIG_BAC_PEER_ADDRESS);
 	(void)roci_radio_get_status(&status);
-	LOG_WRN("Radio unavailable (%d); RF_EN=%d, TX disabled", ret, status.rf_en);
+	if (ret == 0 && status.available) {
+		LOG_INF("Radio backend ready; RF_EN=%d, TX permission=%d", status.rf_en,
+			status.tx_allowed);
+	} else {
+		LOG_WRN("Radio unavailable (%d); RF_EN=%d, TX disabled", ret, status.rf_en);
+	}
 
 	/* Missing radio hardware must not take the bus services down. */
 	bac_heartbeat_tx_start();

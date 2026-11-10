@@ -1,9 +1,9 @@
 # BAC-FSW-SUM-002 – Radio Node Build and Simulation Guide
 
 **Document ID:** BAC-FSW-SUM-002
-**Version:** 0.3.0 (Draft)
-**Date:** 2026-11-03
-**Status:** Draft – software foundation; no radio backend or carrier validation
+**Version:** 0.4.1 (Draft)
+**Date:** 2026-11-09
+**Status:** Draft – optional LR2021 software backend; physical carrier/radio validation pending
 **License:** CC BY-SA 4.0
 
 ---
@@ -13,9 +13,14 @@
 
 ## 1. What This Covers
 
-The software foundation for issue #172 starts a radio-node runtime without requiring
+The default profile for issue #172 starts a radio-node runtime without requiring
 a connected radio. CSP heartbeat and the existing 64-byte housekeeping
 responder/publisher run over CAN; the radio reports **unavailable**.
+
+An opt-in LR2021 backend connects `roci_radio` to the Zephyr 3.7.1 LoRa API,
+using the pinned Semtech command library and Zephyr SPI/GPIO. Sections 3.2 and
+5.1 describe its configuration and supported operations. Physical Ebyte/carrier
+bring-up remains pending; the default radio profile stays backend-free.
 
 ## 2. Prerequisites
 
@@ -30,6 +35,8 @@ kernel module, `can-utils`, and a native F Prime build with
 and [E2E prerequisites](../../tests/e2e/README.md#prerequisites).
 
 ## 3. Build the Firmware
+
+### 3.1 Default Backend-Free Profile
 
 From the repository root, in the initialized Zephyr/west environment:
 
@@ -48,9 +55,36 @@ sets the address allocated to that slot in `shared/include/bac/node_ids.h`,
 address or peer for an isolated bench if needed. The CI build matrix builds
 the radio in the MCU1 slot.
 
+### 3.2 Optional LR2021 Backend
+
+Layer `radio_lr2021.conf` on `radio_node.conf` and the selected slot overlay.
+Provide a `lora0` alias to a `bac,lr2021` SPI child in a verified board overlay.
+The binding requires reset/BUSY/IRQ pins, radio IRQ DIO, TCXO parameters,
+frequency limits, PA fields, power/ramp and RF-switch DIO/state pairs. It does
+not invent an Ebyte RF-switch mapping. TCXO 3.0 V is enumeration 6 and the
+reported 5 ms startup is 5000 microseconds; the HAL converts to 32 MHz ticks.
+The current air-interface defaults are placeholders; the shared firmware and
+ground-modem profile is tracked in #207.
+
+The [compile fixture](../tests/lr2021_compile/board.overlay) uses arbitrary
+GPIO/PA values **only for compilation and synthetic model validation**. It is
+not a carrier overlay and must not be flashed. There is no validated Ebyte
+hardware configuration yet. The normal radio profile stays backend-free.
+
+```sh
+west build -b micromod_stm32f405 small-node/app -d build/radio-lr2021 -- \
+  -DEXTRA_ZEPHYR_MODULES="$PWD/small-node" \
+  -DEXTRA_CONF_FILE="radio_node.conf;slot_mcu1.conf;radio_lr2021.conf" \
+  -DDTC_OVERLAY_FILE="$PWD/small-node/tests/lr2021_compile/board.overlay"
+```
+
+CI compiles this fixture separately from the normal radio image. U5 driver
+build/board validation remains a follow-up; no MCU-specific registers are used
+in the new driver. Carrier expander/RTC/FRAM support follows #193.
+
 ## 4. Startup and Operating Limits
 
-Expected console output includes:
+Expected console output for the default backend-free profile includes:
 
 ```text
 Radio node starting, CSP address 8, peer 24
@@ -65,6 +99,8 @@ Thread startup messages may appear in a different order, and the address
 reads 9 in the MCU2 slot. `-19` is `-ENODEV`:
 the default configuration has neither a radio backend nor RF_EN input wiring.
 CSP initialization failures remain fatal; an unavailable radio is non-fatal.
+With the optional backend enabled and successfully initialized, startup instead
+reports the backend ready. Readiness does not itself grant TX permission.
 
 Heartbeat/HK describe bus-node liveness, not radio readiness. The existing HK
 sensor fields retain their documented synthetic placeholders; no radio status
@@ -75,14 +111,15 @@ forwarding or CCSDS/GDS radio transport yet.
 ## 5. Radio Interface and Inhibit
 
 `app/src/services/roci_radio.h` defines initialization, send, receive and status.
-Until a backend is added, valid receives return `-ENODEV` without touching the
-buffer; sends never succeed, even if RF_EN is high.
+In the default backend-free profile, valid receives return `-ENODEV` without
+touching the buffer; sends never succeed, even if RF_EN is high. The optional
+backend implements synchronous TX/RX through the Zephyr LoRa API.
 
 The optional `rf-en-gpios` property under `zephyr,user` names the RF_EN input.
 The service configures it **as an input only**, reads the logical level on
-every permission/status check and never drives the line. No physical expander
-pin assignment is included in this patch. It must not be declared as a
-`gpio-leds` consumer, which could drive it if the LED driver were enabled.
+every permission/status check and never drives the line. No verified physical
+expander pin assignment is included in the driver configuration. It must not be
+declared as a `gpio-leds` consumer, which could drive it if the LED driver were enabled.
 
 | RF_EN input | Permission check | Send result with no backend |
 |---|---|---|
@@ -91,16 +128,59 @@ pin assignment is included in this patch. It must not be declared as a
 | Low | `-EACCES` | `-EACCES` |
 | High | 0 | `-ENODEV` |
 
-Status always has `available=false` and `tx_allowed=false` in this foundation.
+Status has `available=false` and `tx_allowed=false` in the backend-free profile.
 The permission check is a precondition, not proof that transmission is possible.
 GPIO reads may use I2C, so call these APIs from thread context after init.
 On a real board the input must have a defined physical bias. Standalone bench
 output control is deferred to the carrier integration; flight RF_EN belongs
 to the EPS. [Issue #192](https://codeberg.org/buildacubesat-project/bac-software/issues/192)
 tracks EPS output control and the 45-minute inhibit counted from deployment-switch
-release, not boot time. This foundation does not implement that timer.
+release, not boot time. The radio service does not implement that timer.
+
+### 5.1 LR2021 Operations and TX Guard
+
+- Synchronous configuration, TX and RX; SF7–12, 125/250/500 kHz, CR4/5–4/8,
+  explicit header, CRC, public/private syncword and normal/inverted IQ.
+- Reset, mandatory LR2021 PRAM upload, TCXO setup, calibration, explicit PA and
+  RF-switch setup. No sleep operation, so no unpatched wake path is exposed.
+- Per-device state, non-reentrant operation gate, bounded BUSY polling and
+  software TX/RX deadlines. GPIO IRQ only wakes the waiting thread; SPI and
+  expander accesses never run in interrupt context.
+- FIFO transfer, packet length, CRC/header failure, RSSI/SNR and standby recovery.
+  If the standby command fails, reset is asserted and the backend becomes
+  unavailable until reboot. No successful TX/RX is fabricated.
+- Async TX/RX and continuous-wave TX explicitly return `-ENOTSUP`. SF6 is not
+  implemented. One explicit module-validated PA/power point is supported; a
+  different requested TX power returns `-ENOTSUP`, pending the Ebyte PA table.
+
+The `roci_radio` service configures `zephyr,user` / `rf-en-gpios` as an input.
+Low, missing, unreadable or unready input never permits TX. It attaches its
+permission callback to the LR2021 driver; without an attached callback all TX
+is denied. Direct `lora_send()` therefore uses the same guard as service calls.
+Alternative API TX entry points are explicitly unsupported.
+
+These live checks are an interim implementation, not the final RF_EN policy.
+The agreed direction in #192/#197 is for the radio node to latch its own enable
+once it observes RF_EN released, so a later EPS reset cannot silence the radio
+for another 45 minutes. The latch belongs in the TX guard callback; its mechanism
+and implementation remain follow-up work in #208.
+
+The driver rechecks permission immediately before TX and at most every 10 ms
+between blocking I/O operations while waiting. Losing permission requests
+standby and returns `-ECANCELED`; failure to stop by command asserts reset.
+This is a polling interval, **not a measured hardware abort-time guarantee**:
+GPIO expander latency, SPI and scheduling add to it. BUSY waits are capped at
+100 ms. Flight hardware inhibition and its timing still require bench validation.
+
+The service preserves CAN heartbeat/HK when initialization fails. Local status
+includes availability, live RF permission, successful TX/RX counts, backend
+errors and last RX RSSI/SNR. It returns `-EBUSY` on overlapping operations/status
+reads and uses an RX staging buffer, preserving the caller's data on failure.
+These fields do not change the on-wire HK structure or F Prime dictionary.
 
 ## 6. Native Verification
+
+### 6.1 Backend-Free Service and Runtime
 
 The small-node coverage script discovers `tests/radio` automatically. Its
 default overlay uses an emulated RF_EN input. A second test configuration
@@ -137,7 +217,84 @@ This uses the native simulated CAN controller and verifies startup, not
 delivery to a separate SBC. These commands are verification procedures;
 run-specific results and logs belong in the PR review record.
 
-## 7. Renode to Native F Prime over CAN
+### 6.2 Optional LoRa Backend Service
+
+The `radio_backend` native suite uses a fake standard LoRa device to verify
+service wiring, denied
+TX, successful TX/RX, counters, configuration/timeout errors, large caller RX
+buffers and overlapping calls. It does not emulate RF or Semtech commands.
+
+Run it from the initialized west workspace:
+
+```sh
+west build -b native_sim/native/64 small-node/tests/radio_backend \
+  -d build/radio-backend -- -DEXTRA_ZEPHYR_MODULES="$PWD/small-node"
+build/radio-backend/zephyr/zephyr.exe
+```
+
+CI separately compiles the ARM LR2021 fixture from section 3.2; that provides
+compile coverage, not LR2021 command execution coverage.
+
+## 7. Renode Verification
+
+### 7.1 LR2021 Driver Smoke Test
+
+Renode 1.16.1 and the Zephyr workspace are required. From the repository root,
+build the two **simulation-only** test images; never flash them on hardware:
+
+```sh
+for endpoint in 1 2; do
+  west build -b micromod_stm32f405 small-node/tests/lr2021_smoke \
+    -d "build/radio-lr2021-smoke/$endpoint" -o=-j2 -- \
+    -DEXTRA_ZEPHYR_MODULES="$PWD/small-node" \
+    -DBOARD_ROOT="$PWD/small-node" \
+    -DDTC_OVERLAY_FILE="$PWD/small-node/tests/lr2021_compile/board.overlay" \
+    -DENDPOINT="$endpoint"
+done
+python3 small-node/renode/tools/run-lr2021-smoke.py
+```
+
+The runner uses `renode` on `PATH`; `--renode /path/to/renode` overrides it.
+The standard MicroMod platform uses Renode's STM32F4 description and may download
+its SVD on first use. `--platform /path/to/platform.repl` allows an offline
+platform override. `--build-root` selects another directory containing `1/` and
+`2/` build trees, and `--timeout` adjusts the 120-second wall-clock limit.
+
+The [scenario](../renode/scripts/lr2021-smoke.resc) loads the
+[node 1](../renode/platforms/lr2021-smoke-1.repl) and
+[node 2](../renode/platforms/lr2021-smoke-2.repl) wiring descriptions and the
+[LR2021 command-subset model](../renode/peripherals/Lr2021Subset.cs).
+Test firmware calls the actual `roci_radio` service, Zephyr LoRa API, BAC driver,
+pinned Semtech library and Zephyr SPI/GPIO. It does not replace the LoRa API
+with a fake device as the native service tests do.
+
+The runner requires all 38 guest checks to pass, including two-way byte-exact
+packet exchange, denied TX without a guard/with RF_EN low, unsupported API/power
+rejection, RX timeout/buffer preservation, mid-TX RF_EN abort, stuck BUSY and
+unavailable-backend handling after failed recovery. Unexpected SPI commands
+also fail the guest checks. Missing checks, guest failures or simulator errors
+produce a nonzero exit. As a negative control, this command **must fail** its
+payload assertions:
+
+```sh
+python3 small-node/renode/tools/run-lr2021-smoke.py --corrupt
+```
+
+Each run retains `node1.log`, `node2.log`, `renode.log`, `packets.log` and the
+generated entry script under `build/radio-lr2021-smoke/run-*/`. Packet traces
+show payload hex and synthetic TX/RX/abort events. The test-only MMIO control
+peripheral exposes diagnostics and fault injection; packets travel through SPI.
+There is no interactive UART shell in this test firmware.
+
+This is a limited driver smoke test, not a complete LR2021 emulator or RF
+simulation. PRAM/calibration/PA/TCXO/RF-switch setup commands receive synthetic
+acknowledgements; those operations are not physically simulated or validated.
+RSSI/SNR are synthetic. TX uses a fixed 100 ms delay, and continuous RX gets a
+synthetic 60-second ceiling. There is no LoRa airtime, interference, collision,
+range or propagation model, and the two guests exchange packets directly.
+No CAN, SBC, ground modem or GDS participates in this test.
+
+### 7.2 Native F Prime over CAN
 
 `renode/scripts/radio-socketcan.resc` boots the ARM firmware on the existing
 MicroMod model and bridges CAN to Linux SocketCAN. After building `build-radio`
@@ -190,16 +347,29 @@ liveness deadlines.
 
 ## 8. Hardware Limitations and Follow-Up
 
-There is no LoRa driver, carrier SPI/GPIO overlay, RF data path or active
-transmission to abort in this foundation. Driver and inhibit behavior for a
-real transmitter remain follow-up work tracked in issue #172, not validated
-capabilities of this guide.
+The optional driver is a software implementation, not a hardware-validated
+Ebyte board support package. There is no verified carrier SPI/GPIO overlay or
+integrated CAN/CSP-to-LoRa data path yet. Remaining hardware work includes
+final BUSY/reset/IRQ routing, RF-switch/DIO and PA settings, Ebyte SDK/licensing
+clarification, TX/RX against actual radios, timeout recovery, RF_EN read failures
+and measured inhibit/abort behaviour. STM32U5 build/board coverage remains a
+follow-up. This work does not close issue #172.
+
+The pinned Semtech dependency and its original Clear BSD licence are documented
+in [third-party/semtech](../../third-party/semtech/README.md). New BAC driver/HAL
+code is Apache-2.0. This is not an upstream Zephyr driver submission.
+
+The minimal Renode smoke test in section 7.1 derives from the #173 experiment;
+run-specific results belong in the PR review record. Its synthetic command
+acceptance and packet exchange cannot establish physical module compatibility.
+Broader simulated-link/ground-modem/E2E integration remains separate work.
+The CAN-only entry point in section 7.2 is independent of the driver smoke test.
 
 The MicroMod STM32F405 HSE is confirmed at **12 MHz** and the processor board
 target was corrected in [PR #191](https://codeberg.org/buildacubesat-project/bac-software/pulls/191).
 It uses PLL M=6, N=168, P=2 and Q=7 for 168 MHz SYSCLK and 48 MHz USB.
 Real carrier bring-up still needs CAN mux/transceiver control and the
-function-board reset/BUSY/IRQ routing. This patch does not claim new-carrier
+function-board reset/BUSY/IRQ routing. This guide does not claim new-carrier
 bench validation. Renode radio modeling is discussed separately in issue #173.
 
 ## 9. Related Documents
@@ -211,6 +381,7 @@ bench validation. Renode radio modeling is discussed separately in issue #173.
 | [BAC-FSW-QA-001](BAC-FSW-QA-001.md) | Code quality and static analysis |
 | [Renode MCU Simulation](../renode/README.md) | Processor models, CAN model and simulation tools |
 | [EPS E2E validation](../../tests/e2e/README.md) | Existing EPS-specific automated protocol checks |
+| [Semtech dependency](../../third-party/semtech/README.md) | Pinned revision, original licence, checksums and update procedure |
 
 ## Appendix A – Revision History
 
@@ -219,3 +390,5 @@ bench validation. Renode radio modeling is discussed separately in issue #173.
 | 0.1.0 | 2026-10-28 | Initial draft: radio-node foundation build, inhibit behavior, native verification and manual Renode/F Prime CAN integration (#172). |
 | 0.2.0 | 2026-11-03 | Confirmed document ID; MCU1-slot framing; safe RF_EN input property; large RX buffers and LED-driver regression; confirmed 12 MHz HSE (#191); EPS inhibit ownership (#192). |
 | 0.3.0 | 2026-11-03 | Address from the slot overlay, `slot_mcu1.conf` (8) or `slot_mcu2.conf` (9), after the MCU band move (#160): build commands, console line, channels and `aliveNodes` bits. |
+| 0.4.0 | 2026-11-06 | Integrated optional LR2021 backend configuration, supported operations, live TX guard, native backend tests, a reproducible Renode driver smoke test and hardware/model limitations into this guide. |
+| 0.4.1 | 2026-11-09 | Clarified interim live RF_EN checks, the enable-latch follow-up (#208) and placeholder air-interface defaults (#207). |

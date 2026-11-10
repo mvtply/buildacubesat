@@ -22,7 +22,7 @@ CSP-over-UART). Bench validation on the powered board is in progress (issue #96)
 | [Code Quality Guide](docs/BAC-FSW-QA-001.md) | BAC-FSW-QA-001 | Coding standards (MISRA-C, CERT-C, JPL), static analysis, hooks |
 | [EPS Build and Bring-up Guide](docs/BAC-FSW-SUM-001.md) | BAC-FSW-SUM-001 | Clean checkout to firmware running on the EPS Main Board v2r3.1 |
 | [Renode MCU Simulation](renode/README.md) | – | Platform, scripts, and Robot Framework tests for hardware-free simulation |
-| [Radio Node Build and Simulation Guide](docs/BAC-FSW-SUM-002.md) | BAC-FSW-SUM-002 | Radio foundation build, inhibit behavior and native/Renode verification (#172) |
+| [Radio Node Build and Simulation Guide](docs/BAC-FSW-SUM-002.md) | BAC-FSW-SUM-002 | Radio builds, optional LR2021 backend, inhibit behavior and native/Renode verification (#172) |
 
 ## Development Sequence
 

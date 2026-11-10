@@ -100,6 +100,9 @@ jobs:
           - board: micromod_stm32f405
             overlay: "radio_node.conf;slot_mcu1.conf"
           - board: micromod_stm32f405
+            overlay: "radio_node.conf;slot_mcu1.conf;radio_lr2021.conf"
+            dtc_overlay: small-node/tests/lr2021_compile/board.overlay
+          - board: micromod_stm32f405
             overlay: weact_t2_server.conf
           - board: micromod_stm32f405
             overlay: weact_t2_client.conf
@@ -166,11 +169,17 @@ jobs:
           MANIFEST_HASH=$(sha256sum small-node/west.yml | cut -d' ' -f1)
           WEST_CACHE="${WEST_CACHE_BASE}/${MANIFEST_HASH}"
 
+          EXTRA_ARGS=()
+          if [ -n "${{ matrix.dtc_overlay }}" ]; then
+            EXTRA_ARGS+=("-DDTC_OVERLAY_FILE=${PWD}/${{ matrix.dtc_overlay }}")
+          fi
+
           ZEPHYR_BASE="${WEST_CACHE}/zephyr" \
           uv run west -z "${WEST_CACHE}/zephyr" build -b ${{ matrix.board }} \
             small-node/app --pristine \
             -- -DOVERLAY_CONFIG="${{ matrix.overlay }}" \
             -DEXTRA_ZEPHYR_MODULES="${PWD}/small-node" \
+            "${EXTRA_ARGS[@]}" \
             -DEXTRA_CFLAGS="-Wno-conversion -Wno-sign-conversion" 2>&1 | tee build.log
 
       # kconfig.py prints a symbol it could not set as "warning: ..." and exits 0.

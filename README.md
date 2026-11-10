@@ -217,11 +217,13 @@ Stable releases will be tagged once a validated flight baseline exists.
 
 ## License
 
-Source code, build files and configuration in this repository are licensed under the [Apache License 2.0](LICENSE). Every source file carries an `SPDX-License-Identifier` line; the repository follows the [REUSE](https://reuse.software) specification, with the remaining files and the copyright statement in `REUSE.toml`. The engineering documents – the BAC-FSW-\* documents in `small-node/docs/` and the BAC-SBC-\* documents in `large-node/docs/` – are licensed under [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0). READMEs that describe the code follow the code.
+BAC source code, build files and configuration are licensed under the [Apache License 2.0](LICENSE), except for the third-party code noted below. The repository follows the [REUSE](https://reuse.software) specification: licence and copyright information is recorded in file headers and `REUSE.toml`. The engineering documents – the BAC-FSW-\* documents in `small-node/docs/` and the BAC-SBC-\* documents in `large-node/docs/` – are licensed under [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0). READMEs that describe the code follow the code.
 
 Copyright (c) 2025–2026 nihil.space GmbH and Build a CubeSat contributors.
 
 The modules fetched into the workspace (Zephyr, the HALs, libcsp, F Prime) keep their own licenses. Hardware, CAD and project documentation live in their own repositories and are licensed there.
+
+The vendored Semtech LR20xx driver in `third-party/semtech/lr20xx` keeps its original [Clear BSD License](third-party/semtech/lr20xx/LICENSE.txt) (`BSD-3-Clause-Clear`). Firmware binaries containing this driver must ship with the Semtech copyright notice, licence conditions and disclaimer in their accompanying documentation or other distribution materials. See [the dependency notes](third-party/semtech/README.md) for the pinned revision and provenance.
 
 The Build a CubeSat and Rocinante names and logos are not covered by these licenses; see the [BAC Trademark Policy](https://github.com/buildacubesat/bac-design/blob/main/guides/bac-trademark-policy.md).
 

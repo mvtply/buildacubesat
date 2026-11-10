@@ -1,0 +1,6 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/ {
+	aliases { lora0 = &test_lora; };
+	test_lora: test-lora { compatible = "bac,test-lora"; };
+	zephyr,user { rf-en-gpios = <&gpio0 1 GPIO_ACTIVE_HIGH>; };
+};
