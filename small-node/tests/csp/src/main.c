@@ -103,3 +103,13 @@ ZTEST(roci_csp, test_broadcast_send_is_refused)
 	zassert_equal(can_tx(), before, "a broadcast must not reach the bus");
 	zassert_equal(csp_buffer_remaining(), free_before, "the refused packet must be freed");
 }
+
+ZTEST(roci_csp, test_a_node_without_a_redundant_bus_keeps_its_route)
+{
+	const uint32_t before = can_tx();
+
+	zassert_false(bac_csp_redundant_ready());
+	bac_csp_failover();
+	send_one(UNICAST_DST);
+	zassert_equal(can_tx(), before + 1U, "the primary bus still carries the traffic");
+}

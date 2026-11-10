@@ -37,11 +37,11 @@
 #ifdef CONFIG_BAC_TEST_T5
 #include "test_t5_bus_error.h"
 #endif
-#ifdef CONFIG_BAC_TEST_T6
-#include "test_t6_failover.h"
-#endif
 #ifdef CONFIG_BAC_NODE_EPS
 #include "eps_node.h"
+#endif
+#ifdef CONFIG_ROCI_TEST_T6
+#include "roci_t6.h"
 #endif
 #ifdef CONFIG_ROCI_NODE_RADIO
 #include "roci_radio_node.h"
@@ -132,10 +132,13 @@ int main(void)
 	test_t4_run();
 #elif defined(CONFIG_BAC_TEST_T5)
 	test_t5_run();
-#elif defined(CONFIG_BAC_TEST_T6)
-	test_t6_run();
 #elif defined(CONFIG_BAC_NODE_EPS)
 	bac_eps_node_run();
+#ifdef CONFIG_ROCI_TEST_T6
+	struct roci_t6_timeline t6;
+
+	(void)roci_t6_run(&t6);
+#endif
 #elif defined(CONFIG_ROCI_NODE_RADIO)
 	roci_radio_node_run();
 #else

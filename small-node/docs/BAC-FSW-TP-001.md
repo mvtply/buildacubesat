@@ -1,8 +1,8 @@
 # CSP over CAN Proof-of-Concept Test Procedure
 
 **Document ID:** BAC-FSW-TP-001
-**Version:** 0.1.0 (Draft)
-**Date:** 2026-02-28
+**Version:** 0.1.1 (Draft)
+**Date:** 2026-11-09
 **Status:** Draft
 **License:** CC BY-SA 4.0
 
@@ -40,7 +40,7 @@ The PoC covers six tests of increasing complexity:
 | T3 | Heartbeat 2 Hz / 10 min | Application service (CSP port 8) |
 | T4 | Fragmented HK (64-byte) | CSP fragmentation (CFP) |
 | T5 | Bus Error Recovery | CAN error management |
-| T6 | CAN Pair Failover | Deferred – procedure not yet written; the dual-CAN hardware now exists |
+| T6 | CAN Pair Failover | CAN error management and CSP routing, on the EPS node |
 
 ### 1.3 Reference Documents
 
@@ -309,11 +309,43 @@ The PoC application (`app/`) uses a Kconfig choice to select exactly one test mo
 
 **Success criteria:** Communication resumes within heartbeat timeout (1.5 s) after reconnect.
 
-### 6.6 T6 – CAN Pair Failover (Deferred)
+### 6.6 T6 – CAN Pair Failover
 
-**Status:** Deferred – the procedure is not written yet. The hardware dependency is met: the EPS Main Board v2r3 carries two TCAN334G transceivers on CAN1 (PB8/PB9) and CAN2 (PB12/PB13) of the STM32F405, and the firmware opens both CSP interfaces.
+**Objective:** Measure the failover of the EPS node from CAN1 to CAN2 on a primary-bus fault, from the fault to the first packet acknowledged on CAN2, and check that the route stays on CAN2 afterwards.
 
-The test stub logs a warning and exits. Implementation will follow when the procedure is written; the EPS Main Board v2r3 already provides the two transceivers it needs.
+**Fault covered:** T6 drives STB of the CAN1 TCAN334G (PB4) high. In standby the transceiver no longer drives the bus and RXD stays recessive, so the controller reads back recessive bits where it sent dominant ones: every transmit attempt ends in a bit error, the transmit error counter rises by 8 each time and CAN1 reaches BUS_OFF within a few frames. That is the fault `bac_csp_failover()` triggers on. An open or cut CAN1 pair gives ACK errors instead, and the CAN rules hold a lone transmitter at ERROR_PASSIVE without reaching BUS_OFF, so a severed CAN1 does not trigger the failover and T6 does not cover it.
+
+**Equipment:**
+
+| Item | Notes |
+|------|-------|
+| EPS Main Board v2r3 or later | Two TCAN334G: CAN1 on PB8/PB9 with STB on PB4, CAN2 on PB12/PB13 |
+| bacBus v4r2, or two terminated pairs | CAN1 and CAN2 at 500 kbit/s |
+| A node on CAN1 that acknowledges frames | The SBC, or a CAN adapter in normal (not listen-only) mode |
+| A node on CAN2 that acknowledges frames | A CAN adapter in normal mode; the SBC opens one CAN interface only |
+| USB console of the EPS | 115200 baud |
+
+A blocking CAN send in Zephyr waits for the frame to complete without a time limit. Without a node acknowledging on CAN2, no frame there completes, every CSP sender of the EPS, the FDIR alerts of the health monitor among them, waits on CAN2 from the switch on, and T6 reports that no packet was acknowledged on CAN2. Without a node on CAN1, T6 stops before the fault and reports that no packet was acknowledged on CAN1.
+
+**Procedure:**
+
+1. Build and flash the EPS node with T6 on top of it (`eps_stm32f405@2.3.1` for a v2r3.1 board):
+   ```bash
+   west build -b eps_stm32f405 small-node/app -- -DOVERLAY_CONFIG="eps_node.conf;eps_t6.conf"
+   west flash
+   ```
+2. Connect the two acknowledging nodes, reset the EPS and open its console.
+3. After `CONFIG_ROCI_TEST_T6_SETTLE_S` (10 s), T6 sends a CSP ping to the peer address every 10 ms through the default route, and checks for 100 ms that CAN1 acknowledges them. The SBC logs these pings as packets on an unhandled port.
+4. T6 drives STB of CAN1 high, logs the uptime, and from that moment records the first BUS_OFF of CAN1 from the CAN state change callback, the route switch to CAN2 and the first packet acknowledged on CAN2, sampling the route and the CAN2 transmit counter every 1 ms.
+5. STB stays high for `CONFIG_ROCI_TEST_T6_WINDOW_MS` (2 s). With automatic bus-off recovery CAN1 leaves BUS_OFF after 128 occurrences of 11 recessive bits, a few milliseconds with the transceiver in standby, and falls back into BUS_OFF on its next attempt. T6 then releases STB for another window, so CAN1 can return to ERROR_ACTIVE. The route has to stay on CAN2 through both windows.
+6. T6 logs each time, how many times CAN1 entered BUS_OFF, and `T6 PASS`, or `T6 FAIL:` with the first check that failed.
+7. The EPS stays on CAN2 until reset, since failover is one-way (BAC-FSW-SDD-001 R11).
+
+While STB is high the EPS node logs the CAN1 state it reads on each poll and raises the matching FDIR events; these are expected.
+
+**Success criteria:** the first packet acknowledged on CAN2 within `CONFIG_ROCI_TEST_T6_TARGET_MS` (100 ms) of STB high, and the route on CAN2 from the switch to the end of both windows.
+
+**Reading the times:** the EPS node reads the CAN1 state every `CONFIG_BAC_RAIL_MONITOR_INTERVAL_MS` (200 ms) and switches the route on a read that returns BUS_OFF, so the switch comes up to one poll after the BUS_OFF, and later when a read falls in a moment where CAN1 has recovered from it. The gap from the BUS_OFF to the switch is that detection latency. The gap from the switch to the first packet on CAN2 is bounded by the 10 ms ping period.
 
 ---
 
@@ -340,7 +372,7 @@ All tests produce structured log output with PASS/FAIL results.
 | T3 | 10 min, 0 sequence gaps | Gap counter in UART log |
 | T4 | 5/5 requests, byte-level match | Byte comparison in UART log |
 | T5 | Resume within 1.5 s | CAN state transitions in UART log |
-| T6 | Deferred | – |
+| T6 | First packet on CAN2 within 100 ms of STB high, route stays on CAN2 | Timeline in UART log |
 
 ### 7.3 Build Verification
 
@@ -353,9 +385,9 @@ All test configurations have been verified to compile successfully:
 | T3 | 55.8 KB (5.3%) | 23.5 KB (17.9%) |
 | T4 | 53.8 KB (5.1%) | 22.8 KB (17.4%) |
 | T5 | 57.0 KB (5.4%) | 25.2 KB (19.2%) |
-| T6 | 52.5 KB (5.0%) | 21.1 KB (16.1%) |
+| T6 | 103.1 KB (9.8%) | 50.3 KB (38.4%) |
 
-Target: STM32F405RGT6 – 1 MB Flash, 128 KB SRAM, 64 KB CCM.
+Target: STM32F405RGT6 – 1 MB Flash, 128 KB SRAM, 64 KB CCM. The T6 row is the EPS node image with T6 on top (`eps_stm32f405`, `eps_node.conf;eps_t6.conf`); the other rows are the PoC images.
 
 ---
 
@@ -390,7 +422,7 @@ small-node/
 │       ├── test_t3_heartbeat.c/.h
 │       ├── test_t4_fragmented.c/.h
 │       ├── test_t5_bus_error.c/.h
-│       ├── test_t6_failover.c/.h
+│       ├── roci_t6.c/.h
 │       └── services/
 │           ├── heartbeat.c/.h
 │           └── hk.c/.h
@@ -414,7 +446,17 @@ small-node/
 | `BAC_TEST_T3` | T3: Heartbeat (requires LIBCSP) |
 | `BAC_TEST_T4` | T4: Fragmented HK (requires LIBCSP) |
 | `BAC_TEST_T5` | T5: Bus Error Recovery (requires LIBCSP, selects CAN_MANUAL_RECOVERY_MODE) |
-| `BAC_TEST_T6` | T6: CAN Failover (deferred stub) |
+
+### T6
+
+T6 is an option on top of the EPS node app (`BAC_NODE_EPS`), not a runtime mode.
+
+| Symbol | Type | Default | Range | Description |
+|--------|------|---------|-------|-------------|
+| `ROCI_TEST_T6` | bool | n | – | Run T6 after the EPS node starts |
+| `ROCI_TEST_T6_SETTLE_S` | int | 10 | 0-300 | Seconds after boot before T6 starts |
+| `ROCI_TEST_T6_WINDOW_MS` | int | 2000 | 100-60000 | Time STB stays high, and the time after its release (ms) |
+| `ROCI_TEST_T6_TARGET_MS` | int | 100 | 1-10000 | Failover time limit (ms) |
 
 ### Node Configuration
 
@@ -432,4 +474,5 @@ small-node/
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 0.1.1 | 2026-11-09 | Gui (community) | T6 procedure in section 6.6: the fault it covers, the nodes each bus needs, the timeline the EPS node logs and how to read it. T6 options in Appendix B. |
 | 0.1.0 | 2026-02-28 | BAC Contributors | Initial draft – PoC test procedures, hardware setup, build instructions |

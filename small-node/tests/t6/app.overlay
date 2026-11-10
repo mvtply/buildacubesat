@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: Apache-2.0
+//
+// The redundant bus and the CAN1 transceiver of eps_stm32f405.dts, on native_sim.
+
+/ {
+	aliases {
+		can-redundant = &can_loopback1;
+	};
+
+	can_loopback1: can_loopback1 {
+		compatible = "zephyr,can-loopback";
+		status = "okay";
+	};
+
+	can1_phy: can-phy1 {
+		compatible = "can-transceiver-gpio";
+		max-bitrate = <5000000>;
+		standby-gpios = <&gpio0 0 GPIO_ACTIVE_HIGH>;
+		enable-gpios = <&gpio0 1 GPIO_ACTIVE_LOW>;
+		#phy-cells = <0>;
+	};
+};

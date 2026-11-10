@@ -41,12 +41,6 @@ config BAC_TEST_T5
 	  Validate CAN bus error recovery. Runs heartbeat + HK exchange
 	  while bus is physically disconnected and reconnected.
 
-config BAC_TEST_T6
-	bool "T6: CAN Pair Failover (deferred)"
-	help
-	  Placeholder for dual-CAN failover test.
-	  Requires bacBus v4r1 + dual ATA6571 hardware.
-
 config BAC_NODE_EPS
 	bool "EPS node application"
 	depends on LIBCSP
@@ -76,6 +70,42 @@ config ROCI_NODE_RADIO
 	  cannot transmit. No radio hardware is required to run this mode.
 
 endchoice
+
+config ROCI_TEST_T6
+	bool "T6: CAN pair failover, on top of the EPS node app"
+	depends on BAC_NODE_EPS && GPIO
+	help
+	  Bench test for the failover from CAN1 to CAN2 (BAC-FSW-TP-001,
+	  section 6.6), layered on the EPS node with eps_t6.conf. After
+	  ROCI_TEST_T6_SETTLE_S it pings the peer every 10 ms through the
+	  default route, drives STB of the CAN1 TCAN334G (PB4) high so the
+	  controller reaches BUS_OFF on bit errors, and logs the BUS_OFF, the
+	  route switch and the first packet acknowledged on CAN2 from that
+	  moment. The route has to stay on CAN2 while CAN1 recovers from
+	  BUS_OFF on its own and after STB is released. Needs the EPS Main
+	  Board v2r3 or later with both TCAN334G on bacBus v4r2, and a node
+	  acknowledging frames on each bus. The EPS stays on CAN2 until reset.
+
+if ROCI_TEST_T6
+
+config ROCI_TEST_T6_SETTLE_S
+	int "Seconds after boot before T6 starts"
+	default 10
+	range 0 300
+
+config ROCI_TEST_T6_WINDOW_MS
+	int "Time STB stays high, and the time after its release, in ms"
+	default 2000
+	range 100 60000
+
+config ROCI_TEST_T6_TARGET_MS
+	int "Failover time limit in ms"
+	default 100
+	range 1 10000
+	help
+	  From STB high on CAN1 to the first packet acknowledged on CAN2.
+
+endif # ROCI_TEST_T6
 
 config ROCI_RADIO_SERVICE
 	bool "Radio service"

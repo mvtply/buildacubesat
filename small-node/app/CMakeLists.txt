@@ -65,7 +65,7 @@ target_sources_ifdef(CONFIG_BAC_TEST_T5 app PRIVATE
     src/services/heartbeat.c
     src/services/hk.c
 )
-target_sources_ifdef(CONFIG_BAC_TEST_T6 app PRIVATE src/test_t6_failover.c)
+target_sources_ifdef(CONFIG_ROCI_TEST_T6 app PRIVATE src/roci_t6.c)
 
 # ── EPS node application (issue #55) ──────────────────────────────
 target_sources_ifdef(CONFIG_BAC_NODE_EPS app PRIVATE
