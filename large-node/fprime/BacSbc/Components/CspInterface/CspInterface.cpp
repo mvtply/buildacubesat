@@ -49,7 +49,8 @@ CspInterface ::CspInterface(const char* const compName)
       m_rxTask(),
       m_routerTask(),
       m_running(false),
-      m_cspInitialized(false) {}
+      m_cspInitialized(false),
+      m_canIface(nullptr) {}
 
 CspInterface ::~CspInterface() {
     m_running = false;
@@ -78,6 +79,7 @@ void CspInterface ::configure(const char* canInterface) {
     // Adding an interface does not add a route. Mark this single flight CAN
     // interface as the default so locally generated traffic reaches the MCUs.
     canIface->is_default = 1;
+    m_canIface = canIface;
 
     m_cspInitialized = true;
     m_running = true;
@@ -177,6 +179,23 @@ static uint32_t cspTxTotal() {
     return total;
 }
 #endif
+
+void CspInterface ::schedIn_handler(FwIndexType portNum, U32 context) {
+    (void)portNum;
+    (void)context;
+#ifdef BAC_HAS_LIBCSP
+    const csp_iface_t* iface = m_canIface;
+    if (iface == nullptr) {
+        return;
+    }
+    this->tlmWrite_canTx(iface->tx);
+    this->tlmWrite_canTxError(iface->tx_error);
+    this->tlmWrite_canDrop(iface->drop);
+    this->tlmWrite_canRx(iface->rx);
+    this->tlmWrite_canRxError(iface->rx_error);
+    this->tlmWrite_canFrame(iface->frame);
+#endif
+}
 
 Roci::CspStatus CspInterface ::cspSend_handler(FwIndexType portNum, U8 node, U8 cspPort, Fw::Buffer& payload) {
 #ifdef BAC_HAS_LIBCSP

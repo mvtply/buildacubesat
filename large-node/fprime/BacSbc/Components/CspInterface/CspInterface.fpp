@@ -49,6 +49,31 @@ module Roci {
         @ Received packets delivered to the client.
         output port cspRecv: Roci.CspRecv
 
+        @ Rate group tick: writes the counters of the CAN interface.
+        sync input port schedIn: Svc.Sched
+
+        # ------------------------------------------------------------------
+        # Telemetry: the libcsp counters of the CAN interface (csp_iface_t)
+        # ------------------------------------------------------------------
+
+        @ Packets the CAN interface took for transmission
+        telemetry canTx: U32
+
+        @ Packets the CAN interface refused, and received packets the full router queue dropped
+        telemetry canTxError: U32
+
+        @ Duplicates the deduplication discarded; 0 while deduplication is off
+        telemetry canDrop: U32
+
+        @ Packets the router took from the CAN interface
+        telemetry canRx: U32
+
+        @ Transfers larger than a packet buffer, or packets the router refused
+        telemetry canRxError: U32
+
+        @ CAN frames that fit no transfer in progress, short first frames, lost fragments
+        telemetry canFrame: U32
+
         # ------------------------------------------------------------------
         # Events
         # ------------------------------------------------------------------
@@ -91,5 +116,8 @@ module Roci {
 
         @ Enables event handling
         import Fw.Event
+
+        @ Enables telemetry channels handling
+        import Fw.Channel
     }
 }

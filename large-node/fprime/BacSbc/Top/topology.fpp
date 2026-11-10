@@ -116,6 +116,7 @@ module BacSbc {
       rateGroup1.RateGroupMemberOut[4] -> ComCcsds.aggregator.timeout
       rateGroup1.RateGroupMemberOut[5] -> hkCollector.schedIn
       rateGroup1.RateGroupMemberOut[6] -> cspBridge.schedIn
+      rateGroup1.RateGroupMemberOut[7] -> cspInterface.schedIn
 
       # Rate group 2
       rateGroupDriver.CycleOut[Ports_RateGroups.rateGroup2] -> rateGroup2.CycleIn

@@ -15,6 +15,8 @@ extern "C" {
 #include <bac/node_ids.h>
 }
 
+struct csp_iface_s;
+
 namespace Roci {
 
 class CspInterface final : public CspInterfaceComponentBase {
@@ -49,6 +51,9 @@ class CspInterface final : public CspInterfaceComponentBase {
                                     U8 cspPort,
                                     Fw::Buffer& payload) override;
 
+    //! Handler implementation for schedIn: the counters of the CAN interface as telemetry
+    void schedIn_handler(FwIndexType portNum, U32 context) override;
+
     //! Handler implementation for cspTransact (send + one reply)
     Roci::CspStatus cspTransact_handler(FwIndexType portNum,
                                         U8 node,
@@ -76,6 +81,7 @@ class CspInterface final : public CspInterfaceComponentBase {
     Os::Task m_routerTask;  //!< CSP router task handle (pumps csp_route_work)
     bool m_running;         //!< Worker task run flag
     bool m_cspInitialized;  //!< libcsp init success flag
+    const struct csp_iface_s* m_canIface;  //!< SocketCAN interface, nullptr until configure() opened it
 };
 
 }  // namespace Roci

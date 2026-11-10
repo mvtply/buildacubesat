@@ -17,6 +17,20 @@ The libcsp + SocketCAN-shim CMake integration lives in this module.
 | `cspSend` (in, guarded) | One-way send: connect, send, close; returns `CspStatus` |
 | `cspTransact` (in, guarded) | Send plus one reply read on the same connection (the MCU service pattern); the reply size is set on the rx buffer |
 | `cspRecv` (out) | Received packets, delivered synchronously from the receive task; the payload is only valid for the duration of the call |
+| `schedIn` (in, sync) | Rate group tick (`rateGroup1`, 1 Hz): writes the counters of the CAN interface |
+
+## Telemetry
+
+The libcsp counters of the SocketCAN interface (`csp_iface_t`), written on each `schedIn` once `configure()` opened the interface. The stub build writes none. The interface is promiscuous, so the receive counters cover every transfer on the bus.
+
+| Name | Moves when |
+|---|---|
+| `canTx` | the interface took a packet for transmission |
+| `canTxError` | the interface refused a packet, and also when the full router queue dropped a received packet |
+| `canDrop` | deduplication discarded a duplicate; 0 while deduplication is off, the libcsp default in this build |
+| `canRx` | the router took a packet from the interface |
+| `canRxError` | a transfer was larger than a packet buffer, or the router refused a packet |
+| `canFrame` | a CAN frame fit no transfer in progress, a first frame was too short, or a fragment was lost |
 
 ## Events
 

@@ -78,6 +78,34 @@ void CspInterfaceTester ::test_no_route_is_not_sent() {
     ASSERT_EVENTS_SEND_FAILED(0, BAC_NODE_EPS, BAC_PORT_TIME, "no interface transmitted it");
 }
 
+void CspInterfaceTester ::test_sched_writes_the_can_counters() {
+    stubIface.tx = 101U;
+    stubIface.tx_error = 2U;
+    stubIface.drop = 3U;
+    stubIface.rx = 404U;
+    stubIface.rx_error = 5U;
+    stubIface.frame = 6U;
+    this->component.m_canIface = &stubIface;
+
+    this->invoke_to_schedIn(0, 0);
+
+    ASSERT_TLM_SIZE(6);
+    ASSERT_TLM_canTx(0, 101U);
+    ASSERT_TLM_canTxError(0, 2U);
+    ASSERT_TLM_canDrop(0, 3U);
+    ASSERT_TLM_canRx(0, 404U);
+    ASSERT_TLM_canRxError(0, 5U);
+    ASSERT_TLM_canFrame(0, 6U);
+}
+
+void CspInterfaceTester ::test_sched_without_an_interface_writes_nothing() {
+    this->component.m_canIface = nullptr;
+
+    this->invoke_to_schedIn(0, 0);
+
+    ASSERT_TLM_SIZE(0);
+}
+
 void CspInterfaceTester ::test_interface_failure_is_not_sent() {
     stubIface.is_default = 1;
     stubDriverAccepts = false;
