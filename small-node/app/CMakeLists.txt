@@ -45,6 +45,8 @@ target_sources_ifdef(CONFIG_BAC_POWER_RAILS app PRIVATE src/services/power.c)
 target_sources_ifdef(CONFIG_BAC_PWR_ALERT app PRIVATE src/services/pwr_alert.c)
 target_sources_ifdef(CONFIG_BAC_RF_INHIBIT app PRIVATE src/services/inhibit.c)
 target_sources_ifdef(CONFIG_BAC_TIME app PRIVATE src/services/timekeep.c)
+target_sources_ifdef(CONFIG_ROCI_RTC app PRIVATE src/services/roci_rtc_core.c
+    src/services/roci_rtc_stm32.c)
 target_sources_ifdef(CONFIG_ROCI_RADIO_SERVICE app PRIVATE src/services/roci_radio.c)
 
 target_sources_ifdef(CONFIG_BAC_TEST_T1 app PRIVATE src/test_t1_can_raw.c)

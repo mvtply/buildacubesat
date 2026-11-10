@@ -18,6 +18,7 @@
  * symbol is off, so no #ifdef guard around the include or the call.
  * Same pattern for the ADS1115 sensor wrapper. */
 #include "services/roci_bor.h"
+#include "services/roci_rtc.h"
 #include "services/watchdog.h"
 #include "sensors/ads1115.h"
 
@@ -118,6 +119,7 @@ int main(void)
 #endif
 
 	(void)roci_bor_check();
+	roci_rtc_report();
 
 	/* Dispatch to selected runtime mode */
 #ifdef CONFIG_BAC_TEST_T1
