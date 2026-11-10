@@ -16,48 +16,65 @@
 
 LOG_MODULE_REGISTER(inhibit, CONFIG_LOG_DEFAULT_LEVEL);
 
-static const struct gpio_dt_spec rf_en = GPIO_DT_SPEC_GET(DT_NODELABEL(rf_en), gpios);
-static const struct gpio_dt_spec hdrm_en = GPIO_DT_SPEC_GET(DT_NODELABEL(hdrm_en), gpios);
+struct inhibit_line {
+	const struct gpio_dt_spec spec;
+	const int32_t inhibit_s;
+	const uint8_t high_bit;
+	const uint8_t forced_bit;
+	const char *const name;
+	bool forced_low;
+	bool high;
+};
+
+static struct inhibit_line rf = {
+	.spec = GPIO_DT_SPEC_GET(DT_NODELABEL(rf_en), gpios),
+	.inhibit_s = CONFIG_BAC_RF_INHIBIT_S,
+	.high_bit = BAC_INHIBIT_ST_RF_EN,
+	.forced_bit = BAC_INHIBIT_ST_RF_FORCED_LOW,
+	.name = "RF_EN",
+};
+
+static struct inhibit_line hdrm = {
+	.spec = GPIO_DT_SPEC_GET(DT_NODELABEL(hdrm_en), gpios),
+	.inhibit_s = CONFIG_ROCI_HDRM_INHIBIT_S,
+	.high_bit = BAC_INHIBIT_ST_HDRM_EN,
+	.forced_bit = BAC_INHIBIT_ST_HDRM_FORCED_LOW,
+	.name = "HDRM_EN",
+};
 
 static K_MUTEX_DEFINE(lock);
-static bool forced_low;
-static bool rf_high;
 
 static void release_handler(struct k_work *work);
-static K_WORK_DELAYABLE_DEFINE(release_work, release_handler);
+static K_WORK_DELAYABLE_DEFINE(rf_work, release_handler);
+static K_WORK_DELAYABLE_DEFINE(hdrm_work, release_handler);
 
 static int lines_low(void)
 {
-	const int rf = gpio_pin_configure_dt(&rf_en, GPIO_OUTPUT_INACTIVE);
-	const int hdrm = gpio_pin_configure_dt(&hdrm_en, GPIO_OUTPUT_INACTIVE);
+	const int ret_rf = gpio_pin_configure_dt(&rf.spec, GPIO_OUTPUT_INACTIVE);
+	const int ret_hdrm = gpio_pin_configure_dt(&hdrm.spec, GPIO_OUTPUT_INACTIVE);
 
-	return (rf != 0) ? rf : hdrm;
+	return (ret_rf != 0) ? ret_rf : ret_hdrm;
 }
 
 /* after the GPIO ports: PRE_KERNEL_1 on the STM32, POST_KERNEL 40 on native_sim */
 SYS_INIT(lines_low, POST_KERNEL, CONFIG_KERNEL_INIT_PRIORITY_DEVICE);
 
-static uint32_t left_s(void)
+static uint32_t left_s(const struct inhibit_line *line)
 {
 	const int64_t up_s = k_uptime_get() / MSEC_PER_SEC;
 
-	return (up_s >= CONFIG_BAC_RF_INHIBIT_S) ? 0U : (uint32_t)(CONFIG_BAC_RF_INHIBIT_S - up_s);
-}
-
-uint32_t bac_rf_inhibit_left_s(void)
-{
-	return left_s();
+	return (up_s >= line->inhibit_s) ? 0U : (uint32_t)(line->inhibit_s - up_s);
 }
 
 /* lock held */
-static void apply(void)
+static void apply(struct inhibit_line *line)
 {
-	const bool high = !forced_low && (left_s() == 0U);
+	const bool high = !line->forced_low && (left_s(line) == 0U);
 
-	if (high != rf_high) {
-		(void)gpio_pin_set_dt(&rf_en, high ? 1 : 0);
-		rf_high = high;
-		LOG_INF("RF_EN %s", high ? "high" : "low");
+	if (high != line->high) {
+		(void)gpio_pin_set_dt(&line->spec, high ? 1 : 0);
+		line->high = high;
+		LOG_INF("%s %s", line->name, high ? "high" : "low");
 	}
 }
 
@@ -66,49 +83,76 @@ static void release_handler(struct k_work *work)
 	ARG_UNUSED(work);
 
 	(void)k_mutex_lock(&lock, K_FOREVER);
-	apply();
+	apply(&rf);
+	apply(&hdrm);
 	(void)k_mutex_unlock(&lock);
+}
+
+static void schedule(struct k_work_delayable *work, const struct inhibit_line *line)
+{
+	const int64_t left_ms = (int64_t)line->inhibit_s * MSEC_PER_SEC - k_uptime_get();
+
+	LOG_INF("%s low until %d s of uptime", line->name, line->inhibit_s);
+	(void)k_work_schedule(work, K_MSEC(left_ms > 0 ? left_ms : 0));
 }
 
 void bac_inhibit_start(void)
 {
-	const int64_t left_ms = (int64_t)CONFIG_BAC_RF_INHIBIT_S * MSEC_PER_SEC - k_uptime_get();
-
 	if (IS_ENABLED(CONFIG_BAC_BENCH_IMAGE)) {
-		LOG_WRN("bench image: RF_EN inhibit %d s", CONFIG_BAC_RF_INHIBIT_S);
+		LOG_WRN("bench image: RF_EN inhibit %d s, HDRM_EN inhibit %d s",
+			CONFIG_BAC_RF_INHIBIT_S, CONFIG_ROCI_HDRM_INHIBIT_S);
 	}
-	LOG_INF("RF_EN low until %d s of uptime", CONFIG_BAC_RF_INHIBIT_S);
-	(void)k_work_schedule(&release_work, K_MSEC(left_ms > 0 ? left_ms : 0));
+	schedule(&rf_work, &rf);
+	schedule(&hdrm_work, &hdrm);
 }
 
-int bac_rf_en_set(bool enable)
+static int line_set(struct inhibit_line *line, bool enable)
 {
 	int ret = 0;
 
 	(void)k_mutex_lock(&lock, K_FOREVER);
 	if (!enable) {
-		forced_low = true;
-	} else if (left_s() > 0U) {
+		line->forced_low = true;
+	} else if (left_s(line) > 0U) {
 		ret = -EACCES;
 	} else {
-		forced_low = false;
+		line->forced_low = false;
 	}
-	apply();
+	apply(line);
 	(void)k_mutex_unlock(&lock);
 	return ret;
 }
 
+int bac_rf_en_set(bool enable)
+{
+	return line_set(&rf, enable);
+}
+
+int roci_hdrm_en_set(bool enable)
+{
+	return line_set(&hdrm, enable);
+}
+
+static uint8_t line_bits(const struct inhibit_line *line)
+{
+	return (uint8_t)((line->high ? line->high_bit : 0U) |
+			 (line->forced_low ? line->forced_bit : 0U));
+}
+
 uint8_t bac_inhibit_state(void)
 {
-	uint8_t state = 0U;
-
 	(void)k_mutex_lock(&lock, K_FOREVER);
-	if (rf_high) {
-		state |= BAC_INHIBIT_ST_RF_EN;
-	}
-	if (forced_low) {
-		state |= BAC_INHIBIT_ST_RF_FORCED_LOW;
-	}
+	const uint8_t state = (uint8_t)(line_bits(&rf) | line_bits(&hdrm));
 	(void)k_mutex_unlock(&lock);
 	return state;
+}
+
+uint32_t bac_rf_inhibit_left_s(void)
+{
+	return left_s(&rf);
+}
+
+uint32_t roci_hdrm_inhibit_left_s(void)
+{
+	return left_s(&hdrm);
 }

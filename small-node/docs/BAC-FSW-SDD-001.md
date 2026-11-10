@@ -1422,11 +1422,13 @@ A node reports housekeeping as one fixed 64-byte packet on port 11 (the SBC deco
 | IMU (8 B) | `imu_quat_w/x/y/z` (i16, BNO086 Q14 fixed point) |
 | CAN stats (10 B) | `can_tx_count` (u32), `can_rx_count` (u32), `can_err_count` (u16) |
 | Subsystem (8 B) | `error_count` (u16), `fram_usage` (u16), `node_state` (u8), `gnss_fix` (u8), `seq` (u16) |
-| EPS rail and inhibit state + pad (8 B) | `pwr_rail_state` (u8), `inhibit_state` (u8), `rf_inhibit_left_s` (u16), `_reserved[4]` |
+| EPS rail, inhibit and status + pad (8 B) | `pwr_rail_state` (u8), `inhibit_state` (u8), `rf_inhibit_left_s` (u16), `hdrm_inhibit_left_s` (u16), `eps_status` (u8), `_reserved[1]` |
 
 `pwr_rail_state` is a bitfield (`BAC_PWR_ST_*`): VREG1_EN/PGOOD, VREG2_EN/PGOOD, BKP_EN, CHG_EN, CHARGING (0 on non-EPS nodes).
 
-`inhibit_state` is a bitfield (`BAC_INHIBIT_ST_*`): RF_EN high, RF_EN forced low by command. `rf_inhibit_left_s` is the uptime left before RF_EN may rise, 0 once the 45 minutes are over. Both are 0 on non-EPS nodes.
+`inhibit_state` is a bitfield (`BAC_INHIBIT_ST_*`): RF_EN high, RF_EN forced low by command, HDRM_EN high, HDRM_EN forced low by command. `rf_inhibit_left_s` is the uptime left before RF_EN may rise, 0 once the 45 minutes are over, and `hdrm_inhibit_left_s` the same for HDRM_EN, whose delay is `CONFIG_ROCI_HDRM_INHIBIT_S` (30 minutes by default, the CubeSat Design Specification minimum for deployables). All three are 0 on non-EPS nodes.
+
+`eps_status` is a bitfield (`BAC_EPS_ST_*`, 0 on non-EPS nodes): bit 0 the power mux runs from USB (VIN_STAT), bits 1 to 2 the RTC source (0 no clock, 1 LSE, 2 LSI, 3 HSE), bit 3 the RTC time survived the last reset, bits 4 to 5 the BOR level in the option bytes (0 off, 1 to 3).
 
 The telecommands name rails by `enum bac_pwr_rail`, the housekeeping byte by regulator. The two map as follows, and `roci_pwr_rail_en_bit()` in `shared/include/bac/pwr_rails.h` derives the enable bit from the rail id so the firmware and a ground decoder share one mapping:
 
@@ -1468,6 +1470,7 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | 5 | EXIT_SAFE | none |
 | 6 | REBOOT | none (acked, then resets) |
 | 7 | SET_RF_EN | `[0]` 0 forces RF_EN low, 1 lifts the force; lifting before 45 min of uptime is refused with `-EACCES` |
+| 8 | SET_HDRM_EN | `[0]` 0 forces HDRM_EN low, 1 lifts the force; lifting before `CONFIG_ROCI_HDRM_INHIBIT_S` of uptime is refused with `-EACCES` |
 
 ---
 
