@@ -1,14 +1,14 @@
 # BAC-FSW-SUM-001 – EPS Build, Flash and Bring-up Guide
 
 **Document ID:** BAC-FSW-SUM-001
-**Version:** 0.3.9 (Draft)
-**Date:** 2026-11-09
-**Status:** Draft – bring-up in progress on EPS Main Board v2r3.1
+**Version:** 0.3.10 (Draft)
+**Date:** 2026-11-11
+**Status:** Draft – bring-up in progress on EPS Main Board v2r4
 **License:** CC BY-SA 4.0
 
 ---
 
-**Target:** EPS Main Board v2r3.1 (sample boards), Zephyr v3.7.1, the `small-node/` workspace of `bac-software`.
+**Target:** EPS Main Board v2r4, the default build, and the v2r3.1 sample boards on board revision 2.3.1 (section 5), Zephyr v3.7.1, the `small-node/` workspace of `bac-software`.
 
 Where something is unconfirmed or currently broken it is marked explicitly
 below rather than glossed over.
@@ -754,6 +754,7 @@ by someone actually trying this end to end.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 0.3.10 | 2026-11-11 | Gui (community) | Header: the date of the last revision, and the status and target for v2r4, the default build, with the v2r3.1 sample boards on board revision 2.3.1. |
 | 0.3.9 | 2026-11-10 | Gui (community) | Section 7: over USB the boot log always reads `input USB`, so the VPV case is read from bit 0 of `eps_status` in housekeeping. |
 | 0.3.8 | 2026-11-10 | Gui (community) | Section 5: where to set `CONFIG_ROCI_HDRM_INHIBIT_S`, why 1800 s is the floor outside a bench image, and its cap at 65535 s. |
 | 0.3.7 | 2026-11-10 | Gui (community) | Section 6: the first WDI_EXT pulse before the RTC bring-up, and the edge and the 0.5 s hold of a commanded REBOOT. |

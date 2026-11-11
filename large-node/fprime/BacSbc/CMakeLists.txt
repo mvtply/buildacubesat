@@ -20,6 +20,7 @@ add_fprime_subdirectory("${CMAKE_CURRENT_LIST_DIR}/Components/")
 add_fprime_subdirectory("${CMAKE_CURRENT_LIST_DIR}/Top/")
 
 # On Linux the deployment takes the Os::Memory of Os/Linux/, which counts used memory as total less free.
+# F Prime's own Linux Os::Memory counts it the same way from v4.3.0 on.
 if (FPRIME_PLATFORM STREQUAL "Linux")
     set(BACSBC_IMPLEMENTATIONS CHOOSES_IMPLEMENTATIONS BacSbc_Os_Memory_Linux)
 endif()
