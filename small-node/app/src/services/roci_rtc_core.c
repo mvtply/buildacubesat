@@ -15,12 +15,14 @@
 #define YEAR_FIRST 2000
 #define YEAR_LAST  2099
 
-enum roci_rtc_plan roci_rtc_plan(bool marker, bool inits, enum roci_rtc_source rtcsel)
+enum roci_rtc_plan roci_rtc_plan(bool marker, bool inits, enum roci_rtc_source rtcsel,
+				 bool power_lost)
 {
 	if (rtcsel == ROCI_RTC_SRC_NONE) {
 		return ROCI_RTC_FRESH;
 	}
-	if (!marker || rtcsel == ROCI_RTC_SRC_HSE || (rtcsel == ROCI_RTC_SRC_LSI && !inits)) {
+	if (!marker || rtcsel == ROCI_RTC_SRC_HSE ||
+	    (rtcsel == ROCI_RTC_SRC_LSI && (!inits || power_lost))) {
 		return ROCI_RTC_RESET_THEN_FRESH;
 	}
 	return ROCI_RTC_KEEP;

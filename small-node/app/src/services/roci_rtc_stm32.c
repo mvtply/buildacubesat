@@ -73,13 +73,15 @@ static enum roci_rtc_source rtcsel(void)
 	}
 }
 
-/* With RTCSEL still unset: the LSE if it starts in time, the LSI otherwise. */
-static int select_source(void)
+/* With RTCSEL still unset: the LSE if it is tried and starts in time, the LSI otherwise. */
+static int select_source(bool try_lse)
 {
 	int ret = 0;
 
-	LL_RCC_LSE_Enable();
-	if (roci_rtc_wait(lse_ready, CONFIG_ROCI_RTC_LSE_TIMEOUT_MS)) {
+	if (try_lse) {
+		LL_RCC_LSE_Enable();
+	}
+	if (try_lse && roci_rtc_wait(lse_ready, CONFIG_ROCI_RTC_LSE_TIMEOUT_MS)) {
 		LL_RCC_SetRTCClockSource(LL_RCC_RTC_CLKSOURCE_LSE);
 		source = ROCI_RTC_SRC_LSE;
 	} else {
@@ -130,15 +132,23 @@ static int roci_rtc_init(void)
 	LL_PWR_EnableBkUpAccess();
 
 	const bool inits = LL_RTC_IsActiveFlag_INITS(RTC) != 0U;
+	const bool power_lost =
+		LL_RCC_IsActiveFlag_PORRST() != 0U || LL_RCC_IsActiveFlag_BORRST() != 0U;
+	bool try_lse = true;
+
+	/* RCC_CSR keeps the reset flags until RMVF: the next boot reads its own. */
+	LL_RCC_ClearResetFlags();
 
 	switch (roci_rtc_plan(LL_RTC_BAK_GetRegister(RTC, LL_RTC_BKP_DR0) == RTC_MARKER, inits,
-			      rtcsel())) {
+			      rtcsel(), power_lost)) {
 	case ROCI_RTC_KEEP:
 		if (keep_running()) {
 			kept = inits;
 			break;
 		}
 		LOG_WRN("RTC kept on %s, but its oscillator does not run", source_name(source));
+		/* A second LSE wait would push the next WDI pulse past U802's 6.3 s. */
+		try_lse = source != ROCI_RTC_SRC_LSE;
 		__fallthrough;
 	case ROCI_RTC_RESET_THEN_FRESH:
 		LL_RCC_ForceBackupDomainReset();
@@ -146,7 +156,7 @@ static int roci_rtc_init(void)
 		__fallthrough;
 	case ROCI_RTC_FRESH:
 	default:
-		ret = select_source();
+		ret = select_source(try_lse);
 		break;
 	}
 

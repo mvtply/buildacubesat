@@ -1,7 +1,7 @@
 # BAC-FSW-SUM-001 – EPS Build, Flash and Bring-up Guide
 
 **Document ID:** BAC-FSW-SUM-001
-**Version:** 0.3.5 (Draft)
+**Version:** 0.3.9 (Draft)
 **Date:** 2026-11-09
 **Status:** Draft – bring-up in progress on EPS Main Board v2r3.1
 **License:** CC BY-SA 4.0
@@ -135,6 +135,23 @@ Keep this virtualenv active for the build steps below.
 
 ## 5. Build the firmware
 
+**Board revision.** The `eps_stm32f405` target defaults to board revision
+2.4.0, the EPS Main Board v2r4, whose INA219 shunts (R401, R601, R602) are
+20 mΩ. A v2r3.1 board has 2 mΩ shunts and needs revision 2.3.1, which keeps
+their calibration:
+
+```sh
+west build -b eps_stm32f405@2.3.1 small-node/app -p always -- \
+  -DDTC=/usr/bin/dtc \
+  -DEXTRA_CONF_FILE="eps_node.conf"
+```
+
+The default build reads the currents of a v2r3.1 board ten times too low. The
+revision also selects the USB VBUS pin and the ADS1115 inputs of each board
+(section 7). The current-sense ranges are in section 10.
+
+On a v2r4 board, build the default revision:
+
 ```sh
 west build -b eps_stm32f405 small-node/app -- \
   -DDTC=/usr/bin/dtc \
@@ -156,6 +173,15 @@ west build -b eps_stm32f405 small-node/app -- \
 - If you switch board target or overlay between builds, add `-p always` to
   clear the build cache. Stale-cache errors do not resemble their actual cause.
 
+**HDRM_EN delay.** `CONFIG_ROCI_HDRM_INHIBIT_S` is the uptime before HDRM_EN
+may rise, 1800 s by default. Set it in a `.conf` overlay or on the build
+command line, `-DCONFIG_ROCI_HDRM_INHIBIT_S=<seconds>`. Outside a bench image
+(`CONFIG_BAC_BENCH_IMAGE`, which `eps_bench.conf` sets) the build refuses less
+than 1800 s, the 30 minutes the CubeSat Design Specification sets before
+deployables may act after ejection; a bench image takes any value from 0. The
+largest value is 65535 s, the range of `hdrm_inhibit_left_s` in housekeeping.
+HDRM_EN high arms the release path and does not fire the release.
+
 To add the CSP-over-UART bench interface on top, see section 8:
 
 ```sh
@@ -165,20 +191,6 @@ west build -b eps_stm32f405 small-node/app -p always -- \
 ```
 
 Output: `build/zephyr/zephyr.hex` and `.elf`.
-
-**Board revision.** The `eps_stm32f405` target defaults to board revision
-2.4.0, the EPS Main Board v2r4, whose INA219 shunts (R401, R601, R602) are
-20 mΩ. A v2r3.1 board has 2 mΩ shunts and needs revision 2.3.1, which keeps
-their calibration:
-
-```sh
-west build -b eps_stm32f405@2.3.1 small-node/app -p always -- \
-  -DDTC=/usr/bin/dtc \
-  -DEXTRA_CONF_FILE="eps_node.conf"
-```
-
-The default build reads the currents of a v2r3.1 board ten times too low. The
-current-sense ranges are in section 10.
 
 ---
 
@@ -220,8 +232,11 @@ warning (subsystem 0x12, code 0x0001). Flashing new firmware leaves the option
 bytes as they are.
 
 **External watchdog (U802, JP803).** The firmware sends the first WDI_EXT pulse
-early in boot, and from then on the rail-health monitor pulses it every 2.5 s
-as the last step of each loop. JP803 ships open, so U802 cannot reset the MCU.
+early in boot, before the RTC bring-up, and from then on the rail-health
+monitor pulses it every 2.5 s as the last step of each loop. U802 keeps
+counting across a reset of the MCU, so a commanded REBOOT pulses once more, at
+least 0.5 s after the last edge, and holds 0.5 s before the reset: the first
+pulse after the boot then falls inside the window. JP803 ships open, so U802 cannot reset the MCU.
 With JP803 closed, a board halted at a breakpoint resets after 6 to 12 s, so
 keep it open while debugging. To check the reset on the bench, close JP803, run
 a build with `eps_bench.conf` and type `wdt_park` in the shell: the pulses
@@ -250,8 +265,11 @@ The console is a USB CDC device: it only exists once the board has enumerated,
 and it disappears on every reset. Exit picocom with `Ctrl-A` then `Ctrl-X`.
 On a v2r4 board PA9 is not connected, so revision 2.4.0 leaves VBUS sensing off
 and the board enumerates without it; revision 2.3.1 keeps sensing VBUS on PA9.
-The boot log names the input the power mux runs from (`input USB` or
-`input VPV`, from VIN_STAT on PA10).
+The boot log names the input the power mux runs from, from VIN_STAT on PA10.
+Over the USB console it always reads `input USB`: the TPS2121 prefers USB
+above about 4.39 V, and plugging or unplugging USB does not reset the board.
+For the VPV case, read bit 0 of `eps_status` in the housekeeping over CAN
+(BAC-FSW-SDD-001, the HK packet).
 
 > The interactive shell used in the rest of this section comes from
 > `eps_bench.conf`, not from `eps_node.conf`. A plain `eps_node.conf` build
@@ -736,6 +754,10 @@ by someone actually trying this end to end.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 0.3.9 | 2026-11-10 | Gui (community) | Section 7: over USB the boot log always reads `input USB`, so the VPV case is read from bit 0 of `eps_status` in housekeeping. |
+| 0.3.8 | 2026-11-10 | Gui (community) | Section 5: where to set `CONFIG_ROCI_HDRM_INHIBIT_S`, why 1800 s is the floor outside a bench image, and its cap at 65535 s. |
+| 0.3.7 | 2026-11-10 | Gui (community) | Section 6: the first WDI_EXT pulse before the RTC bring-up, and the edge and the 0.5 s hold of a commanded REBOOT. |
+| 0.3.6 | 2026-11-09 | Gui (community) | Section 5: the board revision comes before the first build command and names what else it selects. |
 | 0.3.5 | 2026-11-09 | Gui (community) | Section 7: the RTC starts on the LSE with a 3 s timeout and an LSI fallback, and the boot log reports the source and whether the time survived. |
 | 0.3.4 | 2026-11-09 | Gui (community) | Section 6: the rail-health monitor pulses the external watchdog, JP803 while debugging, and the `wdt_park` bench check of the reset. |
 | 0.3.3 | 2026-11-09 | Gui (community) | Section 6: set the brown-out reset to level 3 in the option bytes once per board with STM32CubeProgrammer, and the boot check that reports it. |

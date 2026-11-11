@@ -433,13 +433,13 @@ For the Dev Kit the SBC holds the OBC role. The OBC is a role, not a node: small
 
 | Category | Function | Status |
 |----------|----------|--------|
-| Power Distribution | Drive the regulator enables (VREG_1 = 5V, VREG_2 = 3V3) and 3V3_BKP with a PGOOD-gated power-up sequence; per-rail enable/disable by command. PGOOD (open drain, 100k pull-ups on the main board) counts only with the rail enabled and `CONFIG_ROCI_RAIL_PGOOD_BLANK_MS` (5 ms) after its enable edge; PGOOD high while the rail's INA219 reads under half the nominal voltage raises FDIR 0x10/0x0004 (regulator module missing or PGOOD stuck high) | Implemented |
+| Power Distribution | Drive the regulator enables (VREG_1 = 5V, VREG_2 = 3V3) and 3V3_BKP with a PGOOD-gated power-up sequence; per-rail enable/disable by command. PGOOD (open drain, 100k pull-ups on the main board) counts only with the rail enabled and `CONFIG_ROCI_RAIL_PGOOD_BLANK_MS` (5 ms) after its enable edge; PGOOD high while the rail's INA219 reads under half the nominal voltage on two readings in a row raises FDIR 0x10/0x0004 (regulator module missing or PGOOD stuck high) | Implemented |
 | Battery Management | Monitor battery voltage (ADS1115), charger and rail current/voltage (INA219), and temperature (TMP1075); enable/disable the BQ25306 charger | Implemented (monitor + charger enable) |
 | Autonomous Protection | NOMINAL/SAFE state machine; edge-triggered power threshold alerts (UV/OV/OC/OT) on the power-alert port; autonomous rail-loss recovery then local safing | Implemented |
 | Solar Charging | Manage MPPT for solar panel strings | [PLANNED] (flight; dev kit uses the BQ25306 charger module) |
 | System Watchdog | Kick the external TPS3813K33 watchdog (WDI on PC13); raise FDIR on CAN bus faults | Implemented (local kick + FDIR); node power-cycling of others is SBC-coordinated [PLANNED] |
 | Deployment Control | Load switch is gated by the deployment-switch inhibit hardware; firmware drives the load-switch diagnostics only | Implemented (diag enable); inhibit is hardware |
-| Time and Telemetry | RTC on the LSE crystal with backup battery, brought up with a 3 s LSE timeout and an LSI fallback and left running across resets (`roci_rtc`), time distribution listener, periodic 64-byte HK packet and HK responder, telecommands, read-only parameter read | Implemented |
+| Time and Telemetry | RTC on the LSE crystal with backup battery, brought up with a 3 s LSE timeout and an LSI fallback and left running across resets, straight on the LSI when a kept LSE does not run and with an LSI time taken as lost after a power-on or brown-out reset (`roci_rtc`), time distribution listener, periodic 64-byte HK packet and HK responder, telecommands, read-only parameter read | Implemented |
 
 **Power Distribution Architecture:**
 
@@ -1262,7 +1262,7 @@ graph TD
     style TIER3 fill:#5bc0de,stroke:#31b0d5,color:#000
 ```
 
-> **Status:** The active EPS controller now exists, so Tier 1 is partially realized. The EPS rail-health monitor pulses its own external hardware watchdog (TPS3813K33, U802) every 2.5 s as the last step of each loop, inside the 0.49 s to 6.3 s worst-case window, so a hang of that loop resets the MCU once JP803 is closed and performs autonomous protection locally: on a power-rail PGOOD loss it re-enables the rail up to a configured number of retries and then drops itself to SAFE (shedding the 5V rail), and it raises FDIR alerts on CAN bus faults, all without the SBC in the loop. What remains [PLANNED] is the EPS power-cycling or isolating other nodes on the SBC's request (no inter-node power switching is wired yet). Tier 2 (SBC) and Tier 3 (per-node hardware watchdog) are as described.
+> **Status:** The active EPS controller now exists, so Tier 1 is partially realized. The EPS rail-health monitor pulses its own external hardware watchdog (TPS3813K33, U802) every 2.5 s as the last step of each loop, inside the 0.49 s to 6.3 s worst-case window, with the first pulse before the RTC bring-up and, for a commanded REBOOT, one more edge out of the lower window and a 0.5 s hold before the reset, so a hang of that loop resets the MCU once JP803 is closed and performs autonomous protection locally: on a power-rail PGOOD loss it re-enables the rail up to a configured number of retries and then drops itself to SAFE (shedding the 5V rail), and it raises FDIR alerts on CAN bus faults, all without the SBC in the loop. What remains [PLANNED] is the EPS power-cycling or isolating other nodes on the SBC's request (no inter-node power switching is wired yet). Tier 2 (SBC) and Tier 3 (per-node hardware watchdog) are as described.
 
 ---
 
@@ -1469,8 +1469,8 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | 4 | ENTER_SAFE | none |
 | 5 | EXIT_SAFE | none |
 | 6 | REBOOT | none (acked, then resets) |
-| 7 | SET_RF_EN | `[0]` 0 forces RF_EN low, 1 lifts the force; lifting before 45 min of uptime is refused with `-EACCES` |
-| 8 | SET_HDRM_EN | `[0]` 0 forces HDRM_EN low, 1 lifts the force; lifting before `CONFIG_ROCI_HDRM_INHIBIT_S` of uptime is refused with `-EACCES` |
+| 7 | SET_RF_EN | `[0]` 0 forces RF_EN low, 1 lifts the force; lifting before 45 min of uptime is refused with `-EACCES`. The force only holds the release back: a node that has latched its enable after seeing RF_EN high keeps it |
+| 8 | SET_HDRM_EN | `[0]` 0 forces HDRM_EN low, 1 lifts the force; lifting before `CONFIG_ROCI_HDRM_INHIBIT_S` of uptime is refused with `-EACCES`. As for RF_EN, the force only holds the release back. HDRM_EN high arms the release path and does not fire it, so its rise after the delay is no deployment |
 
 ---
 

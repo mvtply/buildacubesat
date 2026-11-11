@@ -12,23 +12,29 @@ ZTEST_SUITE(roci_rtc, NULL, NULL, NULL, NULL, NULL);
 
 ZTEST(roci_rtc, test_plan_from_the_backup_domain)
 {
-	zassert_equal(roci_rtc_plan(false, false, ROCI_RTC_SRC_NONE), ROCI_RTC_FRESH,
+	zassert_equal(roci_rtc_plan(false, false, ROCI_RTC_SRC_NONE, true), ROCI_RTC_FRESH,
 		      "a backup domain after power loss, no source yet");
-	zassert_equal(roci_rtc_plan(true, true, ROCI_RTC_SRC_NONE), ROCI_RTC_FRESH);
+	zassert_equal(roci_rtc_plan(true, true, ROCI_RTC_SRC_NONE, false), ROCI_RTC_FRESH);
 
-	zassert_equal(roci_rtc_plan(true, true, ROCI_RTC_SRC_LSE), ROCI_RTC_KEEP,
+	zassert_equal(roci_rtc_plan(true, true, ROCI_RTC_SRC_LSE, false), ROCI_RTC_KEEP,
 		      "a cell kept the RTC running on the crystal");
-	zassert_equal(roci_rtc_plan(true, false, ROCI_RTC_SRC_LSE), ROCI_RTC_KEEP,
+	zassert_equal(roci_rtc_plan(true, true, ROCI_RTC_SRC_LSE, true), ROCI_RTC_KEEP,
+		      "the LSE runs on VBAT across a power loss");
+	zassert_equal(roci_rtc_plan(true, false, ROCI_RTC_SRC_LSE, false), ROCI_RTC_KEEP,
 		      "on the crystal, time not set yet: no need to wait for the LSE again");
-	zassert_equal(roci_rtc_plan(true, true, ROCI_RTC_SRC_LSI), ROCI_RTC_KEEP,
+	zassert_equal(roci_rtc_plan(true, true, ROCI_RTC_SRC_LSI, false), ROCI_RTC_KEEP,
 		      "on the LSI with a valid time: the time is worth more than the crystal");
 
-	zassert_equal(roci_rtc_plan(true, false, ROCI_RTC_SRC_LSI), ROCI_RTC_RESET_THEN_FRESH,
-		      "on the LSI with no time: try the crystal again");
-	zassert_equal(roci_rtc_plan(false, true, ROCI_RTC_SRC_LSE), ROCI_RTC_RESET_THEN_FRESH,
-		      "set up by other firmware");
-	zassert_equal(roci_rtc_plan(false, false, ROCI_RTC_SRC_LSI), ROCI_RTC_RESET_THEN_FRESH);
-	zassert_equal(roci_rtc_plan(true, true, ROCI_RTC_SRC_HSE), ROCI_RTC_RESET_THEN_FRESH,
+	zassert_equal(
+		roci_rtc_plan(true, true, ROCI_RTC_SRC_LSI, true), ROCI_RTC_RESET_THEN_FRESH,
+		"the LSI stopped with the power: its time is off by the outage, try the crystal");
+	zassert_equal(roci_rtc_plan(true, false, ROCI_RTC_SRC_LSI, false),
+		      ROCI_RTC_RESET_THEN_FRESH, "on the LSI with no time: try the crystal again");
+	zassert_equal(roci_rtc_plan(false, true, ROCI_RTC_SRC_LSE, false),
+		      ROCI_RTC_RESET_THEN_FRESH, "set up by other firmware");
+	zassert_equal(roci_rtc_plan(false, false, ROCI_RTC_SRC_LSI, false),
+		      ROCI_RTC_RESET_THEN_FRESH);
+	zassert_equal(roci_rtc_plan(true, true, ROCI_RTC_SRC_HSE, false), ROCI_RTC_RESET_THEN_FRESH,
 		      "a source this firmware never selects");
 }
 

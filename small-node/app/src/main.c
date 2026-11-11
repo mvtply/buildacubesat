@@ -19,7 +19,6 @@
  * Same pattern for the ADS1115 sensor wrapper. */
 #include "services/roci_bor.h"
 #include "services/roci_rtc.h"
-#include "services/watchdog.h"
 #include "sensors/ads1115.h"
 
 #ifdef CONFIG_BAC_TEST_T1
@@ -91,9 +90,6 @@ int main(void)
 	LOG_INF("Peer address: %d", CONFIG_BAC_PEER_ADDRESS);
 	LOG_INF("Role: %s", IS_ENABLED(CONFIG_BAC_NODE_ROLE_SERVER) ? "SERVER" : "CLIENT");
 	LOG_INF("========================================");
-
-	/* First WDI_EXT pulse before any long init: U802 needs it within 6.3 s of reset. */
-	bac_watchdog_start();
 
 	/* ADS1115 channel setup (all four single-ended AINs). Resolves to
 	 * a no-op returning 0 when CONFIG_BAC_SENSOR_ADS1115 is disabled. */

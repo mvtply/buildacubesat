@@ -30,6 +30,8 @@ LOG_MODULE_REGISTER(power, CONFIG_LOG_DEFAULT_LEVEL);
 #define BAC_FDIR_ERR_LSW_SNS_FAULT      0x0003
 /* PGOOD high with the output under half its nominal: module missing or PGOOD stuck high. */
 #define BAC_FDIR_ERR_RAIL_NO_OUTPUT     0x0004
+/* Low readings in a row that report a missing module: the INA219 may lag a rail recovery. */
+#define RAIL_NO_OUTPUT_READINGS         2
 
 /*
  * Devicetree-bound rail GPIOs (see bac/eps_stm32f405.dts). All ACTIVE_HIGH:
@@ -79,6 +81,8 @@ static atomic_t chg_en;
 static atomic_t vreg_on_ms[2];
 /* BAC_PWR_ST_*_EN bits of the rails latched as "PGOOD without output" for the FDIR edge. */
 static atomic_t no_output_bits;
+/* Readings in a row of VREG_1 and VREG_2 with PGOOD high and no output. */
+static atomic_t low_readings[2];
 
 static atomic_t *vreg_on_slot(enum bac_pwr_rail rail)
 {
@@ -381,17 +385,20 @@ bool roci_power_check_rail_output(enum bac_pwr_rail rail, uint16_t bus_mV)
 	const struct gpio_dt_spec *pg;
 	uint16_t nominal_mV;
 	uint32_t rail_id;
+	atomic_t *low;
 
 	switch (rail) {
 	case BAC_RAIL_5V_MAIN:
 		pg = &vreg1_pg;
 		nominal_mV = 5000U;
 		rail_id = 1U;
+		low = &low_readings[0];
 		break;
 	case BAC_RAIL_3V3_MAIN:
 		pg = &vreg2_pg;
 		nominal_mV = 3300U;
 		rail_id = 2U;
+		low = &low_readings[1];
 		break;
 	default:
 		return false;
@@ -402,7 +409,11 @@ bool roci_power_check_rail_output(enum bac_pwr_rail rail, uint16_t bus_mV)
 		pgood_valid(rail) && gpio_pin_get_dt(pg) > 0 && bus_mV < nominal_mV / 2U;
 
 	if (!missing) {
+		atomic_set(low, 0);
 		atomic_and(&no_output_bits, ~bit);
+		return false;
+	}
+	if (atomic_inc(low) + 1 < RAIL_NO_OUTPUT_READINGS) {
 		return false;
 	}
 	if ((atomic_or(&no_output_bits, bit) & bit) == 0) {

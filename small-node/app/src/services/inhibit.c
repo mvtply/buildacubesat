@@ -71,11 +71,18 @@ static void apply(struct inhibit_line *line)
 {
 	const bool high = !line->forced_low && (left_s(line) == 0U);
 
-	if (high != line->high) {
-		(void)gpio_pin_set_dt(&line->spec, high ? 1 : 0);
-		line->high = high;
-		LOG_INF("%s %s", line->name, high ? "high" : "low");
+	if (high == line->high) {
+		return;
 	}
+
+	const int ret = gpio_pin_set_dt(&line->spec, high ? 1 : 0);
+
+	if (ret != 0) {
+		LOG_ERR("%s set %s failed: %d", line->name, high ? "high" : "low", ret);
+		return;
+	}
+	line->high = high;
+	LOG_INF("%s %s", line->name, high ? "high" : "low");
 }
 
 static void release_handler(struct k_work *work)
@@ -113,10 +120,13 @@ static int line_set(struct inhibit_line *line, bool enable)
 	(void)k_mutex_lock(&lock, K_FOREVER);
 	if (!enable) {
 		line->forced_low = true;
+		LOG_INF("%s forced low by command", line->name);
 	} else if (left_s(line) > 0U) {
 		ret = -EACCES;
+		LOG_INF("%s lift refused, %u s of inhibit left", line->name, left_s(line));
 	} else {
 		line->forced_low = false;
+		LOG_INF("%s force lifted", line->name);
 	}
 	apply(line);
 	(void)k_mutex_unlock(&lock);

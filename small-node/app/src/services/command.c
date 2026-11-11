@@ -19,6 +19,7 @@
 #include "eps_node.h"
 #include "inhibit.h"
 #include "power.h"
+#include "watchdog.h"
 
 LOG_MODULE_REGISTER(command, CONFIG_LOG_DEFAULT_LEVEL);
 
@@ -161,6 +162,7 @@ static void cmd_server_task(void *p1, void *p2, void *p3)
 		/* Reboot only after the ack has been handed to CSP. */
 		if (do_reboot && resp.status == 0) {
 			k_sleep(K_MSEC(CMD_REBOOT_ACK_DELAY_MS));
+			roci_watchdog_before_reset();
 			sys_reboot(SYS_REBOOT_COLD);
 		}
 	}

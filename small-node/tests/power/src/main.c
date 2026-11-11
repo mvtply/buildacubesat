@@ -373,10 +373,16 @@ ZTEST(roci_power, test_pgood_high_without_output_is_a_missing_module)
 	k_sleep(K_MSEC(CONFIG_ROCI_RAIL_PGOOD_BLANK_MS));
 
 	zassert_false(roci_power_check_rail_output(BAC_RAIL_5V_MAIN, 4950));
-	zassert_true(roci_power_check_rail_output(BAC_RAIL_5V_MAIN, 120), "PGOOD high, no output");
+	zassert_false(roci_power_check_rail_output(BAC_RAIL_5V_MAIN, 120),
+		      "one low reading may be the INA219 still averaging a recovery");
+	zassert_true(roci_power_check_rail_output(BAC_RAIL_5V_MAIN, 120),
+		     "PGOOD high, no output, twice");
 	zassert_true(roci_power_check_rail_output(BAC_RAIL_5V_MAIN, 120), "still missing");
 	zassert_false(roci_power_check_rail_output(BAC_RAIL_5V_MAIN, 2500),
 		      "half the nominal counts as present");
+	zassert_false(roci_power_check_rail_output(BAC_RAIL_5V_MAIN, 120),
+		      "a present reading starts the count again");
+	zassert_false(roci_power_check_rail_output(BAC_RAIL_3V3_MAIN, 1649));
 	zassert_true(roci_power_check_rail_output(BAC_RAIL_3V3_MAIN, 1649));
 	zassert_false(roci_power_check_rail_output(BAC_RAIL_3V3_MAIN, 3290));
 

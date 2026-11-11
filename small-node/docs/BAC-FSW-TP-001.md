@@ -1,8 +1,8 @@
 # CSP over CAN Proof-of-Concept Test Procedure
 
 **Document ID:** BAC-FSW-TP-001
-**Version:** 0.1.1 (Draft)
-**Date:** 2026-11-09
+**Version:** 0.1.2 (Draft)
+**Date:** 2026-11-10
 **Status:** Draft
 **License:** CC BY-SA 4.0
 
@@ -96,6 +96,11 @@ The PoC covers six tests of increasing complexity:
 - **Sample point:** 87.5%
 - **Termination:** 120 ohm between CANH and CANL at each bus end
 - **Console:** USART1 (PA9/PA10) via MicroMod USB-serial, 115200 baud
+
+> **On the EPS main board** (`eps_stm32f405`), the T1 to T5 images, `eps_t4.conf`
+> in the CI matrix among them, never pulse WDI_EXT, and U802 cannot be switched
+> off (main board README §9.2). Keep JP803 open for them: with it closed, U802
+> resets the MCU every 6.3 to 11.6 s.
 
 ---
 
@@ -474,5 +479,6 @@ T6 is an option on top of the EPS node app (`BAC_NODE_EPS`), not a runtime mode.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 0.1.2 | 2026-11-10 | Gui (community) | Section 2.3: keep JP803 open for the PoC images on the EPS main board, which never pulse WDI_EXT. |
 | 0.1.1 | 2026-11-09 | Gui (community) | T6 procedure in section 6.6: the fault it covers, the nodes each bus needs, the timeline the EPS node logs and how to read it. T6 options in Appendix B. |
 | 0.1.0 | 2026-02-28 | BAC Contributors | Initial draft – PoC test procedures, hardware setup, build instructions |

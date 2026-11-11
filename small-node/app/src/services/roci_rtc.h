@@ -22,8 +22,9 @@ enum roci_rtc_plan {
 	ROCI_RTC_RESET_THEN_FRESH, /**< reset the backup domain first, so RTCSEL can change */
 };
 
-/** Plan from the backup-register marker, the calendar INITS flag and the RTCSEL found at boot. */
-enum roci_rtc_plan roci_rtc_plan(bool marker, bool inits, enum roci_rtc_source rtcsel);
+/** Plan from the marker, INITS, RTCSEL and power_lost, a POR or BOR, across which no LSI runs. */
+enum roci_rtc_plan roci_rtc_plan(bool marker, bool inits, enum roci_rtc_source rtcsel,
+				 bool power_lost);
 
 /** Poll ready() about once per millisecond for up to timeout_ms. @return true once it is ready. */
 bool roci_rtc_wait(bool (*ready)(void), uint32_t timeout_ms);

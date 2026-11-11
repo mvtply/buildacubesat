@@ -30,9 +30,16 @@ ZTEST(inhibit, test_rf_en_then_hdrm_en_timeline)
 	zassert_equal(bac_rf_en_set(true), -EACCES);
 	zassert_equal(level(&rf_en), 0);
 
+	zassert_equal(bac_rf_en_set(false), 0, "a force before the deadline is accepted");
+	zassert_equal(bac_inhibit_state(), BAC_INHIBIT_ST_RF_FORCED_LOW);
+
 	k_sleep(K_MSEC(CONFIG_BAC_RF_INHIBIT_S * MSEC_PER_SEC + 200));
 	zassert_equal(bac_rf_inhibit_left_s(), 0U);
-	zassert_equal(level(&rf_en), 1);
+	zassert_equal(level(&rf_en), 0, "the force holds the line low past the deadline");
+	zassert_equal(bac_inhibit_state(), BAC_INHIBIT_ST_RF_FORCED_LOW);
+
+	zassert_equal(bac_rf_en_set(true), 0);
+	zassert_equal(level(&rf_en), 1, "lifting the force after the deadline releases the line");
 	zassert_equal(bac_inhibit_state(), BAC_INHIBIT_ST_RF_EN);
 
 	zassert_equal(bac_rf_en_set(false), 0);

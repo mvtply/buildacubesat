@@ -59,7 +59,7 @@ bool roci_power_pgood_valid(enum bac_pwr_rail rail);
 
 /**
  * Cross-check a regulator rail against its INA219 bus voltage; one FDIR error per episode.
- * @return true while PGOOD is valid and high but the output is under half its nominal.
+ * @return true from the second reading in a row of a valid PGOOD high and under half the nominal.
  */
 bool roci_power_check_rail_output(enum bac_pwr_rail rail, uint16_t bus_mV);
 

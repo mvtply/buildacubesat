@@ -586,7 +586,7 @@ void CspBridgeTester ::test_read_mcu_param() {
     ASSERT_CMD_RESPONSE(0, CspBridge::OPCODE_READ_MCU_PARAM, 42, Fw::CmdResponse::EXECUTION_ERROR);
     this->clearHistory();
 
-    resp.param_id = BAC_PARAM_CHG_RANGE_MA;
+    resp.param_id = BAC_PARAM_RANGE_CHG_MA;
     resp.status = 0;
     resp.value = 2000;
     std::memcpy(this->replyData, &resp, sizeof(resp));
