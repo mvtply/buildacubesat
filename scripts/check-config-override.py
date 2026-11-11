@@ -17,6 +17,15 @@ OVERRIDES = [
         "Svc/Subtopologies/ComCcsds/ComCcsdsConfig/ComCcsdsConfig.fpp",
         ["-        constant tlm         = 2", "+        constant tlm         = 1"],
     ),
+    (
+        "large-node/fprime/BacSbc/Os/Linux/Memory.cpp",
+        "Os/Linux/Memory.cpp",
+        [
+            "-    memory_usage.used = info.freeram * info.mem_unit;",
+            "+    memory_usage.used = (info.totalram - info.freeram) * info.mem_unit;",
+        ],
+    ),
+    ("large-node/fprime/BacSbc/Os/Linux/DefaultMemory.cpp", "Os/Linux/DefaultMemory.cpp", []),
 ]
 
 
