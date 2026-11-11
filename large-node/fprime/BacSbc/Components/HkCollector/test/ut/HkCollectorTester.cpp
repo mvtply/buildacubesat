@@ -139,6 +139,8 @@ void HkCollectorTester ::test_ina260_nominal() {
     ASSERT_TLM_auxVoltage(0, 3300);
     ASSERT_TLM_auxCurrent(0, 62);
     ASSERT_TLM_auxPower(0, 160);
+    ASSERT_TLM_sensorStatus(0, 0x7);
+    ASSERT_TLM_imuTemp_SIZE(0);
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
     ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
 }
@@ -152,8 +154,12 @@ void HkCollectorTester ::test_sensor_fail_edge() {
     this->invoke_to_schedIn(0, 0);
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(1);
     ASSERT_EVENTS_SENSOR_READ_FAIL(0, "INA260 aux", static_cast<I32>(Drv::I2cStatus::I2C_READ_ERR));
-    // main channel still updated on the failing cycle
+    // main channel still updated on the failing cycle, the aux channels not sent at all
     ASSERT_TLM_mainVoltage(0, 5000);
+    ASSERT_TLM_auxVoltage_SIZE(0);
+    ASSERT_TLM_auxCurrent_SIZE(0);
+    ASSERT_TLM_auxPower_SIZE(0);
+    ASSERT_TLM_sensorStatus(0, 0x5);
     this->clearHistory();
 
     // Cycle 2: still failing -> stays quiet (edge-triggered, no 1 Hz spam)
@@ -170,6 +176,48 @@ void HkCollectorTester ::test_sensor_fail_edge() {
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
     ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
     ASSERT_TLM_auxVoltage(0, 3300);
+    ASSERT_TLM_sensorStatus(0, 0x7);
+}
+
+void HkCollectorTester ::test_each_sensor_edge() {
+    this->primeInaRegisters();
+    this->queueRotationVector(1, 2, 3, 4);
+
+    // Cycle 1: the main monitor fails
+    m_mainIna.ok = false;
+    this->invoke_to_schedIn(0, 0);
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(1);
+    ASSERT_EVENTS_SENSOR_READ_FAIL(0, "INA260 main", static_cast<I32>(Drv::I2cStatus::I2C_READ_ERR));
+    ASSERT_TLM_sensorStatus(0, 0x6);
+    this->clearHistory();
+
+    // Cycle 2: the aux monitor fails too, and logs its own edge
+    m_auxIna.ok = false;
+    m_imuFrameNext = 0;
+    this->invoke_to_schedIn(0, 0);
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(1);
+    ASSERT_EVENTS_SENSOR_READ_FAIL(0, "INA260 aux", static_cast<I32>(Drv::I2cStatus::I2C_READ_ERR));
+    ASSERT_TLM_mainVoltage_SIZE(0);
+    ASSERT_TLM_auxVoltage_SIZE(0);
+    ASSERT_TLM_sensorStatus(0, 0x4);
+    this->clearHistory();
+
+    // Cycle 3: both still fail and stay quiet
+    m_imuFrameNext = 0;
+    this->invoke_to_schedIn(0, 0);
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
+    this->clearHistory();
+
+    // Cycle 4: both answer again
+    m_mainIna.ok = true;
+    m_auxIna.ok = true;
+    m_imuFrameNext = 0;
+    this->invoke_to_schedIn(0, 0);
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
+    ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
+    ASSERT_TLM_mainVoltage(0, 5000);
+    ASSERT_TLM_auxVoltage(0, 3300);
+    ASSERT_TLM_sensorStatus(0, 0x7);
 }
 
 void HkCollectorTester ::test_imu_rotation_vector() {
@@ -200,11 +248,12 @@ void HkCollectorTester ::test_imu_wrong_channel() {
 
     this->invoke_to_schedIn(0, 0);
 
-    // The IMU miss surfaces on the edge event and the quaternion stays put
+    // The IMU miss surfaces on the edge event and the quaternion is not sent
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(1);
     ASSERT_EVENTS_SENSOR_READ_FAIL(0, "BNO086", static_cast<I32>(Drv::I2cStatus::I2C_READ_ERR));
-    ASSERT_TLM_imuQuatX(0, 0);
-    ASSERT_TLM_imuQuatW(0, 0);
+    ASSERT_TLM_imuQuatX_SIZE(0);
+    ASSERT_TLM_imuQuatW_SIZE(0);
+    ASSERT_TLM_sensorStatus(0, 0x3);
     // Power telemetry is unaffected by the IMU miss
     ASSERT_TLM_mainVoltage(0, 5000);
 }

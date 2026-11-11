@@ -44,8 +44,11 @@ class HkCollector final : public HkCollectorComponentBase {
                         U32 key               //!< The key value
                         ) override;
 
-    //! Read all local I2C sensors and write telemetry.
+    //! Read all local I2C sensors and write the telemetry of those that answered.
     void readSensors();
+
+    //! Log SENSOR_READ_FAIL when the sensor of bit stopped answering this cycle.
+    void reportFailure(Drv::I2cStatus status, U8 bit, const char* sensor);
 
     //! Read voltage/current/power from an INA260 via the Linux I2C driver.
     //! @param addr  7-bit I2C address
@@ -114,10 +117,8 @@ class HkCollector final : public HkCollectorComponentBase {
     // Outbound SHTP sequence number for the BNO086 control channel.
     U8 m_imuSeq;
 
-    // True while the power monitors were readable on the last cycle. Used to log
-    // a read failure only on the OK->FAIL edge (avoids 1 Hz warning spam when the
-    // bus or sensors are absent, e.g. on the dev board / native host).
-    bool m_sensorsReady;
+    // sensorStatus of the last cycle, so each failure logs once, on its edge.
+    U8 m_sensorStatus;
 };
 
 }  // namespace BacSbc

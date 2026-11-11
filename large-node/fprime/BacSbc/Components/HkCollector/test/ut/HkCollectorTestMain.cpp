@@ -16,6 +16,11 @@ TEST(Sensors, FailEdge) {
     tester.test_sensor_fail_edge();
 }
 
+TEST(Sensors, EachSensorEdge) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_each_sensor_edge();
+}
+
 TEST(Imu, RotationVector) {
     BacSbc::HkCollectorTester tester;
     tester.test_imu_rotation_vector();

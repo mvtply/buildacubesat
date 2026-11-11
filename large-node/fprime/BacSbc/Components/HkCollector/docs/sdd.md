@@ -20,7 +20,7 @@ The CM5 dev board exposes no `/dev/i2c-1`, so the IMU path cannot be exercised
 there; it is validated only on the real carrier.
 
 The BNO086 SH-2 firmware exposes no ambient-temperature report alongside the
-rotation vector, so the `imuTemp` channel is left reserved (unchanged). See #86.
+rotation vector, so the `imuTemp` channel is left reserved and is never sent. See #86.
 
 ## Port Descriptions
 | Name | Description |
@@ -34,8 +34,15 @@ rotation vector, so the `imuTemp` channel is left reserved (unchanged). See #86.
 | mainVoltage / mainCurrent / mainPower | INA260 main-rail power monitor |
 | auxVoltage / auxCurrent / auxPower | INA260 aux-rail power monitor |
 | imuQuatW / imuQuatX / imuQuatY / imuQuatZ | BNO086 rotation vector (Q14) |
+| sensorStatus | Sensors that answered on the last cycle: bit 0 INA260 main, bit 1 INA260 aux, bit 2 BNO086 |
+
+A sensor that does not answer sends none of its channels, so the ground sees
+no value instead of a zero that reads like a measurement; `sensorStatus` says
+which sensors answered, and SENSOR_READ_FAIL comes once per sensor, when it
+stops answering.
 
 ## Change Log
 | Date | Description |
 |---|---|
 | 2026-06 | Add BNO086 rotation vector over SHTP; document IMU hardware caveats |
+| 2026-11 | Send a sensor's channels only when it answered; `sensorStatus`; one SENSOR_READ_FAIL per sensor edge |

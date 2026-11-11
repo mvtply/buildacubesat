@@ -47,6 +47,9 @@ class HkCollectorTester : public HkCollectorGTestBase {
     //! SENSOR_READ_FAIL only on the OK->FAIL edge, recovery goes quiet
     void test_sensor_fail_edge();
 
+    //! Each sensor logs its own failure edge, also while another already fails
+    void test_each_sensor_edge();
+
     //! BNO086 rotation-vector report parsed from an SHTP frame
     void test_imu_rotation_vector();
 

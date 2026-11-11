@@ -60,6 +60,9 @@ module BacSbc {
         telemetry imuTemp: I16 \
             format "{} dC"
 
+        @ Sensors that answered on the last cycle: bit 0 INA260 main, bit 1 INA260 aux, bit 2 BNO086.
+        telemetry sensorStatus: U8
+
         # ------------------------------------------------------------------
         # Events
         # ------------------------------------------------------------------

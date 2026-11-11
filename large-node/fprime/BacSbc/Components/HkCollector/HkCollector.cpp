@@ -12,6 +12,13 @@
 
 namespace BacSbc {
 
+namespace {
+constexpr U8 SENSOR_INA260_MAIN = 0x1U;
+constexpr U8 SENSOR_INA260_AUX = 0x2U;
+constexpr U8 SENSOR_BNO086 = 0x4U;
+constexpr U8 SENSORS_ALL = static_cast<U8>(SENSOR_INA260_MAIN | SENSOR_INA260_AUX | SENSOR_BNO086);
+}  // namespace
+
 // ------------------------------------------------------------------
 // Component construction and destruction
 // ------------------------------------------------------------------
@@ -31,7 +38,7 @@ HkCollector ::HkCollector(const char* compName)
       m_imuTemp_dC(0),
       m_imuConfigured(false),
       m_imuSeq(0),
-      m_sensorsReady(true) {}
+      m_sensorStatus(SENSORS_ALL) {}
 
 // ------------------------------------------------------------------
 // Sensor reads
@@ -53,37 +60,41 @@ void HkCollector::readSensors() {
     const Drv::I2cStatus imuStatus =
         m_imuConfigured ? this->readImu() : Drv::I2cStatus(Drv::I2cStatus::I2C_OPEN_ERR);
 
-    const bool ok = (mainStatus == Drv::I2cStatus::I2C_OK) &&
-                    (auxStatus == Drv::I2cStatus::I2C_OK) && (imuStatus == Drv::I2cStatus::I2C_OK);
-
-    // Write all telemetry channels
-    this->tlmWrite_mainVoltage(m_mainVoltage_mV);
-    this->tlmWrite_mainCurrent(m_mainCurrent_mA);
-    this->tlmWrite_mainPower(m_mainPower_mW);
-    this->tlmWrite_auxVoltage(m_auxVoltage_mV);
-    this->tlmWrite_auxCurrent(m_auxCurrent_mA);
-    this->tlmWrite_auxPower(m_auxPower_mW);
-    this->tlmWrite_imuQuatW(m_imuQuatW);
-    this->tlmWrite_imuQuatX(m_imuQuatX);
-    this->tlmWrite_imuQuatY(m_imuQuatY);
-    this->tlmWrite_imuQuatZ(m_imuQuatZ);
-    this->tlmWrite_imuTemp(m_imuTemp_dC);
-
-    if (ok) {
-        this->log_DIAGNOSTIC_SENSOR_READ_OK();
-    } else if (m_sensorsReady) {
-        // Log once on the OK->FAIL edge, with the actual I2C status code.
-        if (mainStatus != Drv::I2cStatus::I2C_OK) {
-            this->log_WARNING_HI_SENSOR_READ_FAIL(Fw::String("INA260 main"), static_cast<I32>(mainStatus.e));
-        }
-        if (auxStatus != Drv::I2cStatus::I2C_OK) {
-            this->log_WARNING_HI_SENSOR_READ_FAIL(Fw::String("INA260 aux"), static_cast<I32>(auxStatus.e));
-        }
-        if (imuStatus != Drv::I2cStatus::I2C_OK) {
-            this->log_WARNING_HI_SENSOR_READ_FAIL(Fw::String("BNO086"), static_cast<I32>(imuStatus.e));
-        }
+    // A sensor that did not answer sends nothing, so the ground never takes a zero for a reading.
+    if (mainStatus == Drv::I2cStatus::I2C_OK) {
+        this->tlmWrite_mainVoltage(m_mainVoltage_mV);
+        this->tlmWrite_mainCurrent(m_mainCurrent_mA);
+        this->tlmWrite_mainPower(m_mainPower_mW);
     }
-    m_sensorsReady = ok;
+    if (auxStatus == Drv::I2cStatus::I2C_OK) {
+        this->tlmWrite_auxVoltage(m_auxVoltage_mV);
+        this->tlmWrite_auxCurrent(m_auxCurrent_mA);
+        this->tlmWrite_auxPower(m_auxPower_mW);
+    }
+    if (imuStatus == Drv::I2cStatus::I2C_OK) {
+        this->tlmWrite_imuQuatW(m_imuQuatW);
+        this->tlmWrite_imuQuatX(m_imuQuatX);
+        this->tlmWrite_imuQuatY(m_imuQuatY);
+        this->tlmWrite_imuQuatZ(m_imuQuatZ);
+    }
+
+    const U8 status = static_cast<U8>(((mainStatus == Drv::I2cStatus::I2C_OK) ? SENSOR_INA260_MAIN : 0U) |
+                                      ((auxStatus == Drv::I2cStatus::I2C_OK) ? SENSOR_INA260_AUX : 0U) |
+                                      ((imuStatus == Drv::I2cStatus::I2C_OK) ? SENSOR_BNO086 : 0U));
+    this->tlmWrite_sensorStatus(status);
+    this->reportFailure(mainStatus, SENSOR_INA260_MAIN, "INA260 main");
+    this->reportFailure(auxStatus, SENSOR_INA260_AUX, "INA260 aux");
+    this->reportFailure(imuStatus, SENSOR_BNO086, "BNO086");
+    if (status == SENSORS_ALL) {
+        this->log_DIAGNOSTIC_SENSOR_READ_OK();
+    }
+    m_sensorStatus = status;
+}
+
+void HkCollector::reportFailure(Drv::I2cStatus status, U8 bit, const char* sensor) {
+    if ((status != Drv::I2cStatus::I2C_OK) && ((m_sensorStatus & bit) != 0)) {
+        this->log_WARNING_HI_SENSOR_READ_FAIL(Fw::String(sensor), static_cast<I32>(status.e));
+    }
 }
 
 // ------------------------------------------------------------------
