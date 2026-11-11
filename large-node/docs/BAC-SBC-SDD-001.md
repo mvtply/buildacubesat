@@ -1,8 +1,8 @@
 # BAC-SBC-SDD-001 – SBC Software Design Description
 
 **Document ID:** BAC-SBC-SDD-001
-**Version:** 0.9.1 (Draft)
-**Date:** 2026-08-28
+**Version:** 0.9.2 (Draft)
+**Date:** 2026-11-10
 **Status:** Draft – aarch64 Yocto image, networking, GDS and RAUC A/B OTA validated on CM5 hardware
 **License:** CC BY-SA 4.0
 
@@ -242,9 +242,13 @@ pattern specifiers to define connections:
 | Explicit: RateGroups | Connects rate group driver → rate groups → scheduled components |
 | Explicit: Health | Connects health pings for BAC custom components (cspBridge, hkCollector, camCapture) |
 
-Rate group schedule:
-- **1 Hz**: hkCollector, cspBridge, health, fileDownlink, tlmSend, comQueue, cmdDisp
-- **0.1 Hz**: camCapture, cmdSeq
+Rate group schedule (`rateGroupDriver` divisors 1, 2 and 4 of the 1 Hz timer):
+- **1 Hz** (rateGroup1): tlmSend, fileDownlink, systemResources, comQueue, the
+  frame aggregator's timeout, hkCollector, cspBridge, fileManager and cmdDisp,
+  whose run sends the command counters
+- **0.5 Hz** (rateGroup2): cmdSeq
+- **0.25 Hz** (rateGroup3): health, the comms and data product buffer managers,
+  dpWriter, dpMgr and camCapture
 
 ## 7. Data Flow
 
@@ -405,3 +409,4 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.8.0 | 2026-06-12 | Gui (community) | Folded in the v2r1 carrier peripheral decisions: IMU BNO086 → BNO055 over UART (drops the SH-2 driver gap and the I2C clock-stretching risk), current sensing INA260 → INA228 + 20 mΩ shunt, MCP251863 CAN unchanged (v2 hardening). Updated §2.1, §4.2, §10.1 and §11. Refs bac-hardware #44, #45, #46 |
 | 0.9.0 | 2026-06-13 | Gui (community) | Reversed the IMU portion of 0.8.0: **keep the BNO086** instead of switching to the BNO055. Rationale: active part (BNO055 is NRND), stronger CEVA SH-2 fusion, and mag-independent rotation modes for magnetorquer-based detumble. Read via an F´ component using CEVA's open-source SH-2 driver (no kernel driver), moved to SPI/UART to avoid I2C clock stretching. INA228 and MCP251863 decisions unchanged. Refs #86, bac-hardware #46 |
 | 0.9.1 | 2026-08-29 | Gui (community) | Corrections against the built topology and the current hardware. The deployment imports `ComCcsds.Subtopology`, not ComFprime, so §3, §5, §7 and §9 name it correctly and the component list is replaced with what ComCcsds actually instantiates: it carries `Svc.Ccsds.TcDeframer` and `Svc.Ccsds.SpacePacketDeframer`, not `Svc.FprimeDeframer`. Consequently the GDS framing instruction is corrected: ComCcsds frames CCSDS space packets inside TM and TC transfer frames, which is the fprime-gds default, so no `--framing-selection` flag applies. The CM5 launcher never passed one. bacBus updated to v4r2 with the CAN H and L pin order corrected in §2.2. The `can0` open item closed with its root cause (missing `CONFIG_SPI_DW_MMIO` for the RP1 DesignWare SPI controller, #71). Header version corrected: it still read 0.7.0 while the revision history had reached 0.9.0. |
+| 0.9.2 | 2026-11-10 | Gui (community) | §6 rate group schedule as the topology has it, with `fileManager` and `cmdDisp` now on the 1 Hz group: without its `schedIn` the file manager never listed a directory, and without its `run` the command dispatcher never sent its counters. |

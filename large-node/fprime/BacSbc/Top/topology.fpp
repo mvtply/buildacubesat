@@ -118,6 +118,9 @@ module BacSbc {
       rateGroup1.RateGroupMemberOut[6] -> cspBridge.schedIn
       rateGroup1.RateGroupMemberOut[7] -> cspInterface.schedIn
 
+      rateGroup1.RateGroupMemberOut[8] -> FileHandling.fileManager.schedIn
+      rateGroup1.RateGroupMemberOut[9] -> CdhCore.cmdDisp.run
+
       # Rate group 2
       rateGroupDriver.CycleOut[Ports_RateGroups.rateGroup2] -> rateGroup2.CycleIn
       rateGroup2.RateGroupMemberOut[0] -> cmdSeq.schedIn
