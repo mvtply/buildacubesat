@@ -294,16 +294,18 @@ connects to the deployment via the ComCcsds subtopology components.
 - **Uplink**: fprime-gds → FrameAccumulator → TcDeframer → SpacePacketDeframer → FprimeRouter → CommandDispatcher → target component
 - **Downlink**: TlmSend/EventManager → ComQueue → SpacePacketFramer → TmFramer → ComStub → fprime-gds
 - **Telemetry packets**: `CdhCore.tlmSend` is a `Svc.TlmPacketizer` (`BacSbc/RociConfig/CdhCoreTlmConfig.fpp`)
-  with the packet set of `BacSbc/Top/BacSbcPackets.fppi`: eighteen packets by subsystem, each small node's
+  with the packet set of `BacSbc/Top/BacSbcPackets.fppi`: nineteen packets by subsystem, each small node's
   housekeeping and heartbeat count in a packet of their own, since a packet carries the time of its newest
-  channel. Every group starts as `ON_CHANGE_MIN_OR_EVERY_MAX` with minimum 0 and maximum 10: a packet goes out
-  on the 1 Hz cycle after one of its channels is written, and again every 10 cycles while none is, so a ground
-  that connects late has every channel within 10 s. `CONFIGURE_GROUP_RATES`, `ENABLE_GROUP` and `SET_LEVEL`
-  change that per group, and `SEND_PKT` sends a packet at once. Group 1 is the housekeeping, group 2 the
-  versions, the packetizer's own configuration and the cores past the fourth, which a CM5 never writes, so
-  that packet never goes out there. FPP refuses a channel that is in no packet and not omitted: a new channel
-  goes into a packet, or into the omit list with the library and custom versions, which BacSbc does not
-  declare.
+  channel. A packet goes out whole, a channel never written as 0, so each HkCollector sensor has a packet of
+  its own (`PowerMain`, `PowerAux`, `Imu`) and `sensorStatus` another (`Sensors`): a silent sensor writes none
+  of its channels and its packet never goes out. Every group starts as `ON_CHANGE_MIN_OR_EVERY_MAX` with
+  minimum 0 and maximum 10: a packet goes out on the 1 Hz cycle after one of its channels is written, and
+  again every 10 cycles while none is, so a ground that connects late has every channel within 10 s.
+  `CONFIGURE_GROUP_RATES`, `ENABLE_GROUP` and `SET_LEVEL` change that per group, and `SEND_PKT` sends a packet
+  at once. Group 1 is the housekeeping, group 2 the versions, the packetizer's own configuration and the cores
+  past the fourth, which a CM5 never writes, so that packet never goes out there. FPP refuses a channel that
+  is in no packet and not omitted: a new channel goes into a packet, or into the omit list with the library
+  and custom versions, which BacSbc does not declare.
 - **File transfer**: FileUplink/FileDownlink ↔ fprime-gds file browser
 
 The topology imports `ComCcsds.Subtopology`, which frames CCSDS space packets
@@ -429,4 +431,4 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.9.1 | 2026-08-29 | Gui (community) | Corrections against the built topology and the current hardware. The deployment imports `ComCcsds.Subtopology`, not ComFprime, so §3, §5, §7 and §9 name it correctly and the component list is replaced with what ComCcsds actually instantiates: it carries `Svc.Ccsds.TcDeframer` and `Svc.Ccsds.SpacePacketDeframer`, not `Svc.FprimeDeframer`. Consequently the GDS framing instruction is corrected: ComCcsds frames CCSDS space packets inside TM and TC transfer frames, which is the fprime-gds default, so no `--framing-selection` flag applies. The CM5 launcher never passed one. bacBus updated to v4r2 with the CAN H and L pin order corrected in §2.2. The `can0` open item closed with its root cause (missing `CONFIG_SPI_DW_MMIO` for the RP1 DesignWare SPI controller, #71). Header version corrected: it still read 0.7.0 while the revision history had reached 0.9.0. |
 | 0.9.2 | 2026-11-10 | Gui (community) | §6 rate group schedule as the topology has it, with `fileManager` and `cmdDisp` now on the 1 Hz group: without its `schedIn` the file manager never listed a directory, and without its `run` the command dispatcher never sent its counters. |
 | 0.9.3 | 2026-11-11 | Gui (community) | §6 `cspInterface` on the 1 Hz group, member 7 since #221. §4.4 what `MEMORY_USED` counts on Linux: total less free, the page cache included, so ground software sets no limit on it. |
-| 0.9.5 | 2026-11-12 | Gui (community) | §9 telemetry in packets: `TlmPacketizer` with the packet set of `BacSbcPackets.fppi`, every packet again at least every 10 s, so a ground that connects late has every channel. |
+| 0.9.5 | 2026-11-12 | Gui (community) | §9 telemetry in packets: `TlmPacketizer` with the packet set of `BacSbcPackets.fppi`, every packet again at least every 10 s, so a ground that connects late has every channel; one packet per HkCollector sensor, so a silent sensor sends no zeros. |

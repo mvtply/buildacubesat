@@ -117,10 +117,14 @@ telemetry packets BacSbcPackets {
     cspBridge.mcu2HbCount
   }
 
-  packet Power id 12 group 1 {
+  # One packet per HK sensor: a packet goes out whole, a silent sensor's channels as zeros.
+  packet PowerMain id 12 group 1 {
     hkCollector.mainVoltage
     hkCollector.mainCurrent
     hkCollector.mainPower
+  }
+
+  packet PowerAux id 19 group 1 {
     hkCollector.auxVoltage
     hkCollector.auxCurrent
     hkCollector.auxPower
