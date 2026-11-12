@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Fail if an fprime config override differs from upstream beyond its intended lines."""
+"""Fail if an fprime config override differs from upstream beyond its intended lines, listed here or in a
+file of them next to the override."""
 
 import difflib
 import os
@@ -16,6 +17,11 @@ OVERRIDES = [
         "large-node/fprime/BacSbc/RociConfig/ComCcsdsConfig.fpp",
         "Svc/Subtopologies/ComCcsds/ComCcsdsConfig/ComCcsdsConfig.fpp",
         ["-        constant tlm         = 2", "+        constant tlm         = 1"],
+    ),
+    (
+        "large-node/fprime/BacSbc/RociConfig/CdhCoreTlmConfig.fpp",
+        "Svc/Subtopologies/CdhCore/CdhCoreConfig/CdhCoreTlmConfig.fpp",
+        "large-node/fprime/BacSbc/RociConfig/CdhCoreTlmConfig.fpp.intended",
     ),
     (
         "large-node/fprime/BacSbc/Os/Linux/Memory.cpp",
@@ -36,6 +42,8 @@ def lines(path):
 def main():
     status = 0
     for override, upstream, intended in OVERRIDES:
+        if isinstance(intended, str):
+            intended = lines(REPO / intended)
         if not (FPRIME / upstream).exists():
             if CI:
                 print(f"FAIL  {override}: fprime submodule not initialised", file=sys.stderr)

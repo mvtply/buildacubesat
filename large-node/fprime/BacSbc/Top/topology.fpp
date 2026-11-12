@@ -56,7 +56,7 @@ module BacSbc {
   # Telemetry packets (only used when TlmPacketizer is used)
   # ----------------------------------------------------------------------
 
-    # include "BacSbcPackets.fppi"
+    include "BacSbcPackets.fppi"
 
   # ----------------------------------------------------------------------
   # Direct graph specifiers
