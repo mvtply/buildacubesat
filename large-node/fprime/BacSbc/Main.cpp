@@ -25,6 +25,7 @@
  */
 void print_usage(const char* app) {
     (void)printf("Usage: ./%s [options]\n-a\thostname/IP address\n-p\tport_number\n-c\tCAN interface (default: can0)\n"
+                 "-r\tCAN 2 interface for the failover (default: none)\n"
                  "-i\timage storage directory (default: /data/images)\n",
                  app);
 }
@@ -59,12 +60,13 @@ int main(int argc, char* argv[]) {
     // by the hardware, so it is deployment configuration rather than a build
     // constant. Left unset it keeps the TopologyState default.
     const CHAR* can_interface = nullptr;
+    const CHAR* redundant_can_interface = nullptr;
     const CHAR* image_dir = nullptr;
 
     Os::init();
 
     // Loop while reading the getopt supplied options
-    while ((option = getopt(argc, argv, "hp:a:c:i:")) != -1) {
+    while ((option = getopt(argc, argv, "hp:a:c:r:i:")) != -1) {
         switch (option) {
             // Handle the -a argument for address/hostname
             case 'a':
@@ -77,6 +79,10 @@ int main(int argc, char* argv[]) {
             // Handle the -c CAN interface argument
             case 'c':
                 can_interface = optarg;
+                break;
+            // Handle the -r CAN 2 interface argument
+            case 'r':
+                redundant_can_interface = optarg;
                 break;
             // Handle the -i image storage directory argument
             case 'i':
@@ -99,6 +105,7 @@ int main(int argc, char* argv[]) {
     if (can_interface != nullptr) {
         inputs.canInterface = can_interface;
     }
+    inputs.redundantCanInterface = redundant_can_interface;
     if (image_dir != nullptr) {
         inputs.imageStorageDir = image_dir;
     }

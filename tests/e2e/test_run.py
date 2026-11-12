@@ -17,6 +17,9 @@ name = Path(sys.argv[0]).name
 root = Path(os.environ['E2E_MOCK_DIR'])
 if name == 'ip':
     sys.exit(0)
+if name == 'cansend':
+    (root / 'cansend.args').write_text(' '.join(sys.argv[1:]))
+    sys.exit(0)
 if name == 'BacSbc' and os.environ.get('E2E_MOCK_EXIT'):
     print('INIT CAN: device: [vcan0]', flush=True)
     print('mock deployment exited', flush=True)
@@ -33,11 +36,17 @@ if name == 'candump':
 elif name == 'BacSbc':
     print('INIT CAN: device: [vcan0]', flush=True)
     time.sleep(float(os.environ.get('E2E_MOCK_STARTUP_DELAY', '0')))
-    print('CspInterface: initialized (interface=vcan0, node=24)', flush=True)
+    if '-r' in sys.argv:
+        print('CspInterface: initialized (interface=vcan0, node=24, redundant=vcan1)', flush=True)
+        print('CspInterface: bus off on vcan0, the default route moves to vcan1', flush=True)
+    else:
+        print('CspInterface: initialized (interface=vcan0, node=24)', flush=True)
     (root / 'sbc-ready').write_text(str(time.time()))
 if name == 'renode':
     began = time.monotonic()
     for line in sys.stdin:
+        with (root / 'renode.commands').open('a') as fh:
+            fh.write(line)
         if line.strip() == 'pause' and os.environ.get('E2E_MOCK_RENODE_CRASH'):
             print('System.ArgumentOutOfRangeException: mock RTC failure', flush=True)
             stop(None, None)
@@ -60,10 +69,10 @@ def running(pid):
 
 @unittest.skipUnless(os.name == 'posix' and Path('/proc').exists(), 'Linux runner lifecycle checks')
 class RunnerTests(unittest.TestCase):
-    def exercise(self, sig=None, early_exit=False, renode_crash=False, startup_delay=0):
+    def exercise(self, sig=None, early_exit=False, renode_crash=False, startup_delay=0, dual=False):
         with tempfile.TemporaryDirectory(prefix='bac-e2e-runner-') as tmp:
             root = Path(tmp)
-            for name in ('ip', 'candump', 'renode', 'BacSbc'):
+            for name in ('ip', 'candump', 'renode', 'BacSbc', 'cansend'):
                 executable = root / name
                 executable.write_text(MOCK)
                 executable.chmod(0o755)
@@ -79,7 +88,8 @@ class RunnerTests(unittest.TestCase):
                 proc = subprocess.Popen(
                     ['bash', str(RUNNER), '--eps-elf', str(elf), '--sbc-bin', str(root / 'BacSbc'),
                      '--out', str(root / 'logs'), '--seconds',
-                     '1' if early_exit or renode_crash or startup_delay else '120'],
+                     '1' if early_exit or renode_crash or startup_delay or dual else '120',
+                     *(('--vcan2', 'vcan1') if dual else ())],
                     env=env, stdout=output, stderr=subprocess.STDOUT, start_new_session=True)
                 try:
                     if sig is not None:
@@ -111,6 +121,13 @@ class RunnerTests(unittest.TestCase):
                             start_host = float(start_line.split()[2])
                             self.assertGreaterEqual(start_host, float((root / 'sbc-ready').read_text()))
                             self.assertIn('== 5. running for 1s ==', text)
+                        if dual:
+                            self.assertEqual((root / 'cansend.args').read_text(),
+                                             'vcan0 20000040#0000000000000000')
+                            commands = [line.split()[0] for line in
+                                        (root / 'renode.commands').read_text().splitlines()]
+                            self.assertEqual(commands[:3], ['pause', 'start', 'e2e_checkpoint'])
+                            self.assertIn('== 6. checks ==', text)
                     self.assertEqual(list((root / 'logs').glob('monitor.*')), [])
                     for pid_file in root.glob('*.pids'):
                         for pid in map(int, pid_file.read_text().split()):
@@ -144,6 +161,9 @@ class RunnerTests(unittest.TestCase):
 
     def test_observation_waits_for_delayed_interface_readiness(self):
         self.exercise(startup_delay=1.2)
+
+    def test_dual_bus_injects_bus_off_before_observation(self):
+        self.exercise(dual=True)
 
 
 if __name__ == '__main__':

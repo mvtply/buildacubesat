@@ -8,6 +8,7 @@
 #ifndef Roci_CspInterface_HPP
 #define Roci_CspInterface_HPP
 
+#include <Fw/Types/String.hpp>
 #include <Os/Task.hpp>
 #include "BacSbc/Components/CspInterface/CspInterfaceComponentAc.hpp"
 
@@ -38,7 +39,8 @@ class CspInterface final : public CspInterfaceComponentBase {
     //! Initialize libcsp and open the SocketCAN interface.
     //! Called after component construction and port connection.
     //! @param canInterface  SocketCAN interface name (e.g. "can0")
-    void configure(const char* canInterface);
+    //! @param redundantInterface  CAN 2, in standby until CAN 1 goes bus off; none when nullptr or empty
+    void configure(const char* canInterface, const char* redundantInterface = nullptr);
 
   private:
     // ----------------------------------------------------------------------
@@ -51,7 +53,7 @@ class CspInterface final : public CspInterfaceComponentBase {
                                     U8 cspPort,
                                     Fw::Buffer& payload) override;
 
-    //! Handler implementation for schedIn: the counters of the CAN interface as telemetry
+    //! Handler implementation for schedIn: the bus-off watch and the counters of both interfaces
     void schedIn_handler(FwIndexType portNum, U32 context) override;
 
     //! Handler implementation for cspTransact (send + one reply)
@@ -60,6 +62,15 @@ class CspInterface final : public CspInterfaceComponentBase {
                                         U8 cspPort,
                                         Fw::Buffer& txPayload,
                                         Fw::Buffer& rxPayload) override;
+
+    //! Read the bus-off error frames of CAN 1 that arrived since the last tick.
+    void watchBusOff();
+
+    //! CAN 1 is bus off: report it and move the default route to CAN 2, once.
+    void failover();
+
+    //! A raw socket on one interface that sees no data frame, only its bus-off error frames; -1 on failure.
+    static int openBusOffWatch(const char* name);
 
     // ------------------------------------------------------------------
     // Worker tasks
@@ -81,7 +92,18 @@ class CspInterface final : public CspInterfaceComponentBase {
     Os::Task m_routerTask;  //!< CSP router task handle (pumps csp_route_work)
     bool m_running;         //!< Worker task run flag
     bool m_cspInitialized;  //!< libcsp init success flag
-    const struct csp_iface_s* m_canIface;  //!< SocketCAN interface, nullptr until configure() opened it
+
+    // CAN 1, nullptr until configure() opened it.
+    struct csp_iface_s* m_canIface;
+    // CAN 2, nullptr without one.
+    struct csp_iface_s* m_can2Iface;
+    // Raw socket that sees only the bus-off error frames of CAN 1, -1 until open.
+    int m_busOffSock;
+    // The default route moved to CAN 2.
+    bool m_failedOver;
+    // SocketCAN names, for the events.
+    Fw::String m_canName;
+    Fw::String m_can2Name;
 };
 
 }  // namespace Roci

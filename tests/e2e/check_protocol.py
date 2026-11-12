@@ -16,6 +16,9 @@ What each check is actually worth:
 A check that passes on one side and fails on the other localises the fault to
 one implementation, which is the point of asserting on both.
 
+With --vcan2 the capture holds both buses, and the failover checks prove the
+deployment moved its route to CAN 2 after the bus off injected on CAN 1.
+
 The CFP2 identifier layout is fixed by libcsp (csp_if_can.h):
 
     bits 28..27  priority
@@ -82,8 +85,9 @@ CANDUMP_RE = re.compile(
 
 
 class Frame:
-    def __init__(self, ts, can_id, data):
+    def __init__(self, ts, can_id, data, iface="vcan0"):
         self.ts = ts
+        self.iface = iface
         self.can_id = can_id
         self.data = data
         self.dst = (can_id >> CFP2_DST_OFFSET) & CFP2_DST_MASK
@@ -111,7 +115,7 @@ def parse_candump(path):
             if not m:
                 continue
             data = bytes.fromhex(m.group("data").replace(" ", ""))
-            frames.append(Frame(float(m.group("ts")), int(m.group("canid"), 16), data))
+            frames.append(Frame(float(m.group("ts")), int(m.group("canid"), 16), data, m.group("iface")))
     return frames
 
 
@@ -260,16 +264,18 @@ def expected_frames(payload_len):
 def _fragment_runs(frames, dport):
     """Frame counts of each packet that began on the given destination port."""
     runs = []
-    current = None
+    # Packets interleave across buses and senders; each pair reassembles on its own.
+    current = {}
     for f in frames:
+        key = (f.iface, f.sender)
         if f.begin:
             ext = f.header_extension
-            current = 1 if ext and ext["dport"] == dport else None
-        elif current is not None:
-            current += 1
-        if current is not None and f.end:
-            runs.append(current)
-            current = None
+            current[key] = 1 if ext and ext["dport"] == dport else None
+        elif current.get(key) is not None:
+            current[key] += 1
+        if current.get(key) is not None and f.end:
+            runs.append(current[key])
+            current[key] = None
     return runs
 
 
@@ -300,16 +306,17 @@ def _reassemble(frames, dport):
 def _reassemble_timed(frames, dport):
     """Complete packets with the host timestamp of their final CAN frame."""
     packets = []
-    current = None
+    current = {}
     for f in frames:
+        key = (f.iface, f.sender)
         if f.begin:
             ext = f.header_extension
-            current = bytearray(f.data[4:]) if ext and ext["dport"] == dport else None
-        elif current is not None:
-            current += f.data
-        if current is not None and f.end:
-            packets.append((f.ts, bytes(current)))
-            current = None
+            current[key] = bytearray(f.data[4:]) if ext and ext["dport"] == dport else None
+        elif current.get(key) is not None:
+            current[key] += f.data
+        if current.get(key) is not None and f.end:
+            packets.append((f.ts, bytes(current[key])))
+            current[key] = None
     return packets
 
 
@@ -497,6 +504,26 @@ def check_deployment(rep, log, minimum_heartbeats=1):
     )
 
 
+def check_failover(rep, frames, log, vcan, vcan2):
+    """The route moved to CAN 2 on the bus off injected on CAN 1, before the SBC sent anything."""
+    rep.check("deployment opened CAN 2", f"redundant={vcan2})" in log, "")
+    rep.check(
+        "deployment failed over to CAN 2",
+        f"CspInterface: bus off on {vcan}, the default route moves to {vcan2}" in log,
+        f"after the bus off injected on {vcan}",
+    )
+    sbc = [f for f in frames if f.sender == NODE_SBC]
+    on_can2 = [f for f in sbc if f.iface == vcan2]
+    rep.check("SBC transmitted on CAN 2 only", sbc and len(on_can2) == len(sbc),
+              f"{len(on_can2)} of {len(sbc)} frames on {vcan2}")
+    eps = [f for f in frames if f.sender == NODE_EPS]
+    on_can1 = [f for f in eps if f.iface == vcan]
+    rep.check("EPS stayed on CAN 1", eps and len(on_can1) == len(eps),
+              f"{len(on_can1)} of {len(eps)} frames on {vcan}")
+    time_msgs = _reassemble(on_can2, PORT_TIME)
+    rep.check("time message sent on CAN 2", len(time_msgs) > 0, f"{len(time_msgs)} packets")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--candump", required=True, help="candump -ta capture of the run")
@@ -504,6 +531,8 @@ def main():
     ap.add_argument("--renode-log", required=True, help="Renode stdout with observation checkpoints")
     ap.add_argument("--heartbeat-ms", type=int, default=500, help="firmware heartbeat interval (default: 500)")
     ap.add_argument("--hk-ms", type=int, default=1000, help="firmware HK publication interval (default: 1000)")
+    ap.add_argument("--vcan", default="vcan0", help="CAN 1 interface (default: vcan0)")
+    ap.add_argument("--vcan2", help="CAN 2 interface of a failover run")
     args = ap.parse_args()
     if args.heartbeat_ms <= 0 or args.hk_ms <= 0:
         ap.error("publication intervals must be positive")
@@ -531,6 +560,9 @@ def main():
 
     rep.begin("Link quality, from the reassembled housekeeping:")
     check_link_quality(rep, frames)
+    if args.vcan2:
+        rep.begin("Failover, CAN 1 bus off to CAN 2:")
+        check_failover(rep, frames, log, args.vcan, args.vcan2)
     return rep.render()
 
 

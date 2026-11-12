@@ -49,7 +49,7 @@ module Roci {
         @ Received packets delivered to the client.
         output port cspRecv: Roci.CspRecv
 
-        @ Rate group tick: writes the counters of the CAN interface.
+        @ Rate group tick: watches CAN 1 for bus off and writes the counters of both interfaces.
         sync input port schedIn: Svc.Sched
 
         # ------------------------------------------------------------------
@@ -74,6 +74,27 @@ module Roci {
         @ CAN frames that fit no transfer in progress, short first frames, lost fragments
         telemetry canFrame: U32
 
+        @ Interface of the default route: 1 for CAN 1, 2 for CAN 2 after a failover
+        telemetry canRoute: U8
+
+        @ Packets the CAN 2 interface took for transmission
+        telemetry can2Tx: U32
+
+        @ Packets the CAN 2 interface refused, and received packets the full router queue dropped
+        telemetry can2TxError: U32
+
+        @ Duplicates the deduplication discarded on CAN 2; 0 while deduplication is off
+        telemetry can2Drop: U32
+
+        @ Packets the router took from the CAN 2 interface
+        telemetry can2Rx: U32
+
+        @ CAN 2 transfers larger than a packet buffer, or packets the router refused
+        telemetry can2RxError: U32
+
+        @ CAN 2 frames that fit no transfer in progress, short first frames, lost fragments
+        telemetry can2Frame: U32
+
         # ------------------------------------------------------------------
         # Events
         # ------------------------------------------------------------------
@@ -97,6 +118,21 @@ module Roci {
         ) \
             severity warning high \
             format "CspInterface: error - {}"
+
+        @ The CAN 1 controller went bus off; re-armed by a tick with no bus off.
+        event BUS_OFF(
+            iface: string size 16 @< SocketCAN interface
+        ) \
+            severity warning high \
+            format "CspInterface: {} is bus off" \
+            throttle 5
+
+        @ The default route moved to CAN 2 for good: there is no fail back.
+        event FAILOVER(
+            iface: string size 16 @< SocketCAN interface that carries the route now
+        ) \
+            severity warning high \
+            format "CspInterface: the default route moves to {}"
 
         @ A send or transaction toward one node and port failed; re-armed by the next success.
         event SEND_FAILED(

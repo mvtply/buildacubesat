@@ -13,7 +13,7 @@ checker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(checker)
 
 
-def packet(ts, sender, dst, port, payload):
+def packet(ts, sender, dst, port, payload, iface="vcan0"):
     ext = ((sender << 18) | (port << 12)).to_bytes(4, "big")
     chunks = [ext + payload[:4]]
     chunks.extend(payload[i:i + 8] for i in range(4, len(payload), 8))
@@ -22,7 +22,7 @@ def packet(ts, sender, dst, port, payload):
         can_id = (dst << 13) | (sender << 7) | ((i % 8) << 2)
         can_id |= 2 if i == 0 else 0
         can_id |= 1 if i == len(chunks) - 1 else 0
-        frames.append(checker.Frame(ts, can_id, chunk))
+        frames.append(checker.Frame(ts, can_id, chunk, iface))
     return frames
 
 
@@ -51,20 +51,82 @@ def health(frames, log):
     return rep
 
 
-def run_checker(frames, sbc, renode):
+def run_checker(frames, sbc, renode, extra=()):
     """Exercise the CLI routing of full-capture and timed-window checks."""
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         can_path, sbc_path, renode_path = [root / name for name in ("can", "sbc", "renode")]
         can_path.write_text("\n".join(
-            f"({f.ts:.6f}) vcan0 {f.can_id:08X} [{len(f.data)}] {f.data.hex(' ')}"
+            f"({f.ts:.6f}) {f.iface} {f.can_id:08X} [{len(f.data)}] {f.data.hex(' ')}"
             for f in frames))
         sbc_path.write_text(sbc)
         renode_path.write_text(renode)
         return subprocess.run(
             [sys.executable, checker.__file__, "--candump", str(can_path),
-             "--sbc-log", str(sbc_path), "--renode-log", str(renode_path)],
+             "--sbc-log", str(sbc_path), "--renode-log", str(renode_path), *extra],
             capture_output=True, text=True)
+
+
+FAILOVER_LOG = ("CspInterface: initialized (interface=vcan0, node=24, redundant=vcan1)\n"
+                "CspInterface: bus off on vcan0, the default route moves to vcan1\n")
+
+
+def failover_fixture(sbc_iface="vcan1", eps_iface="vcan0"):
+    frames, log, renode = fixture()
+    frames = [f for f in frames if f.sender != checker.NODE_SBC]
+    for f in frames:
+        f.iface = eps_iface
+    frames.extend(packet(1001, checker.NODE_SBC, checker.NODE_EPS, 10, bytes(10), sbc_iface))
+    frames.sort(key=lambda f: f.ts)
+    return frames, FAILOVER_LOG + log, renode
+
+
+def failover(frames, log):
+    rep = checker.Report()
+    checker.check_failover(rep, frames, log, "vcan0", "vcan1")
+    return {name: ok for _, name, ok, _ in rep.results}
+
+
+class FailoverTests(unittest.TestCase):
+    def test_route_on_can2_passes(self):
+        frames, log, _ = failover_fixture()
+        self.assertTrue(all(failover(frames, log).values()))
+
+    def test_sbc_left_on_can1_fails(self):
+        frames, log, _ = failover_fixture(sbc_iface="vcan0")
+        results = failover(frames, log)
+        self.assertFalse(results["SBC transmitted on CAN 2 only"])
+        self.assertFalse(results["time message sent on CAN 2"])
+
+    def test_eps_heard_on_can2_fails(self):
+        frames, log, _ = failover_fixture(eps_iface="vcan1")
+        self.assertFalse(failover(frames, log)["EPS stayed on CAN 1"])
+
+    def test_no_failover_line_fails(self):
+        frames, log, _ = failover_fixture()
+        results = failover(frames, log.replace("bus off on vcan0", "bus on"))
+        self.assertFalse(results["deployment failed over to CAN 2"])
+        self.assertTrue(results["deployment opened CAN 2"])
+
+    def test_silent_sbc_fails(self):
+        frames, log, _ = failover_fixture()
+        frames = [f for f in frames if f.sender != checker.NODE_SBC]
+        self.assertFalse(failover(frames, log)["SBC transmitted on CAN 2 only"])
+
+    def test_packets_interleaved_across_buses_reassemble(self):
+        hk = packet(1000.0, checker.NODE_EPS, checker.NODE_SBC, 11, bytes(range(64)))
+        time_msg = packet(1000.0, checker.NODE_SBC, checker.NODE_EPS, 10, bytes(10), "vcan1")
+        frames = hk[:3] + time_msg + hk[3:]
+        self.assertEqual(checker._reassemble(frames, 11), [bytes(range(64))])
+        self.assertEqual(checker._fragment_runs(frames, 11), [9])
+        self.assertEqual(checker._reassemble(frames, 10), [bytes(10)])
+
+    def test_cli_runs_the_failover_checks_with_vcan2(self):
+        frames, log, renode = failover_fixture()
+        result = run_checker(frames, log, renode, ("--vcan2", "vcan1"))
+        self.assertIn("Failover, CAN 1 bus off to CAN 2:", result.stdout)
+        self.assertIn("PASS  SBC transmitted on CAN 2 only", result.stdout)
+        self.assertNotIn("Failover", run_checker(frames, log, renode).stdout)
 
 
 class RunHealthTests(unittest.TestCase):

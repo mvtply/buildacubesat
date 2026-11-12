@@ -89,6 +89,21 @@ docker run --rm --cap-add NET_ADMIN \
 `NET_ADMIN` is required to create the vcan interface inside the namespace. No
 ports are published; nothing is reachable from outside the container.
 
+## Failover Run
+
+`--vcan2 vcan1` adds the second bus. The EPS CAN 2 goes to its own hub,
+bridged to `vcan1` (`eps-socketcan-dual.resc`), the deployment starts with
+`-r vcan1`, and the capture records both buses. Renode is paused after the
+first frame, so the EPS stays silent while the runner writes a bus-off error
+frame (`20000040#`, `CAN_ERR_FLAG | CAN_ERR_BUSOFF`) on `vcan0` and waits for
+the deployment to report the failover; then the EPS runs again. Only a socket
+with that error mask, the deployment's bus-off watch, receives the frame.
+
+The run then has to show the route on CAN 2: the deployment opened it and
+failed over, every frame it sent is on `vcan1`, among them the time message,
+and the EPS, which saw no fault of its own, stayed on `vcan0`. The checks of
+the plain run apply as well, with each bus and sender reassembled apart.
+
 The exit status is the result: zero when every check passes, one otherwise.
 Logs and the CAN capture are left in `e2e-out/` for inspection.
 
@@ -194,7 +209,7 @@ These cover healthy traffic at different simulator speeds, Renode exceptions,
 an early burst followed by silence, duration-scaled counts, incomplete packets,
 startup/end exclusion from timed checks, malformed boot frames through the CLI,
 delayed SBC readiness, long runs with 1.5-second HK cycles, timing boundaries,
-custom intervals, invalid checkpoints and the checker's command-line exit status.
+custom intervals, invalid checkpoints, the failover checks and the checker's command-line exit status.
 On Linux, lightweight process
 doubles also exercise the real runner's SIGINT/SIGTERM cleanup and early
 deployment-exit handling, including child processes and the monitor FIFO.

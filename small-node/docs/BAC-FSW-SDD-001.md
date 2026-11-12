@@ -1,7 +1,7 @@
 # Build a CubeSat – Flight Software Architecture
 
 **Document ID:** BAC-FSW-SDD-001
-**Version:** 0.4.4 (Draft)
+**Version:** 0.4.5 (Draft)
 **Date:** 2026-11-12
 **Status:** Draft – Community Review
 **License:** CC BY-SA 4.0
@@ -1502,6 +1502,7 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | 0.4.1 | 2026-08-28 | G. Ito | Corrections against the current hardware: bacBus updated to v4r2 (AD-8, § signal allocation, references) with the CAN H and L pin order corrected, the EPS ADC named as the ADS1115, and the v2r3.1 sample-board caveat recorded (the manual ADS1115 rework does not bind consistently). |
 | 0.4.3 | 2026-11-12 | G. Ito | SBC application components: HkCollector reads the BNO086 alone. The v2 carrier has no power monitor of its own and the EPS reports the 3V3 and 5V rails, so the INA260 reads are gone. |
 | 0.4.4 | 2026-11-12 | G. Ito | SBC application components: HkCollector reads the BNO086 over SPI1, the v2 carrier's bus for it, and its status says what is left: the reads on the carrier. |
+| 0.4.5 | 2026-11-12 | G. Ito | R11: the SBC fails over the same way as the EPS, one way on a CAN 1 bus off. |
 
 ---
 
@@ -1519,7 +1520,7 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | R8 | Power budget not yet analyzed | All four nodes may not run simultaneously | Perform power budget analysis after EPS design; define power modes per subsystem |
 | R9 | BNO086 IMU not functional on CM5 Carrier v1r1 (suspected clock issue) | No attitude data from SBC | Debug hardware issue; MCU-1/MCU-2 IMU can serve as backup |
 | R10 | **RESOLVED.** Hybrid approach selected (CSP transport + SpaceCAN services) per BAC-FSW-TN-001 v0.2.1. | – | – |
-| R11 | Dual-CAN failover is one-way and one-shot: no fail-back to the primary, and the redundant bus is not monitored after switching | A second fault on the redundant bus is undetected; no return to primary when it recovers | Add redundant-bus monitoring and a fail-back policy (pending T6 on-bus validation) |
+| R11 | Dual-CAN failover is one-way and one-shot, on the EPS and on the SBC: no fail-back to the primary, and the redundant bus is not monitored after switching | A second fault on the redundant bus is undetected; no return to primary when it recovers | Add redundant-bus monitoring and a fail-back policy (pending T6 on-bus validation) |
 | R12 | **RESOLVED.** Every packed struct in `shared/include/bac/msg_defs.h` carries a `static_assert` on its wire size, and `scripts/check-wire-structs.py` fails pre-commit on one that does not. | – | – |
 | R13 | **RESOLVED.** The rail enable bits are derived from `enum bac_pwr_rail` by `roci_pwr_rail_en_bit()` (`shared/include/bac/pwr_rails.h`), and Appendix A tables the full mapping. | – | – |
 | R14 | The EPS CSP node (1) has no CAN hardware on the v1r1 SBC dev board, and the SH-2 IMU path depends on the real carrier | CAN and IMU paths only validate on the real BAC carrier, not the stock dev board | Validate CAN and IMU on the assembled carrier; track EPS bench bring-up in #96 |

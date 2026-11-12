@@ -1,7 +1,7 @@
 # BAC-SBC-SDD-001 – SBC Software Design Description
 
 **Document ID:** BAC-SBC-SDD-001
-**Version:** 0.10.5 (Draft)
+**Version:** 0.10.6 (Draft)
 **Date:** 2026-11-12
 **Status:** Draft – aarch64 Yocto image, networking, GDS and RAUC A/B OTA validated on CM5 hardware
 **License:** CC BY-SA 4.0
@@ -153,6 +153,12 @@ Encodes and decodes the BAC protocol for the MCU nodes. The CSP transport
 
 - **RX path**: `Roci::CspInterface` delivers each packet on `cspRecv`; the bridge routes it by CSP port and decodes it
 - **TX path**: `cspSend` (one way) and `cspTransact` (request and reply) on `Roci::CspInterface`
+- **CAN 2**: `-r` (`BAC_CAN_IF2`, `can1` on the v2 carrier) opens a second interface that receives from the
+  start and carries no route. A raw socket watches CAN 1 for bus-off error frames on the 1 Hz tick, and the
+  first one moves the default route to CAN 2 for good (`BUS_OFF`, `FAILOVER`, `canRoute` 2), the one-way rule
+  of the EPS; without CAN 2 the bus offs are only reported. The image restarts a bus-off controller after
+  100 ms, so a lasting fault keeps raising them and a deployment restarted on a dead CAN 1 still fails over.
+  The CAN 2 counters go out in `CanLink2`
 - **Packet routing**: switch on destination port – heartbeat (8), HK (11), FDIR (17), power alert (16) – per `csp_ports.h`
 - **FDIR**: emits NODE_LOST when a tracked node sends no heartbeat for `HEARTBEAT_TIMEOUT_S`, NODE_RECOVERED on the next one
 - **Stub mode**: builds without libcsp (native x86) run `Roci::CspInterface` in stub mode, which reports `TRANSPORT_STUB`
@@ -271,7 +277,7 @@ Rate group schedule (`rateGroupDriver` divisors 1, 2 and 4 of the 1 Hz timer):
                                           │
 MCU-1 ──CAN_1──┐                         │
 MCU-2 ──CAN_1──┤── bacBus ──→ MCP251863 ──SPI──→ SocketCAN (can0) ──→ libcsp ──→ CspBridge
-EPS   ──CAN_1──┘  (CAN_2 TBD)                                                       │
+EPS   ──CAN_1──┘  (CAN_2: can1, standby)                                            │
                                                                          F Prime Component Graph
                                                                                      │
                                                    ┌──────────────┬──────────────┬───┘
@@ -300,7 +306,7 @@ connects to the deployment via the ComCcsds subtopology components.
 - **Uplink**: fprime-gds → FrameAccumulator → TcDeframer → SpacePacketDeframer → FprimeRouter → CommandDispatcher → target component
 - **Downlink**: TlmSend/EventManager → ComQueue → SpacePacketFramer → TmFramer → ComStub → fprime-gds
 - **Telemetry packets**: `CdhCore.tlmSend` is a `Svc.TlmPacketizer` (`BacSbc/RociConfig/CdhCoreTlmConfig.fpp`)
-  with the packet set of `BacSbc/Top/BacSbcPackets.fppi`: seventeen packets by subsystem, each small node's
+  with the packet set of `BacSbc/Top/BacSbcPackets.fppi`: eighteen packets by subsystem, each small node's
   housekeeping and heartbeat count in a packet of their own, since a packet carries the time of its newest
   channel. A packet goes out whole, a channel never written as 0, so the BNO086 has a packet of its own
   (`Imu`) and `sensorStatus` another (`Sensors`, with the SPI byte count of `imuSpi`): a silent sensor writes
@@ -414,7 +420,7 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 - [x] CspBridge to HkCollector forwarding: not needed, heartbeat counts are CspBridge channels
 - [x] Validate v4 subtopology names and accessor syntax (CdhCore, ComCcsds, DataProducts, FileHandling) – validated by the native and aarch64 builds
 - [x] Validate autocoded function API (configureTopology, setBaseIds, etc.) – validated by the builds
-- [ ] CAN_2 failover – not available (v1r1 has single MCP251863)
+- [ ] CAN_2 failover: CAN 2 waits in standby and takes the route for good when CAN 1 goes bus off, as on the EPS (§4.1); the bus test waits for the v2 carrier
 - [ ] bacBus control signals (EPS_OK, SYNC_PULSE, SAFE_MODE, HDRM_EN, RF_EN, PAYLOAD_EN) – not routed to CM5 GPIO on v1r1
 - [ ] PAYLOAD_EN integration with CamCapture – blocked by missing GPIO routing
 
@@ -439,3 +445,4 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.9.5 | 2026-11-12 | Gui (community) | §9 telemetry in packets: `TlmPacketizer` with the packet set of `BacSbcPackets.fppi`, every packet again at least every 10 s, so a ground that connects late has every channel; one packet per HkCollector sensor, so a silent sensor sends no zeros. |
 | 0.10.4 | 2026-11-12 | Gui (community) | §2.2, §4.2, §8 and §9 without the INA260: the v2 carrier has no power monitor of its own and the EPS reports the 3V3 and 5V rails, so HkCollector reads the BNO086 alone, bit 2 of `sensorStatus` stays the BNO086 and the power packets go. |
 | 0.10.5 | 2026-11-12 | Gui (community) | §2.1, §4.2, §8, §9, §10.1 and §11 with the BNO086 on SPI: HkCollector talks SHTP over `imuSpi`, with H_INTN, NRST and PS0/WAKE on GPIO, and its `schedIn` is async; `i2cDriver` and `i2c_addrs.h` are gone, and `Sensors` carries the SPI byte count. |
+| 0.10.6 | 2026-11-12 | Gui (community) | §4.1, §7, §9 and §11 with CAN 2: CspInterface opens it in standby (`-r`, `BAC_CAN_IF2`) and moves the default route there for good when CAN 1 goes bus off, the rule of the EPS; `canRoute` and the `CanLink2` packet. |

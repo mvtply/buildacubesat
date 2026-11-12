@@ -10,7 +10,7 @@
 # networking or with anything else on the machine.
 #
 # Usage:
-#   run.sh --eps-elf <path> --sbc-bin <path> [--seconds N] [--out DIR]
+#   run.sh --eps-elf <path> --sbc-bin <path> [--seconds N] [--out DIR] [--vcan2 IF]
 
 set -euo pipefail
 
@@ -19,6 +19,7 @@ SBC_BIN=""
 SECONDS_TO_RUN=20
 OUT_DIR="./e2e-out"
 VCAN="vcan0"
+VCAN2=""
 HEARTBEAT_MS=500
 HK_MS=1000
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -30,6 +31,7 @@ while [ $# -gt 0 ]; do
         --seconds) SECONDS_TO_RUN="$2"; shift 2 ;;
         --out)     OUT_DIR="$2"; shift 2 ;;
         --vcan)    VCAN="$2"; shift 2 ;;
+        --vcan2)   VCAN2="$2"; shift 2 ;;
         --heartbeat-ms) HEARTBEAT_MS="$2"; shift 2 ;;
         --hk-ms) HK_MS="$2"; shift 2 ;;
         *) echo "unknown argument: $1" >&2; exit 2 ;;
@@ -43,6 +45,7 @@ done
 [ -n "$EPS_ELF" ] || { echo "--eps-elf is required" >&2; exit 2; }
 [ -n "$SBC_BIN" ] || { echo "--sbc-bin is required" >&2; exit 2; }
 [ -f "$EPS_ELF" ] || { echo "no such file: $EPS_ELF" >&2; exit 2; }
+[ "$VCAN2" != "$VCAN" ] || { echo "--vcan2 must name another interface" >&2; exit 2; }
 
 # Renode is invoked from small-node/, because the .resc files reference their
 # platform and peripheral files relative to that directory. Resolve the two
@@ -107,29 +110,33 @@ checkpoint() {
 echo "== 1. virtual bus =="
 # The vcan module has to be loaded on the host kernel; the interface itself
 # lives in this namespace only.
-if ! ip link show "$VCAN" >/dev/null 2>&1; then
-    ip link add dev "$VCAN" type vcan
-fi
-ip link set up "$VCAN"
-ip -brief link show "$VCAN"
+for bus in "$VCAN" ${VCAN2:+"$VCAN2"}; do
+    if ! ip link show "$bus" >/dev/null 2>&1; then
+        ip link add dev "$bus" type vcan
+    fi
+    ip link set up "$bus"
+    ip -brief link show "$bus"
+done
 
 echo
 echo "== 2. capture =="
-setsid candump -ta "$VCAN" > "$CANDUMP_LOG" &
+setsid candump -ta "$VCAN" ${VCAN2:+"$VCAN2"} > "$CANDUMP_LOG" &
 PIDS+=($!)
 sleep 1
 
 echo "== 3. EPS firmware in Renode =="
 echo "   $EPS_ELF"
+RENODE_ARGS=(-e "set bin @$EPS_ELF" -e "set vcan \"$VCAN\"")
+if [ -n "$VCAN2" ]; then
+    RENODE_ARGS+=(-e "set vcan2 \"$VCAN2\"" -e "include @renode/scripts/eps-socketcan-dual.resc")
+else
+    RENODE_ARGS+=(-e "include @renode/scripts/eps-socketcan.resc")
+fi
+RENODE_ARGS+=(-e "include @../tests/e2e/monitor.py" -e "start")
 (
     cd "$REPO_ROOT/small-node"
     exec {MONITOR_FD}>&-
-    exec setsid renode --console --disable-xwt --plain \
-        -e "set bin @$EPS_ELF" \
-        -e "set vcan \"$VCAN\"" \
-        -e "include @renode/scripts/eps-socketcan.resc" \
-        -e "include @../tests/e2e/monitor.py" \
-        -e "start" \
+    exec setsid renode --console --disable-xwt --plain "${RENODE_ARGS[@]}" \
         < "$MONITOR_FIFO" > "$RENODE_LOG" 2>&1
 ) &
 RENODE_PID=$!
@@ -155,10 +162,16 @@ echo "   first frame seen"
 
 echo
 echo "== 4. F Prime deployment =="
-echo "   $SBC_BIN -c $VCAN"
+SBC_ARGS=(-c "$VCAN")
+if [ -n "$VCAN2" ]; then
+    # The EPS stays silent until the bus off is in, so whatever the SBC sends goes out after the failover.
+    printf 'pause\n' >&"$MONITOR_FD"
+    SBC_ARGS+=(-r "$VCAN2")
+fi
+echo "   $SBC_BIN ${SBC_ARGS[*]}"
 (
     cd "$OUT_DIR"
-    exec setsid "$SBC_BIN" -c "$VCAN" > "$SBC_LOG" 2>&1
+    exec setsid "$SBC_BIN" "${SBC_ARGS[@]}" > "$SBC_LOG" 2>&1
 ) &
 SBC_PID=$!
 PIDS+=("$SBC_PID")
@@ -185,6 +198,21 @@ if ! grep -Fq "CspInterface: initialized (interface=$VCAN," "$SBC_LOG"; then
     echo "SBC did not open its CAN interface within 60s" >&2
     tail -n 30 "$SBC_LOG" >&2
     exit 1
+fi
+if [ -n "$VCAN2" ]; then
+    echo "   bus off injected on $VCAN"
+    cansend "$VCAN" 20000040#0000000000000000
+    MOVED="CspInterface: bus off on $VCAN, the default route moves to $VCAN2"
+    for _ in $(seq 1 100); do
+        grep -Fq "$MOVED" "$SBC_LOG" && break
+        sleep 0.1
+    done
+    if ! grep -Fq "$MOVED" "$SBC_LOG"; then
+        echo "SBC did not fail over to $VCAN2 within 10s" >&2
+        tail -n 30 "$SBC_LOG" >&2
+        exit 1
+    fi
+    printf 'start\n' >&"$MONITOR_FD"
 fi
 checkpoint start
 
@@ -222,7 +250,8 @@ echo "== 6. checks =="
 rc="$process_rc"
 python3 "$REPO_ROOT/tests/e2e/check_protocol.py" \
     --candump "$CANDUMP_LOG" --sbc-log "$SBC_LOG" --renode-log "$RENODE_LOG" \
-    --heartbeat-ms "$HEARTBEAT_MS" --hk-ms "$HK_MS" || rc=$?
+    --heartbeat-ms "$HEARTBEAT_MS" --hk-ms "$HK_MS" \
+    --vcan "$VCAN" ${VCAN2:+--vcan2 "$VCAN2"} || rc=$?
 
 if [ "$rc" -ne 0 ]; then
     # The run usually happens inside a --rm container, so anything left only
