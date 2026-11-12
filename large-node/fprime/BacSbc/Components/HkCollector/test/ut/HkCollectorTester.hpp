@@ -24,12 +24,6 @@ class HkCollectorTester : public HkCollectorGTestBase {
     // Instance ID supplied to the component instance under test
     static const FwEnumStoreType TEST_INSTANCE_ID = 0;
 
-    //! Simulated INA260 register bank (indexed by register pointer 0..3).
-    struct Ina260Sim {
-        bool ok = true;
-        U16 regs[4] = {0, 0, 0, 0};
-    };
-
     //! Maximum canned SHTP frames and their size.
     static constexpr U32 IMU_FRAMES_MAX = 4;
     static constexpr U32 IMU_FRAME_SIZE = 32;
@@ -41,14 +35,14 @@ class HkCollectorTester : public HkCollectorGTestBase {
     // Tests
     // ----------------------------------------------------------------------
 
-    //! INA260 conversions (1.25 mV / 1.25 mA / 10 mW per LSB, signed current)
-    void test_ina260_nominal();
+    //! The BNO086 answers: its quaternion and status bit 2 go out
+    void test_nominal();
 
     //! SENSOR_READ_FAIL only on the OK->FAIL edge, recovery goes quiet
     void test_sensor_fail_edge();
 
-    //! Each sensor logs its own failure edge, also while another already fails
-    void test_each_sensor_edge();
+    //! A failed Set Feature counts the IMU as silent and is retried on the next cycle
+    void test_imu_configure_retry();
 
     //! BNO086 rotation-vector report parsed from an SHTP frame
     void test_imu_rotation_vector();
@@ -67,11 +61,6 @@ class HkCollectorTester : public HkCollectorGTestBase {
     // Simulated I2C bus (Tester port handlers)
     // ----------------------------------------------------------------------
 
-    Drv::I2cStatus from_i2cWriteRead_handler(FwIndexType portNum,
-                                             U32 addr,
-                                             Fw::Buffer& writeBuffer,
-                                             Fw::Buffer& readBuffer) override;
-
     Drv::I2cStatus from_i2cWrite_handler(FwIndexType portNum, U32 addr, Fw::Buffer& serBuffer) override;
 
     Drv::I2cStatus from_i2cRead_handler(FwIndexType portNum, U32 addr, Fw::Buffer& serBuffer) override;
@@ -83,12 +72,7 @@ class HkCollectorTester : public HkCollectorGTestBase {
     //! followed by a FIFO-empty header
     void queueRotationVector(I16 x, I16 y, I16 z, I16 w);
 
-    //! Common nominal INA260 register setup for both monitors
-    void primeInaRegisters();
-
     // Simulated devices
-    Ina260Sim m_mainIna;
-    Ina260Sim m_auxIna;
     bool m_imuWriteOk = true;
     bool m_imuReadOk = true;
 

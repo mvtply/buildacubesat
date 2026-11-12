@@ -2,7 +2,7 @@
 
 module BacSbc {
     @ Housekeeping telemetry collector component.
-    @ Reads local I2C sensors and consolidates with MCU data forwarded
+    @ Reads the carrier's BNO086 and consolidates with MCU data forwarded
     @ by CspBridge.  Scheduled by a rate group at 1 Hz.
     active component HkCollector {
 
@@ -20,30 +20,6 @@ module BacSbc {
         # Telemetry
         # ------------------------------------------------------------------
 
-        @ 5V_MAIN rail voltage in millivolts.
-        telemetry mainVoltage: U16 \
-            format "{} mV"
-
-        @ 5V_MAIN rail current in milliamps.
-        telemetry mainCurrent: I16 \
-            format "{} mA"
-
-        @ 5V_MAIN rail power in milliwatts.
-        telemetry mainPower: U32 \
-            format "{} mW"
-
-        @ 3V3_BKP rail voltage in millivolts.
-        telemetry auxVoltage: U16 \
-            format "{} mV"
-
-        @ 3V3_BKP rail current in milliamps.
-        telemetry auxCurrent: I16 \
-            format "{} mA"
-
-        @ 3V3_BKP rail power in milliwatts.
-        telemetry auxPower: U32 \
-            format "{} mW"
-
         @ BNO086 quaternion W component (Q14 fixed-point).
         telemetry imuQuatW: I16
 
@@ -60,7 +36,7 @@ module BacSbc {
         telemetry imuTemp: I16 \
             format "{} dC"
 
-        @ Sensors that answered on the last cycle: bit 0 INA260 main, bit 1 INA260 aux, bit 2 BNO086.
+        @ Sensors that answered on the last cycle: bit 2 BNO086; bits 0 and 1 stay unused.
         telemetry sensorStatus: U8
 
         # ------------------------------------------------------------------
@@ -92,10 +68,6 @@ module BacSbc {
 
         @ Health ping output
         output port pingOut: Svc.Ping
-
-        @ I2C write-then-read (repeated start) to the carrier sensors via the Linux
-        @ I2C driver. Used for the INA260 register reads (write reg pointer, read 2 bytes).
-        output port i2cWriteRead: Drv.I2cWriteRead
 
         @ I2C write to the BNO086 IMU via the Linux I2C driver. Used to send SHTP
         @ control packets (the SH-2 Set Feature command that enables rotation vector).

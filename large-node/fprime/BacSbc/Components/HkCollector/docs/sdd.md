@@ -1,8 +1,9 @@
 # BacSbc::HkCollector
 
-Housekeeping collector. Periodically reads the carrier sensors over I2C and
-publishes them as F Prime telemetry: INA260 power monitors (main and aux rails)
-and the BNO086 IMU rotation vector (quaternion) over SHTP / SH-2.
+Housekeeping collector. Periodically reads the carrier's BNO086 IMU over I2C
+and publishes its rotation vector (quaternion) over SHTP / SH-2 as F Prime
+telemetry. The v2 carrier has no power monitor of its own: the EPS reports the
+3V3 and 5V rails in its housekeeping, so the INA260 reads of v1r1 are gone.
 
 ## Hardware notes
 
@@ -26,15 +27,13 @@ rotation vector, so the `imuTemp` channel is left reserved and is never sent. Se
 | Name | Description |
 |---|---|
 | schedIn | Rate-group tick that drives the read/publish cycle |
-| i2cWrite / i2cRead | I2C transactions to the INA260s and the BNO086 |
+| i2cWrite / i2cRead | I2C transactions to the BNO086 |
 
 ## Telemetry
 | Name | Description |
 |---|---|
-| mainVoltage / mainCurrent / mainPower | INA260 main-rail power monitor |
-| auxVoltage / auxCurrent / auxPower | INA260 aux-rail power monitor |
 | imuQuatW / imuQuatX / imuQuatY / imuQuatZ | BNO086 rotation vector (Q14) |
-| sensorStatus | Sensors that answered on the last cycle: bit 0 INA260 main, bit 1 INA260 aux, bit 2 BNO086 |
+| sensorStatus | Sensors that answered on the last cycle: bit 2 BNO086; bits 0 and 1, the INA260s of v1r1, stay unused |
 
 A sensor that does not answer sends none of its channels, so the ground sees
 no value instead of a zero that reads like a measurement; `sensorStatus` says
@@ -46,3 +45,4 @@ stops answering.
 |---|---|
 | 2026-06 | Add BNO086 rotation vector over SHTP; document IMU hardware caveats |
 | 2026-11 | Send a sensor's channels only when it answered; `sensorStatus`; one SENSOR_READ_FAIL per sensor edge |
+| 2026-11 | Drop the INA260 reads and channels; bit 2 of `sensorStatus` stays the BNO086 |

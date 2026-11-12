@@ -1,7 +1,7 @@
 # BAC-SBC-SDD-001 – SBC Software Design Description
 
 **Document ID:** BAC-SBC-SDD-001
-**Version:** 0.9.5 (Draft)
+**Version:** 0.10.4 (Draft)
 **Date:** 2026-11-12
 **Status:** Draft – aarch64 Yocto image, networking, GDS and RAUC A/B OTA validated on CM5 hardware
 **License:** CC BY-SA 4.0
@@ -84,7 +84,7 @@ the CAN H and L pin assignment for PCB layout reasons:
 
 > **Important:** bacBus v4r1 removed I2C and SPI from the interconnect.
 > All inter-node communication uses CAN exclusively. I2C on the CM5 is
-> local only (INA260, BNO086 on the carrier board itself).
+> local only (devices on the carrier board itself).
 
 **System control signals (active low unless noted):**
 
@@ -172,16 +172,16 @@ Encodes and decodes the BAC protocol for the MCU nodes. The CSP transport
 ### 4.2 HkCollector (Priority 50)
 
 Collects housekeeping telemetry from:
-- Local I2C sensors: INA260 × 2 (voltage, current, power), BNO086 (orientation, temp)
+- Local I2C sensor: the BNO086 (orientation). The v2 carrier has no power monitor of its own: the EPS reports
+  the 3V3 and 5V rails in its housekeeping, so the INA260 reads of v1r1 are gone
 
 Scheduled by the 1 Hz rate group. Publishes telemetry channels for downlink.
 
-- **INA260 reads**: Linux I2C userspace API (`/dev/i2c-N`), registers 0x01 (current, 1.25 mA/LSB), 0x02 (voltage, 1.25 mV/LSB), 0x03 (power, 10 mW/LSB)
+- **sensorStatus**: bit 2 the BNO086; bits 0 and 1, the INA260s of v1r1, stay unused
 - **BNO086** (SH-2): read by an F´ component using CEVA's open-source SH-2 driver. On v1r1 it sits on I2C; v2r1 keeps the BNO086 but moves it to **SPI or UART** to avoid the RP1 clock-stretching issue. No kernel driver is required (the component talks to the part directly)
 - **Conditional compilation**: `__linux__` guard for I2C syscalls
-- **FPP model**: commands (RESET, POLL_SENSORS), telemetry (mainVoltage/Current/Power,
-  auxVoltage/Current/Power, imuQuat[W/X/Y/Z], imuTemp), events (SENSOR_READ_OK, SENSOR_READ_FAIL), ports
-  (schedIn, i2cWriteRead/i2cWrite/i2cRead, pingIn/pingOut)
+- **FPP model**: commands (RESET, POLL_SENSORS), telemetry (imuQuat[W/X/Y/Z], imuTemp, sensorStatus),
+  events (SENSOR_READ_OK, SENSOR_READ_FAIL), ports (schedIn, i2cWrite/i2cRead, pingIn/pingOut)
 
 ### 4.3 CamCapture (Priority 90)
 
@@ -284,7 +284,7 @@ All CSP protocol definitions are in `shared/include/bac/`:
 | `node_ids.h` | CSP node addresses (EPS=1, MCU1=8, MCU2=9, SBC=24, GND=40) |
 | `csp_ports.h` | CSP port assignments per TN-001 (HB=8, SYNC=9, TIME=10, HK=11, CMD=12, PARAM=13, FUNC=14, VERIFY=15, PWR_ALERT=16, FDIR=17, FILE=18) |
 | `msg_defs.h` | Packed message structs (heartbeat 11B, full MCU HK 64B, FDIR 12B, time 10B, power alert 10B, telecommand 20B), enums |
-| `i2c_addrs.h` | I2C device addresses (INA260 main 0x40, aux 0x41, BNO086 0x4A) and register addresses |
+| `i2c_addrs.h` | I2C device address of the BNO086 (0x4A) |
 
 ## 9. Ground Interface
 
@@ -294,18 +294,18 @@ connects to the deployment via the ComCcsds subtopology components.
 - **Uplink**: fprime-gds → FrameAccumulator → TcDeframer → SpacePacketDeframer → FprimeRouter → CommandDispatcher → target component
 - **Downlink**: TlmSend/EventManager → ComQueue → SpacePacketFramer → TmFramer → ComStub → fprime-gds
 - **Telemetry packets**: `CdhCore.tlmSend` is a `Svc.TlmPacketizer` (`BacSbc/RociConfig/CdhCoreTlmConfig.fpp`)
-  with the packet set of `BacSbc/Top/BacSbcPackets.fppi`: nineteen packets by subsystem, each small node's
+  with the packet set of `BacSbc/Top/BacSbcPackets.fppi`: seventeen packets by subsystem, each small node's
   housekeeping and heartbeat count in a packet of their own, since a packet carries the time of its newest
-  channel. A packet goes out whole, a channel never written as 0, so each HkCollector sensor has a packet of
-  its own (`PowerMain`, `PowerAux`, `Imu`) and `sensorStatus` another (`Sensors`): a silent sensor writes none
-  of its channels and its packet never goes out. Every group starts as `ON_CHANGE_MIN_OR_EVERY_MAX` with
-  minimum 0 and maximum 10: a packet goes out on the 1 Hz cycle after one of its channels is written, and
-  again every 10 cycles while none is, so a ground that connects late has every channel within 10 s.
-  `CONFIGURE_GROUP_RATES`, `ENABLE_GROUP` and `SET_LEVEL` change that per group, and `SEND_PKT` sends a packet
-  at once. Group 1 is the housekeeping, group 2 the versions, the packetizer's own configuration and the cores
-  past the fourth, which a CM5 never writes, so that packet never goes out there. FPP refuses a channel that
-  is in no packet and not omitted: a new channel goes into a packet, or into the omit list with the library
-  and custom versions, which BacSbc does not declare.
+  channel. A packet goes out whole, a channel never written as 0, so the BNO086 has a packet of its own
+  (`Imu`) and `sensorStatus` another (`Sensors`): a silent sensor writes none of its channels and its packet
+  never goes out. Every group starts as `ON_CHANGE_MIN_OR_EVERY_MAX` with minimum 0 and maximum 10: a packet
+  goes out on the 1 Hz cycle after one of its channels is written, and again every 10 cycles while none is, so
+  a ground that connects late has every channel within 10 s. `CONFIGURE_GROUP_RATES`, `ENABLE_GROUP` and
+  `SET_LEVEL` change that per group, and `SEND_PKT` sends a packet at once. Group 1 is the housekeeping, group
+  2 the versions, the packetizer's own configuration and the cores past the fourth, which a CM5 never writes,
+  so that packet never goes out there. FPP refuses a channel that is in no packet and not omitted: a new
+  channel goes into a packet, or into the omit list with the library and custom versions, which BacSbc does
+  not declare.
 - **File transfer**: FileUplink/FileDownlink ↔ fprime-gds file browser
 
 The topology imports `ComCcsds.Subtopology`, which frames CCSDS space packets
@@ -432,3 +432,4 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.9.2 | 2026-11-10 | Gui (community) | §6 rate group schedule as the topology has it, with `fileManager` and `cmdDisp` now on the 1 Hz group: without its `schedIn` the file manager never listed a directory, and without its `run` the command dispatcher never sent its counters. |
 | 0.9.3 | 2026-11-11 | Gui (community) | §6 `cspInterface` on the 1 Hz group, member 7 since #221. §4.4 what `MEMORY_USED` counts on Linux: total less free, the page cache included, so ground software sets no limit on it. |
 | 0.9.5 | 2026-11-12 | Gui (community) | §9 telemetry in packets: `TlmPacketizer` with the packet set of `BacSbcPackets.fppi`, every packet again at least every 10 s, so a ground that connects late has every channel; one packet per HkCollector sensor, so a silent sensor sends no zeros. |
+| 0.10.4 | 2026-11-12 | Gui (community) | §2.2, §4.2, §8 and §9 without the INA260: the v2 carrier has no power monitor of its own and the EPS reports the 3V3 and 5V rails, so HkCollector reads the BNO086 alone, bit 2 of `sensorStatus` stays the BNO086 and the power packets go. |
