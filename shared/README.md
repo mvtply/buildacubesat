@@ -10,7 +10,6 @@ software (`large-node/`).
 | `include/bac/csp_ports.h` | CSP port number assignments |
 | `include/bac/node_ids.h`  | CSP node address allocations |
 | `include/bac/msg_defs.h`  | Common message structures (packed, fixed-width) |
-| `include/bac/i2c_addrs.h` | Carrier I2C device addresses |
 
 ## Usage
 

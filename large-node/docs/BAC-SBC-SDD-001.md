@@ -1,7 +1,7 @@
 # BAC-SBC-SDD-001 – SBC Software Design Description
 
 **Document ID:** BAC-SBC-SDD-001
-**Version:** 0.10.4 (Draft)
+**Version:** 0.10.5 (Draft)
 **Date:** 2026-11-12
 **Status:** Draft – aarch64 Yocto image, networking, GDS and RAUC A/B OTA validated on CM5 hardware
 **License:** CC BY-SA 4.0
@@ -45,9 +45,6 @@ Yocto Linux image on the Raspberry Pi CM5 carrier board.
 | Camera 0 | CSI (payload) | MIPI CSI-2 | – |
 | Camera 1 | CSI (star tracker) | MIPI CSI-2 | – |
 | Storage | eMMC / SD | – | – |
-
-I2C addresses are defined in `shared/include/bac/i2c_addrs.h` and must match
-the carrier board schematic (bac-hardware).
 
 > **Note:** The CM5 carrier board v1r1 has a single bacBus connector (Xp side)
 > and a single MCP251863 CAN controller (CAN_1 only). CAN_2 failover is not
@@ -172,16 +169,26 @@ Encodes and decodes the BAC protocol for the MCU nodes. The CSP transport
 ### 4.2 HkCollector (Priority 50)
 
 Collects housekeeping telemetry from:
-- Local I2C sensor: the BNO086 (orientation). The v2 carrier has no power monitor of its own: the EPS reports
-  the 3V3 and 5V rails in its housekeeping, so the INA260 reads of v1r1 are gone
+- The carrier's BNO086 (orientation), on SPI1 CE0. The v2 carrier has no power monitor of its own: the EPS
+  reports the 3V3 and 5V rails in its housekeeping, so the INA260 reads of v1r1 are gone
 
 Scheduled by the 1 Hz rate group. Publishes telemetry channels for downlink.
 
 - **sensorStatus**: bit 2 the BNO086; bits 0 and 1, the INA260s of v1r1, stay unused
-- **BNO086** (SH-2): read by an F´ component using CEVA's open-source SH-2 driver. On v1r1 it sits on I2C; v2r1 keeps the BNO086 but moves it to **SPI or UART** to avoid the RP1 clock-stretching issue. No kernel driver is required (the component talks to the part directly)
-- **Conditional compilation**: `__linux__` guard for I2C syscalls
+- **BNO086** (SH-2 over SHTP on SPI): HkCollector talks to the part itself, with no kernel driver. `imuSpi`
+  (`Drv.LinuxSpiDriver`, `/dev/spidev1.0`, mode 3, 1 MHz) carries the transfers; `imuInt`, `imuReset` and
+  `imuWake` (`Drv.LinuxGpioDriver` on `gpiochip0`) are H_INTN (GPIO12), NRST (GPIO16) and PS0/WAKE (GPIO24).
+  The first cycle holds WAKE high and releases NRST, which boots the part in SPI mode. Each cycle then reads
+  what the part holds while H_INTN is low (the 4-byte header, then the whole packet), sends the Set Feature
+  that streams the rotation vector at 5 Hz after the WAKE handshake, and sends it again after a cycle with no
+  rotation vector, as after a reset of the part. A silent BNO086 counts as failed after three cycles, the time
+  it needs to leave reset and stream, and `SENSOR_READ_FAIL` carries the `Drv.SpiStatus` of the step that
+  failed: `SPI_OPEN_ERR` with the device or a pin not open, `SPI_CONFIG_ERR` when H_INTN never answered WAKE,
+  `SPI_OTHER_ERR` when no rotation vector came
+- **Threading**: `schedIn` is async, so the transfers run on HkCollector's own thread, one cycle at a time
+  with `POLL_SENSORS`, and a tick the queue cannot take is dropped
 - **FPP model**: commands (RESET, POLL_SENSORS), telemetry (imuQuat[W/X/Y/Z], imuTemp, sensorStatus),
-  events (SENSOR_READ_OK, SENSOR_READ_FAIL), ports (schedIn, i2cWrite/i2cRead, pingIn/pingOut)
+  events (SENSOR_READ_OK, SENSOR_READ_FAIL), ports (schedIn, imuSpi, imuInt, imuReset, imuWake, pingIn/pingOut)
 
 ### 4.3 CamCapture (Priority 90)
 
@@ -284,7 +291,6 @@ All CSP protocol definitions are in `shared/include/bac/`:
 | `node_ids.h` | CSP node addresses (EPS=1, MCU1=8, MCU2=9, SBC=24, GND=40) |
 | `csp_ports.h` | CSP port assignments per TN-001 (HB=8, SYNC=9, TIME=10, HK=11, CMD=12, PARAM=13, FUNC=14, VERIFY=15, PWR_ALERT=16, FDIR=17, FILE=18) |
 | `msg_defs.h` | Packed message structs (heartbeat 11B, full MCU HK 64B, FDIR 12B, time 10B, power alert 10B, telecommand 20B), enums |
-| `i2c_addrs.h` | I2C device address of the BNO086 (0x4A) |
 
 ## 9. Ground Interface
 
@@ -297,15 +303,15 @@ connects to the deployment via the ComCcsds subtopology components.
   with the packet set of `BacSbc/Top/BacSbcPackets.fppi`: seventeen packets by subsystem, each small node's
   housekeeping and heartbeat count in a packet of their own, since a packet carries the time of its newest
   channel. A packet goes out whole, a channel never written as 0, so the BNO086 has a packet of its own
-  (`Imu`) and `sensorStatus` another (`Sensors`): a silent sensor writes none of its channels and its packet
-  never goes out. Every group starts as `ON_CHANGE_MIN_OR_EVERY_MAX` with minimum 0 and maximum 10: a packet
-  goes out on the 1 Hz cycle after one of its channels is written, and again every 10 cycles while none is, so
-  a ground that connects late has every channel within 10 s. `CONFIGURE_GROUP_RATES`, `ENABLE_GROUP` and
-  `SET_LEVEL` change that per group, and `SEND_PKT` sends a packet at once. Group 1 is the housekeeping, group
-  2 the versions, the packetizer's own configuration and the cores past the fourth, which a CM5 never writes,
-  so that packet never goes out there. FPP refuses a channel that is in no packet and not omitted: a new
-  channel goes into a packet, or into the omit list with the library and custom versions, which BacSbc does
-  not declare.
+  (`Imu`) and `sensorStatus` another (`Sensors`, with the SPI byte count of `imuSpi`): a silent sensor writes
+  none of its channels and its packet never goes out. Every group starts as `ON_CHANGE_MIN_OR_EVERY_MAX` with
+  minimum 0 and maximum 10: a packet goes out on the 1 Hz cycle after one of its channels is written, and
+  again every 10 cycles while none is, so a ground that connects late has every channel within 10 s.
+  `CONFIGURE_GROUP_RATES`, `ENABLE_GROUP` and `SET_LEVEL` change that per group, and `SEND_PKT` sends a packet
+  at once. Group 1 is the housekeeping, group 2 the versions, the packetizer's own configuration and the cores
+  past the fourth, which a CM5 never writes, so that packet never goes out there. FPP refuses a channel that
+  is in no packet and not omitted: a new channel goes into a packet, or into the omit list with the library
+  and custom versions, which BacSbc does not declare.
 - **File transfer**: FileUplink/FileDownlink ↔ fprime-gds file browser
 
 The topology imports `ComCcsds.Subtopology`, which frames CCSDS space packets
@@ -338,12 +344,11 @@ systemd service. The whole platform is delivered and updated as an A/B image.
 
 > **IMU driver note:** the carrier IMU is a CEVA **BNO086** (SH-2), and it is
 > retained for v2r1 (active part vs the NRND BNO055, stronger CEVA SH-2 fusion,
-> and mag-independent rotation modes for magnetorquer-based detumble). The
-> machine currently autoloads the Bosch `bno055` module, which is the wrong
-> driver: that autoload is removed, and the BNO086 is read by an F´ component
-> using CEVA's open-source SH-2 driver, so no kernel driver is needed. On v1r1
-> it is on I2C; v2r1 moves it to SPI or UART to avoid the RP1 clock-stretching
-> issue (see §11, tracked in #86).
+> and mag-independent rotation modes for magnetorquer-based detumble). No
+> kernel driver reads it: the Bosch `bno055` autoload is gone, and HkCollector
+> talks SHTP to the part over `/dev/spidev1.0` (§4.2), which the `spi1-2cs`
+> overlay of the v2 carrier provides. On v1r1 it was on I2C, which the RP1
+> clock-stretching issue made unreliable (#86).
 
 ### 10.2 Boot architecture (Raspberry Pi firmware, no U-Boot)
 
@@ -396,7 +401,7 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 
 ## 11. Open Items
 
-- [ ] IMU driver: the machine autoloads the wrong `bno055` (Bosch) module for the BNO086, so the IMU is non-functional. Resolution: **keep the BNO086**, drop the `bno055` autoload, and read the part via an F´ component using CEVA's open-source SH-2 driver (no kernel driver). v2r1 moves it to SPI or UART to avoid I2C clock stretching (tracked in #86)
+- [ ] IMU driver: HkCollector reads the BNO086 over SPI with no kernel driver and the `bno055` autoload is gone (§4.2, §10.1); the reads on the v2 carrier are a bench item (#86)
 - [x] `can0` enumeration (#71) – root cause was a missing kernel driver, not the overlay: on the CM5 the 40-pin SPI0 lives on the RP1 southbridge and is a DesignWare controller (`snps,dw-apb-ssi`), so without `CONFIG_SPI_DW_MMIO` no `spi_master` registered and the `mcp251xfd@0` node was never instantiated. Fixed in `recipes-kernel/linux/files/bac-can.cfg`. `can0` still only appears on a carrier that actually fits the MCP251863
 - [ ] Imagery downlink budget: how much of a pass an image may take depends on the link chosen in [BAC-SBC-TN-002](BAC-SBC-TN-002.md)
 - [ ] FDIR behavior when CspBridge loses CAN connectivity (NODE_LOST event exists, autonomous safing TBD)
@@ -405,7 +410,7 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
       bench arrangement. There is no radio in hardware or software. Options, constraints and the open
       decisions are in [BAC-SBC-TN-002](BAC-SBC-TN-002.md); the framing above is already CCSDS, so the
       missing pieces are the byte stream driver and the radio itself
-- [ ] Sensor addresses: v2r1 moves current sensing to INA228 (2 of its 16 addresses, TBD pending the v2 I2C bus map) and the BNO086 IMU off I2C to SPI/UART; refresh `i2c_addrs.h` and freeze the INA228 calibration constants once the bus map is assigned (bac-hardware #44)
+- [x] Sensor addresses: the v2 carrier has no current sensor (bac-hardware #44) and the BNO086 moved to SPI1, so `i2c_addrs.h` is gone
 - [x] CspBridge to HkCollector forwarding: not needed, heartbeat counts are CspBridge channels
 - [x] Validate v4 subtopology names and accessor syntax (CdhCore, ComCcsds, DataProducts, FileHandling) – validated by the native and aarch64 builds
 - [x] Validate autocoded function API (configureTopology, setBaseIds, etc.) – validated by the builds
@@ -433,3 +438,4 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.9.3 | 2026-11-11 | Gui (community) | §6 `cspInterface` on the 1 Hz group, member 7 since #221. §4.4 what `MEMORY_USED` counts on Linux: total less free, the page cache included, so ground software sets no limit on it. |
 | 0.9.5 | 2026-11-12 | Gui (community) | §9 telemetry in packets: `TlmPacketizer` with the packet set of `BacSbcPackets.fppi`, every packet again at least every 10 s, so a ground that connects late has every channel; one packet per HkCollector sensor, so a silent sensor sends no zeros. |
 | 0.10.4 | 2026-11-12 | Gui (community) | §2.2, §4.2, §8 and §9 without the INA260: the v2 carrier has no power monitor of its own and the EPS reports the 3V3 and 5V rails, so HkCollector reads the BNO086 alone, bit 2 of `sensorStatus` stays the BNO086 and the power packets go. |
+| 0.10.5 | 2026-11-12 | Gui (community) | §2.1, §4.2, §8, §9, §10.1 and §11 with the BNO086 on SPI: HkCollector talks SHTP over `imuSpi`, with H_INTN, NRST and PS0/WAKE on GPIO, and its `schedIn` is async; `i2cDriver` and `i2c_addrs.h` are gone, and `Sensors` carries the SPI byte count. |

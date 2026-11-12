@@ -82,7 +82,7 @@ void setupTopology(const TopologyState& state) {
 
     cspInterface.configure(state.canInterface);
     camCapture.configure(state.imageStorageDir);
-    // i2cDriver.open() runs in the configComponents phase (see Top/instances.fpp).
+    // The IMU SPI and GPIO drivers open in the configComponents phase (see Top/instances.fpp).
 }
 
 void startRateGroups(const Fw::TimeInterval& interval) {

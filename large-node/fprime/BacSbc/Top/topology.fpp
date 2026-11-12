@@ -38,7 +38,10 @@ module BacSbc {
     instance cspBridge
     instance cspInterface
     instance hkCollector
-    instance i2cDriver
+    instance imuSpi
+    instance imuInt
+    instance imuReset
+    instance imuWake
 
   # ----------------------------------------------------------------------
   # Pattern graph specifiers
@@ -142,9 +145,11 @@ module BacSbc {
     }
 
     connections BacSbc {
-      # HkCollector reads the BNO086 over I2C: SHTP writes (Set Feature) and reads (rotation-vector reports).
-      hkCollector.i2cWrite -> i2cDriver.write
-      hkCollector.i2cRead -> i2cDriver.read
+      # HkCollector reads the BNO086 over SPI, with H_INTN, NRST and PS0/WAKE on GPIO.
+      hkCollector.imuSpi -> imuSpi.SpiWriteRead
+      hkCollector.imuInt -> imuInt.gpioRead
+      hkCollector.imuReset -> imuReset.gpioWrite
+      hkCollector.imuWake -> imuWake.gpioWrite
 
       # CspBridge talks to the CAN bus through the Roci.CspInterface driver:
       # sends and transactions go down, received packets come back up.

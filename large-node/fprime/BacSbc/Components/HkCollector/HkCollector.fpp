@@ -48,7 +48,7 @@ module BacSbc {
             severity diagnostic \
             format "HkCollector: sensor read complete"
 
-        @ A sensor read failed.
+        @ A sensor read failed; errCode is the Drv.SpiStatus of the step that failed.
         event SENSOR_READ_FAIL(
             sensor: string size 32,
             errCode: I32
@@ -60,8 +60,8 @@ module BacSbc {
         # Ports
         # ------------------------------------------------------------------
 
-        @ Scheduler input
-        sync input port schedIn: Svc.Sched
+        @ Scheduler input, served on the component's thread like the commands.
+        async input port schedIn: Svc.Sched drop
 
         @ Health ping input
         async input port pingIn: Svc.Ping
@@ -69,13 +69,17 @@ module BacSbc {
         @ Health ping output
         output port pingOut: Svc.Ping
 
-        @ I2C write to the BNO086 IMU via the Linux I2C driver. Used to send SHTP
-        @ control packets (the SH-2 Set Feature command that enables rotation vector).
-        output port i2cWrite: Drv.I2c
+        @ SHTP transfers with the BNO086 on SPI1 CE0, mode 3.
+        output port imuSpi: Drv.SpiWriteRead
 
-        @ I2C read from the BNO086 IMU via the Linux I2C driver. Used to pull SHTP
-        @ input-report packets (the rotation-vector quaternion).
-        output port i2cRead: Drv.I2c
+        @ BNO086 H_INTN: low while the part holds a packet or answers WAKE.
+        output port imuInt: Drv.GpioRead
+
+        @ BNO086 NRST: low holds the part in reset.
+        output port imuReset: Drv.GpioWrite
+
+        @ BNO086 PS0/WAKE: high through reset selects SPI, low asks for a host write.
+        output port imuWake: Drv.GpioWrite
 
         ###############################################################################
         # Standard AC Ports: Required for Channels, Events, Commands, and Parameters  #
