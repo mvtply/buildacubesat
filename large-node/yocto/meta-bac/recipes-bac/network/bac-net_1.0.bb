@@ -6,6 +6,7 @@
 #   - eth0:  192.168.3.165/24 (primary, default gateway)
 #   - wlan0: 192.168.3.167/24 (associates to the configured AP)
 #   - can0:  brought up at 500 kbps (matches the MCU CAN configuration)
+#   - can1:  the same at 500 kbps, the CAN_2 failover bus
 #
 # Networking is handled by systemd-networkd + wpa_supplicant. WiFi credentials
 # are NOT stored in the rootfs: the supplicant config at
@@ -22,6 +23,7 @@ SRC_URI = " \
     file://10-eth0.network \
     file://20-wlan0.network \
     file://30-can0.network \
+    file://31-can1.network \
     file://wpa_supplicant-wlan0.conf.example \
     file://bac-net-data.conf \
 "
@@ -33,6 +35,7 @@ do_install() {
     install -m 0644 ${WORKDIR}/10-eth0.network  ${D}${sysconfdir}/systemd/network/
     install -m 0644 ${WORKDIR}/20-wlan0.network ${D}${sysconfdir}/systemd/network/
     install -m 0644 ${WORKDIR}/30-can0.network  ${D}${sysconfdir}/systemd/network/
+    install -m 0644 ${WORKDIR}/31-can1.network  ${D}${sysconfdir}/systemd/network/
 
     # WiFi credentials live on the persistent /data partition, NOT in the rootfs.
     # Ship a placeholder template; tmpfiles (bac-net-data.conf) copies it to
