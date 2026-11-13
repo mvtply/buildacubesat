@@ -1,0 +1,16 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# P2 to P4 of the carrier's TCAL9538 (A_3V3_BKP_EN, HDRM_EN, RF_EN) low, then released for the flight software.
+set -eu
+
+chip=${1:?usage: bac-expander-init gpiochipN}
+# Lines 2 and 3 of the RP1 chip are SDA and SCL of I2C_1: only the 8-line expander at 0x70 is set.
+case "$(gpiodetect "$chip" 2>/dev/null)" in
+"$chip ["*"-0070] (8 lines)") ;;
+*)
+    echo "bac-expander-init: $chip is not the TCAL9538 at 0x70, left as it is" >&2
+    exit 1
+    ;;
+esac
+gpioset -c "$chip" -t0 2=0 3=0 4=0
+echo "bac-expander-init: $chip P2 to P4 (A_3V3_BKP_EN, HDRM_EN, RF_EN) low"

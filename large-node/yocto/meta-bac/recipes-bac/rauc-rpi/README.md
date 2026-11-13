@@ -54,6 +54,10 @@ successful boot `tryboot_a_b=1` makes the firmware commit the swap, and
 The bundle is **plain** format (not verity): the image has no device-mapper, and
 the kernel ships SQUASHFS so RAUC can mount the bundle.
 
+Its version is the `projectVersion` of the packaged BacSbc (`BAC_FPRIME_BUILD`
+in `conf/layer.conf`), so `rauc status` names the same build as the flight
+software; the bundle's `build` field keeps the time of the build.
+
 ## What the OTA covers
 
 The bundle ships **both** the rootfs and the boot/firmware partition
