@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+
+[Unit]
+Description=Keep the journal on /data
+DefaultDependencies=no
+Wants=data.mount
+After=data.mount var-volatile.mount systemd-journald.service
+Before=systemd-journal-flush.service
+ConditionPathIsMountPoint=/data
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# /var/log is volatile/log, which systemd-tmpfiles makes only after the journal flush.
+ExecStart=/bin/mkdir -p /data/journal /var/volatile/log
+ExecStart=/bin/ln -sfn /data/journal /var/volatile/log/journal
+
+[Install]
+WantedBy=sysinit.target

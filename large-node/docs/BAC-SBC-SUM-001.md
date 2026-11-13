@@ -64,27 +64,21 @@ Result:
 - Binary: `large-node/fprime/build-artifacts/aarch64-linux/BacSbc/bin/BacSbc` (ELF aarch64, glibc).
 - Dictionary: `large-node/fprime/build-artifacts/aarch64-linux/BacSbc/dict/BacSbcTopologyDictionary.json` (used by the GDS).
 
-### 2a. Cross-compile libcsp (real CAN in CspBridge)
+### 2a. libcsp (real CAN in CspInterface)
 
-`CspBridge` links a statically-built libcsp v2.2 so it can talk SocketCAN. Build
-it once with the same ARM toolchain, installing into the path the CMake build
-expects (`large-node/fprime/lib/libcsp-aarch64`):
-
-```bash
-# from the libcsp checkout (modules/lib/libcsp), with an ARM meson cross-file
-# pointing at $ARM_TOOLS_PATH:
-meson setup build-aarch64 --cross-file <arm-cross.ini> \
-      --default-library=static -Dversion=2 \
-      --prefix=<abs-path>/large-node/fprime/lib/libcsp-aarch64
-ninja -C build-aarch64 install
-```
+The aarch64 build compiles libcsp v2.2 from source: the CMake of `CspInterface`
+adds `modules/lib/libcsp`, the West module that `scripts/setup-workspace.sh`
+fetches, and links it statically. There is no separate libcsp step: run
+`scripts/setup-workspace.sh` once, then step 2.
 
 > libcsp v2.2 has no meson `socketcan` option, so `can_socketcan.c` is compiled
-> *inside* CspBridge with a no-op `libsocketcan` shim – `can0` is brought up by
-> the OS (systemd-networkd), not by libcsp. See `large-node/fprime/BacSbc/Components/CspBridge/`.
+> *inside* CspInterface with a no-op `libsocketcan` shim – `can0` is brought up by
+> the OS (systemd-networkd), not by libcsp. See `large-node/fprime/BacSbc/Components/CspInterface/`.
 
-Re-run `fprime-util build aarch64-linux` after libcsp is installed so the
-aarch64 build links the real CAN path.
+The dictionary's `projectVersion` is set when the build directory is generated,
+so an existing `build-fprime-automatic-aarch64-linux` keeps reporting the commit
+it was generated at. Delete it before building an image that has to carry the
+right version. The RAUC bundle takes its version from this `projectVersion`.
 
 ---
 
@@ -94,23 +88,50 @@ The image is `core-image-minimal` for `MACHINE = bac-cm5-carrier`. The
 `meta-bac` layer lives in this repo (`large-node/yocto/meta-bac`); the Yocto workspace
 references it.
 
-In `<yocto-workspace>` (poky + meta-openembedded + meta-raspberrypi already
-present), initialise the build env and configure:
+In `<yocto-workspace>` (poky, meta-openembedded, meta-raspberrypi and meta-rauc,
+all on scarthgap, already present), initialise the build env and configure:
 
 ```bash
 . poky/oe-init-build-env build
 ```
 
-`conf/bblayers.conf` must include: `meta-openembedded/{meta-oe,meta-python,meta-networking,meta-multimedia}`, `meta-raspberrypi`, and `meta-bac` (point it at `<abs-path>/bac-software/large-node/yocto/meta-bac`).
+`conf/bblayers.conf` must include: `meta-openembedded/{meta-oe,meta-python,meta-networking,meta-multimedia}`, `meta-raspberrypi`, `meta-rauc`, and `meta-bac` (point it at `<abs-path>/bac-software/large-node/yocto/meta-bac`).
 
 `conf/local.conf` must set:
 
 ```
 MACHINE = "bac-cm5-carrier"
 INIT_MANAGER = "systemd"
+DISTRO_FEATURES:append = " rauc"
 INHERIT:remove = "create-spdx"
 # WiFi firmware license is accepted by the machine conf (synaptics-killswitch)
+# Development image only
+EXTRA_IMAGE_FEATURES = "ssh-server-openssh empty-root-password allow-empty-password allow-root-login"
 ```
+
+The `EXTRA_IMAGE_FEATURES` line makes a development image: an SSH server, and
+root logging in without a password over SSH and on the serial console.
+`core-image-minimal` has no SSH server of its own, and without
+`empty-root-password` root is locked, so a board updated over RAUC is left with
+no way in. Leave the line out of a flight image.
+
+The machine is built for RAUC A/B updates (`rauc` in the image, the
+`bac-update-bundle` recipe), hence `meta-rauc` and the `rauc` distro feature. Its
+dev signing keys are gitignored; generate them once:
+
+```bash
+sh large-node/yocto/meta-bac/recipes-bac/rauc-rpi/files/keys/generate-dev-keys.sh
+```
+
+Layer revisions the image was last built with (2026-11-09, the CM5 carrier v2
+image, kernel 6.6.63-v8-16k):
+
+| Layer | Branch | Commit |
+|-------|--------|--------|
+| poky | scarthgap (5.0.21) | 9517df0a9a |
+| meta-openembedded | scarthgap | 2db6aece32 |
+| meta-raspberrypi | scarthgap | 018d444 |
+| meta-rauc | scarthgap | d63878f |
 
 > The `bac-fprime` recipe packages the **prebuilt** `BacSbc` from
 > `large-node/fprime/build-artifacts/aarch64-linux/` (it expects the repo next to the

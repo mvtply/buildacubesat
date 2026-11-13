@@ -50,14 +50,36 @@ Yocto Linux image on the Raspberry Pi CM5 carrier board.
 > and a single MCP251863 CAN controller (CAN_1 only). CAN_2 failover is not
 > available on this hardware revision.
 
-> **Carrier v2r1 (planned):** the current sensing moves from the INA260 to an
-> **INA228 + 20 mΩ Kelvin shunt** (bac-hardware #44). The **BNO086 IMU is
-> retained**: it is an active part (the BNO055 is NRND), its CEVA SH-2 fusion is
-> stronger, and its mag-independent rotation modes suit our magnetorquer-based
-> detumble. It moves off I2C to **SPI or UART** to dodge the RP1 clock-stretching
-> issue, and is read by an F´ component using CEVA's open-source SH-2 driver (no
-> kernel driver needed). The MCP251863 CAN controller is unchanged (IRQ GPIO25,
-> SPI0; CS TBD). See bac-hardware #44 (current sensing) and #46 (CAN hardening).
+#### CM5 Carrier Board v2
+
+The v2 carrier (v2r1 sample run, v2r2 first public release; bac-hardware
+`sbc/cm5-carrier-board`) has two MCP251863, one per bacBus CAN line, no current
+sensor (bac-hardware #44), the BNO086 and a FRAM on SPI1, and a TCAL9538 for
+the bacBus control lines.
+
+| Component | Part | Interface | Linux device |
+|-----------|------|-----------|--------------|
+| CAN_1 controller | MCP251863 U1002, 40 MHz TCXO | SPI0 CE0, INT GPIO25, STBY GPIO27 | `can0` |
+| CAN_2 controller | MCP251863 U1003, 20 MHz crystal | SPI0 CE1, INT GPIO26, STBY GPIO13 | `can1` |
+| IMU | BNO086 U601 | SPI1 CE0 (mode 3), H_INTN GPIO12, NRST GPIO16, WAKE GPIO24 | `/dev/spidev1.0` |
+| FRAM | CY15B102Q U603, 2 Mbit | SPI1 CE1 | `/dev/spidev1.1` |
+| I/O expander | TCAL9538 U901 | I2C_1 0x70, ~INT GPIO15, ~RESET GPIO6 | gpiochip (`pca9538`) |
+| PoL telemetry | FS1603 U703 | I2C_1 0x08 | `/dev/i2c-1` |
+| Watchdog | TPS3813 U203, about 20 s window | WDI from Fan_PWM (GPIO45), J202 to PMIC_Enable | GPIO45 |
+| SYNC_PULSE | bacBus | GPIO14 | GPIO14 |
+| M.2 UART | – | UART2, GPIO4/5 | `uart2-pi5` |
+
+The TCAL9538 carries EPS_OK (P0, in), SAFE_MODE (P1, in), 3V3_BKP_EN (P2, out),
+HDRM_EN (P3, out), RF_EN (P4, out), PMUX1_ST and PMUX2_ST (P5 and P6, in) and
+M.2_PWR_OK (P7, in). GPIO14 and GPIO15 cannot be UART0 on this carrier, so the
+image turns uart0 off and puts the kernel console on the system UART
+(`ttyAMA10`); GPIO45 drives the watchdog from software, so the fan driver is
+off. The v2r1 samples lack what v2r2 adds (pull-downs on 3V3_BKP_EN, HDRM_EN
+and RF_EN, the 10k STBY bias, the corrected PCIe lane polarity, among others;
+see the carrier's revision history). `bac-expander-init` gives P2 to P4 the
+state of those pull-downs: a udev rule starts it once the `pca953x` driver has
+bound the expander at 0x70, it drives the three lines low and releases them,
+and the expander holds them until the flight software takes them.
 
 ### 2.2 bacBus v4r2 Interconnect
 
@@ -287,7 +309,9 @@ EPS   ──CAN_1──┘  (CAN_2: can1, standby)                              
 ```
 
 > **Note:** The CM5 carrier board v1r1 only supports CAN_1 via a single
-> MCP251863. CAN_2 failover is not available on this hardware.
+> MCP251863. CAN_2 failover is not available on this hardware. The v2 carrier
+> has both controllers, and the image brings up `can0` and `can1`;
+> `CspInterface` still opens one interface (#209).
 
 ## 8. Shared Headers
 
@@ -342,12 +366,17 @@ systemd service. The whole platform is delivered and updated as an A/B image.
 | Concern | Recipe / config | Notes |
 |---------|-----------------|-------|
 | Machine | `conf/machine/bac-cm5-carrier.conf` | derives `raspberrypi5.conf`; features, modules, DT overlays |
-| CAN | `bac-can.cfg` + `dtoverlay=mcp251xfd` | `mcp251xfd` driver for the MCP251863 on SPI0, INT GPIO25 |
-| Sensors | `bac-sensors.cfg` | `ina2xx` (INA260 ×2) on v1r1; v2r1 moves to INA228 + 20 mΩ shunt (bac-hardware #44) |
+| CAN | `bac-can.cfg` + two `dtoverlay=mcp251xfd` | `mcp251xfd` for the MCP251863s on SPI0: CE0 `can0` (INT GPIO25, 40 MHz), CE1 `can1` (INT GPIO26, 20 MHz); `xceiver_enable` holds STBY (GPIO27, GPIO13) low while the interface is up |
+| Sensors | `bac-sensors.cfg` | `ina2xx` (INA260 ×2) on v1r1; the v2 carrier has no current sensor (bac-hardware #44) |
+| SPI1 | `dtoverlay=spi1-2cs` | BNO086 on `/dev/spidev1.0`, FRAM on `/dev/spidev1.1` (`kernel-module-spidev`) |
+| Control lines | `dtoverlay=pca953x,addr=0x70,pca9538` | TCAL9538 as a gpiochip (`kernel-module-gpio-pca953x`), `libgpiod-tools` in the image |
+| Console and fan | `enable_uart=0`, `dtparam=uart0=off`, `dtparam=cooling_fan=off`, `console=ttyAMA10` | GPIO14/15 stay SYNC_PULSE and the expander's ~INT (`enable_uart=1` turns UART0 back on after the dtparam), GPIO45 stays the watchdog WDI |
+| M.2 UART | `dtoverlay=uart2-pi5` | UART2 on GPIO4/5 |
 | Camera | `bac-camera.cfg`, `libcamera`, `libcamera-apps`, `jpeg-tools` | `bcm2835-unicam` (V4L2) for the dual CSI cameras, `camera_auto_detect=1`, `rpicam-still` for CamCapture, `djpeg`/`cjpeg` for `bac-thumbnail` |
 | SquashFS | `squashfs.cfg` | `CONFIG_SQUASHFS` so RAUC can mount plain bundles |
 | Flight SW | `bac-fprime` (#77) | packages the prebuilt aarch64 BacSbc binary, autostarts via `bac-sbc.service` |
-| Networking | `bac-net` (#78) | static IP on eth0, WiFi (wlan0, CYW43455/brcmfmac), can0 bring-up via systemd-networkd |
+| Networking | `bac-net` (#78) | static IP on eth0, WiFi (wlan0, CYW43455/brcmfmac), can0 and can1 bring-up via systemd-networkd |
+| Bring-up | `packagegroup-bac-bringup` | can-utils, i2c-tools, libgpiod-tools, spitools, nvme-cli, pciutils, usbutils, ethtool and memtester for the bench; not in the flight image, added with `IMAGE_INSTALL:append = " packagegroup-bac-bringup"` in `local.conf` |
 
 > **IMU driver note:** the carrier IMU is a CEVA **BNO086** (SH-2), and it is
 > retained for v2r1 (active part vs the NRND BNO055, stronger CEVA SH-2 fusion,
@@ -397,7 +426,17 @@ rauc status mark-good   # commit the slot; autoboot.txt flips permanently
 
 On a successful boot `tryboot_a_b=1` makes the firmware commit the swap and the
 previous slot is preserved for rollback. Persistent data lives in `/data`, so it
-survives updates.
+survives updates: the WiFi supplicant config, the camera images, the journal
+(`/var/log/journal` points to `/data/journal`, synced every 15 s and capped at
+64 MiB) and the SSH host keys in `/data/ssh`, which stay the same in both slots.
+Without `/data` mounted the journal stays in RAM and the host keys are made on
+the rootfs.
+
+A bundle's version is the `projectVersion` of the BacSbc it packages, the
+`git describe` string that F Prime writes into the dictionary, so
+`rauc status` names the same build as the flight software. Until the
+repository has a release tag that string is the commit, for example
+`f433195`. The bundle's `build` field keeps the time of the build.
 
 > **Important:** the tryboot flag is volatile and is cleared by a **cold
 > power-cycle**. An update must be confirmed with a **warm reboot**, otherwise
@@ -413,6 +452,8 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 - [ ] Imagery downlink budget: how much of a pass an image may take depends on the link chosen in [BAC-SBC-TN-002](BAC-SBC-TN-002.md)
 - [ ] FDIR behavior when CspBridge loses CAN connectivity (NODE_LOST event exists, autonomous safing TBD)
 - [ ] Watchdog timer configuration for F Prime process
+- [ ] Carrier watchdog: the v2 TPS3813 (about 20 s window) takes its WDI from GPIO45 with the fan driver off; nothing toggles it yet, and J202 keeps it out of the reset path until something does (#209)
+- [ ] MCP251863 CLKO: the carrier asks for it off, but the `mcp251xfd` driver always sets CLKODIV to /10 and has no device-tree option for it, so both controllers keep toggling CLKO (4 MHz and 2 MHz)
 - [ ] Space to ground link: the deployment reaches the ground over `Drv::TcpClient` on WiFi, which is a
       bench arrangement. There is no radio in hardware or software. Options, constraints and the open
       decisions are in [BAC-SBC-TN-002](BAC-SBC-TN-002.md); the framing above is already CCSDS, so the
@@ -422,7 +463,7 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 - [x] Validate v4 subtopology names and accessor syntax (CdhCore, ComCcsds, DataProducts, FileHandling) – validated by the native and aarch64 builds
 - [x] Validate autocoded function API (configureTopology, setBaseIds, etc.) – validated by the builds
 - [ ] CAN_2 failover: CAN 2 waits in standby and takes the route for good when CAN 1 goes bus off, as on the EPS (§4.1); the bus test waits for the v2 carrier
-- [ ] bacBus control signals (EPS_OK, SYNC_PULSE, SAFE_MODE, HDRM_EN, RF_EN, PAYLOAD_EN) – not routed to CM5 GPIO on v1r1
+- [ ] bacBus control signals (EPS_OK, SYNC_PULSE, SAFE_MODE, HDRM_EN, RF_EN, PAYLOAD_EN) – on the v2 carrier through the TCAL9538 and GPIO14, visible as GPIO lines in the image; no F´ component reads or drives them yet (#209)
 - [ ] PAYLOAD_EN integration with CamCapture – blocked by missing GPIO routing
 
 ---
@@ -444,6 +485,9 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.9.2 | 2026-11-10 | Gui (community) | §6 rate group schedule as the topology has it, with `fileManager` and `cmdDisp` now on the 1 Hz group: without its `schedIn` the file manager never listed a directory, and without its `run` the command dispatcher never sent its counters. |
 | 0.9.3 | 2026-11-11 | Gui (community) | §6 `cspInterface` on the 1 Hz group, member 7 since #221. §4.4 what `MEMORY_USED` counts on Linux: total less free, the page cache included, so ground software sets no limit on it. |
 | 0.9.5 | 2026-11-12 | Gui (community) | §9 telemetry in packets: `TlmPacketizer` with the packet set of `BacSbcPackets.fppi`, every packet again at least every 10 s, so a ground that connects late has every channel; one packet per HkCollector sensor, so a silent sensor sends no zeros. |
+| 0.10.0 | 2026-11-09 | Gui (community) | CM5 carrier v2 in §2.1, §7, §10.1 and §11: two MCP251863 (`can0` and `can1`, STBY through `xceiver_enable`), the BNO086 and the FRAM on SPI1, the TCAL9538 for the bacBus control lines, uart0 and the fan driver off with the kernel console on `ttyAMA10`, UART2 for the M.2 slot, a bring-up package group, and the carrier watchdog and CLKO as open items; the RAUC bundle takes its version from the BacSbc it packages (§10.3). Refs #209 |
+| 0.10.1 | 2026-11-10 | Gui (community) | §10.3 what lives on `/data`: the journal, through `bac-journal-data`, and the SSH host keys, the same in both RAUC slots. |
+| 0.10.2 | 2026-11-10 | Gui (community) | §2.1 `bac-expander-init`: A_3V3_BKP_EN, HDRM_EN and RF_EN low from the moment the expander's driver binds, as the v2r2 pull-downs keep them, since the v2r1 samples leave them floating. |
 | 0.10.4 | 2026-11-12 | Gui (community) | §2.2, §4.2, §8 and §9 without the INA260: the v2 carrier has no power monitor of its own, so HkCollector reads the BNO086 alone, bit 2 of `sensorStatus` stays the BNO086 and the power packets go. |
 | 0.10.5 | 2026-11-12 | Gui (community) | §2.1, §4.2, §8, §9, §10.1 and §11 with the BNO086 on SPI: HkCollector talks SHTP over `imuSpi`, with H_INTN, NRST and PS0/WAKE on GPIO, and its `schedIn` is async; `i2cDriver` and `i2c_addrs.h` are gone, and `Sensors` carries the SPI byte count. |
 | 0.10.6 | 2026-11-12 | Gui (community) | §4.1, §7, §9 and §11 with CAN 2: CspInterface opens it in standby (`-r`, `BAC_CAN_IF2`) and moves the default route there for good when CAN 1 goes bus off, the rule of the EPS; `canRoute` and the `CanLink2` packet. |
