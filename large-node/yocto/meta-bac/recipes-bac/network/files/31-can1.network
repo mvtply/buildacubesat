@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+[Match]
+Name=can1
+
+# Classic CAN at the 500 kbit/s of the small nodes' bxCAN, as on can0.
+[CAN]
+BitRate=500000
+FDMode=no
+RestartSec=100ms
+
+[Link]
+RequiredForOnline=no

@@ -12,5 +12,7 @@
 # single source keeps them in sync.
 
 do_deploy:append() {
-    install -m 0644 ${S}/overlays/mcp251xfd.dtbo ${DEPLOYDIR}/mcp251xfd.dtbo
+    for overlay in mcp251xfd spi1-2cs pca953x; do
+        install -m 0644 ${S}/overlays/$overlay.dtbo ${DEPLOYDIR}/$overlay.dtbo
+    done
 }

@@ -13,8 +13,18 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/Apache-2.0;md5=89aea4e17d99a7ca
 inherit bundle
 
 RAUC_BUNDLE_COMPATIBLE = "bac-cm5-carrier"
-RAUC_BUNDLE_VERSION = "v2-${DATETIME}"
-RAUC_BUNDLE_VERSION[vardepsexclude] = "DATETIME"
+# The version is the projectVersion of the packaged BacSbc; RAUC_BUNDLE_BUILD keeps the build time.
+python () {
+    import json
+    path = d.expand("${BAC_FPRIME_BUILD}/dict/BacSbcTopologyDictionary.json")
+    bb.parse.mark_dependency(d, path)
+    try:
+        with open(path) as f:
+            d.setVar("RAUC_BUNDLE_VERSION", json.load(f)["metadata"]["projectVersion"])
+    except OSError:
+        # bac-fprime stops the build before the bundle when the dictionary is missing.
+        d.setVar("RAUC_BUNDLE_VERSION", "unknown")
+}
 RAUC_BUNDLE_FORMAT = "plain"
 
 RAUC_BUNDLE_SLOTS = "rootfs firmware"
