@@ -101,6 +101,31 @@ Write access does not bypass the PR workflow.
 
 ---
 
+## Developer Certificate of Origin
+
+BAC asks for no contributor license agreement. Instead, every commit is signed off under the [Developer Certificate of Origin](https://developercertificate.org/) (DCO): by signing off you certify that you wrote the change, or otherwise have the right to submit it under this repository's license, and that the contribution and your sign-off are kept on public record.
+
+Sign off each commit:
+
+```sh
+git commit -s
+```
+
+This adds a line such as `Signed-off-by: Ada Lovelace <ada@example.org>` from your `user.name` and `user.email`. The address has to match the commit's author address. Signing off is not the same as signing a commit with a GPG or SSH key – it needs no key.
+
+- You keep the copyright in your contribution.
+- Your contribution is licensed under the license of the file you change – Apache-2.0 for code, CC BY-SA 4.0 for the engineering documents in `small-node/docs/` and `large-node/docs/` (see `REUSE.toml`) – the same license everyone receives it under. Nothing is relicensed, and there is nothing else to sign.
+- A check on every pull request fails if a commit has no sign-off matching its author. To sign off a branch you already pushed:
+
+  ```sh
+  git rebase --signoff upstream/main
+  git push --force-with-lease
+  ```
+
+  For the last commit alone, `git commit --amend -s --no-edit` is enough.
+
+---
+
 ## Code & Documentation Standards
 
 - Keep documentation consistent with existing structure.
@@ -121,6 +146,12 @@ The software stack is called **Rocinante** (**Roci** after first mention).
   now; retrofitting it is a separate, non-blocking pass (see #105).
 - In docs and prose, write "Rocinante" on first mention and "Roci"
   thereafter.
+
+---
+
+## Code of Conduct
+
+Everyone in BAC's spaces follows the [BAC Code of Conduct](https://bac.page/conduct). Report a possible violation to conduct@buildacubesat.space.
 
 ---
 

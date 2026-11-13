@@ -15,11 +15,6 @@ HOMEPAGE = "https://fprime.jpl.nasa.gov"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/Apache-2.0;md5=89aea4e17d99a7cacdbeed46a0096b10"
 
-# Location of the pre-cross-compiled BacSbc artifacts. TOPDIR is the bitbake
-# build directory (yocto-bac/build); the bac-software repo sits next to
-# yocto-bac. Override in local.conf if your layout differs.
-BAC_FPRIME_BUILD ?= "${TOPDIR}/../../bac-software/large-node/fprime/build-artifacts/aarch64-linux/BacSbc"
-
 SRC_URI = " \
     file://bac-sbc.service \
     file://bac-fprime-dirs.conf \
@@ -41,6 +36,9 @@ INSANE_SKIP:${PN} += "ldflags"
 # Nothing to fetch/configure/compile — just package the prebuilt artifact.
 do_configure[noexec] = "1"
 do_compile[noexec] = "1"
+
+# BAC_FPRIME_BUILD is outside SRC_URI: rerun do_install when these files change.
+do_install[file-checksums] += "${BAC_FPRIME_BUILD}/bin/BacSbc:True ${BAC_FPRIME_BUILD}/dict/BacSbcTopologyDictionary.json:True"
 
 do_install() {
     if [ ! -f "${BAC_FPRIME_BUILD}/bin/BacSbc" ]; then
