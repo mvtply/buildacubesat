@@ -169,8 +169,9 @@ Encodes and decodes the BAC protocol for the MCU nodes. The CSP transport
 ### 4.2 HkCollector (Priority 50)
 
 Collects housekeeping telemetry from:
-- The carrier's BNO086 (orientation), on SPI1 CE0. The v2 carrier has no power monitor of its own: the EPS
-  reports the 3V3 and 5V rails in its housekeeping, so the INA260 reads of v1r1 are gone
+- The carrier's BNO086 (orientation), on SPI1 CE0. The v2 carrier has no power monitor of its own, so the
+  INA260 reads of v1r1 are gone. The EPS measures the 3V3 and 5V rails, but its housekeeping carries only
+  their enable and PGOOD bits; a reading out of limits comes as `MCU_POWER_ALERT`
 
 Scheduled by the 1 Hz rate group. Publishes telemetry channels for downlink.
 
@@ -437,5 +438,5 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.9.2 | 2026-11-10 | Gui (community) | §6 rate group schedule as the topology has it, with `fileManager` and `cmdDisp` now on the 1 Hz group: without its `schedIn` the file manager never listed a directory, and without its `run` the command dispatcher never sent its counters. |
 | 0.9.3 | 2026-11-11 | Gui (community) | §6 `cspInterface` on the 1 Hz group, member 7 since #221. §4.4 what `MEMORY_USED` counts on Linux: total less free, the page cache included, so ground software sets no limit on it. |
 | 0.9.5 | 2026-11-12 | Gui (community) | §9 telemetry in packets: `TlmPacketizer` with the packet set of `BacSbcPackets.fppi`, every packet again at least every 10 s, so a ground that connects late has every channel; one packet per HkCollector sensor, so a silent sensor sends no zeros. |
-| 0.10.4 | 2026-11-12 | Gui (community) | §2.2, §4.2, §8 and §9 without the INA260: the v2 carrier has no power monitor of its own and the EPS reports the 3V3 and 5V rails, so HkCollector reads the BNO086 alone, bit 2 of `sensorStatus` stays the BNO086 and the power packets go. |
+| 0.10.4 | 2026-11-12 | Gui (community) | §2.2, §4.2, §8 and §9 without the INA260: the v2 carrier has no power monitor of its own, so HkCollector reads the BNO086 alone, bit 2 of `sensorStatus` stays the BNO086 and the power packets go. |
 | 0.10.5 | 2026-11-12 | Gui (community) | §2.1, §4.2, §8, §9, §10.1 and §11 with the BNO086 on SPI: HkCollector talks SHTP over `imuSpi`, with H_INTN, NRST and PS0/WAKE on GPIO, and its `schedIn` is async; `i2cDriver` and `i2c_addrs.h` are gone, and `Sensors` carries the SPI byte count. |

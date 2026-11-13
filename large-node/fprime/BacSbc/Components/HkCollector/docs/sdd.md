@@ -2,8 +2,8 @@
 
 Housekeeping collector. Periodically reads the carrier's BNO086 IMU over SPI and
 publishes its rotation vector (quaternion) over SHTP / SH-2 as F Prime telemetry.
-The v2 carrier has no power monitor of its own: the EPS reports the 3V3 and 5V
-rails in its housekeeping, so the INA260 reads of v1r1 are gone.
+The v2 carrier has no power monitor of its own, so the INA260 reads of v1r1 are
+gone.
 
 ## Hardware notes
 
