@@ -311,7 +311,7 @@ EPS   ──CAN_1──┘  (CAN_2: can1, standby)                              
 > **Note:** The CM5 carrier board v1r1 only supports CAN_1 via a single
 > MCP251863. CAN_2 failover is not available on this hardware. The v2 carrier
 > has both controllers, and the image brings up `can0` and `can1`;
-> `CspInterface` still opens one interface (#209).
+> `CspInterface` keeps `can1` in standby for the failover (§4.1).
 
 ## 8. Shared Headers
 
