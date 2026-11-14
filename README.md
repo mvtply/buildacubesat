@@ -6,9 +6,7 @@ For now, every design here is experimental and not flight-rated. The parts are i
 
 The part files are not stored in the repository itself: `.STEP` files and ordering instructions are published with each part's release in the [Codeberg release section](https://codeberg.org/buildacubesat-project/bac-structure/releases).
 
-<!--
-Development hardware is available as part of the Dev Kit: [product page](https://bac.page/[slug]).
--->
+Development hardware will be available as part of Dev Kit v1 in December 2026: [product page](https://bac.page/devkit-v1).
 
 ## Overview
 
@@ -49,7 +47,7 @@ Each part carries one status label (BAC Project & Tooling Guide §2.11):
 
 ## Parts Overview
 
-Manufacturing files are attached to each part's release. Parts that are PCBs – the battery contact PCBs, the magnetorquer placeholders and the deployment switch PCB – release from bac-hardware, which holds their design files; the older PCB tags in this repository (`eps-battery-contact-pcb-v1r2`, `magnetorquer-*-v1r*`) are superseded.
+Manufacturing files are attached to each part's release. The design files of all PCBs are in bac-hardware. The battery contact PCBs and the magnetorquer placeholders also release from there; the deployment switch PCB releases here with the rest of the deployment switch, and the panel PCB pre-releases here carry their STEP and DXF files. The older PCB tags in this repository (`eps-battery-contact-pcb-v1r2`, `magnetorquer-*-v1r*`) are superseded.
 
 ### Rails
 
@@ -69,7 +67,7 @@ Manufacturing files are attached to each part's release. Parts that are PCBs –
 | EPS Bay Insert | `RELEASED` | [eps-bay-insert-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-insert-v3r1) | v3r1 | 2026-06-26 | STEP, PDF, STL (FDM), ordering (PCBWay) |
 | EPS Bay Insert Standoff | `RELEASED` | [eps-bay-insert-standoff-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-insert-standoff-v3r1) | v3r1 | 2025-09-11 | STEP, PDF, STL (FDM), ordering (PCBWay) |
 | EPS Heatsink (WIP) | `TESTING` | [eps-heatsink-v1r0](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-heatsink-v1r0) (pre-release) | v1r0 | 2025-03-15 | STEP |
-| EPS Battery Contact PCB 18650 2S2P | `TESTING` | [eps-battery-contact-18650-2s2p-v2r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-battery-contact-18650-2s2p-v2r1) (bac-hardware) | v2r1 | 2026-05-07 | STEP, DXF and manufacturing files in bac-hardware |
+| EPS Battery Contact PCB 18650 2S2P | `TESTING` | [eps-battery-contact-18650-2s2p-v2r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-battery-contact-18650-2s2p-v2r2) (bac-hardware) | v2r2 | 2026-11-06 | STEP, DXF and manufacturing files in bac-hardware |
 
 ### End Pieces
 
@@ -126,7 +124,7 @@ Structure mass per configuration, [what is included], against the typical maximu
 | 1.5U | [X] g | 3.00 kg |
 | 2U | [X] g | 4.00 kg |
 | 3U | [X] g | 6.00 kg |
-| 4U | [X] g | Deployer-specific |
+| 4U | [X] g | 8.00 kg (interpolated between 3U and 6U; not in CDS 14.1) |
 -->
 
 ## Design Notes
@@ -163,7 +161,7 @@ PCB clamps are two-part assemblies that clamp down on the PCBs inserted into the
 
 ### Side Panels
 
-The current method of attaching the side panels has proven to be a major pain point during assembly. The electrical interface to the EPS board has been settled and will use pogo pins. The interface between side panel modules is still to be determined. As a first step, fixed-size, non-modular side panels in 1U, 1.5U, 2U, 3U and 4U are planned for release in Q4 2026; the modular version will follow later.
+The current method of attaching the side panels has proven to be a major pain point during assembly. The electrical interface to the EPS board has been settled and will use pogo pins. The interface between side panel modules is still to be determined. As a first step, fixed-size, non-modular side panels in 1U, 1.5U, 2U, 3U and 4U are planned for release in 2Q27; the modular version will follow later.
 
 ### Separation Mechanism
 
@@ -181,7 +179,7 @@ This graphic illustrates the taxonomy of the various structural parts.
 
 ## Switch to FreeCAD
 
-All designs in this repo will be redone in FreeCAD in 2027. The switch was originally planned for Q3 2026 and has been pushed back to prioritize the Dev Kit release. Until then, the structure is designed in Fusion 360 and only `.STEP` files are provided. These can be found in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section.
+All designs in this repo will be redone in FreeCAD in 2027. The switch was originally planned for 3Q26 and has been pushed back to prioritize the Dev Kit release. Until then, the structure is designed in Fusion 360 and only `.STEP` files are provided. These can be found in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section.
 
 ## Assembly
 
@@ -306,35 +304,19 @@ The Build a CubeSat name and logo are not covered by this repository's licenses;
 
 ## Community
 
-Have questions, suggestions, or bug reports? [Open an issue](https://codeberg.org/buildacubesat-project/bac-structure/issues) or join [the Discord](https://discord.gg/yeusgM75ys), where structure discussions happen in the `#structure` channel. Development is documented on [YouTube](https://youtube.com/@buildacubesat).
+Have questions, suggestions, or bug reports? [Open an issue](https://codeberg.org/buildacubesat-project/bac-structure/issues) or join [the Discord](https://bac.page/discord), where structure discussions happen in the `#structure` channel. Development is documented on [YouTube](https://youtube.com/@buildacubesat).
 
 ## Related Projects
 
-* **[bac-hardware](https://codeberg.org/buildacubesat-project/bac-hardware)** – WIP: EPS, SBC and MCU carrier boards, panels, and the bacBus interconnect standard, created with KiCad
-* **[bac-software](https://codeberg.org/buildacubesat-project/bac-software)** – WIP: Flight software for the SBC (NASA F Prime on Yocto Linux) and MCU carrier boards (Zephyr RTOS)
-* **[bac-docs](https://codeberg.org/buildacubesat-project/bac-docs)** – WIP: Onboarding guide, architecture overview, and project documentation
+* **[bac-hardware](https://codeberg.org/buildacubesat-project/bac-hardware)** – Power systems, SBC and MCU carrier boards, panels, the bacBus interconnect standard, inhibits, antennas and utility PCBs, created with KiCad (WIP)
+* **[bac-software](https://codeberg.org/buildacubesat-project/bac-software)** – Flight software for the SBC (NASA F Prime on Yocto Linux) and MCU carrier boards (Zephyr RTOS) (WIP)
+* **[bac-docs](https://codeberg.org/buildacubesat-project/bac-docs)** – Onboarding guide, architecture overview, and project documentation (WIP)
+* **[bac-utils](https://github.com/buildacubesat/bac-utils)** – BAC tools, including the KiCad tooling used in bac-hardware
+* **[bac-design](https://github.com/buildacubesat/bac-design)** – The BAC guides, the Trademark Policy and the project checklists
 
 ## Contributing
 
-Contributions to the _Build a CubeSat_ structure are highly appreciated! To keep things structured, here's how you can contribute:
-
-### Fixes & Improvements to Existing Designs
-
-If you're **fixing a bug, optimizing an existing design, or making incremental improvements**, please:
-
-1. Create a **new feature branch** in this repository (`git checkout -b feature/your-feature-name`).
-2. **Commit** your changes (`git commit -m 'Brief description of change'`).
-3. **Push** to the branch (`git push origin feature/your-feature-name`).
-4. Submit a **Pull Request (PR)** with a clear description of the changes. Keep your PRs focused – one fix or improvement per PR is ideal.
-
-### New Designs & Community Contributions
-
-* If you're designing something **new**, like a module, testing jig, expansion part, or an accessory:
-    * **Create your own repository** (e.g., on Codeberg, GitHub, or another platform).
-    * Feel free to **share a link** in our community discussions or open an issue to let us know about it!
-    * If your project is relevant to the community, I will gladly **reference it in the docs**.
-
-This approach helps keep the core project focused while encouraging community-driven innovation. Thanks for contributing!
+Contributions are welcome – see [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and the sign-off every commit needs. Everyone in BAC's spaces follows the [BAC Code of Conduct](https://bac.page/conduct).
 
 ## Supporting This Project
 
