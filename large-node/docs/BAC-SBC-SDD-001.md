@@ -176,11 +176,16 @@ Encodes and decodes the BAC protocol for the MCU nodes. The CSP transport
 - **RX path**: `Roci::CspInterface` delivers each packet on `cspRecv`; the bridge routes it by CSP port and decodes it
 - **TX path**: `cspSend` (one way) and `cspTransact` (request and reply) on `Roci::CspInterface`
 - **CAN 2**: `-r` (`BAC_CAN_IF2`, `can1` on the v2 carrier) opens a second interface that receives from the
-  start and carries no route. A raw socket watches CAN 1 for bus-off error frames on the 1 Hz tick, and the
+  start and carries no route: CAN 2 is up and receiving, routing only on failover. The STBY pin of its
+  ATA6563 stays low, the transceiver's normal mode, while `can1` is up, so CAN 2 takes part in the bus and
+  acknowledges frames. A raw socket watches CAN 1 for bus-off error frames on the 1 Hz tick, and the
   first one moves the default route to CAN 2 for good (`BUS_OFF`, `FAILOVER`, `canRoute` 2), the one-way rule
   of the EPS; without CAN 2 the bus offs are only reported. The image restarts a bus-off controller after
   100 ms, so a lasting fault keeps raising them and a deployment restarted on a dead CAN 1 still fails over.
-  The CAN 2 counters go out in `CanLink2`
+  A bus off takes the controller's own transmit errors, as from a short between CAN_H and CAN_L or a bus
+  stuck dominant; an open or cut CAN 1, where no node acknowledges, only takes it to error passive, so
+  neither the SBC nor the EPS fails over on it (BAC-FSW-SDD-001 §5.5). The CAN 2 counters go out in
+  `CanLink2`
 - **Packet routing**: switch on destination port – heartbeat (8), HK (11), FDIR (17), power alert (16) – per `csp_ports.h`
 - **FDIR**: emits NODE_LOST when a tracked node sends no heartbeat for `HEARTBEAT_TIMEOUT_S`, NODE_RECOVERED on the next one
 - **Stub mode**: builds without libcsp (native x86) run `Roci::CspInterface` in stub mode, which reports `TRANSPORT_STUB`
@@ -300,7 +305,7 @@ Rate group schedule (`rateGroupDriver` divisors 1, 2 and 4 of the 1 Hz timer):
                                           │
 MCU-1 ──CAN_1──┐                         │
 MCU-2 ──CAN_1──┤── bacBus ──→ MCP251863 ──SPI──→ SocketCAN (can0) ──→ libcsp ──→ CspBridge
-EPS   ──CAN_1──┘  (CAN_2: can1, standby)                                            │
+EPS   ──CAN_1──┘  (CAN_2: can1, no route)                                           │
                                                                          F Prime Component Graph
                                                                                      │
                                                    ┌──────────────┬──────────────┬───┘
@@ -311,7 +316,7 @@ EPS   ──CAN_1──┘  (CAN_2: can1, standby)                              
 > **Note:** The CM5 carrier board v1r1 only supports CAN_1 via a single
 > MCP251863. CAN_2 failover is not available on this hardware. The v2 carrier
 > has both controllers, and the image brings up `can0` and `can1`;
-> `CspInterface` keeps `can1` in standby for the failover (§4.1).
+> `CspInterface` keeps `can1` up and receiving, with no route until the failover (§4.1).
 
 ## 8. Shared Headers
 
@@ -462,7 +467,7 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 - [x] CspBridge to HkCollector forwarding: not needed, heartbeat counts are CspBridge channels
 - [x] Validate v4 subtopology names and accessor syntax (CdhCore, ComCcsds, DataProducts, FileHandling) – validated by the native and aarch64 builds
 - [x] Validate autocoded function API (configureTopology, setBaseIds, etc.) – validated by the builds
-- [ ] CAN_2 failover: CAN 2 waits in standby and takes the route for good when CAN 1 goes bus off, as on the EPS (§4.1); the bus test waits for the v2 carrier
+- [ ] CAN_2 failover: CAN 2 receives with no route and takes the route for good when CAN 1 goes bus off, as on the EPS (§4.1); an open CAN 1 raises no bus off and belongs with the heartbeat-driven switchover of BAC-FSW-SDD-001 §5.5; the bus test on the v2 carrier is in bac-hardware #90 (8.7)
 - [ ] bacBus control signals (EPS_OK, SYNC_PULSE, SAFE_MODE, HDRM_EN, RF_EN, PAYLOAD_EN) – on the v2 carrier through the TCAL9538 and GPIO14, visible as GPIO lines in the image; no F´ component reads or drives them yet (#209)
 - [ ] PAYLOAD_EN integration with CamCapture – blocked by missing GPIO routing
 
@@ -490,4 +495,4 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.10.2 | 2026-11-10 | Gui (community) | §2.1 `bac-expander-init`: A_3V3_BKP_EN, HDRM_EN and RF_EN low from the moment the expander's driver binds, as the v2r2 pull-downs keep them, since the v2r1 samples leave them floating. |
 | 0.10.4 | 2026-11-12 | Gui (community) | §2.2, §4.2, §8 and §9 without the INA260: the v2 carrier has no power monitor of its own, so HkCollector reads the BNO086 alone, bit 2 of `sensorStatus` stays the BNO086 and the power packets go. |
 | 0.10.5 | 2026-11-12 | Gui (community) | §2.1, §4.2, §8, §9, §10.1 and §11 with the BNO086 on SPI: HkCollector talks SHTP over `imuSpi`, with H_INTN, NRST and PS0/WAKE on GPIO, and its `schedIn` is async; `i2cDriver` and `i2c_addrs.h` are gone, and `Sensors` carries the SPI byte count. |
-| 0.10.6 | 2026-11-12 | Gui (community) | §4.1, §7, §9 and §11 with CAN 2: CspInterface opens it in standby (`-r`, `BAC_CAN_IF2`) and moves the default route there for good when CAN 1 goes bus off, the rule of the EPS; `canRoute` and the `CanLink2` packet. |
+| 0.10.6 | 2026-11-12 | Gui (community) | §4.1, §7, §9 and §11 with CAN 2: CspInterface opens it receiving, with no route (`-r`, `BAC_CAN_IF2`), and moves the default route there for good when CAN 1 goes bus off, the rule of the EPS; `canRoute` and the `CanLink2` packet; §4.1 the STBY pin of the transceiver apart from the route, and the open CAN 1 that raises no bus off. |

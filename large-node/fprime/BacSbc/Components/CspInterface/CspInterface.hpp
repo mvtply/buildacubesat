@@ -39,7 +39,7 @@ class CspInterface final : public CspInterfaceComponentBase {
     //! Initialize libcsp and open the SocketCAN interface.
     //! Called after component construction and port connection.
     //! @param canInterface  SocketCAN interface name (e.g. "can0")
-    //! @param redundantInterface  CAN 2, in standby until CAN 1 goes bus off; none when nullptr or empty
+    //! @param redundantInterface  CAN 2, with no route until CAN 1 goes bus off; none when nullptr or empty
     void configure(const char* canInterface, const char* redundantInterface = nullptr);
 
   private:

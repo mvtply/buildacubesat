@@ -10,6 +10,8 @@ It can run two interfaces, the two CAN lines of the bacBus. CAN 1 carries the
 default route. CAN 2, when configured, receives from the start but carries no
 route until CAN 1 goes bus off; then the route moves to CAN 2 for good, with no
 fail back and no watch on CAN 2, the rule the EPS applies to its own pair.
+CAN 2's transceiver is out of standby all along: the image holds its STBY pin
+low while `can1` is up, so CAN 2 takes part in the bus and acknowledges frames.
 
 On non-aarch64 targets the component builds in stub mode (`BAC_HAS_LIBCSP`
 undefined): sends and transactions return `CSP_ERROR` and nothing listens.
@@ -71,6 +73,14 @@ deployment that starts on a dead CAN 1, after a restart of its own, fails over
 on the next one. Without CAN 2 those bus offs are only reported, five at most
 until a tick passes without one.
 
+A bus off takes the controller's own transmit errors, as from a short between
+CAN_H and CAN_L or a bus stuck dominant. An open or cut CAN 1, where no other
+node acknowledges, only takes the controller to error passive: under ISO
+11898-1 an acknowledgement error while error passive raises the transmit error
+count no further, so the controller never goes bus off and the route stays on
+CAN 1, as on the EPS. That case is for the heartbeat-driven switchover of
+BAC-FSW-SDD-001 §5.5.
+
 ## Unit Tests
 
 They need the native libcsp build (`-DBAC_ENABLE_NATIVE_LIBCSP=ON`) and run
@@ -84,4 +94,4 @@ into a socket pair that stands in for the bus-off watch. The end-to-end run
 | Date | Description |
 |---|---|
 | 2026-07-16 | Initial version, extracted from CspBridge |
-| 2026-11 | CAN 2 in standby and the one-way failover on a CAN 1 bus off |
+| 2026-11 | CAN 2 receiving with no route, and the one-way failover on a CAN 1 bus off |

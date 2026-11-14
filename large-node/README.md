@@ -12,7 +12,7 @@ autostarts via systemd and connects to the ground data system (GDS) with live
 telemetry. The image updates over the air with **RAUC** A/B slots.
 
 CAN transport (libcsp SocketCAN) lives in the `Roci.CspInterface` driver, with
-CAN 2 in standby until CAN 1 goes bus off. On
+CAN 2 receiving with no route until CAN 1 goes bus off. On
 top of it, `CspBridge` decodes MCU housekeeping, heartbeats and alerts and
 sends telecommands, time, SYNC and parameter reads down to the nodes;
 `HkCollector` reads the carrier's BNO086 IMU over SPI, and
