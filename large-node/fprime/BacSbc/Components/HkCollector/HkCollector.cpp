@@ -8,8 +8,10 @@
 
 #include "HkCollector.hpp"
 #include <Fw/Buffer/Buffer.hpp>
+#include <Fw/Types/Assert.hpp>
 #include <Fw/Types/String.hpp>
 #include <Os/Task.hpp>
+#include <cstdio>
 
 namespace BacSbc {
 
@@ -19,9 +21,11 @@ constexpr U8 SENSOR_BNO086 = 0x4U;
 constexpr U8 SENSORS_ALL = SENSOR_BNO086;
 
 // SHTP and SH-2 (CEVA SH-2 Reference Manual, BNO08X datasheet).
+constexpr U8 SHTP_CH_EXECUTABLE = 1;
 constexpr U8 SHTP_CH_CONTROL = 2;
 constexpr U8 SHTP_CH_REPORTS = 3;
 constexpr U8 SHTP_CONTINUATION = 0x80U;
+constexpr U8 SH2_RESET_COMPLETE = 0x01;
 constexpr U8 SH2_SET_FEATURE_CMD = 0xFD;
 constexpr U8 SH2_BASE_TIMESTAMP = 0xFB;
 constexpr U8 SH2_TIMESTAMP_REBASE = 0xFA;
@@ -35,10 +39,18 @@ constexpr U32 IMU_REPORT_INTERVAL_US = 200000U;
 constexpr FwSizeType IMU_PACKET_MAX = 384;
 constexpr U8 IMU_DRAIN_MAX = 8;
 constexpr U8 IMU_INT_POLLS = 10;
+// Past one report interval, so a streaming part has a report ready by then.
+constexpr U16 IMU_REPORT_POLLS = 250;
 constexpr U32 IMU_POLL_US = 1000U;
 constexpr U32 IMU_RESET_US = 10000U;
 // Cycles the part needs to leave reset and stream.
 constexpr U8 IMU_SETTLE_CYCLES = 3;
+// Cycles without a rotation vector before the Set Feature goes again.
+constexpr U8 IMU_SILENT_CYCLES = 3;
+// "FF/FF?FF": channel, first report ID and where the walk of the reports stopped, with its terminator.
+constexpr FwSizeType IMU_TRACE_ENTRY = 9;
+// The eight reads, the Set Feature and what came with it, each entry with its separator.
+static_assert(HkCollector::IMU_TRACE_SIZE >= (IMU_DRAIN_MAX + 2U) * IMU_TRACE_ENTRY, "IMU_CYCLE trace too small");
 
 FwSizeType shtpLength(const U8* buf) {
     return static_cast<FwSizeType>((static_cast<U16>(buf[0]) | static_cast<U16>(buf[1] << 8)) & 0x7FFFU);
@@ -65,6 +77,11 @@ HkCollector ::HkCollector(const char* compName)
       m_imuFresh(false),
       m_imuSeq(0),
       m_imuSettleCycles(IMU_SETTLE_CYCLES),
+      m_imuSilentCycles(0),
+      m_imuReads(0),
+      m_imuVectors(0),
+      m_imuTrace{},
+      m_imuTraceLen(0),
       m_sensorStatus(SENSORS_ALL) {}
 
 // ------------------------------------------------------------------
@@ -115,26 +132,29 @@ void HkCollector::reportFailure(I32 code, U8 status, U8 bit, const char* sensor)
 
 Drv::SpiStatus HkCollector::pollImu() {
     m_imuFresh = false;
+    m_imuReads = 0;
+    m_imuVectors = 0;
+    m_imuTraceLen = 0;
+    m_imuTrace[0] = '\0';
     if (!m_imuReleased) {
         const Drv::SpiStatus released = this->releaseImu();
         m_imuReleased = (released == Drv::SpiStatus::SPI_OK);
         return m_imuReleased ? Drv::SpiStatus(Drv::SpiStatus::SPI_OTHER_ERR) : released;
     }
 
-    const bool streaming = m_imuConfigured;
-    Drv::SpiStatus status = Drv::SpiStatus::SPI_OK;
-    bool more = true;
-    for (U8 i = 0; (i < IMU_DRAIN_MAX) && more && (status == Drv::SpiStatus::SPI_OK) && this->imuPending(); ++i) {
-        status = this->readImuPacket(more);
-    }
+    const Fw::Logic intAtTick = this->imuPending() ? Fw::Logic::LOW : Fw::Logic::HIGH;
+    Drv::SpiStatus status = this->drainImu();
     if ((status == Drv::SpiStatus::SPI_OK) && !m_imuConfigured) {
         status = this->configureImu();
         m_imuConfigured = (status == Drv::SpiStatus::SPI_OK);
     }
-    // A part that stopped streaming, as after a reset of its own, gets the Set Feature again.
-    if (streaming && !m_imuFresh) {
+    // One Set Feature more restarts the stream, so a single empty cycle sends none.
+    m_imuSilentCycles = m_imuFresh ? static_cast<U8>(0U) : static_cast<U8>(m_imuSilentCycles + 1U);
+    if (m_imuSilentCycles >= IMU_SILENT_CYCLES) {
         m_imuConfigured = false;
+        m_imuSilentCycles = 0;
     }
+    this->log_DIAGNOSTIC_IMU_CYCLE(intAtTick, m_imuReads, m_imuVectors, Fw::String(m_imuTrace));
     if (status != Drv::SpiStatus::SPI_OK) {
         return status;
     }
@@ -167,24 +187,67 @@ bool HkCollector::waitImuPending() {
     return false;
 }
 
-Drv::SpiStatus HkCollector::readImuPacket(bool& more) {
-    U8 tx[IMU_PACKET_MAX] = {0};
-    U8 rx[IMU_PACKET_MAX] = {0};
-    // A header-only transfer takes none of the cargo: the next one carries the whole packet.
-    Drv::SpiStatus status = this->transferImu(tx, rx, SHTP_HEADER_LEN);
-    const FwSizeType len = shtpLength(rx);
-    more = (status == Drv::SpiStatus::SPI_OK) && (len > SHTP_HEADER_LEN) && this->waitImuPending();
-    if (!more) {
-        return status;
-    }
-    // The rest of a packet cut short before: drained, not decoded.
-    const bool fragment = (rx[1] & SHTP_CONTINUATION) != 0;
-    const FwSizeType n = (len < IMU_PACKET_MAX) ? len : IMU_PACKET_MAX;
-    status = this->transferImu(tx, rx, n);
-    if ((status == Drv::SpiStatus::SPI_OK) && !fragment) {
-        this->parseImuPacket(rx, n);
+Drv::SpiStatus HkCollector::drainImu() {
+    Drv::SpiStatus status = Drv::SpiStatus::SPI_OK;
+    U16 polls = 0;
+    while ((status == Drv::SpiStatus::SPI_OK) && (m_imuReads < IMU_DRAIN_MAX)) {
+        if (this->imuPending()) {
+            status = this->readImuPacket();
+        } else if (m_imuFresh || !m_imuConfigured || (polls >= IMU_REPORT_POLLS)) {
+            break;
+        } else {
+            // The part streams but sent nothing since the last cycle: its next report is due.
+            (void)Os::Task::delay(Fw::TimeInterval(0, IMU_POLL_US));
+            ++polls;
+        }
     }
     return status;
+}
+
+Drv::SpiStatus HkCollector::readImuPacket() {
+    U8 tx[IMU_PACKET_MAX] = {0};
+    U8 rx[IMU_PACKET_MAX] = {0};
+    // Header and cargo in one transfer, under one chip select, as CEVA's SH-2 SPI HAL reads a packet.
+    const Drv::SpiStatus status = this->transferImu(tx, rx, IMU_PACKET_MAX);
+    ++m_imuReads;
+    if (status == Drv::SpiStatus::SPI_OK) {
+        this->takeImuPacket(rx, IMU_PACKET_MAX);
+    }
+    return status;
+}
+
+void HkCollector::takeImuPacket(const U8* buf, FwSizeType size) {
+    const FwSizeType len = shtpLength(buf);
+    if (len <= SHTP_HEADER_LEN) {
+        this->traceImu("-");
+        return;
+    }
+    const FwSizeType end = (len < size) ? len : size;
+    const U8 channel = buf[2];
+    char entry[IMU_TRACE_ENTRY] = {0};
+    const int used = snprintf(entry, sizeof(entry), "%X/%02X", static_cast<unsigned>(channel),
+                              static_cast<unsigned>(buf[SHTP_HEADER_LEN]));
+    FW_ASSERT((used > 0) && (static_cast<FwSizeType>(used) < sizeof(entry)), used);
+    U8 stopped = 0;
+    // The rest of a packet cut short before: drained, not decoded.
+    const bool whole = (buf[1] & SHTP_CONTINUATION) == 0;
+    if (whole && (channel == SHTP_CH_REPORTS) && !this->parseImuReports(buf, end, stopped)) {
+        (void)snprintf(&entry[used], sizeof(entry) - static_cast<FwSizeType>(used), "?%02X",
+                       static_cast<unsigned>(stopped));
+    }
+    // The part reset itself: its features are off until the Set Feature goes again.
+    if (whole && (channel == SHTP_CH_EXECUTABLE) && (buf[SHTP_HEADER_LEN] == SH2_RESET_COMPLETE)) {
+        m_imuConfigured = false;
+    }
+    this->traceImu(entry);
+}
+
+void HkCollector::traceImu(const char* entry) {
+    const FwSizeType room = IMU_TRACE_SIZE - m_imuTraceLen;
+    const int written = snprintf(&m_imuTrace[m_imuTraceLen], room, (m_imuTraceLen == 0) ? "%s" : " %s", entry);
+    // IMU_TRACE_SIZE holds the most a cycle traces: eight reads, the Set Feature and what came with it.
+    FW_ASSERT((written > 0) && (static_cast<FwSizeType>(written) < room), written);
+    m_imuTraceLen += static_cast<FwSizeType>(written);
 }
 
 Drv::SpiStatus HkCollector::configureImu() {
@@ -219,8 +282,9 @@ Drv::SpiStatus HkCollector::configureImu() {
     const Drv::SpiStatus status = this->transferImu(pkt, rx, IMU_PACKET_MAX);
     if (status == Drv::SpiStatus::SPI_OK) {
         ++m_imuSeq;
-        if ((rx[1] & SHTP_CONTINUATION) == 0) {
-            this->parseImuPacket(rx, IMU_PACKET_MAX);
+        this->traceImu("SF");
+        if (shtpLength(rx) > SHTP_HEADER_LEN) {
+            this->takeImuPacket(rx, IMU_PACKET_MAX);
         }
     }
     return status;
@@ -232,12 +296,7 @@ Drv::SpiStatus HkCollector::transferImu(U8* tx, U8* rx, FwSizeType len) {
     return this->imuSpi_out(0, txBuffer, rxBuffer);
 }
 
-void HkCollector::parseImuPacket(const U8* buf, FwSizeType len) {
-    const FwSizeType plen = shtpLength(buf);
-    const FwSizeType end = (plen < len) ? plen : len;
-    if ((end <= SHTP_HEADER_LEN) || (buf[2] != SHTP_CH_REPORTS)) {
-        return;
-    }
+bool HkCollector::parseImuReports(const U8* buf, FwSizeType end, U8& stopped) {
     // Cargo: Base Timestamp Reference or Timestamp Rebase (ID + 4 bytes), then reports.
     FwSizeType off = SHTP_HEADER_LEN;
     while (off < end) {
@@ -252,14 +311,17 @@ void HkCollector::parseImuPacket(const U8* buf, FwSizeType len) {
             m_imuQuatZ = le16(&buf[off + 8]);
             m_imuQuatW = le16(&buf[off + 10]);
             m_imuFresh = true;
+            ++m_imuVectors;
             off += SH2_ROT_VECTOR_LEN;
         } else {
-            // A report of unknown length ends the walk.
-            return;
+            // A report of unknown length, or a rotation vector cut short, ends the walk.
+            stopped = id;
+            return false;
         }
     }
     // The BNO086 SH-2 firmware exposes no ambient-temperature report alongside the
     // rotation vector, so imuTemp is left reserved (unchanged). See #86.
+    return true;
 }
 
 // ----------------------------------------------------------------------

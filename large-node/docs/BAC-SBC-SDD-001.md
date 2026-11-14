@@ -202,16 +202,20 @@ Scheduled by the 1 Hz rate group. Publishes telemetry channels for downlink.
   (`Drv.LinuxSpiDriver`, `/dev/spidev1.0`, mode 3, 1 MHz) carries the transfers; `imuInt`, `imuReset` and
   `imuWake` (`Drv.LinuxGpioDriver` on `gpiochip0`) are H_INTN (GPIO12), NRST (GPIO16) and PS0/WAKE (GPIO24).
   The first cycle holds WAKE high and releases NRST, which boots the part in SPI mode. Each cycle then reads
-  what the part holds while H_INTN is low (the 4-byte header, then the whole packet), sends the Set Feature
-  that streams the rotation vector at 5 Hz after the WAKE handshake, and sends it again after a cycle with no
-  rotation vector, as after a reset of the part. A silent BNO086 counts as failed after three cycles, the time
-  it needs to leave reset and stream, and `SENSOR_READ_FAIL` carries the `Drv.SpiStatus` of the step that
-  failed: `SPI_OPEN_ERR` with the device or a pin not open, `SPI_CONFIG_ERR` when H_INTN never answered WAKE,
-  `SPI_OTHER_ERR` when no rotation vector came
+  what the part holds while H_INTN is low, a whole packet per transfer, and while the part streams with no
+  rotation vector yet it polls H_INTN for up to 250 ms, past the 200 ms of the stream, so a report due
+  between two ticks comes in the cycle. It sends the Set Feature that streams the rotation vector at 5 Hz
+  after the WAKE handshake, and again after a reset complete from the part or three cycles in a row with no
+  rotation vector, since each Set Feature restarts the stream. A silent BNO086 counts as failed after three
+  cycles, the time it needs to leave reset and stream, and `SENSOR_READ_FAIL` carries the `Drv.SpiStatus` of
+  the step that failed: `SPI_OPEN_ERR` with the device or a pin not open, `SPI_CONFIG_ERR` when H_INTN never
+  answered WAKE, `SPI_OTHER_ERR` when no rotation vector came. `IMU_CYCLE`, a diagnostic, gives per cycle
+  H_INTN at the tick, the reads and rotation vectors, and the channel and first report ID of each read
 - **Threading**: `schedIn` is async, so the transfers run on HkCollector's own thread, one cycle at a time
   with `POLL_SENSORS`, and a tick the queue cannot take is dropped
 - **FPP model**: commands (RESET, POLL_SENSORS), telemetry (imuQuat[W/X/Y/Z], imuTemp, sensorStatus),
-  events (SENSOR_READ_OK, SENSOR_READ_FAIL), ports (schedIn, imuSpi, imuInt, imuReset, imuWake, pingIn/pingOut)
+  events (SENSOR_READ_OK, SENSOR_READ_FAIL, IMU_CYCLE), ports (schedIn, imuSpi, imuInt, imuReset, imuWake,
+  pingIn/pingOut)
 
 ### 4.3 CamCapture (Priority 90)
 
@@ -483,4 +487,4 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.10.1 | 2026-11-10 | Gui (community) | §10.3 what lives on `/data`: the journal, through `bac-journal-data`, and the SSH host keys, the same in both RAUC slots. |
 | 0.10.2 | 2026-11-10 | Gui (community) | §2.1 `bac-expander-init`: A_3V3_BKP_EN, HDRM_EN and RF_EN low from the moment the expander's driver binds, as the v2r2 pull-downs keep them, since the v2r1 samples leave them floating. |
 | 0.10.4 | 2026-11-12 | Gui (community) | §2.2, §4.2, §8 and §9 without the INA260: the v2 carrier has no power monitor of its own, so HkCollector reads the BNO086 alone, bit 2 of `sensorStatus` stays the BNO086 and the power packets go. |
-| 0.10.5 | 2026-11-12 | Gui (community) | §2.1, §4.2, §8, §9, §10.1 and §11 with the BNO086 on SPI: HkCollector talks SHTP over `imuSpi`, with H_INTN, NRST and PS0/WAKE on GPIO, and its `schedIn` is async; `i2cDriver` and `i2c_addrs.h` are gone, and `Sensors` carries the SPI byte count. |
+| 0.10.5 | 2026-11-12 | Gui (community) | §2.1, §4.2, §8, §9, §10.1 and §11 with the BNO086 on SPI: HkCollector talks SHTP over `imuSpi`, with H_INTN, NRST and PS0/WAKE on GPIO, and its `schedIn` is async; `i2cDriver` and `i2c_addrs.h` are gone, and `Sensors` carries the SPI byte count. From the bench on a v2r1 carrier (bac-hardware #90): one transfer per packet, a wait of up to 250 ms for the stream's next report, the Set Feature again only after a reset complete or three empty cycles, and `IMU_CYCLE`. |
