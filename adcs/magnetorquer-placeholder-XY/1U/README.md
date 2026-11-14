@@ -35,5 +35,7 @@ This is a placeholder PCB for XY-plane magnetorquer coil panels in a 1U configur
 This board contains no active circuitry and is not intended for flight or functional testing.
 
 ## License
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+[CERN OHL-S 2.0](../../../LICENSE). Relicensed from CC BY-SA 4.0 on 2026-11-13; copies downloaded before then stay usable under CC BY-SA 4.0.
 
+## Contributing
+Contributions are welcome – see [CONTRIBUTING.md](../../../CONTRIBUTING.md) for the workflow and the sign-off every commit needs. Everyone in BAC's spaces follows the [BAC Code of Conduct](https://bac.page/conduct).

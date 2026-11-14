@@ -16,10 +16,7 @@ This is a placeholder PCB for XY-plane magnetorquer coil panels in a 1.5U config
 - **Dimensions**: 163.4 mm × 79.2 mm  
 - **Layer Count**: 2  
 - **Panelization**: No  
-  - **Panel File**: –  
-  - **Boards per Panel**: –  
 - **Mounting**: M3 bolts under PV panels  
-- **Stacking**: Not applicable  
 
 ## Files
 - **Design files**: Located in the `kicad9/` folder  
@@ -38,28 +35,11 @@ This is a placeholder PCB for XY-plane magnetorquer coil panels in a 1.5U config
 ## Notes
 This board contains no active circuitry and is not intended for flight or functional testing.
 
-## Acknowledgments
-N/A
-
-## Known Bugs and Limitations
-None
-
 ## License
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+[CERN OHL-S 2.0](../../../LICENSE). Relicensed from CC BY-SA 4.0 on 2026-11-13; copies downloaded before then stay usable under CC BY-SA 4.0.
 
 ## Contributing
-Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated! To keep things structured, here's how you can contribute:
-
-### Fixes & Improvements to Existing Designs  
-1. Create a **new feature branch** (`git checkout -b feature/your-feature-name`)  
-2. **Commit** your changes (`git commit -m 'Brief description of change'`)  
-3. **Push** to the branch (`git push origin feature/your-feature-name`)  
-4. Submit a **Pull Request (PR)** with a clear description of the changes  
-
-### New Designs & Community Contributions  
-- Create your own repository  
-- Share a link in community discussions or open an issue  
-- I'll gladly reference it if it's relevant!  
+Contributions are welcome – see [CONTRIBUTING.md](../../../CONTRIBUTING.md) for the workflow and the sign-off every commit needs. Everyone in BAC's spaces follows the [BAC Code of Conduct](https://bac.page/conduct).
 
 ## Supporting This Project
 - [Patreon](https://bac.page/patreon)  
