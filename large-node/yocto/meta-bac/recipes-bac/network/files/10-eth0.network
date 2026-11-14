@@ -4,9 +4,11 @@
 Name=eth0
 
 [Network]
-Address=192.168.3.165/24
-Gateway=192.168.3.1
-DNS=192.168.3.1
+DHCP=ipv4
+
+# The wired route goes ahead of wlan0's.
+[DHCPv4]
+RouteMetric=100
 
 # The SBC runs over WiFi; an Ethernet cable is optional. Don't let
 # systemd-networkd-wait-online block boot (network-online.target) waiting for

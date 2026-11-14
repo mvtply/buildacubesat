@@ -2,11 +2,13 @@
 #
 # BAC CubeSat — SBC network configuration.
 #
-# Static addressing for the BAC LAN, CAN bus bring-up, and WiFi:
-#   - eth0:  192.168.3.165/24 (primary, default gateway)
-#   - wlan0: 192.168.3.167/24 (associates to the configured AP)
+# DHCP on the LAN, CAN bus bring-up, and WiFi:
+#   - eth0:  DHCP, its route ahead of wlan0's
+#   - wlan0: DHCP (associates to the configured AP)
 #   - can0:  brought up at 500 kbps (matches the MCU CAN configuration)
 #   - can1:  the same at 500 kbps, the CAN_2 failover bus
+#
+# bac-net-data puts each /data/network/*.network in place of the image's file of its name.
 #
 # Networking is handled by systemd-networkd + wpa_supplicant. WiFi credentials
 # are NOT stored in the rootfs: the supplicant config at
@@ -15,27 +17,36 @@
 # placeholder template on first boot. Each developer populates that file with
 # their own SSID/PSK; it survives OTA updates and never enters git.
 
-SUMMARY = "BAC CubeSat SBC network configuration (static IP, CAN, WiFi)"
+SUMMARY = "BAC CubeSat SBC network configuration (DHCP, CAN, WiFi)"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/Apache-2.0;md5=89aea4e17d99a7cacdbeed46a0096b10"
+
+inherit systemd
 
 SRC_URI = " \
     file://10-eth0.network \
     file://20-wlan0.network \
     file://30-can0.network \
     file://31-can1.network \
+    file://bac-net-data \
+    file://bac-net-data.service \
     file://wpa_supplicant-wlan0.conf.example \
     file://bac-net-data.conf \
 "
 
 RDEPENDS:${PN} = "wpa-supplicant"
 
+SYSTEMD_SERVICE:${PN} = "bac-net-data.service"
+
 do_install() {
-    install -d ${D}${sysconfdir}/systemd/network
-    install -m 0644 ${WORKDIR}/10-eth0.network  ${D}${sysconfdir}/systemd/network/
-    install -m 0644 ${WORKDIR}/20-wlan0.network ${D}${sysconfdir}/systemd/network/
-    install -m 0644 ${WORKDIR}/30-can0.network  ${D}${sysconfdir}/systemd/network/
-    install -m 0644 ${WORKDIR}/31-can1.network  ${D}${sysconfdir}/systemd/network/
+    install -d ${D}${nonarch_libdir}/systemd/network
+    install -m 0644 ${WORKDIR}/10-eth0.network  ${D}${nonarch_libdir}/systemd/network/
+    install -m 0644 ${WORKDIR}/20-wlan0.network ${D}${nonarch_libdir}/systemd/network/
+    install -m 0644 ${WORKDIR}/30-can0.network  ${D}${nonarch_libdir}/systemd/network/
+    install -m 0644 ${WORKDIR}/31-can1.network  ${D}${nonarch_libdir}/systemd/network/
+    install -d ${D}${libexecdir} ${D}${systemd_system_unitdir}
+    install -m 0755 ${WORKDIR}/bac-net-data ${D}${libexecdir}/bac-net-data
+    install -m 0644 ${WORKDIR}/bac-net-data.service ${D}${systemd_system_unitdir}/
 
     # WiFi credentials live on the persistent /data partition, NOT in the rootfs.
     # Ship a placeholder template; tmpfiles (bac-net-data.conf) copies it to
@@ -72,7 +83,9 @@ pkg_postinst_ontarget:${PN} () {
 }
 
 FILES:${PN} = " \
-    ${sysconfdir}/systemd/network \
+    ${nonarch_libdir}/systemd/network \
+    ${libexecdir}/bac-net-data \
+    ${systemd_system_unitdir}/bac-net-data.service \
     ${datadir}/bac/wpa_supplicant-wlan0.conf.example \
     ${nonarch_libdir}/tmpfiles.d/bac-net-data.conf \
     ${sysconfdir}/wpa_supplicant/wpa_supplicant-wlan0.conf \
