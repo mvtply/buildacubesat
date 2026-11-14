@@ -1,8 +1,8 @@
 # BAC-SBC-SDD-001 – SBC Software Design Description
 
 **Document ID:** BAC-SBC-SDD-001
-**Version:** 0.10.2 (Draft)
-**Date:** 2026-11-10
+**Version:** 0.10.7 (Draft)
+**Date:** 2026-11-14
 **Status:** Draft – aarch64 Yocto image, networking, GDS and RAUC A/B OTA validated on CM5 hardware
 **License:** CC BY-SA 4.0
 
@@ -72,17 +72,18 @@ the bacBus control lines.
 | SYNC_PULSE | bacBus | GPIO14 | GPIO14 |
 | M.2 UART | – | UART2, GPIO4/5 | `uart2-pi5` |
 
-The TCAL9538 carries EPS_OK (P0, in), SAFE_MODE (P1, in), 3V3_BKP_EN (P2, out),
-HDRM_EN (P3, out), RF_EN (P4, out), PMUX1_ST and PMUX2_ST (P5 and P6, in) and
-M.2_PWR_OK (P7, in). GPIO14 and GPIO15 cannot be UART0 on this carrier, so the
+The TCAL9538 carries A_EPS_OK (P0), SAFE_MODE (P1), A_3V3_BKP_EN (P2), HDRM_EN
+(P3), RF_EN (P4), PMUX1_ST and PMUX2_ST (P5 and P6) and M.2_PWR_OK (P7), all
+inputs: the EPS alone drives the bacBus control lines and the carrier reads them
+(carrier README §6.3, #209), so the image leaves the eight ports as the expander
+starts, inputs. Only a stack without an EPS would make P2 to P4 outputs, with
+the pull-downs v2r2 has footprints for (R905 to R907, DNP) holding the lines low
+until it does. GPIO14 and GPIO15 cannot be UART0 on this carrier, so the
 image turns uart0 off and puts the kernel console on the system UART
 (`ttyAMA10`); GPIO45 drives the watchdog from software, so the fan driver is
-off. The v2r1 samples lack what v2r2 adds (pull-downs on 3V3_BKP_EN, HDRM_EN
-and RF_EN, the 10k STBY bias, the corrected PCIe lane polarity, among others;
-see the carrier's revision history). `bac-expander-init` gives P2 to P4 the
-state of those pull-downs: a udev rule starts it once the `pca953x` driver has
-bound the expander at 0x70, it drives the three lines low and releases them,
-and the expander holds them until the flight software takes them.
+off. The v2r1 samples lack what v2r2 adds (the pull-down footprints on
+A_3V3_BKP_EN, HDRM_EN and RF_EN, the 10k STBY bias, the corrected PCIe lane
+polarity, among others; see the carrier's revision history).
 
 ### 2.2 bacBus v4r2 Interconnect
 
@@ -343,7 +344,7 @@ systemd service. The whole platform is delivered and updated as an A/B image.
 | CAN | `bac-can.cfg` + two `dtoverlay=mcp251xfd` | `mcp251xfd` for the MCP251863s on SPI0: CE0 `can0` (INT GPIO25, 40 MHz), CE1 `can1` (INT GPIO26, 20 MHz); `xceiver_enable` holds STBY (GPIO27, GPIO13) low while the interface is up |
 | Sensors | `bac-sensors.cfg` | `ina2xx` (INA260 ×2) on v1r1; the v2 carrier has no current sensor (bac-hardware #44) |
 | SPI1 | `dtoverlay=spi1-2cs` | BNO086 on `/dev/spidev1.0`, FRAM on `/dev/spidev1.1` (`kernel-module-spidev`) |
-| Control lines | `dtoverlay=pca953x,addr=0x70,pca9538` | TCAL9538 as a gpiochip (`kernel-module-gpio-pca953x`), `libgpiod-tools` in the image |
+| Control lines | `dtoverlay=pca953x,addr=0x70,pca9538` | TCAL9538 as a gpiochip (`kernel-module-gpio-pca953x`), `libgpiod-tools` in the image; nothing drives its lines, which are inputs while an EPS is in the stack |
 | Console and fan | `enable_uart=0`, `dtparam=uart0=off`, `dtparam=cooling_fan=off`, `console=ttyAMA10` | GPIO14/15 stay SYNC_PULSE and the expander's ~INT (`enable_uart=1` turns UART0 back on after the dtparam), GPIO45 stays the watchdog WDI |
 | M.2 UART | `dtoverlay=uart2-pi5` | UART2 on GPIO4/5 |
 | Camera | `bac-camera.cfg`, `libcamera`, `libcamera-apps`, `jpeg-tools` | `bcm2835-unicam` (V4L2) for the dual CSI cameras, `camera_auto_detect=1`, `rpicam-still` for CamCapture, `djpeg`/`cjpeg` for `bac-thumbnail` |
@@ -462,3 +463,4 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.10.0 | 2026-11-09 | Gui (community) | CM5 carrier v2 in §2.1, §7, §10.1 and §11: two MCP251863 (`can0` and `can1`, STBY through `xceiver_enable`), the BNO086 and the FRAM on SPI1, the TCAL9538 for the bacBus control lines, uart0 and the fan driver off with the kernel console on `ttyAMA10`, UART2 for the M.2 slot, a bring-up package group, and the carrier watchdog and CLKO as open items; the RAUC bundle takes its version from the BacSbc it packages (§10.3). Refs #209 |
 | 0.10.1 | 2026-11-10 | Gui (community) | §10.3 what lives on `/data`: the journal, through `bac-journal-data`, and the SSH host keys, the same in both RAUC slots. |
 | 0.10.2 | 2026-11-10 | Gui (community) | §2.1 `bac-expander-init`: A_3V3_BKP_EN, HDRM_EN and RF_EN low from the moment the expander's driver binds, as the v2r2 pull-downs keep them, since the v2r1 samples leave them floating. |
+| 0.10.7 | 2026-11-14 | Gui (community) | Fixes from the bring-up of a v2r1 sample (bac-hardware #90). §2.1 and §10.1 the TCAL9538's eight lines stay inputs, since the EPS alone drives the bacBus control lines: `bac-expander-init` is gone. |
