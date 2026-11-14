@@ -4,7 +4,7 @@ KiCad 10 project template for Zm (nadir) or Zp (zenith) antenna development, par
 
 ## Structural compatibility
 
-Compatible with the **End Frame for Deployable Antenna v1r2** structural part ([see release](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-antenna-v1r2)) .
+Compatible with the **End Frame for Antenna v1r2** structural part ([see release](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-antenna-v1r2)).
 
 - The mechanical part is included in the project as a **preview**, tied in via the OSHW footprint, with a matching schematic symbol (N101 Housing) representing the frame.
 
@@ -23,7 +23,7 @@ Compatible with the **End Frame for Deployable Antenna v1r2** structural part ([
 
 - **bacBus connector**, located on the **Ym side**.
 - The connector orientation depends on which side of the satellite the board is used on (Zp or Zm). As currently oriented in the template, it is set up for use on the **Zm / nadir side**. If used on Zp, the connector must be rotated 180°, but it remains on B.Cu.
-- HDRM_EN is used to detect the release command (normally floating, pulled high for release) and VBAT can be used to actuate the release. If needed, 3.3 V and 5 V can be exposed from bacBus. The use of an MCU is not forseen on this board, but is possible. All bacBus lines are available.
+- HDRM_EN is used to detect the release command (held low by the EPS, high for release) and VBAT can be used to actuate the release. If needed, 3.3 V and 5 V can be exposed from bacBus. The use of an MCU is not foreseen on this board, but is possible. All bacBus lines are available.
 - **Antenna connectors** are assumed to be placed on the **B.Cu side**. See User.4 layer for ideal RF cable routing paths.
 
 ## Fiducials
@@ -45,11 +45,16 @@ height planning and RF routing within the stack-up:
 
 Along the coax routing markings, the template includes a set of raised openings intended for applying **adhesive for strain relief** on the coax lines.
 
-## License
-
-[CERN OHL-S 2.0](../../../LICENSE).
 ## Revision History
 
 | Version | Date | Summary |
 |---|---|---|
 | v1r2 | 2026-08-11 | Initial release. |
+
+## License
+
+[CERN OHL-S 2.0](../../../LICENSE)
+
+## Contributing
+
+Contributions are welcome – see [CONTRIBUTING.md](../../../CONTRIBUTING.md) for the workflow and the sign-off every commit needs. Everyone in BAC's spaces follows the [BAC Code of Conduct](https://bac.page/conduct).

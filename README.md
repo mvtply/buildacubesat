@@ -1,10 +1,10 @@
 # Build a CubeSat – Hardware
 
-_Build a CubeSat_ (BAC) is an effort to design an **affordable, accessible and available** open-source CubeSat ecosystem – modular hardware aimed at educators, researchers, enthusiasts and entrepreneurs seeking to participate in space exploration and the space economy. This repository holds work-in-progress hardware designs for the BAC architecture: power systems, SBC and MCU carrier boards, mechanical panels, the bacBus interconnect standard, inhibits, antennas and utility PCBs, all created with KiCad. Dev Kit v1 will be available for purchase in 3Q26, with an Edu Kit v1 to follow in 2027 and flight hardware later on.
+_Build a CubeSat_ (BAC) is an effort to design an **affordable, accessible and available** open-source CubeSat ecosystem – modular hardware aimed at educators, researchers, enthusiasts and entrepreneurs seeking to participate in space exploration and the space economy. This repository holds work-in-progress hardware designs for the BAC architecture: power systems, SBC and MCU carrier boards, mechanical panels, the bacBus interconnect standard, inhibits, antennas and utility PCBs, all created with KiCad. Dev Kit v1 will be available for purchase in December 2026, with an Edu Kit v1 to follow in 2027 and flight hardware later on.
 
 For now, every design here is experimental and not flight-rated. The boards are intended for ground-based development, lab testing, high-altitude balloon experiments, and suborbital rockets – but the longer-term goal is a flight-qualified CubeSat kit, and that work is underway. See the [Disclaimer](DISCLAIMER.md).
 
-The designs are licensed under [CERN OHL-S 2.0](LICENSE); two older board families are still CC BY-SA 4.0 – see [Licensing](#licensing).
+The designs are licensed under [CERN OHL-S 2.0](LICENSE) – see [Licensing](#licensing).
 
 ## Overview
 
@@ -63,8 +63,8 @@ Manufacturing files (Gerbers, BOMs, ordering instructions for PCBWay) are provid
 
 | Render | Board Name | Status | Latest Release | Version | Date | Schematic | BOM | Ordering Info |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/raw/branch/main/panel/hatch/graphics/bac-panel-hatch-v1r1.webp) | [Panel Hatch](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/panel/hatch) | `DO NOT USE` | – | v1r1 | – | – | – | – |
-| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/raw/branch/main/panel/pv/graphics/bac-panel-pv-v1r1.webp) | [Panel PV](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/panel/pv) | `DO NOT USE` | – | v1r1 | – | – | – | – |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/raw/branch/main/panel/hatch/graphics/bac-panel-hatch-v1r1.webp) | [Panel Hatch](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/panel/hatch) | `DO NOT USE` | – | v1r2 | – | – | – | – |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/raw/branch/main/panel/pv/graphics/bac-panel-pv-v1r1.webp) | [Panel PV](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/panel/pv) | `DO NOT USE` | – | v1r2 | – | – | – | – |
 
 ### ADCS
 
@@ -163,7 +163,7 @@ Adding a part to a board: if the catalog has it, place the generic symbol (`bac 
 
 ## Licensing
 
-The designs and the documents that belong to them – schematics, layouts, READMEs, release notes and instruction files – are licensed under [CERN OHL-S 2.0](LICENSE). Two board families from before the license change are still CC BY-SA 4.0: the magnetorquer placeholders XY 1U–3U, whose READMEs say so, and the hatch and PV panels. They leave the repository with the yearly January archive unless they are relicensed first. Forks may carry their own licenses.
+The designs and the documents that belong to them – schematics, layouts, READMEs, release notes and instruction files – are licensed under [CERN OHL-S 2.0](LICENSE). The magnetorquer placeholders XY 1U–3U and the hatch and PV panels, first published under CC BY-SA 4.0, were relicensed to CERN OHL-S 2.0 on 2026-11-13; copies downloaded before then stay usable under CC BY-SA 4.0. Forks may carry their own licenses.
 
 Copyright (c) 2025–2026 nihil.space GmbH and Build a CubeSat contributors.
 
@@ -173,7 +173,7 @@ The Build a CubeSat name and logo are not covered by this repository's licenses;
 
 ## Community
 
-Have questions, suggestions, or bug reports? [Open an issue](https://codeberg.org/buildacubesat-project/bac-hardware/issues) or join [the Discord](https://discord.gg/yeusgM75ys). Development is documented on [YouTube](https://youtube.com/@buildacubesat).
+Have questions, suggestions, or bug reports? [Open an issue](https://codeberg.org/buildacubesat-project/bac-hardware/issues) or join [the Discord](https://bac.page/discord). Development is documented on [YouTube](https://youtube.com/@buildacubesat).
 
 ## Related Projects
 
@@ -185,22 +185,7 @@ Have questions, suggestions, or bug reports? [Open an issue](https://codeberg.or
 
 ## Contributing
 
-Contributions to the BAC hardware are welcome, and so is feedback on how these PCBs could be improved.
-
-### Fixes & Improvements to Existing Designs
-
-If you're fixing a bug, optimizing an existing design or making an incremental improvement:
-
-1. Fork this repository and create a branch in your fork (`git switch -c feature/your-feature-name`).
-2. Make the change in KiCad 10 and run ERC and DRC before you commit.
-3. Push the branch to your fork (`git push origin feature/your-feature-name`).
-4. Open a pull request with a clear description of the change. Keep it focused – one fix or improvement per pull request.
-
-Pull requests are merged with a merge commit, never squashed. Naming, versioning and status labels follow the [BAC guides](https://github.com/buildacubesat/bac-design/tree/main/guides), mainly the BAC Project & Tooling Guide.
-
-### New Designs & Community Contributions
-
-If you're designing something new – a module, testing jig, expansion board or accessory – create your own repository (on Codeberg, GitHub or another platform) and share the link in the community discussions or in an issue. If your project is relevant to the community, I will gladly reference it in the docs. This keeps the core project focused while leaving room for community-driven work.
+Contributions are welcome – see [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and the sign-off every commit needs. Everyone in BAC's spaces follows the [BAC Code of Conduct](https://bac.page/conduct).
 
 ## Supporting This Project
 

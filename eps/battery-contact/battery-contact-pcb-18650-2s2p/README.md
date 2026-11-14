@@ -51,7 +51,7 @@ Two contact PCBs are required per battery pack – one on the Ym side and one on
 
 - **Contact domes**: Keystone 5136 (4 per PCB), stocked at DigiKey (36-5136-ND) and LCSC. Replaces the Snaptron FB07 of v2r1 – same geometry and materials, better availability.
 - **Vertical interconnect pins**: Mill-Max 3320-0-00-15-00-00-03-0 (up to 4 per PCB as 2× 2-pin groups). Hand-soldered coplanar with the PCB; mate with the EPS main board above.
-- **Cell balancing footprint**: 0603 DNP resistor footprint (populate with 100R for passive balancing) and a 5 mm wide central area reserved for future active balancing components. Aligns with the corresponding pocket in EPS Bay Insert v4.
+- **Cell balancing footprint**: 0603 DNP resistor footprint (populate with 100R for passive balancing) and a 5 mm wide central area reserved for future active balancing components. Aligns with the corresponding pocket in EPS Bay Insert v3r1.
 
 ## Configuration Notes
 
@@ -76,7 +76,7 @@ KiKit configuration for panelizing battery contact boards:
 | Version | Date | Summary |
 |---|---|---|
 | v2r2 | 2026-11-06 | Thin schematic; contact domes Keystone 5136 instead of Snaptron FB07; unused Ym-side pin groups (J3/J4) removed from the schematic; balancing resistor R1 (was R101) on the R-0603-100 footprint; new worksheet; docs link bac.page/eps-18650-2s2p-v2r2 in title blocks and silkscreen |
-| v2r1 | 2026-05-07 | New contact pair spacing fits a 2.54 mm grid; passive balancing changed from solder jumper to DNP 0603 resistor footprint (100R); 5 mm central area reserved for active balancing (matches EPS Bay Insert v4 pocket) |
+| v2r1 | 2026-05-07 | New contact pair spacing fits a 2.54 mm grid; passive balancing changed from solder jumper to DNP 0603 resistor footprint (100R); 5 mm central area reserved for active balancing (matches EPS Bay Insert v3r1 pocket) |
 | v1r2 | 2025-03-19 | Introduced 1×4 panel variant; added passive balancing solder jumper |
 | v1r1 | 2024 | Initial release |
 
@@ -93,18 +93,7 @@ KiKit configuration for panelizing battery contact boards:
 
 ## Contributing
 
-Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated! To keep things structured, here's how you can contribute:
-
-### Fixes & Improvements to Existing Designs
-1. Create a **new feature branch** (`git checkout -b feature/your-feature-name`)
-2. **Commit** your changes (`git commit -m 'Brief description of change'`)
-3. **Push** to the branch (`git push origin feature/your-feature-name`)
-4. Submit a **Pull Request (PR)** with a clear description of the changes
-
-### New Designs & Community Contributions
-- Create your own repository
-- Share a link in community discussions or open an issue
-- If relevant, it will be referenced in the docs
+Contributions are welcome – see [CONTRIBUTING.md](../../../CONTRIBUTING.md) for the workflow and the sign-off every commit needs. Everyone in BAC's spaces follows the [BAC Code of Conduct](https://bac.page/conduct).
 
 ## Supporting This Project
 

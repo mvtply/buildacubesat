@@ -80,18 +80,7 @@ This board is not flight-qualified and is intended for development and integrati
 
 ## Contributing
 
-Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated! To keep things structured, here's how you can contribute:
-
-### Fixes & Improvements to Existing Designs
-1. Create a **new feature branch** (`git checkout -b feature/your-feature-name`)
-2. **Commit** your changes (`git commit -m 'Brief description of change'`)
-3. **Push** to the branch (`git push origin feature/your-feature-name`)
-4. Submit a **Pull Request (PR)** with a clear description of the changes
-
-### New Designs & Community Contributions
-- Create your own repository
-- Share a link in community discussions or open an issue
-- If relevant, it will be referenced in the docs
+Contributions are welcome – see [CONTRIBUTING.md](../../CONTRIBUTING.md) for the workflow and the sign-off every commit needs. Everyone in BAC's spaces follows the [BAC Code of Conduct](https://bac.page/conduct).
 
 ## Supporting This Project
 

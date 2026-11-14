@@ -140,7 +140,7 @@ flowchart TB
 | U401, U403 | TI TPS259814ARPWR | 5V and 3V3 eFuses, auto-retry | Industrial | – |
 | U406 | TI TLV75533PDBV | 3V3 LDO from USB VBUS | Industrial | TLV73333PQDBVRQ1 (automotive, 300 mA max) |
 | U405 | TI INA3221 | Three-channel power monitor | Industrial | INA3221AQRGVRQ1 (automotive) |
-| R426, R430, R427 | Thin Film Tech D1CPC0306QR050FF-T50 | 50 mΩ Kelvin shunts | Industrial | – |
+| R426, R430, R427 | Littelfuse L4CC0306QLR050FNR | 50 mΩ Kelvin shunts | Commercial | – (accepted for flight, no AEC-Q200 L4CC 0306) |
 | U301 | Micro Crystal RV-3032-C7 | RTC with backup switchover and trickle charger | Automotive | – |
 | BT301 | Keystone 2998 with Seiko MS621T | RTC backup cell holder and cell | Industrial | – |
 | U302 | Infineon CY15B102Q-SXET | 2 Mbit SPI FRAM, DNP by default | Automotive | CYEL15B102Q-SXM (NewSpace, radiation tested) |
@@ -223,7 +223,7 @@ Truth table: SN74LVC157A datasheet SCAS292S, Section 6.3 (p. 9). Set the mux bef
 
 **Second controller**: U803 MCP2518FD on SPI_1 with SPI_1_~CS1 (G12) and SPI_1_~INT1 (G13), clocked by U802 SiT5000 40 MHz TCXO (OSC1 input, no crystal). INT0/INT1 and CLKO are not connected; see 11. for CLKO.
 
-**Termination**: JP901 (CAN A) and JP1001 (CAN B) are three-pad solder jumpers for split termination (2 × 60.4 Ω, 1 nF to GND). Open by default. Close both gaps (A–C and B–C) on the two end nodes of each bus only.
+**Termination**: JP901 (CAN A) and JP1001 (CAN B) are three-pad solder jumpers for split termination (2 × 60.4 Ω, 4n7 to GND). Open by default. Close both gaps (A–C and B–C) on the two end nodes of each bus only.
 
 **ESD**: D901/D1001 ESD752 on the bus lines, 100 Ω series resistors on the TXD/RXD lines.
 
@@ -236,20 +236,20 @@ All on I2C_2 (MicroMod I2C1, pull-ups R108/R109 2k2):
 - **U301 Micro Crystal RV-3032-C7 RTC**: backup from BT301 (Seiko MS621T, charged through the RTC's trickle charger, R301 1k series). EVI input on SYNC_PULSE (1 Hz from the bacBus, R110 1k series) for timestamping or synchronisation. CLKOUT is not routed. JP101 can feed the backup cell to the processor's RTC_3V pin (72), see 10.4.
 - **U303 ST LIS2MDL** magnetometer, I2C mode (CS tied high), DRDY not connected.
 - **U405 TI INA3221** power monitor, see 6.1.
-- **U601 TI TCAL9538** I/O expander driving the bacBus control lines:
+- **U601 TI TCAL9538** I/O expander on the bacBus control lines:
 
 | Port | Net | Direction | Notes |
 |---|---|---|---|
 | P0 | A_EPS_OK | in | |
 | P1 | SAFE_MODE | in | |
-| P2 | A_3V3_BKP_EN | out | |
-| P3 | HDRM_EN | out | |
-| P4 | RF_EN | out | |
-| P5 | A_PAYLOAD_EN | out | R409 10k pull-down via JP401 2–3; switches the 5V eFuse via JP401 1–2 |
+| P2 | A_3V3_BKP_EN | in | driven by the EPS; out only as a bench stand-in without an EPS |
+| P3 | HDRM_EN | in | driven by the EPS; out only as a bench stand-in without an EPS |
+| P4 | RF_EN | in | driven by the EPS; out only as a bench stand-in without an EPS |
+| P5 | A_PAYLOAD_EN | in | driven by the EPS; out only as a bench stand-in without an EPS. R409 10k pull-down via JP401 2–3; switches the 5V eFuse via JP401 1–2 |
 | P6 | PWR_ALERT | in | active low, INA3221 WARNING and CRITICAL, R429 10k pull-up |
 | P7 | USER_LED | out | D103 via R103, R610 10k pull-down |
 
-Bias resistors R603 to R610 are three-pad resistor jumpers (pull-up or pull-down). Only R610 is fitted, as a 10k pull-down on USER_LED (pads 1–2), so the LED stays off and P7 doesn't float while the expander is in reset or unconfigured. R603 to R609 are DNP so the carrier doesn't bias bacBus lines shared with other nodes; P0 to P5 float until something on the bus or firmware drives them. For bench tests without an EPS, enable the expander's internal pull-ups on A_EPS_OK and SAFE_MODE in firmware instead of fitting R603/R604. The expander's RESET is on MicroMod A1 (pin 38) with R602 10k pull-up.
+Bias resistors R603 to R610 are three-pad resistor jumpers (pull-up or pull-down). Only R610 is fitted, as a 10k pull-down on USER_LED (pads 1–2), so the LED stays off and P7 doesn't float while the expander is in reset or unconfigured. R603 to R609 are DNP so the carrier doesn't bias bacBus lines shared with other nodes: the EPS drives A_3V3_BKP_EN, HDRM_EN, RF_EN and A_PAYLOAD_EN and holds them low with its own pull-downs. A node that needs one of these lines switched asks the EPS over CAN (CSP); see the [EPS main board README](../../eps/main-board/README.md), section 8. P0 to P5 float until something on the bus or firmware drives them. Without an EPS in the stack, fit R607 as a 10k pull-down on RF_EN (pads 1–2). For bench tests without an EPS, also fit R603 and R604 as pull-ups on A_EPS_OK and SAFE_MODE: the expander's internal pull-ups can't be enabled on Zephyr 3.7.1 (`gpio_pca953x.c:203` returns `-ENOTSUP`, see [bac-software#193](https://codeberg.org/buildacubesat-project/bac-software/issues/193)). The expander's RESET is on MicroMod A1 (pin 38) with R602 10k pull-up.
 
 **Shared interrupt line**: the RTC INT, the expander INT and the function board I2C_INT are wire-ORed on MicroMod I2C_INT (pin 16) with R201 10k as the only pull-up (R302 and R601 are redundant with R201; they are in the schematic only, not on the PCB). All three sources are open-drain. Firmware must check every source on both I2C buses when the line goes low and keep servicing until it releases.
 
@@ -437,7 +437,7 @@ No fixed devices. Function board devices only.
 | Ref | Default | Function | Notes |
 |---|---|---|---|
 | R610 | 10k, pads 1–2 (GND) | USER_LED (P7) bias | LED off until firmware drives P7 |
-| R603 to R609 | DNP | Port bias resistors | P0 to P5 are bacBus lines, leave unbiased; P6 has R429 |
+| R603 to R609 | DNP | Port bias resistors | P0 to P5 are bacBus lines, leave unbiased with an EPS in the stack; P6 has R429. Without an EPS: R607 10k on pads 1–2 (RF_EN pull-down), R603/R604 as pull-ups on bench carriers (see 6.3) |
 | R602 | 10k | RESET pull-up | |
 | R201 | 10k | Shared interrupt pull-up (pin 16) | R302 (RTC) and R601 (expander) are in the schematic only, not on the PCB |
 
@@ -558,18 +558,7 @@ No fixed devices. Function board devices only.
 
 ## 15. Contributing
 
-Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated! To keep things structured, here's how you can contribute:
-
-### Fixes & Improvements to Existing Designs
-1. Create a **new feature branch** (`git checkout -b feature/your-feature-name`)
-2. **Commit** your changes (`git commit -m 'Brief description of change'`)
-3. **Push** to the branch (`git push origin feature/your-feature-name`)
-4. Submit a **Pull Request (PR)** with a clear description of the changes
-
-### New Designs & Community Contributions
-- Create your own repository
-- Share a link in community discussions or open an issue
-- If relevant, it will be referenced in the docs
+Contributions are welcome – see [CONTRIBUTING.md](../../CONTRIBUTING.md) for the workflow and the sign-off every commit needs. Everyone in BAC's spaces follows the [BAC Code of Conduct](https://bac.page/conduct).
 
 ## 16. Supporting This Project
 

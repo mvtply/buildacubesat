@@ -106,7 +106,7 @@ flowchart TB
     LSW --> VBAT
     MUX -. "Battery bypass jumper\n(JP401, default open)" .-> VBAT
     VBAT --> LDO["LDO + UVLO\nLDO40L, 3V3_BKP"] & VREG["Regulator module\n2x INA219, 3V3_MAIN and 5V_MAIN"]
-    MCU["STM32F405 MCU\nWatchdog, RTC backup"] <--> LSW & CAN["2x TCAN334\nCAN FD, redundant"] & SWD["SWD\nARM 2x5 header"] & UART["UART debug\n1x4 footprint"]
+    MCU["STM32F405 MCU\nWatchdog, RTC backup"] <--> LSW & CAN["2x TCAN334\nCAN, redundant"] & SWD["SWD\nARM 2x5 header"] & UART["UART debug\n1x4 footprint"]
     MCU <== DC system signals ==> BUS["bacBus A (Ym)\nPower + signals"]
     CAN <--> BUS
     VREG == "3.3 V, 5 V" ==> BUS
@@ -146,8 +146,8 @@ flowchart TB
 | U602 | TI INA219BIDCNR | Current sensor, regulator module (3.3 V rail) | Industrial | See U401 |
 | U801 | ST STM32F405RGT7 | MCU | Industrial | – |
 | U802 | TI TPS3813K33DBVR | External watchdog | Industrial | TPS3813K33MDBVREP (enhanced product, drop-in) |
-| U901 | TI TCAN334GDCNR | CAN FD transceiver (CAN-1) | Industrial | TCAN3404DDFRQ1 (automotive, different footprint: SOT-23-THN DDF; STB has an internal pull-up, so undriven STB means standby) |
-| U1001 | TI TCAN334GDCNR | CAN FD transceiver (CAN-2) | Industrial | See U901 |
+| U901 | TI TCAN334GDCNR | CAN transceiver, CAN FD capable (CAN-1) | Industrial | TCAN3404DDFRQ1 (automotive, different footprint: SOT-23-THN DDF; STB has an internal pull-up, so undriven STB means standby) |
+| U1001 | TI TCAN334GDCNR | CAN transceiver, CAN FD capable (CAN-2) | Industrial | See U901 |
 | U1102 | TI TPS2121RUXR | Power mux (PV vs. USB-C) | Industrial | – |
 | U1103 | Hynetek HUSB238-002DD | USB-C PD 3.0 sink controller | Industrial | – |
 
@@ -159,7 +159,7 @@ flowchart TB
 - **USB-C**: USB 2.0 receptacle with PD 3.0 sink controller (HUSB238). 12 V, 2.75 A default, adjustable (see 11.13).
 - **SWD (J801)**: ARM Cortex debug connector, 2x5 pin, 1.27 mm pitch, fitted with a Samtec FTSH-105-01-F-D-RA-K right-angle header for in-stack access. The hybrid footprint also takes a Tag-Connect TC2050-IDC-NL cable.
 - **UART Debug (J803)**: 1x4 pin header footprint, 2.54 mm pitch, vertical, not fitted. Pin 1: +3V3, Pin 2: GND, Pin 3: UART_RX (PC11), Pin 4: UART_TX (PC10), UART4. The silkscreen reads "+ | - | R | T"; RX and TX are the MCU's, so the adapter's TX goes to R. Pin 1 is a reference only – don't feed 3.3 V from the USB-UART adapter, it would power the whole 3V3 net including 3V3_BKP on the bacBus. Intended as a secondary debug console alongside USB CDC.
-- **Communication**: CAN FD on bacBus via 2x TCAN334 (redundant, see 11.11). 2 I2C buses used locally on-board (see 10.).
+- **Communication**: Classical CAN on bacBus via 2x TCAN334 (redundant, see 11.11); the STM32F405's bxCAN does not support CAN FD. 2 I2C buses used locally on-board (see 10.).
 
 ### 5.1. Side Panel Connectors
 
@@ -198,7 +198,7 @@ Each side of the EPS main board has a 1x14 pad array – J1201 (Xm), J1202 (Yp),
   - HDRM_EN
   - RF_EN
   - A_PAYLOAD_EN
-- Inter-board communication via redundant CAN FD transceivers (TCAN334). A_CAN_1 and A_CAN_2 on bacBus A
+- Inter-board communication via redundant CAN transceivers (TCAN334). A_CAN_1 and A_CAN_2 on bacBus A
 - LDO temperature measurement via TMP1075
 - MCU supervision via an external watchdog (TPS3813K33, see 9.) and an RTC backup battery holder for timekeeping continuity (6.8 mm cells, Seiko MS621T recommended)
 
@@ -226,7 +226,7 @@ With no jumpers fitted and the deployment switches released, the lines float hig
 
 ### 7.4. Timed Inhibits
 
-Once the MCU boots, the EPS firmware holds RF_EN and HDRM_EN low. RF_EN rises after 45 minutes of EPS uptime, counted from deployment, since the deployment switches gate the EPS supply; an EPS reset restarts the count. HDRM_EN rises the same way after `CONFIG_ROCI_HDRM_INHIBIT_S`, 30 minutes by default, the CubeSat Design Specification minimum; the mission value is open on [bac-software#192](https://codeberg.org/buildacubesat-project/bac-software/issues/192). The pull-downs keep both lines low from reset until the firmware drives them. Caveat: the count is tied to deployment only on the battery path. With an input on VPV or USB-C, the charger can feed VBAT behind the load switch (its STB floats while the MCU is off), so the EPS can boot with the deployment switches still pressed and start the count early – in practice only with lit panels or USB inside the deployer. Moving the charger to the cell side (planned for v3r1, see 14.) removes this path. The node each line enables is expected to latch it once it rises (see [bac-hardware#63](https://codeberg.org/buildacubesat-project/bac-hardware/issues/63)).
+Once the MCU boots, the EPS firmware holds RF_EN and HDRM_EN low. RF_EN rises after 45 minutes of EPS uptime, counted from deployment, since the deployment switches gate the EPS supply; an EPS reset restarts the count. HDRM_EN rises the same way after `CONFIG_ROCI_HDRM_INHIBIT_S`, 30 minutes by default, the CubeSat Design Specification minimum; the mission value is open on [bac-software#192](https://codeberg.org/buildacubesat-project/bac-software/issues/192). The pull-downs keep both lines low from reset until the firmware drives them. Caveat: the count is tied to deployment only on the battery path. With an input on VPV or USB-C, the charger can feed VBAT behind the load switch (its STB floats while the MCU is off), so the EPS can boot with the deployment switches still pressed and start the count early – in practice only with lit panels or USB inside the deployer. Moving the charger to the cell side (evaluated for v3r1, see 14.) would remove this path. The node each line enables is expected to latch it once it rises (see [bac-hardware#63](https://codeberg.org/buildacubesat-project/bac-hardware/issues/63)).
 
 ## 8. MCU Pinout
 
@@ -262,7 +262,7 @@ RF_EN, SAFE_MODE, HDRM_EN, A_EPS_OK, A_PAYLOAD_EN and A_3V3_BKP_EN are driven on
 | 24 | PC4 | SYNC_PULSE | I | GPIO | Sync pulse | Series R817 10k. Output in OBC role, otherwise input with internal pull-down |
 | 25 | PC5 | SAFE_MODE | O | GPIO | Safe mode signal | Pulled low (R815 10k) |
 | 26 | PB0 | A_3V3_BKP_EN | O | GPIO | 3V3_BKP enable signal | Pulled low (R813 10k) |
-| 27 | PB1 | HDRM_EN | O | GPIO | Hold-down and release mechanism enable | Driven low by the EPS until its delay is defined, pulled low (R816 10k) |
+| 27 | PB1 | HDRM_EN | O | GPIO | Hold-down and release mechanism enable | Driven low by the EPS for the HDRM inhibit time (30 min by default, see 7.4), pulled low (R816 10k) |
 | 28 | PB2 | RF_EN | O | GPIO | RF enable | Driven low by the EPS for 45 min of uptime, pulled low (R811 10k) |
 | 29 | PB10 | I2C_2_SCL | IO | I2C2 | I2C bus 2 clock | |
 | 30 | PB11 | I2C_2_SDA | IO | I2C2 | I2C bus 2 data | |
@@ -580,7 +580,7 @@ The schematic values are the short forms of these labels (BAT-BYP, WD-WINDOW, WD
 - **Single charger and regulator module**: Only one position each for charger and voltage regulator modules. No hot-redundancy for power conversion.
 - **Limited side panel connectivity**: The magnetorquer (1, 14) and I2C (5, 6) pins are not connected on any side (see 5.1), but THT test points are supplied in the side panel pad footprints for experimentation (J1201–J1204).
 - **No cell balancing**: The modular nature does not accommodate for cell balancing cleanly. In future versions which will be intended for qualification and flight, cell balancing will be implemented.
-- **No component-level redundancy** (except CAN): The load switch, LDO, UVLO, and MCU are all single points of failure. The two CAN FD transceivers (TCAN334) are the only redundant on-board components.
+- **No component-level redundancy** (except CAN): The load switch, LDO, UVLO, and MCU are all single points of failure. The two CAN transceivers (TCAN334) are the only redundant on-board components.
 - **bacBus B is pass-through only**: The Yp side carries power and signals through but is not actively managed by the EPS MCU. No CAN transceiver or sensing on this side.
 - **DSW_1 and DSW_2 merge at the load switch**: Both deployment switch lines connect to the same load switch enable input. This may change in future revisions. See 7.1.
 - **Only one VPV line**: Solar input is merged into one line (VPV). Four pins are reserved for power input at the charger module, with the idea of having a separate line for each side in the future for per-side MPPT.
@@ -635,18 +635,7 @@ Designed for development and suborbital test environments. Not flight-qualified.
 
 ## 19. Contributing
 
-Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated! To keep things structured, here's how you can contribute:
-
-### Fixes & Improvements to Existing Designs
-1. Create a **new feature branch** (`git checkout -b feature/your-feature-name`)
-2. **Commit** your changes (`git commit -m 'Brief description of change'`)
-3. **Push** to the branch (`git push origin feature/your-feature-name`)
-4. Submit a **Pull Request (PR)** with a clear description of the changes
-
-### New Designs & Community Contributions
-- Create your own repository
-- Share a link in community discussions or open an issue
-- If relevant, it will be referenced in the docs
+Contributions are welcome – see [CONTRIBUTING.md](../../CONTRIBUTING.md) for the workflow and the sign-off every commit needs. Everyone in BAC's spaces follows the [BAC Code of Conduct](https://bac.page/conduct).
 
 ## 20. Supporting This Project
 

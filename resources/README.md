@@ -7,17 +7,17 @@ It's kept as up to date as possible, but if anything is wrong, obsolete, or miss
 ## KiCad Templates
 KiCad project template files for the most common boards. Currently includes the following:
 
-- **Blank**: No edge cuts.
-- **Z-End Antenna**: Zm (nadir) or Zp (zenith) antenna development board for the End Frame for Deployable Antenna v1r2. See its [README](kicad-templates/z-end-antenna/README.md).
+- **Blank**: 85 mm × 85 mm board on the PCB v3r1 edge cuts, with the BAC worksheet and the PCBWay 6-layer stackup. The schematic has a connector sheet with all four bacBus v4r2 connectors (A1 and A2 on the Ym side, B1 and B2 on the Yp side).
+- **Z-End Antenna**: Zm (nadir) or Zp (zenith) antenna development board for the End Frame for Antenna v1r2. See its [README](kicad-templates/z-end-antenna/README.md).
 
 **Work in progress:**
-- **PCB Main, single bacBus**: Main PCB for stacking with bacBus on the Xp side, pass-through on the Xm side. Mechanical connection: board clamps or holders.
-- **PCB Main, double bacBus**: Main PCB with bacBus on both Xm and Xp sides. Mechanical connection: board clamps or holders.
+- **PCB Main, single bacBus**: Main PCB for stacking with bacBus A on the Ym side, pass-through on the Yp side. Mechanical connection: board clamps or holders.
+- **PCB Main, double bacBus**: Main PCB with bacBus A on the Ym side and bacBus B on the Yp side. Mechanical connection: board clamps or holders.
 - **PCB Daughter, rail mount**: Mezzanine PCB without bacBus, intended to connect to a Main PCB via pin headers or other means. Mechanical connection: board clamps or holders.
 - **PCB Daughter, standoff mount**: Mezzanine PCB without bacBus, intended to connect to a main PCB via pin headers or other means. Mechanical connection: bolts to standoffs on main PCB.
-- **EPS Main PCB**: PCB that sits atop the battery pack in the EPS bay. Dual bacBus connectors, 4 landing pads for modules (2 chargers, 2 voltage regulators). Mechanical connection: M3 bolts to EPS bay.
-- **EPS Module PCB**: Stamp sized voltage regulator or charging module that go on top (or underneath) the EPS Main PCB. Mechanical connection: Soldering or pin headers.
-- **Panel PCB**: Side panels for the Xm, Xp, Ym, Yp sides of the satellite. 0.5U size. Mechanical connection: M3 bolts to structure.
+- **EPS Main PCB**: PCB that sits atop the battery pack in the EPS bay. bacBus A on the Ym side, pass-through on the Yp side, landing pads for one charger and one voltage regulator module. Mechanical connection: M3 bolts to EPS bay.
+- **EPS Module PCB**: 25.4 mm × 25.4 mm voltage regulator or charger module that goes on top of the EPS Main PCB. Mechanical connection: pin headers, or soldered via the castellated edges.
+- **Panel PCB**: Side panels for the Xm, Xp, Ym and Yp sides of the satellite, in fixed sizes from 1U to 4U (redesign due 2Q27). Mechanical connection: M3 bolts to structure.
 
 ## Component Catalogs
 Go-to parts for BAC boards, in `catalog/`. Each catalog is a CSV file – the source of truth, for scripts and BOM tooling – plus a README with the same data as tables and the rules for picking a part.

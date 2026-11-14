@@ -3,7 +3,7 @@
 
 Fixed S-band patch antenna for the camera face of a BAC CubeSat. A cross-shaped patch surrounds a 10 mm optical bore, so the camera looks through the antenna and neither has to deploy. Dual probe feed with a 90° hybrid for right-hand circular polarization. Two variants on one ground board: 2200–2290 MHz (space-research downlink) and 2400–2450 MHz (amateur-satellite).
 
-**Status:** design frozen and confirmed in simulation (openEMS FDTD, 2026-09-23). Layout in progress. No measurements yet – every number below is simulated until the [Measurements](#measurements) section says otherwise.
+**Status:** `DEVELOPMENT` – design frozen and confirmed in simulation (openEMS FDTD, 2026-09-23). Layout in progress. No measurements yet – every number below is simulated until the [Measurements](#measurements) section says otherwise.
 
 **Docs:** [bac.page/s-band-cross-v1](https://bac.page/s-band-cross-v1)
 
@@ -218,3 +218,7 @@ kicad10/                the KiCad project built from generated/boards
 ## License
 
 CERN OHL-S 2.0, as the repository ([LICENSE](../../../LICENSE)); the README and the documents in `docs/` belong to the design and follow it.
+
+## Contributing
+
+Contributions are welcome – see [CONTRIBUTING.md](../../../CONTRIBUTING.md) for the workflow and the sign-off every commit needs. Everyone in BAC's spaces follows the [BAC Code of Conduct](https://bac.page/conduct).

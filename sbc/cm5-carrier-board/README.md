@@ -78,6 +78,8 @@ v1 started as a respin of Pierluigi Colangeli's [CM5 MINIMA Rev2](https://github
 
 The 5V rail that powers the CM5 can be switched by the EPS through the bacBus line A_PAYLOAD_EN, so the CM5 can run as a payload that is off by default. The board ships with this control bypassed (JP701 closed) so it boots from USB alone.
 
+**v2r1 boards**: this README describes v2r2, which ships with Dev Kit v1r1. The v2r1 sample-run boards of the current release predate the v2r2 changes listed in 13. In practice: the 5V eFuse enable is not driven directly by A_PAYLOAD_EN and has no bypass jumper, the watchdog has no always-on supply and no open-drain PMIC_Enable driver, the M.2 slot has no 3V3 load switch, the USB host 5V is not current-limited, SYNC_PULSE has no series resistor, A_3V3_BKP_EN, HDRM_EN and RF_EN have no pull-down footprints, and the PCIe lane polarity is swapped.
+
 ## 2. Block Diagram
 
 ```mermaid
@@ -153,7 +155,7 @@ flowchart TB
 | U601 | CEVA BNO086 | 9-axis IMU with sensor fusion, SPI | Consumer | – |
 | U603 | Infineon CY15B102Q-SXET | 2 Mbit SPI FRAM | Automotive | CYEL15B102Q-SXM (NewSpace, radiation tested) |
 | U901 | TI TCAL9538RSVR | I/O expander for the bacBus control lines | Industrial | – |
-| U203 | TI TPS3813K33QDBVRQ1 | Window watchdog | Automotive | – |
+| U203 | TI TPS3813K33DBVR | Window watchdog | Industrial | TPS3813K33MDBVREP (enhanced product, drop-in) |
 | U? | TI TLV75533PDBV | Always-on 3V3 for the watchdog | Industrial | TLV73333PQDBVRQ1 (automotive, 300 mA max) |
 | U? | TI SN74LVC1G07DBVR | Open-drain PMIC_Enable driver for the watchdog | Industrial | – |
 | U201 | TI SN74AHCT1G14DBVR | Power LED inverter | Industrial | – |
@@ -205,7 +207,7 @@ The CM5 itself is not part of the BOM. Upgrade paths fit the existing footprint 
 - **3V3 PoL** (U703, TDK FS1603A-3300): fixed 3.3 V output, only runs while USB VBUS is present. Enabled by the CM5's PCIE_PWR_EN (R713 100k pull-down), power good on M.2_PWR_OK (expander P7), telemetry on I2C_1 at 0x08.
 - **M.2 3V3** is switched by the load switch on PCIE_PWR_EN, so the card is off whenever the CM5 does not request it, also when the bus supplies the rail.
 - **+3V3** comes from the CM5 and is limited to 600 mA in total, 300 mA per pin (CM5 datasheet p. 19). It also feeds both CSI connectors; budget camera modules accordingly.
-- bacBus 3V3_BKP, VBAT, RBF, DEPLOYMENT_SW_1/2 and A_RESERVED_1 to 3 are passed between J9001 and J9002 only.
+- bacBus 3V3_BKP, VBAT, RBF, DEPLOY_SW_1/2 and A_RESERVED_1 to 3 are passed between J9001 and J9002 only.
 - bacBus 5V is rated 0.5 A per pin: 4 pins on J9001 and 5 on J9002.
 
 ### 6.2. CAN
@@ -370,11 +372,11 @@ All 28 GPIOs are in use.
 
 ## 8. CM5 Watchdog Behavior
 
-U203 is a TI TPS3813K33-Q1 window watchdog. It runs from an always-on 3.3 V LDO fed from +5V, so it keeps running while the CM5 is off. Its RESET output drives the CM5's PMIC_Enable (100k pull-up to 5 V on the CM5, CM5 datasheet p. 20) through an SN74LVC1G07 open-drain buffer and J202. Pulling PMIC_Enable low turns the CM5 off; it restarts when PMIC_Enable is released.
+U203 is a TI TPS3813K33 window watchdog. It runs from an always-on 3.3 V LDO fed from +5V, so it keeps running while the CM5 is off. Its RESET output drives the CM5's PMIC_Enable (100k pull-up to 5 V on the CM5, CM5 datasheet p. 20) through an SN74LVC1G07 open-drain buffer and J202. Pulling PMIC_Enable low turns the CM5 off; it restarts when PMIC_Enable is released.
 
 WDI is driven by Fan_PWM (GPIO45), the only free CM5 output. It is open-drain (p. 17), hence the 5k1 pull-up (R218) to +3V3. Logic is inverted: GPIO45 high pulls WDI low. Only rising edges count.
 
-The timeout is set by 2 × 0.1 µF in series on WDT (50 nF, C208/C209): t_window = (C_ext / 15.55 pF + 1) × 6.25 ms, about 20 s typical, 11.3 s to 31.4 s worst case. From the second edge onward, each edge must land between the lower boundary and t_window. The lower boundary is set by WDR (JP201, TPS3813 datasheet Table 7-1, p. 11):
+The timeout is set by 2 × 0.1 µF in series on WDT (50 nF, C208/C209): t_window = (C_ext / 15.55 pF + 1) × 6.25 ms, about 20 s typical, 11.3 s to 31.4 s worst case. From the second edge onward, each edge must land between the lower boundary and t_window. The lower boundary is set by WDR (JP201, TPS3813 datasheet SLVS331J, Table 7-4, p. 12):
 
 - **WDR to GND (default)**: t_window / 25.8, 1.4 s worst case
 - **WDR to VDD**: t_window / 64.5, 0.61 s worst case
@@ -457,7 +459,7 @@ GPIO0/1 (ID_SD/ID_SC): no fixed devices. Camera module on J302 only.
 | R1005 | 10k to GND | CAN 1 STBY default | normal mode |
 | R1010 | 10k to +3V3 | CAN 2 STBY default | standby |
 | JP1001, JP1002 | open | Split termination CAN 1, CAN 2 | close A–C and B–C on end nodes |
-| C1002, C1010 | 4n7 | Split termination capacitors | |
+| C1002, C1010 | 4n7 | Split termination capacitors | C0G, 0603 |
 | R1004, R1009 | 100k | ~INT pull-ups | |
 
 ### 10.5. I/O Expander (U901, TCAL9538)
@@ -593,7 +595,7 @@ TP104, TP704 and TP706 to TP709 are 1.2 mm through-hole pads for probes or wires
 |---|---|---|
 | v1r1 | 2025-04-03 | Respin of CM5 MINIMA Rev2 for the _Build a CubeSat_ structure: single bacBus on the Xp side, M.2 Key M for 2230/2242, two CSI connectors, 10/100 Ethernet via PicoBlade, USB-C, MCP251863 CAN, two INA260 current sensors, BNO086 IMU. |
 | v2r1 | 2026-11-06 | Second-generation design, sample run. CM5 only; bacBus pinout v4r2 on the Ym side; one MCP251863 per bacBus CAN line; 5V eFuse with A_PAYLOAD_EN control; 3V3 PoL for the M.2 slot from USB (v1 needed the EPS for the PCIe 3.3 V); M.2 up to 2260; BNO086 on SPI with an external 32.768 kHz clock; SPI FRAM; TCAL9538 I/O expander for the bacBus control lines; external window watchdog; RTC backup cell; USB host port; INA260 current sensors removed. |
-| v2r2 | Unreleased | Dev Kit v1r1 release. 5V eFuse enable driven directly by A_PAYLOAD_EN with a bypass jumper; watchdog on an always-on supply with an open-drain PMIC_Enable driver; CAN STBY bias changed to 10k; activity LED driven directly, power LED inverter with TTL input; PCIe lane polarity corrected; pull-down footprints on A_3V3_BKP_EN, HDRM_EN and RF_EN (DNP, for a stack without an EPS); TPS2121 status pull-ups fitted and 1 µF on both bus inputs; M.2 3V3 load switch; SYNC_PULSE series resistor; current-limited USB host power; CAN split-termination capacitors 4n7; ITIMER resistor 30k; PoL VIN tied to VCC; eFuse PG/~FLT pull-ups; duplicate FRAM chip select pull-up removed. |
+| v2r2 | Unreleased | Dev Kit v1r1 release. 5V eFuse enable driven directly by A_PAYLOAD_EN with a bypass jumper; watchdog on an always-on supply with an open-drain PMIC_Enable driver; CAN STBY bias changed to 10k; activity LED driven directly, power LED inverter with TTL input; PCIe lane polarity corrected; pull-down footprints on A_3V3_BKP_EN, HDRM_EN and RF_EN (DNP, for a stack without an EPS); TPS2121 status pull-ups fitted and 1 µF on both bus inputs; M.2 3V3 load switch; SYNC_PULSE series resistor; current-limited USB host power; CAN split-termination capacitors 4n7 C0G in 0603; ITIMER resistor 30k; PoL VIN tied to VCC; eFuse PG/~FLT pull-ups; duplicate FRAM chip select pull-up removed. |
 
 ## 14. Notes
 
@@ -610,18 +612,7 @@ v1 of this board started as a respin of [CM5 MINIMA Rev2 by Pierluigi Colangeli]
 
 ## 17. Contributing
 
-Contributions to the _Build a CubeSat_ hardware ecosystem are highly appreciated! To keep things structured, here's how you can contribute:
-
-### Fixes & Improvements to Existing Designs
-1. Create a **new feature branch** (`git checkout -b feature/your-feature-name`)
-2. **Commit** your changes (`git commit -m 'Brief description of change'`)
-3. **Push** to the branch (`git push origin feature/your-feature-name`)
-4. Submit a **Pull Request (PR)** with a clear description of the changes
-
-### New Designs & Community Contributions
-- Create your own repository
-- Share a link in community discussions or open an issue
-- If relevant, it will be referenced in the docs
+Contributions are welcome – see [CONTRIBUTING.md](../../CONTRIBUTING.md) for the workflow and the sign-off every commit needs. Everyone in BAC's spaces follows the [BAC Code of Conduct](https://bac.page/conduct).
 
 ## 18. Supporting This Project
 

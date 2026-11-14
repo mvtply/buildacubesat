@@ -35,3 +35,6 @@
 
 ## License
 [CERN OHL-S 2.0](../../../LICENSE)
+
+## Contributing
+Contributions are welcome – see [CONTRIBUTING.md](../../../CONTRIBUTING.md) for the workflow and the sign-off every commit needs. Everyone in BAC's spaces follows the [BAC Code of Conduct](https://bac.page/conduct).
