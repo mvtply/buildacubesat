@@ -4,7 +4,11 @@ Documentation for the Build a CubeSat (BAC) project.
 
 This repository is being restructured for MkDocs ahead of the Dev Kit v1 release.
 
-Subscribe to the [YouTube channel](https://www.youtube.com/@buildacubesat) for progress updates and [join the Discord](https://discord.gg/yeusgM75ys) for current discussions.
+Subscribe to the [YouTube channel](https://www.youtube.com/@buildacubesat) for progress updates and [join the Discord](https://bac.page/discord) for current discussions.
+
+## Contributing
+
+Contributions are welcome – see [CONTRIBUTING.md](CONTRIBUTING.md) for how changes land and the sign-off every commit needs. Everyone in BAC's spaces follows the [BAC Code of Conduct](https://bac.page/conduct).
 
 ## License
 
