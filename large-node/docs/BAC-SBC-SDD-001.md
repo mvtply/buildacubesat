@@ -410,7 +410,8 @@ selects the active slot directly:
   `tryboot` flag (set via `vcmailbox`) selects the alternate slot for one boot.
 - `config.txt` uses the `[boot_partition=N]` conditional to pick the per-slot
   kernel cmdline (`cmdline-a.txt` → `root=p5`, `rauc.slot=A`; `cmdline-b.txt`
-  → `root=p6`, `rauc.slot=B`).
+  → `root=p6`, `rauc.slot=B`), and ends with `[all]`, so a line added at the end of
+  the file applies to both slots.
 
 ### 10.3 RAUC A/B OTA and rollback (#84)
 
@@ -506,4 +507,4 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.10.5 | 2026-11-12 | Gui (community) | §2.1, §4.2, §8, §9, §10.1 and §11 with the BNO086 on SPI: HkCollector talks SHTP over `imuSpi`, with H_INTN, NRST and PS0/WAKE on GPIO, and its `schedIn` is async; `i2cDriver` and `i2c_addrs.h` are gone, and `Sensors` carries the SPI byte count. |
 | 0.10.6 | 2026-11-12 | Gui (community) | §4.1, §7, §9 and §11 with CAN 2: CspInterface opens it receiving, with no route (`-r`, `BAC_CAN_IF2`), and moves the default route there for good when CAN 1 goes bus off, the rule of the EPS; `canRoute` and the `CanLink2` packet; §4.1 the STBY pin of the transceiver apart from the route, and the open CAN 1 that raises no bus off. |
 | 0.10.7 | 2026-11-14 | Gui (community) | Fixes from the bring-up of a v2r1 sample (bac-hardware #90). §2.1 and §10.1 the TCAL9538's eight lines stay inputs, since the EPS alone drives the bacBus control lines: `bac-expander-init` is gone. §10.1 the RP1's DesignWare I2C controller built into the kernel, so I2C_1 comes up as `/dev/i2c-1`, and `gpio-keys`, so a short press of the power button shuts the CM5 down. §10.1 and §10.3 DHCP on eth0 and wlan0, with the `.network` files of `/data/network` and root's `/data/ssh/authorized_keys` kept across RAUC updates. §10.1 BacSbc no longer waits for `network-online.target`, and GPIO12 and GPIO15 have no RP1 pull, so R606 and R901 set their idle level. |
-| 0.10.8 | 2026-11-16 | Gui (community) | §2.1, §4.1, §7 and §10.1 the CAN interfaces named by chip select, `bac-can1` on CE0 and `bac-can2` on CE1, through two `.link` files: the kernel's `canN` follow the probe order, which put CE1 first on a v2r1 sample (bac-hardware #90). `bac-sbc.service` comments out the `can0` and `can1` that a `/data/bac-sbc.env` seeded before took from the example. |
+| 0.10.8 | 2026-11-16 | Gui (community) | §2.1, §4.1, §7 and §10.1 the CAN interfaces named by chip select, `bac-can1` on CE0 and `bac-can2` on CE1, through two `.link` files: the kernel's `canN` follow the probe order, which put CE1 first on a v2r1 sample (bac-hardware #90). `bac-sbc.service` comments out the `can0` and `can1` that a `/data/bac-sbc.env` seeded before took from the example. §10.2 `config.txt` ends with `[all]`, so a line added at its end applies to both slots, not to slot B alone. |
