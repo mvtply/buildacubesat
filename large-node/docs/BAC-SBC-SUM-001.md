@@ -194,10 +194,10 @@ password (debug-tweaks). It comes up on WiFi (`wlan0`, see config in step 7).
 
 ```bash
 # from the build host / LAN:
-ssh root@<cm5-ip>                 # BAC default wlan0: 192.168.3.167
+ssh root@<cm5-ip>                 # the address DHCP gave wlan0 (or eth0)
 systemctl is-system-running       # expect: running
 systemctl is-active bac-sbc       # expect: active (F Prime autostarts)
-ip -br addr                       # wlan0 has the static IP
+ip -br addr                       # wlan0 has its DHCP address
 ip -d link show can0              # CAN interface (see "Known issues")
 ```
 
@@ -230,11 +230,29 @@ eMMC: root on `/dev/mmcblk0p2`, no cmdline/fstab fixups required.
 
 | What | Where |
 |------|-------|
-| Static IPs (eth0 192.168.3.165, wlan0 192.168.3.167) | `large-node/yocto/meta-bac/recipes-bac/network/files/{10-eth0,20-wlan0}.network` |
-| CAN bring-up (can0 @ 500 kbit/s) | `large-node/yocto/meta-bac/recipes-bac/network/files/30-can0.network` |
-| WiFi SSID / passphrase | `large-node/yocto/meta-bac/recipes-bac/network/files/wpa_supplicant-wlan0.conf` |
-| GDS host the FSW connects to | `large-node/yocto/meta-bac/recipes-bac/fprime/files/bac-sbc.service` (`-a <ip> -p 50000`) |
+| eth0 and wlan0 addresses (DHCP) | `/data/network/{10-eth0,20-wlan0}.network` replaces the image's file of the same name in `/usr/lib/systemd/network` |
+| CAN bring-up (can0 and can1 @ 500 kbit/s) | `large-node/yocto/meta-bac/recipes-bac/network/files/{30-can0,31-can1}.network` |
+| WiFi SSID / passphrase | `/data/wpa_supplicant-wlan0.conf`, seeded from a placeholder on the first boot |
+| GDS host the FSW connects to | `/data/bac-sbc.env` (`BAC_GDS_HOST`, `BAC_GDS_PORT`) |
+| SSH keys of root | `/data/ssh/authorized_keys` |
 | CAN SPI overlay (MCP251863) | `large-node/yocto/meta-bac/conf/machine/bac-cm5-carrier.conf` (`RPI_EXTRA_CONFIG`) |
+
+What lives on `/data` survives RAUC updates. A static address, for example the
+bench's, goes in a file of `/data/network` with the name of the image's file:
+
+```bash
+mkdir -p /data/network
+cat > /data/network/20-wlan0.network <<'EOF'
+[Match]
+Name=wlan0
+
+[Network]
+Address=192.168.3.167/24
+Gateway=192.168.3.1
+DNS=192.168.3.1
+EOF
+systemctl restart bac-net-data && networkctl reload && networkctl reconfigure wlan0
+```
 
 ---
 

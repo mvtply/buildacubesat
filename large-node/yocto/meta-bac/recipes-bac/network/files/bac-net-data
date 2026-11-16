@@ -1,0 +1,12 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Each *.network of the first directory gets a link in the second, which systemd-networkd ranks above the image's files.
+set -eu
+
+data=${1:?usage: bac-net-data DATA_DIR RUN_DIR}
+run=${2:?usage: bac-net-data DATA_DIR RUN_DIR}
+mkdir -p "$run"
+for f in "$data"/*.network; do
+    [ -f "$f" ] || continue
+    ln -sfn "$f" "$run/"
+done

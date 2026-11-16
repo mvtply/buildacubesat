@@ -4,11 +4,8 @@
 Name=wlan0
 
 [Network]
-Address=192.168.3.167/24
-DNS=192.168.3.1
+DHCP=ipv4
 
-# No Gateway here on purpose: eth0 is the default route. Adding a second
-# default gateway on the same subnet would create a routing conflict.
-[Route]
-Gateway=192.168.3.1
-Metric=600
+# Behind eth0's route when both links have one.
+[DHCPv4]
+RouteMetric=600

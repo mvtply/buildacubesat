@@ -1,8 +1,8 @@
 # BAC-SBC-SDD-001 – SBC Software Design Description
 
 **Document ID:** BAC-SBC-SDD-001
-**Version:** 0.10.6 (Draft)
-**Date:** 2026-11-12
+**Version:** 0.10.7 (Draft)
+**Date:** 2026-11-14
 **Status:** Draft – aarch64 Yocto image, networking, GDS and RAUC A/B OTA validated on CM5 hardware
 **License:** CC BY-SA 4.0
 
@@ -69,17 +69,18 @@ the bacBus control lines.
 | SYNC_PULSE | bacBus | GPIO14 | GPIO14 |
 | M.2 UART | – | UART2, GPIO4/5 | `uart2-pi5` |
 
-The TCAL9538 carries EPS_OK (P0, in), SAFE_MODE (P1, in), 3V3_BKP_EN (P2, out),
-HDRM_EN (P3, out), RF_EN (P4, out), PMUX1_ST and PMUX2_ST (P5 and P6, in) and
-M.2_PWR_OK (P7, in). GPIO14 and GPIO15 cannot be UART0 on this carrier, so the
+The TCAL9538 carries A_EPS_OK (P0), SAFE_MODE (P1), A_3V3_BKP_EN (P2), HDRM_EN
+(P3), RF_EN (P4), PMUX1_ST and PMUX2_ST (P5 and P6) and M.2_PWR_OK (P7), all
+inputs: the EPS alone drives the bacBus control lines and the carrier reads them
+(carrier README §6.3, #209), so the image leaves the eight ports as the expander
+starts, inputs. Only a stack without an EPS would make P2 to P4 outputs, with
+the pull-downs v2r2 has footprints for (R905 to R907, DNP) holding the lines low
+until it does. GPIO14 and GPIO15 cannot be UART0 on this carrier, so the
 image turns uart0 off and puts the kernel console on the system UART
 (`ttyAMA10`); GPIO45 drives the watchdog from software, so the fan driver is
-off. The v2r1 samples lack what v2r2 adds (pull-downs on 3V3_BKP_EN, HDRM_EN
-and RF_EN, the 10k STBY bias, the corrected PCIe lane polarity, among others;
-see the carrier's revision history). `bac-expander-init` gives P2 to P4 the
-state of those pull-downs: a udev rule starts it once the `pca953x` driver has
-bound the expander at 0x70, it drives the three lines low and releases them,
-and the expander holds them until the flight software takes them.
+off. The v2r1 samples lack what v2r2 adds (the pull-down footprints on
+A_3V3_BKP_EN, HDRM_EN and RF_EN, the 10k STBY bias, the corrected PCIe lane
+polarity, among others; see the carrier's revision history).
 
 ### 2.2 bacBus v4r2 Interconnect
 
@@ -372,15 +373,17 @@ systemd service. The whole platform is delivered and updated as an A/B image.
 |---------|-----------------|-------|
 | Machine | `conf/machine/bac-cm5-carrier.conf` | derives `raspberrypi5.conf`; features, modules, DT overlays |
 | CAN | `bac-can.cfg` + two `dtoverlay=mcp251xfd` | `mcp251xfd` for the MCP251863s on SPI0: CE0 `can0` (INT GPIO25, 40 MHz), CE1 `can1` (INT GPIO26, 20 MHz); `xceiver_enable` holds STBY (GPIO27, GPIO13) low while the interface is up |
-| Sensors | `bac-sensors.cfg` | `ina2xx` (INA260 ×2) on v1r1; the v2 carrier has no current sensor (bac-hardware #44) |
+| Sensors | `bac-sensors.cfg` | `ina2xx` (INA260 ×2) on v1r1; the v2 carrier has no current sensor (bac-hardware #44); the RP1's DesignWare I2C controller built in, for I2C_1 (`/dev/i2c-1`, the TCAL9538 and the FS1603) |
+| Input pulls | `gpio=12,15=ip,pn` | GPIO12 (BNO086 H_INTN, R606 100k pull-up) and GPIO15 (TCAL9538 ~INT, R901 10k pull-up) as inputs with no RP1 pull: the RP1 starts them with a pull-down, which held H_INTN near 1.1 V while the IMU was in reset |
 | SPI1 | `dtoverlay=spi1-2cs` | BNO086 on `/dev/spidev1.0`, FRAM on `/dev/spidev1.1` (`kernel-module-spidev`) |
-| Control lines | `dtoverlay=pca953x,addr=0x70,pca9538` | TCAL9538 as a gpiochip (`kernel-module-gpio-pca953x`), `libgpiod-tools` in the image |
+| Control lines | `dtoverlay=pca953x,addr=0x70,pca9538` | TCAL9538 as a gpiochip (`kernel-module-gpio-pca953x`), `libgpiod-tools` in the image; nothing drives its lines, which are inputs while an EPS is in the stack |
 | Console and fan | `enable_uart=0`, `dtparam=uart0=off`, `dtparam=cooling_fan=off`, `console=ttyAMA10` | GPIO14/15 stay SYNC_PULSE and the expander's ~INT (`enable_uart=1` turns UART0 back on after the dtparam), GPIO45 stays the watchdog WDI |
 | M.2 UART | `dtoverlay=uart2-pi5` | UART2 on GPIO4/5 |
 | Camera | `bac-camera.cfg`, `libcamera`, `libcamera-apps`, `jpeg-tools` | `bcm2835-unicam` (V4L2) for the dual CSI cameras, `camera_auto_detect=1`, `rpicam-still` for CamCapture, `djpeg`/`cjpeg` for `bac-thumbnail` |
 | SquashFS | `squashfs.cfg` | `CONFIG_SQUASHFS` so RAUC can mount plain bundles |
-| Flight SW | `bac-fprime` (#77) | packages the prebuilt aarch64 BacSbc binary, autostarts via `bac-sbc.service` |
-| Networking | `bac-net` (#78) | static IP on eth0, WiFi (wlan0, CYW43455/brcmfmac), can0 and can1 bring-up via systemd-networkd |
+| Power key | `bac-power-key.cfg` | `gpio-keys` built in for the CM5's `pwr_button` (PWR_BUT, SW101 on the carrier): a short press is `KEY_POWER`, which systemd-logind takes as a poweroff; held for more than 5 s, the PMIC cuts the power whatever the image does |
+| Flight SW | `bac-fprime` (#77) | packages the prebuilt aarch64 BacSbc binary, autostarts via `bac-sbc.service` after systemd-networkd, without waiting for `network-online.target`: BacSbc retries the GDS itself, so a board without a network starts it at once |
+| Networking | `bac-net` (#78) | DHCP on eth0 and wlan0, eth0's route first, WiFi (wlan0, CYW43455/brcmfmac), can0 and can1 bring-up via systemd-networkd; the image's `.network` files are in `/usr/lib/systemd/network`, and `bac-net-data` links each `/data/network/*.network` into `/run/systemd/network`, where it replaces the file of the same name |
 | Bring-up | `packagegroup-bac-bringup` | can-utils, i2c-tools, libgpiod-tools, spitools, nvme-cli, pciutils, usbutils, ethtool and memtester for the bench; not in the flight image, added with `IMAGE_INSTALL:append = " packagegroup-bac-bringup"` in `local.conf` |
 
 > **IMU driver note:** the carrier IMU is a CEVA **BNO086** (SH-2), and it is
@@ -431,9 +434,10 @@ rauc status mark-good   # commit the slot; autoboot.txt flips permanently
 
 On a successful boot `tryboot_a_b=1` makes the firmware commit the swap and the
 previous slot is preserved for rollback. Persistent data lives in `/data`, so it
-survives updates: the WiFi supplicant config, the camera images, the journal
-(`/var/log/journal` points to `/data/journal`, synced every 15 s and capped at
-64 MiB) and the SSH host keys in `/data/ssh`, which stay the same in both slots.
+survives updates: the WiFi supplicant config, the network files of
+`/data/network`, the camera images, the journal (`/var/log/journal` points to
+`/data/journal`, synced every 15 s and capped at 64 MiB), and in `/data/ssh` the
+SSH host keys, which stay the same in both slots, and root's `authorized_keys`.
 Without `/data` mounted the journal stays in RAM and the host keys are made on
 the rootfs.
 
@@ -496,3 +500,4 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.10.4 | 2026-11-12 | Gui (community) | §2.2, §4.2, §8 and §9 without the INA260: the v2 carrier has no power monitor of its own, so HkCollector reads the BNO086 alone, bit 2 of `sensorStatus` stays the BNO086 and the power packets go. |
 | 0.10.5 | 2026-11-12 | Gui (community) | §2.1, §4.2, §8, §9, §10.1 and §11 with the BNO086 on SPI: HkCollector talks SHTP over `imuSpi`, with H_INTN, NRST and PS0/WAKE on GPIO, and its `schedIn` is async; `i2cDriver` and `i2c_addrs.h` are gone, and `Sensors` carries the SPI byte count. |
 | 0.10.6 | 2026-11-12 | Gui (community) | §4.1, §7, §9 and §11 with CAN 2: CspInterface opens it receiving, with no route (`-r`, `BAC_CAN_IF2`), and moves the default route there for good when CAN 1 goes bus off, the rule of the EPS; `canRoute` and the `CanLink2` packet; §4.1 the STBY pin of the transceiver apart from the route, and the open CAN 1 that raises no bus off. |
+| 0.10.7 | 2026-11-14 | Gui (community) | Fixes from the bring-up of a v2r1 sample (bac-hardware #90). §2.1 and §10.1 the TCAL9538's eight lines stay inputs, since the EPS alone drives the bacBus control lines: `bac-expander-init` is gone. §10.1 the RP1's DesignWare I2C controller built into the kernel, so I2C_1 comes up as `/dev/i2c-1`, and `gpio-keys`, so a short press of the power button shuts the CM5 down. §10.1 and §10.3 DHCP on eth0 and wlan0, with the `.network` files of `/data/network` and root's `/data/ssh/authorized_keys` kept across RAUC updates. §10.1 BacSbc no longer waits for `network-online.target`, and GPIO12 and GPIO15 have no RP1 pull, so R606 and R901 set their idle level. |
