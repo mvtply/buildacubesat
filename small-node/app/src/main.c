@@ -17,6 +17,7 @@
 /* Watchdog header resolves to a no-op static inline when the Kconfig
  * symbol is off, so no #ifdef guard around the include or the call.
  * Same pattern for the ADS1115 sensor wrapper. */
+#include "services/fdir.h"
 #include "services/roci_bor.h"
 #include "services/roci_rtc.h"
 #include "sensors/ads1115.h"
@@ -112,6 +113,7 @@ int main(void)
 		LOG_ERR("CSP init failed: %d — aborting", ret);
 		return ret;
 	}
+	roci_fdir_start();
 #endif
 
 	(void)roci_bor_check();
