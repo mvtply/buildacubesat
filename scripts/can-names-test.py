@@ -39,6 +39,9 @@ def value(path, section, key):
 
 
 def migrate(command, text):
+    if subprocess.run(["sed", "--version"], capture_output=True).returncode != 0:
+        # BSD sed, as on the macOS CI runner, takes the in-place suffix as an argument of its own.
+        command = command.replace("sed -i ", "sed -i '' ", 1)
     with tempfile.TemporaryDirectory() as work:
         env = os.path.join(work, "bac sbc.env")
         with open(env, "w", encoding="utf-8", newline="\n") as out:
