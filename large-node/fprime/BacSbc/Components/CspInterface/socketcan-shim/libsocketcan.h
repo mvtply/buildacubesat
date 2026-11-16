@@ -3,8 +3,8 @@
  * Minimal libsocketcan shim for the BAC SBC aarch64 cross-build.
  *
  * libcsp's can_socketcan.c calls a few libsocketcan helpers to set the CAN
- * bitrate and bring the interface up. On the BAC CM5 image the can0 interface
- * is configured and brought up by the OS (systemd-networkd), so these helpers
+ * bitrate and bring the interface up. On the BAC CM5 image the CAN interfaces
+ * are configured and brought up by the OS (systemd-networkd), so these helpers
  * are no-ops here. This lets the SocketCAN driver link without cross-building
  * the full libsocketcan dependency for aarch64. The actual CAN send/receive
  * path (raw SocketCAN sockets) is unaffected and fully functional.

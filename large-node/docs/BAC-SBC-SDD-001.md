@@ -1,8 +1,8 @@
 # BAC-SBC-SDD-001 – SBC Software Design Description
 
 **Document ID:** BAC-SBC-SDD-001
-**Version:** 0.10.7 (Draft)
-**Date:** 2026-11-14
+**Version:** 0.10.8 (Draft)
+**Date:** 2026-11-16
 **Status:** Draft – aarch64 Yocto image, networking, GDS and RAUC A/B OTA validated on CM5 hardware
 **License:** CC BY-SA 4.0
 
@@ -59,8 +59,8 @@ the bacBus control lines.
 
 | Component | Part | Interface | Linux device |
 |-----------|------|-----------|--------------|
-| CAN_1 controller | MCP251863 U1002, 40 MHz TCXO | SPI0 CE0, INT GPIO25, STBY GPIO27 | `can0` |
-| CAN_2 controller | MCP251863 U1003, 20 MHz crystal | SPI0 CE1, INT GPIO26, STBY GPIO13 | `can1` |
+| CAN_1 controller | MCP251863 U1002, 40 MHz TCXO | SPI0 CE0, INT GPIO25, STBY GPIO27 | `bac-can1` |
+| CAN_2 controller | MCP251863 U1003, 20 MHz crystal | SPI0 CE1, INT GPIO26, STBY GPIO13 | `bac-can2` |
 | IMU | BNO086 U601 | SPI1 CE0 (mode 3), H_INTN GPIO12, NRST GPIO16, WAKE GPIO24 | `/dev/spidev1.0` |
 | FRAM | CY15B102Q U603, 2 Mbit | SPI1 CE1 | `/dev/spidev1.1` |
 | I/O expander | TCAL9538 U901 | I2C_1 0x70, ~INT GPIO15, ~RESET GPIO6 | gpiochip (`pca9538`) |
@@ -68,6 +68,11 @@ the bacBus control lines.
 | Watchdog | TPS3813 U203, about 20 s window | WDI from Fan_PWM (GPIO45), J202 to PMIC_Enable | GPIO45 |
 | SYNC_PULSE | bacBus | GPIO14 | GPIO14 |
 | M.2 UART | – | UART2, GPIO4/5 | `uart2-pi5` |
+
+The kernel names the two MCP251863 `canN` in probe order, which put CE1 first on a
+v2r1 sample, so two `.link` files of `bac-net` name them by chip select: `bac-can1`
+on CE0 and `bac-can2` on CE1, names outside the kernel's `canN`, which a rename could
+collide with.
 
 The TCAL9538 carries A_EPS_OK (P0), SAFE_MODE (P1), A_3V3_BKP_EN (P2), HDRM_EN
 (P3), RF_EN (P4), PMUX1_ST and PMUX2_ST (P5 and P6) and M.2_PWR_OK (P7), all
@@ -176,9 +181,9 @@ Encodes and decodes the BAC protocol for the MCU nodes. The CSP transport
 
 - **RX path**: `Roci::CspInterface` delivers each packet on `cspRecv`; the bridge routes it by CSP port and decodes it
 - **TX path**: `cspSend` (one way) and `cspTransact` (request and reply) on `Roci::CspInterface`
-- **CAN 2**: `-r` (`BAC_CAN_IF2`, `can1` on the v2 carrier) opens a second interface that receives from the
+- **CAN 2**: `-r` (`BAC_CAN_IF2`, `bac-can2` on the v2 carrier) opens a second interface that receives from the
   start and carries no route: CAN 2 is up and receiving, routing only on failover. The STBY pin of its
-  ATA6563 stays low, the transceiver's normal mode, while `can1` is up, so CAN 2 takes part in the bus and
+  ATA6563 stays low, the transceiver's normal mode, while `bac-can2` is up, so CAN 2 takes part in the bus and
   acknowledges frames. A raw socket watches CAN 1 for bus-off error frames on the 1 Hz tick, and the
   first one moves the default route to CAN 2 for good (`BUS_OFF`, `FAILOVER`, `canRoute` 2), the one-way rule
   of the EPS; without CAN 2 the bus offs are only reported. The image restarts a bus-off controller after
@@ -305,19 +310,19 @@ Rate group schedule (`rateGroupDriver` divisors 1, 2 and 4 of the 1 Hz timer):
                            bacBus v4r2 (CAN_1 primary, CAN_2 failover)
                                           │
 MCU-1 ──CAN_1──┐                         │
-MCU-2 ──CAN_1──┤── bacBus ──→ MCP251863 ──SPI──→ SocketCAN (can0) ──→ libcsp ──→ CspBridge
-EPS   ──CAN_1──┘  (CAN_2: can1, no route)                                           │
-                                                                         F Prime Component Graph
-                                                                                     │
-                                                   ┌──────────────┬──────────────┬───┘
+MCU-2 ──CAN_1──┤── bacBus ──→ MCP251863 ──SPI──→ SocketCAN (bac-can1) ──→ libcsp ──→ CspBridge
+EPS   ──CAN_1──┘  (CAN_2: bac-can2, no route)                                           │
+                                                                             F Prime Component Graph
+                                                                                         │
+                                                   ┌──────────────┬──────────────┬───────┘
                                                    ▼              ▼              ▼
                                               HkCollector    CamCapture    ComCcsds ──→ fprime-gds
 ```
 
 > **Note:** The CM5 carrier board v1r1 only supports CAN_1 via a single
 > MCP251863. CAN_2 failover is not available on this hardware. The v2 carrier
-> has both controllers, and the image brings up `can0` and `can1`;
-> `CspInterface` keeps `can1` up and receiving, with no route until the failover (§4.1).
+> has both controllers, and the image brings up `bac-can1` and `bac-can2`;
+> `CspInterface` keeps `bac-can2` up and receiving, with no route until the failover (§4.1).
 
 ## 8. Shared Headers
 
@@ -383,7 +388,7 @@ systemd service. The whole platform is delivered and updated as an A/B image.
 | SquashFS | `squashfs.cfg` | `CONFIG_SQUASHFS` so RAUC can mount plain bundles |
 | Power key | `bac-power-key.cfg` | `gpio-keys` built in for the CM5's `pwr_button` (PWR_BUT, SW101 on the carrier): a short press is `KEY_POWER`, which systemd-logind takes as a poweroff; held for more than 5 s, the PMIC cuts the power whatever the image does |
 | Flight SW | `bac-fprime` (#77) | packages the prebuilt aarch64 BacSbc binary, autostarts via `bac-sbc.service` after systemd-networkd, without waiting for `network-online.target`: BacSbc retries the GDS itself, so a board without a network starts it at once |
-| Networking | `bac-net` (#78) | DHCP on eth0 and wlan0, eth0's route first, WiFi (wlan0, CYW43455/brcmfmac), can0 and can1 bring-up via systemd-networkd; the image's `.network` files are in `/usr/lib/systemd/network`, and `bac-net-data` links each `/data/network/*.network` into `/run/systemd/network`, where it replaces the file of the same name |
+| Networking | `bac-net` (#78) | DHCP on eth0 and wlan0, eth0's route first, WiFi (wlan0, CYW43455/brcmfmac), `bac-can1` and `bac-can2` bring-up via systemd-networkd, named by chip select in `10-bac-can1.link` and `11-bac-can2.link`; the image's `.network` files are in `/usr/lib/systemd/network`, and `bac-net-data` links each `/data/network/*.network` into `/run/systemd/network`, where it replaces the file of the same name |
 | Bring-up | `packagegroup-bac-bringup` | can-utils, i2c-tools, libgpiod-tools, spitools, nvme-cli, pciutils, usbutils, ethtool and memtester for the bench; not in the flight image, added with `IMAGE_INSTALL:append = " packagegroup-bac-bringup"` in `local.conf` |
 
 > **IMU driver note:** the carrier IMU is a CEVA **BNO086** (SH-2), and it is
@@ -501,3 +506,4 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.10.5 | 2026-11-12 | Gui (community) | §2.1, §4.2, §8, §9, §10.1 and §11 with the BNO086 on SPI: HkCollector talks SHTP over `imuSpi`, with H_INTN, NRST and PS0/WAKE on GPIO, and its `schedIn` is async; `i2cDriver` and `i2c_addrs.h` are gone, and `Sensors` carries the SPI byte count. |
 | 0.10.6 | 2026-11-12 | Gui (community) | §4.1, §7, §9 and §11 with CAN 2: CspInterface opens it receiving, with no route (`-r`, `BAC_CAN_IF2`), and moves the default route there for good when CAN 1 goes bus off, the rule of the EPS; `canRoute` and the `CanLink2` packet; §4.1 the STBY pin of the transceiver apart from the route, and the open CAN 1 that raises no bus off. |
 | 0.10.7 | 2026-11-14 | Gui (community) | Fixes from the bring-up of a v2r1 sample (bac-hardware #90). §2.1 and §10.1 the TCAL9538's eight lines stay inputs, since the EPS alone drives the bacBus control lines: `bac-expander-init` is gone. §10.1 the RP1's DesignWare I2C controller built into the kernel, so I2C_1 comes up as `/dev/i2c-1`, and `gpio-keys`, so a short press of the power button shuts the CM5 down. §10.1 and §10.3 DHCP on eth0 and wlan0, with the `.network` files of `/data/network` and root's `/data/ssh/authorized_keys` kept across RAUC updates. §10.1 BacSbc no longer waits for `network-online.target`, and GPIO12 and GPIO15 have no RP1 pull, so R606 and R901 set their idle level. |
+| 0.10.8 | 2026-11-16 | Gui (community) | §2.1, §4.1, §7 and §10.1 the CAN interfaces named by chip select, `bac-can1` on CE0 and `bac-can2` on CE1, through two `.link` files: the kernel's `canN` follow the probe order, which put CE1 first on a v2r1 sample (bac-hardware #90). `bac-sbc.service` comments out the `can0` and `can1` that a `/data/bac-sbc.env` seeded before took from the example. |

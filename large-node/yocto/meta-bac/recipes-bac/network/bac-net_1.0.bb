@@ -5,8 +5,9 @@
 # DHCP on the LAN, CAN bus bring-up, and WiFi:
 #   - eth0:  DHCP, its route ahead of wlan0's
 #   - wlan0: DHCP (associates to the configured AP)
-#   - can0:  brought up at 500 kbps (matches the MCU CAN configuration)
-#   - can1:  the same at 500 kbps, the CAN_2 failover bus
+#   - bac-can1: CAN 1 (U1002, SPI0 CE0), brought up at 500 kbps (matches the MCU CAN configuration)
+#   - bac-can2: CAN 2 (U1003, SPI0 CE1), the same at 500 kbps, the failover bus
+#   Two .link files name the controllers by chip select, since the kernel's canN follow the probe order.
 #
 # bac-net-data puts each /data/network/*.network in place of the image's file of its name.
 #
@@ -26,8 +27,10 @@ inherit systemd
 SRC_URI = " \
     file://10-eth0.network \
     file://20-wlan0.network \
-    file://30-can0.network \
-    file://31-can1.network \
+    file://10-bac-can1.link \
+    file://11-bac-can2.link \
+    file://30-bac-can1.network \
+    file://31-bac-can2.network \
     file://bac-net-data \
     file://bac-net-data.service \
     file://wpa_supplicant-wlan0.conf.example \
@@ -42,8 +45,10 @@ do_install() {
     install -d ${D}${nonarch_libdir}/systemd/network
     install -m 0644 ${WORKDIR}/10-eth0.network  ${D}${nonarch_libdir}/systemd/network/
     install -m 0644 ${WORKDIR}/20-wlan0.network ${D}${nonarch_libdir}/systemd/network/
-    install -m 0644 ${WORKDIR}/30-can0.network  ${D}${nonarch_libdir}/systemd/network/
-    install -m 0644 ${WORKDIR}/31-can1.network  ${D}${nonarch_libdir}/systemd/network/
+    install -m 0644 ${WORKDIR}/10-bac-can1.link ${D}${nonarch_libdir}/systemd/network/
+    install -m 0644 ${WORKDIR}/11-bac-can2.link ${D}${nonarch_libdir}/systemd/network/
+    install -m 0644 ${WORKDIR}/30-bac-can1.network ${D}${nonarch_libdir}/systemd/network/
+    install -m 0644 ${WORKDIR}/31-bac-can2.network ${D}${nonarch_libdir}/systemd/network/
     install -d ${D}${libexecdir} ${D}${systemd_system_unitdir}
     install -m 0755 ${WORKDIR}/bac-net-data ${D}${libexecdir}/bac-net-data
     install -m 0644 ${WORKDIR}/bac-net-data.service ${D}${systemd_system_unitdir}/

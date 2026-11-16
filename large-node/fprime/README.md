@@ -36,7 +36,7 @@ recipe.
 > The SocketCAN driver (`can_socketcan.c`) is compiled inside CspInterface
 > against a no-op `libsocketcan` shim, because libcsp only builds that driver
 > when it finds `libsocketcan` and would otherwise try to bring the CAN
-> interface up itself. Here `can0` is configured by systemd-networkd. See
+> interface up itself. Here systemd-networkd configures `bac-can1` and `bac-can2`. See
 > `CspInterface/CMakeLists.txt`.
 
 ## Unit Tests

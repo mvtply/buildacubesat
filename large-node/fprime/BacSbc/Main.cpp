@@ -24,7 +24,7 @@
  * @param app: name of application
  */
 void print_usage(const char* app) {
-    (void)printf("Usage: ./%s [options]\n-a\thostname/IP address\n-p\tport_number\n-c\tCAN interface (default: can0)\n"
+    (void)printf("Usage: ./%s [options]\n-a\thostname/IP address\n-p\tport_number\n-c\tCAN interface (default: bac-can1)\n"
                  "-r\tCAN 2 interface for the failover (default: none)\n"
                  "-i\timage storage directory (default: /data/images)\n",
                  app);

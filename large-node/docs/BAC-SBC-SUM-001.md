@@ -72,7 +72,7 @@ fetches, and links it statically. There is no separate libcsp step: run
 `scripts/setup-workspace.sh` once, then step 2.
 
 > libcsp v2.2 has no meson `socketcan` option, so `can_socketcan.c` is compiled
-> *inside* CspInterface with a no-op `libsocketcan` shim – `can0` is brought up by
+> *inside* CspInterface with a no-op `libsocketcan` shim – the CAN interfaces are brought up by
 > the OS (systemd-networkd), not by libcsp. See `large-node/fprime/BacSbc/Components/CspInterface/`.
 
 The dictionary's `projectVersion` is set when the build directory is generated,
@@ -198,7 +198,7 @@ ssh root@<cm5-ip>                 # the address DHCP gave wlan0 (or eth0)
 systemctl is-system-running       # expect: running
 systemctl is-active bac-sbc       # expect: active (F Prime autostarts)
 ip -br addr                       # wlan0 has its DHCP address
-ip -d link show can0              # CAN interface (see "Known issues")
+ip -d link show bac-can1          # CAN interface (see "Known issues")
 ```
 
 To see telemetry, run the GDS on the host (step 8) before/while the CM5 boots –
@@ -231,7 +231,7 @@ eMMC: root on `/dev/mmcblk0p2`, no cmdline/fstab fixups required.
 | What | Where |
 |------|-------|
 | eth0 and wlan0 addresses (DHCP) | `/data/network/{10-eth0,20-wlan0}.network` replaces the image's file of the same name in `/usr/lib/systemd/network` |
-| CAN bring-up (can0 and can1 @ 500 kbit/s) | `large-node/yocto/meta-bac/recipes-bac/network/files/{30-can0,31-can1}.network` |
+| CAN bring-up (`bac-can1` and `bac-can2` @ 500 kbit/s, named by chip select) | `large-node/yocto/meta-bac/recipes-bac/network/files/{10-bac-can1,11-bac-can2}.link` and `{30-bac-can1,31-bac-can2}.network` |
 | WiFi SSID / passphrase | `/data/wpa_supplicant-wlan0.conf`, seeded from a placeholder on the first boot |
 | GDS host the FSW connects to | `/data/bac-sbc.env` (`BAC_GDS_HOST`, `BAC_GDS_PORT`) |
 | SSH keys of root | `/data/ssh/authorized_keys` |
@@ -275,7 +275,7 @@ arriving.
 
 ## Known issues / open items
 
-- **CAN (`can0`)**: requires the MCP251863 SPI overlay to be applied correctly
+- **CAN (`bac-can1`, `bac-can2`)**: requires the MCP251863 SPI overlay to be applied correctly
   (`dtoverlay=mcp251xfd` on its own line in `config.txt`) and the hardware
   present. Tracked in the SBC issues.
 - **Camera / sensors**: `CamCapture` (libcamera) and `HkCollector` (I2C
