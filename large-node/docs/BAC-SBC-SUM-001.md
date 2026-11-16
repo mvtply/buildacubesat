@@ -258,7 +258,9 @@ systemctl restart bac-net-data && networkctl reload && networkctl reconfigure wl
 
 ## 8. Ground Data System (GDS)
 
-On the host (BAC default GDS host: `192.168.3.121`):
+On the host. The image's default GDS host is `127.0.0.1`, a ground reached through an SSH tunnel
+(`ssh -R 50000:localhost:50000 root@<board>` from the host); for a ground on the LAN, set
+`BAC_GDS_HOST` in `/data/bac-sbc.env`:
 
 ```bash
 cd large-node/fprime

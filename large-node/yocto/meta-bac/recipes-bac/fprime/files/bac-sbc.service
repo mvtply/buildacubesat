@@ -11,7 +11,7 @@ Type=simple
 # seeded from bac-sbc.env.example on first boot, so each deployment sets its own
 # address without modifying the rootfs. The Environment= lines are the fallback
 # defaults used if that file is absent. BacSbc retries until the GDS is reachable.
-Environment=BAC_GDS_HOST=192.168.3.121
+Environment=BAC_GDS_HOST=127.0.0.1
 Environment=BAC_GDS_PORT=50000
 # CAN interfaces and image directory, overridable in /data/bac-sbc.env.
 Environment=BAC_CAN_IF=bac-can1
