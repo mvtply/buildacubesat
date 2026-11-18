@@ -6,31 +6,70 @@
 
 #include "HkCollectorTester.hpp"
 
-TEST(Sensors, Nominal) {
+TEST(Imu, BootAndStream) {
     BacSbc::HkCollectorTester tester;
-    tester.test_nominal();
+    tester.test_boot_and_stream();
 }
 
-TEST(Sensors, FailEdge) {
+TEST(Imu, NewestReportWins) {
     BacSbc::HkCollectorTester tester;
-    tester.test_sensor_fail_edge();
+    tester.test_newest_report_wins();
 }
 
-TEST(Imu, ConfigureRetry) {
+TEST(Imu, LongPacketFragment) {
     BacSbc::HkCollectorTester tester;
-    tester.test_imu_configure_retry();
+    tester.test_long_packet_fragment();
 }
 
-TEST(Imu, RotationVector) {
+TEST(Imu, SilentPart) {
     BacSbc::HkCollectorTester tester;
-    tester.test_imu_rotation_vector();
+    tester.test_silent_part();
+}
+
+TEST(Imu, SpiError) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_spi_error();
+}
+
+TEST(Imu, PinsNotOpen) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_pins_not_open();
+}
+
+TEST(Imu, ReportAfterTick) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_report_after_tick();
+}
+
+TEST(Imu, RestreamAfterSilence) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_restream_after_silence();
+}
+
+TEST(Imu, ResetComplete) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_reset_complete();
+}
+
+TEST(Imu, ReportDuringSetFeature) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_report_during_set_feature();
+}
+
+TEST(Imu, LongestTrace) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_longest_trace();
 }
 
 TEST(Imu, WrongChannel) {
     BacSbc::HkCollectorTester tester;
-    tester.test_imu_wrong_channel();
+    tester.test_wrong_channel();
 }
 
+TEST(Commands, ResetAndPoll) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_commands();
+}
 
 int main(int argc, char** argv) {
     ::testing::InitGoogleTest(&argc, argv);

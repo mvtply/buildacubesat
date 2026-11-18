@@ -12,7 +12,6 @@
 #include "BacSbc/Components/HkCollector/HkCollectorComponentAc.hpp"
 
 extern "C" {
-#include <bac/i2c_addrs.h>
 #include <bac/msg_defs.h>
 #include <bac/node_ids.h>
 }
@@ -21,6 +20,9 @@ namespace BacSbc {
 
 class HkCollector final : public HkCollectorComponentBase {
   public:
+    //! Room of the IMU_CYCLE trace: ten entries of eight characters, their spaces and the terminator.
+    static constexpr FwSizeType IMU_TRACE_SIZE = 96;
+
     //! Construct HkCollector component.
     //! @param compName  component instance name
     HkCollector(const char* compName);
@@ -48,20 +50,40 @@ class HkCollector final : public HkCollectorComponentBase {
     void readSensors();
 
     //! Log SENSOR_READ_FAIL when the sensor of bit stopped answering this cycle.
-    void reportFailure(Drv::I2cStatus status, U8 bit, const char* sensor);
+    void reportFailure(I32 code, U8 status, U8 bit, const char* sensor);
 
-    //! Enable the BNO086 rotation-vector report (SH-2 Set Feature) over SHTP.
-    //! Sent as one I2C write on the control channel; retried on later cycles
-    //! until it succeeds (m_imuConfigured).
-    //! @return I2C_OK if the command packet was written
-    Drv::I2cStatus configureImu();
+    //! One BNO086 cycle: release once, drain, enable the rotation vector; SPI_OK when one arrived.
+    Drv::SpiStatus pollImu();
 
-    //! Pull the latest BNO086 rotation-vector report over SHTP and update the
-    //! imuQuat* members. Drains the sensor FIFO (up to a small cap) so the freshest
-    //! quaternion wins; the BNO086 SH-2 firmware has no temperature report, so
-    //! imuTemp is left reserved (see #86).
-    //! @return I2C_OK if a rotation-vector report was decoded this cycle
-    Drv::I2cStatus readImu();
+    //! Read what the part holds and, while it streams with no rotation vector yet, wait for its next report.
+    Drv::SpiStatus drainImu();
+
+    //! Hold WAKE high and release NRST, which boots the part in SPI mode.
+    Drv::SpiStatus releaseImu();
+
+    //! True while H_INTN is low.
+    bool imuPending();
+
+    //! Poll H_INTN for up to IMU_INT_POLLS milliseconds.
+    bool waitImuPending();
+
+    //! Read one SHTP packet, header and cargo in one transfer.
+    Drv::SpiStatus readImuPacket();
+
+    //! Trace a packet the part sent and decode what it carries.
+    void takeImuPacket(const U8* buf, FwSizeType size);
+
+    //! Append an entry to the trace of this cycle, when it fits.
+    void traceImu(const char* entry);
+
+    //! Send the SH-2 Set Feature that streams the rotation vector, after the WAKE handshake.
+    Drv::SpiStatus configureImu();
+
+    //! One full-duplex transfer of len bytes with the part.
+    Drv::SpiStatus transferImu(U8* tx, U8* rx, FwSizeType len);
+
+    //! Decode the rotation vectors of a reports packet; false at a report it cannot step over.
+    bool parseImuReports(const U8* buf, FwSizeType end, U8& stopped);
 
   private:
     // ----------------------------------------------------------------------
@@ -93,10 +115,23 @@ class HkCollector final : public HkCollectorComponentBase {
     I16 m_imuQuatZ;
     I16 m_imuTemp_dC;
 
-    // True once the BNO086 rotation-vector feature has been enabled over SHTP.
+    // NRST released.
+    bool m_imuReleased;
+    // Set Feature sent, and the part streamed since.
     bool m_imuConfigured;
+    // A rotation vector arrived this cycle.
+    bool m_imuFresh;
     // Outbound SHTP sequence number for the BNO086 control channel.
     U8 m_imuSeq;
+    // Cycles left before a silent BNO086 counts as failed.
+    U8 m_imuSettleCycles;
+    // Cycles in a row without a rotation vector.
+    U8 m_imuSilentCycles;
+    // Read transfers and rotation vectors of this cycle, and what each transfer brought.
+    U8 m_imuReads;
+    U8 m_imuVectors;
+    char m_imuTrace[IMU_TRACE_SIZE];
+    FwSizeType m_imuTraceLen;
 
     // sensorStatus of the last cycle, so each failure logs once, on its edge.
     U8 m_sensorStatus;

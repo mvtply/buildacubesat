@@ -165,6 +165,7 @@ telemetry packets BacSbcPackets {
 
   packet Sensors id 18 group 1 {
     hkCollector.sensorStatus
+    imuSpi.SPI_Bytes
   }
 
 # The BacSbc deployment declares no library and no custom version.
