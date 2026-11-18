@@ -23,6 +23,9 @@ constexpr U8 UT_SH2_TIMESTAMP_REBASE = 0xFA;
 constexpr U8 UT_SH2_REPORT_ROT_VECTOR = 0x05;
 constexpr U32 UT_ROT_VECTOR_LEN = 14;
 constexpr U32 UT_ADVERTISEMENT_LEN = 276;
+// The polls a cycle may spend waiting for a report, from HkCollector.cpp, and the ones around them.
+constexpr U32 UT_REPORT_POLLS = 250;
+constexpr U32 UT_POLLS_AROUND = 4;
 
 U32 shtpLength(const U8* buf) {
     return (static_cast<U32>(buf[0]) | (static_cast<U32>(buf[1]) << 8)) & 0x7FFFU;
@@ -52,6 +55,7 @@ HkCollectorTester ::~HkCollectorTester() {}
 // reference (ODR-use), which C++14 in-class constexpr members do not satisfy.
 constexpr U32 HkCollectorTester::IMU_PACKETS_MAX;
 constexpr U32 HkCollectorTester::IMU_PACKET_SIZE;
+constexpr U32 HkCollectorTester::IMU_READ_SIZE;
 
 // ----------------------------------------------------------------------
 // Simulated BNO086
@@ -71,6 +75,10 @@ Drv::SpiStatus HkCollectorTester ::from_imuSpi_handler(FwIndexType portNum,
     const bool talking = m_alive && m_booted;
 
     const U32 hostLen = shtpLength(tx);
+    if (hostLen == 0) {
+        ++m_reads;
+        m_oddReads += (size == IMU_READ_SIZE) ? 0U : 1U;
+    }
     if (talking && (hostLen >= 21U) && (hostLen <= size) && (tx[2] == UT_SHTP_CH_CONTROL) &&
         (tx[4] == UT_SH2_SET_FEATURE_CMD) && (tx[5] == UT_SH2_REPORT_ROT_VECTOR)) {
         ++m_setFeatures;
@@ -106,6 +114,10 @@ Drv::SpiStatus HkCollectorTester ::from_imuSpi_handler(FwIndexType portNum,
 Drv::GpioStatus HkCollectorTester ::from_imuInt_handler(FwIndexType portNum, Fw::Logic& state) {
     if (!m_gpioOk) {
         return Drv::GpioStatus::NOT_OPENED;
+    }
+    ++m_intPolls;
+    if ((m_lateReportPolls > 0) && (--m_lateReportPolls == 0)) {
+        this->queueRotationVector(m_lateQuat[0], m_lateQuat[1], m_lateQuat[2], m_lateQuat[3]);
     }
     const bool wakeAnswer = (m_wake == Fw::Logic::LOW) && m_answersWake;
     const bool low = m_alive && m_booted && ((m_packetCount > 0) || wakeAnswer);
@@ -204,6 +216,7 @@ void HkCollectorTester ::test_boot_and_stream() {
     ASSERT_EQ(m_packetCount, 3U);
     ASSERT_TLM_sensorStatus(0, 0x0);
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
+    ASSERT_EVENTS_IMU_CYCLE_SIZE(0);
 
     // Cycle 2: the boot traffic drained, then one Set Feature for a 5 Hz rotation vector
     this->cycle();
@@ -214,6 +227,8 @@ void HkCollectorTester ::test_boot_and_stream() {
     ASSERT_TRUE(m_wake == Fw::Logic::HIGH);
     ASSERT_TLM_imuQuatW_SIZE(0);
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
+    ASSERT_EVENTS_IMU_CYCLE_SIZE(1);
+    ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::LOW, 3, 0, "0/05 1/01 2/F1 SF");
     this->clearHistory();
 
     // Cycle 3: the stream runs
@@ -227,7 +242,12 @@ void HkCollectorTester ::test_boot_and_stream() {
     ASSERT_TLM_imuTemp_SIZE(0);
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
     ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
+    ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::LOW, 1, 1, "3/FB");
     ASSERT_EQ(m_setFeatures, 1U);
+
+    // Every read took a whole packet in one transfer
+    ASSERT_EQ(m_reads, 4U);
+    ASSERT_EQ(m_oddReads, 0U);
 }
 
 void HkCollectorTester ::test_newest_report_wins() {
@@ -250,6 +270,7 @@ void HkCollectorTester ::test_newest_report_wins() {
     ASSERT_TLM_imuQuatZ(0, 4321);
     ASSERT_TLM_imuQuatW(0, 16384);
     ASSERT_TLM_sensorStatus(0, 0x4);
+    ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::LOW, 2, 3, "3/FB 3/FB");
     ASSERT_EQ(m_packetCount, 0U);
     this->clearHistory();
 
@@ -275,12 +296,14 @@ void HkCollectorTester ::test_long_packet_fragment() {
     cargo[5 + 14 * 26 + 11] = UT_SH2_REPORT_ROT_VECTOR;
     this->queuePacket(UT_SHTP_CH_REPORTS, cargo, sizeof(cargo));
 
+    // Report 26 is cut at the end of the read, and the fragment after it is drained
     this->cycle();
     ASSERT_TLM_imuQuatX(0, 125);
     ASSERT_TLM_imuQuatY(0, 225);
     ASSERT_TLM_imuQuatZ(0, 325);
     ASSERT_TLM_imuQuatW(0, 425);
     ASSERT_TLM_sensorStatus(0, 0x4);
+    ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::LOW, 2, 26, "3/FB?05 3/05");
     ASSERT_EQ(m_packetCount, 0U);
 }
 
@@ -301,6 +324,7 @@ void HkCollectorTester ::test_silent_part() {
     this->cycle();
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(1);
     ASSERT_EVENTS_SENSOR_READ_FAIL(0, "BNO086", static_cast<I32>(Drv::SpiStatus::SPI_CONFIG_ERR));
+    ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::HIGH, 0, 0, "");
     ASSERT_TRUE(m_wake == Fw::Logic::HIGH);
     this->clearHistory();
     this->cycle();
@@ -333,17 +357,18 @@ void HkCollectorTester ::test_spi_error() {
     this->cycle();
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(1);
     ASSERT_EVENTS_SENSOR_READ_FAIL(0, "BNO086", static_cast<I32>(Drv::SpiStatus::SPI_WRITE_ERR));
+    ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::LOW, 1, 0, "");
     ASSERT_TLM_imuQuatW_SIZE(0);
     ASSERT_TLM_sensorStatus(0, 0x0);
     this->clearHistory();
 
-    // The bus recovers: the waiting report goes out and the Set Feature is sent again
+    // The bus recovers: the waiting report goes out, with no Set Feature for one failed cycle
     m_spiOk = true;
     this->cycle();
     ASSERT_TLM_imuQuatW(0, 8);
     ASSERT_TLM_sensorStatus(0, 0x4);
     ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
-    ASSERT_EQ(m_setFeatures, 2U);
+    ASSERT_EQ(m_setFeatures, 1U);
 }
 
 void HkCollectorTester ::test_pins_not_open() {
@@ -353,6 +378,7 @@ void HkCollectorTester ::test_pins_not_open() {
     }
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(1);
     ASSERT_EVENTS_SENSOR_READ_FAIL(0, "BNO086", static_cast<I32>(Drv::SpiStatus::SPI_OPEN_ERR));
+    ASSERT_EVENTS_IMU_CYCLE_SIZE(0);
     ASSERT_EQ(m_releases, 0U);
     this->clearHistory();
 
@@ -378,23 +404,59 @@ void HkCollectorTester ::test_pins_not_open() {
     ASSERT_EQ(m_releases, 1U);
 }
 
-void HkCollectorTester ::test_restream_after_reset() {
+void HkCollectorTester ::test_report_after_tick() {
+    this->bootPart();
+    this->queueRotationVector(1, 2, 3, 4);
+    this->cycle();
+    this->clearHistory();
+
+    // H_INTN is high at the tick; the stream's next report comes 40 polls later, inside the same cycle
+    m_lateQuat[0] = 7;
+    m_lateQuat[1] = 8;
+    m_lateQuat[2] = 9;
+    m_lateQuat[3] = 10;
+    m_lateReportPolls = 40;
+    m_intPolls = 0;
+    this->cycle();
+    ASSERT_TLM_imuQuatX(0, 7);
+    ASSERT_TLM_imuQuatW(0, 10);
+    ASSERT_TLM_sensorStatus(0, 0x4);
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
+    ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
+    ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::HIGH, 1, 1, "3/FB");
+    ASSERT_GE(m_intPolls, 40U);
+    ASSERT_LE(m_intPolls, 40U + UT_POLLS_AROUND);
+    ASSERT_EQ(m_setFeatures, 1U);
+}
+
+void HkCollectorTester ::test_restream_after_silence() {
     this->bootPart();
     this->queueRotationVector(1, 2, 3, 4);
     this->cycle();
     ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
     this->clearHistory();
 
-    // The stream stops, as after a reset of the part: one event, then the Set Feature again
+    // The stream stops: the cycle waits its bounded time for the report, then one event and no Set Feature
+    m_intPolls = 0;
     this->cycle();
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(1);
     ASSERT_EVENTS_SENSOR_READ_FAIL(0, "BNO086", static_cast<I32>(Drv::SpiStatus::SPI_OTHER_ERR));
+    ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::HIGH, 0, 0, "");
     ASSERT_TLM_imuQuatW_SIZE(0);
+    ASSERT_GE(m_intPolls, UT_REPORT_POLLS);
+    ASSERT_LE(m_intPolls, UT_REPORT_POLLS + UT_POLLS_AROUND);
     ASSERT_EQ(m_setFeatures, 1U);
+    this->clearHistory();
+
+    // Two more silent cycles, still no Set Feature; the third in a row brings it on the next cycle
+    this->cycle();
+    this->cycle();
+    ASSERT_EQ(m_setFeatures, 1U);
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
     this->clearHistory();
     this->cycle();
     ASSERT_EQ(m_setFeatures, 2U);
-    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
+    ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::HIGH, 0, 0, "SF");
     this->clearHistory();
 
     // The stream resumes and the OK diagnostic returns
@@ -404,6 +466,60 @@ void HkCollectorTester ::test_restream_after_reset() {
     ASSERT_TLM_sensorStatus(0, 0x4);
     ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
     ASSERT_EQ(m_setFeatures, 2U);
+}
+
+void HkCollectorTester ::test_reset_complete() {
+    this->bootPart();
+    this->queueRotationVector(1, 2, 3, 4);
+    this->cycle();
+    this->clearHistory();
+
+    // The part resets on its own: its reset complete brings the Set Feature at once
+    const U8 resetComplete[1] = {0x01};
+    this->queuePacket(UT_SHTP_CH_EXECUTABLE, resetComplete, sizeof(resetComplete));
+    this->cycle();
+    ASSERT_EQ(m_setFeatures, 2U);
+    ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::LOW, 1, 0, "1/01 SF");
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(1);
+    this->clearHistory();
+
+    // The stream comes back on the next cycle
+    this->queueRotationVector(5, 6, 7, 8);
+    this->cycle();
+    ASSERT_TLM_imuQuatW(0, 8);
+    ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
+    ASSERT_EQ(m_setFeatures, 2U);
+}
+
+void HkCollectorTester ::test_report_during_set_feature() {
+    // Release, then a cycle whose Set Feature transfer meets a report: the third H_INTN poll queues it
+    this->cycle();
+    this->clearHistory();
+    m_lateQuat[0] = 21;
+    m_lateQuat[1] = 22;
+    m_lateQuat[2] = 23;
+    m_lateQuat[3] = 24;
+    m_lateReportPolls = 3;
+    this->cycle();
+    ASSERT_EQ(m_setFeatures, 1U);
+    ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::HIGH, 0, 1, "SF 3/FB");
+    ASSERT_TLM_imuQuatX(0, 21);
+    ASSERT_TLM_imuQuatW(0, 24);
+    ASSERT_EQ(m_packetCount, 0U);
+}
+
+void HkCollectorTester ::test_longest_trace() {
+    this->bootPart();
+
+    // Eight reports packets whose walk stops on an unknown report: the longest entries, eight reads
+    const U8 cut[6] = {UT_SH2_BASE_TIMESTAMP, 0, 0, 0, 0, 0xEE};
+    for (U32 i = 0; i < IMU_PACKETS_MAX; ++i) {
+        this->queuePacket(UT_SHTP_CH_REPORTS, cut, sizeof(cut));
+    }
+    this->cycle();
+    ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::LOW, 8, 0,
+                            "3/FB?EE 3/FB?EE 3/FB?EE 3/FB?EE 3/FB?EE 3/FB?EE 3/FB?EE 3/FB?EE");
+    ASSERT_EQ(m_packetCount, 0U);
 }
 
 void HkCollectorTester ::test_wrong_channel() {
@@ -423,6 +539,7 @@ void HkCollectorTester ::test_wrong_channel() {
 
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(1);
     ASSERT_EVENTS_SENSOR_READ_FAIL(0, "BNO086", static_cast<I32>(Drv::SpiStatus::SPI_OTHER_ERR));
+    ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::LOW, 3, 0, "2/FC 3/FB?01 -");
     ASSERT_TLM_imuQuatX_SIZE(0);
     ASSERT_TLM_imuQuatW_SIZE(0);
     ASSERT_TLM_sensorStatus(0, 0x0);
@@ -442,6 +559,12 @@ void HkCollectorTester ::test_commands() {
     ASSERT_CMD_RESPONSE(1, HkCollectorComponentBase::OPCODE_POLL_SENSORS, 8, Fw::CmdResponse::OK);
     ASSERT_EQ(m_releases, 1U);
     ASSERT_TLM_sensorStatus_SIZE(1);
+
+    // Health pings come back with their key
+    this->invoke_to_pingIn(0, 0x5A5A);
+    (void)this->component.doDispatch();
+    ASSERT_from_pingOut_SIZE(1);
+    ASSERT_from_pingOut(0, 0x5A5AU);
 }
 
 }  // namespace BacSbc

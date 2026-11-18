@@ -101,19 +101,28 @@ telemetry packets BacSbcPackets {
     cspBridge.fdirAlertCount
   }
 
-  # One packet per small node: a packet carries the time of its newest member.
+  # A packet goes out whole with its newest member's time: no heartbeat count shares one with housekeeping.
   packet EpsNode id 9 group 1 {
     cspBridge.epsHk
-    cspBridge.epsHbCount
   }
 
   packet Mcu1Node id 10 group 1 {
     cspBridge.mcu1Hk
-    cspBridge.mcu1HbCount
   }
 
   packet Mcu2Node id 11 group 1 {
     cspBridge.mcu2Hk
+  }
+
+  packet EpsHeartbeat id 21 group 1 {
+    cspBridge.epsHbCount
+  }
+
+  packet Mcu1Heartbeat id 22 group 1 {
+    cspBridge.mcu1HbCount
+  }
+
+  packet Mcu2Heartbeat id 23 group 1 {
     cspBridge.mcu2HbCount
   }
 
@@ -123,7 +132,6 @@ telemetry packets BacSbcPackets {
     hkCollector.imuQuatX
     hkCollector.imuQuatY
     hkCollector.imuQuatZ
-    hkCollector.imuTemp
   }
 
   packet Camera id 14 group 1 {
@@ -192,4 +200,6 @@ telemetry packets BacSbcPackets {
   CdhCore.version.CustomVersion08
   CdhCore.version.CustomVersion09
   CdhCore.version.CustomVersion10
+  # HkCollector never writes imuTemp (#86), so no packet carries it.
+  hkCollector.imuTemp
 }

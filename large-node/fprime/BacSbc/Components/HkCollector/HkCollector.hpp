@@ -20,6 +20,9 @@ namespace BacSbc {
 
 class HkCollector final : public HkCollectorComponentBase {
   public:
+    //! Room of the IMU_CYCLE trace: ten entries of eight characters, their spaces and the terminator.
+    static constexpr FwSizeType IMU_TRACE_SIZE = 96;
+
     //! Construct HkCollector component.
     //! @param compName  component instance name
     HkCollector(const char* compName);
@@ -52,6 +55,9 @@ class HkCollector final : public HkCollectorComponentBase {
     //! One BNO086 cycle: release once, drain, enable the rotation vector; SPI_OK when one arrived.
     Drv::SpiStatus pollImu();
 
+    //! Read what the part holds and, while it streams with no rotation vector yet, wait for its next report.
+    Drv::SpiStatus drainImu();
+
     //! Hold WAKE high and release NRST, which boots the part in SPI mode.
     Drv::SpiStatus releaseImu();
 
@@ -61,8 +67,14 @@ class HkCollector final : public HkCollectorComponentBase {
     //! Poll H_INTN for up to IMU_INT_POLLS milliseconds.
     bool waitImuPending();
 
-    //! Read one SHTP packet, header first; more turns false when the part had nothing to send.
-    Drv::SpiStatus readImuPacket(bool& more);
+    //! Read one SHTP packet, header and cargo in one transfer.
+    Drv::SpiStatus readImuPacket();
+
+    //! Trace a packet the part sent and decode what it carries.
+    void takeImuPacket(const U8* buf, FwSizeType size);
+
+    //! Append an entry to the trace of this cycle, when it fits.
+    void traceImu(const char* entry);
 
     //! Send the SH-2 Set Feature that streams the rotation vector, after the WAKE handshake.
     Drv::SpiStatus configureImu();
@@ -70,8 +82,8 @@ class HkCollector final : public HkCollectorComponentBase {
     //! One full-duplex transfer of len bytes with the part.
     Drv::SpiStatus transferImu(U8* tx, U8* rx, FwSizeType len);
 
-    //! Decode the rotation vectors of a reports-channel SHTP packet; the newest wins.
-    void parseImuPacket(const U8* buf, FwSizeType len);
+    //! Decode the rotation vectors of a reports packet; false at a report it cannot step over.
+    bool parseImuReports(const U8* buf, FwSizeType end, U8& stopped);
 
   private:
     // ----------------------------------------------------------------------
@@ -113,6 +125,13 @@ class HkCollector final : public HkCollectorComponentBase {
     U8 m_imuSeq;
     // Cycles left before a silent BNO086 counts as failed.
     U8 m_imuSettleCycles;
+    // Cycles in a row without a rotation vector.
+    U8 m_imuSilentCycles;
+    // Read transfers and rotation vectors of this cycle, and what each transfer brought.
+    U8 m_imuReads;
+    U8 m_imuVectors;
+    char m_imuTrace[IMU_TRACE_SIZE];
+    FwSizeType m_imuTraceLen;
 
     // sensorStatus of the last cycle, so each failure logs once, on its edge.
     U8 m_sensorStatus;

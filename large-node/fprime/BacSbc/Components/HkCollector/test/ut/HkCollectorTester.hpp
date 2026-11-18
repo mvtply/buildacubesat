@@ -26,6 +26,8 @@ class HkCollectorTester : public HkCollectorGTestBase {
     //! Packets the simulated part holds, and their largest size.
     static constexpr U32 IMU_PACKETS_MAX = 8;
     static constexpr U32 IMU_PACKET_SIZE = 512;
+    //! The transfer of a read: a whole packet, never a header alone.
+    static constexpr U32 IMU_READ_SIZE = 384;
 
     HkCollectorTester();
     ~HkCollectorTester();
@@ -40,25 +42,37 @@ class HkCollectorTester : public HkCollectorGTestBase {
     //! Several reports in one packet and across packets: the newest wins
     void test_newest_report_wins();
 
-    //! A packet longer than the buffer: its complete reports decode, the rest is drained
+    //! A packet longer than a read: its complete reports decode, the rest is drained
     void test_long_packet_fragment();
 
     //! A part that never answers: one SENSOR_READ_FAIL once the settle cycles pass, then recovery
     void test_silent_part();
 
-    //! A transfer error passes its status through
+    //! A transfer error passes its status through, and the stream goes on without a Set Feature
     void test_spi_error();
 
     //! Pins not open: SPI_OPEN_ERR, and the part is released once they open
     void test_pins_not_open();
 
-    //! A part that stops streaming gets the Set Feature again; one event per edge
-    void test_restream_after_reset();
+    //! Nothing pending at the tick: the cycle waits for the report the stream has due
+    void test_report_after_tick();
 
-    //! Control traffic and unknown reports carry no quaternion
+    //! A cycle with no report waits a bounded time; the Set Feature goes again after three such cycles
+    void test_restream_after_silence();
+
+    //! A reset complete from the part brings the Set Feature in the same cycle
+    void test_reset_complete();
+
+    //! A report the part sends during the Set Feature transfer is decoded
+    void test_report_during_set_feature();
+
+    //! Eight reads with the longest entries fit the trace of the event
+    void test_longest_trace();
+
+    //! Control traffic, unknown reports and empty packets carry no quaternion, and the trace names each
     void test_wrong_channel();
 
-    //! RESET and POLL_SENSORS answer OK
+    //! RESET and POLL_SENSORS answer OK, and a ping comes back
     void test_commands();
 
   private:
@@ -108,6 +122,13 @@ class HkCollectorTester : public HkCollectorGTestBase {
     U32 m_setFeatures = 0;
     U32 m_setFeatureLen = 0;
     U32 m_setFeatureInterval = 0;
+    // Reads, and those of another size than IMU_READ_SIZE.
+    U32 m_reads = 0;
+    U32 m_oddReads = 0;
+    // H_INTN polls, and the rotation vector the stream has due after so many of them.
+    U32 m_intPolls = 0;
+    U32 m_lateReportPolls = 0;
+    I16 m_lateQuat[4] = {0};
 
     U8 m_packets[IMU_PACKETS_MAX][IMU_PACKET_SIZE] = {{0}};
     U32 m_packetLen[IMU_PACKETS_MAX] = {0};
