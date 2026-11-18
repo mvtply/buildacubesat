@@ -22,3 +22,11 @@ register_fprime_module(
         Fw_Logger
         RociConfig
 )
+
+register_fprime_ut(
+    SOURCES
+        "${CMAKE_CURRENT_LIST_DIR}/test/ut/BacSbcPacketsTest.cpp"
+    DEPENDS
+        BacSbc_Top
+        Svc_TlmPacketizer
+)

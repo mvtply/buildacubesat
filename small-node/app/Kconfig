@@ -528,12 +528,34 @@ config BAC_FDIR
 	  delivers a 12-byte anomaly notification to the SBC node on
 	  CSP port 17 (BAC_PORT_FDIR).
 
-	  Non-blocking: a failed connect or send is logged and dropped,
-	  never retried, since FDIR is diagnostic rather than transactional.
+	  Never waits: alerts go into a queue that a sender thread of its own
+	  drains, so a bus nobody acknowledges holds that thread only. A full
+	  queue or a failed send drops the alert, counts it and never retries.
 
 	  Default `n` so test/PoC builds without CSP are unaffected; EPS
 	  and Dev Kit configs that need it opt in via overlay or board
 	  defconfig.
+
+config ROCI_FDIR_QUEUE_DEPTH
+	int "FDIR alerts waiting for the sender thread"
+	depends on BAC_FDIR
+	default 8
+	range 1 64
+	help
+	  12 bytes each. An alert that finds the queue full is dropped and
+	  counted in roci_fdir_dropped().
+
+config ROCI_FDIR_TX_PRIORITY
+	int "Priority of the FDIR sender thread"
+	depends on BAC_FDIR
+	default 9
+	help
+	  Below the EPS health loop (7) and the command handler (8).
+
+config ROCI_FDIR_TX_STACK_SIZE
+	int "Stack of the FDIR sender thread (bytes)"
+	depends on BAC_FDIR
+	default 1024
 
 config BAC_CSP_UART
 	bool "CSP over UART (KISS) bench interface"
