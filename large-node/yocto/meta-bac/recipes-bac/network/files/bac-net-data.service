@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+
+[Unit]
+Description=Network files of /data for systemd-networkd
+DefaultDependencies=no
+Wants=data.mount
+After=data.mount
+Before=systemd-networkd.service
+ConditionPathIsMountPoint=/data
+ConditionDirectoryNotEmpty=/data/network
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/bac-net-data /data/network /run/systemd/network
+
+[Install]
+WantedBy=systemd-networkd.service

@@ -103,6 +103,21 @@ repos:
         pass_filenames: false
         files: ^tests/e2e/(check_protocol\.py|test_.*\.py|run\.sh|monitor\.py)$
 
+  - repo: local
+    hooks:
+      - id: net-data-test
+        name: network files of /data test
+        entry: python3 scripts/net-data-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/net-data-test\.py|large-node/yocto/meta-bac/recipes-bac/network/(bac-net_1\.0\.bb|files/bac-net-data(\.service)?))$
+      - id: can-names-test
+        name: CAN interface names test
+        entry: python3 scripts/can-names-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/can-names-test\.py|large-node/yocto/meta-bac/recipes-bac/(network/(bac-net_1\.0\.bb|files/.*\.(link|network))|fprime/files/bac-sbc\.(service|env\.example)))$
+
 # Note: west build check and clang-tidy require a full Zephyr build
 # environment with compile_commands.json. These are suited for CI
 # pipelines, not local pre-push hooks. See docs/BAC-FSW-QA-001.md

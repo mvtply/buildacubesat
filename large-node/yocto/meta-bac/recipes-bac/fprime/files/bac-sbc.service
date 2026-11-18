@@ -2,8 +2,7 @@
 
 [Unit]
 Description=BAC CubeSat F Prime flight software (BacSbc)
-After=network-online.target systemd-networkd.service
-Wants=network-online.target
+After=systemd-networkd.service
 
 [Service]
 Type=simple
@@ -12,13 +11,15 @@ Type=simple
 # seeded from bac-sbc.env.example on first boot, so each deployment sets its own
 # address without modifying the rootfs. The Environment= lines are the fallback
 # defaults used if that file is absent. BacSbc retries until the GDS is reachable.
-Environment=BAC_GDS_HOST=192.168.3.121
+Environment=BAC_GDS_HOST=127.0.0.1
 Environment=BAC_GDS_PORT=50000
 # CAN interfaces and image directory, overridable in /data/bac-sbc.env.
-Environment=BAC_CAN_IF=can0
-Environment=BAC_CAN_IF2=can1
+Environment=BAC_CAN_IF=bac-can1
+Environment=BAC_CAN_IF2=bac-can2
 Environment=BAC_IMAGE_DIR=/data/images
 EnvironmentFile=-/data/bac-sbc.env
+# A /data/bac-sbc.env seeded before the image named the CAN interfaces holds the kernel's names.
+ExecStartPre=-sed -i -e 's/^BAC_CAN_IF=can0$$/#&/' -e 's/^BAC_CAN_IF2=can1$$/#&/' /data/bac-sbc.env
 ExecStart=/usr/bin/bac-sbc -a ${BAC_GDS_HOST} -p ${BAC_GDS_PORT} -c ${BAC_CAN_IF} -r ${BAC_CAN_IF2} -i ${BAC_IMAGE_DIR}
 Restart=always
 RestartSec=5

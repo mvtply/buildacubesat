@@ -21,7 +21,8 @@ module BacSbc {
 
   module Default {
     constant QUEUE_SIZE = 10
-    constant STACK_SIZE = 64 * 1024
+    # Above glibc's 128 KiB minimum on aarch64: F Prime clamps a stack at or below it, warning.
+    constant STACK_SIZE = 256 * 1024
   }
 
   # ----------------------------------------------------------------------

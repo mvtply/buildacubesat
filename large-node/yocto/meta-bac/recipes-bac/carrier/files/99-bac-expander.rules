@@ -1,3 +1,0 @@
-# SPDX-License-Identifier: Apache-2.0
-# The TCAL9538 of the CM5 carrier at 0x70: its bacBus outputs go low once the pca953x driver has bound it.
-ACTION=="add", SUBSYSTEM=="gpio", KERNEL=="gpiochip*", SUBSYSTEMS=="i2c", KERNELS=="*-0070", TAG+="systemd", ENV{SYSTEMD_WANTS}+="bac-expander-init@%k.service"

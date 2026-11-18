@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# CAN 1, U1002 on SPI0 CE0: the kernel names the controllers in probe order, which can put CE1 first.
+[Match]
+Path=platform-1f00050000.spi-cs-0
+
+[Link]
+Name=bac-can1

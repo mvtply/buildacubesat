@@ -25,7 +25,7 @@ boot_partition=3     # one-shot slot used on a tryboot reboot
 `config.txt` selects the per-slot kernel cmdline via the `[boot_partition=N]`
 conditional (firmware >= 2025-03-10): `boot_partition=2` -> `cmdline-a.txt`
 (root=p5, `rauc.slot=A`), `boot_partition=3` -> `cmdline-b.txt` (root=p6,
-`rauc.slot=B`).
+`rauc.slot=B`). The file ends with `[all]`, so a line added at its end applies to both slots.
 
 RAUC uses a custom bootloader backend (`bootloader=custom`) that reads/writes
 `autoboot.txt` and sets the one-shot tryboot flag via `vcmailbox`. On a

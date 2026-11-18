@@ -8,6 +8,7 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
 SRC_URI += "file://bac-can.cfg"
+SRC_URI += "file://bac-power-key.cfg"
 SRC_URI += "file://bac-sensors.cfg"
 SRC_URI += "file://bac-camera.cfg"
 SRC_URI += "file://squashfs.cfg"

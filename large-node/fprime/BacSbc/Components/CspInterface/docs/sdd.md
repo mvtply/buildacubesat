@@ -11,7 +11,7 @@ default route. CAN 2, when configured, receives from the start but carries no
 route until CAN 1 goes bus off; then the route moves to CAN 2 for good, with no
 fail back and no watch on CAN 2, the rule the EPS applies to its own pair.
 CAN 2's transceiver is out of standby all along: the image holds its STBY pin
-low while `can1` is up, so CAN 2 takes part in the bus and acknowledges frames.
+low while `bac-can2` is up, so CAN 2 takes part in the bus and acknowledges frames.
 
 On non-aarch64 targets the component builds in stub mode (`BAC_HAS_LIBCSP`
 undefined): sends and transactions return `CSP_ERROR` and nothing listens.
@@ -53,8 +53,8 @@ The libcsp counters of the SocketCAN interface (`csp_iface_t`), written on each 
 ## Configuration
 
 `configure(canInterface, redundantInterface)` runs after topology wiring (see
-`BacSbcTopology.cpp`) with the SocketCAN names of CAN 1 (`-c`, `can0`) and
-CAN 2 (`-r`, `can1` on the v2 carrier; none when empty); `bac-sbc.service`
+`BacSbcTopology.cpp`) with the SocketCAN names of CAN 1 (`-c`, `bac-can1`) and
+CAN 2 (`-r`, `bac-can2`; none when empty); `bac-sbc.service`
 passes `BAC_CAN_IF` and `BAC_CAN_IF2`. The CSP node address is `BAC_NODE_SBC`
 from the shared headers.
 
@@ -68,7 +68,7 @@ a local packet on every default interface, so a send in between still finds a
 route. Received packets reach the deployment from either bus all along.
 
 The image restarts a bus-off controller after 100 ms (`RestartSec` in
-`30-can0.network`), so a lasting fault raises bus off after bus off, and a
+`30-bac-can1.network`), so a lasting fault raises bus off after bus off, and a
 deployment that starts on a dead CAN 1, after a restart of its own, fails over
 on the next one. Without CAN 2 those bus offs are only reported, five at most
 until a tick passes without one.

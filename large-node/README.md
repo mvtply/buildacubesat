@@ -154,7 +154,7 @@ large-node/
 │       │   └── machine/bac-cm5-carrier.conf  Machine (BCM2712, systemd, CAN/WiFi/sensors)
 │       ├── recipes-bac/
 │       │   ├── fprime/          Package prebuilt BacSbc + bac-sbc.service + /cf
-│       │   ├── network/         bac-net: static IP, CAN, WiFi (networkd + wpa)
+│       │   ├── network/         bac-net: DHCP, CAN, WiFi (networkd + wpa)
 │       │   └── e2fsck-conf/     broken_system_clock for the RTC-less CM5
 │       ├── recipes-core/
 │       │   └── systemd/         networkd/resolved PACKAGECONFIG bbappend

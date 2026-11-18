@@ -89,7 +89,7 @@ if(BAC_CSP_TRANSPORT_ENABLED)
     # libcsp only compiles its SocketCAN driver when pkg-config finds
     # libsocketcan: src/drivers/CMakeLists.txt gates can_socketcan.c on
     # LIBSOCKETCAN_FOUND and links the real libsocketcan, whose can_do_start /
-    # can_set_bitrate bring the interface up. can0 is brought up by
+    # can_set_bitrate bring the interface up. The CAN interfaces are brought up by
     # systemd-networkd and we do not want libsocketcan as a runtime dependency,
     # so compile that one driver file here against a no-op libsocketcan shim.
     target_include_directories(${FPRIME_CURRENT_MODULE} PRIVATE
