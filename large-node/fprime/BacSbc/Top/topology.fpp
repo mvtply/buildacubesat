@@ -142,10 +142,7 @@ module BacSbc {
     }
 
     connections BacSbc {
-      # HkCollector reads the carrier I2C sensors through the Linux I2C driver.
-      # INA260 power monitors use write-then-read; the BNO086 IMU uses plain
-      # SHTP writes (Set Feature) and reads (rotation-vector reports).
-      hkCollector.i2cWriteRead -> i2cDriver.writeRead
+      # HkCollector reads the BNO086 over I2C: SHTP writes (Set Feature) and reads (rotation-vector reports).
       hkCollector.i2cWrite -> i2cDriver.write
       hkCollector.i2cRead -> i2cDriver.read
 

@@ -6,9 +6,9 @@
 
 #include "HkCollectorTester.hpp"
 
-TEST(Sensors, Ina260Nominal) {
+TEST(Sensors, Nominal) {
     BacSbc::HkCollectorTester tester;
-    tester.test_ina260_nominal();
+    tester.test_nominal();
 }
 
 TEST(Sensors, FailEdge) {
@@ -16,9 +16,9 @@ TEST(Sensors, FailEdge) {
     tester.test_sensor_fail_edge();
 }
 
-TEST(Sensors, EachSensorEdge) {
+TEST(Imu, ConfigureRetry) {
     BacSbc::HkCollectorTester tester;
-    tester.test_each_sensor_edge();
+    tester.test_imu_configure_retry();
 }
 
 TEST(Imu, RotationVector) {

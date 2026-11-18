@@ -14,7 +14,7 @@ telemetry. The image updates over the air with **RAUC** A/B slots.
 CAN transport (libcsp SocketCAN) lives in the `Roci.CspInterface` driver. On
 top of it, `CspBridge` decodes MCU housekeeping, heartbeats and alerts and
 sends telecommands, time, SYNC and parameter reads down to the nodes;
-`HkCollector` reads the carrier's local I2C sensors (INA260, BNO086), and
+`HkCollector` reads the carrier's BNO086 IMU over I2C, and
 `CamCapture` takes stills from the CSI cameras and stores them on the
 persistent partition for downlink through `Svc::FileDownlink`. The components
 have unit tests on the native target. Remaining items: `can0` bring-up on the
@@ -62,7 +62,7 @@ graph TD
     subgraph LINUX["YOCTO LINUX (ARM64)"]
         SOCK["SocketCAN<br>mcp251xfd"]
         LCAM["libcamera<br>CSI driver"]
-        I2CD["I2C<br>INA260 · BNO086"]
+        I2CD["I2C<br>BNO086"]
     end
 
     subgraph HW["CM5 CARRIER BOARD"]
@@ -143,7 +143,7 @@ large-node/
 │       ├── Components/
 │       │   ├── CspInterface/    CSP transport driver (libcsp + SocketCAN)
 │       │   ├── CspBridge/       CSP protocol logic (decode + MCU uplink)
-│       │   ├── HkCollector/     Housekeeping (I2C: INA260 x2, BNO086)
+│       │   ├── HkCollector/     Housekeeping (I2C: BNO086)
 │       │   └── CamCapture/      Camera capture (libcamera CSI)
 │       └── Top/                 Topology (instances, connections, defs)
 ├── yocto/
@@ -248,7 +248,7 @@ cross-compile (step 1) must run before the image build (step 2).
 |-----------|----------|---------|
 | `Roci.CspInterface` | passive | CSP transport driver (libcsp + SocketCAN), served over ports |
 | `CspBridge` | 40 | CSP protocol logic: decode MCU housekeeping/heartbeat/alerts, send telecommands/time/SYNC/parameters |
-| `HkCollector` | 50 | Collects HK from local I2C sensors (INA260, BNO086) |
+| `HkCollector` | 50 | Collects HK from the carrier's BNO086 IMU over I2C |
 | `CamCapture` | 90 | Stills from the dual CSI cameras, stored on /data and downlinked on request |
 
 ### Framework Components (via F Prime v4 Subtopologies)

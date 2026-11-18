@@ -1,8 +1,8 @@
 # BAC-SBC-SDD-001 – SBC Software Design Description
 
 **Document ID:** BAC-SBC-SDD-001
-**Version:** 0.10.2 (Draft)
-**Date:** 2026-11-10
+**Version:** 0.10.4 (Draft)
+**Date:** 2026-11-12
 **Status:** Draft – aarch64 Yocto image, networking, GDS and RAUC A/B OTA validated on CM5 hardware
 **License:** CC BY-SA 4.0
 
@@ -106,7 +106,7 @@ the CAN H and L pin assignment for PCB layout reasons:
 
 > **Important:** bacBus v4r1 removed I2C and SPI from the interconnect.
 > All inter-node communication uses CAN exclusively. I2C on the CM5 is
-> local only (INA260, BNO086 on the carrier board itself).
+> local only (devices on the carrier board itself).
 
 **System control signals (active low unless noted):**
 
@@ -194,16 +194,17 @@ Encodes and decodes the BAC protocol for the MCU nodes. The CSP transport
 ### 4.2 HkCollector (Priority 50)
 
 Collects housekeeping telemetry from:
-- Local I2C sensors: INA260 × 2 (voltage, current, power), BNO086 (orientation, temp)
+- Local I2C sensor: the BNO086 (orientation). The v2 carrier has no power monitor of its own, so the INA260
+  reads of v1r1 are gone. The EPS measures the 3V3 and 5V rails, but its housekeeping carries only their
+  enable and PGOOD bits; a reading out of limits comes as `MCU_POWER_ALERT`
 
 Scheduled by the 1 Hz rate group. Publishes telemetry channels for downlink.
 
-- **INA260 reads**: Linux I2C userspace API (`/dev/i2c-N`), registers 0x01 (current, 1.25 mA/LSB), 0x02 (voltage, 1.25 mV/LSB), 0x03 (power, 10 mW/LSB)
+- **sensorStatus**: bit 2 the BNO086; bits 0 and 1, the INA260s of v1r1, stay unused
 - **BNO086** (SH-2): read by an F´ component using CEVA's open-source SH-2 driver. On v1r1 it sits on I2C; v2r1 keeps the BNO086 but moves it to **SPI or UART** to avoid the RP1 clock-stretching issue. No kernel driver is required (the component talks to the part directly)
 - **Conditional compilation**: `__linux__` guard for I2C syscalls
-- **FPP model**: commands (RESET, POLL_SENSORS), telemetry (mainVoltage/Current/Power,
-  auxVoltage/Current/Power, imuQuat[W/X/Y/Z], imuTemp), events (SENSOR_READ_OK, SENSOR_READ_FAIL), ports
-  (schedIn, i2cWriteRead/i2cWrite/i2cRead, pingIn/pingOut)
+- **FPP model**: commands (RESET, POLL_SENSORS), telemetry (imuQuat[W/X/Y/Z], imuTemp, sensorStatus),
+  events (SENSOR_READ_OK, SENSOR_READ_FAIL), ports (schedIn, i2cWrite/i2cRead, pingIn/pingOut)
 
 ### 4.3 CamCapture (Priority 90)
 
@@ -308,7 +309,7 @@ All CSP protocol definitions are in `shared/include/bac/`:
 | `node_ids.h` | CSP node addresses (EPS=1, MCU1=8, MCU2=9, SBC=24, GND=40) |
 | `csp_ports.h` | CSP port assignments per TN-001 (HB=8, SYNC=9, TIME=10, HK=11, CMD=12, PARAM=13, FUNC=14, VERIFY=15, PWR_ALERT=16, FDIR=17, FILE=18) |
 | `msg_defs.h` | Packed message structs (heartbeat 11B, full MCU HK 64B, FDIR 12B, time 10B, power alert 10B, telecommand 20B), enums |
-| `i2c_addrs.h` | I2C device addresses (INA260 main 0x40, aux 0x41, BNO086 0x4A) and register addresses |
+| `i2c_addrs.h` | I2C device address of the BNO086 (0x4A) |
 
 ## 9. Ground Interface
 
@@ -318,11 +319,11 @@ connects to the deployment via the ComCcsds subtopology components.
 - **Uplink**: fprime-gds → FrameAccumulator → TcDeframer → SpacePacketDeframer → FprimeRouter → CommandDispatcher → target component
 - **Downlink**: TlmSend/EventManager → ComQueue → SpacePacketFramer → TmFramer → ComStub → fprime-gds
 - **Telemetry packets**: `CdhCore.tlmSend` is a `Svc.TlmPacketizer` (`BacSbc/RociConfig/CdhCoreTlmConfig.fpp`)
-  with the packet set of `BacSbc/Top/BacSbcPackets.fppi`: twenty-two packets by subsystem. A packet goes out
+  with the packet set of `BacSbc/Top/BacSbcPackets.fppi`: twenty packets by subsystem. A packet goes out
   whole, with the time of its newest channel and a channel never written as 0. So each small node's
   housekeeping and its heartbeat count have packets apart (`EpsNode` and `EpsHeartbeat`, the same for MCU 1
-  and 2), and a heartbeat never sends old or zeroed housekeeping under its own time; and each HkCollector
-  sensor has a packet of its own (`PowerMain`, `PowerAux`, `Imu`) and `sensorStatus` another (`Sensors`): a
+  and 2), and a heartbeat never sends old or zeroed housekeeping under its own time; and the BNO086 has a
+  packet of its own (`Imu`) and `sensorStatus` another (`Sensors`): a
   silent sensor writes none of its channels and its packet never goes out. A unit test runs the packet set
   through the `TlmPacketizer` of the pinned F Prime (`BacSbc/Top/test/ut`). Every group starts as
   `ON_CHANGE_MIN_OR_EVERY_MAX` with
@@ -480,3 +481,4 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.10.0 | 2026-11-09 | Gui (community) | CM5 carrier v2 in §2.1, §7, §10.1 and §11: two MCP251863 (`can0` and `can1`, STBY through `xceiver_enable`), the BNO086 and the FRAM on SPI1, the TCAL9538 for the bacBus control lines, uart0 and the fan driver off with the kernel console on `ttyAMA10`, UART2 for the M.2 slot, a bring-up package group, and the carrier watchdog and CLKO as open items; the RAUC bundle takes its version from the BacSbc it packages (§10.3). Refs #209 |
 | 0.10.1 | 2026-11-10 | Gui (community) | §10.3 what lives on `/data`: the journal, through `bac-journal-data`, and the SSH host keys, the same in both RAUC slots. |
 | 0.10.2 | 2026-11-10 | Gui (community) | §2.1 `bac-expander-init`: A_3V3_BKP_EN, HDRM_EN and RF_EN low from the moment the expander's driver binds, as the v2r2 pull-downs keep them, since the v2r1 samples leave them floating. |
+| 0.10.4 | 2026-11-12 | Gui (community) | §2.2, §4.2, §8 and §9 without the INA260: the v2 carrier has no power monitor of its own, so HkCollector reads the BNO086 alone, bit 2 of `sensorStatus` stays the BNO086 and the power packets go. |

@@ -1,7 +1,7 @@
 # Build a CubeSat – Flight Software Architecture
 
 **Document ID:** BAC-FSW-SDD-001
-**Version:** 0.4.2 (Draft)
+**Version:** 0.4.3 (Draft)
 **Date:** 2026-11-12
 **Status:** Draft – Community Review
 **License:** CC BY-SA 4.0
@@ -379,7 +379,7 @@ For the Dev Kit the SBC holds the OBC role. The OBC is a role, not a node: small
 
 | Component | Function | Status |
 |-----------|----------|--------|
-| HkCollector | Reads the carrier power monitors (INA260 main + aux) over I2C and the BNO086 IMU rotation vector (quaternion) over SHTP / SH-2, and publishes them as F Prime telemetry | INA260 implemented; BNO086 rotation-vector read implemented (PR #93). `imuTemp` is reserved (the SH-2 rotation-vector report carries no ambient temperature). IMU reliability is a hardware-validation item: SH-2 uses I2C clock stretching, which the RP1 I2C controller is known to mishandle, so it is validated only on the real carrier (the dev board exposes no `/dev/i2c-1`). |
+| HkCollector | Reads the BNO086 IMU rotation vector (quaternion) over SHTP / SH-2 and publishes it as F Prime telemetry; the v2 carrier has no power monitor of its own | BNO086 rotation-vector read implemented (PR #93). `imuTemp` is reserved (the SH-2 rotation-vector report carries no ambient temperature). IMU reliability is a hardware-validation item: SH-2 uses I2C clock stretching, which the RP1 I2C controller is known to mishandle, so it is validated only on the real carrier (the dev board exposes no `/dev/i2c-1`). |
 | CamCapture | Dual CSI camera control (capture, set-camera) modeled around libcamera | Modeled (component, commands, telemetry, dual Primary/Secondary cameras), but the libcamera initialization and capture sequence are not yet implemented (scaffold). |
 
 ### 3.3 MCU-1 – Microcontroller Unit 1
@@ -1501,6 +1501,7 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | 0.4.0 | 2026-06-24 | G. Ito | Design-to-implemented update. Active EPS controller now real (rail control, charger, NOMINAL/SAFE FSM, autonomous FDIR, dual-CAN failover, RTC and time, power alerts, telecommands, parameter read; boots on EPS v2r3). SBC F Prime framework documented (CspBridge with per-node NodeHk telemetry, C&DH/CCSDS backbone, HkCollector, CamCapture scaffold). Added the CSP application port allocation (including port 14 FUNC), the 64-byte HK packet layout, and the EPS telecommand set. New open questions in Appendix E. |
 | 0.4.1 | 2026-08-28 | G. Ito | Corrections against the current hardware: bacBus updated to v4r2 (AD-8, § signal allocation, references) with the CAN H and L pin order corrected, the EPS ADC named as the ADS1115, and the v2r3.1 sample-board caveat recorded (the manual ADS1115 rework does not bind consistently). |
 | 0.4.2 | 2026-11-12 | G. Ito | §9 Tier 1: the FDIR alerts of the EPS go through a queue and a sender thread of their own, so the health loop never waits on CSP (#234). |
+| 0.4.3 | 2026-11-12 | G. Ito | SBC application components: HkCollector reads the BNO086 alone. The v2 carrier has no power monitor of its own, so the INA260 reads are gone. |
 
 ---
 

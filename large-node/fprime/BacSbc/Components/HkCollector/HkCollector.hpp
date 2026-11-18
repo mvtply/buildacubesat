@@ -44,20 +44,11 @@ class HkCollector final : public HkCollectorComponentBase {
                         U32 key               //!< The key value
                         ) override;
 
-    //! Read all local I2C sensors and write the telemetry of those that answered.
+    //! Read the BNO086 and write its telemetry when it answered.
     void readSensors();
 
     //! Log SENSOR_READ_FAIL when the sensor of bit stopped answering this cycle.
     void reportFailure(Drv::I2cStatus status, U8 bit, const char* sensor);
-
-    //! Read voltage/current/power from an INA260 via the Linux I2C driver.
-    //! @param addr  7-bit I2C address
-    //! @return I2C_OK on success; outputs are left unchanged on failure
-    Drv::I2cStatus readIna260(U8 addr, U16& mV, I16& mA, U32& mW);
-
-    //! Read a 16-bit big-endian register from an I2C slave via writeRead
-    //! (write the register pointer, then read 2 bytes with a repeated start).
-    Drv::I2cStatus readReg16(U8 addr, U8 reg, U16& raw);
 
     //! Enable the BNO086 rotation-vector report (SH-2 Set Feature) over SHTP.
     //! Sent as one I2C write on the control channel; retried on later cycles
@@ -94,16 +85,6 @@ class HkCollector final : public HkCollectorComponentBase {
     // ------------------------------------------------------------------
     // State
     // ------------------------------------------------------------------
-
-    // INA260 — main rail (5V_MAIN)
-    U16 m_mainVoltage_mV;
-    I16 m_mainCurrent_mA;
-    U32 m_mainPower_mW;
-
-    // INA260 — aux rail (3V3_BKP)
-    U16 m_auxVoltage_mV;
-    I16 m_auxCurrent_mA;
-    U32 m_auxPower_mW;
 
     // BNO086 IMU
     I16 m_imuQuatW;

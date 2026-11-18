@@ -13,10 +13,9 @@
 namespace BacSbc {
 
 namespace {
-constexpr U8 SENSOR_INA260_MAIN = 0x1U;
-constexpr U8 SENSOR_INA260_AUX = 0x2U;
+// Bits 0 and 1 were the INA260s of v1r1 and stay unused.
 constexpr U8 SENSOR_BNO086 = 0x4U;
-constexpr U8 SENSORS_ALL = static_cast<U8>(SENSOR_INA260_MAIN | SENSOR_INA260_AUX | SENSOR_BNO086);
+constexpr U8 SENSORS_ALL = SENSOR_BNO086;
 }  // namespace
 
 // ------------------------------------------------------------------
@@ -25,12 +24,6 @@ constexpr U8 SENSORS_ALL = static_cast<U8>(SENSOR_INA260_MAIN | SENSOR_INA260_AU
 
 HkCollector ::HkCollector(const char* compName)
     : HkCollectorComponentBase(compName),
-      m_mainVoltage_mV(0),
-      m_mainCurrent_mA(0),
-      m_mainPower_mW(0),
-      m_auxVoltage_mV(0),
-      m_auxCurrent_mA(0),
-      m_auxPower_mW(0),
       m_imuQuatW(0),
       m_imuQuatX(0),
       m_imuQuatY(0),
@@ -45,11 +38,6 @@ HkCollector ::HkCollector(const char* compName)
 // ------------------------------------------------------------------
 
 void HkCollector::readSensors() {
-    // --- Power monitors: INA260 main + aux, via the Linux I2C driver ---
-    const Drv::I2cStatus mainStatus =
-        this->readIna260(BAC_I2C_INA260_MAIN, m_mainVoltage_mV, m_mainCurrent_mA, m_mainPower_mW);
-    const Drv::I2cStatus auxStatus =
-        this->readIna260(BAC_I2C_INA260_AUX, m_auxVoltage_mV, m_auxCurrent_mA, m_auxPower_mW);
     // --- IMU: BNO086 rotation vector (quaternion) over SHTP / SH-2 ---
     // Enable the rotation-vector stream once (retried until it takes), then drain
     // the latest report. A failed IMU read does not fail the HK cycle. See the
@@ -61,16 +49,6 @@ void HkCollector::readSensors() {
         m_imuConfigured ? this->readImu() : Drv::I2cStatus(Drv::I2cStatus::I2C_OPEN_ERR);
 
     // A sensor that did not answer sends nothing, so the ground never takes a zero for a reading.
-    if (mainStatus == Drv::I2cStatus::I2C_OK) {
-        this->tlmWrite_mainVoltage(m_mainVoltage_mV);
-        this->tlmWrite_mainCurrent(m_mainCurrent_mA);
-        this->tlmWrite_mainPower(m_mainPower_mW);
-    }
-    if (auxStatus == Drv::I2cStatus::I2C_OK) {
-        this->tlmWrite_auxVoltage(m_auxVoltage_mV);
-        this->tlmWrite_auxCurrent(m_auxCurrent_mA);
-        this->tlmWrite_auxPower(m_auxPower_mW);
-    }
     if (imuStatus == Drv::I2cStatus::I2C_OK) {
         this->tlmWrite_imuQuatW(m_imuQuatW);
         this->tlmWrite_imuQuatX(m_imuQuatX);
@@ -78,12 +56,8 @@ void HkCollector::readSensors() {
         this->tlmWrite_imuQuatZ(m_imuQuatZ);
     }
 
-    const U8 status = static_cast<U8>(((mainStatus == Drv::I2cStatus::I2C_OK) ? SENSOR_INA260_MAIN : 0U) |
-                                      ((auxStatus == Drv::I2cStatus::I2C_OK) ? SENSOR_INA260_AUX : 0U) |
-                                      ((imuStatus == Drv::I2cStatus::I2C_OK) ? SENSOR_BNO086 : 0U));
+    const U8 status = (imuStatus == Drv::I2cStatus::I2C_OK) ? SENSOR_BNO086 : static_cast<U8>(0U);
     this->tlmWrite_sensorStatus(status);
-    this->reportFailure(mainStatus, SENSOR_INA260_MAIN, "INA260 main");
-    this->reportFailure(auxStatus, SENSOR_INA260_AUX, "INA260 aux");
     this->reportFailure(imuStatus, SENSOR_BNO086, "BNO086");
     if (status == SENSORS_ALL) {
         this->log_DIAGNOSTIC_SENSOR_READ_OK();
@@ -95,50 +69,6 @@ void HkCollector::reportFailure(Drv::I2cStatus status, U8 bit, const char* senso
     if ((status != Drv::I2cStatus::I2C_OK) && ((m_sensorStatus & bit) != 0)) {
         this->log_WARNING_HI_SENSOR_READ_FAIL(Fw::String(sensor), static_cast<I32>(status.e));
     }
-}
-
-// ------------------------------------------------------------------
-// I2C sensor helpers
-// ------------------------------------------------------------------
-
-Drv::I2cStatus HkCollector::readReg16(U8 addr, U8 reg, U16& raw) {
-    if (!this->isConnected_i2cWriteRead_OutputPort(0)) {
-        return Drv::I2cStatus::I2C_OPEN_ERR;
-    }
-    U8 wbuf[1] = {reg};
-    U8 rbuf[2] = {0, 0};
-    Fw::Buffer writeBuffer(wbuf, static_cast<FwSizeType>(sizeof(wbuf)));
-    Fw::Buffer readBuffer(rbuf, static_cast<FwSizeType>(sizeof(rbuf)));
-    const Drv::I2cStatus status = this->i2cWriteRead_out(0, static_cast<U32>(addr), writeBuffer, readBuffer);
-    if (status == Drv::I2cStatus::I2C_OK) {
-        raw = static_cast<U16>((static_cast<U16>(rbuf[0]) << 8) | rbuf[1]);
-    }
-    return status;
-}
-
-Drv::I2cStatus HkCollector::readIna260(U8 addr, U16& mV, I16& mA, U32& mW) {
-    // INA260: reg 0x02 bus voltage (1.25 mV/LSB), 0x01 current (signed,
-    // 1.25 mA/LSB), 0x03 power (10 mW/LSB).
-    U16 vRaw = 0;
-    U16 cRaw = 0;
-    U16 pRaw = 0;
-    Drv::I2cStatus status;
-    status = this->readReg16(addr, 0x02, vRaw);
-    if (status != Drv::I2cStatus::I2C_OK) {
-        return status;
-    }
-    status = this->readReg16(addr, 0x01, cRaw);
-    if (status != Drv::I2cStatus::I2C_OK) {
-        return status;
-    }
-    status = this->readReg16(addr, 0x03, pRaw);
-    if (status != Drv::I2cStatus::I2C_OK) {
-        return status;
-    }
-    mV = static_cast<U16>((static_cast<U32>(vRaw) * 125u) / 100u);
-    mA = static_cast<I16>((static_cast<I32>(static_cast<I16>(cRaw)) * 125) / 100);
-    mW = static_cast<U32>(pRaw) * 10u;
-    return Drv::I2cStatus::I2C_OK;
 }
 
 // ------------------------------------------------------------------
@@ -258,12 +188,6 @@ void HkCollector ::pingIn_handler(FwIndexType portNum, U32 key) {
 // ----------------------------------------------------------------------
 
 void HkCollector ::RESET_cmdHandler(FwOpcodeType opCode, U32 cmdSeq) {
-    m_mainVoltage_mV = 0;
-    m_mainCurrent_mA = 0;
-    m_mainPower_mW = 0;
-    m_auxVoltage_mV = 0;
-    m_auxCurrent_mA = 0;
-    m_auxPower_mW = 0;
     m_imuQuatW = 0;
     m_imuQuatX = 0;
     m_imuQuatY = 0;

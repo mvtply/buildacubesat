@@ -127,18 +127,6 @@ telemetry packets BacSbcPackets {
   }
 
   # One packet per HK sensor: a packet goes out whole, a silent sensor's channels as zeros.
-  packet PowerMain id 12 group 1 {
-    hkCollector.mainVoltage
-    hkCollector.mainCurrent
-    hkCollector.mainPower
-  }
-
-  packet PowerAux id 19 group 1 {
-    hkCollector.auxVoltage
-    hkCollector.auxCurrent
-    hkCollector.auxPower
-  }
-
   packet Imu id 13 group 1 {
     hkCollector.imuQuatW
     hkCollector.imuQuatX

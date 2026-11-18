@@ -23,8 +23,7 @@ register_fprime_library(
 target_include_directories(${FPRIME_CURRENT_MODULE} PUBLIC "${FPRIME_PROJECT_ROOT}/../../shared/include")
 
 ### Unit Tests ###
-# The Tester's I2C port handlers simulate the INA260 register banks and the
-# BNO086 SHTP traffic, so the sensor paths run without hardware.
+# The Tester's I2C handlers simulate the BNO086 SHTP traffic.
 register_fprime_ut(
     AUTOCODER_INPUTS
         "${CMAKE_CURRENT_LIST_DIR}/HkCollector.fpp"
