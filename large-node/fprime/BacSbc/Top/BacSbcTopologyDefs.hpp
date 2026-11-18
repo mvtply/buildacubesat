@@ -89,6 +89,7 @@ struct TopologyState {
     DataProducts::SubtopologyState dataProducts;  //!< Subtopology state for DataProducts
     FileHandling::SubtopologyState fileHandling;  //!< Subtopology state for FileHandling
     const char* canInterface = "can0";            //!< Selected CAN interface for CSP
+    const char* redundantCanInterface = nullptr;  //!< CAN 2 for the failover; none when nullptr or empty
     const char* imageStorageDir = "/data/images";  //!< Image storage directory
 };
 

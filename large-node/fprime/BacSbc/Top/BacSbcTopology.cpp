@@ -80,7 +80,7 @@ void setupTopology(const TopologyState& state) {
         comDriver.start(name, COMM_PRIORITY, Default::STACK_SIZE);
     }
 
-    cspInterface.configure(state.canInterface);
+    cspInterface.configure(state.canInterface, state.redundantCanInterface);
     camCapture.configure(state.imageStorageDir);
     // The IMU SPI and GPIO drivers open in the configComponents phase (see Top/instances.fpp).
 }

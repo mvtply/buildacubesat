@@ -36,6 +36,31 @@ TEST(Telemetry, SchedWithoutAnInterfaceWritesNothing) {
     tester.test_sched_without_an_interface_writes_nothing();
 }
 
+TEST(Telemetry, SchedWritesBothInterfaces) {
+    Roci::CspInterfaceTester tester;
+    tester.test_sched_writes_both_interfaces();
+}
+
+TEST(Failover, BusOffFailsOver) {
+    Roci::CspInterfaceTester tester;
+    tester.test_bus_off_fails_over();
+}
+
+TEST(Failover, OtherFramesKeepTheRoute) {
+    Roci::CspInterfaceTester tester;
+    tester.test_other_frames_keep_the_route();
+}
+
+TEST(Failover, BusOffWithoutCan2) {
+    Roci::CspInterfaceTester tester;
+    tester.test_bus_off_without_can2();
+}
+
+TEST(Failover, WatchNeedsAnInterface) {
+    Roci::CspInterfaceTester tester;
+    tester.test_watch_needs_an_interface();
+}
+
 int main(int argc, char** argv) {
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();

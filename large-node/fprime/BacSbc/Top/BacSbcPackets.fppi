@@ -161,6 +161,16 @@ telemetry packets BacSbcPackets {
     cspInterface.canRx
     cspInterface.canRxError
     cspInterface.canFrame
+    cspInterface.canRoute
+  }
+
+  packet CanLink2 id 20 group 1 {
+    cspInterface.can2Tx
+    cspInterface.can2TxError
+    cspInterface.can2Drop
+    cspInterface.can2Rx
+    cspInterface.can2RxError
+    cspInterface.can2Frame
   }
 
   packet Sensors id 18 group 1 {

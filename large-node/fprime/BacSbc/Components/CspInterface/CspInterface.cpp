@@ -13,6 +13,13 @@
 #include <Fw/Types/String.hpp>
 
 #ifdef BAC_HAS_LIBCSP
+#include <linux/can.h>
+#include <linux/can/error.h>
+#include <linux/can/raw.h>
+#include <net/if.h>
+#include <sys/socket.h>
+#include <unistd.h>
+
 extern "C" {
 #include <csp/csp.h>
 #include <csp/drivers/can_socketcan.h>
@@ -50,13 +57,45 @@ CspInterface ::CspInterface(const char* const compName)
       m_routerTask(),
       m_running(false),
       m_cspInitialized(false),
-      m_canIface(nullptr) {}
+      m_canIface(nullptr),
+      m_can2Iface(nullptr),
+      m_busOffSock(-1),
+      m_failedOver(false) {}
 
 CspInterface ::~CspInterface() {
     m_running = false;
+#ifdef BAC_HAS_LIBCSP
+    if (m_busOffSock >= 0) {
+        (void)::close(m_busOffSock);
+    }
+#endif
 }
 
-void CspInterface ::configure(const char* canInterface) {
+#ifdef BAC_HAS_LIBCSP
+int CspInterface ::openBusOffWatch(const char* name) {
+    const unsigned int index = if_nametoindex(name);
+    if (index == 0U) {
+        return -1;
+    }
+    const int sock = ::socket(PF_CAN, SOCK_RAW | SOCK_NONBLOCK | SOCK_CLOEXEC, CAN_RAW);
+    if (sock < 0) {
+        return -1;
+    }
+    const can_err_mask_t mask = CAN_ERR_BUSOFF;
+    struct sockaddr_can addr = {};
+    addr.can_family = AF_CAN;
+    addr.can_ifindex = static_cast<int>(index);
+    if ((::setsockopt(sock, SOL_CAN_RAW, CAN_RAW_FILTER, nullptr, 0) != 0) ||
+        (::setsockopt(sock, SOL_CAN_RAW, CAN_RAW_ERR_FILTER, &mask, sizeof(mask)) != 0) ||
+        (::bind(sock, reinterpret_cast<struct sockaddr*>(&addr), sizeof(addr)) != 0)) {
+        (void)::close(sock);
+        return -1;
+    }
+    return sock;
+}
+#endif
+
+void CspInterface ::configure(const char* canInterface, const char* redundantInterface) {
 #ifdef BAC_HAS_LIBCSP
     // Initialize libcsp core
     csp_init();
@@ -80,6 +119,24 @@ void CspInterface ::configure(const char* canInterface) {
     // interface as the default so locally generated traffic reaches the MCUs.
     canIface->is_default = 1;
     m_canIface = canIface;
+    m_canName = canInterface;
+
+    // CAN 2 receives from the start, but carries no route until a failover.
+    if ((redundantInterface != nullptr) && (redundantInterface[0] != '\0')) {
+        csp_iface_t* can2Iface = nullptr;
+        error = csp_can_socketcan_open_and_add_interface(redundantInterface, "CAN2", BAC_NODE_SBC, 500000, true,
+                                                         &can2Iface);
+        if ((error != CSP_ERR_NONE) || (can2Iface == nullptr)) {
+            this->log_WARNING_HI_TRANSPORT_ERROR(Fw::String("Failed to open the CAN 2 interface; failover is off"));
+        } else {
+            m_can2Iface = can2Iface;
+            m_can2Name = redundantInterface;
+        }
+    }
+    m_busOffSock = openBusOffWatch(canInterface);
+    if (m_busOffSock < 0) {
+        this->log_WARNING_HI_TRANSPORT_ERROR(Fw::String("Failed to watch CAN 1 for bus off"));
+    }
 
     m_cspInitialized = true;
     m_running = true;
@@ -100,10 +157,12 @@ void CspInterface ::configure(const char* canInterface) {
         return;
     }
 
-    Fw::Logger::log("CspInterface: initialized (interface=%s, node=%d)\n", canInterface, BAC_NODE_SBC);
+    Fw::Logger::log("CspInterface: initialized (interface=%s, node=%d, redundant=%s)\n", canInterface, BAC_NODE_SBC,
+                    (m_can2Iface != nullptr) ? redundantInterface : "none");
     this->log_ACTIVITY_HI_CONNECTED();
 #else
     (void)canInterface;
+    (void)redundantInterface;
     Fw::Logger::log("CspInterface: libcsp not available - stub mode\n");
     this->log_WARNING_HI_TRANSPORT_STUB();
 #endif
@@ -188,12 +247,57 @@ void CspInterface ::schedIn_handler(FwIndexType portNum, U32 context) {
     if (iface == nullptr) {
         return;
     }
+    this->watchBusOff();
     this->tlmWrite_canTx(iface->tx);
     this->tlmWrite_canTxError(iface->tx_error);
     this->tlmWrite_canDrop(iface->drop);
     this->tlmWrite_canRx(iface->rx);
     this->tlmWrite_canRxError(iface->rx_error);
     this->tlmWrite_canFrame(iface->frame);
+    this->tlmWrite_canRoute(m_failedOver ? 2U : 1U);
+    const csp_iface_t* iface2 = m_can2Iface;
+    if (iface2 != nullptr) {
+        this->tlmWrite_can2Tx(iface2->tx);
+        this->tlmWrite_can2TxError(iface2->tx_error);
+        this->tlmWrite_can2Drop(iface2->drop);
+        this->tlmWrite_can2Rx(iface2->rx);
+        this->tlmWrite_can2RxError(iface2->rx_error);
+        this->tlmWrite_can2Frame(iface2->frame);
+    }
+#endif
+}
+
+void CspInterface ::watchBusOff() {
+#ifdef BAC_HAS_LIBCSP
+    if ((m_busOffSock < 0) || m_failedOver) {
+        return;
+    }
+    struct can_frame frame = {};
+    bool busOff = false;
+    while (::recv(m_busOffSock, &frame, sizeof(frame), MSG_DONTWAIT) == static_cast<ssize_t>(sizeof(frame))) {
+        busOff = busOff || (((frame.can_id & CAN_ERR_FLAG) != 0U) && ((frame.can_id & CAN_ERR_BUSOFF) != 0U));
+    }
+    if (busOff) {
+        this->failover();
+    } else {
+        this->log_WARNING_HI_BUS_OFF_ThrottleClear();
+    }
+#endif
+}
+
+void CspInterface ::failover() {
+#ifdef BAC_HAS_LIBCSP
+    this->log_WARNING_HI_BUS_OFF(m_canName);
+    if (m_can2Iface == nullptr) {
+        return;
+    }
+    // CAN 2 takes the route before CAN 1 leaves it, so a send in between finds a route.
+    m_can2Iface->is_default = 1;
+    m_canIface->is_default = 0;
+    m_failedOver = true;
+    this->log_WARNING_HI_FAILOVER(m_can2Name);
+    Fw::Logger::log("CspInterface: bus off on %s, the default route moves to %s\n", m_canName.toChar(),
+                    m_can2Name.toChar());
 #endif
 }
 

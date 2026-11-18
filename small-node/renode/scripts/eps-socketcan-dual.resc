@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# eps-socketcan.resc with the EPS CAN 2 on a hub of its own, bridged to $vcan2.
+
+$vcan2 ?= "vcan1"
+
+include @renode/scripts/eps-socketcan.resc
+
+emulation CreateCANHub "canHub2"
+connector Connect sysbus.can2 canHub2
+machine CreateSocketCANBridge "socketcan2" $vcan2
+connector Connect socketcan2 canHub2
+
+echo "  CAN 2: canHub2 -> host $vcan2"
