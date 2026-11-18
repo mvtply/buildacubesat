@@ -36,9 +36,29 @@ TEST(Imu, PinsNotOpen) {
     tester.test_pins_not_open();
 }
 
-TEST(Imu, RestreamAfterReset) {
+TEST(Imu, ReportAfterTick) {
     BacSbc::HkCollectorTester tester;
-    tester.test_restream_after_reset();
+    tester.test_report_after_tick();
+}
+
+TEST(Imu, RestreamAfterSilence) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_restream_after_silence();
+}
+
+TEST(Imu, ResetComplete) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_reset_complete();
+}
+
+TEST(Imu, ReportDuringSetFeature) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_report_during_set_feature();
+}
+
+TEST(Imu, LongestTrace) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_longest_trace();
 }
 
 TEST(Imu, WrongChannel) {
