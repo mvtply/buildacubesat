@@ -246,12 +246,15 @@ config BAC_RAIL_RECOVERY_RETRIES
 config BAC_PWR_ALERT
 	bool "EPS power threshold alerts (PWR_ALERT, port 16)"
 	depends on LIBCSP && SENSOR
+	select BAC_FDIR
 	default y if BAC_NODE_EPS
 	help
 	  Periodically compare the regulated rails (INA219), battery voltage
 	  (ADS1115) and LDO temperature (TMP1075) against the thresholds below
 	  and send a bac_pwr_alert to the SBC on BAC_PORT_PWR_ALERT when a limit
-	  is crossed. Edge-triggered (one alert per crossing). This is
+	  is crossed. The alerts go through the queue and the sender thread of
+	  BAC_FDIR, so a check never waits on the bus. Edge-triggered (one
+	  alert per crossing). This is
 	  notification only; the hardware UVLO/OCP and the rail-monitor safing
 	  handle protection.
 
@@ -531,19 +534,20 @@ config BAC_FDIR
 	  Never waits: alerts go into a queue that a sender thread of its own
 	  drains, so a bus nobody acknowledges holds that thread only. A full
 	  queue or a failed send drops the alert, counts it and never retries.
+	  The power alerts of BAC_PWR_ALERT share the queue and the sender.
 
 	  Default `n` so test/PoC builds without CSP are unaffected; EPS
 	  and Dev Kit configs that need it opt in via overlay or board
 	  defconfig.
 
 config ROCI_FDIR_QUEUE_DEPTH
-	int "FDIR alerts waiting for the sender thread"
+	int "Alerts waiting for the FDIR sender thread"
 	depends on BAC_FDIR
 	default 8
 	range 1 64
 	help
-	  12 bytes each. An alert that finds the queue full is dropped and
-	  counted in roci_fdir_dropped().
+	  FDIR and power alerts alike, 16 bytes each. An alert that finds the
+	  queue full is dropped and counted in roci_fdir_dropped().
 
 config ROCI_FDIR_TX_PRIORITY
 	int "Priority of the FDIR sender thread"

@@ -5,7 +5,7 @@
 
 /**
  * Evaluate the EPS power thresholds once and emit a bac_pwr_alert to the SBC
- * (CSP port BAC_PORT_PWR_ALERT) for any limit newly crossed.
+ * (CSP port BAC_PORT_PWR_ALERT, through the FDIR sender) for any limit newly crossed.
  *
  * Reads the regulated rails (INA219 3V3 / 5V), the battery voltage (ADS1115)
  * and the LDO temperature (TMP1075), and compares them against the

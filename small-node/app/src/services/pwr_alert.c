@@ -8,17 +8,13 @@
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 
-#include <csp/csp.h>
-
-#include <bac/csp_ports.h>
 #include <bac/msg_defs.h>
-#include <bac/node_ids.h>
 
+#include "fdir.h"
 #include "power.h"
 #include "sensors/ads1115.h"
 #include "sensors/ina219.h"
 #include "sensors/tmp1075.h"
-#include "csp_setup.h"
 
 LOG_MODULE_REGISTER(pwr_alert, CONFIG_LOG_DEFAULT_LEVEL);
 
@@ -47,32 +43,17 @@ BUILD_ASSERT((CONFIG_BAC_PWR_OT_MC / 100) <= UINT16_MAX,
 static void send_alert(enum bac_pwr_alert_type type, enum bac_pwr_rail rail, uint16_t measured,
 		       uint16_t threshold)
 {
-	csp_conn_t *conn = csp_connect(CSP_PRIO_HIGH, CONFIG_BAC_PEER_ADDRESS, BAC_PORT_PWR_ALERT,
-				       0, CSP_O_NONE);
-	if (conn == NULL) {
-		LOG_WRN("pwr alert: connect to node %d failed", CONFIG_BAC_PEER_ADDRESS);
-		return;
-	}
+	const struct bac_pwr_alert alert = {
+		.alert_type = (uint8_t)type,
+		.rail_id = (uint8_t)rail,
+		.measured = measured,
+		.threshold = threshold,
+		.timestamp_s = k_uptime_get_32() / 1000U,
+	};
 
-	csp_packet_t *pkt = csp_buffer_get(sizeof(struct bac_pwr_alert));
-	if (pkt == NULL) {
-		csp_close(conn);
-		LOG_WRN("pwr alert: buffer alloc failed");
-		return;
-	}
-
-	struct bac_pwr_alert *a = (struct bac_pwr_alert *)pkt->data;
-	a->alert_type = (uint8_t)type;
-	a->rail_id = (uint8_t)rail;
-	a->measured = measured;
-	a->threshold = threshold;
-	a->timestamp_s = k_uptime_get_32() / 1000U;
-	pkt->length = sizeof(struct bac_pwr_alert);
-
-	roci_csp_send(conn, pkt);
-	csp_close(conn);
 	LOG_WRN("PWR alert type=%d rail=%d meas=%u thr=%u", (int)type, (int)rail, measured,
 		threshold);
+	roci_fdir_send_pwr_alert(&alert);
 }
 
 /* Edge-evaluate one condition: alert once on the OK->active transition, re-arm

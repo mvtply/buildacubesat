@@ -82,8 +82,8 @@ passes a unicast to the bus and refuses a broadcast (`csp/`).
 
 Testable but not covered yet, each worth its own suite: the parameter table
 lookup in `param.c`, `clamp_status` and the target-node guard in `command.c`,
-the clamping and sensor edge-trigger in `hk.c`, the edge evaluation and re-arm
-in `pwr_alert.c`, the error paths of the CSP bring-up in `csp_setup.c`, and the
+the clamping and sensor edge-trigger in `hk.c`, the error paths of the CSP
+bring-up in `csp_setup.c`, and the
 rail without an enable line in `roci_pwr_rail_en_bit`, which a table test over
 every rail reaches. `handle_rail` in `eps_node.c` belongs here too, but it is
 `static`, so it needs a seam before a suite can reach it.

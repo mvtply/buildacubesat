@@ -1,8 +1,8 @@
 # Build a CubeSat – Flight Software Architecture
 
 **Document ID:** BAC-FSW-SDD-001
-**Version:** 0.4.5 (Draft)
-**Date:** 2026-11-12
+**Version:** 0.4.6 (Draft)
+**Date:** 2026-11-16
 **Status:** Draft – Community Review
 **License:** CC BY-SA 4.0
 
@@ -1264,7 +1264,7 @@ graph TD
     style TIER3 fill:#5bc0de,stroke:#31b0d5,color:#000
 ```
 
-> **Status:** The active EPS controller now exists, so Tier 1 is partially realized. The EPS rail-health monitor pulses its own external hardware watchdog (TPS3813K33, U802) every 2.5 s as the last step of each loop, inside the 0.49 s to 6.3 s worst-case window, with the first pulse before the RTC bring-up and, for a commanded REBOOT, one more edge out of the lower window and a 0.5 s hold before the reset, so a hang of that loop resets the MCU once JP803 is closed and performs autonomous protection locally: on a power-rail PGOOD loss it re-enables the rail up to a configured number of retries and then drops itself to SAFE (shedding the 5V rail), and it raises FDIR alerts on CAN bus faults, all without the SBC in the loop. Those alerts go through a queue that a sender thread of its own drains, so a bus that acknowledges nothing holds that thread and never the loop or its watchdog pulses (#234). What remains [PLANNED] is the EPS power-cycling or isolating other nodes on the SBC's request (no inter-node power switching is wired yet). Tier 2 (SBC) and Tier 3 (per-node hardware watchdog) are as described.
+> **Status:** The active EPS controller now exists, so Tier 1 is partially realized. The EPS rail-health monitor pulses its own external hardware watchdog (TPS3813K33, U802) every 2.5 s as the last step of each loop, inside the 0.49 s to 6.3 s worst-case window, with the first pulse before the RTC bring-up and, for a commanded REBOOT, one more edge out of the lower window and a 0.5 s hold before the reset, so a hang of that loop resets the MCU once JP803 is closed and performs autonomous protection locally: on a power-rail PGOOD loss it re-enables the rail up to a configured number of retries and then drops itself to SAFE (shedding the 5V rail), and it raises FDIR alerts on CAN bus faults, all without the SBC in the loop. Those alerts, and the power threshold alerts of port 16, go through a queue that a sender thread of its own drains, so a bus that acknowledges nothing holds that thread and never the loop or its watchdog pulses (#234). What remains [PLANNED] is the EPS power-cycling or isolating other nodes on the SBC's request (no inter-node power switching is wired yet). Tier 2 (SBC) and Tier 3 (per-node hardware watchdog) are as described.
 
 ---
 
@@ -1506,6 +1506,7 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | 0.4.3 | 2026-11-12 | G. Ito | SBC application components: HkCollector reads the BNO086 alone. The v2 carrier has no power monitor of its own, so the INA260 reads are gone. |
 | 0.4.4 | 2026-11-12 | G. Ito | SBC application components: HkCollector reads the BNO086 over SPI1, the v2 carrier's bus for it, and its status says what is left: the reads on the carrier. |
 | 0.4.5 | 2026-11-12 | G. Ito | R11: the SBC fails over the same way as the EPS, one way on a CAN 1 bus off. §5.5 and R11: an open CAN 1 raises no bus off, so neither node fails over on it; the heartbeat-driven switchover is for that case. |
+| 0.4.6 | 2026-11-16 | G. Ito | §9 Tier 1: the power threshold alerts take the same queue and sender, so neither alert port holds the health loop and its watchdog pulses. |
 
 ---
 
