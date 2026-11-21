@@ -5,3 +5,16 @@ menuconfig ROCI_LR2021
 	help
 	  Uses the pinned Semtech command library. Requires an explicit board
 	  configuration and TX permission callback. Async and CW are unsupported.
+
+config ROCI_LR2021_CONFIG_CACHE_MAX_AGE_MS
+	int "Maximum modem configuration cache age (ms; 0 disables reuse)"
+	depends on ROCI_LR2021
+	default 1000 if BAC_BENCH_IMAGE
+	default 0
+	range 0 0 if !BAC_BENCH_IMAGE
+	range 0 60000
+	help
+	  Experimental bench-only reuse of unchanged modem settings. Expiry runs
+	  PLL/AAF and front-end calibration again. Operational images reapply
+	  calibration on every configuration until thermal validity is measured;
+	  an elapsed-time bound alone does not qualify calibration over temperature.

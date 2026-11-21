@@ -27,7 +27,9 @@ struct lr2021_data {
 	struct gpio_callback irq_cb;
 	struct k_sem event;
 	atomic_t available;
-	bool configured, tx;
+	bool configured, tx, monitor_reset;
+	int64_t configured_at;
+	struct lora_modem_config last_config;
 	int hal_error;
 	roci_lr2021_tx_guard_t guard;
 	void *guard_context;

@@ -66,10 +66,18 @@ static int permission(struct lr2021_data *data)
 
 static int command_status(const struct device *dev)
 {
+	const struct lr2021_data *data = dev->data;
 	lr20xx_system_stat1_t status = {0};
+	lr20xx_system_stat2_t status2 = {0};
 	lr20xx_system_irq_mask_t flags = 0;
-	int ret = vendor_result(dev, lr20xx_system_get_status(dev, &status, NULL, &flags));
+	int ret = vendor_result(dev, lr20xx_system_get_status(dev, &status, &status2, &flags));
 
+	if (ret == 0 && data->monitor_reset &&
+	    status2.reset_status != LR20XX_SYSTEM_RESET_STATUS_CLEARED) {
+		/* PRAM and RF state may be lost: never reuse or silently reconfigure. */
+		lr2021_hold_reset(dev);
+		return -EIO;
+	}
 	if (ret == 0 && (status.command_status == LR20XX_SYSTEM_CMD_STATUS_FAIL ||
 			 status.command_status == LR20XX_SYSTEM_CMD_STATUS_PERR ||
 			 (flags & (LR20XX_SYSTEM_IRQ_ERROR | LR20XX_SYSTEM_IRQ_CMD_ERROR)) != 0U)) {
@@ -90,7 +98,7 @@ static int stop_operation(const struct device *dev, int outcome)
 	if (ret != 0) {
 		lr2021_hold_reset(dev);
 	}
-	return outcome != 0 ? outcome : ret;
+	return ret != 0 ? ret : outcome;
 }
 
 static int await_operation(const struct device *dev, bool tx, k_timeout_t timeout)
@@ -142,7 +150,23 @@ static int enter(const struct device *dev)
 	}
 	data->hal_error = 0;
 	k_sem_reset(&data->event);
+	int ret = command_status(dev);
+
+	if (ret != 0) {
+		lr2021_hold_reset(dev);
+		k_sem_give(&data->operation_lock);
+		return ret;
+	}
 	return 0;
+}
+
+/* Compare fields, not struct padding. Direction is a software operation choice. */
+static bool same_config(const struct lora_modem_config *a, const struct lora_modem_config *b)
+{
+	return a->frequency == b->frequency && a->bandwidth == b->bandwidth &&
+	       a->datarate == b->datarate && a->coding_rate == b->coding_rate &&
+	       a->preamble_len == b->preamble_len && a->tx_power == b->tx_power &&
+	       a->iq_inverted == b->iq_inverted && a->public_network == b->public_network;
 }
 
 static int configure(const struct device *dev, struct lora_modem_config *config)
@@ -179,6 +203,27 @@ static int configure(const struct device *dev, struct lora_modem_config *config)
 	if (ret != 0) {
 		return ret;
 	}
+	if (data->configured && CONFIG_ROCI_LR2021_CONFIG_CACHE_MAX_AGE_MS > 0 &&
+	    k_uptime_get() - data->configured_at < CONFIG_ROCI_LR2021_CONFIG_CACHE_MAX_AGE_MS &&
+	    same_config(&data->last_config, config)) {
+		/* TX changes the payload length. Restore the RX/configuration default. */
+		if (data->packet.pld_len_in_bytes != 255) {
+			data->packet.pld_len_in_bytes = 255;
+			ret = vendor_result(
+				dev, lr20xx_radio_lora_set_packet_params(dev, &data->packet));
+			if (ret == 0) {
+				ret = command_status(dev);
+			}
+		}
+		if (ret == 0) {
+			data->tx = config->tx;
+		} else {
+			data->configured = false;
+			(void)stop_operation(dev, ret);
+		}
+		k_sem_give(&data->operation_lock);
+		return ret;
+	}
 	data->configured = false;
 	data->tx = config->tx;
 	mod.sf = (lr20xx_radio_lora_sf_t)config->datarate;
@@ -203,6 +248,8 @@ static int configure(const struct device *dev, struct lora_modem_config *config)
 			ret = vendor_result(dev, (call));                                          \
 		}                                                                                  \
 	} while (0)
+	CONFIG_STEP(lr20xx_system_calibrate(dev, LR20XX_SYSTEM_CALIB_PLL_MASK |
+							 LR20XX_SYSTEM_CALIB_AAF_MASK));
 	CONFIG_STEP(lr20xx_radio_common_calibrate_front_end_helper(dev, &calibration, 1));
 	CONFIG_STEP(lr20xx_radio_common_set_rf_freq(dev, config->frequency));
 	CONFIG_STEP(lr20xx_radio_lora_set_modulation_params(dev, &mod));
@@ -215,6 +262,10 @@ static int configure(const struct device *dev, struct lora_modem_config *config)
 		ret = command_status(dev);
 	}
 	data->configured = ret == 0;
+	if (ret == 0) {
+		data->last_config = *config;
+		data->configured_at = k_uptime_get();
+	}
 	if (ret != 0) {
 		(void)stop_operation(dev, ret);
 	}
@@ -280,7 +331,7 @@ static int receive(const struct device *dev, uint8_t *bytes, uint8_t capacity, k
 	}
 	ret = enter(dev);
 	if (ret != 0) {
-		return ret;
+		return ret == -ETIMEDOUT ? -EIO : ret;
 	}
 	ret = !data->configured || data->tx ? -EINVAL : 0;
 #define RX_STEP(call)                                                                              \
@@ -303,6 +354,11 @@ static int receive(const struct device *dev, uint8_t *bytes, uint8_t capacity, k
 	RX_STEP(lr20xx_radio_fifo_read_rx(dev, buffer, length));
 #undef RX_STEP
 	ret = stop_operation(dev, ret);
+	if (data->hal_error != 0) {
+		/* Even a transient BUSY timeout must reach errors/FDIR, not rx_timeouts. */
+		lr2021_hold_reset(dev);
+		ret = -EIO;
+	}
 	if (ret == 0) {
 		memcpy(bytes, buffer, length);
 		if (rssi != NULL) {
@@ -352,7 +408,7 @@ static const struct lora_driver_api api = {
 	.test_cw = test_cw,
 };
 
-static int init(const struct device *dev)
+static int initialize_radio(const struct device *dev)
 {
 	const struct lr2021_config *cfg = dev->config;
 	struct lr2021_data *data = dev->data;
@@ -366,30 +422,11 @@ static int init(const struct device *dev)
 	lr20xx_system_stat1_t status = {0};
 	int ret;
 
-	k_sem_init(&data->operation_lock, 1, 1);
-	k_sem_init(&data->event, 0, 1);
-	if (!spi_is_ready_dt(&cfg->spi) || !gpio_is_ready_dt(&cfg->reset) ||
-	    !gpio_is_ready_dt(&cfg->busy) || !gpio_is_ready_dt(&cfg->irq)) {
-		return -ENODEV;
-	}
-	ret = gpio_pin_configure_dt(&cfg->reset, GPIO_OUTPUT_ACTIVE);
-	if (ret == 0) {
-		ret = gpio_pin_configure_dt(&cfg->busy, GPIO_INPUT);
-	}
-	if (ret == 0) {
-		ret = gpio_pin_configure_dt(&cfg->irq, GPIO_INPUT);
-	}
-	if (ret != 0) {
-		return ret;
-	}
-	gpio_init_callback(&data->irq_cb, irq_event, BIT(cfg->irq.pin));
-	ret = gpio_add_callback(cfg->irq.port, &data->irq_cb);
-	if (ret == 0) {
-		ret = gpio_pin_interrupt_configure_dt(&cfg->irq, GPIO_INT_EDGE_TO_ACTIVE);
-	}
-	if (ret != 0) {
-		return ret;
-	}
+	atomic_clear(&data->available);
+	data->configured = false;
+	data->monitor_reset = false;
+	data->hal_error = 0;
+	k_sem_reset(&data->event);
 	ret = lr20xx_hal_reset(dev) == LR20XX_HAL_STATUS_OK ? 0 : -EIO;
 #define INIT_STEP(call)                                                                            \
 	do {                                                                                       \
@@ -433,6 +470,11 @@ static int init(const struct device *dev)
 					 status.command_status != LR20XX_SYSTEM_CMD_STATUS_DATA))) {
 		ret = -EIO;
 	}
+	INIT_STEP(lr20xx_system_clear_reset_status_info(dev));
+	if (ret == 0) {
+		data->monitor_reset = true;
+		ret = command_status(dev);
+	}
 #undef INIT_STEP
 	if (ret == 0) {
 		atomic_set(&data->available, 1);
@@ -440,6 +482,59 @@ static int init(const struct device *dev)
 		lr2021_hold_reset(dev);
 	}
 	return ret;
+}
+
+int roci_lr2021_recover(const struct device *dev)
+{
+	struct lr2021_data *data = dev->data;
+	int ret;
+
+	if (k_is_in_isr()) {
+		return -EWOULDBLOCK;
+	}
+	if (!device_is_ready(dev)) {
+		return -ENODEV;
+	}
+	if (k_sem_take(&data->operation_lock, K_NO_WAIT) != 0) {
+		return -EBUSY;
+	}
+	/* Explicit recovery only: one initialization sequence, preserving the guard. */
+	ret = initialize_radio(dev);
+	k_sem_give(&data->operation_lock);
+	return ret;
+}
+
+static int init(const struct device *dev)
+{
+	const struct lr2021_config *cfg = dev->config;
+	struct lr2021_data *data = dev->data;
+	int ret;
+
+	k_sem_init(&data->operation_lock, 1, 1);
+	k_sem_init(&data->event, 0, 1);
+	if (!spi_is_ready_dt(&cfg->spi) || !gpio_is_ready_dt(&cfg->reset) ||
+	    !gpio_is_ready_dt(&cfg->busy) || !gpio_is_ready_dt(&cfg->irq)) {
+		return -ENODEV;
+	}
+	ret = gpio_pin_configure_dt(&cfg->reset, GPIO_OUTPUT_ACTIVE);
+	if (ret == 0) {
+		ret = gpio_pin_configure_dt(&cfg->busy, GPIO_INPUT);
+	}
+	if (ret == 0) {
+		ret = gpio_pin_configure_dt(&cfg->irq, GPIO_INPUT);
+	}
+	if (ret != 0) {
+		return ret;
+	}
+	gpio_init_callback(&data->irq_cb, irq_event, BIT(cfg->irq.pin));
+	ret = gpio_add_callback(cfg->irq.port, &data->irq_cb);
+	if (ret == 0) {
+		ret = gpio_pin_interrupt_configure_dt(&cfg->irq, GPIO_INT_EDGE_TO_ACTIVE);
+	}
+	if (ret != 0) {
+		return ret;
+	}
+	return initialize_radio(dev);
 }
 
 #define LR2021_DEVICE(inst)                                                                        \

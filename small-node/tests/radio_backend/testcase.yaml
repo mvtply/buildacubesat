@@ -4,3 +4,6 @@ common:
   tags: [small-node, radio]
 tests:
   bac.small_node.radio.backend: {}
+  bac.small_node.radio.backend_latch:
+    extra_configs:
+      - CONFIG_ROCI_RADIO_RF_EN_LATCH=y

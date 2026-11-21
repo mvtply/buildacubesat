@@ -22,6 +22,16 @@ static void *radio_setup(void)
 	/* An uninitialized input cannot authorize a transmission. */
 	zassert_equal(roci_radio_check_tx_permission(), -ENODEV);
 	zassert_equal(roci_radio_init(), -ENODEV);
+#if DT_NODE_HAS_PROP(RF_EN_NODE, rf_en_gpios)
+	/* One sequence before any test: no dependence on ztest's execution order. */
+	zassert_ok(gpio_emul_input_set(rf_en.port, rf_en.pin, 0));
+	zassert_equal(roci_radio_check_tx_permission(), -EACCES);
+	zassert_ok(gpio_emul_input_set(rf_en.port, rf_en.pin, 1));
+	zassert_ok(roci_radio_check_tx_permission());
+	zassert_ok(gpio_emul_input_set(rf_en.port, rf_en.pin, 0));
+	zassert_equal(roci_radio_check_tx_permission(),
+		      IS_ENABLED(CONFIG_ROCI_RADIO_RF_EN_LATCH) ? 0 : -EACCES);
+#endif
 	return NULL;
 }
 
@@ -48,8 +58,10 @@ ZTEST(radio, test_low_or_missing_input_denies_tx)
 	zassert_true((flags & GPIO_INPUT) != 0U);
 	zassert_false((flags & GPIO_OUTPUT) != 0U);
 	zassert_equal(status.rf_en, 0);
-	zassert_equal(roci_radio_check_tx_permission(), -EACCES);
-	zassert_equal(roci_radio_send(payload, sizeof(payload)), -EACCES);
+	zassert_equal(roci_radio_check_tx_permission(),
+		      IS_ENABLED(CONFIG_ROCI_RADIO_RF_EN_LATCH) ? 0 : -EACCES);
+	zassert_equal(roci_radio_send(payload, sizeof(payload)),
+		      IS_ENABLED(CONFIG_ROCI_RADIO_RF_EN_LATCH) ? -ENODEV : -EACCES);
 #else
 	zassert_equal(status.rf_en, -ENODEV);
 	zassert_equal(roci_radio_check_tx_permission(), -ENODEV);
@@ -72,10 +84,12 @@ ZTEST(radio, test_high_input_does_not_create_a_backend)
 	zassert_false(status.tx_allowed);
 #if DT_NODE_HAS_PROP(RF_EN_NODE, rf_en_gpios)
 	zassert_equal(status.rf_en, 1);
-	/* Check the actual input on each call, rather than caching permission. */
+	/* The default checks live input; the optional latch remembers the release. */
 	zassert_ok(gpio_emul_input_set(rf_en.port, rf_en.pin, 0));
-	zassert_equal(roci_radio_check_tx_permission(), -EACCES);
-	zassert_equal(roci_radio_send(payload, sizeof(payload)), -EACCES);
+	zassert_equal(roci_radio_check_tx_permission(),
+		      IS_ENABLED(CONFIG_ROCI_RADIO_RF_EN_LATCH) ? 0 : -EACCES);
+	zassert_equal(roci_radio_send(payload, sizeof(payload)),
+		      IS_ENABLED(CONFIG_ROCI_RADIO_RF_EN_LATCH) ? -ENODEV : -EACCES);
 #endif
 }
 

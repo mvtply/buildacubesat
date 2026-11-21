@@ -1,8 +1,8 @@
 # BAC-FSW-SUM-002 – Radio Node Build and Simulation Guide
 
 **Document ID:** BAC-FSW-SUM-002
-**Version:** 0.4.1 (Draft)
-**Date:** 2026-11-09
+**Version:** 0.4.3 (Draft)
+**Date:** 2026-11-17
 **Status:** Draft – optional LR2021 software backend; physical carrier/radio validation pending
 **License:** CC BY-SA 4.0
 
@@ -148,13 +148,18 @@ release, not boot time. The radio service does not implement that timer.
   expander accesses never run in interrupt context.
 - FIFO transfer, packet length, CRC/header failure, RSSI/SNR and standby recovery.
   If the standby command fails, reset is asserted and the backend becomes
-  unavailable until reboot. No successful TX/RX is fabricated.
+  unavailable. `roci_radio_recover()` provides one explicit reset/PRAM reload
+  attempt per call, preserving the TX guard. A failed attempt keeps reset
+  asserted; a successful one discards the cached profile, which the next service
+  operation reapplies. No background retries or SBC recovery command are added.
+  A device that failed its initial Zephyr initialization still requires reboot.
+  No successful TX/RX is fabricated.
 - Async TX/RX and continuous-wave TX explicitly return `-ENOTSUP`. SF6 is not
   implemented. One explicit module-validated PA/power point is supported; a
   different requested TX power returns `-ENOTSUP`, pending the Ebyte PA table.
 
 The `roci_radio` service configures `zephyr,user` / `rf-en-gpios` as an input.
-Low, missing, unreadable or unready input never permits TX. It attaches its
+By default, low, missing, unreadable or unready input never permits TX. It attaches its
 permission callback to the LR2021 driver; without an attached callback all TX
 is denied. Direct `lora_send()` therefore uses the same guard as service calls.
 Alternative API TX entry points are explicitly unsupported.
@@ -162,10 +167,27 @@ Alternative API TX entry points are explicitly unsupported.
 These live checks are an interim implementation, not the final RF_EN policy.
 The agreed direction in #192/#197 is for the radio node to latch its own enable
 once it observes RF_EN released, so a later EPS reset cannot silence the radio
-for another 45 minutes. The latch belongs in the TX guard callback; its mechanism
-and implementation remain follow-up work in #208.
+for another 45 minutes. The experimental `CONFIG_ROCI_RADIO_RF_EN_LATCH` option implements a RAM-only
+release latch in the service permission path used by that callback. It defaults
+to `n` and Kconfig only allows it with `BAC_BENCH_IMAGE` or `ZTEST`. The
+simulation-only smoke images set `BAC_BENCH_IMAGE`; operational profiles do not.
+Before the first observed high input it denies TX on low/missing/unreadable
+RF_EN. Once released it permits TX despite later RF_EN lows or read errors,
+including during an EPS reset. It survives LR2021 recovery and clears on radio
+MCU reset; it has no persistent storage or software-clear command. Reading status
+can also observe the release and change permission. Sampling occurs only on
+permission checks and status reads: there is no GPIO edge interrupt, periodic
+sampler or debounce. A single high sample latches; a short high between samples
+can be missed. An EPS reset reads low through the EPS pull-down and leaves an
+already-set latch intact; before release, low still denies TX. Local status reports both live `rf_en` and
+`rf_en_latched`, so a low live input need not mean permission is denied.
 
-The driver rechecks permission immediately before TX and at most every 10 ms
+Keep this option disabled in operational firmware until the separate
+cease-emission command and reset-persistence decisions in #226 are implemented.
+With the option enabled, lowering RF_EN no longer aborts an active TX after the
+latch releases. The final operational policy remains open in #208/#226.
+
+With the default live policy, the driver rechecks permission immediately before TX and at most every 10 ms
 between blocking I/O operations while waiting. Losing permission requests
 standby and returns `-ECANCELED`; failure to stop by command asserts reset.
 This is a polling interval, **not a measured hardware abort-time guarantee**:
@@ -174,9 +196,35 @@ GPIO expander latency, SPI and scheduling add to it. BUSY waits are capped at
 
 The service preserves CAN heartbeat/HK when initialization fails. Local status
 includes availability, live RF permission, successful TX/RX counts, backend
-errors and last RX RSSI/SNR. It returns `-EBUSY` on overlapping operations/status
-reads and uses an RX staging buffer, preserving the caller's data on failure.
-These fields do not change the on-wire HK structure or F Prime dictionary.
+errors, empty RX windows (`rx_timeouts`) and last RX RSSI/SNR. Empty RX windows
+leave `errors` and `last_error` unchanged; configuration failures and TX timeouts
+remain errors. Status snapshots remain readable during an active operation.
+Overlapping TX/RX/recovery calls return `-EBUSY`; callers schedule retries after
+finite RX windows. `K_FOREVER` is rejected by a configured backend, and no queue
+or RX preemption is introduced. An RX staging buffer preserves the caller's data
+on failure. These fields do not change the on-wire HK structure or F Prime
+dictionary.
+
+The driver checks Stat2 reset information before configuration and TX/RX and
+at command completion. Initialization/recovery clears the reset indication only
+after PRAM and device setup complete. An unexpected reset invalidates the cached
+state, holds the device in reset and requires explicit recovery; simply replaying
+a modem profile is insufficient because PRAM may have been lost.
+
+Configuration reuse is experimental and bench-only. The maximum age is
+`CONFIG_ROCI_LR2021_CONFIG_CACHE_MAX_AGE_MS` (bench default 1000 ms, 0 disables
+reuse). Operational images force 0 and run PLL/AAF plus front-end calibration
+at every service configuration. A matching bench profile can skip those commands
+until expiry, while still checking reset status and restoring RX payload length.
+Expiry, changed settings and recovery require full configuration again. The time
+limit is a software test bound, not evidence that calibration remains valid over
+an orbital temperature swing; thermal characterization is still needed before
+operational caching. Air-profile choices remain with #207.
+
+LR2021 RX BUSY/SPI failures return `-EIO`, including when a BUSY timeout clears
+during cleanup. Normal empty receive windows retain `-ETIMEDOUT`/`-EAGAIN`.
+Cleanup errors take precedence over an otherwise empty RX window, and failed
+transport state is made unavailable until explicit recovery.
 
 ## 6. Native Verification
 
@@ -222,7 +270,8 @@ run-specific results and logs belong in the PR review record.
 The `radio_backend` native suite uses a fake standard LoRa device to verify
 service wiring, denied
 TX, successful TX/RX, counters, configuration/timeout errors, large caller RX
-buffers and overlapping calls. It does not emulate RF or Semtech commands.
+buffers, finite RX windows, overlapping calls and status reads from another
+thread during RX. It does not emulate RF or Semtech commands.
 
 Run it from the initialized west workspace:
 
@@ -232,8 +281,11 @@ west build -b native_sim/native/64 small-node/tests/radio_backend \
 build/radio-backend/zephyr/zephyr.exe
 ```
 
-CI separately compiles the ARM LR2021 fixture from section 3.2; that provides
-compile coverage, not LR2021 command execution coverage.
+CI compiles the ARM LR2021 fixture from section 3.2 and both smoke endpoints
+with the default live policy and the opt-in latch.
+The endpoint-2 job also runs the paired smoke and corruption control when the
+runner is Linux with Renode installed; otherwise execution is explicitly skipped.
+Compilation alone does not establish LR2021 command execution coverage.
 
 ## 7. Renode Verification
 
@@ -268,12 +320,22 @@ Test firmware calls the actual `roci_radio` service, Zephyr LoRa API, BAC driver
 pinned Semtech library and Zephyr SPI/GPIO. It does not replace the LoRa API
 with a fake device as the native service tests do.
 
-The runner requires all 38 guest checks to pass, including two-way byte-exact
+The runner requires all 66 guest checks to pass, including two-way byte-exact
 packet exchange, denied TX without a guard/with RF_EN low, unsupported API/power
 rejection, RX timeout/buffer preservation, mid-TX RF_EN abort, stuck BUSY and
-unavailable-backend handling after failed recovery. Unexpected SPI commands
+unavailable-backend handling, cached/changed configuration, failed explicit
+recovery, reset/PRAM reload after the fault clears, cache invalidation and
+subsequent service TX. Additional checks cover cache expiry, actual RX payload
+length, unexpected reset detection before TX, and RX BUSY error accounting.
+Unexpected SPI commands
 also fail the guest checks. Missing checks, guest failures or simulator errors
-produce a nonzero exit. As a negative control, this command **must fail** its
+produce a nonzero exit. To verify the optional latch, build into a separate
+`build/radio-lr2021-smoke-latch` root using the same commands plus
+`-DCONFIG_ROCI_RADIO_RF_EN_LATCH=y`, then pass that root with `--build-root` and add `--rf-en-latch` to the runner.
+The same 66 checks expect TX to continue across the RF_EN drop in that variant,
+and keep RF_EN low across peripheral recovery to verify that it preserves the
+latch. The runner verifies that the firmware policy matches its selected mode. Each new MCU boot
+starts with RF_EN low and must deny TX before release. As a negative control, this command **must fail** its
 payload assertions:
 
 ```sh
@@ -392,3 +454,5 @@ bench validation. Renode radio modeling is discussed separately in issue #173.
 | 0.3.0 | 2026-11-03 | Address from the slot overlay, `slot_mcu1.conf` (8) or `slot_mcu2.conf` (9), after the MCU band move (#160): build commands, console line, channels and `aliveNodes` bits. |
 | 0.4.0 | 2026-11-06 | Integrated optional LR2021 backend configuration, supported operations, live TX guard, native backend tests, a reproducible Renode driver smoke test and hardware/model limitations into this guide. |
 | 0.4.1 | 2026-11-09 | Clarified interim live RF_EN checks, the enable-latch follow-up (#208) and placeholder air-interface defaults (#207). |
+| 0.4.2 | 2026-11-16 | #208: readable status during RX, finite receive windows, separate RX timeout counts, configuration caching, explicit recovery, pinned-vendor checksum hook and smoke image CI coverage; optional RAM-only RF_EN latch defaults off, with operational enablement and cease-emission remaining separate. |
+| 0.4.3 | 2026-11-17 | #248 review: enforce latch bench/test gating, detect chip resets, bound bench cache age and disable reuse operationally pending thermal validation, distinguish RX transport errors, and strengthen independent sequence and Renode regression checks. |

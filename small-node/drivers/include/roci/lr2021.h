@@ -13,4 +13,10 @@ int roci_lr2021_set_tx_guard(const struct device *dev, roci_lr2021_tx_guard_t gu
 /** Device initialization or recovery failure makes this false. */
 bool roci_lr2021_available(const struct device *dev);
 
+/** One synchronous runtime reset/PRAM reload, preserving the TX guard.
+ * Requires a successfully initialized device; failure keeps reset asserted.
+ * No automatic retries. Configuration must be reapplied before TX/RX.
+ */
+int roci_lr2021_recover(const struct device *dev);
+
 #endif

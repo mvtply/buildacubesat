@@ -6,6 +6,7 @@
 #include <zephyr/devicetree.h>
 #include <zephyr/drivers/gpio.h>
 #include <string.h>
+#include <zephyr/sys/atomic.h>
 
 #if defined(CONFIG_ROCI_RADIO_LORA_BACKEND)
 #include <zephyr/drivers/lora.h>
@@ -13,6 +14,7 @@
 BUILD_ASSERT(DT_NODE_HAS_STATUS(RADIO_NODE, okay), "LoRa backend requires an enabled lora0 alias");
 static const struct device *const radio = DEVICE_DT_GET(RADIO_NODE);
 static K_SEM_DEFINE(backend_lock, 1, 1);
+static struct k_spinlock counters_lock;
 static struct roci_radio_status counters;
 #if defined(CONFIG_ROCI_LR2021)
 #include <roci/lr2021.h>
@@ -56,16 +58,26 @@ static int tx_guard(void *context)
 }
 #endif
 
-static void count_result(int ret, bool transmit)
+static void count_result(int ret, bool transmit, bool empty_window, int16_t rssi, int8_t snr)
 {
-	counters.last_error = ret < 0 ? ret : 0;
-	if (ret < 0) {
+	k_spinlock_key_t key = k_spin_lock(&counters_lock);
+
+	/* An empty listen window is expected, not a hardware/service failure. */
+	if (empty_window) {
+		counters.rx_timeouts++;
+	} else if (ret < 0) {
+		counters.last_error = ret;
 		counters.errors++;
 	} else if (transmit) {
+		counters.last_error = 0;
 		counters.tx_packets++;
 	} else {
+		counters.last_error = 0;
 		counters.rx_packets++;
+		counters.last_rssi = rssi;
+		counters.last_snr = snr;
 	}
+	k_spin_unlock(&counters_lock, key);
 }
 #endif
 
@@ -78,6 +90,24 @@ static void count_result(int ret, bool transmit)
 static const struct gpio_dt_spec rf_en = GPIO_DT_SPEC_GET(RF_EN_NODE, rf_en_gpios);
 static bool rf_en_ready;
 #endif
+
+#if defined(CONFIG_ROCI_RADIO_RF_EN_LATCH)
+/* MCU reset clears this BSS state; peripheral recovery deliberately does not. */
+static atomic_t rf_en_latched;
+#endif
+
+static int permission_from_input(int state)
+{
+#if defined(CONFIG_ROCI_RADIO_RF_EN_LATCH)
+	if (state > 0) {
+		atomic_set(&rf_en_latched, 1);
+	}
+	if (atomic_get(&rf_en_latched) != 0) {
+		return 0;
+	}
+#endif
+	return state < 0 ? state : (state == 0 ? -EACCES : 0);
+}
 
 static int roci_radio_read_rf_en(void)
 {
@@ -126,12 +156,12 @@ int roci_radio_check_tx_permission(void)
 	if (k_is_in_isr()) {
 		return -EWOULDBLOCK;
 	}
-	int state = roci_radio_read_rf_en();
-
-	if (state < 0) {
-		return state;
+#if defined(CONFIG_ROCI_RADIO_RF_EN_LATCH)
+	if (atomic_get(&rf_en_latched) != 0) {
+		return 0;
 	}
-	return state == 0 ? -EACCES : 0;
+#endif
+	return permission_from_input(roci_radio_read_rf_en());
 }
 
 int roci_radio_get_status(struct roci_radio_status *status)
@@ -140,23 +170,48 @@ int roci_radio_get_status(struct roci_radio_status *status)
 		return -EINVAL;
 	}
 	memset(status, 0, sizeof(*status));
-#if defined(CONFIG_ROCI_RADIO_LORA_BACKEND)
 	if (k_is_in_isr()) {
 		return -EWOULDBLOCK;
+	}
+#if defined(CONFIG_ROCI_RADIO_LORA_BACKEND)
+	k_spinlock_key_t key = k_spin_lock(&counters_lock);
+
+	*status = counters;
+	k_spin_unlock(&counters_lock, key);
+	status->available = backend_available();
+#else
+	status->available = false;
+#endif
+	status->rf_en = roci_radio_read_rf_en();
+	int permission = permission_from_input(status->rf_en);
+
+#if defined(CONFIG_ROCI_RADIO_RF_EN_LATCH)
+	status->rf_en_latched = atomic_get(&rf_en_latched) != 0;
+#endif
+	status->tx_allowed = status->available && permission == 0;
+	return 0;
+}
+
+int roci_radio_recover(void)
+{
+	if (k_is_in_isr()) {
+		return -EWOULDBLOCK;
+	}
+#if defined(CONFIG_ROCI_RADIO_LORA_BACKEND) && defined(CONFIG_ROCI_LR2021)
+	int ret;
+
+	if (!DT_NODE_HAS_COMPAT(RADIO_NODE, bac_lr2021)) {
+		return -ENOTSUP;
 	}
 	if (k_sem_take(&backend_lock, K_NO_WAIT) != 0) {
 		return -EBUSY;
 	}
-	*status = counters;
-	status->available = backend_available();
+	ret = roci_lr2021_recover(radio);
 	k_sem_give(&backend_lock);
+	return ret;
 #else
-	status->available = false;
+	return -ENOTSUP;
 #endif
-	status->tx_allowed = false;
-	status->rf_en = roci_radio_read_rf_en();
-	status->tx_allowed = status->available && status->rf_en > 0;
-	return 0;
 }
 
 int roci_radio_send(const uint8_t *data, size_t length)
@@ -182,7 +237,7 @@ int roci_radio_send(const uint8_t *data, size_t length)
 	if (ret == 0) {
 		ret = lora_send(radio, (uint8_t *)data, (uint32_t)length);
 	}
-	count_result(ret, true);
+	count_result(ret, true, false, 0, 0);
 	k_sem_give(&backend_lock);
 	return ret;
 #else
@@ -199,25 +254,31 @@ int roci_radio_receive(uint8_t *data, size_t capacity, k_timeout_t timeout)
 	uint8_t packet[255];
 	int16_t rssi = 0;
 	int8_t snr = 0;
+	bool receiving = false;
 	int ret;
 
 	if (k_is_in_isr()) {
 		return -EWOULDBLOCK;
+	}
+	/* TX callers retry -EBUSY after a finite RX window; no unbounded lock hold. */
+	if (K_TIMEOUT_EQ(timeout, K_FOREVER)) {
+		return -EINVAL;
 	}
 	if (k_sem_take(&backend_lock, K_NO_WAIT) != 0) {
 		return -EBUSY;
 	}
 	ret = configure_backend(false);
 	if (ret == 0) {
+		receiving = true;
 		ret = lora_recv(radio, packet, (uint8_t)MIN(capacity, sizeof(packet)), timeout,
 				&rssi, &snr);
 	}
 	if (ret >= 0) {
 		memcpy(data, packet, (size_t)ret);
-		counters.last_rssi = rssi;
-		counters.last_snr = snr;
 	}
-	count_result(ret, false);
+	count_result(ret, false,
+		     receiving && backend_available() && (ret == -ETIMEDOUT || ret == -EAGAIN),
+		     rssi, snr);
 	k_sem_give(&backend_lock);
 	return ret;
 #else

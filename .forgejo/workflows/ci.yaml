@@ -102,6 +102,25 @@ jobs:
           - board: micromod_stm32f405
             overlay: "radio_node.conf;slot_mcu1.conf;radio_lr2021.conf"
             dtc_overlay: small-node/tests/lr2021_compile/board.overlay
+          # Both Renode-only endpoints must compile even on the macOS runner.
+          - board: micromod_stm32f405
+            app: small-node/tests/lr2021_smoke
+            smoke_endpoint: 1
+            dtc_overlay: small-node/tests/lr2021_compile/board.overlay
+          - board: micromod_stm32f405
+            app: small-node/tests/lr2021_smoke
+            smoke_endpoint: 2
+            dtc_overlay: small-node/tests/lr2021_compile/board.overlay
+          - board: micromod_stm32f405
+            app: small-node/tests/lr2021_smoke
+            smoke_endpoint: 1
+            rf_en_latch: 'y'
+            dtc_overlay: small-node/tests/lr2021_compile/board.overlay
+          - board: micromod_stm32f405
+            app: small-node/tests/lr2021_smoke
+            smoke_endpoint: 2
+            rf_en_latch: 'y'
+            dtc_overlay: small-node/tests/lr2021_compile/board.overlay
           - board: micromod_stm32f405
             overlay: weact_t2_server.conf
           - board: micromod_stm32f405
@@ -176,9 +195,14 @@ jobs:
             EXTRA_ARGS+=("-DDTC_OVERLAY_FILE=${PWD}/${{ matrix.dtc_overlay }}")
           fi
 
+          if [ -n "${{ matrix.smoke_endpoint }}" ]; then
+            EXTRA_ARGS+=("-DENDPOINT=${{ matrix.smoke_endpoint }}"
+                          "-DCONFIG_ROCI_RADIO_RF_EN_LATCH=${{ matrix.rf_en_latch || 'n' }}")
+          fi
+
           ZEPHYR_BASE="${WEST_CACHE}/zephyr" \
           uv run west -z "${WEST_CACHE}/zephyr" build -b ${{ matrix.board }} \
-            small-node/app --pristine \
+            "${{ matrix.app || 'small-node/app' }}" --pristine \
             -- -DOVERLAY_CONFIG="${{ matrix.overlay }}" \
             -DEXTRA_ZEPHYR_MODULES="${PWD}/small-node" \
             "${EXTRA_ARGS[@]}" \
@@ -203,6 +227,33 @@ jobs:
               exit 1
               ;;
           esac
+
+      - name: LR2021 Renode smoke on a capable Linux runner
+        if: matrix.smoke_endpoint == 2
+        run: |
+          if [ "$(uname -s)" != Linux ] || ! command -v renode >/dev/null 2>&1; then
+            echo "SKIPPED: LR2021 execution requires Linux and Renode 1.16.1; both images are compile-checked by the matrix"
+            exit 0
+          fi
+          source .venv/bin/activate
+          WEST_CACHE="$HOME/bac-west/$(sha256sum small-node/west.yml | cut -d' ' -f1)"
+          SMOKE_ROOT="$PWD/build/radio-lr2021-smoke"
+          mkdir -p "$SMOKE_ROOT/2/zephyr"
+          cp build/zephyr/zephyr.elf "$SMOKE_ROOT/2/zephyr/zephyr.elf"
+          ZEPHYR_BASE="${WEST_CACHE}/zephyr" \
+          uv run west -z "${WEST_CACHE}/zephyr" build -b micromod_stm32f405 \
+            small-node/tests/lr2021_smoke -d "$SMOKE_ROOT/1" -o=-j2 -- \
+            -DEXTRA_ZEPHYR_MODULES="$PWD/small-node" \
+            -DDTC_OVERLAY_FILE="$PWD/small-node/tests/lr2021_compile/board.overlay" \
+            -DENDPOINT=1 \
+            -DCONFIG_ROCI_RADIO_RF_EN_LATCH="${{ matrix.rf_en_latch || 'n' }}"
+          SMOKE_ARGS=()
+          if [ "${{ matrix.rf_en_latch }}" = y ]; then SMOKE_ARGS+=(--rf-en-latch); fi
+          python3 small-node/renode/tools/run-lr2021-smoke.py --build-root "$SMOKE_ROOT" "${SMOKE_ARGS[@]}"
+          if python3 small-node/renode/tools/run-lr2021-smoke.py --build-root "$SMOKE_ROOT" "${SMOKE_ARGS[@]}" --corrupt; then
+            echo "ERROR: LR2021 checker accepted corrupted payloads"
+            exit 1
+          fi
 
   static_analysis:
     runs-on: self-hosted

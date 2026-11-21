@@ -18,6 +18,8 @@ def main():
     parser.add_argument("--renode", default="renode", help="Renode executable")
     parser.add_argument("--platform", type=Path,
                         help="Override the MicroMod platform (e.g. a local offline SVD setup)")
+    parser.add_argument("--rf-en-latch", action="store_true",
+                        help="Require latch-enabled images; keep RF_EN low across recovery")
     parser.add_argument("--corrupt", action="store_true",
                         help="Inject corrupted payloads; a working checker must fail")
     parser.add_argument("--timeout", type=int, default=120, help="Wall-clock limit in seconds")
@@ -33,7 +35,8 @@ def main():
     for n, binary in enumerate(binaries, 1):
         commands += [f'set bin{n} @{binary}', f'set uart{n} "{output / f"node{n}.log"}"']
     commands += [f'set packets "{output / "packets.log"}"',
-                 f'set corrupt {str(args.corrupt).lower()}']
+                 f'set corrupt {str(args.corrupt).lower()}',
+                 f'set rfEnAfterDrop {str(not args.rf_en_latch).lower()}']
     if args.platform:
         commands.append(f'set platform @{args.platform.resolve()}')
     commands.append("include @renode/scripts/lr2021-smoke.resc")
@@ -52,18 +55,19 @@ def main():
                                       simulator_log, re.IGNORECASE):
         raise RuntimeError(f"Renode failed; inspect {log_path}")
     failed = False
-    for n, expected in ((1, 21), (2, 17)):
+    for n, expected in ((1, 41), (2, 25)):
         uart = output / f"node{n}.log"
         text = uart.read_text(errors="replace") if uart.exists() else ""
         checks = re.findall(rf"DRIVER {n} (\w+) (PASS|FAIL)", text)
-        good = (len(checks) == expected and len(dict(checks)) == expected
+        good = (f"DRIVER_POLICY {n} RF_EN_LATCH={int(args.rf_en_latch)}" in text
+                and len(checks) == expected and len(dict(checks)) == expected
                 and all(status == "PASS" for _, status in checks)
                 and ("end", "PASS") in checks)
         print(f"node{n}: {'PASS' if good else 'FAIL'} ({len(checks)}/{expected} checks)")
         failed |= not good
     if failed:
         raise RuntimeError(f"Guest checks failed or missing; inspect UART logs in {output}")
-    print("LR2021 smoke: PASS (38 checks)")
+    print("LR2021 smoke: PASS (66 checks)")
 
 
 if __name__ == "__main__":

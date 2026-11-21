@@ -13,3 +13,10 @@ tests:
       - CONFIG_LED_GPIO=y
   bac.small_node.radio.missing_input:
     extra_args: DTC_OVERLAY_FILE=no_rf_en.overlay
+  bac.small_node.radio.inhibit_latch:
+    extra_configs:
+      - CONFIG_ROCI_RADIO_RF_EN_LATCH=y
+  bac.small_node.radio.missing_input_latch:
+    extra_configs:
+      - CONFIG_ROCI_RADIO_RF_EN_LATCH=y
+    extra_args: DTC_OVERLAY_FILE=no_rf_en.overlay

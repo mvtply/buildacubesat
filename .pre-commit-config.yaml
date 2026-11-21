@@ -105,6 +105,18 @@ repos:
 
   - repo: local
     hooks:
+      - id: check-lr20xx-vendor
+        name: pinned Semtech checksums
+        entry: python3 scripts/check-lr20xx-vendor.py
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: check-lr20xx-vendor-test
+        name: vendor Windows line-ending regression
+        entry: python3 scripts/check-lr20xx-vendor-test.py
+        language: system
+        pass_filenames: false
+        files: ^(\.gitattributes|scripts/check-lr20xx-vendor.*|third-party/semtech/lr20xx/.*)$
       - id: net-data-test
         name: network files of /data test
         entry: python3 scripts/net-data-test.py

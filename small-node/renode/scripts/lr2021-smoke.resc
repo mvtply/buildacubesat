@@ -6,6 +6,7 @@ include @renode/peripherals/Lr2021TestControl.cs
 include @renode/peripherals/Lr2021Subset.cs
 $platform ?= @renode/platforms/micromod_stm32f405.repl
 $corrupt ?= false
+$rfEnAfterDrop ?= true
 
 mach create "node1"
 machine LoadPlatformDescription $platform
@@ -33,9 +34,9 @@ mach set "node1"
 sysbus.gpioPortA OnGPIO 3 true
 mach set "node2"
 sysbus.gpioPortA OnGPIO 3 true
-emulation RunFor "1.56"
+emulation RunFor "2.56"
 mach set "node1"
 sysbus.gpioPortA OnGPIO 3 false
 emulation RunFor "0.44"
-sysbus.gpioPortA OnGPIO 3 true
-emulation RunFor "1.5"
+sysbus.gpioPortA OnGPIO 3 $rfEnAfterDrop
+emulation RunFor "2.5"

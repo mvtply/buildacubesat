@@ -46,6 +46,7 @@ namespace Antmicro.Renode.Peripherals.RadioLab
             tx.Clear();
             rx.Clear();
             mode = Mode.Standby;
+            resetStatus = 2;
         }
 
         // Input 0: NSS (active low). Input 1: RESET (active low).
@@ -53,7 +54,7 @@ namespace Antmicro.Renode.Peripherals.RadioLab
         {
             if(number == 1)
             {
-                if(!value) { Reset(); inReset = true; }
+                if(!value) { Reset(); inReset = true; if(persistentBusy) { forceBusy = true; Busy.Set(); } }
                 else if(inReset) { inReset = false; SetBusy(); }
                 return;
             }
@@ -86,7 +87,7 @@ namespace Antmicro.Renode.Peripherals.RadioLab
                 if(data != 0) Unknown++;
                 return rx.Count > 0 ? rx.Dequeue() : (byte)0;
             }
-            byte[] status = { (byte)(((commandFailed ? 1 : 2) << 1) | (IRQ.IsSet ? 1 : 0)), (byte)mode,
+            byte[] status = { (byte)(((commandFailed ? 1 : 2) << 1) | (IRQ.IsSet ? 1 : 0)), (byte)((resetStatus << 4) | (byte)mode),
                               (byte)(irq >> 24), (byte)(irq >> 16), (byte)(irq >> 8), (byte)irq };
             return indexInFrame < status.Length ? status[indexInFrame] : (byte)0;
         }
@@ -112,10 +113,12 @@ namespace Antmicro.Renode.Peripherals.RadioLab
             {
                 // Driver-validation-only acknowledgements. No PRAM execution,
                 // calibration or analogue RF behaviour is being simulated.
+                case 0x0100: resetStatus = 0; break;
                 case 0x0104: case 0x0105: case 0x012D:
-                case 0x0112: case 0x0113: case 0x0120: case 0x0122: case 0x0123:
+                case 0x0112: case 0x0113: case 0x0120: case 0x0122:
                 case 0x0201: case 0x0202: case 0x0203: case 0x0206: case 0x0223:
                     break;
+                case 0x0123: Calibrations++; break;
                 case 0x0110: if(Length(2)) response = new byte[] { 0, 0 }; break;
                 case 0x022A:
                     if(Length(2)) response = new byte[] { 0x11, (byte)rx.Count, 36, 80, 80, 0, 0, 0, 0 };
@@ -160,6 +163,7 @@ namespace Antmicro.Renode.Peripherals.RadioLab
                     if(Length(2)) response = new byte[] { (byte)(rx.Count >> 8), (byte)rx.Count };
                     break;
                 case 0x020C: case 0x020D:
+                    if(opcode == 0x020D) TxRequests++;
                     if(!Length(5) || !Configured()) { Bad(); break; }
                     mode = opcode == 0x020C ? Mode.Rx : Mode.Tx;
                     uint timeout = (uint)((command[2] << 16) | (command[3] << 8) | command[4]);
@@ -174,6 +178,7 @@ namespace Antmicro.Renode.Peripherals.RadioLab
                     operation.Limit = mode == Mode.Tx ? Math.Min(100000UL, timeoutUs) : timeoutUs;
                     if(mode == Mode.Rx && timeout == 0xFFFFFF) operation.Limit = 60000000UL;
                     operation.Enabled = true;
+                    if(mode == Mode.Rx && busyOnRx) { forceBusy = true; Busy.Set(); }
                     if(mode == Mode.Tx)
                         Lr2021TestControl.Trace(endpointId, "TX_START", tx.ToArray(), "frequency_hz=" + frequency + " to=" + (3 - endpointId));
                     break;
@@ -283,6 +288,10 @@ namespace Antmicro.Renode.Peripherals.RadioLab
                 case 0x50: return Dropped;
                 case 0x54: return Aborted;
                 case 0x58: return ready;
+                case 0x64: return packetParameters == null ? 0U : packetParameters[2];
+                case 0x68: return frequency;
+                case 0x74: return Calibrations;
+                case 0x78: return TxRequests;
             }
             return 0;
         }
@@ -291,6 +300,9 @@ namespace Antmicro.Renode.Peripherals.RadioLab
             if(register == 0x30) dropNext = value != 0;
             if(register == 0x34) { forceBusy = value != 0; busyTimer.Enabled = false; Busy.Set(forceBusy); }
             if(register == 0x58) ready = value;
+            if(register == 0x6C) { Reset(); resetStatus = 1; }
+            if(register == 0x70) { busyOnRx = value != 0; }
+            if(register == 0x60) { persistentBusy = value != 0; forceBusy = persistentBusy; Busy.Set(forceBusy); }
         }
         public static Lr2021Subset Endpoint(int id)
         {
@@ -311,8 +323,10 @@ namespace Antmicro.Renode.Peripherals.RadioLab
         private byte[] response, modulation, packetParameters;
         private uint frequency, irq, irqMask, ready;
         private int packetType, position;
+        private byte resetStatus;
+        private bool persistentBusy, busyOnRx;
         private bool selected, readResponse, rejected, inReset, forceBusy, dropNext, commandFailed, corruptPackets, txExpires;
         private Mode mode;
-        private uint Unknown, Commands, Delivered, Dropped, Aborted;
+        private uint Unknown, Commands, Delivered, Dropped, Aborted, Calibrations, TxRequests;
     }
 }

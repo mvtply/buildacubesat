@@ -114,8 +114,8 @@ config ROCI_RADIO_SERVICE
 	  Provide the radio init, send, receive and status interface. This
 	  service is backend-free unless ROCI_RADIO_LORA_BACKEND is enabled.
 	  The optional zephyr,user rf-en-gpios property identifies an input;
-	  an absent or unreadable input
-	  denies TX. The service never drives the EPS-owned enable line.
+	  an absent or unreadable input denies TX. The service never drives
+	  the EPS-owned enable line.
 
 config ROCI_RADIO_LORA_BACKEND
 	bool "Connect radio service to the lora0 Zephyr device"
@@ -123,6 +123,17 @@ config ROCI_RADIO_LORA_BACKEND
 	help
 	  Opt-in real backend. The devicetree must supply a lora0 alias.
 	  RF_EN remains required for TX; an absent input denies permission.
+
+config ROCI_RADIO_RF_EN_LATCH
+	bool "Experimental RF_EN release latch (verification only)"
+	depends on ROCI_RADIO_SERVICE && (BAC_BENCH_IMAGE || ZTEST)
+	default n
+	help
+	  Remember the first asserted RF_EN until this radio MCU resets.
+	  Later low or unreadable RF_EN no longer inhibits TX, including after
+	  a driver recovery. This is for opt-in simulation/bench verification.
+	  Keep disabled in operational firmware until the separate cease-emission
+	  command and its reset policy are implemented (#226).
 
 if ROCI_RADIO_LORA_BACKEND
 config ROCI_LORA_FREQUENCY
