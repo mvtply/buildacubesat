@@ -32,6 +32,7 @@ do_deploy[depends] += " \
     rpi-bootfiles:do_deploy \
     rpi-config:do_deploy \
     bac-rauc-boot:do_deploy \
+    bac-dtoverlays:do_deploy \
 "
 
 # Must match the wic boot/firmware partition size (wks: --size 128 => 128 MiB).
