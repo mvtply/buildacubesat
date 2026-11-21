@@ -282,5 +282,7 @@ arriving.
   present. Tracked in the SBC issues.
 - **Camera / sensors**: `CamCapture` (libcamera) and `HkCollector` (I2C
   BNO055/INA2xx) are still stubs.
-- The CM5 has no RTC backup battery; the image ships `/etc/e2fsck.conf`
-  (`broken_system_clock = 1`) so the past-dated clock does not fail the boot fsck.
+- Without a charged RTC backup cell the CM5 boots with a past-dated clock (on the
+  v2 carrier the CM5 PMIC charges the MS621T, BAC-SBC-SDD-001 §10.1); the image
+  ships `/etc/e2fsck.conf` (`broken_system_clock = 1`) so that clock does not fail
+  the boot fsck.

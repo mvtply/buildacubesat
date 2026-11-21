@@ -1,8 +1,8 @@
 # BAC-SBC-SDD-001 – SBC Software Design Description
 
 **Document ID:** BAC-SBC-SDD-001
-**Version:** 0.10.8 (Draft)
-**Date:** 2026-11-16
+**Version:** 0.10.10 (Draft)
+**Date:** 2026-11-18
 **Status:** Draft – aarch64 Yocto image, networking, GDS and RAUC A/B OTA validated on CM5 hardware
 **License:** CC BY-SA 4.0
 
@@ -395,6 +395,7 @@ systemd service. The whole platform is delivered and updated as an A/B image.
 | SPI1 | `dtoverlay=spi1-2cs` | BNO086 on `/dev/spidev1.0`, FRAM on `/dev/spidev1.1` (`kernel-module-spidev`) |
 | Control lines | `dtoverlay=pca953x,addr=0x70,pca9538` | TCAL9538 as a gpiochip (`kernel-module-gpio-pca953x`), `libgpiod-tools` in the image; nothing drives its lines, which are inputs while an EPS is in the stack |
 | Console and fan | `enable_uart=0`, `dtparam=uart0=off`, `dtparam=cooling_fan=off`, `console=ttyAMA10` | GPIO14/15 stay SYNC_PULSE and the expander's ~INT (`enable_uart=1` turns UART0 back on after the dtparam), GPIO45 stays the watchdog WDI |
+| RTC cell | `dtparam=rtc_bbat_vchg=3000000` | The CM5 PMIC charges the RTC backup cell at 3.0 V: on the carrier the rechargeable Seiko MS621T (BT201), with R201 and D201 unfitted (bac-hardware #87). A CM5 charges no cell by default; a board with a primary cell, such as the CR2032 the CM5 IO board's socket is specified for, must not run with it |
 | M.2 UART | `dtoverlay=uart2-pi5` | UART2 on GPIO4/5 |
 | Watchdog | `bac-watchdog.cfg`, `dtoverlay=bac-u203-wdi` (`bac-dtoverlays`), `bac-watchdog` | `gpio-wdt`, built in, toggles GPIO45 every 2 s from its probe (`hw_algo` toggle, `hw_margin_ms` 4000, `always-running`) until PID 1 opens it, and stops after 60 s if nobody does (`CONFIG_WATCHDOG_OPEN_TIMEOUT`); udev names it `/dev/watchdog-u203`, which PID 1 feeds with `RuntimeWatchdogSec=20s`; the overlay also disables the fan and `rp1_pwm1`, and the SoC watchdog stays unused |
 | Camera | `bac-camera.cfg`, `libcamera`, `libcamera-apps`, `jpeg-tools` | `bcm2835-unicam` (V4L2) for the dual CSI cameras, `camera_auto_detect=1`, `rpicam-still` for CamCapture, `djpeg`/`cjpeg` for `bac-thumbnail` |
@@ -402,7 +403,7 @@ systemd service. The whole platform is delivered and updated as an A/B image.
 | Power key | `bac-power-key.cfg` | `gpio-keys` built in for the CM5's `pwr_button` (PWR_BUT, SW101 on the carrier): a short press is `KEY_POWER`, which systemd-logind takes as a poweroff; held for more than 5 s, the PMIC cuts the power whatever the image does |
 | Flight SW | `bac-fprime` (#77) | packages the prebuilt aarch64 BacSbc binary, autostarts via `bac-sbc.service` after systemd-networkd, without waiting for `network-online.target`: BacSbc retries the GDS itself, so a board without a network starts it at once |
 | Networking | `bac-net` (#78) | DHCP on eth0 and wlan0, eth0's route first, WiFi (wlan0, CYW43455/brcmfmac), `bac-can1` and `bac-can2` bring-up via systemd-networkd, named by chip select in `10-bac-can1.link` and `11-bac-can2.link`; the image's `.network` files are in `/usr/lib/systemd/network`, and `bac-net-data` links each `/data/network/*.network` into `/run/systemd/network`, where it replaces the file of the same name |
-| Bring-up | `packagegroup-bac-bringup` | can-utils, i2c-tools, libgpiod-tools, spitools, nvme-cli, pciutils, usbutils, ethtool and memtester for the bench; not in the flight image, added with `IMAGE_INSTALL:append = " packagegroup-bac-bringup"` in `local.conf` |
+| Bring-up | `packagegroup-bac-bringup` | can-utils, i2c-tools, libgpiod-tools, spitools, nvme-cli, pciutils, usbutils, ethtool, memtester, and v4l-utils and media-ctl for the cameras, for the bench; not in the flight image, added with `IMAGE_INSTALL:append = " packagegroup-bac-bringup"` in `local.conf` |
 
 > **IMU driver note:** the carrier IMU is a CEVA **BNO086** (SH-2), and it is
 > retained for v2r1 (active part vs the NRND BNO055, stronger CEVA SH-2 fusion,
@@ -522,3 +523,4 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.10.6 | 2026-11-12 | Gui (community) | §4.1, §7, §9 and §11 with CAN 2: CspInterface opens it receiving, with no route (`-r`, `BAC_CAN_IF2`), and moves the default route there for good when CAN 1 goes bus off, the rule of the EPS; `canRoute` and the `CanLink2` packet; §4.1 the STBY pin of the transceiver apart from the route, and the open CAN 1 that raises no bus off. |
 | 0.10.7 | 2026-11-14 | Gui (community) | Fixes from the bring-up of a v2r1 sample (bac-hardware #90). §2.1 and §10.1 the TCAL9538's eight lines stay inputs, since the EPS alone drives the bacBus control lines: `bac-expander-init` is gone. §10.1 the RP1's DesignWare I2C controller built into the kernel, so I2C_1 comes up as `/dev/i2c-1`, and `gpio-keys`, so a short press of the power button shuts the CM5 down. §10.1 and §10.3 DHCP on eth0 and wlan0, with the `.network` files of `/data/network` and root's `/data/ssh/authorized_keys` kept across RAUC updates. §10.1 BacSbc no longer waits for `network-online.target`, and GPIO12 and GPIO15 have no RP1 pull, so R606 and R901 set their idle level. |
 | 0.10.8 | 2026-11-16 | Gui (community) | §2.1, §4.1, §7 and §10.1 the CAN interfaces named by chip select, `bac-can1` on CE0 and `bac-can2` on CE1, through two `.link` files: the kernel's `canN` follow the probe order, which put CE1 first on a v2r1 sample (bac-hardware #90). `bac-sbc.service` comments out the `can0` and `can1` that a `/data/bac-sbc.env` seeded before took from the example. §10.2 `config.txt` ends with `[all]`, so a line added at its end applies to both slots, not to slot B alone. §4 every task asks for a 256 KiB stack, above glibc's 128 KiB minimum on aarch64, so F Prime no longer clamps one with a warning at each start. |
+| 0.10.10 | 2026-11-18 | Gui (community) | §10.1 the RTC cell: the CM5 PMIC charges the carrier's MS621T at 3.0 V (`dtparam=rtc_bbat_vchg=3000000`), as measured on board 1 (bac-hardware #90), with R201 and D201 unfitted (bac-hardware #87); `v4l-utils` and `media-ctl` in `packagegroup-bac-bringup` for the camera bench (bac-hardware #90). |
