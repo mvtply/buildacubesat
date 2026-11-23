@@ -21,7 +21,7 @@ Consolidated from the EPS v2r3, CM5 carrier v2r1, buck module v2r2, charger modu
 | 11 | Flight | 10u and 22u X7S (±22 %) vs X7R (±15 %) | X7S accepted after an effective-capacitance review. X7R alternatives listed: 10u 25 V in 1210; 22u 16 V soft in 1210 for ≤5 V rails only. | Resolved, conditional |
 | 12 | Flight | 0402 and 0603 terminations | No qualified soft-termination 0402 verified; keep standard-termination automotive 0402 and review placement for board flex. Standard 0603 alternatives are listed next to the soft GCJ defaults. | Resolved |
 | 13 | All | 2u2 and 4u7 package policy | 0805 for both grades. Existing 0603 placements need PCB changes; buck C9 is already 0805. | Resolved |
-| 14 | All | 10p tolerance | 0.1 % (±0.01 pF) has no verified automotive candidate. Dev uses 5 %; flight proposes 1 % in 0402 and 0603. Validate the oscillator load and parasitic budget. 2026-10-29: the 0603 1 % part is released for now for the EPS main v2r4; 0402 stays a proposal. | 0603 accepted for now; 0402 proposal |
+| 14 | All | 10p tolerance | 0.1 % (±0.01 pF) has no verified automotive candidate. Dev uses 5 %; flight proposes 1 % in 0402 and 0603. Validate the oscillator load and parasitic budget. 2026-10-29: the 0603 1 % part is released for now for the EPS main v2r4; 0402 stays a proposal. 2026-11-23: the 0402 1 % part (`GCM1555C1H100FA16D`) is released for the CM5 carrier v2r2 (C1008/C1009, CAN 2 crystal ECS-200-9-33B, 9 pF load): 10p + 10p in series give 5 pF, about 4 pF stray brings it to ~9 pF; the frequency is measured on the v2r2 bench. | 0603 and 0402 accepted for now |
 | 15 | All | 10p, 470p, 560p dielectric | C0G/NP0 for these small precision values (560p replaces an X7R on the CM5). | Resolved |
 | 16 | Dev | LCSC availability | Dev release requires an exact LCSC listing in the same package. Performance may change (tolerance, TCR), the footprint may not. Rows without a listing are `sourcing-open` or `proposal`. | Sourcing gate |
 | 17 | EPS shunts | 2m retained, 20m added | Keep the legacy 2m rows; add the 20m four-terminal 0612 proposal (dev `D1CPA0612QR020FF-T50`, flight `…FFA-T50`) for the next EPS revision. Check continuous current against the power policy (25). 2026-10-09: 20m accepted for now; dev 2m row removed. | Superseded by 35 |
@@ -55,6 +55,7 @@ The CSVs own current supplier codes. [README section 7](README.md#7-open-items) 
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.6.1 | 2026-11-23 | Decision 14: flight 10p 0402 released for the CM5 carrier v2r2 |
 | v0.6.0 | 2026-11-11 | Decisions 36–38 added: preferred defaults, catalog accuracy and cleanup, buck ceramic input requirement; decisions 6, 32, 33 and 35 annotated; sourcing table replaced by a pointer to the CSVs and README section 7 |
 | v0.5.0 | 2026-11-09 | Decision 35 added: Littelfuse L4CA/L4CC shunts replace TFT, 2m removed; decisions 17, 18 and 29 superseded; sourcing table updated |
 | v0.4.2 | 2026-11-05 | Decision 34 added: ceramic 100u 1206 buck output caps (TPSM5D1806 ceramic minimum) |
