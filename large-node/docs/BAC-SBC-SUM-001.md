@@ -273,6 +273,14 @@ The CM5's `bac-sbc` connects to `<gds-host>:50000`; `comm.py.log` in the GDS
 `logs/<timestamp>/` directory shows the FSW connecting and telemetry frames
 arriving.
 
+A ground PC that runs only the GDS needs the `fprime-gds` that the F Prime submodule pins, not the
+latest one on PyPI: `fprime-gds==4.1.1a4` for v4.1.1-94, from `lib/fprime/requirements.txt`, which
+the venv of step 2 installs. From the repository root, this takes the pin as the submodule moves:
+
+```bash
+pip install "$(grep '^fprime-gds==' large-node/fprime/lib/fprime/requirements.txt)"
+```
+
 ---
 
 ## Known issues / open items
