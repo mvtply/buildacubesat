@@ -438,6 +438,7 @@ uint8_t bac_power_rail_state(void)
 	if (atomic_get(&chg_en) != 0) {
 		st |= BAC_PWR_ST_CHG_EN;
 	}
+	/* cppcheck-suppress knownConditionTrueFalse ; only the power.h stub is always false */
 	if (bac_power_charging()) {
 		st |= BAC_PWR_ST_CHARGING;
 	}

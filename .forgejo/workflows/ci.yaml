@@ -273,6 +273,9 @@ jobs:
           source .venv/bin/activate
           scripts/setup-hooks.sh --strict
 
+      - name: Show the cppcheck version
+        run: cppcheck --version
+
       - name: Run static analysis
         run: |
           source .venv/bin/activate

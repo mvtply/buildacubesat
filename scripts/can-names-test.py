@@ -46,7 +46,8 @@ def migrate(command, text):
         env = os.path.join(work, "bac sbc.env")
         with open(env, "w", encoding="utf-8", newline="\n") as out:
             out.write(text)
-        subprocess.run(["sh", "-c", command.replace("/data/bac-sbc.env", f"'{env}'")], check=True)
+        # A Windows path has no slash, and sed -i then writes its temporary file in the working directory.
+        subprocess.run(["sh", "-c", command.replace("/data/bac-sbc.env", "'bac sbc.env'")], check=True, cwd=work)
         with open(env, encoding="utf-8", newline="") as back:
             return back.read()
 

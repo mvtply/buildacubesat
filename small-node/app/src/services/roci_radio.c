@@ -245,6 +245,7 @@ int roci_radio_send(const uint8_t *data, size_t length)
 #endif
 }
 
+/* cppcheck-suppress constParameterPointer ; the LoRa backend writes into data */
 int roci_radio_receive(uint8_t *data, size_t capacity, k_timeout_t timeout)
 {
 	if (data == NULL || capacity == 0U) {
