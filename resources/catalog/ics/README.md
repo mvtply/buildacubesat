@@ -73,6 +73,8 @@ Schematics stay thin (see [Schematics and BOMs](../../../README.md#schematics-an
 | `can-xcvr-sot23-8` | CAN FD transceiver, 3.3 V | `TCAN334GDCNR` | `TCAN3404DDFRQ1` (different-footprint) | mcu-carrier-single-v1r1, eps-main-v2r3 |
 | `can-ctrl-vdfn14` | CAN FD controller, SPI | `MCP2518FDT-E/QBB` | reference is qualified | mcu-carrier-single-v1r1 |
 | `logic-mux2-wqfn16` | Quad 2:1 multiplexer (CAN controller mux) | `SN74LVC157ABQBR` | `SN74LVC157AWBQBRQ1` (drop-in-behavior) | mcu-carrier-single-v1r1 |
+| `logic-inv-st-sot23-5` | Single Schmitt-trigger inverter, TTL-level inputs at 5 V (status LED driver) | `SN74AHCT1G14DBVR` | `SN74AHCT1G14QDBVRQ1` (drop-in-behavior) | cm5-carrier-v2 |
+| `logic-buf-od-sot23-5` | Single buffer, open-drain output tolerant to 5.5 V (watchdog reset driver on PMIC_ENABLE) | `SN74LVC1G07DBVR` | `SN74LVC1G07QDBVRQ1` (drop-in-behavior) | cm5-carrier-v2 |
 | `mux-dual4-wqfn16` | Dual 4:1 analog multiplexer (UART mux) | `TMUX1309ABQBR` | `TMUX1309AQBQBRQ1` (drop-in) | mcu-carrier-single-v1r1 |
 | `esd-2ch-sot23` | 24 V two-channel ESD (CAN, USB D+/D-) | `ESD752DBZR` | `ESD2CAN24DBZRQ1` (drop-in) | mcu-carrier-single-v1r1 |
 | `esd-1ch-sod523` | 24 V single-channel ESD (USB VBUS, PV input) | `ESD751DYAR` | `ESD751DYARQ1` (drop-in) | mcu-carrier-single-v1r1, eps-main-v2r3 |
@@ -94,6 +96,7 @@ Schematics stay thin (see [Schematics and BOMs](../../../README.md#schematics-an
 | `mag-lga12` | Three-axis magnetometer | `LIS2MDLTR` | `IIS2MDCTR` (drop-in-behavior) | mcu-carrier-single-v1r1 |
 | `rtc-son8` | RTC with backup switchover | `RV-3032-C7-32.768KHZ-2.5PPM-TA-QA` | reference is qualified | mcu-carrier-single-v1r1 |
 | `osc-3225` | 40 MHz oscillator for the CAN FD controller | `SiT5000AI-2E-33N0-40.000000X` | `SiT8924BA-23-33N-40.000000D` (drop-in-behavior) | mcu-carrier-single-v1r1 |
+| `osc-32k-2520` | 32.768 kHz CMOS oscillator, 1.6–3.6 V, 2.5 × 2.0 mm (M.2 SUSCLK, IMU clock) | `ECS-327MVATX-2-CN-TR` | none found | cm5-carrier-v2 |
 | `fram-soic8w` | 2 Mbit SPI F-RAM | `CY15B102Q-SXET` | `CYEL15B102Q-SXM` (drop-in) | mcu-carrier-single-v1r1 |
 | `gpio-exp-uqfn16` | 8-bit I/O expander, I2C | `TCAL9538RSVR` | `PCA9538PW/Q900` (different-footprint) | mcu-carrier-single-v1r1 |
 | `mcu-lqfp64` | MCU, Cortex-M4 (STM32F405RG) | `STM32F405RGT7` | reference accepted | eps-main-v2r3 |
@@ -134,6 +137,20 @@ Operating temperature in °C; ambient unless notes specify TJ. `unverified` flag
 | reference | reference | `SN74LVC157ABQBR` | Texas Instruments | BQB | industrial | -40 to 125 | C31340690 |  |  |
 | flight | drop-in-behavior | `SN74LVC157AWBQBRQ1` | Texas Instruments | BQB | aec-q100 | -40 to 125 |  |  | VCC minimum 2.0 V instead of 1.65 V. |
 | alternative | drop-in-behavior | `SN74AHC157QWBQBRQ1` | Texas Instruments | BQB | aec-q100 G1 | -40 to 125 |  |  | AHC: ±4 mA drive at 3.3 V, about 12 ns propagation delay. |
+
+### `logic-inv-st-sot23-5` – Single Schmitt-trigger inverter, TTL-level inputs at 5 V (status LED driver)
+
+| Role | Compat | MPN | Mfr. | Pkg | Qual. | Temp | LCSC | Flags | Difference |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| reference | reference | `SN74AHCT1G14DBVR` | Texas Instruments | DBV | industrial | -40 to 125 | C55250 |  |  |
+| flight | drop-in-behavior | `SN74AHCT1G14QDBVRQ1` | Texas Instruments | DBV | aec-q100 G1 | -40 to 125 |  | unverified | AEC-Q100 grade 1; ICC max 10 µA instead of 1 µA |
+
+### `logic-buf-od-sot23-5` – Single buffer, open-drain output tolerant to 5.5 V (watchdog reset driver on PMIC_ENABLE)
+
+| Role | Compat | MPN | Mfr. | Pkg | Qual. | Temp | LCSC | Flags | Difference |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| reference | reference | `SN74LVC1G07DBVR` | Texas Instruments | DBV | industrial | -40 to 125 | C7829 |  |  |
+| flight | drop-in-behavior | `SN74LVC1G07QDBVRQ1` | Texas Instruments | DBV | aec-q100 G1 | -40 to 125 |  |  | AEC-Q100 grade 1 |
 
 ### `mux-dual4-wqfn16` – Dual 4:1 analog multiplexer (UART mux)
 
@@ -307,6 +324,12 @@ Operating temperature in °C; ambient unless notes specify TJ. `unverified` flag
 | flight | drop-in-behavior | `SiT8924BA-23-33N-40.000000D` | SiTime | 4-pad 3.2 × 2.5 | aec-q100 G1 | -40 to 125 |  |  | AEC-Q100 XO ±50 ppm instead of ±5 ppm TCXO; 4.0 mA typ. |
 | alternative | drop-in-behavior | `SiT8918AE-23-33E-40.000000` | SiTime | 4-pad 3.2 × 2.5 | industrial | -40 to 105 |  | nrnd | XO ±50 ppm; pin 1 is OE instead of NC. |
 | alternative | drop-in-behavior | `SiT8918BE-23-33N-40.000000D` | SiTime | 4-pad 3.2 × 2.5 | industrial | -40 to 105 |  |  | XO ±50 ppm, 3.8 mA typ; pin 1 NC like the SiT5000 N0 option. |
+
+### `osc-32k-2520` – 32.768 kHz CMOS oscillator, 1.6–3.6 V, 2.5 × 2.0 mm (M.2 SUSCLK, IMU clock)
+
+| Role | Compat | MPN | Mfr. | Pkg | Qual. | Temp | LCSC | Flags | Difference |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| reference | reference | `ECS-327MVATX-2-CN-TR` | ECS | 4-pad 2.5 × 2.0 | industrial | -40 to 85 | C2451359 |  |  |
 
 ### `fram-soic8w` – 2 Mbit SPI F-RAM
 
