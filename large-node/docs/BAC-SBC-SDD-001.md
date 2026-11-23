@@ -500,10 +500,14 @@ On a successful boot `tryboot_a_b=1` makes the firmware commit the swap and the
 previous slot is preserved for rollback. Persistent data lives in `/data`, so it
 survives updates: the WiFi supplicant config, the network files of
 `/data/network`, the camera images, the journal (`/var/log/journal` points to
-`/data/journal`, synced every 15 s and capped at 64 MiB), and in `/data/ssh` the
-SSH host keys, which stay the same in both slots, and root's `authorized_keys`.
-Without `/data` mounted the journal stays in RAM and the host keys are made on
-the rootfs.
+`/data/journal`, synced every 15 s and capped at 64 MiB), in `/data/ssh` the SSH
+host keys, which stay the same in both slots, and root's `authorized_keys`, and
+in `/data/timesync` the clock systemd-timesyncd saves, through a `BindPaths` of
+its unit, so an update to the other slot starts from the latest saved time and
+not from the older one that slot kept. `bac-timesync-data.service` makes that
+directory only on a mounted `/data`, after `data.mount`. Without `/data` mounted
+the journal stays in RAM, the host keys are made on the rootfs and timesyncd
+keeps its clock in the slot.
 
 A bundle's version is the `projectVersion` of the BacSbc it packages, the
 `git describe` string that F Prime writes into the dictionary, so
@@ -579,4 +583,5 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.10.6 | 2026-11-12 | Gui (community) | §4.1, §7, §9 and §11 with CAN 2: CspInterface opens it receiving, with no route (`-r`, `BAC_CAN_IF2`), and moves the default route there for good when CAN 1 goes bus off, the rule of the EPS; `canRoute` and the `CanLink2` packet; §4.1 the STBY pin of the transceiver apart from the route, and the open CAN 1 that raises no bus off. |
 | 0.10.7 | 2026-11-14 | Gui (community) | Fixes from the bring-up of a v2r1 sample (bac-hardware #90). §2.1 and §10.1 the TCAL9538's eight lines stay inputs, since the EPS alone drives the bacBus control lines: `bac-expander-init` is gone. §10.1 the RP1's DesignWare I2C controller built into the kernel, so I2C_1 comes up as `/dev/i2c-1`, and `gpio-keys`, so a short press of the power button shuts the CM5 down. §10.1 and §10.3 DHCP on eth0 and wlan0, with the `.network` files of `/data/network` and root's `/data/ssh/authorized_keys` kept across RAUC updates. §10.1 BacSbc no longer waits for `network-online.target`, and GPIO12 and GPIO15 have no RP1 pull, so R606 and R901 set their idle level. |
 | 0.10.8 | 2026-11-16 | Gui (community) | §2.1, §4.1, §7 and §10.1 the CAN interfaces named by chip select, `bac-can1` on CE0 and `bac-can2` on CE1, through two `.link` files: the kernel's `canN` follow the probe order, which put CE1 first on a v2r1 sample (bac-hardware #90). `bac-sbc.service` comments out the `can0` and `can1` that a `/data/bac-sbc.env` seeded before took from the example. §10.2 `config.txt` ends with `[all]`, so a line added at its end applies to both slots, not to slot B alone. §4 every task asks for a 256 KiB stack, above glibc's 128 KiB minimum on aarch64, so F Prime no longer clamps one with a warning at each start. |
+| 0.10.9 | 2026-11-19 | Gui (community) | §10.3 the clock systemd-timesyncd saves on `/data/timesync`, shared by both RAUC slots, so an update starts from the latest saved time; `bac-timesync-data.service` makes the directory only on a mounted `/data`. |
 | 0.10.10 | 2026-11-18 | Gui (community) | §10.1 the RTC cell: the CM5 PMIC charges the carrier's MS621T at 3.0 V (`dtparam=rtc_bbat_vchg=3000000`), as measured on board 1 (bac-hardware #90), with R201 and D201 unfitted (bac-hardware #87); `v4l-utils` and `media-ctl` in `packagegroup-bac-bringup` for the camera bench (bac-hardware #90). |

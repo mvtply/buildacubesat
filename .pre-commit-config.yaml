@@ -72,6 +72,15 @@ repos:
   # always_run: a submodule bump changes the upstream file.
   - repo: local
     hooks:
+      - id: timesync-data-test
+        name: timesyncd clock on /data test
+        entry: python3 scripts/timesync-data-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/timesync-data-test\.py|large-node/yocto/meta-bac/(recipes-bac/timesync/.*|conf/machine/bac-cm5-carrier\.conf))$
+
+  - repo: local
+    hooks:
       - id: check-config-override
         name: fprime config override drift
         entry: python3 scripts/check-config-override.py

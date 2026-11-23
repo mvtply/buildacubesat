@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# Not in tmpfiles.d: systemd-tmpfiles-setup does not wait for /data, which is nofail.
+[Unit]
+Description=Directory on /data for the clock systemd-timesyncd saves
+DefaultDependencies=no
+Wants=data.mount
+After=data.mount systemd-sysusers.service
+Before=systemd-timesyncd.service
+ConditionPathIsMountPoint=/data
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=systemd-tmpfiles --create /usr/share/bac/bac-timesync-data.conf
+
+[Install]
+WantedBy=systemd-timesyncd.service
