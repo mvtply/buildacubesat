@@ -94,7 +94,7 @@ Sorted by value, package, grade and role. Ratings are manufacturer values; apply
 | 4p7 | 0603 | dev | default | `CC0603BRNPO9BN4R7` | C0G | 50 | ±0.1 pF | standard | commercial | active | C327022 |
 | 4p7 | 0603 | flight | default | `GCM1885C1H4R7BA16D` | C0G | 50 | ±0.1 pF | standard | aec-q200 | active | C5749586 |
 | 10p | 0402 | dev | default | `CC0402JRNPO9BN100` | C0G | 50 | 5 % | standard | commercial | active | C106199 |
-| 10p | 0402 | flight | default | `GCM1555C1H100FA16D` | C0G | 50 | 1 % | standard | aec-q200 | proposal | C161145 |
+| 10p | 0402 | flight | default | `GCM1555C1H100FA16D` | C0G | 50 | 1 % | standard | aec-q200 | active | C161145 |
 | 10p | 0603 | dev | default | `CC0603JRNPO9BN100` | C0G | 50 | 5 % | standard | commercial | active | C106245 |
 | 10p | 0603 | flight | default | `GCM1885C1H100FA16D` | C0G | 50 | 1 % | standard | aec-q200 | active | C126541 |
 | 100p | 0603 | dev | default | `CC0603JRNPO9BN101` | C0G | 50 | 5 % | standard | commercial | active | C14665 |
@@ -312,7 +312,7 @@ Numbers are plain and unformatted; display formatting (thousands separator, perc
 
 - Verify both `TNPW060322K0FHEA` (22k) and `TNPW060362K0FHEA` (62k) against LCSC: C2131650 was reported for both. The 22k assignment is unresolved; the 62k cell remains blank.
 - `GCJ21BC71E106KE02L` (flight 10u 0805 X7S): MPN confirmed at Farnell (4813849); LCSC and DigiKey codes remain unverified.
-- Flight 10p 0402 remains a proposal pending acceptance (decision 14); the 0603 part is accepted for EPS main v2r4.
+- Flight 10p: 0603 accepted for EPS main v2r4, 0402 accepted for the CM5 carrier v2r2 (decision 14); validate the oscillator load per board.
 - Obtain the manufacturer approval sheet before using the 25 V 10u 1210 flight alternative `GCJ32ER71E106KA18L` (decision 36).
 - Input polymer candidate `T598D476M025ATE060`: land pattern, converter ripple/loop checks and category-voltage limits remain applicable. Verify that the buck board separately provides the required ceramic input network (decisions 6 and 38).
 - Littelfuse shunts: confirm the manufacturer derating curves against decision 25 and obtain explicit operating-temperature limits; temperature-cycling test limits are not operating ratings. The 20m flight row still has no verified LCSC code. Cut-tape DigiKey codes are now recorded (decision 35).
@@ -324,6 +324,7 @@ Numbers are plain and unformatted; display formatting (thousands separator, perc
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.5.1 | 2026-11-23 | Flight 10p 0402 `GCM1555C1H100FA16D` active, released for the CM5 carrier v2r2 (decision 14) |
 | v0.5.0 | 2026-11-11 | One preferred row per value, package and grade (decision 36): 22n 0805 and 47n 1206 C0G defaults, 10u 1210 at 50 V in both grades; 4p7 tolerance as the exact fraction of ±0.1 pF and the 22n 0805 heights (decision 37); Littelfuse cut-tape DigiKey codes; superseded 47u 1411 flight proposal removed; TPSM5D1806 ceramic input requirement (decision 38); sections 2, 3 and 7 rewritten; tables regenerated |
 | v0.4.0 | 2026-11-09 | Shunts move to Littelfuse (decision 35): 20m `L4CA0612LR020FNR` / `…-A`, 50m `L4CC0306QLR050FNR` for both grades; TFT rows replaced; 2m flight row removed; dev gate exception for the TFT shunts dropped |
 | v0.3.8 | 2026-11-05 | Moved to `resources/catalog/passives/`; the link to the main README follows |
