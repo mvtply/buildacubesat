@@ -9075,7 +9075,7 @@
 		(at 73.976 189.349)
 		(descr "This footprint can be used with Tag-Connect TC2050-IDC-NL if unpopulated, or populated with straigh or right angle headers, like CNC Tech  3220-10-0200-00 or Samtec FTSH-105-01-L-D-RA-K.")
 		(tags "tag connect cortex swd jtag")
-		(property "Reference" "X1"
+		(property "Reference" "J11"
 			(at 1.05 -6.4 180)
 			(layer "F.SilkS")
 			(uuid "ec106708-6ca5-57a5-a356-c6c4c12c8638")
@@ -9086,7 +9086,7 @@
 				)
 			)
 		)
-		(property "Value" "FTSH-105-01-F-D-RA-K"
+		(property "Value" "Conn_ARM_JTAG_SWD_10"
 			(at 0 7.8 0)
 			(layer "F.Fab")
 			(uuid "1490da9b-b7b5-54cf-8073-b0b477d50461")
@@ -9097,7 +9097,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://infocenter.arm.com/help/topic/com.arm.doc.ddi0314h/DDI0314H_coresight_components_trm.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9109,7 +9109,7 @@
 				)
 			)
 		)
-		(property "Description" "Stand-in for a catalog part without a library symbol (catalog showcase projects)"
+		(property "Description" "Cortex Debug Connector, standard ARM Cortex-M SWD and JTAG interface"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9680,8 +9680,9 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.2460629921)
 			(thermal_bridge_angle 45)
-			(net "unconnected-(X1-Pad1)")
-			(pintype "passive+no_connect")
+			(net "unconnected-(J11-VTref-Pad1)")
+			(pinfunction "VTref_1")
+			(pintype "power_in+no_connect")
 			(uuid "51d41528-2357-57f8-a497-7e02819ed0a1")
 		)
 		(pad "2" thru_hole custom
@@ -9708,8 +9709,9 @@
 					(fill yes)
 				)
 			)
-			(net "unconnected-(X1-Pad2)")
-			(pintype "passive+no_connect")
+			(net "unconnected-(J11-SWDIO{slash}TMS-Pad2)")
+			(pinfunction "SWDIO/TMS_2")
+			(pintype "bidirectional+no_connect")
 			(uuid "53005963-1eb7-5688-8bd4-5fbfab1dc4a2")
 		)
 		(pad "3" thru_hole custom
@@ -9762,6 +9764,9 @@
 					(fill yes)
 				)
 			)
+			(net "unconnected-(J11-SWCLK{slash}TCK-Pad4)")
+			(pinfunction "SWCLK/TCK_4")
+			(pintype "output+no_connect")
 			(uuid "8f7de8d4-3be5-5a8f-ab28-7628860fcfd5")
 		)
 		(pad "5" thru_hole custom
@@ -9814,6 +9819,9 @@
 					(fill yes)
 				)
 			)
+			(net "unconnected-(J11-SWO{slash}TDO-Pad6)")
+			(pinfunction "SWO/TDO_6")
+			(pintype "input+no_connect")
 			(uuid "96a9b08f-f748-5131-80aa-758a5417b4c0")
 		)
 		(pad "7" thru_hole custom
@@ -9840,6 +9848,9 @@
 					(fill yes)
 				)
 			)
+			(net "unconnected-(J11-KEY-Pad7)")
+			(pinfunction "KEY_7")
+			(pintype "no_connect")
 			(uuid "f3765aac-b9db-59f8-b127-6a4e1f381401")
 		)
 		(pad "8" thru_hole custom
@@ -9866,6 +9877,9 @@
 					(fill yes)
 				)
 			)
+			(net "unconnected-(J11-NC{slash}TDI-Pad8)")
+			(pinfunction "NC/TDI_8")
+			(pintype "output+no_connect")
 			(uuid "8fb300c5-8583-5ec5-82c0-978b4529ba0d")
 		)
 		(pad "9" thru_hole custom
@@ -9892,6 +9906,9 @@
 					(fill yes)
 				)
 			)
+			(net "unconnected-(J11-GNDDetect-Pad9)")
+			(pinfunction "GNDDetect_9")
+			(pintype "passive+no_connect")
 			(uuid "ddcbdc49-45c3-5341-a16a-e9d260d83c06")
 		)
 		(pad "10" thru_hole custom
@@ -9918,6 +9935,9 @@
 					(fill yes)
 				)
 			)
+			(net "unconnected-(J11-~{RESET}-Pad10)")
+			(pinfunction "~{RESET}_10")
+			(pintype "open_collector+no_connect")
 			(uuid "2157d345-9c97-5c79-bfc7-1df8ca8b7f19")
 		)
 		(zone
@@ -9999,7 +10019,7 @@
 		(at 86.046 183.27)
 		(descr "Through hole angled pin header, 1x02, 2.54mm pitch, 6mm pin length, single row")
 		(tags "Through hole angled pin header THT 1x02 2.54mm single row")
-		(property "Reference" "X2"
+		(property "Reference" "JP1"
 			(at 4.385 -2.27 0)
 			(layer "F.SilkS")
 			(uuid "befcb3d3-b8b2-5505-8a5b-c44f32c3330d")
@@ -10010,7 +10030,7 @@
 				)
 			)
 		)
-		(property "Value" "61300211021"
+		(property "Value" "Jumper_2_Open"
 			(at 4.385 4.81 0)
 			(layer "F.Fab")
 			(uuid "27d7e499-b045-5dca-9894-a34b821d209d")
@@ -10033,7 +10053,7 @@
 				)
 			)
 		)
-		(property "Description" "Stand-in for a catalog part without a library symbol (catalog showcase projects)"
+		(property "Description" "Jumper, 2-pole, open"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10381,7 +10401,8 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "unconnected-(X2-Pad1)")
+			(net "unconnected-(JP1-A-Pad1)")
+			(pinfunction "A_1")
 			(pintype "passive+no_connect")
 			(uuid "615894e3-349a-5c46-946b-cdbf92eef5bb")
 		)
@@ -10391,7 +10412,8 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "unconnected-(X2-Pad2)")
+			(net "unconnected-(JP1-B-Pad2)")
+			(pinfunction "B_2")
 			(pintype "passive+no_connect")
 			(uuid "0697ba65-246b-5d2f-b087-f121b91d2287")
 		)
@@ -10414,7 +10436,7 @@
 		(at 112.486 195.35)
 		(descr "Pad array on the EPS main board to which 25x25mm modules can be soldered. Alternatively, it can be populated with 4 pcs of 1x08 sockets (Würth Elektronik 61300811821 or similar).")
 		(tags "bac")
-		(property "Reference" "J11"
+		(property "Reference" "J12"
 			(at 0 -14.3 0)
 			(layer "F.SilkS")
 			(uuid "2618545d-7240-5950-b9b1-84f2707da991")
@@ -11175,7 +11197,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad1)")
+			(net "unconnected-(J12-Pad1)")
 			(pinfunction "1_1")
 			(pintype "passive+no_connect")
 			(uuid "7b035435-4f4d-559b-90dd-3092cffb5d3f")
@@ -11201,7 +11223,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad2)")
+			(net "unconnected-(J12-Pad2)")
 			(pinfunction "2_2")
 			(pintype "passive+no_connect")
 			(uuid "cd98b74c-44ae-52a5-a9ed-2b0ae2265155")
@@ -11227,7 +11249,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad3)")
+			(net "unconnected-(J12-Pad3)")
 			(pinfunction "3_3")
 			(pintype "passive+no_connect")
 			(uuid "b0f93d97-b4ec-5aa0-8a70-736d38a06aad")
@@ -11253,7 +11275,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad4)")
+			(net "unconnected-(J12-Pad4)")
 			(pinfunction "4_4")
 			(pintype "passive+no_connect")
 			(uuid "197dfa20-8a00-5620-ac58-b8f3a352bb75")
@@ -11279,7 +11301,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad5)")
+			(net "unconnected-(J12-Pad5)")
 			(pinfunction "5_5")
 			(pintype "passive+no_connect")
 			(uuid "d0f8d46a-7516-594c-be5e-03faa2d75cce")
@@ -11305,7 +11327,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad6)")
+			(net "unconnected-(J12-Pad6)")
 			(pinfunction "6_6")
 			(pintype "passive+no_connect")
 			(uuid "e6075d58-db18-51d7-b024-931fd8a165eb")
@@ -11331,7 +11353,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad7)")
+			(net "unconnected-(J12-Pad7)")
 			(pinfunction "7_7")
 			(pintype "passive+no_connect")
 			(uuid "05f37170-c305-529e-b322-264d01e63a98")
@@ -11357,7 +11379,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad8)")
+			(net "unconnected-(J12-Pad8)")
 			(pinfunction "8_8")
 			(pintype "passive+no_connect")
 			(uuid "020f8da4-4eda-51cf-aeae-34f71f314ab8")
@@ -11383,7 +11405,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad9)")
+			(net "unconnected-(J12-Pad9)")
 			(pinfunction "9_9")
 			(pintype "passive+no_connect")
 			(uuid "718f4f8b-0ef9-51bf-98c8-fbe50c4fd161")
@@ -11409,7 +11431,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad10)")
+			(net "unconnected-(J12-Pad10)")
 			(pinfunction "10_10")
 			(pintype "passive+no_connect")
 			(uuid "ebd326ca-e87e-50b2-95de-336595ec5447")
@@ -11435,7 +11457,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad11)")
+			(net "unconnected-(J12-Pad11)")
 			(pinfunction "11_11")
 			(pintype "passive+no_connect")
 			(uuid "3da4f8b8-d430-5013-97ca-4e58fc2a540f")
@@ -11461,7 +11483,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad12)")
+			(net "unconnected-(J12-Pad12)")
 			(pinfunction "12_12")
 			(pintype "passive+no_connect")
 			(uuid "0c135014-4c40-5a1e-92da-90326044ad54")
@@ -11487,7 +11509,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad13)")
+			(net "unconnected-(J12-Pad13)")
 			(pinfunction "13_13")
 			(pintype "passive+no_connect")
 			(uuid "ce276a0b-9c90-5cae-8df5-7c81b73cd14c")
@@ -11513,7 +11535,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad14)")
+			(net "unconnected-(J12-Pad14)")
 			(pinfunction "14_14")
 			(pintype "passive+no_connect")
 			(uuid "707e4803-4790-57a8-9fdb-249e8261cffe")
@@ -11539,7 +11561,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad15)")
+			(net "unconnected-(J12-Pad15)")
 			(pinfunction "15_15")
 			(pintype "passive+no_connect")
 			(uuid "b69e8ade-4fc2-58e8-869b-51acbadf9e1f")
@@ -11565,7 +11587,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad16)")
+			(net "unconnected-(J12-Pad16)")
 			(pinfunction "16_16")
 			(pintype "passive+no_connect")
 			(uuid "0edd938a-5499-54c5-aedc-277fdc17ef09")
@@ -11591,7 +11613,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad17)")
+			(net "unconnected-(J12-Pad17)")
 			(pinfunction "17_17")
 			(pintype "passive+no_connect")
 			(uuid "66dce311-9826-5ed7-9151-110515655fd6")
@@ -11617,7 +11639,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad18)")
+			(net "unconnected-(J12-Pad18)")
 			(pinfunction "18_18")
 			(pintype "passive+no_connect")
 			(uuid "d3a91808-eb1a-5135-870c-fcc4c86881cd")
@@ -11643,7 +11665,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad19)")
+			(net "unconnected-(J12-Pad19)")
 			(pinfunction "19_19")
 			(pintype "passive+no_connect")
 			(uuid "557d5f15-0e66-5dd3-b7a8-58345c8b4d9c")
@@ -11669,7 +11691,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad20)")
+			(net "unconnected-(J12-Pad20)")
 			(pinfunction "20_20")
 			(pintype "passive+no_connect")
 			(uuid "5fa51286-f646-5453-a7e9-4043db93ad60")
@@ -11695,7 +11717,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad21)")
+			(net "unconnected-(J12-Pad21)")
 			(pinfunction "21_21")
 			(pintype "passive+no_connect")
 			(uuid "fc6cc498-83d0-5397-8d99-56f8d54e4e01")
@@ -11721,7 +11743,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad22)")
+			(net "unconnected-(J12-Pad22)")
 			(pinfunction "22_22")
 			(pintype "passive+no_connect")
 			(uuid "7bf022af-761d-5c73-8a70-d5fe47c9954d")
@@ -11747,7 +11769,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad23)")
+			(net "unconnected-(J12-Pad23)")
 			(pinfunction "23_23")
 			(pintype "passive+no_connect")
 			(uuid "8ea45787-a1c8-5d78-9aff-03550fd72dcf")
@@ -11773,7 +11795,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad24)")
+			(net "unconnected-(J12-Pad24)")
 			(pinfunction "24_24")
 			(pintype "passive+no_connect")
 			(uuid "bbdd0e27-c9be-5ea3-b456-86ecc4c68de9")
@@ -11799,7 +11821,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad25)")
+			(net "unconnected-(J12-Pad25)")
 			(pinfunction "25_25")
 			(pintype "passive+no_connect")
 			(uuid "3e1ce1f5-2d4e-5f90-b505-e8217ac3252a")
@@ -11825,7 +11847,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad26)")
+			(net "unconnected-(J12-Pad26)")
 			(pinfunction "26_26")
 			(pintype "passive+no_connect")
 			(uuid "eecdcd09-c048-5dd7-8125-412e4fa3a21e")
@@ -11851,7 +11873,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad27)")
+			(net "unconnected-(J12-Pad27)")
 			(pinfunction "27_27")
 			(pintype "passive+no_connect")
 			(uuid "6cd7c924-2079-54e8-ab47-3155065a0a53")
@@ -11877,7 +11899,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad28)")
+			(net "unconnected-(J12-Pad28)")
 			(pinfunction "28_28")
 			(pintype "passive+no_connect")
 			(uuid "d496314c-9144-5ac0-b3f4-5627859bdab7")
@@ -11903,7 +11925,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad29)")
+			(net "unconnected-(J12-Pad29)")
 			(pinfunction "29_29")
 			(pintype "passive+no_connect")
 			(uuid "95101c36-4b5d-5618-bdf6-89a34d622539")
@@ -11929,7 +11951,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad30)")
+			(net "unconnected-(J12-Pad30)")
 			(pinfunction "30_30")
 			(pintype "passive+no_connect")
 			(uuid "162c9ef6-08b0-544d-afb4-2fd4668b17ef")
@@ -11955,7 +11977,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad31)")
+			(net "unconnected-(J12-Pad31)")
 			(pinfunction "31_31")
 			(pintype "passive+no_connect")
 			(uuid "7ccf9af4-d748-5711-9c5c-b3c2e9e610ce")
@@ -11981,7 +12003,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J11-Pad32)")
+			(net "unconnected-(J12-Pad32)")
 			(pinfunction "32_32")
 			(pintype "passive+no_connect")
 			(uuid "0b5b83b1-d28b-54ef-8b47-7b1d2a65080b")
@@ -12069,7 +12091,7 @@
 		(at 142.286 195.45)
 		(descr "Edge cuts for a solderable 25.4x25.4mm EPS v2 module. Alternatively, it can be populated with 4 pcs of 1x08 headers (Würth Elektronik 61300811121 or similar). See User.4 for component keepout.")
 		(tags "bac EPS")
-		(property "Reference" "X3"
+		(property "Reference" "J13"
 			(at -0.01 -13.3 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12081,7 +12103,7 @@
 				)
 			)
 		)
-		(property "Value" "61300811121"
+		(property "Value" "bac EPS v2 Module 32P Pad Array"
 			(at -0.01 16 0)
 			(layer "F.Fab")
 			(uuid "9dc9b235-cc7f-5045-b71f-09bb976dbbc6")
@@ -12104,7 +12126,7 @@
 				)
 			)
 		)
-		(property "Description" "Stand-in for a catalog part without a library symbol (catalog showcase projects)"
+		(property "Description" "Edge cuts for a solderable 25.4x25.4mm EPS v2 module. Alternatively, it can be populated with 4 pcs of 1x08 headers (Würth Elektronik 61300811121 or similar). See User.4 for component keepout."
 			(at -0.01 6.856625 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12546,7 +12568,8 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(X3-Pad1)")
+			(net "unconnected-(J13-Pin_1-Pad1)")
+			(pinfunction "Pin_1_1")
 			(pintype "passive+no_connect")
 			(uuid "7682422d-e2b7-5b14-a157-3120888f552b")
 		)
@@ -12588,7 +12611,8 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(X3-Pad1)")
+			(net "unconnected-(J13-Pin_1-Pad1)")
+			(pinfunction "Pin_1_1")
 			(pintype "passive+no_connect")
 			(uuid "b2a3cb2c-6eeb-54f1-a37a-d9f4a97d5178")
 		)
@@ -12610,7 +12634,8 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(X3-Pad2)")
+			(net "unconnected-(J13-Pin_2-Pad2)")
+			(pinfunction "Pin_2_2")
 			(pintype "passive+no_connect")
 			(uuid "8473f5a9-6bba-55e5-a7cc-2ac570fdeca6")
 		)
@@ -12652,7 +12677,8 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(X3-Pad2)")
+			(net "unconnected-(J13-Pin_2-Pad2)")
+			(pinfunction "Pin_2_2")
 			(pintype "passive+no_connect")
 			(uuid "12561ec9-efb9-5ec2-95e5-8fa2e2d2819f")
 		)
@@ -12674,6 +12700,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_3-Pad3)")
+			(pinfunction "Pin_3_3")
+			(pintype "passive+no_connect")
 			(uuid "5b073bad-0692-5653-a547-48a7f806e545")
 		)
 		(pad "3" thru_hole custom
@@ -12714,6 +12743,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_3-Pad3)")
+			(pinfunction "Pin_3_3")
+			(pintype "passive+no_connect")
 			(uuid "2b250803-91bf-5b04-a911-ee2a56101106")
 		)
 		(pad "4" thru_hole circle
@@ -12734,6 +12766,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_4-Pad4)")
+			(pinfunction "Pin_4_4")
+			(pintype "passive+no_connect")
 			(uuid "7163283f-7c40-5c11-92e5-435cbbd84fdb")
 		)
 		(pad "4" thru_hole custom
@@ -12774,6 +12809,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_4-Pad4)")
+			(pinfunction "Pin_4_4")
+			(pintype "passive+no_connect")
 			(uuid "00f00fcf-e6b4-5005-9b4c-1658406c4f4e")
 		)
 		(pad "5" thru_hole circle
@@ -12794,6 +12832,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_5-Pad5)")
+			(pinfunction "Pin_5_5")
+			(pintype "passive+no_connect")
 			(uuid "2df56590-7c19-550c-ae14-94b62c4debcd")
 		)
 		(pad "5" thru_hole custom
@@ -12834,6 +12875,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_5-Pad5)")
+			(pinfunction "Pin_5_5")
+			(pintype "passive+no_connect")
 			(uuid "1315e151-7058-52bd-a8e9-44c397d25bdf")
 		)
 		(pad "6" thru_hole circle
@@ -12854,6 +12898,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_6-Pad6)")
+			(pinfunction "Pin_6_6")
+			(pintype "passive+no_connect")
 			(uuid "658e27f2-a7cb-565c-a84f-95b0df86aa2b")
 		)
 		(pad "6" thru_hole custom
@@ -12894,6 +12941,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_6-Pad6)")
+			(pinfunction "Pin_6_6")
+			(pintype "passive+no_connect")
 			(uuid "e8e475d2-d809-53bc-8914-3a00f27341ec")
 		)
 		(pad "7" thru_hole circle
@@ -12914,6 +12964,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_7-Pad7)")
+			(pinfunction "Pin_7_7")
+			(pintype "passive+no_connect")
 			(uuid "2ce37869-c505-5171-8dd6-9ab5c22e2845")
 		)
 		(pad "7" thru_hole custom
@@ -12954,6 +13007,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_7-Pad7)")
+			(pinfunction "Pin_7_7")
+			(pintype "passive+no_connect")
 			(uuid "3b3e563f-cb09-5947-a809-6b2ce5ed81e3")
 		)
 		(pad "8" thru_hole circle
@@ -12974,6 +13030,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_8-Pad8)")
+			(pinfunction "Pin_8_8")
+			(pintype "passive+no_connect")
 			(uuid "a0fa062b-43c8-5cc4-9fac-b54a9e5a6e7c")
 		)
 		(pad "8" thru_hole custom
@@ -13014,6 +13073,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_8-Pad8)")
+			(pinfunction "Pin_8_8")
+			(pintype "passive+no_connect")
 			(uuid "9f50be88-c448-5ef3-87d5-ffe10046481b")
 		)
 		(pad "9" thru_hole custom
@@ -13053,6 +13115,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_9-Pad9)")
+			(pinfunction "Pin_9_9")
+			(pintype "passive+no_connect")
 			(uuid "f5521af1-7fab-56c0-8b77-015e4abff022")
 		)
 		(pad "9" thru_hole circle
@@ -13073,6 +13138,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_9-Pad9)")
+			(pinfunction "Pin_9_9")
+			(pintype "passive+no_connect")
 			(uuid "d3de03a2-bd9c-56d3-9cbd-f20569f2c321")
 		)
 		(pad "10" thru_hole custom
@@ -13113,6 +13181,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_10-Pad10)")
+			(pinfunction "Pin_10_10")
+			(pintype "passive+no_connect")
 			(uuid "c4faadd3-7758-5000-af21-59e7002b5a38")
 		)
 		(pad "10" thru_hole circle
@@ -13133,6 +13204,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_10-Pad10)")
+			(pinfunction "Pin_10_10")
+			(pintype "passive+no_connect")
 			(uuid "349a7e3a-43b4-5c47-916c-f75e57d24215")
 		)
 		(pad "11" thru_hole custom
@@ -13173,6 +13247,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_11-Pad11)")
+			(pinfunction "Pin_11_11")
+			(pintype "passive+no_connect")
 			(uuid "096df985-c4df-5608-96ff-2b109c3134bb")
 		)
 		(pad "11" thru_hole circle
@@ -13193,6 +13270,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_11-Pad11)")
+			(pinfunction "Pin_11_11")
+			(pintype "passive+no_connect")
 			(uuid "2ea3f2d9-8581-59c8-bccb-18afa056be17")
 		)
 		(pad "12" thru_hole custom
@@ -13233,6 +13313,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_12-Pad12)")
+			(pinfunction "Pin_12_12")
+			(pintype "passive+no_connect")
 			(uuid "cec4f849-f8ca-532e-871b-1b12de3b1250")
 		)
 		(pad "12" thru_hole circle
@@ -13253,6 +13336,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_12-Pad12)")
+			(pinfunction "Pin_12_12")
+			(pintype "passive+no_connect")
 			(uuid "bc7f810a-9be7-5383-bacc-fb1bba26eece")
 		)
 		(pad "13" thru_hole custom
@@ -13293,6 +13379,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_13-Pad13)")
+			(pinfunction "Pin_13_13")
+			(pintype "passive+no_connect")
 			(uuid "2ac515a2-52e7-5620-9e50-45a33efc049f")
 		)
 		(pad "13" thru_hole circle
@@ -13313,6 +13402,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_13-Pad13)")
+			(pinfunction "Pin_13_13")
+			(pintype "passive+no_connect")
 			(uuid "6b143e48-01e3-5cae-83fd-0c4a139050ad")
 		)
 		(pad "14" thru_hole custom
@@ -13353,6 +13445,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_14-Pad14)")
+			(pinfunction "Pin_14_14")
+			(pintype "passive+no_connect")
 			(uuid "e9ac0cc4-4ff4-561d-9cef-4a0b0bc339b7")
 		)
 		(pad "14" thru_hole circle
@@ -13373,6 +13468,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_14-Pad14)")
+			(pinfunction "Pin_14_14")
+			(pintype "passive+no_connect")
 			(uuid "716839cd-f1cd-5a92-91ae-c802c0604e91")
 		)
 		(pad "15" thru_hole custom
@@ -13413,6 +13511,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_15-Pad15)")
+			(pinfunction "Pin_15_15")
+			(pintype "passive+no_connect")
 			(uuid "a131ca4a-fd8e-58dd-bbe8-21a064f3e4d7")
 		)
 		(pad "15" thru_hole circle
@@ -13433,6 +13534,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_15-Pad15)")
+			(pinfunction "Pin_15_15")
+			(pintype "passive+no_connect")
 			(uuid "60678166-9e13-5e25-9967-8291c571e5f3")
 		)
 		(pad "16" thru_hole custom
@@ -13473,6 +13577,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_16-Pad16)")
+			(pinfunction "Pin_16_16")
+			(pintype "passive+no_connect")
 			(uuid "3a54abb5-fdb4-5f74-b8c2-a431cc29fbb1")
 		)
 		(pad "16" thru_hole circle
@@ -13493,6 +13600,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_16-Pad16)")
+			(pinfunction "Pin_16_16")
+			(pintype "passive+no_connect")
 			(uuid "a5253f62-0e46-58e5-93f7-c0ee10be4eb3")
 		)
 		(pad "17" thru_hole custom
@@ -13533,6 +13643,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_17-Pad17)")
+			(pinfunction "Pin_17_17")
+			(pintype "passive+no_connect")
 			(uuid "0c251c65-f0d5-5310-a64a-f10db5e2acb0")
 		)
 		(pad "17" thru_hole circle
@@ -13553,6 +13666,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_17-Pad17)")
+			(pinfunction "Pin_17_17")
+			(pintype "passive+no_connect")
 			(uuid "91bff698-6e91-5ca1-b67f-b612dcb3c8e4")
 		)
 		(pad "18" thru_hole custom
@@ -13593,6 +13709,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_18-Pad18)")
+			(pinfunction "Pin_18_18")
+			(pintype "passive+no_connect")
 			(uuid "364a650f-374b-5f40-b0c1-213332898e80")
 		)
 		(pad "18" thru_hole circle
@@ -13613,6 +13732,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_18-Pad18)")
+			(pinfunction "Pin_18_18")
+			(pintype "passive+no_connect")
 			(uuid "ce35b5dc-5d0b-5d4b-be10-818e52e3e2ba")
 		)
 		(pad "19" thru_hole custom
@@ -13653,6 +13775,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_19-Pad19)")
+			(pinfunction "Pin_19_19")
+			(pintype "passive+no_connect")
 			(uuid "e829ce42-6db6-59e1-b575-5d2629475635")
 		)
 		(pad "19" thru_hole circle
@@ -13673,6 +13798,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_19-Pad19)")
+			(pinfunction "Pin_19_19")
+			(pintype "passive+no_connect")
 			(uuid "a1bafea7-7eea-5e42-a9ec-63e41b1874db")
 		)
 		(pad "20" thru_hole custom
@@ -13713,6 +13841,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_20-Pad20)")
+			(pinfunction "Pin_20_20")
+			(pintype "passive+no_connect")
 			(uuid "073efd79-640d-577e-b7a2-59f576f890dc")
 		)
 		(pad "20" thru_hole circle
@@ -13733,6 +13864,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_20-Pad20)")
+			(pinfunction "Pin_20_20")
+			(pintype "passive+no_connect")
 			(uuid "6e4334c9-e6b6-5554-914e-fca067f2a6c3")
 		)
 		(pad "21" thru_hole custom
@@ -13773,6 +13907,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_21-Pad21)")
+			(pinfunction "Pin_21_21")
+			(pintype "passive+no_connect")
 			(uuid "23d93f4e-507e-5147-965b-24e4c0a53e8f")
 		)
 		(pad "21" thru_hole circle
@@ -13793,6 +13930,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_21-Pad21)")
+			(pinfunction "Pin_21_21")
+			(pintype "passive+no_connect")
 			(uuid "2c0dc64d-53c0-5aba-9bdc-fc1c61396b69")
 		)
 		(pad "22" thru_hole custom
@@ -13833,6 +13973,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_22-Pad22)")
+			(pinfunction "Pin_22_22")
+			(pintype "passive+no_connect")
 			(uuid "ee95d9e3-06e1-54a0-8943-387dccba592a")
 		)
 		(pad "22" thru_hole circle
@@ -13853,6 +13996,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_22-Pad22)")
+			(pinfunction "Pin_22_22")
+			(pintype "passive+no_connect")
 			(uuid "aadc14ae-5cae-5692-9224-eaf81e861421")
 		)
 		(pad "23" thru_hole custom
@@ -13893,6 +14039,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_23-Pad23)")
+			(pinfunction "Pin_23_23")
+			(pintype "passive+no_connect")
 			(uuid "d8596198-088e-5d1f-a04d-bf42884a2c42")
 		)
 		(pad "23" thru_hole circle
@@ -13913,6 +14062,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_23-Pad23)")
+			(pinfunction "Pin_23_23")
+			(pintype "passive+no_connect")
 			(uuid "c49ebadc-45b3-5095-b814-dde887dfbbb2")
 		)
 		(pad "24" thru_hole custom
@@ -13953,6 +14105,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_24-Pad24)")
+			(pinfunction "Pin_24_24")
+			(pintype "passive+no_connect")
 			(uuid "d50e906d-ae80-5605-997e-952ed6641b71")
 		)
 		(pad "24" thru_hole circle
@@ -13973,6 +14128,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_24-Pad24)")
+			(pinfunction "Pin_24_24")
+			(pintype "passive+no_connect")
 			(uuid "20792427-2e20-5d1d-9fdc-f7b636891a76")
 		)
 		(pad "25" thru_hole circle
@@ -13993,6 +14151,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_25-Pad25)")
+			(pinfunction "Pin_25_25")
+			(pintype "passive+no_connect")
 			(uuid "27f1149c-2ebd-5140-a51f-12fdb587f693")
 		)
 		(pad "25" thru_hole custom
@@ -14033,6 +14194,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_25-Pad25)")
+			(pinfunction "Pin_25_25")
+			(pintype "passive+no_connect")
 			(uuid "d52a6ac5-b4e3-5cee-b954-de47f7bd0189")
 		)
 		(pad "26" thru_hole circle
@@ -14053,6 +14217,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_26-Pad26)")
+			(pinfunction "Pin_26_26")
+			(pintype "passive+no_connect")
 			(uuid "35756cc6-0151-503f-a214-2ef8abda8cdf")
 		)
 		(pad "26" thru_hole custom
@@ -14093,6 +14260,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_26-Pad26)")
+			(pinfunction "Pin_26_26")
+			(pintype "passive+no_connect")
 			(uuid "1a9eed09-79bf-5eef-bf4b-6a5d3cc56f82")
 		)
 		(pad "27" thru_hole circle
@@ -14113,6 +14283,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_27-Pad27)")
+			(pinfunction "Pin_27_27")
+			(pintype "passive+no_connect")
 			(uuid "08a82dec-80ea-52d9-8553-ced1bd2f8964")
 		)
 		(pad "27" thru_hole custom
@@ -14153,6 +14326,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_27-Pad27)")
+			(pinfunction "Pin_27_27")
+			(pintype "passive+no_connect")
 			(uuid "c591dd93-25fd-5076-867f-1da29392efef")
 		)
 		(pad "28" thru_hole circle
@@ -14173,6 +14349,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_28-Pad28)")
+			(pinfunction "Pin_28_28")
+			(pintype "passive+no_connect")
 			(uuid "a209c52f-d687-5953-916e-a77f4293b1bb")
 		)
 		(pad "28" thru_hole custom
@@ -14213,6 +14392,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_28-Pad28)")
+			(pinfunction "Pin_28_28")
+			(pintype "passive+no_connect")
 			(uuid "1ef8a698-97db-598c-854e-5b20e7786ff4")
 		)
 		(pad "29" thru_hole circle
@@ -14233,6 +14415,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_29-Pad29)")
+			(pinfunction "Pin_29_29")
+			(pintype "passive+no_connect")
 			(uuid "886cbb5e-2ba0-574d-a9be-dc88805f16c7")
 		)
 		(pad "29" thru_hole custom
@@ -14273,6 +14458,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_29-Pad29)")
+			(pinfunction "Pin_29_29")
+			(pintype "passive+no_connect")
 			(uuid "5872f9e9-f481-573b-a952-98fbf0b40c08")
 		)
 		(pad "30" thru_hole circle
@@ -14293,6 +14481,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_30-Pad30)")
+			(pinfunction "Pin_30_30")
+			(pintype "passive+no_connect")
 			(uuid "5c402821-0b52-5705-a8f5-d8674a0ff6e0")
 		)
 		(pad "30" thru_hole custom
@@ -14333,6 +14524,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_30-Pad30)")
+			(pinfunction "Pin_30_30")
+			(pintype "passive+no_connect")
 			(uuid "09e1b7a7-5e09-587e-9990-9933845b81d7")
 		)
 		(pad "31" thru_hole circle
@@ -14353,6 +14547,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_31-Pad31)")
+			(pinfunction "Pin_31_31")
+			(pintype "passive+no_connect")
 			(uuid "7f0277fc-3b76-5fcd-8109-088a2c96913f")
 		)
 		(pad "31" thru_hole custom
@@ -14393,6 +14590,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_31-Pad31)")
+			(pinfunction "Pin_31_31")
+			(pintype "passive+no_connect")
 			(uuid "c3b5c166-3c9c-508d-bea0-ef237a34d0b4")
 		)
 		(pad "32" thru_hole circle
@@ -14413,6 +14613,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_32-Pad32)")
+			(pinfunction "Pin_32_32")
+			(pintype "passive+no_connect")
 			(uuid "31ade009-110d-5f5c-be0b-42456b6e69c5")
 		)
 		(pad "32" thru_hole custom
@@ -14453,6 +14656,9 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
+			(net "unconnected-(J13-Pin_32-Pad32)")
+			(pinfunction "Pin_32_32")
+			(pintype "passive+no_connect")
 			(uuid "efd85024-2638-5784-9b46-4a7caf7be5b6")
 		)
 		(zone
@@ -14675,7 +14881,7 @@
 		(at 162.736 188.275)
 		(descr "2 position pad array for soldering in coplanar pins. Mill-Max 3320-0-00-15-00-00-03-0. Includes V-cut line for panelization on User.Comments. Edge cut positioning guide is included on the User.Drawings layer.")
 		(tags "bac")
-		(property "Reference" "J12"
+		(property "Reference" "J14"
 			(at 0 -4.6 0)
 			(layer "F.SilkS")
 			(uuid "043b689f-11c3-5d5c-8b74-ca621516e79d")
@@ -14890,7 +15096,7 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.1)
 			(thermal_bridge_angle 45)
-			(net "unconnected-(J12-Pin_1-Pad1)")
+			(net "unconnected-(J14-Pin_1-Pad1)")
 			(pinfunction "Pin_1_1")
 			(pintype "output+no_connect")
 			(uuid "189dd4a2-92b5-5193-b878-adcb26347dbb")
@@ -14903,7 +15109,7 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.1)
 			(thermal_bridge_angle 45)
-			(net "unconnected-(J12-Pin_2-Pad2)")
+			(net "unconnected-(J14-Pin_2-Pad2)")
 			(pinfunction "Pin_2_2")
 			(pintype "output+no_connect")
 			(uuid "b4a41c0a-1ced-56e0-8afb-b603cb31f447")
@@ -14951,7 +15157,7 @@
 		(at 172.036 183.6)
 		(descr "2 position hole array for press-fit or solder receptacles. Mill-Max 0337-0-67-80-15-27-10-0")
 		(tags "bac")
-		(property "Reference" "J13"
+		(property "Reference" "J15"
 			(at 0 -2.1 0)
 			(layer "F.SilkS")
 			(uuid "3e536790-4f76-571f-a0e2-781951e1d914")
@@ -15214,7 +15420,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J13-Pin_1-Pad1)")
+			(net "unconnected-(J15-Pin_1-Pad1)")
 			(pinfunction "Pin_1_1")
 			(pintype "passive+no_connect")
 			(uuid "44e6172c-8e9d-572a-a3c1-f056d5781bed")
@@ -15227,7 +15433,7 @@
 			(remove_unused_layers yes)
 			(keep_end_layers yes)
 			(roundrect_rratio 0.125)
-			(net "unconnected-(J13-Pin_2-Pad2)")
+			(net "unconnected-(J15-Pin_2-Pad2)")
 			(pinfunction "Pin_2_2")
 			(pintype "passive+no_connect")
 			(uuid "d50ef830-97b1-5ba6-931d-a9b2ab5213c4")
@@ -15290,7 +15496,7 @@
 		(at 179.636 183.6)
 		(descr "2 position hole array for press-fit or solder receptacles. Mill-Max 0337-0-67-80-15-27-10-0")
 		(tags "bac")
-		(property "Reference" "J14"
+		(property "Reference" "J16"
 			(at 0 -2.1 0)
 			(layer "F.SilkS")
 			(uuid "25cd12df-a147-58f7-9cb0-1ff1838a3c90")
@@ -15553,7 +15759,7 @@
 				(allow_two_segments yes)
 				(prefer_zone_connections yes)
 			)
-			(net "unconnected-(J14-Pin_1-Pad1)")
+			(net "unconnected-(J16-Pin_1-Pad1)")
 			(pinfunction "Pin_1_1")
 			(pintype "passive+no_connect")
 			(uuid "e25cfecd-9ccc-58fd-ba30-89176d940074")
@@ -15566,7 +15772,7 @@
 			(remove_unused_layers yes)
 			(keep_end_layers yes)
 			(roundrect_rratio 0.125)
-			(net "unconnected-(J14-Pin_2-Pad2)")
+			(net "unconnected-(J16-Pin_2-Pad2)")
 			(pinfunction "Pin_2_2")
 			(pintype "passive+no_connect")
 			(uuid "976a932f-a792-5169-8bd3-bbb0ff4d357b")
@@ -15623,12 +15829,23 @@
 			)
 		)
 	)
+	(gr_text "Other Parts 4"
+		(at 34.55 216.4 0)
+		(layer "F.SilkS")
+		(uuid "d59aca00-e817-593d-82aa-0bc3ba6a629e")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
 	(footprint "bac KiCad Library Footprints v1:Keystone-5136"
 		(layer "F.Cu")
 		(uuid "a3ed6b5e-dbf1-567d-aa88-9a93562151aa")
-		(at 188.436 185.5)
+		(at 33.5 223.4)
 		(descr "Battery contact dome for 18650 EPS v1 battery contact PCB.")
-		(property "Reference" "X4"
+		(property "Reference" "H1"
 			(at 0 -4 0)
 			(layer "F.SilkS")
 			(uuid "15113596-a214-51b3-ad8f-f09c2c815719")
@@ -15639,7 +15856,7 @@
 				)
 			)
 		)
-		(property "Value" "5136"
+		(property "Value" "MountingHole_Pad"
 			(at 0 4.2 0)
 			(layer "F.Fab")
 			(uuid "e6a73a94-5279-5e17-a573-ebd1da7e5d88")
@@ -15662,7 +15879,7 @@
 				)
 			)
 		)
-		(property "Description" "Stand-in for a catalog part without a library symbol (catalog showcase projects)"
+		(property "Description" "Mounting Hole with connection"
 			(at 0 4.3 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15686,9 +15903,9 @@
 				)
 			)
 		)
-		(path "/fe220b03-8018-5186-bd92-6f7c39c3007e/0b6068e4-9075-5b05-9a0a-a01f0fec5ccd")
-		(sheetname "/Other Parts 3/")
-		(sheetfile "other-03.kicad_sch")
+		(path "/47cc89b3-ad39-5f04-91c6-905558c7a5da/0b6068e4-9075-5b05-9a0a-a01f0fec5ccd")
+		(sheetname "/Other Parts 4/")
+		(sheetfile "other-04.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -15717,40 +15934,45 @@
 			(at -2.74 -2.74)
 			(size 1.5 1.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "unconnected-(X4-Pad1)")
-			(pintype "passive+no_connect")
+			(net "unconnected-(H1-Pad1)")
+			(pinfunction "1_1")
+			(pintype "input+no_connect")
 			(uuid "c13f9405-98cb-542a-8c69-4c0b92825048")
 		)
 		(pad "1" smd circle
 			(at -2.74 2.74)
 			(size 1.5 1.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "unconnected-(X4-Pad1)")
-			(pintype "passive+no_connect")
+			(net "unconnected-(H1-Pad1)")
+			(pinfunction "1_1")
+			(pintype "input+no_connect")
 			(uuid "27389794-d441-5933-991a-5c334a0d4efb")
 		)
 		(pad "1" smd circle
 			(at 0 0)
 			(size 1.5 1.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "unconnected-(X4-Pad1)")
-			(pintype "passive+no_connect")
+			(net "unconnected-(H1-Pad1)")
+			(pinfunction "1_1")
+			(pintype "input+no_connect")
 			(uuid "16ed60f9-4b7c-509f-9322-f2d20a95b4d0")
 		)
 		(pad "1" smd circle
 			(at 2.74 -2.74)
 			(size 1.5 1.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "unconnected-(X4-Pad1)")
-			(pintype "passive+no_connect")
+			(net "unconnected-(H1-Pad1)")
+			(pinfunction "1_1")
+			(pintype "input+no_connect")
 			(uuid "8a17bb16-f54d-56a3-a39f-a99bbd769282")
 		)
 		(pad "1" smd circle
 			(at 2.74 2.74)
 			(size 1.5 1.5)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "unconnected-(X4-Pad1)")
-			(pintype "passive+no_connect")
+			(net "unconnected-(H1-Pad1)")
+			(pinfunction "1_1")
+			(pintype "input+no_connect")
 			(uuid "80ed1c67-7a90-5866-be8e-f451a17bce93")
 		)
 		(embedded_fonts no)
@@ -15769,7 +15991,7 @@
 	(footprint "bac KiCad Library Footprints v1:Keystone-2998"
 		(layer "F.Cu")
 		(uuid "872ebd85-c6ca-5005-a934-268d5bc37c63")
-		(at 200.736 186.2)
+		(at 45.8 224.1)
 		(descr "Battery Retainer Coin, 6.8mm 1x 6.8x2.1mm cell")
 		(property "Reference" "BT1"
 			(at 0 3.6 0)
@@ -15830,9 +16052,9 @@
 				)
 			)
 		)
-		(path "/fe220b03-8018-5186-bd92-6f7c39c3007e/ca71a4bd-ee24-585d-8b7c-906454c7e12d")
-		(sheetname "/Other Parts 3/")
-		(sheetfile "other-03.kicad_sch")
+		(path "/47cc89b3-ad39-5f04-91c6-905558c7a5da/ca71a4bd-ee24-585d-8b7c-906454c7e12d")
+		(sheetname "/Other Parts 4/")
+		(sheetfile "other-04.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16074,7 +16296,7 @@
 	(footprint "bac KiCad Library Footprints v1:CK-KMS223GP-LFG"
 		(layer "F.Cu")
 		(uuid "e7dc3403-12d0-54df-af76-16f527538059")
-		(at 212.597 183.651)
+		(at 57.661 221.551)
 		(descr "Tactile Switch SPST-NO Side Actuated Surface Mount, Right Angle")
 		(tags "KMS231GPLFS ")
 		(property "Reference" "SW1"
@@ -16135,9 +16357,9 @@
 				)
 			)
 		)
-		(path "/fe220b03-8018-5186-bd92-6f7c39c3007e/098206c3-c6a6-51a4-b0c5-678ff4f6d759")
-		(sheetname "/Other Parts 3/")
-		(sheetfile "other-03.kicad_sch")
+		(path "/47cc89b3-ad39-5f04-91c6-905558c7a5da/098206c3-c6a6-51a4-b0c5-678ff4f6d759")
+		(sheetname "/Other Parts 4/")
+		(sheetfile "other-04.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16579,7 +16801,7 @@
 	(footprint "bac KiCad Library Footprints v1:Aratas-D3SH-A1R1"
 		(layer "F.Cu")
 		(uuid "4c42aade-c173-57e4-b27a-6b984d0e5fb6")
-		(at 221.112 185.204)
+		(at 66.175 223.104)
 		(descr "Switch SPST-NO Surface Mount, Right Angle")
 		(tags "D3SH-A1R1 ")
 		(property "Reference" "SW2"
@@ -16640,9 +16862,9 @@
 				)
 			)
 		)
-		(path "/fe220b03-8018-5186-bd92-6f7c39c3007e/bf6daae8-a5eb-5b1b-9c01-f11c8803a3b2")
-		(sheetname "/Other Parts 3/")
-		(sheetfile "other-03.kicad_sch")
+		(path "/47cc89b3-ad39-5f04-91c6-905558c7a5da/bf6daae8-a5eb-5b1b-9c01-f11c8803a3b2")
+		(sheetname "/Other Parts 4/")
+		(sheetfile "other-04.kicad_sch")
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.627 3.077)
@@ -16903,24 +17125,13 @@
 			)
 		)
 	)
-	(gr_text "Other Parts 4"
-		(at 34.55 216.4 0)
-		(layer "F.SilkS")
-		(uuid "d59aca00-e817-593d-82aa-0bc3ba6a629e")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.1)
-			)
-		)
-	)
 	(footprint "Button_Switch_SMD:SW_DIP_SPSTx01_Slide_Copal_CHS-01B_W7.62mm_P1.27mm"
 		(layer "F.Cu")
 		(uuid "beb3eb69-5eca-5e40-989e-b90c9ae75b7b")
-		(at 34.86 221.48)
+		(at 76.489 221.48)
 		(descr "SMD 1x-dip-switch SPST Copal_CHS-01B, Slide, row spacing 7.62 mm (300 mils), body size  (see http://www.nidec-copal-electronics.com/e/catalog/switch/chs.pdf), SMD")
 		(tags "SMD DIP Switch SPST Slide 7.62mm 300mil SMD")
-		(property "Reference" "X5"
+		(property "Reference" "SW3"
 			(at 0 -2.33 0)
 			(layer "F.SilkS")
 			(effects
@@ -16930,7 +17141,7 @@
 				)
 			)
 		)
-		(property "Value" "DSHP01TSGET"
+		(property "Value" "SW_DIP_x01"
 			(at 0 2.33 0)
 			(layer "F.Fab")
 			(effects
@@ -17140,7 +17351,7 @@
 			(size 1.6 0.76)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(X5-Pad1)")
+			(net "unconnected-(SW3-Pad1)")
 			(pintype "passive+no_connect")
 		)
 		(pad "2" smd roundrect
@@ -17148,7 +17359,7 @@
 			(size 1.6 0.76)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(X5-Pad2)")
+			(net "unconnected-(SW3-Pad2)")
 			(pintype "passive+no_connect")
 		)
 		(point
@@ -17172,10 +17383,10 @@
 	(footprint "Button_Switch_SMD:SW_DIP_SPSTx01_Slide_Copal_CHS-01B_W7.62mm_P1.27mm"
 		(layer "F.Cu")
 		(uuid "56ede58e-6e56-5fde-b19f-5a41df476bda")
-		(at 47.58 221.48)
+		(at 89.209 221.48)
 		(descr "SMD 1x-dip-switch SPST Copal_CHS-01B, Slide, row spacing 7.62 mm (300 mils), body size  (see http://www.nidec-copal-electronics.com/e/catalog/switch/chs.pdf), SMD")
 		(tags "SMD DIP Switch SPST Slide 7.62mm 300mil SMD")
-		(property "Reference" "X6"
+		(property "Reference" "SW4"
 			(at 0 -2.33 0)
 			(layer "F.SilkS")
 			(effects
@@ -17185,7 +17396,7 @@
 				)
 			)
 		)
-		(property "Value" "CHS-01TB"
+		(property "Value" "SW_DIP_x01"
 			(at 0 2.33 0)
 			(layer "F.Fab")
 			(effects
@@ -17395,7 +17606,7 @@
 			(size 1.6 0.76)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(X6-Pad1)")
+			(net "unconnected-(SW4-Pad1)")
 			(pintype "passive+no_connect")
 		)
 		(pad "2" smd roundrect
@@ -17403,7 +17614,7 @@
 			(size 1.6 0.76)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(X6-Pad2)")
+			(net "unconnected-(SW4-Pad2)")
 			(pintype "passive+no_connect")
 		)
 		(point
@@ -17427,10 +17638,10 @@
 	(footprint "Button_Switch_SMD:SW_DIP_SPSTx02_Slide_Copal_CHS-02B_W7.62mm_P1.27mm"
 		(layer "F.Cu")
 		(uuid "1bdc8634-b77c-5c5f-92ad-7d6330d8214a")
-		(at 60.3 222.12)
+		(at 101.929 222.12)
 		(descr "SMD 2x-dip-switch SPST Copal_CHS-02B, Slide, row spacing 7.62 mm (300 mils), body size  (see http://www.nidec-copal-electronics.com/e/catalog/switch/chs.pdf), SMD")
 		(tags "SMD DIP Switch SPST Slide 7.62mm 300mil SMD")
-		(property "Reference" "X7"
+		(property "Reference" "X1"
 			(at 0 -2.965 0)
 			(layer "F.SilkS")
 			(effects
@@ -17679,7 +17890,7 @@
 			(size 1.6 0.76)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(X7-Pad1)")
+			(net "unconnected-(X1-Pad1)")
 			(pintype "passive+no_connect")
 		)
 		(pad "2" smd roundrect
@@ -17687,7 +17898,7 @@
 			(size 1.6 0.76)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(X7-Pad2)")
+			(net "unconnected-(X1-Pad2)")
 			(pintype "passive+no_connect")
 		)
 		(pad "3" smd roundrect
@@ -17723,10 +17934,10 @@
 	(footprint "Button_Switch_SMD:SW_DIP_SPSTx02_Slide_Copal_CHS-02B_W7.62mm_P1.27mm"
 		(layer "F.Cu")
 		(uuid "82090214-b91f-522e-aa83-95385852e352")
-		(at 73.02 222.12)
+		(at 114.649 222.12)
 		(descr "SMD 2x-dip-switch SPST Copal_CHS-02B, Slide, row spacing 7.62 mm (300 mils), body size  (see http://www.nidec-copal-electronics.com/e/catalog/switch/chs.pdf), SMD")
 		(tags "SMD DIP Switch SPST Slide 7.62mm 300mil SMD")
-		(property "Reference" "X8"
+		(property "Reference" "X2"
 			(at 0 -2.965 0)
 			(layer "F.SilkS")
 			(effects
@@ -17975,7 +18186,7 @@
 			(size 1.6 0.76)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(X8-Pad1)")
+			(net "unconnected-(X2-Pad1)")
 			(pintype "passive+no_connect")
 		)
 		(pad "2" smd roundrect
@@ -17983,7 +18194,7 @@
 			(size 1.6 0.76)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(X8-Pad2)")
+			(net "unconnected-(X2-Pad2)")
 			(pintype "passive+no_connect")
 		)
 		(pad "3" smd roundrect
@@ -18019,7 +18230,7 @@
 	(footprint "bac KiCad Library Footprints v1:WE-150060WS75000-LED-W"
 		(layer "F.Cu")
 		(uuid "4610e5ab-140b-5610-b320-b202a4d2327c")
-		(at 82.365 220.635)
+		(at 123.994 220.635)
 		(descr "White LED, diffused, 2.8V, 0603")
 		(tags "LED")
 		(property "Reference" "D1"
@@ -18203,7 +18414,7 @@
 	(footprint "bac KiCad Library Footprints v1:WE-150060WS75000-LED-W"
 		(layer "F.Cu")
 		(uuid "83a1ae54-f3f6-55e7-82e8-1a77f5d59d63")
-		(at 88.33 220.635)
+		(at 129.959 220.635)
 		(descr "White LED, diffused, 2.8V, 0603")
 		(tags "LED")
 		(property "Reference" "D2"
@@ -18387,7 +18598,7 @@
 	(footprint "bac KiCad Library Footprints v1:WE-150060VS55040-LED-G"
 		(layer "F.Cu")
 		(uuid "de21cb8e-dd93-535c-b207-af16b69edca8")
-		(at 94.295 220.635)
+		(at 135.924 220.635)
 		(descr "Green 573nm LED, diffused, 2V, 0603")
 		(tags "LED")
 		(property "Reference" "D3"
@@ -18571,7 +18782,7 @@
 	(footprint "bac KiCad Library Footprints v1:WE-150060VS55040-LED-G"
 		(layer "F.Cu")
 		(uuid "4851df47-c5a6-5822-9cdc-68e29eea99f6")
-		(at 100.26 220.635)
+		(at 141.889 220.635)
 		(descr "Green 573nm LED, diffused, 2V, 0603")
 		(tags "LED")
 		(property "Reference" "D4"
@@ -18755,7 +18966,7 @@
 	(footprint "bac KiCad Library Footprints v1:WE-150060AS55040-LED-A"
 		(layer "F.Cu")
 		(uuid "0f6baa2e-d560-569b-b86f-9742de2e2fb9")
-		(at 106.225 220.635)
+		(at 147.854 220.635)
 		(descr "Amber 605nm LED, diffused, 2V, 0603")
 		(tags "LED")
 		(property "Reference" "D5"
@@ -18939,7 +19150,7 @@
 	(footprint "bac KiCad Library Footprints v1:WE-150060AS55040-LED-A"
 		(layer "F.Cu")
 		(uuid "a6133e30-acdd-56ad-ac35-454ad8f3cba7")
-		(at 112.19 220.635)
+		(at 153.819 220.635)
 		(descr "Amber 605nm LED, diffused, 2V, 0603")
 		(tags "LED")
 		(property "Reference" "D6"
@@ -19123,7 +19334,7 @@
 	(footprint "bac KiCad Library Footprints v1:WE-9774025151R-SPACER-M2.5-2.5MM"
 		(layer "F.Cu")
 		(uuid "7cb3deff-be6a-5e56-b2d9-3c63ad42d542")
-		(at 119.67 222.9)
+		(at 161.299 222.9)
 		(descr "Round Spacer Threaded M2.5 Steel 0.098\" (2.50mm)")
 		(tags "9774025151R")
 		(property "Reference" "MP1"
@@ -19488,7 +19699,7 @@
 	(footprint "bac KiCad Library Footprints v1:WE-9774025243R-SPACER-M2-2.5MM"
 		(layer "F.Cu")
 		(uuid "f6d825eb-19a2-5a1a-85f5-255f202d8df6")
-		(at 128.52 222.75)
+		(at 170.149 222.75)
 		(descr "Round Spacer Threaded M2 Steel 0.098\" (2.50mm)")
 		(tags "9774025243R")
 		(property "Reference" "MP2"
@@ -19846,9 +20057,9 @@
 	(footprint "bac KiCad Library Footprints v1:Crystal-SMD-G8-2Pin-3.2x1.5mm"
 		(layer "F.Cu")
 		(uuid "2e6455a2-f71d-5469-82c9-ea4f2d987b03")
-		(at 136.47 221.15)
+		(at 178.099 221.15)
 		(descr "Diodes Inc. G8, Crystal, 3.2x1.5mm package, SMD, generated with kicad-footprint-generator make_crystal.py, https://www.diodes.com/datasheet/download/g8.pdf")
-		(property "Reference" "X9"
+		(property "Reference" "X3"
 			(at 0 -1.95 0)
 			(layer "F.SilkS")
 			(uuid "145e8884-8982-5a27-9c1a-9abf474e68e7")
@@ -19990,7 +20201,7 @@
 			(size 1 1.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(X9-Pad1)")
+			(net "unconnected-(X3-Pad1)")
 			(pintype "passive+no_connect")
 			(uuid "e84511b1-d375-5bb8-aedc-3b3f37c30d47")
 		)
@@ -19999,7 +20210,7 @@
 			(size 1 1.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(X9-Pad2)")
+			(net "unconnected-(X3-Pad2)")
 			(pintype "passive+no_connect")
 			(uuid "789bbacf-41db-599a-9858-9250edc550a6")
 		)
@@ -20019,9 +20230,9 @@
 	(footprint "bac KiCad Library Footprints v1:Crystal-SMD-G8-2Pin-3.2x1.5mm"
 		(layer "F.Cu")
 		(uuid "b6c23dca-336f-51f0-9230-3e08527d69bd")
-		(at 143.67 221.15)
+		(at 185.299 221.15)
 		(descr "Diodes Inc. G8, Crystal, 3.2x1.5mm package, SMD, generated with kicad-footprint-generator make_crystal.py, https://www.diodes.com/datasheet/download/g8.pdf")
-		(property "Reference" "X10"
+		(property "Reference" "Y1"
 			(at 0 -1.95 0)
 			(layer "F.SilkS")
 			(uuid "369b5577-7a52-57fa-8a0a-fca8fd7ab998")
@@ -20032,7 +20243,7 @@
 				)
 			)
 		)
-		(property "Value" "X1A0001410006"
+		(property "Value" "Crystal_Small"
 			(at 0 1.95 0)
 			(layer "F.Fab")
 			(uuid "27af42f7-6c3c-5fda-b378-0855661af49d")
@@ -20055,7 +20266,7 @@
 				)
 			)
 		)
-		(property "Description" "Stand-in for a catalog part without a library symbol (catalog showcase projects)"
+		(property "Description" "Two pin crystal, small symbol"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20163,7 +20374,8 @@
 			(size 1 1.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(X10-Pad1)")
+			(net "unconnected-(Y1-Pad1)")
+			(pinfunction "1_1")
 			(pintype "passive+no_connect")
 			(uuid "2bad484d-8fed-5c27-9a35-950fe2fd626e")
 		)
@@ -20172,7 +20384,8 @@
 			(size 1 1.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(X10-Pad2)")
+			(net "unconnected-(Y1-Pad2)")
+			(pinfunction "2_2")
 			(pintype "passive+no_connect")
 			(uuid "50bfcdb0-28ea-53ba-b5f2-4306e7b5e77f")
 		)
@@ -20192,9 +20405,9 @@
 	(footprint "bac KiCad Library Footprints v1:Crystal-SMD-G8-2Pin-3.2x1.5mm"
 		(layer "F.Cu")
 		(uuid "dea967e3-8f81-5ac1-8d1f-e10e8295a681")
-		(at 150.87 221.15)
+		(at 192.499 221.15)
 		(descr "Diodes Inc. G8, Crystal, 3.2x1.5mm package, SMD, generated with kicad-footprint-generator make_crystal.py, https://www.diodes.com/datasheet/download/g8.pdf")
-		(property "Reference" "X11"
+		(property "Reference" "Y2"
 			(at 0 -1.95 0)
 			(layer "F.SilkS")
 			(uuid "dc450e57-e026-5f08-8c70-1029d84452bc")
@@ -20205,7 +20418,7 @@
 				)
 			)
 		)
-		(property "Value" "12.87081"
+		(property "Value" "Crystal_Small"
 			(at 0 1.95 0)
 			(layer "F.Fab")
 			(uuid "dc035607-20ec-5211-baca-deedbb23694b")
@@ -20228,7 +20441,7 @@
 				)
 			)
 		)
-		(property "Description" "Stand-in for a catalog part without a library symbol (catalog showcase projects)"
+		(property "Description" "Two pin crystal, small symbol"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20336,7 +20549,8 @@
 			(size 1 1.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(X11-Pad1)")
+			(net "unconnected-(Y2-Pad1)")
+			(pinfunction "1_1")
 			(pintype "passive+no_connect")
 			(uuid "0b70c323-5d07-5d26-9464-7ac3299fc3d6")
 		)
@@ -20345,7 +20559,8 @@
 			(size 1 1.8)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(X11-Pad2)")
+			(net "unconnected-(Y2-Pad2)")
+			(pinfunction "2_2")
 			(pintype "passive+no_connect")
 			(uuid "d05869f1-ae9f-5712-bdf7-8dc030227949")
 		)
@@ -20365,9 +20580,9 @@
 	(footprint "Crystal:Crystal_SMD_WE_CFPX-180-4Pin_3.2x2.5mm"
 		(layer "F.Cu")
 		(uuid "4c6fe269-5171-517c-923b-ac390abe691a")
-		(at 158.07 221.65)
+		(at 199.699 221.65)
 		(descr "Wurth Elektronik, Crystal SMD SMT, 3.2x2.5mm package, SMD, https://www.we-online.com/en/components/products/WE-XTAL#/articles/CFPX-180")
-		(property "Reference" "X12"
+		(property "Reference" "Y3"
 			(at 0 -2.45 0)
 			(layer "F.SilkS")
 			(effects
@@ -20377,7 +20592,7 @@
 				)
 			)
 		)
-		(property "Value" "ECS-200-9-33B-CTP-TR"
+		(property "Value" "Crystal_GND24_Small"
 			(at 0 2.45 0)
 			(layer "F.Fab")
 			(effects
@@ -20473,7 +20688,8 @@
 			(size 1.4 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
-			(net "unconnected-(X12-Pad1)")
+			(net "unconnected-(Y3-Pad1)")
+			(pinfunction "1_1")
 			(pintype "passive+no_connect")
 		)
 		(pad "2" smd roundrect
@@ -20481,14 +20697,15 @@
 			(size 1.4 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
-			(net "unconnected-(X12-Pad2)")
-			(pintype "passive+no_connect")
 		)
 		(pad "3" smd roundrect
 			(at 1.1 -0.85)
 			(size 1.4 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
+			(net "unconnected-(Y3-Pad3)")
+			(pinfunction "3_3")
+			(pintype "passive+no_connect")
 		)
 		(pad "4" smd roundrect
 			(at -1.1 -0.85)
@@ -20512,10 +20729,10 @@
 	(footprint "Inductor_SMD:L_Wuerth_MAPI-4020"
 		(layer "F.Cu")
 		(uuid "ebe02e4b-3c4a-56ac-b533-46c019771dda")
-		(at 165.47 222.2)
+		(at 207.099 222.2)
 		(descr "Inductor, Wuerth, MAPI-4020, 4.1x4.1x2.1mm, (https://www.we-online.com/en/components/products/WE-MAPI?kicad)")
 		(tags "Würth SMT")
-		(property "Reference" "X13"
+		(property "Reference" "L1"
 			(at 0 -3 0)
 			(layer "F.SilkS")
 			(effects
@@ -20525,7 +20742,7 @@
 				)
 			)
 		)
-		(property "Value" "7443844020022"
+		(property "Value" "L"
 			(at 0 3 0)
 			(layer "F.Fab")
 			(effects
@@ -20634,7 +20851,8 @@
 			(size 0.98 3.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(X13-Pad1)")
+			(net "unconnected-(L1-Pad1)")
+			(pinfunction "1_1")
 			(pintype "passive+no_connect")
 		)
 		(pad "2" smd roundrect
@@ -20642,7 +20860,8 @@
 			(size 0.98 3.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(X13-Pad2)")
+			(net "unconnected-(L1-Pad2)")
+			(pinfunction "2_2")
 			(pintype "passive+no_connect")
 		)
 		(embedded_fonts no)
@@ -20661,7 +20880,7 @@
 	(footprint "bac KiCad Library Footprints v1:Semitec-103AT-2"
 		(layer "F.Cu")
 		(uuid "b551cbc3-062c-5864-ba49-51d1c48cd72e")
-		(at 172.433 221.399)
+		(at 214.062 221.399)
 		(descr "NTC Thermistor 10k Bead")
 		(tags "103AT-2")
 		(property "Reference" "TH1"
@@ -20847,7 +21066,7 @@
 	(footprint "bac KiCad Library Footprints v1:TEWA-TT6-10KC8-9"
 		(layer "F.Cu")
 		(uuid "1668aecb-0b9c-5e33-a622-f558c42c127d")
-		(at 178.758 221.399)
+		(at 220.388 221.399)
 		(descr "NTC thermistor probe, 10k 1 %, B25/85 3435 K, wire leads (-25 ~20 mm, -50 ~45 mm)")
 		(tags "TT6-10KC8-9 TT6-10KC8-9-50 TT6-10KC8-9-25 NTC thermistor probe")
 		(property "Reference" "TH2"
@@ -21033,7 +21252,7 @@
 	(footprint "bac KiCad Library Footprints v1:TEWA-TT6-10KC8-9"
 		(layer "F.Cu")
 		(uuid "4a11385a-058a-5fb4-ba7a-ec725ef6dc44")
-		(at 185.084 221.399)
+		(at 226.713 221.399)
 		(descr "NTC thermistor probe, 10k 1 %, B25/85 3435 K, wire leads (-25 ~20 mm, -50 ~45 mm)")
 		(tags "TT6-10KC8-9 TT6-10KC8-9-50 TT6-10KC8-9-25 NTC thermistor probe")
 		(property "Reference" "TH3"
@@ -21219,7 +21438,7 @@
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
 		(uuid "1e1557de-a855-54f3-a3a3-062aa55938ac")
-		(at 191.677 221.6)
+		(at 233.306 221.6)
 		(descr "SOT, 3 Pin (JEDEC TO-236 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=TO-236)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "D7"
@@ -21558,7 +21777,7 @@
 	(footprint "bac KiCad Library Footprints v1:AO-AONR21307"
 		(layer "F.Cu")
 		(uuid "cd36167e-b1db-546a-9c8f-6feb2a3bcf6b")
-		(at 198.507 221.755)
+		(at 240.136 221.755)
 		(descr "P-Channel 30 V 24A (Tc) 5W (Ta), 28W (Tc) Surface Mount 8-DFN-EP (3x3)")
 		(property "Reference" "Q1"
 			(at 0 -2.635 0)
@@ -22073,9 +22292,9 @@
 	(footprint "bac KiCad Library Footprints v1:Samtec-SMA-J-P-H-RA-TH1"
 		(layer "F.Cu")
 		(uuid "8eb65022-9932-5b77-8f0b-1b4de7c59653")
-		(at 215.257 223.89)
+		(at 256.886 223.89)
 		(descr "SMA Connector Jack, Female Socket 50 Ohms Through Hole, Right Angle Solder")
-		(property "Reference" "J15"
+		(property "Reference" "J17"
 			(at -0.39979 -4.78026 0)
 			(layer "F.SilkS")
 			(uuid "56056ae0-fd59-55a7-a8f1-3d908acde91c")
@@ -22355,7 +22574,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(solder_mask_margin 0.102)
-			(net "unconnected-(J15-Pad1)")
+			(net "unconnected-(J17-Pad1)")
 			(pintype "passive+no_connect")
 			(uuid "f30ba940-504a-5f02-921e-17a89b0cbaad")
 		)
@@ -22411,7 +22630,7 @@
 	(footprint "bac KiCad Library Footprints v1:TTM-X3C22E3-03S"
 		(layer "F.Cu")
 		(uuid "c5f00490-f6f1-5ed2-b600-fefc2eee4ab4")
-		(at 229.888 223.5)
+		(at 37.641 235.5)
 		(property "Reference" "U1"
 			(at 0 -3.85 0)
 			(layer "F.SilkS")
@@ -23103,7 +23322,7 @@
 	)
 	(gr_rect
 		(start 25 25)
-		(end 275 235.88)
+		(end 275 246.5694)
 		(stroke
 			(width 0.1)
 			(type default)
