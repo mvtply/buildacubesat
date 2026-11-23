@@ -563,9 +563,11 @@ config ROCI_FDIR_QUEUE_DEPTH
 config ROCI_FDIR_TX_PRIORITY
 	int "Priority of the FDIR sender thread"
 	depends on BAC_FDIR
+	range 9 14
 	default 9
 	help
-	  Below the EPS health loop (7) and the command handler (8).
+	  Below the EPS health loop (7) and the command handler (8), which it
+	  must never preempt, down to the lowest preemptible priority (14).
 
 config ROCI_FDIR_TX_STACK_SIZE
 	int "Stack of the FDIR sender thread (bytes)"

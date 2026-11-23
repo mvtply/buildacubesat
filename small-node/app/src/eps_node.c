@@ -106,8 +106,7 @@ static const struct device *const canbus_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_ca
 #define LED_STACK_SIZE 384
 #define LED_PRIORITY   14
 
-/* 1024 to match the other CSP-using threads: the monitor calls bac_fdir_send
- * (csp_connect/buffer/send) and logs with varargs, which 768 left thin. */
+/* 1024: the monitor logs with varargs, which 768 left thin; its FDIR alerts only queue (#243). */
 #define RAIL_MON_STACK_SIZE 1024
 #define RAIL_MON_PRIORITY   7
 
