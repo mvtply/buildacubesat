@@ -16,7 +16,7 @@ The designs are licensed under [CERN OHL-S 2.0](LICENSE) – see [Licensing](#li
 * **bacBus** – Custom M.2-based interconnect standard (M.2 Key-M form factor)
 * **Inhibits** – Deployment switch PCB
 * **RF** – S-band cross patch antenna that the camera looks through
-* **Utilities** – Breadboard PCB and Z-end breadboard PCB for development and testing
+* **Utilities** – Breadboard PCB, Z-end breadboard PCB and SWD breakout for development and testing
 
 ## Status Labels
 
@@ -106,6 +106,7 @@ Manufacturing files (Gerbers, BOMs, ordering instructions for PCBWay) are provid
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-breadboard-v2r2/bac-utilities-breadboard-v2r2-render.webp) | [Utility Breadboard](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/utilities/breadboard) | `RELEASED` | [utils-breadboard-v2r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-breadboard-v2r2) | v2r2 | 2026-11-06 | No | Yes | Yes (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-z-end-breadboard-v1r1/bac-utilities-z-end-breadboard-v1r1-render.webp) | [Z-End Breadboard](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/utilities/z-end-breadboard) | `TESTING` | [utils-z-end-breadboard-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-z-end-breadboard-v1r1) | v1r1 | 2026-11-06 | No | No | Yes (PCBWay) |
+| – | [SWD Breakout](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/utilities/swd-breakout) | `DEVELOPMENT` | – | v1r1 | Unreleased | – | – | – |
 
 ## Repository Notes
 
