@@ -43,6 +43,7 @@ module BacSbc {
     instance imuInt
     instance imuReset
     instance imuWake
+    instance systemdNotify
 
   # ----------------------------------------------------------------------
   # Pattern graph specifiers
@@ -158,6 +159,8 @@ module BacSbc {
       cspBridge.cspSend -> cspInterface.cspSend
       cspBridge.cspTransact -> cspInterface.cspTransact
       cspInterface.cspRecv -> cspBridge.cspRecv
+
+      CdhCore.$health.WdogStroke -> systemdNotify.WdogStroke
     }
 
   }

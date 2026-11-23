@@ -3,6 +3,10 @@
 [Unit]
 Description=BAC CubeSat F Prime flight software (BacSbc)
 After=systemd-networkd.service
+# After three starts within 5 minutes, the next failure takes the board down with it.
+StartLimitIntervalSec=5min
+StartLimitBurst=3
+StartLimitAction=reboot
 
 [Service]
 Type=simple
@@ -24,6 +28,9 @@ ExecStartPre=-sed -i -e 's/^BAC_CAN_IF=can0$$/#&/' -e 's/^BAC_CAN_IF2=can1$$/#&/
 ExecStart=/usr/bin/bac-sbc -a ${BAC_GDS_HOST} -p ${BAC_GDS_PORT} -c ${BAC_CAN_IF} -r ${BAC_CAN_IF2} -i ${BAC_IMAGE_DIR} -l ${BAC_LOG_DIR}
 Restart=always
 RestartSec=5
+# SystemdNotify sends WATCHDOG=1 on each Health cycle, every 4 s on rate group 3.
+WatchdogSec=20s
+NotifyAccess=main
 
 [Install]
 WantedBy=multi-user.target

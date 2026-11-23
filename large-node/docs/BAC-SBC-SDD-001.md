@@ -274,6 +274,19 @@ v4.3.0), so it includes the page cache: it climbs with file I/O, captures on
 `/data` for example, while plenty of memory is still available. Ground
 software should not set a limit on it.
 
+### 4.5 SystemdNotify (passive)
+
+Turns the watchdog strokes of `CdhCore.health` into `WATCHDOG=1` on the systemd
+notification socket, so systemd restarts BacSbc when they stop. Health strokes
+at the end of every `Run`, whatever the pings, on rate group 3 (every 4 s): the
+strokes stop when that rate group stalls. A component that stops answering its
+ping is caught by Health itself, whose `HLTH_PING_LATE` is a FATAL event that
+the Linux FatalHandler of CdhCore ends with `SIGABRT`, and systemd restarts
+BacSbc after that too (§10.4).
+
+- **Socket**: `NOTIFY_SOCKET` from systemd, a path or, with a leading `@`, an abstract name, opened once by `configure()` from `configureTopology()`; unset outside systemd, where a stroke sends nothing
+- **FPP model**: port `WdogStroke` (`Svc.WatchDog`), event `NOTIFY_FAILED` (warning low, the errno, throttled to one until a send works)
+
 ## 5. Component Base ID Allocation
 
 | Base ID | Component | Type |
@@ -281,9 +294,11 @@ software should not set a limit on it.
 | (subtopology-managed) | CdhCore instances | Framework |
 | (subtopology-managed) | ComCcsds instances | Framework |
 | (subtopology-managed) | FileHandling instances | Framework |
-| 0x10100000 | CspBridge | BAC custom |
-| 0x10101000 | HkCollector | BAC custom |
-| 0x10102000 | CamCapture | BAC custom |
+| 0x10005000 | CspBridge | BAC custom |
+| 0x10006000 | HkCollector | BAC custom |
+| 0x10007000 | CamCapture | BAC custom |
+| 0x10016000 | CspInterface | Roci |
+| 0x10017000 | SystemdNotify | BAC custom |
 
 Framework component base IDs are managed internally by the subtopologies
 and do not need explicit allocation. BAC custom component base IDs use
@@ -500,6 +515,16 @@ repository has a release tag that string is the commit, for example
 > power-cycle**. An update must be confirmed with a **warm reboot**, otherwise
 > the board boots the old slot. Full design: `recipes-bac/rauc-rpi/README.md`.
 
+### 10.4 Supervision by systemd
+
+`bac-sbc.service` sets `WatchdogSec=20s` with `NotifyAccess=main`: 20 s without
+`WATCHDOG=1` from SystemdNotify, five Health cycles and the same 20 s as the
+FATAL threshold of most pings, and systemd aborts and restarts BacSbc
+(`Restart=always`, 5 s apart). After three starts within 5 minutes
+(`StartLimitIntervalSec=5min`, `StartLimitBurst=3`), the next failure reboots
+the board (`StartLimitAction=reboot`): within 5 minutes of a boot, the third
+failure.
+
 The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 + systemd), #78 (bac-net), #79 (reliable RTC-less boot) and #84 (RAUC OTA).
 
@@ -544,6 +569,7 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.9.3 | 2026-11-11 | Gui (community) | §6 `cspInterface` on the 1 Hz group, member 7 since #221. §4.4 what `MEMORY_USED` counts on Linux: total less free, the page cache included, so ground software sets no limit on it. |
 | 0.9.4 | 2026-11-12 | Gui (community) | §9.1 On-board event log: `ComLoggerTee` keeps every event in files on `/data/log` whose paths `FileDownlink.SendFile` takes, within a budget of 64 MiB, so a reset or a long outage no longer loses events on the ground. Validated on the CM5 bench. |
 | 0.9.5 | 2026-11-12 | Gui (community) | §9 telemetry in packets: `TlmPacketizer` with the packet set of `BacSbcPackets.fppi`, every packet again at least every 10 s, so a ground that connects late has every channel; one packet per HkCollector sensor, so a silent sensor sends no zeros, and `imuTemp`, which HkCollector never writes, in none; a node's housekeeping and heartbeat count in packets apart, so a heartbeat sends no old housekeeping. |
+| 0.9.6 | 2026-11-12 | Gui (community) | §4.5 SystemdNotify, §10.4 supervision by systemd: Health's watchdog strokes become `WATCHDOG=1` for `WatchdogSec=20s`, and a failure after three starts within 5 minutes reboots the board. §5 base IDs as `instances.fpp` has them. |
 | 0.10.0 | 2026-11-09 | Gui (community) | CM5 carrier v2 in §2.1, §7, §10.1 and §11: two MCP251863 (`can0` and `can1`, STBY through `xceiver_enable`), the BNO086 and the FRAM on SPI1, the TCAL9538 for the bacBus control lines, uart0 and the fan driver off with the kernel console on `ttyAMA10`, UART2 for the M.2 slot, a bring-up package group, and the carrier watchdog and CLKO as open items; the RAUC bundle takes its version from the BacSbc it packages (§10.3). Refs #209 |
 | 0.10.1 | 2026-11-10 | Gui (community) | §10.3 what lives on `/data`: the journal, through `bac-journal-data`, and the SSH host keys, the same in both RAUC slots. |
 | 0.10.2 | 2026-11-10 | Gui (community) | §2.1 `bac-expander-init`: A_3V3_BKP_EN, HDRM_EN and RF_EN low from the moment the expander's driver binds, as the v2r2 pull-downs keep them, since the v2r1 samples leave them floating. |

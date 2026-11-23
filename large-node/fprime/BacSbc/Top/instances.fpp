@@ -86,6 +86,8 @@ module BacSbc {
 
   instance cspInterface: Roci.CspInterface base id 0x10016000
 
+  instance systemdNotify: BacSbc.SystemdNotify base id 0x10017000
+
   instance imuSpi: Drv.LinuxSpiDriver base id 0x10015000 \
   {
     phase Fpp.ToCpp.Phases.configComponents """

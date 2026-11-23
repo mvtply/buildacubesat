@@ -63,6 +63,8 @@ void configureTopology() {
 
     // Command sequencer needs to allocate memory to hold contents of command sequences
     cmdSeq.allocateBuffer(0, mallocator, 5 * 1024);
+
+    systemdNotify.configure();
 }
 
 //! Every event the flight software emits, also kept on board in dir, which is made when missing.
