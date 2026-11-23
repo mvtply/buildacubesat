@@ -27,6 +27,9 @@
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 0.10.0 | 2026-11-23 | Slot `conn-swd-box-smd`: hanxia `HX JN1.27-2x5 TP H4.9` (LCSC C42372555) becomes the reference on the SWD breakout v1r1, on the same `CNC-Tech-3220-10-0300-00` footprint; CNC Tech `3220-10-0300-00` moves to a drop-in alternative; Samtec `FTSH-105-01-F-DV-K-TR` added as a different-footprint alternative (unverified). |
+| 0.9.0 | 2026-11-23 | YE `DSHP01TSGET` moves to the new `YE-DSHP01TSGET` footprint, a bac copy of the KiCad stock Copal CHS-01B footprint with the same geometry, for the flight bypass pad on the CM5 carrier v2r2. |
+| 0.8.0 | 2026-11-23 | New slot `conn-swd-box-smd`: CNC Tech `3220-10-0300-00` (J1 on the SWD breakout v1r1) on the new `CNC-Tech-3220-10-0300-00` footprint, from the CNC Tech drawing rev D; key slot toward pin 1 confirmed by Manuel. |
 | 0.7.0 | 2026-11-23 | New slot `switch-slide-dpdt`: Nidec `CAS-220TB` (RUN/FLASH on the CM5 carrier v2r2) on the new `Nidec-CAS-220TB` footprint, from the Nidec CAS catalog; YE `DSHP01TSGET` verified (3 µ gold contacts, YE drawing p. 1) and used on the CM5 carrier v2 (WDT ARM). |
 | 0.6.0 | 2026-11-11 | Introduction shortened, pointing to the ICs README rules; current checks gathered in "Current use and open items"; flight LED rows back to `verified` = `false` (polarity and land pattern); Mill-Max 0337 DigiKey cut-tape code; Nidec CHS and WR-PHD header manufacturer data; stock snapshots removed from the notes; `Build` field for the dev-only module sockets. |
 | 0.5.2 | 2026-11-06 | Moved to `resources/catalog/other/` as `bac-other.csv` (ids unchanged); title "Other parts"; `qualification` `commercial` on the Mill-Max 0337 receptacle, the Samtec SMA and the TTM coupler (was empty); the footprint columns follow the library renames `Keystone-5136` (was `Snaptron-FB07`) and `Semitec-103AT-2`. |
