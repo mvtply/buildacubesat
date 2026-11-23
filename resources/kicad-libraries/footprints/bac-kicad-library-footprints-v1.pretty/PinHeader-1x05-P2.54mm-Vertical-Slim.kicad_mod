@@ -1,0 +1,157 @@
+(footprint "PinHeader-1x05-P2.54mm-Vertical-Slim"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Through-hole pin header, 1 x 05, 2.54 mm pitch, vertical, with 1.4 x 1.9 mm oval pads (1.0 mm drill) for boards whose header row sits close to a V-cut edge. No silkscreen outline.")
+	(tags "pin header THT 1x05 2.54mm slim oval")
+	(property "Reference" "REF**"
+		(at 0 -2.4 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "633d1416-5a73-515e-abd7-1b1fc0cd31eb")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "PinHeader-1x05-P2.54mm-Vertical-Slim"
+		(at 0 12.6 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "eef8e2f7-1a0f-5670-90e0-6b3a692a25a3")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "665792ce-1642-525d-bf11-655477ebe2db")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Description" "Through-hole pin header, 1 x 05, 2.54 mm pitch, vertical, with 1.4 x 1.9 mm oval pads (1.0 mm drill) for boards whose header row sits close to a V-cut edge. No silkscreen outline."
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ce878216-b24e-5898-bb7c-8167de106efe")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.27 -1.27)
+		(end 1.27 11.43)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "b6267ce6-c499-521f-879f-7aca823918af")
+	)
+	(fp_line
+		(start -1.27 -0.635)
+		(end -0.635 -1.27)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "67f42b68-fd0f-5be3-9d3e-5413c64a84fb")
+	)
+	(fp_rect
+		(start -1.27 -1.52)
+		(end 1.27 11.68)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "122ce3bd-488e-5f4c-ba91-5ae5a4070043")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 5.08 90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "fb8ccfe9-6539-514c-a0c0-e2f943241c0c")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "1" thru_hole roundrect
+		(at 0 0)
+		(size 1.4 1.9)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.25)
+		(uuid "1e9fe16b-e776-51c6-a0cc-a7544fd9fadb")
+	)
+	(pad "2" thru_hole oval
+		(at 0 2.54)
+		(size 1.4 1.9)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "45e28b91-3eb6-5ac3-b15c-807266f30eaa")
+	)
+	(pad "3" thru_hole oval
+		(at 0 5.08)
+		(size 1.4 1.9)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "d7610b6a-59b1-5b75-a1d3-357ed95d6e67")
+	)
+	(pad "4" thru_hole oval
+		(at 0 7.62)
+		(size 1.4 1.9)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "28b340d8-186f-5b2e-b915-0ad4926cb1b3")
+	)
+	(pad "5" thru_hole oval
+		(at 0 10.16)
+		(size 1.4 1.9)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "7a06bd03-830c-50f2-a869-11d3a944fdc0")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x05_P2.54mm_Vertical.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
