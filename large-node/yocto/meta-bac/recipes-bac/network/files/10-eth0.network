@@ -9,6 +9,8 @@ DHCP=ipv4
 # The wired route goes ahead of wlan0's.
 [DHCPv4]
 RouteMetric=100
+# The MAC, not each slot's machine-id, so a RAUC update keeps the address.
+ClientIdentifier=mac
 
 # The SBC runs over WiFi; an Ethernet cable is optional. Don't let
 # systemd-networkd-wait-online block boot (network-online.target) waiting for

@@ -136,11 +136,11 @@ repos:
         pass_filenames: false
         files: ^(\.gitattributes|scripts/check-lr20xx-vendor.*|third-party/semtech/lr20xx/.*)$
       - id: net-data-test
-        name: network files of /data test
+        name: network files test
         entry: python3 scripts/net-data-test.py
         language: system
         pass_filenames: false
-        files: ^(scripts/net-data-test\.py|large-node/yocto/meta-bac/recipes-bac/network/(bac-net_1\.0\.bb|files/bac-net-data(\.service)?))$
+        files: ^(scripts/net-data-test\.py|large-node/yocto/meta-bac/recipes-bac/network/(bac-net_1\.0\.bb|files/(bac-net-data(\.service)?|[^/]+\.network)))$
       - id: can-names-test
         name: CAN interface names test
         entry: python3 scripts/can-names-test.py

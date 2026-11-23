@@ -1,8 +1,8 @@
 # BAC-SBC-SDD-001 – SBC Software Design Description
 
 **Document ID:** BAC-SBC-SDD-001
-**Version:** 0.10.10 (Draft)
-**Date:** 2026-11-18
+**Version:** 0.10.11 (Draft)
+**Date:** 2026-11-19
 **Status:** Draft – aarch64 Yocto image, networking, GDS and RAUC A/B OTA validated on CM5 hardware
 **License:** CC BY-SA 4.0
 
@@ -446,7 +446,7 @@ systemd service. The whole platform is delivered and updated as an A/B image.
 | SquashFS | `squashfs.cfg` | `CONFIG_SQUASHFS` so RAUC can mount plain bundles |
 | Power key | `bac-power-key.cfg` | `gpio-keys` built in for the CM5's `pwr_button` (PWR_BUT, SW101 on the carrier): a short press is `KEY_POWER`, which systemd-logind takes as a poweroff; held for more than 5 s, the PMIC cuts the power whatever the image does |
 | Flight SW | `bac-fprime` (#77) | packages the prebuilt aarch64 BacSbc binary, autostarts via `bac-sbc.service` after systemd-networkd, without waiting for `network-online.target`: BacSbc retries the GDS itself, so a board without a network starts it at once |
-| Networking | `bac-net` (#78) | DHCP on eth0 and wlan0, eth0's route first, WiFi (wlan0, CYW43455/brcmfmac), `bac-can1` and `bac-can2` bring-up via systemd-networkd, named by chip select in `10-bac-can1.link` and `11-bac-can2.link`; the image's `.network` files are in `/usr/lib/systemd/network`, and `bac-net-data` links each `/data/network/*.network` into `/run/systemd/network`, where it replaces the file of the same name |
+| Networking | `bac-net` (#78) | DHCP on eth0 and wlan0, with the MAC as the client ID and eth0's route first, WiFi (wlan0, CYW43455/brcmfmac), `bac-can1` and `bac-can2` bring-up via systemd-networkd, named by chip select in `10-bac-can1.link` and `11-bac-can2.link`; the image's `.network` files are in `/usr/lib/systemd/network`, and `bac-net-data` links each `/data/network/*.network` into `/run/systemd/network`, where it replaces the file of the same name |
 | Bring-up | `packagegroup-bac-bringup` | can-utils, i2c-tools, libgpiod-tools, spitools, nvme-cli, pciutils, usbutils, ethtool, memtester, and v4l-utils and media-ctl for the cameras, for the bench; not in the flight image, added with `IMAGE_INSTALL:append = " packagegroup-bac-bringup"` in `local.conf` |
 
 > **IMU driver note:** the carrier IMU is a CEVA **BNO086** (SH-2), and it is
@@ -585,3 +585,4 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.10.8 | 2026-11-16 | Gui (community) | §2.1, §4.1, §7 and §10.1 the CAN interfaces named by chip select, `bac-can1` on CE0 and `bac-can2` on CE1, through two `.link` files: the kernel's `canN` follow the probe order, which put CE1 first on a v2r1 sample (bac-hardware #90). `bac-sbc.service` comments out the `can0` and `can1` that a `/data/bac-sbc.env` seeded before took from the example. §10.2 `config.txt` ends with `[all]`, so a line added at its end applies to both slots, not to slot B alone. §4 every task asks for a 256 KiB stack, above glibc's 128 KiB minimum on aarch64, so F Prime no longer clamps one with a warning at each start. |
 | 0.10.9 | 2026-11-19 | Gui (community) | §10.3 the clock systemd-timesyncd saves on `/data/timesync`, shared by both RAUC slots, so an update starts from the latest saved time; `bac-timesync-data.service` makes the directory only on a mounted `/data`. |
 | 0.10.10 | 2026-11-18 | Gui (community) | §10.1 the RTC cell: the CM5 PMIC charges the carrier's MS621T at 3.0 V (`dtparam=rtc_bbat_vchg=3000000`), as measured on board 1 (bac-hardware #90), with R201 and D201 unfitted (bac-hardware #87); `v4l-utils` and `media-ctl` in `packagegroup-bac-bringup` for the camera bench (bac-hardware #90). |
+| 0.10.11 | 2026-11-19 | Gui (community) | §10.1 DHCP on eth0 and wlan0 with the interface's MAC as the client ID: networkd's default derives from the machine-id, which each RAUC slot has of its own, so the address changed with every update (#247). |

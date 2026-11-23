@@ -9,3 +9,5 @@ DHCP=ipv4
 # Behind eth0's route when both links have one.
 [DHCPv4]
 RouteMetric=600
+# The MAC, not each slot's machine-id, so a RAUC update keeps the address.
+ClientIdentifier=mac

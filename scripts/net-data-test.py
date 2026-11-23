@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Table test of bac-net-data, which hands the network files of /data to systemd-networkd, and of its unit."""
+"""Table test of bac-net-data, which hands the network files of /data to systemd-networkd, of its unit, and of the
+image's DHCP files."""
 
+import glob
 import os
 import subprocess
 import sys
@@ -17,15 +19,24 @@ def run(*args):
     return subprocess.run(["sh", SCRIPT, *args], capture_output=True, text=True).returncode
 
 
+def settings(path):
+    """Section, key and value of each setting of a systemd file, in order."""
+    found, section = [], ""
+    with open(path, encoding="utf-8") as text:
+        for line in text:
+            line = line.strip()
+            if line.startswith("["):
+                section = line.strip("[]")
+            elif line and line[0] not in "#;" and "=" in line:
+                found.append((section, *line.split("=", 1)))
+    return found
+
+
 def unit(name):
     """The settings of a unit file, the values of a repeated key in order."""
     found = {}
-    with open(os.path.join(RECIPE, "files", name), encoding="utf-8") as text:
-        for line in text:
-            line = line.strip()
-            if line and line[0] not in "#;[" and "=" in line:
-                key, value = line.split("=", 1)
-                found.setdefault(key, []).append(value)
+    for _, key, value in settings(os.path.join(RECIPE, "files", name)):
+        found.setdefault(key, []).append(value)
     return found
 
 
@@ -73,6 +84,15 @@ with open(os.path.join(RECIPE, "bac-net_1.0.bb"), encoding="utf-8") as text:
 # /etc outranks /run, so a file of the image there would win over /data.
 if "${sysconfdir}/systemd/network" in recipe or "${nonarch_libdir}/systemd/network" not in recipe:
     wrong.append("the image's network files must go to /usr/lib/systemd/network")
+dhcp = []
+for path in sorted(glob.glob(os.path.join(RECIPE, "files", "*.network"))):
+    found = settings(path)
+    if any(s == "Network" and k == "DHCP" and v.lower() in ("yes", "true", "on", "1", "ipv4") for s, k, v in found):
+        dhcp.append(os.path.basename(path))
+        if [v for s, k, v in found if s == "DHCPv4" and k == "ClientIdentifier"] != ["mac"]:
+            wrong.append(f"{os.path.basename(path)} must send its MAC as the DHCP client ID")
+if not {"10-eth0.network", "20-wlan0.network"} <= set(dhcp):
+    wrong.append(f"eth0 and wlan0 must take their addresses from DHCP, the image's DHCP files are {dhcp}")
 for case in wrong:
     print(f"wrong: {case}")
 sys.exit(1 if wrong else 0)
