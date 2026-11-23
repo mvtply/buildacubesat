@@ -96,6 +96,15 @@ repos:
 
   - repo: local
     hooks:
+      - id: event-log-trim-test
+        name: event log trim test
+        entry: python3 scripts/event-log-trim-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/event-log-trim-test\.py|large-node/yocto/meta-bac/recipes-bac/fprime/files/(bac-event-log-trim(\.service)?|bac-sbc\.service))$
+
+  - repo: local
+    hooks:
       - id: e2e-checker-tests
         name: E2E checker regression tests
         entry: python3 -m unittest discover -s tests/e2e -p test_*.py

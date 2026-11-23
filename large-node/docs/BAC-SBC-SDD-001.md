@@ -367,6 +367,7 @@ connects to the deployment via the ComCcsds subtopology components.
   and custom versions, which BacSbc does not declare. `imuTemp` is omitted too: HkCollector never writes it
   (#86), and in the `Imu` packet the ground would log its initial 0 as a temperature.
 - **File transfer**: FileUplink/FileDownlink ↔ fprime-gds file browser
+- **Event log**: EventManager → ComLoggerTee (ComSplitter → ComLogger, files on `/data/log`) and ComQueue
 
 The topology imports `ComCcsds.Subtopology`, which frames CCSDS space packets
 inside TM and TC transfer frames (`Svc.Ccsds.SpacePacketFramer` and
@@ -377,6 +378,34 @@ framing, so the ground station is launched with no `--framing-selection` flag:
 ```
 fprime-gds
 ```
+
+### 9.1 On-board event log
+
+ComQueue holds the events of a link outage in RAM, so a reset during the
+outage loses them, and a long outage overflows the queue. `ComLoggerTee`
+(`Svc/Subtopologies/ComLoggerTee`) sits between `CdhCore.events.PktSend`
+and the events port of `ComCcsds.comQueue`: its ComSplitter passes every
+event packet on to the queue and to a ComLogger, which writes it to a file
+on board as a 16 bit length and the com buffer, the same packet the downlink
+carries. `configureEventLog()` sets the log up before the tasks start,
+since an uninitialized ComLogger answers each event with an event of its
+own.
+
+| Item | Value |
+|------|-------|
+| Directory | `/data/log`, made when missing; `-l` of `bac-sbc`, `BAC_LOG_DIR` of `bac-sbc.service` and `bac-event-log-trim.service`, both read from `/data/bac-sbc.env` |
+| File | `ev_<time base>_<seconds>_<microseconds>.com`, a new one at each start and every 1 MiB |
+| Path length | At most `FW_CMD_STRING_MAX_SIZE` (40) bytes, the size of a command string, so `FileDownlink.SendFile` takes it: a `static_assert` holds for the default directory and a longer `-l` logs a warning at start |
+| Budget | 64 MiB, `BAC_LOG_BUDGET` of `bac-event-log-trim.service`, also read from `/data/bac-sbc.env`: `bac-event-log-trim.timer` runs `bac-event-log-trim` an hour, removing the oldest files over it; by size since a clock set after boot would age every file at once |
+| Close | `ComLoggerTee.comLog.CloseFile` ends the current file; the next event starts another |
+
+A ground segment gets the events of an outage back by bringing the file
+down with `FileDownlink.SendFile` and reading its records against the
+dictionary of the build that wrote it. On the CM5 bench (10 Nov 2026),
+BacSbc restarted twice while the link was down: the ground never received
+the six events of the first run, which came back from its file, and the
+sixteen of the second run, queued until the link returned, were already
+in its archive.
 
 ## 10. Platform, Boot and OTA (meta-bac)
 
@@ -513,6 +542,7 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.9.1 | 2026-08-29 | Gui (community) | Corrections against the built topology and the current hardware. The deployment imports `ComCcsds.Subtopology`, not ComFprime, so §3, §5, §7 and §9 name it correctly and the component list is replaced with what ComCcsds actually instantiates: it carries `Svc.Ccsds.TcDeframer` and `Svc.Ccsds.SpacePacketDeframer`, not `Svc.FprimeDeframer`. Consequently the GDS framing instruction is corrected: ComCcsds frames CCSDS space packets inside TM and TC transfer frames, which is the fprime-gds default, so no `--framing-selection` flag applies. The CM5 launcher never passed one. bacBus updated to v4r2 with the CAN H and L pin order corrected in §2.2. The `can0` open item closed with its root cause (missing `CONFIG_SPI_DW_MMIO` for the RP1 DesignWare SPI controller, #71). Header version corrected: it still read 0.7.0 while the revision history had reached 0.9.0. |
 | 0.9.2 | 2026-11-10 | Gui (community) | §6 rate group schedule as the topology has it, with `fileManager` and `cmdDisp` now on the 1 Hz group: without its `schedIn` the file manager never listed a directory, and without its `run` the command dispatcher never sent its counters. |
 | 0.9.3 | 2026-11-11 | Gui (community) | §6 `cspInterface` on the 1 Hz group, member 7 since #221. §4.4 what `MEMORY_USED` counts on Linux: total less free, the page cache included, so ground software sets no limit on it. |
+| 0.9.4 | 2026-11-12 | Gui (community) | §9.1 On-board event log: `ComLoggerTee` keeps every event in files on `/data/log` whose paths `FileDownlink.SendFile` takes, within a budget of 64 MiB, so a reset or a long outage no longer loses events on the ground. Validated on the CM5 bench. |
 | 0.9.5 | 2026-11-12 | Gui (community) | §9 telemetry in packets: `TlmPacketizer` with the packet set of `BacSbcPackets.fppi`, every packet again at least every 10 s, so a ground that connects late has every channel; one packet per HkCollector sensor, so a silent sensor sends no zeros, and `imuTemp`, which HkCollector never writes, in none; a node's housekeeping and heartbeat count in packets apart, so a heartbeat sends no old housekeeping. |
 | 0.10.0 | 2026-11-09 | Gui (community) | CM5 carrier v2 in §2.1, §7, §10.1 and §11: two MCP251863 (`can0` and `can1`, STBY through `xceiver_enable`), the BNO086 and the FRAM on SPI1, the TCAL9538 for the bacBus control lines, uart0 and the fan driver off with the kernel console on `ttyAMA10`, UART2 for the M.2 slot, a bring-up package group, and the carrier watchdog and CLKO as open items; the RAUC bundle takes its version from the BacSbc it packages (§10.3). Refs #209 |
 | 0.10.1 | 2026-11-10 | Gui (community) | §10.3 what lives on `/data`: the journal, through `bac-journal-data`, and the SSH host keys, the same in both RAUC slots. |

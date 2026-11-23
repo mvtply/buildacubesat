@@ -21,6 +21,7 @@ module BacSbc {
     import ComCcsds.Subtopology
     import DataProducts.Subtopology
     import FileHandling.Subtopology
+    import ComLoggerTee.Subtopology
 
   # ----------------------------------------------------------------------
   # Instances used in the topology
@@ -67,7 +68,8 @@ module BacSbc {
 
     connections ComCcsds_CdhCore {
       # Core events and telemetry to communication queue
-      CdhCore.events.PktSend -> ComCcsds.comQueue.comPacketQueueIn[ComCcsds.Ports_ComPacketQueue.EVENTS]
+      CdhCore.events.PktSend -> ComLoggerTee.comSplitter.comIn
+      ComLoggerTee.comSplitter.comOut -> ComCcsds.comQueue.comPacketQueueIn[ComCcsds.Ports_ComPacketQueue.EVENTS]
       CdhCore.tlmSend.PktSend -> ComCcsds.comQueue.comPacketQueueIn[ComCcsds.Ports_ComPacketQueue.TELEMETRY]
 
       # Router to Command Dispatcher

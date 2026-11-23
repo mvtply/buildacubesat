@@ -21,10 +21,13 @@ SRC_URI = " \
     file://bac-sbc.env.example \
     file://bac-thumbnail \
     file://90-bac.preset \
+    file://bac-event-log-trim \
+    file://bac-event-log-trim.service \
+    file://bac-event-log-trim.timer \
 "
 
 inherit systemd
-SYSTEMD_SERVICE:${PN} = "bac-sbc.service"
+SYSTEMD_SERVICE:${PN} = "bac-sbc.service bac-event-log-trim.timer"
 SYSTEMD_AUTO_ENABLE = "enable"
 
 RDEPENDS:${PN} = "libstdc++ jpeg-tools"
@@ -58,6 +61,9 @@ do_install() {
 
     install -d ${D}${systemd_system_unitdir}
     install -m 0644 ${WORKDIR}/bac-sbc.service ${D}${systemd_system_unitdir}/bac-sbc.service
+    install -m 0644 ${WORKDIR}/bac-event-log-trim.service ${D}${systemd_system_unitdir}/
+    install -m 0644 ${WORKDIR}/bac-event-log-trim.timer ${D}${systemd_system_unitdir}/
+    install -m 0755 ${WORKDIR}/bac-event-log-trim ${D}${bindir}/
 
     # /cf, /cf/images for F Prime data products (created at boot by systemd-tmpfiles)
     install -d ${D}${nonarch_libdir}/tmpfiles.d
@@ -78,8 +84,11 @@ do_install() {
 FILES:${PN} = " \
     ${bindir}/bac-sbc \
     ${bindir}/bac-thumbnail \
+    ${bindir}/bac-event-log-trim \
     ${sysconfdir}/fprime \
     ${systemd_system_unitdir}/bac-sbc.service \
+    ${systemd_system_unitdir}/bac-event-log-trim.service \
+    ${systemd_system_unitdir}/bac-event-log-trim.timer \
     ${nonarch_libdir}/tmpfiles.d/bac-fprime-dirs.conf \
     ${systemd_unitdir}/system-preset/90-bac.preset \
     ${datadir}/bac/bac-sbc.env.example \

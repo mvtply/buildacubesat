@@ -13,6 +13,7 @@
 #include "Svc/Subtopologies/ComCcsds/PingEntries.hpp"
 #include "Svc/Subtopologies/DataProducts/PingEntries.hpp"
 #include "Svc/Subtopologies/FileHandling/PingEntries.hpp"
+#include "Svc/Subtopologies/ComLoggerTee/PingEntries.hpp"
 
 // SubtopologyTopologyDefs includes
 #include "Svc/Subtopologies/CdhCore/SubtopologyTopologyDefs.hpp"
@@ -74,6 +75,8 @@ enum { WARN = 3, FATAL = 5 };
 // Definitions are placed within the same namespace as the FPP module that contains the topology.
 namespace BacSbc {
 
+constexpr char EVENT_LOG_DIR[] = "/data/log";  //!< Default directory of the on-board event log
+
 /**
  * \brief required type definition to carry state
  *
@@ -91,6 +94,7 @@ struct TopologyState {
     const char* canInterface = "bac-can1";            //!< Selected CAN interface for CSP
     const char* redundantCanInterface = nullptr;  //!< CAN 2 for the failover; none when nullptr or empty
     const char* imageStorageDir = "/data/images";  //!< Image storage directory
+    const char* eventLogDir = EVENT_LOG_DIR;       //!< Directory of the on-board event log
 };
 
 namespace PingEntries = ::PingEntries;

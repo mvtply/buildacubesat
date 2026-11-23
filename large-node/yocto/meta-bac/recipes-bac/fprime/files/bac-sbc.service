@@ -17,10 +17,11 @@ Environment=BAC_GDS_PORT=50000
 Environment=BAC_CAN_IF=bac-can1
 Environment=BAC_CAN_IF2=bac-can2
 Environment=BAC_IMAGE_DIR=/data/images
+Environment=BAC_LOG_DIR=/data/log
 EnvironmentFile=-/data/bac-sbc.env
 # A /data/bac-sbc.env seeded before the image named the CAN interfaces holds the kernel's names.
 ExecStartPre=-sed -i -e 's/^BAC_CAN_IF=can0$$/#&/' -e 's/^BAC_CAN_IF2=can1$$/#&/' /data/bac-sbc.env
-ExecStart=/usr/bin/bac-sbc -a ${BAC_GDS_HOST} -p ${BAC_GDS_PORT} -c ${BAC_CAN_IF} -r ${BAC_CAN_IF2} -i ${BAC_IMAGE_DIR}
+ExecStart=/usr/bin/bac-sbc -a ${BAC_GDS_HOST} -p ${BAC_GDS_PORT} -c ${BAC_CAN_IF} -r ${BAC_CAN_IF2} -i ${BAC_IMAGE_DIR} -l ${BAC_LOG_DIR}
 Restart=always
 RestartSec=5
 

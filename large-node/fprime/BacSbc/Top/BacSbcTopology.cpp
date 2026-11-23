@@ -11,7 +11,10 @@
 // #include <BacSbc/Top/BacSbcPacketsAc.hpp>
 
 // Necessary project-specified types
+#include <Fw/Logger/Logger.hpp>
 #include <Fw/Types/MallocAllocator.hpp>
+#include <Fw/Types/StringType.hpp>
+#include <Os/FileSystem.hpp>
 
 // Public functions for use in main program are namespaced with deployment module BacSbc
 // This is also the namespace where the topology components are instantiated by FPP.
@@ -31,7 +34,16 @@ U32 rateGroup3Context[Svc::ActiveRateGroup::CONNECTION_COUNT_MAX] = {};
 
 enum TopologyConstants {
     COMM_PRIORITY = 34,
+    EVENT_LOG_FILE_BYTES = 1024 * 1024,  //!< The event log starts a new file at this size
 };
+
+//! A file of the event log is <dir>/ev_<time base>_<seconds>_<microseconds>.com
+constexpr char EVENT_LOG_PREFIX[] = "/ev";
+//! The longest name ComLogger puts after the prefix
+constexpr FwSizeType EVENT_LOG_NAME_BYTES = sizeof("_65535_4294967295_999999.com") - 1;
+static_assert(sizeof(EVENT_LOG_DIR) - 1 + sizeof(EVENT_LOG_PREFIX) - 1 + EVENT_LOG_NAME_BYTES <=
+                  static_cast<FwSizeType>(FW_CMD_STRING_MAX_SIZE),
+              "SendFile takes the path of an event log file as a command string");
 
 /**
  * \brief configure/setup components in project-specific way
@@ -53,6 +65,17 @@ void configureTopology() {
     cmdSeq.allocateBuffer(0, mallocator, 5 * 1024);
 }
 
+//! Every event the flight software emits, also kept on board in dir, which is made when missing.
+void configureEventLog(const char* dir) {
+    Fw::FileNameString prefix;
+    (void)prefix.format("%s%s", dir, EVENT_LOG_PREFIX);
+    if (prefix.length() + EVENT_LOG_NAME_BYTES > static_cast<FwSizeType>(FW_CMD_STRING_MAX_SIZE)) {
+        Fw::Logger::log("[WARNING] SendFile cannot take the path of an event log file under %s\n", dir);
+    }
+    (void)Os::FileSystem::createDirectory(dir);
+    ComLoggerTee::comLog.init_log_file(prefix.toChar(), EVENT_LOG_FILE_BYTES, true);
+}
+
 void setupTopology(const TopologyState& state) {
     // Autocoded initialization. Function provided by autocoder.
     initComponents(state);
@@ -69,6 +92,8 @@ void setupTopology(const TopologyState& state) {
     }
     // Project-specific component configuration. Function provided above. May be inlined, if desired.
     configureTopology();
+    // Before the tasks start: an uninitialized ComLogger answers each event with an event of its own.
+    configureEventLog(state.eventLogDir);
     // Autocoded parameter loading. Function provided by autocoder.
     loadParameters();
     // Autocoded task kick-off (active components). Function provided by autocoder.

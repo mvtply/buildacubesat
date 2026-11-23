@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+
+[Unit]
+Description=BAC CubeSat: trim the on-board event log every hour
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=1h
+
+[Install]
+WantedBy=timers.target

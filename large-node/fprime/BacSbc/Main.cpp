@@ -26,7 +26,8 @@
 void print_usage(const char* app) {
     (void)printf("Usage: ./%s [options]\n-a\thostname/IP address\n-p\tport_number\n-c\tCAN interface (default: bac-can1)\n"
                  "-r\tCAN 2 interface for the failover (default: none)\n"
-                 "-i\timage storage directory (default: /data/images)\n",
+                 "-i\timage storage directory (default: /data/images)\n"
+                 "-l\tevent log directory (default: /data/log)\n",
                  app);
 }
 
@@ -62,11 +63,12 @@ int main(int argc, char* argv[]) {
     const CHAR* can_interface = nullptr;
     const CHAR* redundant_can_interface = nullptr;
     const CHAR* image_dir = nullptr;
+    const CHAR* log_dir = nullptr;
 
     Os::init();
 
     // Loop while reading the getopt supplied options
-    while ((option = getopt(argc, argv, "hp:a:c:r:i:")) != -1) {
+    while ((option = getopt(argc, argv, "hp:a:c:r:i:l:")) != -1) {
         switch (option) {
             // Handle the -a argument for address/hostname
             case 'a':
@@ -88,6 +90,10 @@ int main(int argc, char* argv[]) {
             case 'i':
                 image_dir = optarg;
                 break;
+            // Handle the -l event log directory argument
+            case 'l':
+                log_dir = optarg;
+                break;
             // Cascade intended: help output
             case 'h':
             // Cascade intended: help output
@@ -108,6 +114,9 @@ int main(int argc, char* argv[]) {
     inputs.redundantCanInterface = redundant_can_interface;
     if (image_dir != nullptr) {
         inputs.imageStorageDir = image_dir;
+    }
+    if (log_dir != nullptr) {
+        inputs.eventLogDir = log_dir;
     }
 
     // Setup program shutdown via Ctrl-C
