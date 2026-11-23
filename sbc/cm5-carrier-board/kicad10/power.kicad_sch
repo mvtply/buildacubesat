@@ -2137,9 +2137,9 @@
 		)
 		(uuid "af4b79dd-1adc-4e67-ae06-143b99d530bf")
 	)
-	(text "FIT OVERRIDE BC CM5 is OBC"
+	(text "R726 fitted: EN ≈ 2.5 V (R726/R704), +5V on without A_PAYLOAD_EN.\nA_PAYLOAD_EN low still turns it off (~50 µA into the EPS pin).\nDNP R726 where the EPS controls A_PAYLOAD_EN (flight)."
 		(exclude_from_sim no)
-		(at 83.82 137.16 0)
+		(at 50.8 219.71 0)
 		(effects
 			(font
 				(size 5.08 5.08)
@@ -3275,7 +3275,7 @@
 	)
 	(wire
 		(pts
-			(xy 82.55 121.92) (xy 85.725 121.92)
+			(xy 82.55 121.92) (xy 87.63 121.92)
 		)
 		(stroke
 			(width 0)
@@ -3615,6 +3615,16 @@
 	)
 	(wire
 		(pts
+			(xy 93.98 124.46) (xy 96.52 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "60a7c762-e4e6-4c82-bdcd-191e943c08ed")
+	)
+	(wire
+		(pts
 			(xy 199.39 58.42) (xy 200.66 58.42)
 		)
 		(stroke
@@ -3835,16 +3845,6 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 121.92) (xy 87.63 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7dde63a9-1463-4498-ac4e-d3c8abacb095")
-	)
-	(wire
-		(pts
 			(xy 168.91 69.85) (xy 175.26 69.85)
 		)
 		(stroke
@@ -3935,6 +3935,16 @@
 	)
 	(wire
 		(pts
+			(xy 88.9 124.46) (xy 88.9 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "847af910-bd3b-4b69-819e-0b7a1bd13905")
+	)
+	(wire
+		(pts
 			(xy 165.1 90.17) (xy 165.1 91.44)
 		)
 		(stroke
@@ -3992,16 +4002,6 @@
 			(type default)
 		)
 		(uuid "86d90538-807c-4569-bc72-218010fbcafd")
-	)
-	(wire
-		(pts
-			(xy 86.36 124.46) (xy 86.36 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8853b333-6523-4544-a9b2-9f0cbb4a3244")
 	)
 	(wire
 		(pts
@@ -5542,6 +5542,16 @@
 			(justify right bottom)
 		)
 		(uuid "dd36a85c-754c-406c-bb64-8140710ef814")
+	)
+	(label "+5V_MUX"
+		(at 88.9 119.38 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e3bc31ec-5305-42ef-b34c-7a3371ce9429")
 	)
 	(label "3V3_PR1"
 		(at 199.39 63.5 180)
@@ -9701,6 +9711,221 @@
 		)
 	)
 	(symbol
+		(lib_id "bac Library Symbols v1:bac R")
+		(at 91.44 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6bcc6185-2513-4708-9c36-933746486dcd")
+		(property "Reference" "R726"
+			(at 92.71 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 91.186 122.174 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0402"
+			(at 91.186 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+			(at 91.44 130.556 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 91.44 129.032 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Package" "0402"
+			(at 93.726 122.174 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
+			(at 92.202 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Tolerance" "1%"
+			(at 91.44 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "C Class" ""
+			(at 91.44 132.588 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "C D Rated Voltage" ""
+			(at 91.44 133.604 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "R Rated Power" "0.13W"
+			(at 91.44 132.334 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Rating Notes" ""
+			(at 91.44 135.636 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Manufacturer" "Vishay Dale"
+			(at 91.44 137.668 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Manufacturer PN" "TNPW0402100KFEED"
+			(at 91.44 138.684 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "BOM" ""
+			(at 91.44 132.842 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DNP" ""
+			(at 91.44 130.556 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Notes" "EN bypass: fitted on Dev Kit builds, DNP where the EPS controls A_PAYLOAD_EN (flight)"
+			(at 91.44 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "c028b7ab-60eb-42ce-9512-1e3e8de9a71d")
+		)
+		(pin "1"
+			(uuid "cf081681-6d17-4bce-9b88-450be8044ddb")
+		)
+		(instances
+			(project "bac-sbc-cm5-carrier-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/18c5e293-aac0-4809-86ac-b06eca4e1c93"
+					(reference "R726")
+					(unit 1)
+				)
+			)
+			(project "power"
+				(path "/bc054aef-c324-4c35-90e4-644d79be2e30"
+					(reference "R726")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 109.22 76.2 0)
 		(mirror y)
@@ -12573,103 +12798,6 @@
 			(project "power"
 				(path "/bc054aef-c324-4c35-90e4-644d79be2e30"
 					(reference "C706")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 91.44 124.46 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9f323217-ea77-4983-85fc-90dddab099dd")
-		(property "Reference" "JP701"
-			(at 93.98 121.92 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "BYP_EN"
-			(at 93.98 119.38 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "bac KiCad Library Footprints v1:SolderJumper-2P-Paste-Open-D1.5mm"
-			(at 91.44 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 91.44 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 91.44 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 91.44 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8639f30f-375c-4672-a239-c16fb3900ed5")
-		)
-		(pin "2"
-			(uuid "36b9d59a-350c-4898-abbe-fee818cf1a42")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/18c5e293-aac0-4809-86ac-b06eca4e1c93"
-					(reference "JP701")
-					(unit 1)
-				)
-			)
-			(project "power"
-				(path "/bc054aef-c324-4c35-90e4-644d79be2e30"
-					(reference "JP701")
 					(unit 1)
 				)
 			)
