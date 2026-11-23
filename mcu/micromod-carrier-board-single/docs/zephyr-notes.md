@@ -1,6 +1,6 @@
 # MCU MicroMod Carrier Single v1 – Zephyr firmware notes
 
-Checked against Zephyr main (v4.5.0-rc1) on 2026-10-08. Pin allocation matches schematic v1r1 as of 2026-10-26 (netlist with the consolidated interrupt line: F1_EN on D1, CAN B STB on BATT_VIN/3, expander RESET on A1, shared INT on I2C_INT).
+These notes target Zephyr main, checked against v4.5.0-rc1 on 2026-10-08. `nxp,pcal9538`, `microcrystal,rv3032` and `infineon,fm25xxx` are not in Zephyr 3.7.1, which bac-software builds on for now (see [bac-software#193](https://codeberg.org/buildacubesat-project/bac-software/issues/193)). Pin allocation matches schematic v1r1 as of 2026-10-26 (netlist with the consolidated interrupt line: F1_EN on D1, CAN B STB on BATT_VIN/3, expander RESET on A1, shared INT on I2C_INT).
 
 ## Processor boards
 
@@ -90,25 +90,26 @@ Pin quirks:
 ## I/O expander – TCAL9538
 
 - Use `compatible = "nxp,pcal9538"`. It has the same register map (TCAL9538 p. 24).
-- Ports (the symbol's P01–P08 are P0–P7):
+- Ports:
 
 | Port | Net | Direction |
 |---|---|---|
 | P0 | A_EPS_OK | in |
 | P1 | SAFE_MODE | in |
-| P2 | A_3V3_BKP_EN | out |
-| P3 | HDRM_EN | out |
-| P4 | RF_EN | out |
-| P5 | A_PAYLOAD_EN | out (also enables the local 5 V eFuse when JP401 1–2 is closed) |
+| P2 | A_3V3_BKP_EN | in (driven by the EPS; out only as a bench stand-in without an EPS) |
+| P3 | HDRM_EN | in (driven by the EPS; out only as a bench stand-in without an EPS) |
+| P4 | RF_EN | in (driven by the EPS; out only as a bench stand-in without an EPS) |
+| P5 | A_PAYLOAD_EN | in (driven by the EPS; out only as a bench stand-in without an EPS; also enables the local 5 V eFuse when JP401 1–2 is closed) |
 | P6 | PWR_ALERT | in, active low (INA3221 WARNING + CRITICAL, wire-OR) |
 | P7 | USER_LED | out |
 
-- **At power-on, all ports are inputs with pulls disabled** (pp. 25–26), and the bias resistors are DNP. So the four enables float until the driver runs.
-  - Use `gpio-hog` nodes with `output-low` (or whatever their safe level is) to fix them at driver init.
-  - Enable internal pull-ups (`GPIO_PULL_UP`) on A_EPS_OK and SAFE_MODE unless the bus provides them.
+- **At power-on, all ports are inputs with pulls disabled** (pp. 25–26), and the bias resistors are DNP.
+  - A_3V3_BKP_EN, HDRM_EN, RF_EN and A_PAYLOAD_EN are driven by the EPS, which holds them low with its own pull-downs. Leave P2 to P5 as inputs. A node that needs one of these lines switched asks the EPS over CSP.
+  - Without an EPS in the stack they float: fit R607 as the RF_EN pull-down (pads 1–2). As a bench stand-in, configure the ones you need as outputs with `gpio-hog` nodes and `output-low` (or whatever their safe level is), so they are fixed at driver init.
+  - Internal pull-ups (`GPIO_PULL_UP`) on A_EPS_OK and SAFE_MODE don't work on Zephyr 3.7.1: `gpio_pca953x.c:203` returns `-ENOTSUP`. Until bac-software#193 lands, fit R603/R604 as pull-ups on bench carriers without an EPS.
 - **Driver reset:** the driver resets the expander at init.
   - Default: every MCU reboot drops all outputs to safe, which is probably what you want after a watchdog reset.
-  - To keep outputs alive through an MCU reset (e.g. payload power), set `no-auto-reset` and drop the hogs.
+  - To keep outputs alive through an MCU reset (e.g. payload power on a bench stand-in), set `no-auto-reset` and drop the hogs.
 - **INT and RESET availability:**
   - The expander INT shares MicroMod I2C_INT (16, nexus 4) with the RTC INT and the function board INT (R201 10k; R302/R601 are not on the PCB). All three sources are open-drain and level-active.
   - Give `int-gpios` on that pin to one driver only (the expander, below). Two drivers configuring interrupts on the same pin works on most SoCs but is fragile. Handle the RTC alarm by reading its status when the expander callback fires, or poll it.
@@ -147,7 +148,7 @@ Pin quirks:
 
 ## FRAM – CY15B102Q
 
-- Use `infineon,fm25xxx` with `size = <262144>` (2 Mbit). The driver switches to 3-byte addressing automatically.
+- Use `infineon,fm25xxx` with `size = <262144>` (2 Mbit). The driver switches to 3-byte addressing automatically. Possible fallback on Zephyr 3.7.1, untested: `atmel,at25` with `address-width = <24>`.
 - Accessed through the Zephyr EEPROM API.
 - WP# and HOLD# are tied high, so there's no hardware write protection.
 
