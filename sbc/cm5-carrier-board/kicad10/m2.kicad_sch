@@ -2079,17 +2079,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "M.2 Card not implemented in this version due to usable component height limitation to 1.49mm on B.Cu"
-		(exclude_from_sim no)
-		(at 12.7 21.59 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-			(justify left top)
-		)
-		(uuid "93a8be0a-1519-486a-85a4-66d24fe17a9d")
-	)
 	(text "PCIe M.2"
 		(exclude_from_sim no)
 		(at 12.7 13.97 0)
@@ -4667,5 +4656,28 @@
 				)
 			)
 		)
+	)
+	(text "Fix 23"
+		(exclude_from_sim no)
+		(at 154.94 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 194 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "a9dce296-3dc1-4058-adee-00adb2285a70")
+	)
+	(text "PCIe: P/N swapped on both pairs (TX and RX), covered by\nlane polarity inversion – fix in v3r1 (bac-hardware #78)"
+		(exclude_from_sim no)
+		(at 154.94 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8272c578-07ae-443f-8fbd-3616fc6d3555")
 	)
 )

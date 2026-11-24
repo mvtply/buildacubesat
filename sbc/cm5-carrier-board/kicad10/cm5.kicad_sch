@@ -17,225 +17,6 @@
 		(comment 6 "https://github.com/piecol/CM5_MINIMA_REV3")
 	)
 	(lib_symbols
-		(symbol "74xGxx:SN74LVC1G14DBV"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "SN74LVC1G14DBV"
-				(at 0 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
-				(at 0 -6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(italic yes)
-					)
-					(justify left)
-				)
-			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf"
-				(at 0 -8.89 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Description" "Single Schmitt NOT Gate, Low-Voltage CMOS, SOT-23"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "Single Gate NOT Schmitt LVC CMOS"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "SOT*23*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "SN74LVC1G14DBV_0_1"
-				(polyline
-					(pts
-						(xy -7.62 6.35) (xy -7.62 -6.35) (xy 5.08 0) (xy -7.62 6.35)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "SN74LVC1G14DBV_1_1"
-				(polyline
-					(pts
-						(xy -3.81 -1.27) (xy -1.27 -1.27) (xy -1.27 1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.54 -1.27) (xy -2.54 1.27) (xy 0 1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin no_connect line
-					(at -7.62 5.08 180)
-					(length 5.08)
-					(hide yes)
-					(name "NC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -15.24 0 0)
-					(length 7.62)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -5.08 -10.16 90)
-					(length 5.08)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output inverted
-					(at 12.7 0 180)
-					(length 7.62)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -5.08 10.16 270)
-					(length 5.08)
-					(name "VCC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Connector:TestPoint"
 			(pin_numbers
 				(hide yes)
@@ -7318,6 +7099,236 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "bac Library Symbols v1:TI SN74AHCT1G14DBVR"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "TI SN74AHCT1G14DBVR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct1g14.pdf"
+				(at 0 -8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "Single Schmitt-trigger inverter, TTL-level inputs at 5 V, SOT-23-5"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer PN" "SN74AHCT1G14DBVR"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "SN74AHCT1G14QDBVRQ1 Schmitt inverter AHCT TTL"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT*23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TI SN74AHCT1G14DBVR_0_1"
+				(polyline
+					(pts
+						(xy -7.62 6.35) (xy -7.62 -6.35) (xy 5.08 0) (xy -7.62 6.35)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TI SN74AHCT1G14DBVR_1_1"
+				(polyline
+					(pts
+						(xy -3.81 -1.27) (xy -1.27 -1.27) (xy -1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.54 -1.27) (xy -2.54 1.27) (xy 0 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin no_connect line
+					(at -7.62 5.08 180)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 0 0)
+					(length 7.62)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -5.08 -10.16 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at 12.7 0 180)
+					(length 7.62)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -5.08 10.16 270)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "bac Library Symbols v1:TI SN74LVC1G07DBVR"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -8346,7 +8357,7 @@
 		)
 		(uuid "36e904f6-952a-451a-ad68-5e2ca391eee4")
 	)
-	(text "Watchdog: TPS3813K33-Q1 (U203), timeout set by 2x 0.1u in series on WDT (50n).\nt_window = (C_ext / 15.55p + 1) x 6.25 ms = ~20 s typ, 11.3 s to 31.4 s worst case.\nU203 runs from 3V3_WD (U204, always on from +5V), so it keeps running while the\nCM5 is off. On reset, U205 (open-drain) pulls PMIC_EN low.\n\nDisarmed by default: WDT ARM (SW201) ships off. To arm: WDT ARM on and RUN/FLASH\n(SW103) in RUN. FLASH also opens the reset path, so rpiboot and EEPROM recovery\ncan't be interrupted. Arm only with the BAC image - nothing else feeds WDI.\n\nWD_~{RESET} deasserts ~25 ms after 3V3_WD crosses 2.93 V - at every +5V power-up,\nso with WDT ARM on the CM5 is held off for that long. The first rising edge on WDI\nmust follow within t_window (11.3 s worst case), otherwise WD_~{RESET} is pulled\nlow for ~25 ms and the CM5 resets. A CM5 that was shut down stays off. The\nwatchdog itself cannot be disabled.\n\nOnly rising edges count. WDI is driven by FAN_PWM (RP1 GPIO45) through the CM5's\nopen-drain stage: it can only pull low, hence the 5k1 pull-up (R218) to 3V3.\nLogic is inverted - GPIO45 high pulls WDI low, and the rising edge comes when\nGPIO45 goes low again. Firmware pulses it in software - not via hardware PWM,\nwhich would keep toggling through a hang (and could be used to bypass the\nwatchdog remotely).\n\nFrom the second edge onward, each rising edge must land between the lower\nboundary and t_window. The lower boundary is set by WDR (JP201):\n  WDR to VDD (default, 1-2): t_window / 64.5, 0.61 s worst case\n  WDR to GND (2-3):          t_window / 25.8, 1.4 s worst case\nOne pulse every ~5 s (rising edges 5 s apart) stays clear of both limits."
+	(text "Watchdog: TPS3813K33 (U203), timeout set by 2x 0.1u in series on WDT (50n).\nt_window = (C_ext / 15.55p + 1) x 6.25 ms = ~20 s typ, 11.3 s to 31.4 s worst case.\nU203 runs from 3V3_WD (U204, always on from +5V), so it keeps running while the\nCM5 is off. On reset, U205 (open-drain) pulls PMIC_EN low.\n\nDisarmed by default: WDT ARM (SW201) ships off. To arm: WDT ARM on and RUN/FLASH\n(SW103) in RUN. FLASH also opens the reset path, so rpiboot and EEPROM recovery\ncan't be interrupted. Arm only with the BAC image - nothing else feeds WDI.\n\nWD_~{RESET} deasserts ~25 ms after 3V3_WD crosses 2.93 V - at every +5V power-up,\nso with WDT ARM on the CM5 is held off for that long. The first rising edge on WDI\nmust follow within t_window (11.3 s worst case), otherwise WD_~{RESET} is pulled\nlow for ~25 ms and the CM5 resets. A CM5 that was shut down stays off. The\nwatchdog itself cannot be disabled.\n\nOnly rising edges count. WDI is driven by FAN_PWM (RP1 GPIO45) through the CM5's\nopen-drain stage: it can only pull low, hence the 5k1 pull-up (R218) to 3V3.\nLogic is inverted - GPIO45 high pulls WDI low, and the rising edge comes when\nGPIO45 goes low again. Firmware pulses it in software - not via hardware PWM,\nwhich would keep toggling through a hang (and could be used to bypass the\nwatchdog remotely).\n\nFrom the second edge onward, each rising edge must land between the lower\nboundary and t_window. The lower boundary is set by WDR (JP201):\n  WDR to VDD (default, 1-2): t_window / 64.5, 0.61 s worst case\n  WDR to GND (2-3):          t_window / 25.8, 1.4 s worst case\nOne pulse every ~5 s (rising edges 5 s apart) stays clear of both limits."
 		(exclude_from_sim no)
 		(at 302.26 191.77 0)
 		(effects
@@ -9677,6 +9688,26 @@
 			(type default)
 		)
 		(uuid "fbdcf2e7-75b8-4df9-958e-ee4afbff3b18")
+	)
+	(wire
+		(pts
+			(xy 91.44 229.87) (xy 114.3 229.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7279eeb6-0efe-4043-9ba4-a7b92673a2d7")
+	)
+	(wire
+		(pts
+			(xy 114.3 229.87) (xy 114.3 232.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "872d5399-2f12-4c24-8beb-3527987423b6")
 	)
 	(wire
 		(pts
@@ -11730,16 +11761,6 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 232.41) (xy 124.46 229.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7351c3ac-ea07-4282-b1db-a4e8e01210eb")
-	)
-	(wire
-		(pts
 			(xy 115.57 190.5) (xy 115.57 193.04)
 		)
 		(stroke
@@ -12820,16 +12841,6 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 218.44) (xy 106.68 219.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b250b196-dfb9-4cd5-a1c2-1cd72f7918d0")
-	)
-	(wire
-		(pts
 			(xy 171.45 152.4) (xy 167.64 152.4)
 		)
 		(stroke
@@ -13200,16 +13211,6 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 229.87) (xy 96.52 229.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c2bae6d6-992b-4915-ac9e-b9071ad524eb")
-	)
-	(wire
-		(pts
 			(xy 252.73 96.52) (xy 257.81 96.52)
 		)
 		(stroke
@@ -13330,16 +13331,6 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 232.41) (xy 124.46 232.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c6dd3e41-f946-4383-96da-7d42c8bef094")
-	)
-	(wire
-		(pts
 			(xy 269.24 213.36) (xy 267.97 213.36)
 		)
 		(stroke
@@ -13407,16 +13398,6 @@
 			(type solid)
 		)
 		(uuid "c93f503c-bd57-4c8c-99ad-39a758d31a0d")
-	)
-	(wire
-		(pts
-			(xy 106.68 241.3) (xy 106.68 240.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c94779bf-4142-4a8d-b2f0-1547bc5440e8")
 	)
 	(wire
 		(pts
@@ -16532,7 +16513,7 @@
 		)
 		(uuid "9755dc39-9145-47fb-9820-9202374fa4b5")
 	)
-	(hierarchical_label "LED_PI_ACT"
+	(hierarchical_label "LED_PI_~{ACT}"
 		(shape output)
 		(at 115.57 234.95 0)
 		(effects
@@ -20244,83 +20225,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 106.68 241.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8202087f-2839-4780-a339-cc20b4bfacb2")
-		(property "Reference" "#PWR0206"
-			(at 106.68 247.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 106.807 245.6942 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 106.68 241.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 241.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 106.68 241.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8f68f7ff-5c2f-4e0c-bb8f-5cbf20e2dbf7")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/12529742-6670-4dda-a687-214bda9dd7af"
-					(reference "#PWR0206")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 265.43 264.16 0)
 		(mirror y)
@@ -20852,108 +20756,6 @@
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/12529742-6670-4dda-a687-214bda9dd7af"
 					(reference "C203")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "74xGxx:SN74LVC1G14DBV")
-		(at 111.76 229.87 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9b698984-284b-4079-bc70-beb5d8b03323")
-		(property "Reference" "U202"
-			(at 118.11 218.44 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TI SN74LVC1G14DBV"
-			(at 118.11 220.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
-			(at 111.76 236.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf"
-			(at 111.76 238.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Description" "Single Schmitt NOT Gate, Low-Voltage CMOS, SOT-23"
-			(at 111.76 229.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer PN" "SN74LVC1G14DBVR"
-			(at 111.76 229.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "3"
-			(uuid "81e9743a-7f94-49ae-b958-48c3f7c26011")
-		)
-		(pin "2"
-			(uuid "c475e2ef-4859-4553-bb4d-db3707c01c97")
-		)
-		(pin "4"
-			(uuid "61c34b38-b85a-47f2-9ebf-3899443776fe")
-		)
-		(pin "1"
-			(uuid "d37747c5-d6b1-496b-9ab1-b90a79752ea4")
-		)
-		(pin "5"
-			(uuid "be5f791f-7fac-4829-a9f5-9753af193b57")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/12529742-6670-4dda-a687-214bda9dd7af"
-					(reference "U202")
 					(unit 1)
 				)
 			)
@@ -21881,84 +21683,6 @@
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/12529742-6670-4dda-a687-214bda9dd7af"
 					(reference "J201")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 106.68 218.44 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "adf7eae3-0b79-45a4-844a-7d7c82b12398")
-		(property "Reference" "#PWR0219"
-			(at 106.68 222.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 102.87 217.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 106.68 218.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 218.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 106.68 218.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "62c14919-e4a6-4f98-89e1-80852825d47c")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/12529742-6670-4dda-a687-214bda9dd7af"
-					(reference "#PWR0219")
 					(unit 1)
 				)
 			)
@@ -23115,7 +22839,7 @@
 		)
 	)
 	(symbol
-		(lib_id "74xGxx:SN74LVC1G14DBV")
+		(lib_id "bac Library Symbols v1:TI SN74AHCT1G14DBVR")
 		(at 77.47 229.87 0)
 		(unit 1)
 		(body_style 1)
@@ -23135,7 +22859,7 @@
 				)
 			)
 		)
-		(property "Value" "TI SN74LVC1G14DBV"
+		(property "Value" "TI SN74AHCT1G14DBVR"
 			(at 83.82 220.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23158,7 +22882,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74ahct1g14.pdf"
 			(at 77.47 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -23170,7 +22894,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Single Schmitt NOT Gate, Low-Voltage CMOS, SOT-23"
+		(property "Description" "Single Schmitt-trigger inverter, TTL-level inputs at 5 V, SOT-23-5"
 			(at 77.47 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -23181,7 +22905,7 @@
 				)
 			)
 		)
-		(property "Manufacturer PN" "SN74LVC1G14DBVR"
+		(property "Manufacturer PN" "SN74AHCT1G14DBVR"
 			(at 77.47 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -23549,5 +23273,41 @@
 				)
 			)
 		)
+	)
+	(text "Fix 5"
+		(exclude_from_sim no)
+		(at 111.76 222.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 194 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "60f5ad2e-2dee-4097-b08e-e8c22ef44718")
+	)
+	(text "Fix 5"
+		(exclude_from_sim no)
+		(at 77.47 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 194 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "9da14cf6-bb6c-442f-8d9f-599c62e97cd8")
+	)
+	(text "Fix 23"
+		(exclude_from_sim no)
+		(at 302.26 186.69 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 194 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "26647fee-5fca-4549-ad40-edd29fc60023")
 	)
 )
