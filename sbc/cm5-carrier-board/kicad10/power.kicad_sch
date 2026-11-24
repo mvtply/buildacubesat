@@ -1848,6 +1848,18 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "Fix 23"
+		(exclude_from_sim no)
+		(at 97.79 77.47 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 194 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "00e66ef7-8937-40b4-b402-df6a54dd252f")
+	)
 	(text "Power Regulation & Source Selection"
 		(exclude_from_sim no)
 		(at 12.7 13.97 0)
@@ -1882,6 +1894,18 @@
 		)
 		(uuid "3a1854f7-aaa3-4e89-9a2b-272d507895d3")
 	)
+	(text "Fix 20"
+		(exclude_from_sim no)
+		(at 27.94 184.15 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 194 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "682167ce-b6a9-4a33-9f7b-7fd362cbc0c1")
+	)
 	(text "I2C Address:\n0x08\nDS rev. 1.1, p. 15"
 		(exclude_from_sim no)
 		(at 121.285 76.2 0)
@@ -1904,7 +1928,7 @@
 		)
 		(uuid "7f019df1-30eb-40cb-ac0c-25c48ba20981")
 	)
-	(text "PoL 3V3 priority over bacBus 3V3.\nOutput switches to bacBUS when\nPoL < ~3.7V with bacBus = 3V3.\nOVP set to ~4V for both inputs."
+	(text "PoL 3V3 priority over bacBus 3V3.\nOutput switches to bacBUS when\nPoL < ~2.9 V with bacBus = 3V3.\nOVP set to ~4V for both inputs."
 		(exclude_from_sim no)
 		(at 229.87 99.06 0)
 		(effects
@@ -1936,6 +1960,18 @@
 			(justify left top)
 		)
 		(uuid "9fd8c3e6-1800-4ad6-9f17-ffdd4d42acd5")
+	)
+	(text "Fix 23"
+		(exclude_from_sim no)
+		(at 97.79 52.07 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 194 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "a4b02e77-d78d-4621-8c85-b188b724ec52")
 	)
 	(text "USB 5V priority over bacBus 5V.\nOutput switches to bacBus when\nUSB < ~4.4V with bacBus = 5V.\nOVP set to ~6V for both inputs."
 		(exclude_from_sim no)
@@ -1990,6 +2026,18 @@
 			)
 		)
 		(uuid "d436e0d2-737d-482a-9acf-36d3903a6306")
+	)
+	(text "Fix 22"
+		(exclude_from_sim no)
+		(at 22.86 148.59 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 194 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "ebaed67e-0d36-44d4-93b5-07ac30a0bb33")
 	)
 	(text_box "5V Enable"
 		(exclude_from_sim no)
@@ -2410,12 +2458,6 @@
 		(uuid "c2d5b36e-e4e5-421e-80f1-069fad9e7799")
 	)
 	(junction
-		(at 147.32 90.17)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c636a7c7-9d9e-41dc-941a-10213e4f8d69")
-	)
-	(junction
 		(at 96.52 99.06)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2504,16 +2546,6 @@
 			(type default)
 		)
 		(uuid "023b97c2-e0c3-4974-9af3-96b944666333")
-	)
-	(wire
-		(pts
-			(xy 144.78 90.17) (xy 147.32 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "03304b59-6f96-4d9d-b6b2-b822f8b08658")
 	)
 	(wire
 		(pts
@@ -2767,7 +2799,7 @@
 	)
 	(wire
 		(pts
-			(xy 57.15 129.54) (xy 58.42 129.54)
+			(xy 59.69 129.54) (xy 60.96 129.54)
 		)
 		(stroke
 			(width 0)
@@ -2797,23 +2829,13 @@
 	)
 	(wire
 		(pts
-			(xy 20.32 134.62) (xy 26.67 134.62)
+			(xy 22.86 134.62) (xy 29.21 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "2160dc7c-1225-420f-bfe9-e2066a3ec433")
-	)
-	(wire
-		(pts
-			(xy 144.78 87.63) (xy 144.78 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "21f09eb7-a715-4a18-a8cd-c53daec548fc")
 	)
 	(wire
 		(pts
@@ -3007,7 +3029,7 @@
 	)
 	(wire
 		(pts
-			(xy 57.15 137.16) (xy 58.42 137.16)
+			(xy 59.69 137.16) (xy 60.96 137.16)
 		)
 		(stroke
 			(width 0)
@@ -3037,7 +3059,7 @@
 	)
 	(wire
 		(pts
-			(xy 17.78 135.89) (xy 17.78 137.16)
+			(xy 20.32 135.89) (xy 20.32 137.16)
 		)
 		(stroke
 			(width 0)
@@ -3277,7 +3299,7 @@
 	)
 	(wire
 		(pts
-			(xy 24.13 129.54) (xy 26.67 129.54)
+			(xy 26.67 129.54) (xy 29.21 129.54)
 		)
 		(stroke
 			(width 0)
@@ -3297,7 +3319,7 @@
 	)
 	(wire
 		(pts
-			(xy 57.15 139.7) (xy 58.42 139.7)
+			(xy 59.69 139.7) (xy 60.96 139.7)
 		)
 		(stroke
 			(width 0)
@@ -3767,7 +3789,7 @@
 	)
 	(wire
 		(pts
-			(xy 57.15 132.08) (xy 58.42 132.08)
+			(xy 59.69 132.08) (xy 60.96 132.08)
 		)
 		(stroke
 			(width 0)
@@ -3787,7 +3809,7 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 132.08) (xy 25.4 140.97)
+			(xy 27.94 132.08) (xy 27.94 140.97)
 		)
 		(stroke
 			(width 0)
@@ -3817,7 +3839,7 @@
 	)
 	(wire
 		(pts
-			(xy 41.91 151.13) (xy 41.91 149.86)
+			(xy 44.45 151.13) (xy 44.45 149.86)
 		)
 		(stroke
 			(width 0)
@@ -4167,7 +4189,7 @@
 	)
 	(wire
 		(pts
-			(xy 26.67 132.08) (xy 25.4 132.08)
+			(xy 29.21 132.08) (xy 27.94 132.08)
 		)
 		(stroke
 			(width 0)
@@ -4287,7 +4309,7 @@
 	)
 	(wire
 		(pts
-			(xy 24.13 139.7) (xy 26.67 139.7)
+			(xy 26.67 139.7) (xy 29.21 139.7)
 		)
 		(stroke
 			(width 0)
@@ -4647,7 +4669,7 @@
 	)
 	(wire
 		(pts
-			(xy 17.78 137.16) (xy 26.67 137.16)
+			(xy 20.32 137.16) (xy 29.21 137.16)
 		)
 		(stroke
 			(width 0)
@@ -4757,7 +4779,7 @@
 	)
 	(wire
 		(pts
-			(xy 20.32 133.35) (xy 20.32 134.62)
+			(xy 22.86 133.35) (xy 22.86 134.62)
 		)
 		(stroke
 			(width 0)
@@ -5016,7 +5038,7 @@
 		(uuid "1944a07e-6d92-44c5-a405-036763d9ae15")
 	)
 	(label "EN"
-		(at 24.13 129.54 180)
+		(at 26.67 129.54 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5086,7 +5108,7 @@
 		(uuid "2526c82d-8322-448e-841a-9aeaca7d460a")
 	)
 	(label "DVDT"
-		(at 58.42 137.16 0)
+		(at 60.96 137.16 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5094,16 +5116,6 @@
 			(justify left bottom)
 		)
 		(uuid "25c675fd-6542-4340-abcc-f735df38e87d")
-	)
-	(label "PVIN1"
-		(at 144.78 87.63 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "29ce07b0-eaa5-465a-937f-29f061eaed82")
 	)
 	(label "TIMER"
 		(at 25.4 175.26 180)
@@ -5206,7 +5218,7 @@
 		(uuid "64759893-9ae8-4177-aaf5-2fc763527fba")
 	)
 	(label "+5V_MUX"
-		(at 24.13 139.7 180)
+		(at 26.67 139.7 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5246,7 +5258,7 @@
 		(uuid "8b72b37d-48b5-49f9-99a5-d63ef7c5f0e4")
 	)
 	(label "ILM"
-		(at 58.42 132.08 0)
+		(at 60.96 132.08 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5256,7 +5268,7 @@
 		(uuid "8beeb805-a754-403c-afee-8d58df5f2a58")
 	)
 	(label "+5V_SW"
-		(at 58.42 139.7 0)
+		(at 60.96 139.7 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5326,7 +5338,7 @@
 		(uuid "b05f5185-7d16-4017-9caf-cc9fb836b76c")
 	)
 	(label "TIMER"
-		(at 58.42 129.54 0)
+		(at 60.96 129.54 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6074,7 +6086,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 20.32 133.35 0)
+		(at 22.86 133.35 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -6085,7 +6097,7 @@
 		(dnp no)
 		(uuid "1265a738-0461-4411-b680-a1aeab04eb44")
 		(property "Reference" "TP702"
-			(at 20.32 125.73 90)
+			(at 22.86 125.73 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6095,7 +6107,7 @@
 			)
 		)
 		(property "Value" "U701_PG"
-			(at 19.0501 127.635 90)
+			(at 21.5901 127.635 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6107,7 +6119,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 20.32 133.35 0)
+			(at 22.86 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6118,7 +6130,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 20.32 133.35 0)
+			(at 22.86 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6129,7 +6141,7 @@
 			)
 		)
 		(property "Description" "TestPoit - Not a component"
-			(at 20.32 133.35 0)
+			(at 22.86 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6521,7 +6533,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 25.4 140.97 0)
+		(at 27.94 140.97 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -6532,7 +6544,7 @@
 		(dnp no)
 		(uuid "1bca6086-5a22-40a4-b4be-c306fa0d264c")
 		(property "Reference" "#PWR0722"
-			(at 25.4 147.32 0)
+			(at 27.94 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6543,7 +6555,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 25.4 144.78 0)
+			(at 27.94 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6553,7 +6565,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 25.4 140.97 0)
+			(at 27.94 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6564,7 +6576,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 25.4 140.97 0)
+			(at 27.94 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6575,7 +6587,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 25.4 140.97 0)
+			(at 27.94 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8675,7 +8687,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:TI TPS25981")
-		(at 41.91 134.62 0)
+		(at 44.45 134.62 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8685,7 +8697,7 @@
 		(dnp no)
 		(uuid "827826bf-584b-4ed9-9af1-b868841083a5")
 		(property "Reference" "U701"
-			(at 41.91 120.65 0)
+			(at 44.45 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8695,7 +8707,7 @@
 			)
 		)
 		(property "Value" "TI TPS25981"
-			(at 41.91 123.19 0)
+			(at 44.45 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8705,7 +8717,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:TI-TPS25981"
-			(at 41.91 146.685 0)
+			(at 44.45 146.685 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8717,7 +8729,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps25981.pdf"
-			(at 41.275 149.225 0)
+			(at 43.815 149.225 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8729,7 +8741,7 @@
 			)
 		)
 		(property "Description" "Electronic Fuse Regulator High-Side 10A 10-VQFN-HR (2x2)"
-			(at 41.91 151.13 0)
+			(at 44.45 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8740,7 +8752,7 @@
 			)
 		)
 		(property "Manufacturer PN" "TPS259814LRPWR"
-			(at 41.91 134.62 0)
+			(at 44.45 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9430,7 +9442,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 17.78 135.89 0)
+		(at 20.32 135.89 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -9441,7 +9453,7 @@
 		(dnp no)
 		(uuid "97b7de7c-76c1-486e-a4e1-96ef2f77b2a5")
 		(property "Reference" "TP701"
-			(at 17.78 128.27 90)
+			(at 20.32 128.27 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9451,7 +9463,7 @@
 			)
 		)
 		(property "Value" "U701_~{FLT}"
-			(at 16.5101 130.175 90)
+			(at 19.0501 130.175 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9463,7 +9475,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 17.78 135.89 0)
+			(at 20.32 135.89 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9474,7 +9486,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 17.78 135.89 0)
+			(at 20.32 135.89 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9485,7 +9497,7 @@
 			)
 		)
 		(property "Description" "TestPoit - Not a component"
-			(at 17.78 135.89 0)
+			(at 20.32 135.89 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10298,7 +10310,7 @@
 				)
 			)
 		)
-		(property "Value" "22k"
+		(property "Value" "33k"
 			(at 26.67 178.435 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10308,7 +10320,7 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0402"
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603"
 			(at 28.956 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -12273,7 +12285,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 41.91 151.13 0)
+		(at 44.45 151.13 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -12284,7 +12296,7 @@
 		(dnp no)
 		(uuid "e0a50309-7878-42e6-891f-cba68730f8b1")
 		(property "Reference" "#PWR0701"
-			(at 41.91 157.48 0)
+			(at 44.45 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12295,7 +12307,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 41.91 154.94 0)
+			(at 44.45 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12305,7 +12317,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 41.91 151.13 0)
+			(at 44.45 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12316,7 +12328,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 41.91 151.13 0)
+			(at 44.45 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12327,7 +12339,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 41.91 151.13 0)
+			(at 44.45 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12754,7 +12766,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22R"
+		(property "Value" "10R"
 			(at 181.61 64.77 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12765,7 +12777,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0402"
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0603"
 			(at 175.26 65.024 0)
 			(hide yes)
 			(show_name no)
@@ -13130,65 +13142,5 @@
 		(path "/"
 			(page "1")
 		)
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 20.32 133.35 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "1d8a28b6-4b60-41dd-a35f-ad81353e0ce1")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 22.86 130.81 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "76db507e-d44f-48f5-b526-36e40caadcb6")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 184.15 57.15 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "fe2042a2-80bf-4467-b846-5201725fd47c")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 97.79 52.07 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "a4b02e77-d78d-4621-8c85-b188b724ec52")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 97.79 77.47 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "00e66ef7-8937-40b4-b402-df6a54dd252f")
 	)
 )

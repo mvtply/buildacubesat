@@ -8344,6 +8344,18 @@
 		)
 		(uuid "1d23b01f-e8fb-475a-b3a3-dec0009de448")
 	)
+	(text "Fix 23"
+		(exclude_from_sim no)
+		(at 302.26 186.69 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 194 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "26647fee-5fca-4549-ad40-edd29fc60023")
+	)
 	(text "Raspberry Pi CM5 Module Connectors"
 		(exclude_from_sim no)
 		(at 12.7 13.97 0)
@@ -8368,6 +8380,18 @@
 		)
 		(uuid "5bbd6086-3eb6-4095-8390-32eb4e776bba")
 	)
+	(text "Fix 5"
+		(exclude_from_sim no)
+		(at 111.76 222.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 194 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "60f5ad2e-2dee-4097-b08e-e8c22ef44718")
+	)
 	(text "6.8mm dia, 2.1-2.6mm height.\nIEC Battery refs: SR60, SR66"
 		(exclude_from_sim no)
 		(at 90.17 267.97 0)
@@ -8379,6 +8403,18 @@
 			(href "https://www.clasohlson.com/medias/sys_master/9542885015582.pdf")
 		)
 		(uuid "9b101185-c4e3-4a01-9a26-fe98fdc7b3cc")
+	)
+	(text "Fix 5"
+		(exclude_from_sim no)
+		(at 77.47 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 194 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "9da14cf6-bb6c-442f-8d9f-599c62e97cd8")
 	)
 	(text_box "Bias Resistors and SPI Termination Resistors"
 		(exclude_from_sim no)
@@ -9688,26 +9724,6 @@
 			(type default)
 		)
 		(uuid "fbdcf2e7-75b8-4df9-958e-ee4afbff3b18")
-	)
-	(wire
-		(pts
-			(xy 91.44 229.87) (xy 114.3 229.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7279eeb6-0efe-4043-9ba4-a7b92673a2d7")
-	)
-	(wire
-		(pts
-			(xy 114.3 229.87) (xy 114.3 232.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "872d5399-2f12-4c24-8beb-3527987423b6")
 	)
 	(wire
 		(pts
@@ -11751,6 +11767,16 @@
 	)
 	(wire
 		(pts
+			(xy 91.44 229.87) (xy 114.3 229.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7279eeb6-0efe-4043-9ba4-a7b92673a2d7")
+	)
+	(wire
+		(pts
 			(xy 318.77 101.6) (xy 323.85 101.6)
 		)
 		(stroke
@@ -13129,16 +13155,6 @@
 		)
 		(uuid "bde9090c-a58d-4ef9-8312-82bd5667e81f")
 	)
-	(wire
-		(pts
-			(xy 167.64 114.3) (xy 184.15 114.3)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(uuid "bdf6f683-d14e-4a66-9deb-7aaf346040a3")
-	)
 	(bus
 		(pts
 			(xy 232.41 55.88) (xy 232.41 53.34)
@@ -13221,7 +13237,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 234.95) (xy 114.3 232.41)
+			(xy 114.3 229.87) (xy 114.3 234.95)
 		)
 		(stroke
 			(width 0)
@@ -13448,6 +13464,16 @@
 			(type default)
 		)
 		(uuid "cb7a7f40-f750-4151-89aa-56ca71dbbac7")
+	)
+	(wire
+		(pts
+			(xy 182.88 114.3) (xy 184.15 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cbda3299-4afe-41db-a88b-7c4bab0a9258")
 	)
 	(wire
 		(pts
@@ -14228,6 +14254,16 @@
 			(type default)
 		)
 		(uuid "fccecb40-88c6-4b7c-b60d-0b34f937d81f")
+	)
+	(wire
+		(pts
+			(xy 167.64 114.3) (xy 177.8 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd2ebc5a-e3bc-4f63-add8-98f71f372bc2")
 	)
 	(wire
 		(pts
@@ -22750,6 +22786,96 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac R")
+		(at 180.34 114.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dff3f1a0-8b57-46fa-9032-bdc148965207")
+		(property "Reference" "R220"
+			(at 181.61 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 181.61 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0402"
+			(at 180.34 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 180.34 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 180.34 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer PN" ""
+			(at 180.34 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8d3847a9-02b4-496f-880c-5a797c0da6f4")
+		)
+		(pin "2"
+			(uuid "4c162db0-ce71-4274-af87-bf3f23c1f02d")
+		)
+		(instances
+			(project "bac-sbc-cm5-carrier-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/12529742-6670-4dda-a687-214bda9dd7af"
+					(reference "R220")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "bac Library Symbols v1:bac R")
 		(at 160.02 265.43 0)
 		(unit 1)
 		(body_style 1)
@@ -23273,41 +23399,5 @@
 				)
 			)
 		)
-	)
-	(text "Fix 5"
-		(exclude_from_sim no)
-		(at 111.76 222.25 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "60f5ad2e-2dee-4097-b08e-e8c22ef44718")
-	)
-	(text "Fix 5"
-		(exclude_from_sim no)
-		(at 77.47 215.9 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "9da14cf6-bb6c-442f-8d9f-599c62e97cd8")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 302.26 186.69 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "26647fee-5fca-4549-ad40-edd29fc60023")
 	)
 )
