@@ -8369,6 +8369,18 @@
 		)
 		(uuid "36e904f6-952a-451a-ad68-5e2ca391eee4")
 	)
+	(text "Fix 12"
+		(exclude_from_sim no)
+		(at 323.85 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 194 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "5a6896be-a0c7-4563-86f6-7741125dad0d")
+	)
 	(text "Watchdog: TPS3813K33 (U203), timeout set by 2x 0.1u in series on WDT (50n).\nt_window = (C_ext / 15.55p + 1) x 6.25 ms = ~20 s typ, 11.3 s to 31.4 s worst case.\nU203 runs from 3V3_WD (U204, always on from +5V), so it keeps running while the\nCM5 is off. On reset, U205 (open-drain) pulls PMIC_EN low.\n\nDisarmed by default: WDT ARM (SW201) ships off. To arm: WDT ARM on and RUN/FLASH\n(SW103) in RUN. FLASH also opens the reset path, so rpiboot and EEPROM recovery\ncan't be interrupted. Arm only with the BAC image - nothing else feeds WDI.\n\nWD_~{RESET} deasserts ~25 ms after 3V3_WD crosses 2.93 V - at every +5V power-up,\nso with WDT ARM on the CM5 is held off for that long. The first rising edge on WDI\nmust follow within t_window (11.3 s worst case), otherwise WD_~{RESET} is pulled\nlow for ~25 ms and the CM5 resets. A CM5 that was shut down stays off. The\nwatchdog itself cannot be disabled.\n\nOnly rising edges count. WDI is driven by FAN_PWM (RP1 GPIO45) through the CM5's\nopen-drain stage: it can only pull low, hence the 5k1 pull-up (R218) to 3V3.\nLogic is inverted - GPIO45 high pulls WDI low, and the rising edge comes when\nGPIO45 goes low again. Firmware pulses it in software - not via hardware PWM,\nwhich would keep toggling through a hang (and could be used to bypass the\nwatchdog remotely).\n\nFrom the second edge onward, each rising edge must land between the lower\nboundary and t_window. The lower boundary is set by WDR (JP201):\n  WDR to VDD (default, 1-2): t_window / 64.5, 0.61 s worst case\n  WDR to GND (2-3):          t_window / 25.8, 1.4 s worst case\nOne pulse every ~5 s (rising edges 5 s apart) stays clear of both limits."
 		(exclude_from_sim no)
 		(at 302.26 191.77 0)
@@ -9289,10 +9301,6 @@
 	(no_connect
 		(at 252.73 127)
 		(uuid "d5f5cbcc-e15a-4edf-bbb7-4433b1f8cc52")
-	)
-	(no_connect
-		(at 323.85 58.42)
-		(uuid "d6917b71-5317-44d1-92ff-c1bee2dadd36")
 	)
 	(no_connect
 		(at 252.73 111.76)
@@ -15645,16 +15653,6 @@
 		)
 		(uuid "b86efd19-f9a5-40cf-b7cb-1afa15d37852")
 	)
-	(label "VBUS_EN"
-		(at 323.85 58.42 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b98dc71a-b115-448f-83f0-ea409270c99a")
-	)
 	(label "GPIO16"
 		(at 171.45 81.28 0)
 		(effects
@@ -16702,6 +16700,17 @@
 			(justify left)
 		)
 		(uuid "d48e651f-dd6f-4f3f-91f8-8c6e7a285b2e")
+	)
+	(hierarchical_label "VBUS_EN"
+		(shape output)
+		(at 323.85 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d4ff60f7-1193-491a-8a29-cce95289df79")
 	)
 	(hierarchical_label "M.2_PWR_EN"
 		(shape output)

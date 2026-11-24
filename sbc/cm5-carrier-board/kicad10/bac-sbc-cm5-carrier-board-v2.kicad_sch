@@ -2542,6 +2542,18 @@
 		)
 		(uuid "6847440a-2bcc-4704-9c8f-c78c86de786d")
 	)
+	(text "Fix 12"
+		(exclude_from_sim no)
+		(at 152.4 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 194 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "68adc289-6e8f-4207-98e2-ed6a37842d23")
+	)
 	(text "Fix 23"
 		(exclude_from_sim no)
 		(at 30.48 105.41 0)
@@ -2589,6 +2601,18 @@
 		)
 		(uuid "870ddc96-7a98-41a0-a794-a6395e84d338")
 	)
+	(text "Fix 12"
+		(exclude_from_sim no)
+		(at 176.53 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 194 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "9c022c22-5c10-488d-9483-81c5b1e955c7")
+	)
 	(text "Documentation: bac.page/cm5-carrier-v2"
 		(exclude_from_sim no)
 		(at 13.97 22.86 0)
@@ -2626,6 +2650,18 @@
 			(justify left bottom)
 		)
 		(uuid "bd03971c-bc32-4554-92e2-75a3f0d18332")
+	)
+	(text "Fix 9"
+		(exclude_from_sim no)
+		(at 176.53 127 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 194 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "cf80ebb2-c05a-4e33-8d52-6f8b802cb9b2")
 	)
 	(text "Fix 23"
 		(exclude_from_sim no)
@@ -2685,6 +2721,18 @@
 			(justify left bottom)
 		)
 		(uuid "ddd58d8a-d460-4a60-8f48-6495691eb1d7")
+	)
+	(text "Fix 9"
+		(exclude_from_sim no)
+		(at 59.69 31.75 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 194 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "e1f13ea6-8986-4e3d-b285-d450f26c4bd2")
 	)
 	(text "Alt: UART_2_TX"
 		(exclude_from_sim no)
@@ -3241,6 +3289,16 @@
 			(type default)
 		)
 		(uuid "0c6533b3-7639-4543-a13b-14595b3dc5a1")
+	)
+	(wire
+		(pts
+			(xy 148.59 95.25) (xy 149.86 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c9d5415-3413-45c2-9252-2462d9e29cf1")
 	)
 	(wire
 		(pts
@@ -4802,6 +4860,16 @@
 		)
 		(uuid "bb962296-36d1-4cbc-959d-41355008eaca")
 	)
+	(wire
+		(pts
+			(xy 187.96 129.54) (xy 182.88 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd0195f7-f82f-4fd7-a9a7-54a4ec6bf1c4")
+	)
 	(bus
 		(pts
 			(xy 186.69 151.13) (xy 187.96 151.13)
@@ -5091,6 +5159,16 @@
 			(type default)
 		)
 		(uuid "e242f254-0505-4a06-828d-0cb3b360f71a")
+	)
+	(wire
+		(pts
+			(xy 187.96 114.3) (xy 182.88 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2f34623-566b-4c82-875f-a0e6c9b5672a")
 	)
 	(wire
 		(pts
@@ -5566,6 +5644,16 @@
 			(justify left bottom)
 		)
 		(uuid "0ee33413-4e57-48fd-bf4d-adccbdee06ca")
+	)
+	(label "M.2_PWR_EN"
+		(at 182.88 129.54 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0fdb2a38-cb70-4e75-b86d-1c1708e6ba9f")
 	)
 	(label "I2C_3_SCL"
 		(at 186.69 95.25 180)
@@ -6491,6 +6579,16 @@
 		)
 		(uuid "762af38c-77aa-420b-a486-9d1f96b30b63")
 	)
+	(label "VBUS_EN"
+		(at 182.88 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "784256ae-3d80-4771-91bd-3566b5ccf3fe")
+	)
 	(label "M.2_PWR_OK"
 		(at 267.97 53.34 0)
 		(effects
@@ -6550,6 +6648,16 @@
 			(justify left bottom)
 		)
 		(uuid "87bc2620-0789-4065-843c-3e6ff8c3f68a")
+	)
+	(label "VBUS_EN"
+		(at 149.86 95.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "88951011-6e1b-4e62-8870-6206482746ed")
 	)
 	(label "I2C_2_SCL"
 		(at 186.69 85.09 180)
@@ -11302,7 +11410,7 @@
 				)
 			)
 		)
-		(property "Value" "+3V3_M.2"
+		(property "Value" "+3V3"
 			(at 62.23 30.48 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15165,6 +15273,16 @@
 				(justify right)
 			)
 		)
+		(pin "VBUS_EN" output
+			(at 148.59 95.25 0)
+			(uuid "955787d9-f706-4cfa-9156-b2b0a2770d31")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
@@ -16258,6 +16376,16 @@
 				(justify left)
 			)
 		)
+		(pin "M.2_PWR_EN" input
+			(at 187.96 129.54 180)
+			(uuid "5b6c4607-2b04-4a23-b138-216a1758863b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
@@ -16354,6 +16482,16 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+		(pin "VBUS_EN" input
+			(at 187.96 114.3 180)
+			(uuid "4cefd496-d2a2-44be-9f0b-e4e46d6d65f3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(instances
