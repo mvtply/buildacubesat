@@ -6,13 +6,13 @@
 	(paper "A3")
 	(title_block
 		(title "Build a CubeSat CM5 Carrier Board v2")
-		(date "2026-11-06")
-		(rev "1")
+		(date "2026-11-24")
+		(rev "2")
 		(company "nihil.space GmbH")
 		(comment 1 "M. Imboden, source: P. Colangeli")
 		(comment 2 "CERN-OHL-S-2.0")
 		(comment 3 "https://buildacubesat.space")
-		(comment 4 "https://bac.page/cm5-v2")
+		(comment 4 "https://bac.page/cm5-carrier-v2r2")
 		(comment 5 "Respun from \"CM5 MINIMA REV3\" by Pierluigi Colangeli")
 		(comment 6 "https://github.com/piecol/CM5_MINIMA_REV3")
 	)
@@ -1485,7 +1485,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://pip-assets.raspberrypi.com/categories/944-raspberry-pi-compute-module-5/documents/RP-008180-DS-6-cm5-datasheet.pdf"
+			(property "Datasheet" "https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/datasheet/boardwiretoboard/bwb_bergstak_0_40mm_btb.pdf"
 				(at 0.254 -81.534 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5243,7 +5243,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://pip-assets.raspberrypi.com/categories/944-raspberry-pi-compute-module-5/documents/RP-008180-DS-6-cm5-datasheet.pdf"
+			(property "Datasheet" "https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/datasheet/boardwiretoboard/bwb_bergstak_0_40mm_btb.pdf"
 				(at 0 -81.788 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7564,7 +7564,7 @@
 					)
 				)
 			)
-			(property "Footprint" "bac KiCad Library Footprints v1:TI-TPS3813K33"
+			(property "Footprint" "bac KiCad Library Footprints v1:TI-TPS3813K33-Q1"
 				(at 0 -17.018 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -8344,18 +8344,6 @@
 		)
 		(uuid "1d23b01f-e8fb-475a-b3a3-dec0009de448")
 	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 302.26 186.69 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "26647fee-5fca-4549-ad40-edd29fc60023")
-	)
 	(text "Raspberry Pi CM5 Module Connectors"
 		(exclude_from_sim no)
 		(at 12.7 13.97 0)
@@ -8369,18 +8357,6 @@
 		)
 		(uuid "36e904f6-952a-451a-ad68-5e2ca391eee4")
 	)
-	(text "Fix 12"
-		(exclude_from_sim no)
-		(at 323.85 60.96 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "5a6896be-a0c7-4563-86f6-7741125dad0d")
-	)
 	(text "Watchdog: TPS3813K33 (U203), timeout set by 2x 0.1u in series on WDT (50n).\nt_window = (C_ext / 15.55p + 1) x 6.25 ms = ~20 s typ, 11.3 s to 31.4 s worst case.\nU203 runs from 3V3_WD (U204, always on from +5V), so it keeps running while the\nCM5 is off. On reset, U205 (open-drain) pulls PMIC_EN low.\n\nDisarmed by default: WDT ARM (SW201) ships off. To arm: WDT ARM on and RUN/FLASH\n(SW103) in RUN. FLASH also opens the reset path, so rpiboot and EEPROM recovery\ncan't be interrupted. Arm only with the BAC image - nothing else feeds WDI.\n\nWD_~{RESET} deasserts ~25 ms after 3V3_WD crosses 2.93 V - at every +5V power-up,\nso with WDT ARM on the CM5 is held off for that long. The first rising edge on WDI\nmust follow within t_window (11.3 s worst case), otherwise WD_~{RESET} is pulled\nlow for ~25 ms and the CM5 resets. A CM5 that was shut down stays off. The\nwatchdog itself cannot be disabled.\n\nOnly rising edges count. WDI is driven by FAN_PWM (RP1 GPIO45) through the CM5's\nopen-drain stage: it can only pull low, hence the 5k1 pull-up (R218) to 3V3.\nLogic is inverted - GPIO45 high pulls WDI low, and the rising edge comes when\nGPIO45 goes low again. Firmware pulses it in software - not via hardware PWM,\nwhich would keep toggling through a hang (and could be used to bypass the\nwatchdog remotely).\n\nFrom the second edge onward, each rising edge must land between the lower\nboundary and t_window. The lower boundary is set by WDR (JP201):\n  WDR to VDD (default, 1-2): t_window / 64.5, 0.61 s worst case\n  WDR to GND (2-3):          t_window / 25.8, 1.4 s worst case\nOne pulse every ~5 s (rising edges 5 s apart) stays clear of both limits."
 		(exclude_from_sim no)
 		(at 302.26 191.77 0)
@@ -8392,19 +8368,7 @@
 		)
 		(uuid "5bbd6086-3eb6-4095-8390-32eb4e776bba")
 	)
-	(text "Fix 5"
-		(exclude_from_sim no)
-		(at 111.76 222.25 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "60f5ad2e-2dee-4097-b08e-e8c22ef44718")
-	)
-	(text "6.8mm dia, 2.1-2.6mm height.\nIEC Battery refs: SR60, SR66"
+	(text "6.8mm dia, 2.1–2.6mm height (MS621T).\nNo 1.55V silver-oxide cells (SR60, SR66):\nCM5 VBAT is 2.5–3.5V (DS p. 19)."
 		(exclude_from_sim no)
 		(at 90.17 267.97 0)
 		(effects
@@ -8415,18 +8379,6 @@
 			(href "https://www.clasohlson.com/medias/sys_master/9542885015582.pdf")
 		)
 		(uuid "9b101185-c4e3-4a01-9a26-fe98fdc7b3cc")
-	)
-	(text "Fix 5"
-		(exclude_from_sim no)
-		(at 77.47 215.9 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "9da14cf6-bb6c-442f-8d9f-599c62e97cd8")
 	)
 	(text_box "Bias Resistors and SPI Termination Resistors"
 		(exclude_from_sim no)
@@ -8508,7 +8460,7 @@
 		)
 		(uuid "81d0f50e-0fce-4487-b162-5f6c185be1b0")
 	)
-	(text_box "RTC Backup Battery (1V65-3V6)"
+	(text_box "RTC Backup Battery (2V5–3V5)"
 		(exclude_from_sim no)
 		(at 55.88 248.92 0)
 		(size 73.66 25.4)
@@ -9875,16 +9827,6 @@
 	)
 	(wire
 		(pts
-			(xy 115.57 234.95) (xy 114.3 234.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "08fe1ec8-7513-4b07-806b-cfb810441076")
-	)
-	(wire
-		(pts
 			(xy 105.41 83.82) (xy 106.68 83.82)
 		)
 		(stroke
@@ -11125,16 +11067,6 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 232.41) (xy 90.17 229.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4d1d3657-e8cd-4403-8c34-9f1c2eeb4973")
-	)
-	(wire
-		(pts
 			(xy 255.27 167.64) (xy 257.81 167.64)
 		)
 		(stroke
@@ -11605,16 +11537,6 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 227.33) (xy 91.44 229.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "68d24096-04d5-435a-9c8f-19f015a08e43")
-	)
-	(wire
-		(pts
 			(xy 163.83 234.95) (xy 163.83 233.68)
 		)
 		(stroke
@@ -11745,16 +11667,6 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 234.95) (xy 80.01 232.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "715b029d-4a3d-4a26-9d18-c732eddddca9")
-	)
-	(wire
-		(pts
 			(xy 321.31 60.96) (xy 321.31 53.34)
 		)
 		(stroke
@@ -11772,16 +11684,6 @@
 			(type solid)
 		)
 		(uuid "727428d8-c43a-4246-a397-abb6abda63f3")
-	)
-	(wire
-		(pts
-			(xy 91.44 229.87) (xy 114.3 229.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7279eeb6-0efe-4043-9ba4-a7b92673a2d7")
 	)
 	(wire
 		(pts
@@ -11905,7 +11807,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 71.12) (xy 171.45 71.12)
+			(xy 167.64 71.12) (xy 184.15 71.12)
 		)
 		(stroke
 			(width 0)
@@ -13245,16 +13147,6 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 229.87) (xy 114.3 234.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c44f138e-d551-4555-a61c-1e2f257dd794")
-	)
-	(wire
-		(pts
 			(xy 167.64 104.14) (xy 184.15 104.14)
 		)
 		(stroke
@@ -13755,16 +13647,6 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 234.95) (xy 80.01 234.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "da34c36b-fa1c-4b87-bb44-20153bcdf08b")
-	)
-	(wire
-		(pts
 			(xy 248.92 261.62) (xy 248.92 262.89)
 		)
 		(stroke
@@ -13842,6 +13724,16 @@
 			(type solid)
 		)
 		(uuid "de3a5d98-d168-4cf3-85f3-63f58f669701")
+	)
+	(wire
+		(pts
+			(xy 90.17 229.87) (xy 91.44 229.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dea62300-d210-432e-9912-92356d86cea6")
 	)
 	(wire
 		(pts
@@ -13952,16 +13844,6 @@
 			(type default)
 		)
 		(uuid "e3efa850-aa68-4ce3-89d7-c96dcfca7dcf")
-	)
-	(wire
-		(pts
-			(xy 80.01 232.41) (xy 90.17 232.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e405469b-b1c0-4784-a840-e2a144e10f4e")
 	)
 	(wire
 		(pts
@@ -14822,16 +14704,6 @@
 			(justify right bottom)
 		)
 		(uuid "49abf1b4-3aca-4d08-84d5-7d4675d94bcc")
-	)
-	(label "LED_PI_~{ACT}"
-		(at 91.44 227.33 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "49bd3f9f-5c5d-41b5-a4d0-659e7a544352")
 	)
 	(label "USB2_PI.D_P"
 		(at 252.73 86.36 180)
@@ -16516,7 +16388,7 @@
 	)
 	(hierarchical_label "LED_PI_PWR"
 		(shape output)
-		(at 81.28 234.95 0)
+		(at 91.44 229.87 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -16549,7 +16421,7 @@
 	)
 	(hierarchical_label "LED_PI_~{ACT}"
 		(shape output)
-		(at 115.57 234.95 0)
+		(at 184.15 71.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -16951,7 +16823,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10u"
@@ -16962,7 +16833,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0805-10u"
@@ -17134,7 +17004,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10u"
@@ -17145,7 +17014,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0805-10u"
@@ -17234,7 +17102,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -17506,7 +17374,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://pip-assets.raspberrypi.com/categories/944-raspberry-pi-compute-module-5/documents/RP-008180-DS-6-cm5-datasheet.pdf"
+		(property "Datasheet" "https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/datasheet/boardwiretoboard/bwb_bergstak_0_40mm_btb.pdf"
 			(at 288.29 182.118 0)
 			(hide yes)
 			(show_name no)
@@ -17957,7 +17825,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10u"
@@ -17968,7 +17835,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0805-10u"
@@ -18151,7 +18017,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -18387,7 +18253,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "0.1u"
@@ -18398,7 +18263,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0402"
@@ -18713,7 +18577,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10u"
@@ -18724,7 +18587,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0805-10u"
@@ -18881,7 +18743,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.524 1.524)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -18891,7 +18753,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.524 1.524)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -18995,7 +18857,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -19085,7 +18947,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -19175,7 +19037,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -19616,7 +19478,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -19706,7 +19568,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -19944,7 +19806,7 @@
 				)
 			)
 		)
-		(property "Value" "WD_RESET"
+		(property "Value" "WD_~{RESET}"
 			(at 219.71 231.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20026,7 +19888,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -20116,7 +19978,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -20206,7 +20068,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -20574,7 +20436,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -20733,7 +20595,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "0.1u"
@@ -20744,7 +20605,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0402"
@@ -20833,7 +20693,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -21091,7 +20951,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://pip-assets.raspberrypi.com/categories/944-raspberry-pi-compute-module-5/documents/RP-008180-DS-6-cm5-datasheet.pdf"
+		(property "Datasheet" "https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/datasheet/boardwiretoboard/bwb_bergstak_0_40mm_btb.pdf"
 			(at 139.954 183.134 0)
 			(hide yes)
 			(show_name no)
@@ -21760,7 +21620,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -21927,7 +21787,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -22010,7 +21870,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "0.1u"
@@ -22019,9 +21878,8 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0402"
@@ -22110,7 +21968,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -22446,7 +22304,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "0.1u"
@@ -22455,9 +22312,8 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0402"
@@ -22637,11 +22493,11 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-1k"
+		(property "Footprint" "bac KiCad Library Footprints v1:R-0402"
 			(at 72.136 254 0)
 			(hide yes)
 			(show_name no)
@@ -22720,7 +22576,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "0.1u"
@@ -22729,9 +22584,8 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0402"
@@ -22910,7 +22764,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -23256,7 +23110,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)

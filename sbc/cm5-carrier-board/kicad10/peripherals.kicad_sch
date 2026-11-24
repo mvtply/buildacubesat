@@ -6,13 +6,13 @@
 	(paper "A4")
 	(title_block
 		(title "Build a CubeSat CM5 Carrier Board v2")
-		(date "2026-11-06")
-		(rev "1")
+		(date "2026-11-24")
+		(rev "2")
 		(company "nihil.space GmbH")
 		(comment 1 "M. Imboden, source: P. Colangeli")
 		(comment 2 "CERN-OHL-S-2.0")
 		(comment 3 "https://buildacubesat.space")
-		(comment 4 "Respun from \"CM5 MINIMA REV2\" by Pierluigi Colangeli")
+		(comment 4 "https://bac.page/cm5-carrier-v2r2")
 		(comment 5 "https://github.com/piecol/CM5_MINIMA_REV2")
 	)
 	(lib_symbols
@@ -129,195 +129,6 @@
 						)
 					)
 					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Jumper:SolderJumper_2_Bridged"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom no)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "JP"
-				(at 0 2.032 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "SolderJumper_2_Bridged"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 -6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Solder Jumper, 2-pole, closed/bridged"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "solder jumper SPST"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "SolderJumper*Bridged*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "SolderJumper_2_Bridged_0_1"
-				(rectangle
-					(start -0.508 0.508)
-					(end 0.508 -0.508)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.254 1.016) (xy -0.254 -1.016)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -0.254 -1.016)
-					(mid -1.2656 0)
-					(end -0.254 1.016)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(arc
-					(start 0.254 1.016)
-					(mid 1.2656 0)
-					(end 0.254 -1.016)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.254 1.016) (xy 0.254 -1.016)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "SolderJumper_2_Bridged_1_1"
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "A"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 3.81)
-					(name "B"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1976,42 +1787,6 @@
 		)
 		(uuid "03e7eeca-4e1a-477e-ab4c-1750a57c9196")
 	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 129.54 111.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "426d86fa-0241-4633-b360-77a51b6d606e")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 142.24 111.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "becc3a73-bf20-4693-9aa7-e4f87e5e9c2f")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 154.94 111.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "fc0c3368-d01e-48e1-9464-bdfaf6616735")
-	)
 	(text_box "FRAM: Infineon CY15B102Q-SXET"
 		(exclude_from_sim no)
 		(at 157.48 46.99 0)
@@ -2032,7 +1807,7 @@
 		)
 		(uuid "152fe9aa-d8e6-4fe6-9e21-9c4c2c074cd9")
 	)
-	(text_box "Clock Source Selection:\nDefault: External oscillator"
+	(text_box "Clock Source:\nExternal oscillator"
 		(exclude_from_sim no)
 		(at 53.34 143.51 0)
 		(size 31.75 20.32)
@@ -2211,7 +1986,7 @@
 		(uuid "0d79c106-871b-4710-8fef-80b1edf2a3e6")
 	)
 	(junction
-		(at 77.47 152.4)
+		(at 73.66 154.94)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "256130ac-3c16-45cd-b447-8e91890e93f0")
@@ -2440,7 +2215,7 @@
 	)
 	(wire
 		(pts
-			(xy 67.31 157.48) (xy 68.58 157.48)
+			(xy 72.39 157.48) (xy 73.66 157.48)
 		)
 		(stroke
 			(width 0)
@@ -2780,7 +2555,7 @@
 	)
 	(wire
 		(pts
-			(xy 67.31 152.4) (xy 77.47 152.4)
+			(xy 72.39 154.94) (xy 73.66 154.94)
 		)
 		(stroke
 			(width 0)
@@ -2950,7 +2725,7 @@
 	)
 	(wire
 		(pts
-			(xy 77.47 157.48) (xy 77.47 152.4)
+			(xy 73.66 157.48) (xy 73.66 154.94)
 		)
 		(stroke
 			(width 0)
@@ -3060,7 +2835,7 @@
 	)
 	(wire
 		(pts
-			(xy 77.47 152.4) (xy 77.47 151.13)
+			(xy 73.66 154.94) (xy 73.66 153.67)
 		)
 		(stroke
 			(width 0)
@@ -3330,16 +3105,6 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 157.48) (xy 77.47 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e06f02dd-11eb-4f77-b324-60fd4b2a7ffe")
-	)
-	(wire
-		(pts
 			(xy 223.52 67.31) (xy 223.52 64.77)
 		)
 		(stroke
@@ -3429,7 +3194,7 @@
 		(uuid "fef77344-422e-48c3-89ba-bbd3cfc65734")
 	)
 	(label "IMU_SCLSEL0"
-		(at 67.31 152.4 180)
+		(at 72.39 154.94 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3479,7 +3244,7 @@
 		(uuid "17ce0817-5b01-4f2a-bf0a-8a21688b26fc")
 	)
 	(label "IMU_SCLSEL1"
-		(at 67.31 157.48 180)
+		(at 72.39 157.48 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3489,7 +3254,7 @@
 		)
 		(uuid "21ff4ba1-0bb9-4142-a0b4-00bdae886148")
 		(property "Netclass" ""
-			(at 67.31 158.75 0)
+			(at 72.39 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3983,86 +3748,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:SolderJumper_2_Bridged")
-		(at 72.39 157.48 0)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "07471eb2-e2c2-4b8b-a4cb-8e95509b6fae")
-		(property "Reference" "JP601"
-			(at 72.39 162.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SolderJumper_2_Bridged"
-			(at 71.12 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "bac KiCad Library Footprints v1:SolderJumper-2P-Paste-Bridged-D1.5mm"
-			(at 72.39 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 72.39 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
-			(at 72.39 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e9770eab-82fb-42ff-8989-9468501b5db3")
-		)
-		(pin "2"
-			(uuid "0ffcb110-5e96-43c6-b160-3ba6b7294a39")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/bc81406f-74af-496f-9472-7d7f687188af"
-					(reference "JP601")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 102.87 123.19 0)
 		(unit 1)
@@ -4092,7 +3777,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -4160,7 +3844,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "IMU_~{RESET}"
@@ -4172,7 +3855,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -4240,7 +3922,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "0.1u"
@@ -4249,9 +3930,8 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0402"
@@ -4393,8 +4073,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 77.47 151.13 0)
-		(mirror y)
+		(at 73.66 153.67 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4404,7 +4083,7 @@
 		(dnp no)
 		(uuid "1767151f-a490-4577-b3b1-92825337cdf5")
 		(property "Reference" "#PWR0603"
-			(at 77.47 154.94 0)
+			(at 73.66 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4415,18 +4094,17 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 76.2 149.86 0)
+			(at 74.93 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" ""
-			(at 77.47 151.13 0)
+			(at 73.66 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4437,7 +4115,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 77.47 151.13 0)
+			(at 73.66 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4448,7 +4126,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 77.47 151.13 0)
+			(at 73.66 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4501,7 +4179,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -4577,7 +4254,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -4737,7 +4414,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "IMU_~{INT}"
@@ -4749,7 +4425,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -4824,7 +4499,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -4991,7 +4666,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -5073,7 +4748,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "0.1u"
@@ -5082,9 +4756,8 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0402"
@@ -5173,7 +4846,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -5266,7 +4939,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -5333,7 +5005,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10u"
@@ -5342,9 +5013,8 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0805-10u"
@@ -5433,7 +5103,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -5515,7 +5185,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "0.1u"
@@ -5526,7 +5195,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0402"
@@ -5607,7 +5275,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Value" "560p"
@@ -5616,9 +5283,8 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0402"
@@ -5797,7 +5463,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10u"
@@ -5808,7 +5473,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0805-10u"
@@ -6089,7 +5753,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -6157,7 +5820,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "IMU_WAKE"
@@ -6169,7 +5831,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -6244,7 +5905,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -6414,7 +6075,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -6489,7 +6149,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -6572,7 +6232,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "0.1u"
@@ -6583,7 +6242,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0402"
@@ -6672,7 +6330,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)

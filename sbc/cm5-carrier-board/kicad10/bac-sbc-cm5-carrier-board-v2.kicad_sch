@@ -6,13 +6,13 @@
 	(paper "A4")
 	(title_block
 		(title "Build a CubeSat CM5 Carrier Board v2")
-		(date "2026-11-06")
-		(rev "1")
+		(date "2026-11-24")
+		(rev "2")
 		(company "nihil.space GmbH")
 		(comment 1 "M. Imboden, source: P. Colangeli")
 		(comment 2 "CERN-OHL-S-2.0")
 		(comment 3 "https://buildacubesat.space")
-		(comment 4 "https://bac.page/cm5-carrier-v2")
+		(comment 4 "https://bac.page/cm5-carrier-v2r2")
 	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
@@ -2343,42 +2343,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 30.48 120.65 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "075b6862-1547-4488-9427-b844c8c22749")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 30.48 162.56 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "0be75bdc-605b-4361-bee8-5aeb0e3529ad")
-	)
-	(text "Fix 5"
-		(exclude_from_sim no)
-		(at 0 0 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "153a159f-5b06-4168-9c79-541d3be3d9ea")
-	)
 	(text "BT-~{EN}: Disable Bluetooth = Short Pads\n(if required for regulatory compliance)"
 		(exclude_from_sim no)
 		(at 45.085 153.035 0)
@@ -2389,42 +2353,6 @@
 			(justify left top)
 		)
 		(uuid "1c3f3d49-2a8c-4a75-a511-c52b77ae189e")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 30.48 113.03 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "34b29758-9d67-4689-98c3-4f7cd5f62c5a")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 30.48 139.7 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "37e4eb16-c79d-453a-a242-996e65588bbf")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 30.48 124.46 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "450c7839-0f3b-4d56-88b5-8a133c9cd8d6")
 	)
 	(text "${TITLE}r${REVISION}"
 		(exclude_from_sim no)
@@ -2450,18 +2378,6 @@
 		)
 		(uuid "53e7c365-43e0-48eb-ac9b-58d5adbb7d8f")
 	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 30.48 147.32 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "5653d386-61e0-4884-8c18-618d66aae328")
-	)
 	(text "~{BOOT}: RUN/FLASH in FLASH = rpiboot\n(USB device mode, firmware install, bypass watchdog)"
 		(exclude_from_sim no)
 		(at 45.085 140.335 0)
@@ -2472,18 +2388,6 @@
 			(justify left top)
 		)
 		(uuid "59510fd0-86f1-4f50-9f61-7488c2ae5452")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 30.48 143.51 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "5a9c1cc2-bd9a-41d9-bba0-950650bf161c")
 	)
 	(text "FS1603A\nI2C address:\n0x08 (hex)\n8 (dec)"
 		(exclude_from_sim no)
@@ -2507,18 +2411,6 @@
 		)
 		(uuid "64387e81-3896-4c57-bdc8-70d7a6efa1db")
 	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 30.48 132.08 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "64877290-9a8d-4680-9eb1-7e9e7b3af44c")
-	)
 	(text "TCAL9538\nI2C address:\n0x70 (hex)\n112 (dec)"
 		(exclude_from_sim no)
 		(at 250.19 44.45 0)
@@ -2529,42 +2421,6 @@
 			(justify right top)
 		)
 		(uuid "67ab9a6e-5dff-4ef5-86a8-f4bb684d7f28")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 30.48 135.89 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "6847440a-2bcc-4704-9c8f-c78c86de786d")
-	)
-	(text "Fix 12"
-		(exclude_from_sim no)
-		(at 152.4 96.52 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "68adc289-6e8f-4207-98e2-ed6a37842d23")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 30.48 105.41 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "761402a8-30df-45ca-8328-bf133979a7c7")
 	)
 	(text "PWR_BUT: push briefly to\npower on or off; hold for\nmore than 5 seconds to\nforce CM5 to shut down"
 		(exclude_from_sim no)
@@ -2577,43 +2433,7 @@
 		)
 		(uuid "785263c9-5779-4029-b18f-c1a8785653e0")
 	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 72.39 149.86 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "864daae7-70f7-4db0-9ccc-0f7ac47aa25c")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 30.48 109.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "870ddc96-7a98-41a0-a794-a6395e84d338")
-	)
-	(text "Fix 12"
-		(exclude_from_sim no)
-		(at 176.53 113.03 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "9c022c22-5c10-488d-9483-81c5b1e955c7")
-	)
-	(text "Documentation: bac.page/cm5-carrier-v2"
+	(text "Documentation: bac.page/cm5-carrier-v2r2"
 		(exclude_from_sim no)
 		(at 13.97 22.86 0)
 		(effects
@@ -2623,69 +2443,9 @@
 				(bold yes)
 			)
 			(justify left top)
-			(href "https://bac.page/cm5-carrier-v2")
+			(href "https://bac.page/cm5-carrier-v2r2")
 		)
 		(uuid "ace7427d-e38a-46d0-80c7-f2b081b2094b")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 72.39 143.51 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "aee345d0-77ca-4c51-87d0-cd91f009bd9d")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 30.48 151.13 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "bd03971c-bc32-4554-92e2-75a3f0d18332")
-	)
-	(text "Fix 9"
-		(exclude_from_sim no)
-		(at 176.53 127 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "cf80ebb2-c05a-4e33-8d52-6f8b802cb9b2")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 72.39 156.21 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "d518f3e5-96b7-4661-afc6-42ae72931189")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 30.48 128.27 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "d7dd523e-20bc-4c22-971e-6a3f8668747e")
 	)
 	(text "WL-~{EN}: Disable WiFi = Short Pads\n(if required for regulatory compliance)"
 		(exclude_from_sim no)
@@ -2698,42 +2458,6 @@
 		)
 		(uuid "daec827d-137b-4d04-bee2-3a819e91df27")
 	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 30.48 154.94 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "dc8a4d68-196a-4dee-8477-6d4628f3beb6")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 30.48 170.18 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "ddd58d8a-d460-4a60-8f48-6495691eb1d7")
-	)
-	(text "Fix 9"
-		(exclude_from_sim no)
-		(at 59.69 31.75 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "e1f13ea6-8986-4e3d-b285-d450f26c4bd2")
-	)
 	(text "Alt: UART_2_TX"
 		(exclude_from_sim no)
 		(at 15.24 170.18 0)
@@ -2744,30 +2468,6 @@
 			(justify left top)
 		)
 		(uuid "e24be5ec-9af3-4231-8363-fb769e8f424a")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 30.48 158.75 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "e8da1c4c-cfec-40d5-bc60-580300ee887d")
-	)
-	(text "Fix 23"
-		(exclude_from_sim no)
-		(at 30.48 166.37 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "f80351ed-ee32-4ada-9a72-23289b993602")
 	)
 	(text "Alt: UART_2_RX"
 		(exclude_from_sim no)
@@ -6745,29 +6445,6 @@
 		)
 		(uuid "9852d9be-599c-4661-9c02-a7a580659db2")
 	)
-	(label "~{BOOT}"
-		(at 89.535 142.24 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9adecced-e98a-4b6d-a5b8-87c7622611f4")
-		(property "Netclass" ""
-			(at 89.535 143.51 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify right)
-			)
-		)
-	)
 	(label "SPI_1_PER_PICO"
 		(at 31.75 88.9 180)
 		(fields_autoplaced yes)
@@ -8328,7 +8005,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -8583,14 +8260,13 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 24.13 118.11 0)
+			(at 21.59 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" ""
@@ -8648,10 +8324,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "2e43df83-7e54-4539-a5d0-b100b82a57e7")
 		(property "Reference" "FID104"
-			(at 31.75 181.6099 0)
+			(at 31.75 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8662,7 +8337,8 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 31.75 184.15 0)
+			(at 31.75 184.1501 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8812,17 +8488,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "3c2ee953-6296-46f2-9ea1-f5b8de0a7f16")
 		(property "Reference" "TP101"
-			(at 33.655 107.9499 90)
+			(at 35.56 107.95 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "+3V3"
@@ -8834,7 +8508,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -9060,17 +8733,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "4756459d-ddd8-4d03-8891-b2d57cee7fcf")
 		(property "Reference" "TP116"
-			(at 33.655 165.0999 90)
+			(at 35.56 165.1 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "SPI_1_FRAM_~{CS}"
@@ -9082,7 +8753,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -9140,17 +8810,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "4b3c223f-1a0e-4857-9eee-736fcdf7704a")
 		(property "Reference" "TP108"
-			(at 33.655 134.6199 90)
+			(at 35.56 134.62 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "SPI_0_CAN_POCI"
@@ -9162,7 +8830,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -9316,7 +8983,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9561,7 +9228,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9727,7 +9394,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -10073,7 +9740,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -10236,17 +9903,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "7cbaf2f1-4817-4606-a0b9-f2b8d7861b0c")
 		(property "Reference" "TP107"
-			(at 33.655 130.8099 90)
+			(at 35.56 130.81 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "SPI_0_CAN_PICO"
@@ -10258,7 +9923,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -10585,7 +10249,7 @@
 		(dnp no)
 		(uuid "8a428f43-d2a6-47b8-81aa-2c0381b02b19")
 		(property "Reference" "FID106"
-			(at 31.75 191.77 0)
+			(at 31.75 193.0401 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10596,7 +10260,8 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 31.75 194.31 0)
+			(at 31.75 194.3101 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10823,17 +10488,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "92a0cdaf-c8c1-480c-acbc-1a9e45c9a521")
 		(property "Reference" "TP102"
-			(at 33.655 111.7599 90)
+			(at 35.56 111.76 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "+3V3_M.2"
@@ -10845,7 +10508,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -10903,17 +10565,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "9856a50c-f40d-4054-a72a-c231ea9fa35c")
 		(property "Reference" "TP105"
-			(at 33.655 123.1899 90)
+			(at 35.56 123.19 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "PMUX1_ST"
@@ -10925,7 +10585,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -11152,17 +10811,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "abd214eb-9336-4e4d-8afd-580b203ad0c2")
 		(property "Reference" "TP111"
-			(at 33.655 146.0499 90)
+			(at 35.56 146.05 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "SPI_0_CAN_2_~{CS}"
@@ -11174,7 +10831,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -11234,7 +10890,7 @@
 		(dnp no)
 		(uuid "ac277c3a-ea51-4834-b775-6986a5df1f11")
 		(property "Reference" "FID103"
-			(at 19.05 191.77 0)
+			(at 19.05 193.0401 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11245,7 +10901,8 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 19.05 194.31 0)
+			(at 19.05 194.3101 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11318,17 +10975,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "adba0681-f723-47af-9133-4a76619993df")
 		(property "Reference" "TP113"
-			(at 33.655 153.6699 90)
+			(at 35.56 153.67 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "SPI_1_PER_POCI"
@@ -11340,7 +10995,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -11410,7 +11064,7 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
+		(property "Value" "3V3_PMUX"
 			(at 62.23 30.48 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11553,10 +11207,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "b3a23551-8108-4812-8f51-2e431bd5c4e1")
 		(property "Reference" "FID101"
-			(at 19.05 181.6099 0)
+			(at 19.05 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11567,7 +11220,8 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 19.05 184.15 0)
+			(at 19.05 184.1501 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11640,17 +11294,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "b3b34ecf-6b0c-4c13-8283-b7375d55710a")
 		(property "Reference" "TP106"
-			(at 33.655 126.9999 90)
+			(at 35.56 127 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "PMUX2_ST"
@@ -11662,7 +11314,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -11891,10 +11542,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "ba8ab3c9-caea-452c-837f-e6a946ef8fb6")
 		(property "Reference" "FID105"
-			(at 31.75 186.69 0)
+			(at 31.75 187.9601 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11905,7 +11555,8 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 31.75 189.23 0)
+			(at 31.75 189.2301 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11978,17 +11629,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "bb15be21-e36b-4433-91ca-cc46ad019ad3")
 		(property "Reference" "TP104"
-			(at 33.655 119.3799 90)
+			(at 35.56 119.38 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "GND"
@@ -12000,7 +11649,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:TestPoint-THTPad-D1.2mm-Drill0.8mm-NoSilkCircle"
@@ -12226,17 +11874,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c230f1c4-ad3d-4e7f-8804-d8496c5a6bd2")
 		(property "Reference" "TP109"
-			(at 33.655 138.4299 90)
+			(at 35.56 138.43 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "SPI_0_CAN_SCL"
@@ -12248,7 +11894,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -12578,7 +12223,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -12729,17 +12374,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "d4fb0302-8a0b-439b-979e-aeda61eb1ca9")
 		(property "Reference" "TP118"
-			(at 33.655 172.7199 90)
+			(at 35.56 172.72 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "M.2_UART_RX"
@@ -12751,7 +12394,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -12809,17 +12451,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "d8b05f17-db54-449b-90bd-5aaff1164a27")
 		(property "Reference" "TP115"
-			(at 33.655 161.2899 90)
+			(at 35.56 161.29 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "SPI_1_IMU_~{CS}"
@@ -12831,7 +12471,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -12967,17 +12606,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "dcbf38b4-1be9-4de7-ba42-fc192b2a36ba")
 		(property "Reference" "TP103"
-			(at 33.655 115.5699 90)
+			(at 35.56 115.57 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "+5V"
@@ -12989,7 +12626,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -13047,17 +12683,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "dec49c2c-6c81-468b-bce5-f6b26963dba3")
 		(property "Reference" "TP110"
-			(at 33.655 142.2399 90)
+			(at 35.56 142.24 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "SPI_0_CAN_1_~{CS}"
@@ -13069,7 +12703,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -13204,17 +12837,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "ed4d1fc8-9d83-4e1d-80ad-ee9b46c7e3ea")
 		(property "Reference" "TP117"
-			(at 33.655 168.9099 90)
+			(at 35.56 168.91 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "M.2_UART_TX"
@@ -13226,7 +12857,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -13361,17 +12991,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "f02a11d7-ea62-472f-bbfc-b52d0ed31019")
 		(property "Reference" "TP114"
-			(at 33.655 157.4799 90)
+			(at 35.56 157.48 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "SPI_1_PER_SCL"
@@ -13383,7 +13011,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -13672,10 +13299,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "f575f755-b640-41b6-a9f7-39d3495af72e")
 		(property "Reference" "FID102"
-			(at 19.05 186.69 0)
+			(at 19.05 187.9601 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13686,7 +13312,8 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 19.05 189.23 0)
+			(at 19.05 189.2301 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13928,14 +13555,13 @@
 		(dnp no)
 		(uuid "ffa3d608-9f20-4049-9ace-cc74b3f3c411")
 		(property "Reference" "TP112"
-			(at 33.655 149.225 90)
+			(at 35.56 149.2251 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "SPI_1_PER_PICO"
@@ -13947,7 +13573,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -15371,7 +14996,7 @@
 				(justify left)
 			)
 		)
-		(pin "+3V3" output
+		(pin "3V3_PMUX" output
 			(at 57.15 35.56 0)
 			(uuid "587ff914-554b-4545-92b7-118202b86c74")
 			(effects
@@ -16346,7 +15971,7 @@
 				(justify right)
 			)
 		)
-		(pin "+3V3_M.2" input
+		(pin "+3V3_M.2" output
 			(at 212.09 129.54 0)
 			(uuid "8a9f6d18-564e-4eea-b8d4-1c8517356bc3")
 			(effects

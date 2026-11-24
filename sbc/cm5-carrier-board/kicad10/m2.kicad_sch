@@ -6,13 +6,13 @@
 	(paper "A4")
 	(title_block
 		(title "Build a CubeSat CM5 Carrier Board v2")
-		(date "2026-11-06")
-		(rev "1")
+		(date "2026-11-24")
+		(rev "2")
 		(company "nihil.space GmbH")
 		(comment 1 "M. Imboden, source: P. Colangeli")
 		(comment 2 "CERN-OHL-S-2.0")
 		(comment 3 "https://buildacubesat.space")
-		(comment 4 "Respun from \"CM5 MINIMA REV2\" by Pierluigi Colangeli")
+		(comment 4 "https://bac.page/cm5-carrier-v2r2")
 		(comment 5 "https://github.com/piecol/CM5_MINIMA_REV2")
 	)
 	(lib_symbols
@@ -2495,41 +2495,16 @@
 		)
 		(uuid "0700aa40-60e9-4632-9460-cc59a2e9c58f")
 	)
-	(text "Fix 9"
+	(text "PCIe: P/N swapped on both pairs (as on v2r1),\ncovered by lane polarity inversion.\nFix in v3r1 (bac-hardware #78)."
 		(exclude_from_sim no)
-		(at 166.37 21.59 0)
+		(at 96.52 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(color 194 0 0 1)
 			)
 			(justify left bottom)
 		)
-		(uuid "236cc81c-28bb-4abd-9a2d-1f25fc4841f0")
-	)
-	(text "Fix 9"
-		(exclude_from_sim no)
-		(at 209.55 69.85 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "725d99d0-c36b-4cf1-bb7b-2d9789564a8c")
-	)
-	(text "Fix 9"
-		(exclude_from_sim no)
-		(at 219.71 97.79 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-				(color 194 0 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "7b321eb3-1de1-4328-a260-b4ac614a1188")
+		(uuid "8a1dfa16-5387-4c41-8e5c-245ae0c8bf4c")
 	)
 	(text "PCIe M.2"
 		(exclude_from_sim no)
@@ -4196,7 +4171,7 @@
 		(uuid "64beacf8-926b-442d-bc91-e51ba25e1c5b")
 	)
 	(hierarchical_label "+3V3_M.2"
-		(shape input)
+		(shape output)
 		(at 144.78 24.13 180)
 		(effects
 			(font
@@ -4236,7 +4211,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "1n"
@@ -4245,9 +4219,8 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0603"
@@ -4337,7 +4310,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -4498,7 +4471,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "M2.5 Solder Nut 2280"
@@ -4509,7 +4481,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:WE-9774025151R-SPACER-M2.5-2.5MM"
@@ -4585,7 +4556,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "0.1u"
@@ -4594,9 +4564,8 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0402"
@@ -4678,7 +4647,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "M2.5 Solder Nut 2242"
@@ -4689,7 +4657,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:WE-9774025151R-SPACER-M2.5-2.5MM"
@@ -4766,7 +4733,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "M2.5 Solder Nut 2230"
@@ -4777,7 +4743,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:WE-9774025151R-SPACER-M2.5-2.5MM"
@@ -4854,7 +4819,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "M2.5 Solder Nut 2260"
@@ -4865,7 +4829,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:WE-9774025151R-SPACER-M2.5-2.5MM"
@@ -4941,7 +4904,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "Amphenol MDT420M01002 M.2 Key-M"
@@ -5563,7 +5525,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "1u"
@@ -5572,9 +5533,8 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0603"
@@ -5769,7 +5729,7 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
+		(property "Value" "3V3_PMUX"
 			(at 165.1 136.525 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5777,7 +5737,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -5852,7 +5811,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
