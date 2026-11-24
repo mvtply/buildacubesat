@@ -1667,202 +1667,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "bac Library Symbols v1:Onsemi BAS116"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0.254)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "D"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "BAS116"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-3"
-				(at 0 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/bas116lt1-d.pdf"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Diode 75 V 200mA Surface Mount SOT-23-3 (TO-236)"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer PN" "BAS116LT1G"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "diode Schottky"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Onsemi BAS116_0_1"
-				(polyline
-					(pts
-						(xy -0.762 1.016) (xy 0.762 0) (xy -0.762 -1.016) (xy -0.762 1.016)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.762 0) (xy 0.762 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 -0.762) (xy 1.27 -1.016) (xy 0.762 -1.016) (xy 0.762 1.016) (xy 0.254 1.016) (xy 0.254 0.762)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Onsemi BAS116_1_1"
-				(pin passive line
-					(at -2.54 0 0)
-					(length 1.778)
-					(name "A"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at 12.7 0 180)
-					(length 1.778)
-					(hide yes)
-					(name "NC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 0 180)
-					(length 1.778)
-					(name "K"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "bac Library Symbols v1:Raspberry Pi CM5 GPIO"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -8518,9 +8322,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Recommended rechargeable battery:\nSeiko MS621T. Leave the R DNP when\nusing a non-rechargeable or not\nusing a battery. Populate with\n1K resistor to enable charging."
+	(text "Recommended rechargeable battery:\nSeiko MS621T. The CM5 PMIC charges\nit through R201: 1mA at 2V, 0.4mA at\n2.6V and 0.2mA at 2.8V\n\nNon-rechargeable cell: set\ndtparam=rtc_bbat_vchg=0 first."
 		(exclude_from_sim no)
-		(at 91.44 259.08 0)
+		(at 90.17 259.08 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8555,7 +8359,7 @@
 	)
 	(text "6.8mm dia, 2.1-2.6mm height.\nIEC Battery refs: SR60, SR66"
 		(exclude_from_sim no)
-		(at 91.44 265.43 0)
+		(at 90.17 267.97 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9476,6 +9280,10 @@
 		(uuid "f7be405a-5694-47a9-9436-507d7cbcdde7")
 	)
 	(no_connect
+		(at 79.375 259.715)
+		(uuid "fa1aaf83-212b-4595-b674-52cf7c05ae08")
+	)
+	(no_connect
 		(at 323.85 106.68)
 		(uuid "fc36dc37-7a91-4228-86e6-a6fc09d04609")
 	)
@@ -9912,16 +9720,6 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 259.08) (xy 73.66 257.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "032fb36b-b9a0-4b82-bbbb-7a6502233ba0")
-	)
-	(wire
-		(pts
 			(xy 167.64 170.18) (xy 184.15 170.18)
 		)
 		(stroke
@@ -10039,16 +9837,6 @@
 			(type solid)
 		)
 		(uuid "0a8ef328-c0a6-4120-b0a2-2e1723114e85")
-	)
-	(wire
-		(pts
-			(xy 69.85 257.81) (xy 73.66 257.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0d04dce9-69f4-4c87-b064-0ebc46dd78c4")
 	)
 	(wire
 		(pts
@@ -10212,6 +10000,16 @@
 	)
 	(wire
 		(pts
+			(xy 68.58 259.08) (xy 69.85 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15702690-021f-493b-91b1-f4c590b9342c")
+	)
+	(wire
+		(pts
 			(xy 224.79 236.22) (xy 226.06 236.22)
 		)
 		(stroke
@@ -10249,6 +10047,16 @@
 			(type default)
 		)
 		(uuid "17ab9588-088c-4858-bad8-6a09d3c05679")
+	)
+	(wire
+		(pts
+			(xy 76.835 259.08) (xy 76.835 259.715)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18134997-13de-4818-a9c7-0856db1b625e")
 	)
 	(wire
 		(pts
@@ -10812,16 +10620,6 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 265.43) (xy 81.28 265.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "349b0515-6d36-41d2-9d8c-5b758ec560c8")
-	)
-	(wire
-		(pts
 			(xy 167.64 76.2) (xy 171.45 76.2)
 		)
 		(stroke
@@ -10839,16 +10637,6 @@
 			(type default)
 		)
 		(uuid "357387d1-df9e-4072-a12b-639da836f328")
-	)
-	(wire
-		(pts
-			(xy 69.85 257.81) (xy 69.85 259.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "361ed800-c100-45f5-b49d-acacd2c170b4")
 	)
 	(wire
 		(pts
@@ -11372,16 +11160,6 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 257.81) (xy 67.31 257.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "53e643fb-d78b-4744-8808-4a2bab127149")
-	)
-	(wire
-		(pts
 			(xy 162.56 227.33) (xy 172.72 227.33)
 		)
 		(stroke
@@ -11542,7 +11320,7 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 269.24) (xy 68.58 267.97)
+			(xy 78.105 269.875) (xy 78.105 268.605)
 		)
 		(stroke
 			(width 0)
@@ -11819,16 +11597,6 @@
 			(type solid)
 		)
 		(uuid "6b9bfb62-2884-4849-bc45-421a5eb02195")
-	)
-	(wire
-		(pts
-			(xy 67.31 259.08) (xy 67.31 257.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6ba05380-5e1b-49b8-8e84-b612269de137")
 	)
 	(wire
 		(pts
@@ -12282,6 +12050,16 @@
 	)
 	(wire
 		(pts
+			(xy 74.93 259.08) (xy 76.835 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7f7a3ee3-19a4-42a8-bd55-e291ad253c51")
+	)
+	(wire
+		(pts
 			(xy 255.27 144.78) (xy 255.27 152.4)
 		)
 		(stroke
@@ -12419,16 +12197,6 @@
 			(type default)
 		)
 		(uuid "85edf350-456f-42a1-b38c-75af0b1c24d1")
-	)
-	(wire
-		(pts
-			(xy 73.66 265.43) (xy 74.93 265.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8757d217-2afe-4a82-a4a9-85f2ebd4f2de")
 	)
 	(wire
 		(pts
@@ -12679,16 +12447,6 @@
 			(type default)
 		)
 		(uuid "9245968e-5272-4fa1-af9f-2fbf2a1a996d")
-	)
-	(wire
-		(pts
-			(xy 73.66 264.16) (xy 73.66 265.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "92a73c4f-3497-4a3c-a473-b2c8d838b27d")
 	)
 	(wire
 		(pts
@@ -13872,16 +13630,6 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 265.43) (xy 81.28 264.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d43042d2-0291-46a3-94cf-094244442100")
-	)
-	(wire
-		(pts
 			(xy 318.77 144.78) (xy 321.31 144.78)
 		)
 		(stroke
@@ -14821,7 +14569,7 @@
 		(uuid "20676663-0f55-41e5-b962-8ec4f066dc17")
 	)
 	(label "VBAT_RTC"
-		(at 66.04 257.81 180)
+		(at 68.58 259.08 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -16249,16 +15997,6 @@
 			(justify left bottom)
 		)
 		(uuid "ea498f73-6d88-404d-b2bc-3d0920b2ce0e")
-	)
-	(label "3V3_CM5"
-		(at 81.28 264.16 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "eae4a1fc-7f59-4357-8665-bacb3904be6c")
 	)
 	(label "PWR_BUT"
 		(at 102.87 160.02 180)
@@ -18268,7 +18006,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:Keystone 2998")
-		(at 68.58 264.16 270)
+		(at 78.105 264.795 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18278,7 +18016,7 @@
 		(dnp no)
 		(uuid "3790cc6f-eaad-4a60-bbea-714a54ffc931")
 		(property "Reference" "BT201"
-			(at 62.23 254 90)
+			(at 78.105 253.365 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18288,7 +18026,7 @@
 			)
 		)
 		(property "Value" "Keystone 2998"
-			(at 73.66 254 90)
+			(at 78.105 255.905 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18298,7 +18036,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:Keystone-2998"
-			(at 60.325 264.16 0)
+			(at 69.85 264.795 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18310,7 +18048,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.keyelco.com/userAssets/file/K75p8.pdf"
-			(at 57.785 263.525 0)
+			(at 67.31 264.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18321,7 +18059,7 @@
 			)
 		)
 		(property "Description" "Battery Retainer Coin, 6.8mm 1x 6.8x2.1mm cell"
-			(at 63.5 264.16 0)
+			(at 73.025 264.795 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18332,7 +18070,7 @@
 			)
 		)
 		(property "Manufacturer PN" "2998"
-			(at 68.58 264.16 90)
+			(at 78.105 264.795 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20952,7 +20690,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 68.58 269.24 0)
+		(at 78.105 269.875 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20962,7 +20700,7 @@
 		(dnp no)
 		(uuid "9722dde0-8acb-430d-8df7-3acb6be9d513")
 		(property "Reference" "#PWR0202"
-			(at 68.58 275.59 0)
+			(at 78.105 276.225 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20973,7 +20711,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 68.58 273.05 0)
+			(at 81.915 271.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20983,7 +20721,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 68.58 269.24 0)
+			(at 78.105 269.875 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20994,7 +20732,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 269.24 0)
+			(at 78.105 269.875 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21005,7 +20743,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 68.58 269.24 0)
+			(at 78.105 269.875 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21459,99 +21197,6 @@
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/12529742-6670-4dda-a687-214bda9dd7af"
 					(reference "#PWR0214")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "bac Library Symbols v1:Onsemi BAS116")
-		(at 77.47 265.43 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a8fa7822-11ff-4c4a-9371-9303b30d8456")
-		(property "Reference" "D201"
-			(at 77.47 267.97 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "BAS116"
-			(at 77.47 270.51 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-3"
-			(at 77.47 257.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/bas116lt1-d.pdf"
-			(at 77.47 262.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Diode 75 V 200mA Surface Mount SOT-23-3 (TO-236)"
-			(at 77.47 260.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer PN" "BAS116LT1G"
-			(at 77.47 265.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "3"
-			(uuid "1e57072f-5948-49e7-9d43-251c3490ddb8")
-		)
-		(pin "1"
-			(uuid "b52e0cf2-36df-45c9-9833-b00d8d1fc035")
-		)
-		(pin "2"
-			(uuid "abd4405d-7141-4f05-9116-c74ebe15e16b")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/12529742-6670-4dda-a687-214bda9dd7af"
-					(reference "D201")
 					(unit 1)
 				)
 			)
@@ -23197,17 +22842,18 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:bac R")
-		(at 73.66 261.62 270)
+		(at 72.39 259.08 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "d22f3a3f-75f1-4701-8ec5-69a7e6aa9aec")
 		(property "Reference" "R201"
-			(at 77.47 260.35 90)
+			(at 72.39 261.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23217,7 +22863,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 75.565 262.255 90)
+			(at 72.39 263.525 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23227,7 +22873,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:R-0603-1k"
-			(at 68.58 261.366 0)
+			(at 72.136 254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23238,7 +22884,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 67.564 261.62 0)
+			(at 72.39 252.984 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23249,7 +22895,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 69.596 261.62 0)
+			(at 72.39 255.016 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23260,7 +22906,7 @@
 			)
 		)
 		(property "Manufacturer PN" ""
-			(at 59.436 261.62 0)
+			(at 72.39 244.856 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
