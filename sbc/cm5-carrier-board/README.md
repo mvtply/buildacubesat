@@ -76,9 +76,9 @@ It uses bacBus pinout v4r2 and connects on the Ym side (connectors A1 on Zp and 
 
 v1 started as a respin of Pierluigi Colangeli's [CM5 MINIMA Rev2](https://github.com/piecol/CM5_MINIMA_REV2) for the _Build a CubeSat_ structure (see 15.).
 
-The 5V rail that powers the CM5 can be switched by the EPS through the bacBus line A_PAYLOAD_EN, so the CM5 can run as a payload that is off by default. The board ships with this control bypassed (JP701 closed) so it boots from USB alone.
+The 5V rail that powers the CM5 can be switched by the EPS through the bacBus line A_PAYLOAD_EN, so the CM5 can run as a payload that is off by default. Dev builds bias this control on (R726 fitted), so the board boots from USB alone.
 
-**v2r1 boards**: this README describes v2r2, which ships with Dev Kit v1r1. The v2r1 sample-run boards of the current release predate the v2r2 changes listed in 13. In practice: the 5V eFuse enable is not driven directly by A_PAYLOAD_EN and has no bypass jumper, the watchdog has no always-on supply and no open-drain PMIC_Enable driver, the M.2 slot has no 3V3 load switch, the USB host 5V is not current-limited, SYNC_PULSE has no series resistor, A_3V3_BKP_EN, HDRM_EN and RF_EN have no pull-down footprints, and the PCIe lane polarity is swapped.
+**v2r1 boards**: this README describes v2r2, which ships with Dev Kit v1r1. The v2r1 sample-run boards of the current release predate the v2r2 changes listed in 13. In practice: the 5V eFuse enable is not driven directly by A_PAYLOAD_EN and has no bias resistor, the watchdog has no always-on supply, no open-drain PMIC_Enable driver and solder jumpers (J101, J202) instead of the RUN/FLASH and WDT ARM switches, the M.2 slot has no 3V3 load switch, the USB host 5V is not switched or current-limited, SYNC_PULSE has no series resistor, A_3V3_BKP_EN, HDRM_EN and RF_EN have no pull-down footprints, and the RTC cell has no series resistor (see [6.9](#69-rtc-backup)).
 
 ## 2. Block Diagram
 
@@ -103,7 +103,7 @@ flowchart TB
     VBUS --> POL[U703 FS1603 3V3 PoL]
     POL --> MUX3[U704 TPS2121 3V3 source select]
     BUS3 --> MUX3
-    MUX3 --> LSW[M.2 load switch] --> M2[M.2 Key M J501]
+    MUX3 --> LSW[U502 TPS22965 load switch] --> M2[M.2 Key M J501]
     CM5 -- PCIe x1, UART2 --> M2
     CM5 -- SPI0 --> CC1[U1002 MCP251863, 40 MHz TCXO] --> CAN1
     CM5 -- SPI0 --> CC2[U1003 MCP251863, 20 MHz crystal] --> CAN2
@@ -114,11 +114,12 @@ flowchart TB
     CM5 -- GPIO14 --> SYNC
     CM5 -- USB 2.0 device --> USBC
     CM5 -- USB 2.0 host --> USBH[USB host J802]
+    R5V --> HSW[U801 TPS2553 host power switch, VBUS_EN] --> USBH
     CM5 -- Ethernet 10/100 --> ETH[Ethernet J401]
     CM5 -- MIPI0, I2C_2 --> CSI1[CSI1 J301]
     CM5 -- MIPI1, I2C_3 --> CSI2[CSI2 J302]
     CM5 -- FAN_PWM --> WD[U203 TPS3813 watchdog]
-    WD -- PMIC_Enable via J202 --> CM5
+    WD -- PMIC_Enable via U205, WDT ARM and RUN/FLASH --> CM5
 ```
 
 ## 3. Specifications
@@ -151,17 +152,18 @@ flowchart TB
 | U702, U704 | TI TPS2121RUXR | 5V and M.2 3V3 source selection, USB preferred | Industrial | – |
 | U701 | TI TPS259814LRPWR | 5V eFuse, latch-off | Industrial | – |
 | U703 | TDK FS1603A-3300-AL | 3V3 µPOL for the M.2 slot, from USB VBUS | Industrial | – |
-| U? | [TBD] | M.2 3V3 load switch | [TBD] | – |
+| U502 | TI TPS22965DSGR | M.2 3V3 load switch on PCIE_PWR_EN | Industrial | – |
 | U601 | CEVA BNO086 | 9-axis IMU with sensor fusion, SPI | Consumer | – |
 | U603 | Infineon CY15B102Q-SXET | 2 Mbit SPI FRAM | Automotive | CYEL15B102Q-SXM (NewSpace, radiation tested) |
 | U901 | TI TCAL9538RSVR | I/O expander for the bacBus control lines | Industrial | – |
 | U203 | TI TPS3813K33DBVR | Window watchdog | Industrial | TPS3813K33MDBVREP (enhanced product, drop-in) |
-| U? | TI TLV75533PDBV | Always-on 3V3 for the watchdog | Industrial | TLV73333PQDBVRQ1 (automotive, 300 mA max) |
-| U? | TI SN74LVC1G07DBVR | Open-drain PMIC_Enable driver for the watchdog | Industrial | – |
+| U204 | TI TLV75533PDBVR | Always-on 3V3 for the watchdog | Industrial | TLV73333PQDBVRQ1 (automotive, 300 mA max) |
+| U205 | TI SN74LVC1G07DBVR | Open-drain PMIC_Enable driver for the watchdog | Industrial | SN74LVC1G07QDBVRQ1 (automotive) |
+| SW103 | Nidec CAS-220TB | RUN/FLASH slide switch (DPDT, gold contacts), dev builds | Industrial | – |
+| SW201 | YE DSHP01TSGET | WDT ARM DIP switch (gold contacts), dev builds | – | – |
 | U201 | TI SN74AHCT1G14DBVR | Power LED inverter | Industrial | – |
-| U? | [TBD] | USB host power switch | [TBD] | – |
+| U801 | TI TPS2553DBVR-1 | USB host power switch, current-limited, latch-off | Industrial | – |
 | BT201 | Keystone 2998 with Seiko MS621T | RTC backup cell holder and cell | Industrial | – |
-| D201 | onsemi BAS116LT1G | RTC backup cell charging diode | Industrial | SBAS116LT1G (AEC-Q101) |
 | D401, D402, D801, D803, D804, D1001, D1002 | TI ESD752 | Ethernet, USB and CAN ESD protection | Industrial | ESD2CAN24DBZRQ1 (automotive) |
 | D802, D805 | TI ESD751 | USB VBUS ESD protection | Industrial | ESD751DYARQ1 (automotive) |
 
@@ -195,20 +197,23 @@ The CM5 itself is not part of the BOM. Upgrade paths fit the existing footprint 
 
 | Rail | Sources | Selection | Protection | Consumers |
 |---|---|---|---|---|
-| +5V | USB VBUS (+5V_USB), bacBus A_VREG_5V | U702 TPS2121, USB preferred, falls back to the bus below about 4.4 V | U702 current limit about 2.4 A, U701 TPS259814L eFuse (latch-off) | CM5, CAN transceivers, LEDs, USB host |
+| +5V | USB VBUS (+5V_USB), bacBus A_VREG_5V | U702 TPS2121, USB preferred, falls back to the bus below about 4.4 V | U702 current limit about 2.4 A, U701 TPS259814L eFuse (latch-off) | CM5, CAN transceivers, LEDs, watchdog supply, USB host |
 | +3V3 | CM5 (pins 84/86) | – | – | Carrier logic, IMU, FRAM, CSI connectors; 600 mA total |
-| +3V3_M.2 | U703 FS1603 from USB VBUS (3V3_POL), bacBus A_VREG_3V3 | U704 TPS2121, PoL preferred, falls back to the bus below about 2.9 V | U704 current limit about 3.4 A, load switch on PCIE_PWR_EN | M.2 card, SUSCLK oscillator |
+| +3V3_M.2 | U703 FS1603 from USB VBUS (3V3_POL), bacBus A_VREG_3V3 | U704 TPS2121, PoL preferred, falls back to the bus below about 2.9 V; U502 TPS22965 switches its output (3V3_PMUX) on PCIE_PWR_EN | U704 current limit about 3.4 A | M.2 card, SUSCLK oscillator |
+| 3V3_WD | U204 TLV75533 from +5V | – | – | Watchdog U203, U205 |
+| 5V_USB_HOST | +5V through U801 TPS2553-1 on VBUS_EN | – | U801 current limit about 0.55 A, latch-off | J802 |
 
-- **5V enable**: U701's EN/UVLO is driven directly by bacBus A_PAYLOAD_EN, R704 (100k) pulls it low. JP701 closes a 100k bypass from EN to +5V_MUX, which sets EN to about 2.5 V. The board ships with JP701 closed, so the 5V rail comes up whenever a source is present.
-- With JP701 closed, the EPS can still switch the rail off by actively driving A_PAYLOAD_EN low. The 2.5 V bias also reaches the bus line. Open JP701 for flight use, so the CM5 stays off until the EPS drives A_PAYLOAD_EN high.
-- **eFuse U701**: latch-off. Current limit about 6.6 A (R703 1k, TPS25981 datasheet Eq. 5, p. 22) as a short-circuit backstop well above the TPS2121 limit, slew rate about 0.7 V/ms (C703 4n7, Eq. 4, p. 22), overcurrent blanking about 3.5 ms (R702 30k, C702 4n7, Eq. 6, p. 22). EN/OVLO is tied to GND through JP702, OVLO is not used. A latched fault clears when EN/UVLO goes below 0.45 V or the input is removed (p. 27). PG and ~FLT are on TP702 and TP701.
+- **5V enable**: U701's EN/UVLO is on bacBus A_PAYLOAD_EN, R704 (100k) pulls it low. In dev builds, R726 (100k from EN to +5V_MUX) sets EN to about 2.5 V, so the 5V rail comes up whenever a source is present.
+- With R726 fitted, the EPS can still switch the rail off by actively driving A_PAYLOAD_EN low. The 2.5 V bias also reaches the bus line. Flight builds leave R726 out, so the CM5 stays off until the EPS drives A_PAYLOAD_EN high.
+- **eFuse U701**: latch-off. Current limit about 6.6 A (R703 1k, TPS25981 datasheet SLVSGG6D, Eq. 5, p. 22) as a short-circuit backstop well above the TPS2121 limit, slew rate about 0.7 V/ms (C703 4n7, Eq. 4, p. 22), overcurrent blanking about 3.5 ms (C702 4n7, Eq. 6, p. 22). R702 (33k) sits between ITIMER and C702 for noise immunity, as TI recommends for low-voltage use (30k, p. 23; 33k is the nearest catalog value). EN/OVLO is tied to GND, OVLO is not used. A latched fault clears when EN/UVLO goes below 0.45 V or the input is removed (p. 27). PG and ~FLT are on TP702 and TP701 only, without pull-ups; on the bench, bias them with 100k to +5V_MUX.
 - Pin-compatible variants of the TPS259814L: auto-retry (TPS259814A) and with an external FET driver (TPS259813x), see datasheet rev. C, p. 3.
-- **Source selection** (U702, U704) uses the TPS2121 comparator mode with fast switchover (5 µs typical, TPS2121 datasheet p. 7). The overvoltage lockout is about 6.0 V on both 5V inputs and about 4.05 V on both 3V3 inputs. The selected source is reported on PMUX1_ST and PMUX2_ST (expander P5 and P6): high for the USB/PoL input, low for the bus input (p. 18).
-- **3V3 PoL** (U703, TDK FS1603A-3300): fixed 3.3 V output, only runs while USB VBUS is present. Enabled by the CM5's PCIE_PWR_EN (R713 100k pull-down), power good on M.2_PWR_OK (expander P7), telemetry on I2C_1 at 0x08.
-- **M.2 3V3** is switched by the load switch on PCIE_PWR_EN, so the card is off whenever the CM5 does not request it, also when the bus supplies the rail.
+- **Source selection** (U702, U704) uses the TPS2121 comparator mode with fast switchover (5 µs typical, TPS2121 datasheet p. 7). The overvoltage lockout is about 6.0 V on both 5V inputs and about 4.05 V on both 3V3 inputs. Each bus input has 22 µF at the pins (C716, C717). The selected source is reported on PMUX1_ST and PMUX2_ST (expander P5 and P6): high for the USB/PoL input, low for the bus input (p. 18). The pull-ups are on +3V3, so the status reads only while the CM5 runs.
+- **3V3 PoL** (U703, TDK FS1603A-3300): fixed 3.3 V output, only runs while USB VBUS is present. Single-supply configuration (FS1603 datasheet pp. 2, 15): PVIN from USB VBUS, VIN through an RC filter (R715 10R, C709 2u2), VCC (pin 10) only on its own capacitor C710 (2u2), so VCC stays off USB VBUS. Enabled by the CM5's PCIE_PWR_EN (R713 100k pull-down), power good on M.2_PWR_OK (expander P7), telemetry on I2C_1 at 0x08.
+- **M.2 3V3**: U502 (TI TPS22965) switches U704's output (3V3_PMUX) to the slot on PCIE_PWR_EN, so the card is off whenever the CM5 does not request it, also when the bus supplies the rail. C503 (1n) on CT sets a rise time of about 1.3 ms (TPS22965 datasheet SLVSBJ0F, p. 18). NVMe boot needs PCIE_PWR_EN high.
 - **+3V3** comes from the CM5 and is limited to 600 mA in total, 300 mA per pin (CM5 datasheet p. 19). It also feeds both CSI connectors; budget camera modules accordingly.
 - bacBus 3V3_BKP, VBAT, RBF, DEPLOY_SW_1/2 and A_RESERVED_1 to 3 are passed between J9001 and J9002 only.
 - bacBus 5V is rated 0.5 A per pin: 4 pins on J9001 and 5 on J9002.
+- **USB supply**: use a USB-C supply that holds at least 5.0 V at 3 A at the connector, with a short cable – a 5.1 V supply such as the Raspberry Pi 27 W USB-C power supply, or a bench supply set to 5.1 V. On v2r1, plain 5 V supplies sagged below the CM5's 4.75 V minimum under load (4.715 V at TP707; `vcgencmd get_throttled` reported under-voltage) and the CM5 hung. The carrier's own path drops only about 64 mV at 1.1 A.
 
 ### 6.2. CAN
 
@@ -220,7 +225,7 @@ Two Microchip MCP251863 (MCP2518FD controller and ATA6563 transceiver in one pac
 | CAN 2 (A_CAN_2) | U1003 | GPIO7 (CE1) | GPIO26 | GPIO13 | Y1001, 20 MHz crystal (C1008/C1009 10p) |
 
 - The two clock sources are intentional, to compare CAN 1 on the TCXO with CAN 2 on the crystal. The device tree needs 40 MHz and 20 MHz respectively.
-- **Standby**: STBY high selects standby, the transceiver has an internal pull-up to VIO (ATA6563 datasheet DS20005790E, p. 5). R1005 (10k to GND) makes CAN 1 start in normal mode, R1010 (10k to +3V3) makes CAN 2 start in standby. Firmware drives both through GPIO27 and GPIO13.
+- **Standby**: STBY high selects standby, the transceiver has an internal pull-up to VIO (ATA6563 datasheet DS20005790E, p. 5; MCP251863 datasheet DS20006624A, Table 9-8, p. 90). R1005 and R1010 (10k to +3V3) make both transceivers start in standby, so a CM5 that doesn't drive the pins stays quiet on the bus. Firmware takes them to normal mode through GPIO27 and GPIO13. The transceivers run from +3V3, so they are unpowered while the CM5 is off.
 - TXCAN and TXD as well as RXD and RXCAN are separate pins on the MCP251863 and are joined on the board.
 - ~INT has a 100k pull-up (R1004, R1009). INT0/INT1 and CLKO are not connected.
 - **Termination**: JP1001 (CAN 1) and JP1002 (CAN 2) are three-pad solder jumpers for split termination (2 × 60.4 Ω, 4n7 to GND). Open by default. Close both gaps (A–C and B–C) on the two end nodes of each bus only.
@@ -236,16 +241,16 @@ All on I2C_1 (GPIO2/3, 1.8k pull-ups on the CM5, CM5 datasheet p. 18):
 
 | Port | Net | Direction | Notes |
 |---|---|---|---|
-| P0 | A_EPS_OK | in | from the EPS, R903 DNP |
-| P1 | SAFE_MODE | in | R904 DNP |
+| P0 | A_EPS_OK | in | from the EPS, R903 10k pull-down DNP |
+| P1 | SAFE_MODE | out (OBC) or in (payload) | R904 10k pull-down, fitted |
 | P2 | A_3V3_BKP_EN | in | from the EPS, R905 DNP |
 | P3 | HDRM_EN | in | from the EPS, R906 DNP |
 | P4 | RF_EN | in | from the EPS, R907 DNP |
 | P5 | PMUX1_ST | in | 5V source, high = USB, low = bus; R908 10k pull-up |
 | P6 | PMUX2_ST | in | M.2 3V3 source, high = PoL, low = bus; R909 10k pull-up |
-| P7 | M.2_PWR_OK | in | PoL power good, R714 100k to 3V3_POL; R910 DNP |
+| P7 | M.2_PWR_OK | in | PoL power good, R714 100k to 3V3_POL |
 
-After power-on, all ports are inputs with the internal pulls disabled (TCAL9538 datasheet, pp. 25–26). A_EPS_OK, SAFE_MODE, A_3V3_BKP_EN, HDRM_EN and RF_EN are driven only by the EPS, and the carrier reads them ([EPS main board README](../../eps/main-board/README.md), section 8); an OBC requests 3V3_BKP power over CSP. Only in a stack without an EPS does the firmware configure P2–P4 as outputs, with R905–R907 fitted to keep the lines low until it does and while the CM5 is off. The expander's ~RESET is on GPIO6 (R902 10k pull-up), its open-drain ~INT on GPIO15 (R901 10k pull-up).
+After power-on, all ports are inputs with the internal pulls disabled (TCAL9538 datasheet, pp. 25–26). A_EPS_OK, A_3V3_BKP_EN, HDRM_EN and RF_EN are driven only by the EPS, and the carrier reads them ([EPS main board README](../../eps/main-board/README.md), section 8); an OBC requests 3V3_BKP power over CSP. SAFE_MODE is an output of the OBC: in the Dev Kit the carrier is the OBC and the firmware drives P1, and R904 holds the line low until it does. As a payload node the carrier only reads SAFE_MODE; R904 can stay or be removed. R903 stays DNP, since a pull-up would report "EPS OK" without an EPS. Only in a stack without an EPS does the firmware configure P2–P4 as outputs, with R905–R907 fitted to keep the lines low until it does and while the CM5 is off. The expander's ~RESET is on GPIO6 (R902 10k pull-up), its open-drain ~INT on GPIO15 (R901 10k pull-up).
 
 ### 6.4. SPI Peripherals
 
@@ -257,12 +262,13 @@ SPI1 (GPIO21 SCK, GPIO20 PICO, GPIO19 POCI) is shared by two devices. Both chip 
 | SPI_1_FRAM_~CS | 17 (CE1) | U603 CY15B102Q FRAM | R217 10k |
 
 - 22 Ω series resistors on PICO, SCK and the chip selects near the CM5, and one per device on POCI (R601, R608). POCI has a 100k pull-up (R215). SPI0 to the CAN controllers is built the same way (`spi0-2cs`).
-- **U601 BNO086** in SPI mode (PS1 high, PS0/WAKE high through reset, BNO08X datasheet pp. 10 and 19), SHTP with CPOL = 1, CPHA = 1 (p. 20). External 32.768 kHz clock from U602 (CLKSEL0 high, CLKSEL1 high through JP601, p. 12). H_INTN on GPIO12 (R606 100k pull-up), NRST on GPIO16 (R607 5k1 pull-down: the IMU stays in reset until firmware drives GPIO16 high), PS0/WAKE on GPIO24 (R605 5k1 pull-up), BOOTN high through R604 10k (p. 14). The unused ENV_SCL/ENV_SDA are pulled up by R602/R603 100k, as the datasheet requires (p. 15).
+- **U601 BNO086** in SPI mode (PS1 high, PS0/WAKE high through reset, BNO08X datasheet pp. 10 and 19), SHTP with CPOL = 1, CPHA = 1 (p. 20). External 32.768 kHz clock from U602 (CLKSEL0 and CLKSEL1 tied high, p. 12). H_INTN on GPIO12 (R606 100k pull-up), NRST on GPIO16 (R607 5k1 pull-down: the IMU stays in reset until firmware drives GPIO16 high), PS0/WAKE on GPIO24 (R605 5k1 pull-up), BOOTN high through R604 10k (p. 14). The unused ENV_SCL/ENV_SDA are pulled up by R602/R603 100k, as the datasheet requires (p. 15).
 - **U603 CY15B102Q** 2 Mbit FRAM. ~WP and ~HOLD are tied high, so the whole array is writable.
 
 ### 6.5. PCIe M.2
 
 - J501 carries PCIe lane 0 to the CM5 (PCIe 2.0 x1 by default). Lanes 1 to 3 are not connected.
+- **Lane polarity**: both pairs are P/N swapped on J501 (as on v2r1) and rely on the lane polarity inversion of the PCIe link. On v2r1 a Samsung PM9A1 linked at 5 GT/s x1 and read 339 MB/s sustained. The routing fix is planned for v3r1 ([#78](https://codeberg.org/buildacubesat-project/bac-hardware/issues/78)).
 - PCIe TX AC coupling is on the CM5 (CM5 datasheet p. 8); the RX coupling capacitors are on the M.2 card.
 - PERST#, CLKREQ# and PEWAKE# go to the CM5, which pulls CLKREQ# and PEWAKE# up internally (p. 20).
 - SUSCLK (pin 68) gets 32.768 kHz from U501.
@@ -272,8 +278,8 @@ SPI1 (GPIO21 SCK, GPIO20 PICO, GPIO19 POCI) is shared by two devices. Both chip 
 
 ### 6.6. USB
 
-- **J801 USB-C** is the CM5's USB 2.0 port (pins 103/105), used as a device port for RPIBOOT and USB gadget modes, and the board's USB 5V input. Closing J104 grounds USB_OTG_ID for host mode. D803 ESD752 on D+/D-, D801 ESD752 on CC, D802 ESD751 on VBUS.
-- **J802 USB host** uses the USB 2.0 pair of the CM5's first USB 3.0 port (pins 134/136). Its 5V is switched by the USB host power switch on VBUS_EN (CM5 pin 111, p. 20), which also limits the current. D804 ESD752 on D+/D-, D805 ESD751 on 5V. See 12. for the protection level.
+- **J801 USB-C** is the CM5's USB 2.0 port (pins 103/105), used as a device port for RPIBOOT and USB gadget modes, and the board's USB 5V input. USB_OTG_ID (pin 101) is not connected; the CM5 pulls it up, so the port stays a device port (CM5 datasheet p. 20). D803 ESD752 on D+/D-, D801 ESD752 on CC, D802 ESD751 on VBUS.
+- **J802 USB host** uses the USB 2.0 pair of the CM5's first USB 3.0 port (pins 134/136). Its 5V comes from +5V through U801 (TI TPS2553-1), enabled by VBUS_EN (CM5 pin 111, active high, p. 20). R801 (47k) sets the current limit to about 0.55 A (TPS2553 datasheet SLVS841G, Fig. 8-1); the -1 variant latches off on an overcurrent fault, so a short on J802 no longer pulls down the CM5's supply. D804 ESD752 on D+/D-, D805 ESD751 on 5V. See 12. for the protection level.
 - The USB 3.0 SuperSpeed lanes are not routed.
 
 ### 6.7. Cameras
@@ -285,13 +291,36 @@ SPI1 (GPIO21 SCK, GPIO20 PICO, GPIO19 POCI) is shared by two devices. Both chip 
 
 Both connectors use the Raspberry Pi 22-pin 4-lane pinout and take 3.3 V from +3V3 (C301/C302 10 µF).
 
+In Raspberry Pi's naming, J301 is `cam0` and J302 is `cam1`. `camera_auto_detect` finds no sensor on the carrier, so set the overlays by hand in `config.txt`. Tested on v2r1 with a Camera Module 3 (IMX708) on both connectors, under Raspberry Pi OS:
+
+```
+camera_auto_detect=0
+dtoverlay=imx708,cam0    # J301
+dtoverlay=imx708         # J302
+gpio=22=op,dh            # J302 power enable
+```
+
+The stock `cam1` overlay doesn't drive J302's power enable (GPIO22), hence the `gpio` line; the BAC image does it with its own overlay. Other Raspberry Pi sensors use their overlay in the same form (`imx219` for Camera Module 2, `imx477` for the HQ Camera, `imx296` for the Global Shutter Camera); only the IMX708 has been tested on the carrier.
+
 ### 6.8. Ethernet
 
 J401 carries pairs 0 and 1 of the CM5's Ethernet PHY for 10/100 operation. There are no magnetics on the board; they sit on the external switch. Pairs 2 and 3 are not connected, so Gigabit is not available. D401/D402 ESD752 protect the pairs. D105 shows the PHY activity (Ethernet_nLED3).
 
 ### 6.9. RTC Backup
 
-BT201 holds a Seiko MS621T for the CM5's RTC (VBAT, pin 76, 2.5 V to 3.5 V, CM5 datasheet p. 19). Silver-oxide cells (SR60, SR66) fit the holder but are below the input range. The charging path from +3V3 through D201 (BAS116) and R201 (1k) is DNP by default. Fit R201 only with a rechargeable cell.
+BT201 holds a Seiko MS621T for the CM5's RTC (VBAT, pin 76, 2.5 V to 3.5 V, CM5 datasheet p. 19). Silver-oxide cells (SR60, SR66) fit the holder but are below the input range.
+
+The CM5 PMIC charges the cell: the BAC image sets `dtparam=rtc_bbat_vchg=3000000`, and the PMIC charges with about 2 mA up to 3.0 V (measured on v2r1). R201 (1k) sits in series between pin 76 and BT201 and limits the current as the cell nears full: (3.0 V − V_cell) / 1k gives 1 mA at 2.0 V and 0.2 mA at 2.8 V. Seiko allows 0.5 mA at 3.1 V and 10 mA at 0 V (MS621T specification STDE-B-MS0621T-8ATFL11E-0016-1, p. 4) and asks for at least 330 Ω in series. Before fitting a non-rechargeable cell, set `dtparam=rtc_bbat_vchg=0`.
+
+**v2r1 boards** have no series resistor, so near full the cell takes more current than Seiko allows. Turn the PMIC charging off, or take the cell out. With the BAC image, the setting goes in `/data/boot/config-user.txt`, which survives RAUC updates (BAC-SBC-SUM-001, runtime configuration):
+
+```bash
+mkdir -p /data/boot
+echo 'dtparam=rtc_bbat_vchg=0' > /data/boot/config-user.txt
+bac-config-user && reboot
+```
+
+On an image without `config-user.txt`, set `dtparam=rtc_bbat_vchg=0` in `config.txt`; a RAUC update into that slot replaces the file.
 
 ## 7. CM5 Pinout
 
@@ -315,7 +344,7 @@ Dir is seen from the CM5. GPIO_VREF (pin 78) is +3V3, all GPIOs are 3.3 V.
 | 38 | GPIO11 | SPI_0_CAN_SCL | O | SPI0 SCLK | |
 | 31 | GPIO12 | IMU_~INT | I | BNO086 H_INTN | R606 100k |
 | 28 | GPIO13 | CAN_2_STBY | O | CAN 2 standby | R1010 10k pull-up |
-| 55 | GPIO14 | SYNC_PULSE | IO | bacBus sync pulse, generator or consumer | series resistor |
+| 55 | GPIO14 | SYNC_PULSE | IO | bacBus sync pulse, generator or consumer | R220 1k in series |
 | 51 | GPIO15 | I2C_1_~INT | I | TCAL9538 INT | R901 10k |
 | 29 | GPIO16 | IMU_~RESET | O | BNO086 NRST | R607 5k1 pull-down |
 | 50 | GPIO17 | SPI_1_FRAM_~CS | O | SPI1 CE1, FRAM | R217 10k |
@@ -328,7 +357,7 @@ Dir is seen from the CM5. GPIO_VREF (pin 78) is +3V3, all GPIOs are 3.3 V.
 | 45 | GPIO24 | IMU_WAKE | O | BNO086 PS0/WAKE | R605 5k1 pull-up |
 | 41 | GPIO25 | CAN_1_~INT | I | CAN 1 interrupt | R1004 100k |
 | 24 | GPIO26 | CAN_2_~INT | I | CAN 2 interrupt | R1009 100k |
-| 48 | GPIO27 | CAN_1_STBY | O | CAN 1 standby | R1005 10k pull-down |
+| 48 | GPIO27 | CAN_1_STBY | O | CAN 1 standby | R1005 10k pull-up |
 
 All 28 GPIOs are in use.
 
@@ -338,25 +367,25 @@ All 28 GPIOs are in use.
 |---|---|---|
 | 15 | Ethernet_nLED3 | D105, Ethernet activity |
 | 16, 17, 18 | Fan_Tacho, Ethernet_nLED2, Ethernet_SYNC_OUT | not connected |
-| 19 | Fan_PWM (GPIO45) | watchdog WDI, R218 5k1 pull-up, see 8. |
-| 20 | EEPROM_nWP | J105 |
-| 21 | LED_nACT | D104, CM5 activity |
+| 19 | Fan_PWM (GPIO45) | watchdog WDI, R218 5k1 pull-up, TP201, see 8. |
+| 20 | EEPROM_nWP | JP109 |
+| 21 | LED_nACT | D104 through JP104, CM5 activity |
 | 57 to 75 | SD interface | not connected |
-| 76 | VBAT | BT201 |
+| 76 | VBAT | BT201 through R201 |
 | 80, 82 | SCL0, SDA0 | I2C_2 to CSI1 |
 | 84, 86 | CM5_3.3V | +3V3 |
 | 88, 90 | CM5_1.8V | not connected |
-| 89, 91 | WL_nDisable, BT_nDisable | J102, J103 |
+| 89, 91 | WL_nDisable, BT_nDisable | JP107, JP108 |
 | 92 | PWR_Button | SW101 |
-| 93 | nRPIBOOT | J101 |
+| 93 | nRPIBOOT | SW103 RUN/FLASH |
 | 94, 96 | CC1, CC2 | J801 |
 | 95 | LED_nPWR | U201, D103 |
 | 97, 100 | CAM_GPIO0/1 | CSI1 |
-| 99 | PMIC_Enable | SW102, watchdog through J202 |
-| 101 | USB_OTG_ID | J104 |
-| 102, 104, 106, 109, 110, 112, 116, 118, 122, 124 | PCIe | J501, PCIE_PWR_EN to the PoL and the M.2 load switch |
+| 99 | PMIC_Enable | SW102, watchdog through SW201 WDT ARM and SW103 RUN/FLASH |
+| 101 | USB_OTG_ID | not connected, pulled up on the CM5 |
+| 102, 104, 106, 109, 110, 112, 116, 118, 122, 124 | PCIe | J501, PCIE_PWR_EN to the PoL and the M.2 load switch U502 |
 | 103, 105 | USB | J801 |
-| 111 | VBUS_EN | USB host power switch |
+| 111 | VBUS_EN | U801 USB host power switch |
 | 134, 136 | USB3-0 DP/DM | J802 |
 | 115 to 141, 175 to 196 | MIPI0, MIPI1 | J301, J302 |
 | 3 to 6, 9 to 12 | Ethernet pairs | pairs 0 and 1 to J401, pairs 2 and 3 not connected |
@@ -367,35 +396,40 @@ All 28 GPIOs are in use.
 - **SPI**: both buses use the stock `spi0-2cs` and `spi1-2cs` overlays.
 - **CAN**: `mcp251xfd` with 40 MHz (CAN 1) and 20 MHz (CAN 2) clocks, interrupts on GPIO25/26. Drive GPIO27 and GPIO13 low for normal mode. CLKO stays enabled at SYSCLK/10 (4 MHz on CAN 1, 2 MHz on CAN 2): the driver always sets this divider and has no option to turn it off. The pin is not connected.
 - **UART**: UART2 on GPIO4/5 for the M.2 slot. GPIO14/15 must not be used as UART0 (console): GPIO14 is SYNC_PULSE, GPIO15 the expander interrupt.
-- **Fan_PWM**: must not be claimed by the fan driver or any PWM function. The watchdog is toggled in software only, see 8.
+- **Fan_PWM**: must not be claimed by the fan driver or any PWM function. The watchdog is pulsed in software only, see 8.
 - **IMU**: drive GPIO24 (WAKE) high before releasing GPIO16 (NRST).
+- **M.2**: PCIE_PWR_EN must be high for the slot to have power (U502), also for NVMe boot.
+- **USB host**: J802 has 5V only while VBUS_EN (CM5 pin 111) is high.
+- **Updates** (BAC image): don't cut power between `rauc install` and the reboot. A power cut clears the tryboot state, and the board starts the old slot again.
 
 ## 8. CM5 Watchdog Behavior
 
-U203 is a TI TPS3813K33 window watchdog. It runs from an always-on 3.3 V LDO fed from +5V, so it keeps running while the CM5 is off. Its RESET output drives the CM5's PMIC_Enable (100k pull-up to 5 V on the CM5, CM5 datasheet p. 20) through an SN74LVC1G07 open-drain buffer and J202. Pulling PMIC_Enable low turns the CM5 off; it restarts when PMIC_Enable is released.
+U203 is a TI TPS3813K33 window watchdog. It runs from 3V3_WD, an always-on 3.3 V LDO (U204, TLV75533) fed from +5V, so it keeps running while the CM5 is off. Its ~RESET output (R219 10k pull-up to 3V3_WD) drives the CM5's PMIC_Enable (100k pull-up to 5 V on the CM5, CM5 datasheet p. 20) through U205, an SN74LVC1G07 open-drain buffer, then SW201 (WDT ARM) and the second pole of SW103 (RUN/FLASH). Pulling PMIC_Enable low turns the CM5 off; it restarts when PMIC_Enable is released. C213 (1u, DNP) can stretch the ~25 ms reset pulse, should the PMIC need a longer one.
 
-WDI is driven by Fan_PWM (GPIO45), the only free CM5 output. It is open-drain (p. 17), hence the 5k1 pull-up (R218) to +3V3. Logic is inverted: GPIO45 high pulls WDI low. Only rising edges count.
+WDI is driven by Fan_PWM (GPIO45), the only free CM5 output. It is open-drain (p. 17), hence the 5k1 pull-up (R218) to +3V3. Logic is inverted: GPIO45 high pulls WDI low, and the rising edge comes when GPIO45 goes low again. Only rising edges count (TPS3813 datasheet SLVS331J, p. 11; confirmed on v2r1, falling edges are ignored). TP201 is on WDI, TP202 on ~RESET.
 
-The timeout is set by 2 × 0.1 µF in series on WDT (50 nF, C208/C209): t_window = (C_ext / 15.55 pF + 1) × 6.25 ms, about 20 s typical, 11.3 s to 31.4 s worst case. From the second edge onward, each edge must land between the lower boundary and t_window. The lower boundary is set by WDR (JP201, TPS3813 datasheet SLVS331J, Table 7-4, p. 12):
+The timeout is set by 2 × 0.1 µF in series on WDT (50 nF, C208/C209): t_window = (C_ext / 15.55 pF + 1) × 6.25 ms, about 20 s typical, 11.3 s to 31.4 s worst case (measured on v2r1: about 20 s). From the second edge onward, each rising edge must land between the lower boundary and t_window. The lower boundary is set by WDR (JP201, Table 7-4, p. 12):
 
-- **WDR to GND (default)**: t_window / 25.8, 1.4 s worst case
-- **WDR to VDD**: t_window / 64.5, 0.61 s worst case
+- **WDR to VDD (default, JP201 1–2)**: t_window / 64.5, 0.61 s worst case (measured on v2r1: about 0.3 s)
+- **WDR to GND (JP201 2–3)**: t_window / 25.8, 1.4 s worst case
 
-Toggling every 5 s stays clear of both limits. Toggle from software, never through hardware PWM, which would keep toggling through a hang.
+The feeder rule with the default: rising edges at least 0.61 s and at most 11.3 s apart. One pulse every 2 s stays clear of both limits. Note that a level that toggles every 5 s gives a rising edge only every 10 s, close to the 11.3 s limit. Pulse from software, never through hardware PWM, which would keep toggling through a hang.
 
 ### 8.1. Default Configuration
 
-J202 is open: the watchdog runs but cannot reset the CM5. Firmware can be developed without it.
+SW201 (WDT ARM) ships off: the watchdog runs but cannot reset the CM5. Firmware can be developed without it.
 
 ### 8.2. Optional Configuration
 
-Close J202 to let the watchdog reset the CM5.
+Switch WDT ARM on, with RUN/FLASH in RUN, to let the watchdog reset the CM5.
 
-- At power-up, RESET holds PMIC_Enable low for about 25 ms after the watchdog supply crosses 2.93 V, then the CM5 starts.
-- The first rising edge on WDI must follow within t_window, 11.3 s worst case. The boot to the service that toggles WDI must fit in that time.
+- **Only with the BAC image.** Nothing else feeds WDI the way U203 expects: stock images either run the fan PWM on Fan_PWM (edges faster than the lower boundary) or leave it static (timeout). With WDT ARM on, they end in a reset loop.
+- RUN/FLASH in FLASH pulls nRPIBOOT low and opens the watchdog's reset path, so rpiboot and EEPROM recovery work whatever WDT ARM is set to.
+- At power-up, ~RESET holds PMIC_Enable low for about 25 ms after 3V3_WD crosses 2.93 V, then the CM5 starts.
+- The first rising edge on WDI must follow within t_window, 11.3 s worst case. The boot to the service that pulses WDI must fit in that time (on v2r1 the first rising edge came about 4 s after the CM5's 3.3 V).
 - A missed window pulls PMIC_Enable low for about 25 ms and the CM5 restarts.
-- An OS shutdown is followed by a restart after t_window, unless the EPS removes the 5V rail.
-- The watchdog itself cannot be disabled; J202 is the only way to take it out of the reset path.
+- After an OS shutdown the watchdog times out and pulses PMIC_Enable. On v2r1, such a pulse did not wake a CM5 from soft-off, so a shutdown stays off; to be confirmed on v2r2.
+- The watchdog itself cannot be disabled; WDT ARM and RUN/FLASH are the only ways to take it out of the reset path.
 
 ## 9. I2C Address Table
 
@@ -430,7 +464,8 @@ GPIO0/1 (ID_SD/ID_SC): no fixed devices. Camera module on J302 only.
 | R707/R708, R720/R721 | 47k/47k | CP2 threshold on the bus input | |
 | R709/R710, R722/R723 | 47k/10k, 62k/22k | Overvoltage lockout, USB/PoL input | about 6.0 V (5V), 4.05 V (3V3) |
 | R711/R712, R724/R725 | 47k/10k, 62k/22k | Overvoltage lockout, bus input | |
-| C701, C713 | 2u2 | Soft start and input settling | |
+| C701, C713 | 0.1u | Soft start and input settling | about 0.78 V/ms (TPS2121 datasheet p. 24) |
+| C716, C717 | 22u | Bus input capacitors, at the IN2 pins | |
 
 ### 10.2. eFuse (U701, TPS259814L)
 
@@ -438,11 +473,9 @@ GPIO0/1 (ID_SD/ID_SC): no fixed devices. Camera module on J302 only.
 |---|---|---|---|
 | R703 | 1k | Current limit | about 6.6 A |
 | C703 | 4n7 | dV/dt | about 0.7 V/ms |
-| R702/C702 | 30k / 4n7 | ITIMER, overcurrent blanking | about 3.5 ms; 30k as recommended for low-voltage use (p. 23) |
-| R704 | 100k | EN pull-down | rail off when A_PAYLOAD_EN is not driven and JP701 is open |
-| R? | 100k | EN bypass to +5V_MUX | only with JP701 closed |
-| JP701 | closed | 5V-BYP-EN | open: EN follows A_PAYLOAD_EN |
-| JP702 | closed | EN/OVLO to GND | OVLO not used |
+| R702/C702 | 33k / 4n7 | ITIMER, overcurrent blanking | about 3.5 ms (C702); R702 for noise immunity, TI recommends 30k for low-voltage use (p. 23) |
+| R704 | 100k | EN pull-down | rail off when A_PAYLOAD_EN is not driven and R726 is not fitted |
+| R726 | 100k, dev builds | EN bias to +5V_MUX | EN about 2.5 V, 5V on from USB alone; not fitted in flight builds |
 
 ### 10.3. 3V3 PoL (U703, FS1603)
 
@@ -451,12 +484,14 @@ GPIO0/1 (ID_SD/ID_SC): no fixed devices. Camera module on J302 only.
 | ADDR | GND | I2C address | 0x08 (FS1603 datasheet p. 17) |
 | R713 | 100k | EN pull-down | PoL off until PCIE_PWR_EN is high |
 | R714 | 100k | PG pull-up to 3V3_POL | |
+| R715, C709 | 10R, 2u2 | VIN filter from USB VBUS | single-supply configuration |
+| C710 | 2u2 | VCC (internal regulator) | not connected to VIN |
 
 ### 10.4. CAN (U1002, U1003, MCP251863)
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
-| R1005 | 10k to GND | CAN 1 STBY default | normal mode |
+| R1005 | 10k to +3V3 | CAN 1 STBY default | standby |
 | R1010 | 10k to +3V3 | CAN 2 STBY default | standby |
 | JP1001, JP1002 | open | Split termination CAN 1, CAN 2 | close A–C and B–C on end nodes |
 | C1002, C1010 | 4n7 | Split termination capacitors | C0G, 0603 |
@@ -466,17 +501,16 @@ GPIO0/1 (ID_SD/ID_SC): no fixed devices. Camera module on J302 only.
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
-| R903, R904 | 10k, DNP | A_EPS_OK and SAFE_MODE bias | three-pad footprint, a fitted part lands in the pull-up position |
+| R903 | 10k, DNP | A_EPS_OK pull-down | |
+| R904 | 10k | SAFE_MODE pull-down | holds the line low until the OBC firmware drives it; can be removed for the payload role |
 | R905, R906, R907 | 10k, DNP | A_3V3_BKP_EN, HDRM_EN, RF_EN pull-downs | fit only in a stack without an EPS; with an EPS, its own pull-downs hold these lines |
-| R908, R909 | 10k | PMUX1_ST, PMUX2_ST pull-ups | TPS2121 asks for 6k to 20k (p. 6) |
-| R910 | 10k, DNP | M.2_PWR_OK bias | three-pad footprint |
+| R908, R909 | 10k | PMUX1_ST, PMUX2_ST pull-ups to +3V3 | TPS2121 asks for 6k to 20k (p. 6) |
 | R901, R902 | 10k | ~INT and ~RESET pull-ups | |
 
 ### 10.6. IMU (U601, BNO086)
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
-| JP601 | closed | CLKSEL1 high | external 32.768 kHz clock from U602 |
 | R604 | 10k | BOOTN pull-up | normal boot |
 | R605 | 5k1 | PS0/WAKE pull-up | SPI mode |
 | R607 | 5k1 | NRST pull-down | IMU in reset until GPIO16 is driven high |
@@ -488,26 +522,29 @@ GPIO0/1 (ID_SD/ID_SC): no fixed devices. Camera module on J302 only.
 | Ref | Default | Function | Notes |
 |---|---|---|---|
 | C208, C209 | 0.1u, 0.1u | WDT timing, in series | 50 nF, about 20 s |
-| JP201 | 2–3 (GND) | WDR window ratio | 1–2 for VDD |
-| J202 | open | Watchdog to PMIC_Enable | |
+| JP201 | 1–2 (VDD) | WDR window ratio | 2–3 for GND |
+| SW201 | off | WDT ARM: watchdog to PMIC_Enable | dev builds |
+| SW103 | RUN | RUN/FLASH: FLASH pulls nRPIBOOT low and opens the watchdog reset path | dev builds |
 | R218 | 5k1 | WDI pull-up | Fan_PWM is open-drain |
+| R219 | 10k | ~RESET pull-up to 3V3_WD | |
+| C213 | 1u, DNP | Reset pulse stretch | only if the PMIC needs a longer pulse |
 
 ### 10.8. RTC Backup
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
-| R201 | 1k, DNP | Charging resistor | fit for rechargeable cells only |
+| R201 | 1k | RTC cell series resistor | limits the CM5 PMIC charging current, see 6.9 |
 
 ## 11. Test Points, Indicators & Buttons
 
 ### 11.1. Test Points
 
-TP104, TP704 and TP706 to TP709 are 1.2 mm through-hole pads for probes or wires, the others 1 mm SMD pads.
+TP104, TP201, TP202, TP704 and TP706 to TP709 are 1.2 mm through-hole pads for probes or wires, the others 1 mm SMD pads. 3V3_PMUX (U704 output, U502 input) has no test point; probe it at C714/C715.
 
 | Ref | Net | Function |
 |---|---|---|
 | TP101 | +3V3 | CM5 3.3 V output |
-| TP102 | +3V3_M.2 | M.2 3V3 |
+| TP102 | +3V3_M.2 | M.2 3V3 after U502, 0 V while PCIE_PWR_EN is low |
 | TP103 | +5V | 5V rail after the eFuse |
 | TP104 | GND | |
 | TP105 | PMUX1_ST | 5V source status |
@@ -524,6 +561,8 @@ TP104, TP704 and TP706 to TP709 are 1.2 mm through-hole pads for probes or wires
 | TP116 | SPI_1_FRAM_~CS | FRAM chip select |
 | TP117 | M.2_UART_TX | UART2 TX |
 | TP118 | M.2_UART_RX | UART2 RX |
+| TP201 | WDI | Watchdog input (Fan_PWM, GPIO45) |
+| TP202 | WD_~RESET | Watchdog ~RESET, U205 input |
 | TP601 | IMU_~INT | BNO086 H_INTN |
 | TP602 | IMU_WAKE | BNO086 PS0/WAKE |
 | TP603 | IMU_~RESET | BNO086 NRST |
@@ -536,13 +575,18 @@ TP104, TP704 and TP706 to TP709 are 1.2 mm through-hole pads for probes or wires
 | TP707 | +5V_USB | USB VBUS |
 | TP708 | A_VREG_5V | bacBus 5V |
 | TP709 | GND | |
+| TP901 | I2C_1_SCL | I2C_1 clock |
+| TP902 | I2C_1_SDA | I2C_1 data |
+| TP903 | GND | |
+
+The power test points sit in one row: TP708 (bacBus 5V), TP104 (GND), TP707 (USB 5V), TP709 (GND).
 
 ### 11.2. Indicators
 
 - **D101** (white): +3V3 present, i.e. the CM5 is powered up. Off: CM5 shut down or off, or JP101 open.
 - **D102** (white): +5V present after the eFuse. Off: no source, eFuse off or tripped, or JP102 open.
 - **D103** (white): CM5 running. LED_nPWR is active while the CM5 is powered but shut down (CM5 datasheet p. 13); U201 inverts it. Off: CM5 shut down, or JP103 open.
-- **D104** (green): CM5 activity (LED_nACT). Off: idle, or JP104 open.
+- **D104** (green): CM5 activity, driven directly by LED_nACT (active low, CM5 datasheet p. 18). Off: idle, or JP104 open.
 - **D105** (green): Ethernet activity (Ethernet_nLED3). Off: no traffic, or JP105 open.
 - **D106** (green): M.2 activity (LED1#). Off: no card, idle, or JP106 open.
 
@@ -550,27 +594,23 @@ TP104, TP704 and TP706 to TP709 are 1.2 mm through-hole pads for probes or wires
 
 - **SW101**: PWR_BUT, C&K KMS223GP LFG. Press briefly to power on or off; hold for more than 5 s to force the CM5 to shut down (CM5 datasheet p. 14).
 - **SW102**: RESET, C&K KMS223GP LFG. Pulls PMIC_Enable low; the CM5 turns off while held and restarts on release. Resets the CM5 without power cycling the board. The CM5 datasheet recommends this only after an OS shutdown (p. 14).
+- **SW103**: RUN/FLASH, Nidec CAS-220TB slide switch (dev builds). FLASH pulls nRPIBOOT low for RPIBOOT (USB device boot, firmware install) and opens the watchdog reset path. RUN for normal operation.
+- **SW201**: WDT ARM, YE DSHP01TSGET DIP switch (dev builds). On connects the watchdog to PMIC_Enable, see 8. Ships off.
 
 ### 11.4. Jumpers
 
 | Ref | Function | Default |
 |---|---|---|
-| J101 | ~BOOT: force RPIBOOT (USB device boot, firmware install) | Open |
-| J102 | WL-~EN: disable Wi-Fi (if required for regulatory compliance) | Open |
-| J103 | BT-~EN: disable Bluetooth (if required for regulatory compliance) | Open |
-| J104 | USBOTG_ID: USB-C port in host mode (correct OS driver required) | Open |
-| J105 | EEPROM_~WP: CM5 EEPROM hardware write protection | Open |
-| J202 | WD-BYPASS: closed connects the watchdog to PMIC_Enable | Open |
+| JP107 | WL-~EN: disable Wi-Fi (if required for regulatory compliance) | Open |
+| JP108 | BT-~EN: disable Bluetooth (if required for regulatory compliance) | Open |
+| JP109 | EEPROM_~WP: CM5 EEPROM hardware write protection | Open |
 | JP101 | LED-3V3 (D101) | Closed |
 | JP102 | LED-5V (D102) | Closed |
 | JP103 | LED-PWR (D103) | Closed |
 | JP104 | LED-ACT (D104) | Closed |
 | JP105 | LED-ETH (D105) | Closed |
 | JP106 | LED-M.2 (D106) | Closed |
-| JP201 | WDR: watchdog window ratio, 1–2 VDD, 2–3 GND | 2–3 (GND) |
-| JP601 | CLKSEL1: IMU external clock | Closed |
-| JP701 | 5V-BYP-EN: 5V eFuse always on | Closed (5V always on) |
-| JP702 | BYP-NEN: eFuse EN/OVLO to GND | Closed |
+| JP201 | WDR: watchdog window ratio, 1–2 VDD, 2–3 GND | 1–2 (VDD) |
 | JP1001 | CAN-TERM: CAN 1 split termination | Open |
 | JP1002 | CAN-TERM: CAN 2 split termination | Open |
 
@@ -582,11 +622,16 @@ TP104, TP704 and TP706 to TP709 are 1.2 mm through-hole pads for probes or wires
 - **5V budget**: the TPS2121 limits the 5V rail to about 2.4 A for the CM5, the CAN transceivers and the USB host port together. Supplies that offer more cannot be used beyond that, and the bacBus 5V is rated 2 A per connector on J9001.
 - **3.3 V budget**: all carrier logic and both cameras run from the CM5's 600 mA 3.3 V output. The SiT5000 TCXO alone draws about 32 mA. If its frequency stability is not needed, a ±50 ppm XO in the same footprint draws about 4 mA: SiT8918B (pin 1 NC option) or the AEC-Q100 SiT8924B.
 - **IMU on SPI**: the RP1's I2C controller does not handle clock stretching reliably, so the BNO086 runs on SPI rather than I2C.
-- **Watchdog on Fan_PWM**: all 28 GPIOs are in use, so the watchdog input runs from the open-drain Fan_PWM pin with inverted logic. It must be toggled in software.
+- **Watchdog on Fan_PWM**: all 28 GPIOs are in use, so the watchdog input runs from the open-drain Fan_PWM pin with inverted logic. It must be pulsed in software.
+- **No fan output and cooling**: Fan_PWM is the watchdog input, so a fan can't be driven. On v2r1, a bare CM5 under 4-core load reached 85–87 °C without throttling seen. Cooling without convection is up to the application; fit at least the official CM5 heat sink.
+- **CM5 mounting**: screw the CM5 down, for example with the screws and standoffs of the official CM5 heat sink. Unscrewed, hard taps reset the BNO086 (contact loss on NRST) and a strong flex unseated the CM5 on v2r1.
 - **No UART header**: the CM5's debug UART is available on the module's test points TP35/TP36.
 - **USB protection** is 24 V class (ESD751 on VBUS and the USB host 5V, ESD752 on D+/D- and CC). It suits the supply side, but on D+/D- it clamps far above what the CM5's 3.3 V USB transceiver tolerates. A 5–6 V low-capacitance TVS on D+/D- is a candidate for the next revision, together with the MCU carrier.
+- **No VBUS overvoltage protection**: D802 clamps around 36 V (ESD751 datasheet, section 6.6), and U703's PVIN is rated 18 V absolute maximum (FS1603 datasheet p. 5). Use 5 V USB supplies only. Overvoltage protection is planned for v3r1 ([#94](https://codeberg.org/buildacubesat-project/bac-hardware/issues/94)).
+- **PCIe lane polarity**: see 6.5.
+- **eFuse status**: U701's PG and ~FLT only reach test points. A readout is planned for v3r1 ([#95](https://codeberg.org/buildacubesat-project/bac-hardware/issues/95)).
 - **Ethernet**: 10/100 only and without magnetics. Use an external switch or magnetics module.
-- **Payload power**: with JP701 open, the CM5 is off until the EPS drives A_PAYLOAD_EN high. A latched eFuse fault is cleared by driving A_PAYLOAD_EN low (below 0.45 V) or removing power.
+- **Payload power**: without R726 (flight builds), the CM5 is off until the EPS drives A_PAYLOAD_EN high. A latched eFuse fault is cleared by driving A_PAYLOAD_EN low (below 0.45 V) or removing power.
 - **SYNC_PULSE** reaches GPIO14 through a series resistor, which limits the current into the RP1 while the CM5 is off and other nodes drive the line.
 
 ## 13. Revision History
@@ -595,12 +640,13 @@ TP104, TP704 and TP706 to TP709 are 1.2 mm through-hole pads for probes or wires
 |---|---|---|
 | v1r1 | 2025-04-03 | Respin of CM5 MINIMA Rev2 for the _Build a CubeSat_ structure: single bacBus on the Xp side, M.2 Key M for 2230/2242, two CSI connectors, 10/100 Ethernet via PicoBlade, USB-C, MCP251863 CAN, two INA260 current sensors, BNO086 IMU. |
 | v2r1 | 2026-11-06 | Second-generation design, sample run. CM5 only; bacBus pinout v4r2 on the Ym side; one MCP251863 per bacBus CAN line; 5V eFuse with A_PAYLOAD_EN control; 3V3 PoL for the M.2 slot from USB (v1 needed the EPS for the PCIe 3.3 V); M.2 up to 2260; BNO086 on SPI with an external 32.768 kHz clock; SPI FRAM; TCAL9538 I/O expander for the bacBus control lines; external window watchdog; RTC backup cell; USB host port; INA260 current sensors removed. |
-| v2r2 | Unreleased | Dev Kit v1r1 release. 5V eFuse enable driven directly by A_PAYLOAD_EN with a bypass jumper; watchdog on an always-on supply with an open-drain PMIC_Enable driver; CAN STBY bias changed to 10k; activity LED driven directly, power LED inverter with TTL input; PCIe lane polarity corrected; pull-down footprints on A_3V3_BKP_EN, HDRM_EN and RF_EN (DNP, for a stack without an EPS); TPS2121 status pull-ups fitted and 1 µF on both bus inputs; M.2 3V3 load switch; SYNC_PULSE series resistor; current-limited USB host power; CAN split-termination capacitors 4n7 C0G in 0603; ITIMER resistor 30k; PoL VIN tied to VCC; eFuse PG/~FLT pull-ups; duplicate FRAM chip select pull-up removed. |
+| v2r2 | Unreleased | Dev Kit v1r1 release. 5V eFuse enable driven directly by A_PAYLOAD_EN, with a bias resistor in dev builds (JP701 and JP702 removed); watchdog on an always-on supply with an open-drain PMIC_Enable driver, RUN/FLASH and WDT ARM switches instead of J101/J202, window ratio default WDR high; both CAN transceivers start in standby (10k); activity LED driven directly, power LED inverter with TTL input; pull-down footprints on A_3V3_BKP_EN, HDRM_EN and RF_EN (DNP, for a stack without an EPS), A_EPS_OK (DNP) and SAFE_MODE (fitted); TPS2121 status pull-ups fitted, 22 µF on both bus inputs and 100 nF soft-start capacitors; M.2 3V3 load switch (TPS22965); SYNC_PULSE series resistor; current-limited USB host power (TPS2553-1) on VBUS_EN; CAN split-termination capacitors 4n7 C0G in 0603; ITIMER resistor 33k; PoL in single-supply configuration, VCC off USB VBUS; 1k series resistor for the RTC cell, carrier charging diode removed; IMU CLKSEL1 tied high (JP601 removed); USB_OTG_ID jumper removed; duplicate FRAM chip select pull-up removed; I2C_1 and watchdog test points; jumpers renamed JP107–JP109. PCIe lane polarity unchanged (fix in v3r1). |
 
 ## 14. Notes
 
 - Not flight-qualified. Intended for development and test environments, including high-altitude ballooning.
 - The Linux BSP, device tree overlays and flight software are maintained in the `bac-software` repository.
+- **v2r1 bring-up results** that carry over to v2r2 ([#90](https://codeberg.org/buildacubesat-project/bac-hardware/issues/90)): rpiboot flashing, both CAN buses (40 MHz TCXO and 20 MHz crystal), BNO086 on SPI, FRAM on SPI1, watchdog window about 20 s and lower boundary about 0.3 s, NVMe at 5 GT/s x1 through polarity inversion, both camera connectors, RTC charging from the CM5 PMIC. FS1603 telemetry: PVIN, VOUT, temperature and status are usable; IOUT (register 0x0E) reads 0 at M.2 loads.
 
 ## 15. Acknowledgments
 
