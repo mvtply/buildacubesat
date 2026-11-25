@@ -27,6 +27,7 @@
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 0.11.0 | 2026-11-25 | Slot `switch-tactile-side`: Panasonic `EVQPUC02K` (LCSC C79174) becomes the reference on the new `Panasonic-EVQPUC02K` footprint, from the Panasonic EVQPU datasheet p. 2 (ES103), first on the CM5 carrier v2r2 (SW101/SW102); SHOU HAN `TSD4A 250gf-DZ` (LCSC C431531) added as a drop-in-behavior alternative on the same footprint; C&K `KMS223GP LFG` moves to a different-footprint alternative until the EPS main and MCU carrier next revs. |
 | 0.10.0 | 2026-11-23 | Slot `conn-swd-box-smd`: hanxia `HX JN1.27-2x5 TP H4.9` (LCSC C42372555) becomes the reference on the SWD breakout v1r1, on the same `CNC-Tech-3220-10-0300-00` footprint; CNC Tech `3220-10-0300-00` moves to a drop-in alternative; Samtec `FTSH-105-01-F-DV-K-TR` added as a different-footprint alternative (unverified). |
 | 0.9.0 | 2026-11-23 | YE `DSHP01TSGET` moves to the new `YE-DSHP01TSGET` footprint, a bac copy of the KiCad stock Copal CHS-01B footprint with the same geometry, for the flight bypass pad on the CM5 carrier v2r2. |
 | 0.8.0 | 2026-11-23 | New slot `conn-swd-box-smd`: CNC Tech `3220-10-0300-00` (J1 on the SWD breakout v1r1) on the new `CNC-Tech-3220-10-0300-00` footprint, from the CNC Tech drawing rev D; key slot toward pin 1 confirmed by Manuel. |
