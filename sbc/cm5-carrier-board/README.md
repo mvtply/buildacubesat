@@ -63,6 +63,7 @@
 12. [Known Limitations & Design Decisions](#12-known-limitations--design-decisions)
 13. [Revision History](#13-revision-history)
 14. [Notes](#14-notes)
+    - 14.1 [v2r2 Bench Checks](#141-v2r2-bench-checks)
 15. [Acknowledgments](#15-acknowledgments)
 16. [License](#16-license)
 17. [Contributing](#17-contributing)
@@ -647,6 +648,41 @@ The power test points sit in one row: TP708 (bacBus 5V), TP104 (GND), TP707 (USB
 - Not flight-qualified. Intended for development and test environments, including high-altitude ballooning.
 - The Linux BSP, device tree overlays and flight software are maintained in the `bac-software` repository.
 - **v2r1 bring-up results** that carry over to v2r2 ([#90](https://codeberg.org/buildacubesat-project/bac-hardware/issues/90)): rpiboot flashing, both CAN buses (40 MHz TCXO and 20 MHz crystal), BNO086 on SPI, FRAM on SPI1, watchdog window about 20 s and lower boundary about 0.3 s, NVMe at 5 GT/s x1 through polarity inversion, both camera connectors, RTC charging from the CM5 PMIC. FS1603 telemetry: PVIN, VOUT, temperature and status are usable; IOUT (register 0x0E) reads 0 at M.2 loads.
+
+### 14.1. v2r2 Bench Checks
+
+Checks for the first v2r2 boards, collected from the v2r1 bring-up and the v2r2 changes. Results go on [#91](https://codeberg.org/buildacubesat-project/bac-hardware/issues/91).
+
+**Power**
+
+- **USB → bus switchover** ([#80](https://codeberg.org/buildacubesat-project/bac-hardware/issues/80)): USB and bacBus 5V present, CM5 running, unplug USB. The CM5 must stay up. Scope +5V_MUX (at C704) and TP103. On v2r1, U702 restarted on the bus input with an outage of about 500 ms; v2r2 has 100 nF soft-start capacitors (C701, C713) and 22 µF on both bus inputs (C716, C717). If the outage persists, ask TI.
+- **Power-up ramp**: TP103 reaches 5 V within a few ms (C701 100 nF, about 0.78 V/ms, TPS2121 datasheet p. 24), not with the ~95 ms ramp of v2r1.
+- **M.2 slot switch** ([#81](https://codeberg.org/buildacubesat-project/bac-hardware/issues/81)): CM5 off, 3.3 V on A_VREG_3V3 only – TP102 stays at 0 V. With PCIE_PWR_EN high, TP102 rises in about 1.3 ms. An NVMe card links through the lane polarity inversion and boots.
+- **PoL**: VSW (TP705) under NVMe load – the negative spike reached −2.0 V on v2r1; check it with the v2r2 layout. Scope I2C_1 at TP901/TP902 for FS1603 clock stretching.
+- **eFuse status**: PG and ~FLT at TP702/TP701, biased with 100k to +5V_MUX by hand (no pull-ups on v2r2).
+
+**USB host J802** ([bac-software#281](https://codeberg.org/buildacubesat-project/bac-software/issues/281))
+
+- Expected from the image: VBUS_EN (CM5 pin 111, RP1 GPIO42) is driven by RP1's first USB controller – low before Linux, high about 3 s into the kernel, and high for as long as Linux runs. Nothing in meta-bac touches it.
+- Check: J802 pin 4 is 0 V before Linux and comes up a few seconds into the kernel. Note when it comes up relative to power-on, and that a USB device on J802 enumerates.
+- Switching J802 off when it's unused is not needed.
+- Once confirmed: #281 closes with a SUM line – J802's 5V follows VBUS_EN, which RP1's first USB controller drives high once Linux brings it up.
+
+**Watchdog** (WDT ARM on, RUN/FLASH in RUN, BAC image)
+
+- After `poweroff`, the CM5 stays off.
+- After a kernel panic (`echo c > /proc/sysrq-trigger`), U203's ~25 ms pulse restarts the CM5. If it doesn't, fit C213 (pulse stretch). Note the EEPROM settings `POWER_OFF_ON_HALT` and `WAKE_ON_GPIO`.
+- Cold boot: the first rising WDI edge (TP201) comes within 11.3 s of +5V – U203 now starts with +5V, not with the CM5's 3.3 V. Also measure the reboot gap.
+- RUN/FLASH in FLASH: rpiboot works with WDT ARM on.
+
+**Other**
+
+- **RTC**: the CM5 PMIC charges the cell through R201; near full the current stays below Seiko's 0.5 mA, and `charging_voltage` reads 3000000.
+- **CAN**: both transceivers sit in standby until the driver takes them out. Measure the CAN 2 crystal frequency (20 MHz, load capacitors C1008/C1009).
+- **LEDs**: brightness of D101 (1k, from 3.3 V) against D102/D103 (5k1).
+- **FRAM**: U603 (CY15B102Q) answers RDID as 2 Mbit ([#86](https://codeberg.org/buildacubesat-project/bac-hardware/issues/86)).
+- **M.2 nuts**: M501–M503 fitted and on GND.
+- **Deferred from v2r1**: UART2 loopback on a test card, CAN 2 failover with bac-sbc running ([bac-software#246](https://codeberg.org/buildacubesat-project/bac-software/issues/246)), the EPS lines with an EPS in the stack, SYNC_PULSE through R220 with another node driving it, the TCXO's share of the +3V3 current; optional: CLKO spurs on a spectrum analyser.
 
 ## 15. Acknowledgments
 
