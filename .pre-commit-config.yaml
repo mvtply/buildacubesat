@@ -78,6 +78,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^(scripts/timesync-data-test\.py|large-node/yocto/meta-bac/(recipes-bac/timesync/.*|conf/machine/bac-cm5-carrier\.conf))$
+      - id: dev-image-test
+        name: development image switch test
+        entry: python3 scripts/dev-image-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/dev-image-test\.py|large-node/yocto/meta-bac/.*|large-node/fprime/BacSbc/fprime-gds\.yml|large-node/docs/BAC-SBC-SUM-001\.md)$
 
   - repo: local
     hooks:

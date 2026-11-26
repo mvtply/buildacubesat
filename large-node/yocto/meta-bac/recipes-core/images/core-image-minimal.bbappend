@@ -18,3 +18,15 @@ tmpfs                /var/volatile        tmpfs      defaults              0  0
 FSTAB_EOF
 }
 ROOTFS_POSTPROCESS_COMMAND += "bac_fix_fstab;"
+
+IMAGE_FEATURES += "ssh-server-openssh"
+IMAGE_FEATURES += "${@'empty-root-password allow-empty-password allow-root-login' if d.getVar('BAC_DEV_IMAGE') == '1' else ''}"
+
+bac_label_dev_image() {
+    if [ "${BAC_DEV_IMAGE}" = "1" ]; then
+        printf '%s\n\n' "BAC CubeSat CM5, development image: root has no password and logs in over SSH." \
+            > ${IMAGE_ROOTFS}${sysconfdir}/motd
+        printf '%s\n\n' "Development image: root has no password." >> ${IMAGE_ROOTFS}${sysconfdir}/issue
+    fi
+}
+ROOTFS_POSTPROCESS_COMMAND += "bac_label_dev_image;"

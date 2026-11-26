@@ -105,15 +105,18 @@ INIT_MANAGER = "systemd"
 DISTRO_FEATURES:append = " rauc"
 INHERIT:remove = "create-spdx"
 # WiFi firmware license is accepted by the machine conf (synaptics-killswitch)
-# Development image only
-EXTRA_IMAGE_FEATURES = "ssh-server-openssh empty-root-password allow-empty-password allow-root-login"
 ```
 
-The `EXTRA_IMAGE_FEATURES` line makes a development image: an SSH server, and
-root logging in without a password over SSH and on the serial console.
-`core-image-minimal` has no SSH server of its own, and without
-`empty-root-password` root is locked, so a board updated over RAUC is left with
-no way in. Leave the line out of a flight image.
+meta-bac adds the SSH server and, with `BAC_DEV_IMAGE = "1"`, its default, builds a
+development image: root logs in with no password, over SSH and on the serial console,
+and `/etc/issue`, `/etc/motd` and the bundle's description say so. `BAC_DEV_IMAGE = "0"`
+in `local.conf` locks root, which then logs in only over SSH with a key in
+`/data/ssh/authorized_keys`, so put one there before updating a board to such an image.
+A `local.conf` that still sets the `EXTRA_IMAGE_FEATURES` of earlier versions of this
+guide opens root whatever `BAC_DEV_IMAGE` says: remove that line.
+
+Do not put a board with the development image on a shared network: anyone who reaches it
+logs in as root over SSH, with no password.
 
 The machine is built for RAUC A/B updates (`rauc` in the image, the
 `bac-update-bundle` recipe), hence `meta-rauc` and the `rauc` distro feature. Its
@@ -259,15 +262,18 @@ systemctl restart bac-net-data && networkctl reload && networkctl reconfigure wl
 ## 8. Ground Data System (GDS)
 
 On the host. The image's default GDS host is `127.0.0.1`, a ground reached through an SSH tunnel
-(`ssh -R 50000:localhost:50000 root@<board>` from the host); for a ground on the LAN, set
-`BAC_GDS_HOST` in `/data/bac-sbc.env`:
+(`ssh -R 50000:localhost:50000 root@<board>` from the host), and the GDS listens on this host only:
 
 ```bash
 cd large-node/fprime
 . fprime-venv/bin/activate
 fprime-gds --dictionary build-artifacts/aarch64-linux/BacSbc/dict/BacSbcTopologyDictionary.json \
-           --gui none -n
+           --gui none -n --ip-address 127.0.0.1
 ```
+
+`run-gds.sh` binds the same way, with the web GUI on `127.0.0.1:5000`. The link and the GUI take
+no authentication: for a ground on the LAN, set `BAC_GDS_HOST` in `/data/bac-sbc.env` and
+`--ip-address` to the bench interface, on a network where everyone who reaches it may command the board.
 
 The CM5's `bac-sbc` connects to `<gds-host>:50000`; `comm.py.log` in the GDS
 `logs/<timestamp>/` directory shows the FSW connecting and telemetry frames

@@ -61,13 +61,15 @@ fprime-util check
 
 ## Ground Data System (GDS)
 
-Run `./run-gds.sh` from `large-node/fprime` on the host the CM5 can reach. It serves:
+Run `./run-gds.sh` from `large-node/fprime`. It serves, on this host only (`BacSbc/fprime-gds.yml`):
 
-- IP comm on `0.0.0.0:50000` (the on-target `bac-sbc` connects in to this).
-- Web GUI on `0.0.0.0:5000` (telemetry, events, commanding).
+- IP comm on `127.0.0.1:50000`, the link `bac-sbc` connects in to.
+- Web GUI on `127.0.0.1:5000` (telemetry, events, commanding).
 
-fprime-gds prints the bound addresses on start; open `http://<gds-host>:5000` from
-the LAN. The CM5's `bac-sbc.service` connects out to `<gds-host>:50000` automatically.
+The image's `bac-sbc.service` connects to `127.0.0.1:50000` on the board, so the link goes through an
+SSH tunnel from this host: `ssh -R 50000:localhost:50000 root@<board>`. Neither the link nor the GUI
+asks who is on the other end: a GDS bound to the LAN (`--ip-address 0.0.0.0 --gui-addr 0.0.0.0`, with
+`BAC_GDS_HOST` in the board's `/data/bac-sbc.env`) lets anyone who reaches it command the board.
 
 ### Commanding (Uplink)
 

@@ -13,6 +13,7 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/Apache-2.0;md5=89aea4e17d99a7ca
 inherit bundle
 
 RAUC_BUNDLE_COMPATIBLE = "bac-cm5-carrier"
+RAUC_BUNDLE_DESCRIPTION = "${SUMMARY}${@', development image: root has no password' if d.getVar('BAC_DEV_IMAGE') == '1' else ''}"
 # The version is the projectVersion of the packaged BacSbc; RAUC_BUNDLE_BUILD keeps the build time.
 python () {
     import json
