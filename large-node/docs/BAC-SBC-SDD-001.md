@@ -65,7 +65,7 @@ the bacBus control lines.
 | FRAM | CY15B102Q U603, 2 Mbit | SPI1 CE1 | `/dev/spidev1.1` |
 | I/O expander | TCAL9538 U901 | I2C_1 0x70, ~INT GPIO15, ~RESET GPIO6 | gpiochip (`pca9538`) |
 | PoL telemetry | FS1603 U703 | I2C_1 0x08 | `/dev/i2c-1` |
-| Watchdog | TPS3813 U203, about 20 s window | WDI from Fan_PWM (GPIO45), J202 to PMIC_Enable | `gpio-wdt` on GPIO45, `/dev/watchdog-u203` |
+| Watchdog | TPS3813 U203, about 20 s window (11.3 s to 31.4 s worst case), on the always-on 3V3_WD | WDI from Fan_PWM (GPIO45); resets the CM5 through PMIC_Enable only with WDT ARM (SW201, off from the factory) on and RUN/FLASH (SW103) in RUN | `gpio-wdt` on GPIO45, `/dev/watchdog-u203` |
 | SYNC_PULSE | bacBus | GPIO14 | GPIO14 |
 | M.2 UART | – | UART2, GPIO4/5 | `uart2-pi5` |
 
@@ -450,7 +450,7 @@ systemd service. The whole platform is delivered and updated as an A/B image.
 | SPI1 | `dtoverlay=spi1-2cs` | BNO086 on `/dev/spidev1.0`, FRAM on `/dev/spidev1.1` (`kernel-module-spidev`) |
 | Control lines | `dtoverlay=pca953x,addr=0x70,pca9538` | TCAL9538 as a gpiochip (`kernel-module-gpio-pca953x`), `libgpiod-tools` in the image; nothing drives its lines, which are inputs while an EPS is in the stack |
 | Console and fan | `enable_uart=0`, `dtparam=uart0=off`, `dtparam=cooling_fan=off`, `console=ttyAMA10` | GPIO14/15 stay SYNC_PULSE and the expander's ~INT (`enable_uart=1` turns UART0 back on after the dtparam), GPIO45 stays the watchdog WDI |
-| RTC cell | `dtparam=rtc_bbat_vchg=3000000` | The CM5 PMIC charges the RTC backup cell at 3.0 V: on the carrier the rechargeable Seiko MS621T (BT201), with R201 and D201 unfitted (bac-hardware #87). A CM5 charges no cell by default; a board with a primary cell, such as the CR2032 the CM5 IO board's socket is specified for, must not run with it |
+| RTC cell | `dtparam=rtc_bbat_vchg=3000000` | The CM5 PMIC charges the RTC backup cell at 3.0 V: on the carrier the rechargeable Seiko MS621T (BT201), through R201 (1k) in series, which holds the charge current to 1 mA at 2 V, 0.4 mA at 2.6 V and 0.2 mA at 2.8 V, and D201 removed (bac-hardware #91); the v2r1 boards have R201 and D201 unfitted (bac-hardware #87). A CM5 charges no cell by default; a board with a primary cell, such as the CR2032 the CM5 IO board's socket is specified for, must not run with it |
 | M.2 UART | `dtoverlay=uart2-pi5` | UART2 on GPIO4/5 |
 | Watchdog | `bac-watchdog.cfg`, `dtoverlay=bac-u203-wdi` (`bac-dtoverlays`), `bac-watchdog` | `gpio-wdt`, built in, toggles GPIO45 every 2 s from its probe (`hw_algo` toggle, `hw_margin_ms` 4000, `always-running`) until PID 1 opens it, and stops after 60 s if nobody does (`CONFIG_WATCHDOG_OPEN_TIMEOUT`); udev names it `/dev/watchdog-u203`, which PID 1 feeds with `RuntimeWatchdogSec=20s`; the overlay also disables the fan and `rp1_pwm1`, and the SoC watchdog stays unused |
 | Camera | `bac-camera.cfg`, `camera_auto_detect=0`, `dtoverlay=imx708,cam0`, `dtoverlay=imx708`, `dtoverlay=bac-csi2-power` (`bac-dtoverlays`), `libpisp`, `libcamera`, `libcamera-apps`, `jpeg-tools` | `rp1-cfe` (CSI-2 receiver) and `pisp-be` (ISP) as modules, with `imx708` and its `dw9807-vcm` focus, `imx219` and `ov5647`; the firmware detects no camera on the carrier, so `config.txt` names an IMX708 on J301 (cam0) and on J302, and `bac-csi2-power` gives J302's power enable, GPIO22, as the supply of the regulator both ports share; libcamera 0.6.0 with only the `rpi/pisp` pipeline and IPA, on libpisp 1.3.0, and rpicam-apps 1.10.1, the first series that builds against it, on scarthgap in `recipes-multimedia`: `rpicam-still` for CamCapture; `djpeg`/`cjpeg` for `bac-thumbnail` |
@@ -558,7 +558,7 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 - [ ] Imagery downlink budget: how much of a pass an image may take depends on the link chosen in [BAC-SBC-TN-002](BAC-SBC-TN-002.md)
 - [ ] FDIR behavior when CspBridge loses CAN connectivity (NODE_LOST event exists, autonomous safing TBD)
 - [ ] Watchdog timer configuration for F Prime process
-- [ ] Carrier watchdog: the kernel, then PID 1, toggle the WDI of the v2 TPS3813 on GPIO45 (§10.1); the scope checks on v2r2 with J202 closed (cold boot, warm reboot, a kernel panic, a stalled BacSbc, and a poweroff that leaves the CM5 off for several windows, since v2r2 keeps U203 powered while its WDI edges stop, bac-hardware #73) are open (#232)
+- [ ] Carrier watchdog: the kernel, then PID 1, toggle the WDI of the v2 TPS3813 on GPIO45 (§10.1); the scope checks on v2r2 with WDT ARM on and RUN/FLASH in RUN (cold boot, warm reboot, a kernel panic, a stalled BacSbc, and a poweroff that leaves the CM5 off for several windows, since v2r2 keeps U203 powered while its WDI edges stop, bac-hardware #73) are open (#232)
 - [ ] MCP251863 CLKO: the carrier asks for it off, but the `mcp251xfd` driver always sets CLKODIV to /10 and has no device-tree option for it, so both controllers keep toggling CLKO (4 MHz and 2 MHz)
 - [ ] Space to ground link: the deployment reaches the ground over `Drv::TcpClient` on WiFi, which is a
       bench arrangement. There is no radio in hardware or software. Options, constraints and the open
