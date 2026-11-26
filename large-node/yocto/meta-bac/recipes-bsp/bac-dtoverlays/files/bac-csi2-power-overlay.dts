@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: Apache-2.0
+// J302 (CSI2) powers up on GPIO22; the CM5 tree gives both CSI ports one regulator, on CAM_GPIO (J301).
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2712";
+
+	fragment@0 {
+		target-path = "/";
+		__overlay__ {
+			bac_csi2_reg: bac_csi2_reg {
+				compatible = "regulator-fixed";
+				regulator-name = "bac_csi2_reg";
+				gpio = <&rp1_gpio 22 0>;
+				enable-active-high;
+				startup-delay-us = <70000>;
+				off-on-delay-us = <30000>;
+			};
+		};
+	};
+
+	// As the supply of the shared regulator, a camera on either port powers J302 too.
+	fragment@1 {
+		target = <&cam0_reg>;
+		__overlay__ {
+			vin-supply = <&bac_csi2_reg>;
+		};
+	};
+};
