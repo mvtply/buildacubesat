@@ -131,6 +131,9 @@ static void fdir_tx_task(void *p1, void *p2, void *p3)
 	}
 }
 
+BUILD_ASSERT(CONFIG_ROCI_FDIR_TX_PRIORITY < CONFIG_NUM_PREEMPT_PRIORITIES,
+	     "ROCI_FDIR_TX_PRIORITY above the lowest preemptible priority");
+
 K_THREAD_DEFINE(roci_fdir_tx, CONFIG_ROCI_FDIR_TX_STACK_SIZE, fdir_tx_task, NULL, NULL, NULL,
 		CONFIG_ROCI_FDIR_TX_PRIORITY, 0, SYS_FOREVER_MS);
 

@@ -567,7 +567,9 @@ config ROCI_FDIR_TX_PRIORITY
 	default 9
 	help
 	  Below the EPS health loop (7) and the command handler (8), which it
-	  must never preempt, down to the lowest preemptible priority (14).
+	  must never preempt, down to the lowest preemptible priority: 14 with
+	  Zephyr's default NUM_PREEMPT_PRIORITIES of 15. A build with fewer
+	  preemptible priorities fails at a BUILD_ASSERT in fdir.c.
 
 config ROCI_FDIR_TX_STACK_SIZE
 	int "Stack of the FDIR sender thread (bytes)"
