@@ -2656,6 +2656,12 @@
 		(uuid "10e52c4a-e055-4051-a988-fee4d3e8be61")
 	)
 	(junction
+		(at 93.98 153.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "131dff84-b781-47f3-a323-f64cf7ddd300")
+	)
+	(junction
 		(at 217.17 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2822,6 +2828,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "bf63e058-b487-4f4f-b65d-11d48a68d70e")
+	)
+	(junction
+		(at 93.98 147.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cfc074b9-5765-443c-ae66-731e4a2c2d67")
 	)
 	(junction
 		(at 147.32 124.46)
@@ -2993,6 +3005,16 @@
 			(type default)
 		)
 		(uuid "00c734ca-5d87-4fbb-a3b8-919b02073159")
+	)
+	(wire
+		(pts
+			(xy 95.25 160.02) (xy 93.98 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05db36cf-fc25-4812-9389-e31c12874368")
 	)
 	(wire
 		(pts
@@ -3236,6 +3258,16 @@
 	)
 	(wire
 		(pts
+			(xy 95.25 140.97) (xy 93.98 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46b27c86-42fa-47ba-ac27-0cd0a7056653")
+	)
+	(wire
+		(pts
 			(xy 194.31 157.48) (xy 198.12 157.48)
 		)
 		(stroke
@@ -3253,6 +3285,16 @@
 			(type default)
 		)
 		(uuid "48b972e8-7c17-4919-932c-72d39f96d096")
+	)
+	(wire
+		(pts
+			(xy 95.25 153.67) (xy 93.98 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "490a14c0-8599-4e96-8ae4-f8bddbef7857")
 	)
 	(wire
 		(pts
@@ -3406,7 +3448,7 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 142.24) (xy 195.58 142.24)
+			(xy 194.31 142.24) (xy 205.74 142.24)
 		)
 		(stroke
 			(width 0)
@@ -3523,6 +3565,26 @@
 			(type default)
 		)
 		(uuid "8b094617-60d8-48f7-a8c3-5aaad5de71f9")
+	)
+	(wire
+		(pts
+			(xy 93.98 140.97) (xy 93.98 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d8b8b98-5405-4b9a-9486-c3ed01f2e10b")
+	)
+	(wire
+		(pts
+			(xy 95.25 147.32) (xy 93.98 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "910417ae-350c-48cc-89f1-0b17e7e3b534")
 	)
 	(wire
 		(pts
@@ -4470,6 +4532,96 @@
 		)
 	)
 	(symbol
+		(lib_id "bac Library Symbols v1:bac C")
+		(at 205.74 144.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1e284676-7e13-457a-a3c2-824c9b589714")
+		(property "Reference" "C504"
+			(at 209.55 143.51 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "22u"
+			(at 209.55 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+			(at 205.74 155.448 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 205.74 156.464 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(property "Description" "Capacitor"
+			(at 205.74 154.432 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer PN" ""
+			(at 205.74 164.592 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.635 0.635)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2724fad1-550e-4bda-bc75-5436d0256730")
+		)
+		(pin "2"
+			(uuid "64b3675f-3740-4716-bcb1-b65abda2883f")
+		)
+		(instances
+			(project "bac-sbc-cm5-carrier-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/d53582f2-f5ff-47ef-a94e-895f3450adc6"
+					(reference "C504")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "bac Library Symbols v1:WE 9774025151R SPACER M2.5 2.5MM")
 		(at 100.33 160.02 0)
 		(unit 1)
@@ -4479,26 +4631,27 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp yes)
-		(fields_autoplaced yes)
 		(uuid "387d2901-96dd-41d4-b009-ba561feb6b3d")
 		(property "Reference" "M504"
-			(at 104.14 158.7499 0)
+			(at 105.41 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "M2.5 Solder Nut 2280"
-			(at 104.14 161.2899 0)
+			(at 105.41 161.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:WE-9774025151R-SPACER-M2.5-2.5MM"
@@ -4553,6 +4706,83 @@
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/d53582f2-f5ff-47ef-a94e-895f3450adc6"
 					(reference "M504")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 205.74 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "586ac651-113f-42e9-b40a-0b260a42ea5e")
+		(property "Reference" "#PWR0509"
+			(at 205.74 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 205.74 151.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 205.74 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 205.74 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 205.74 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "62a9194c-bdc2-4fa5-8f98-63f9fdb0e2ba")
+		)
+		(instances
+			(project "bac-sbc-cm5-carrier-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/d53582f2-f5ff-47ef-a94e-895f3450adc6"
+					(reference "#PWR0509")
 					(unit 1)
 				)
 			)
@@ -4658,26 +4888,27 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "6b79e987-c7a2-45e5-9ca6-f00a715ded13")
 		(property "Reference" "M502"
-			(at 104.14 146.0499 0)
+			(at 105.41 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "M2.5 Solder Nut 2242"
-			(at 104.14 148.5899 0)
+			(at 105.41 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:WE-9774025151R-SPACER-M2.5-2.5MM"
@@ -4747,26 +4978,27 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "8652cfd5-41a6-4f4c-b31a-1df9eab193a3")
 		(property "Reference" "M501"
-			(at 104.14 139.6999 0)
+			(at 105.41 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "M2.5 Solder Nut 2230"
-			(at 104.14 142.2399 0)
+			(at 105.41 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:WE-9774025151R-SPACER-M2.5-2.5MM"
@@ -4836,26 +5068,27 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "86b77281-5fba-4bb3-b1c3-50679fafac02")
 		(property "Reference" "M503"
-			(at 104.14 152.3999 0)
+			(at 105.41 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "M2.5 Solder Nut 2260"
-			(at 104.14 154.9399 0)
+			(at 105.41 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:WE-9774025151R-SPACER-M2.5-2.5MM"
@@ -5201,6 +5434,83 @@
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/d53582f2-f5ff-47ef-a94e-895f3450adc6"
 					(reference "J501")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 93.98 160.02 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "907e986f-cd8f-4117-a370-25e4d2c8b9c1")
+		(property "Reference" "#PWR0508"
+			(at 93.98 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 93.98 163.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 93.98 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 93.98 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 93.98 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c8436f9b-282d-4517-bf40-5c3d7e23f19b")
+		)
+		(instances
+			(project "bac-sbc-cm5-carrier-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/d53582f2-f5ff-47ef-a94e-895f3450adc6"
+					(reference "#PWR0508")
 					(unit 1)
 				)
 			)
@@ -5899,322 +6209,6 @@
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/d53582f2-f5ff-47ef-a94e-895f3450adc6"
 					(reference "R501")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 95.25 140.97) (xy 93.98 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "46b27c86-42fa-47ba-ac27-0cd0a7056653")
-	)
-	(wire
-		(pts
-			(xy 95.25 147.32) (xy 93.98 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "910417ae-350c-48cc-89f1-0b17e7e3b534")
-	)
-	(wire
-		(pts
-			(xy 95.25 153.67) (xy 93.98 153.67)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "490a14c0-8599-4e96-8ae4-f8bddbef7857")
-	)
-	(wire
-		(pts
-			(xy 95.25 160.02) (xy 93.98 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "05db36cf-fc25-4812-9389-e31c12874368")
-	)
-	(wire
-		(pts
-			(xy 93.98 140.97) (xy 93.98 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8d8b8b98-5405-4b9a-9486-c3ed01f2e10b")
-	)
-	(junction
-		(at 93.98 147.32)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cfc074b9-5765-443c-ae66-731e4a2c2d67")
-	)
-	(junction
-		(at 93.98 153.67)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "131dff84-b781-47f3-a323-f64cf7ddd300")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 93.98 160.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "907e986f-cd8f-4117-a370-25e4d2c8b9c1")
-		(property "Reference" "#PWR0508"
-			(at 93.98 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 93.98 163.83 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 93.98 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 93.98 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 93.98 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c8436f9b-282d-4517-bf40-5c3d7e23f19b")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/d53582f2-f5ff-47ef-a94e-895f3450adc6"
-					(reference "#PWR0508")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "bac Library Symbols v1:bac C")
-		(at 205.74 144.78 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1e284676-7e13-457a-a3c2-824c9b589714")
-		(property "Reference" "C504"
-			(at 209.55 143.51 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "22u"
-			(at 209.55 146.05 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 205.74 155.448 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 205.74 156.464 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Description" "Capacitor"
-			(at 205.74 154.432 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer PN" ""
-			(at 205.74 164.592 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2724fad1-550e-4bda-bc75-5436d0256730")
-		)
-		(pin "2"
-			(uuid "64b3675f-3740-4716-bcb1-b65abda2883f")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/d53582f2-f5ff-47ef-a94e-895f3450adc6"
-					(reference "C504")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 195.58 142.24) (xy 205.74 142.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ccf519a2-d73f-4233-a359-ec8d3d2541fc")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 205.74 147.32 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "586ac651-113f-42e9-b40a-0b260a42ea5e")
-		(property "Reference" "#PWR0509"
-			(at 205.74 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 205.74 151.13 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 205.74 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 205.74 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 205.74 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "62a9194c-bdc2-4fa5-8f98-63f9fdb0e2ba")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/d53582f2-f5ff-47ef-a94e-895f3450adc6"
-					(reference "#PWR0509")
 					(unit 1)
 				)
 			)
