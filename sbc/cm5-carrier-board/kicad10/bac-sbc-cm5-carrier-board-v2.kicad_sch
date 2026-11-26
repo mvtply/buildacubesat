@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "Build a CubeSat CM5 Carrier Board v2")
-		(date "2026-11-24")
+		(date "2026-11-27")
 		(rev "2")
 		(company "nihil.space GmbH")
 		(comment 1 "M. Imboden, source: P. Colangeli")
@@ -2326,7 +2326,7 @@
 	)
 	(text "BT-~{EN}: Disable Bluetooth = Short Pads\n(if required for regulatory compliance)"
 		(exclude_from_sim no)
-		(at 45.085 153.035 0)
+		(at 44.45 153.67 0)
 		(effects
 			(font
 				(size 0.635 0.635)
@@ -2350,7 +2350,7 @@
 	)
 	(text "~{RESET}_BUT: push to turn\nPMIC off. For resetting\nwithout power cycling\nthe board."
 		(exclude_from_sim no)
-		(at 45.085 125.095 0)
+		(at 44.45 125.73 0)
 		(effects
 			(font
 				(size 0.635 0.635)
@@ -2361,7 +2361,7 @@
 	)
 	(text "~{BOOT}: RUN/FLASH in FLASH = rpiboot\n(USB device mode, firmware install, bypass watchdog)"
 		(exclude_from_sim no)
-		(at 45.085 140.335 0)
+		(at 44.45 139.7 0)
 		(effects
 			(font
 				(size 0.635 0.635)
@@ -2383,7 +2383,7 @@
 	)
 	(text "EEPROM_~{WP}: Write Protection = Short Pads\n(Enables EEPROM hardware write protection)"
 		(exclude_from_sim no)
-		(at 45.085 159.385 0)
+		(at 44.45 160.02 0)
 		(effects
 			(font
 				(size 0.5842 0.5842)
@@ -2405,7 +2405,7 @@
 	)
 	(text "PWR_BUT: push briefly to\npower on or off; hold for\nmore than 5 seconds to\nforce CM5 to shut down"
 		(exclude_from_sim no)
-		(at 45.085 112.395 0)
+		(at 44.45 113.03 0)
 		(effects
 			(font
 				(size 0.635 0.635)
@@ -2430,7 +2430,7 @@
 	)
 	(text "WL-~{EN}: Disable WiFi = Short Pads\n(if required for regulatory compliance)"
 		(exclude_from_sim no)
-		(at 45.085 146.685 0)
+		(at 44.45 147.32 0)
 		(effects
 			(font
 				(size 0.635 0.635)
@@ -2656,7 +2656,7 @@
 		(uuid "b68ae993-e1cd-4d62-8695-59c5c798aabc")
 	)
 	(junction
-		(at 72.39 133.985)
+		(at 72.39 134.62)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0f889cb2-cbb8-488c-b7d3-3d15b23eea89")
@@ -2778,7 +2778,7 @@
 		(uuid "6314d6dd-2fb7-46d5-be94-157db610f687")
 	)
 	(no_connect
-		(at 71.12 139.065)
+		(at 71.12 139.7)
 		(uuid "6767a94d-bc1c-411f-abf4-c49b2d08b687")
 	)
 	(no_connect
@@ -3113,7 +3113,7 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 133.985) (xy 72.39 133.985)
+			(xy 71.12 134.62) (xy 72.39 134.62)
 		)
 		(stroke
 			(width 0)
@@ -4183,7 +4183,7 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 136.525) (xy 59.69 136.525)
+			(xy 60.96 137.16) (xy 59.69 137.16)
 		)
 		(stroke
 			(width 0)
@@ -5316,7 +5316,7 @@
 		)
 		(uuid "0e10f638-4d74-401f-9eac-12f818892370")
 	)
-	(label "DPHY2_PI{DPHY}"
+	(label "DPHY1_PI{DPHY}"
 		(at 149.86 102.87 0)
 		(effects
 			(font
@@ -5466,7 +5466,7 @@
 		(uuid "2055d84a-6e68-4d5d-a108-6f72b9f1f848")
 	)
 	(label "~{BOOT}"
-		(at 59.69 136.525 180)
+		(at 59.69 137.16 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5640,7 +5640,7 @@
 		)
 		(uuid "2b01ea09-57f2-4b8f-802e-a585b8bf550a")
 	)
-	(label "DPHY2_PI{DPHY}"
+	(label "DPHY1_PI{DPHY}"
 		(at 186.69 77.47 180)
 		(effects
 			(font
@@ -5812,7 +5812,7 @@
 		)
 		(uuid "3d0899cc-7f4f-4f09-b24e-6e9676d3d520")
 	)
-	(label "CAM1_GPIO1"
+	(label "CAM0_GPIO1"
 		(at 149.86 105.41 0)
 		(effects
 			(font
@@ -6300,7 +6300,7 @@
 		)
 		(uuid "81d812ca-61fb-48fc-ae7b-9cfc8dda9454")
 	)
-	(label "CAM2_GPIO2"
+	(label "CAM1_GPIO2"
 		(at 149.86 118.11 0)
 		(effects
 			(font
@@ -6373,7 +6373,7 @@
 			)
 		)
 	)
-	(label "CAM2_GPIO1"
+	(label "CAM1_GPIO1"
 		(at 149.86 115.57 0)
 		(effects
 			(font
@@ -6502,7 +6502,7 @@
 			)
 		)
 	)
-	(label "CAM2_GPIO1"
+	(label "CAM1_GPIO1"
 		(at 186.69 90.17 180)
 		(effects
 			(font
@@ -6608,7 +6608,7 @@
 		)
 		(uuid "aa4c3954-315d-44ca-b710-566124bfdc22")
 	)
-	(label "CAM1_GPIO2"
+	(label "CAM0_GPIO2"
 		(at 186.69 82.55 180)
 		(effects
 			(font
@@ -6671,7 +6671,7 @@
 		)
 		(uuid "ad4fa6b5-fb75-4efc-a86f-3fc4a315d652")
 	)
-	(label "CAM2_GPIO2"
+	(label "CAM1_GPIO2"
 		(at 186.69 92.71 180)
 		(effects
 			(font
@@ -7087,7 +7087,7 @@
 			)
 		)
 	)
-	(label "DPHY1_PI{DPHY}"
+	(label "DPHY0_PI{DPHY}"
 		(at 186.69 74.93 180)
 		(effects
 			(font
@@ -7259,7 +7259,7 @@
 			)
 		)
 	)
-	(label "CAM1_GPIO1"
+	(label "CAM0_GPIO1"
 		(at 186.69 80.01 180)
 		(effects
 			(font
@@ -7269,7 +7269,7 @@
 		)
 		(uuid "fab60a31-23f6-41ab-baa5-28874426133f")
 	)
-	(label "DPHY1_PI{DPHY}"
+	(label "DPHY0_PI{DPHY}"
 		(at 149.86 100.33 0)
 		(effects
 			(font
@@ -7279,7 +7279,7 @@
 		)
 		(uuid "fb61674d-dff5-433d-b612-38b6c8bd2787")
 	)
-	(label "CAM1_GPIO2"
+	(label "CAM0_GPIO2"
 		(at 149.86 107.95 0)
 		(effects
 			(font
@@ -9950,7 +9950,7 @@
 	)
 	(symbol
 		(lib_id "bac Library Symbols v1:Nidec CAS-220TB")
-		(at 66.04 136.525 0)
+		(at 66.04 137.16 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9960,7 +9960,7 @@
 		(dnp no)
 		(uuid "7e64f056-8155-4cb5-992a-5a815b2fa9f3")
 		(property "Reference" "SW103"
-			(at 57.15 130.81 0)
+			(at 57.15 131.445 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9970,7 +9970,7 @@
 			)
 		)
 		(property "Value" "Nidec CAS-220TB"
-			(at 57.15 132.715 0)
+			(at 57.15 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9980,7 +9980,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:Nidec-CAS-220TB"
-			(at 66.04 136.525 0)
+			(at 66.04 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9991,7 +9991,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.nidec-components.com/e/catalog/switch/cas.pdf"
-			(at 66.04 136.525 0)
+			(at 66.04 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10002,7 +10002,7 @@
 			)
 		)
 		(property "Description" "Slide switch DPDT, top setting, SMD gull wing, gold contacts"
-			(at 66.04 136.525 0)
+			(at 66.04 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10013,7 +10013,7 @@
 			)
 		)
 		(property "Manufacturer PN" "CAS-220TB"
-			(at 66.04 136.525 0)
+			(at 66.04 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10024,7 +10024,7 @@
 			)
 		)
 		(property "Build" "dev"
-			(at 66.04 136.525 0)
+			(at 66.04 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14503,7 +14503,7 @@
 				(justify left)
 			)
 		)
-		(pin "DPHY1_PI{DPHY}" input
+		(pin "DPHY0_PI{DPHY}" input
 			(at 148.59 100.33 0)
 			(uuid "73f355e7-f263-4cdd-af33-9fa043eafb10")
 			(effects
@@ -14513,7 +14513,7 @@
 				(justify right)
 			)
 		)
-		(pin "DPHY2_PI{DPHY}" input
+		(pin "DPHY1_PI{DPHY}" input
 			(at 148.59 102.87 0)
 			(uuid "a597acff-949a-474b-8807-8669213db7b6")
 			(effects
@@ -15650,7 +15650,7 @@
 				(justify left top)
 			)
 		)
-		(pin "CAM2_GPIO2" output
+		(pin "CAM1_GPIO2" output
 			(at 187.96 92.71 180)
 			(uuid "5ee91603-4731-4dff-b558-a92159dc24fc")
 			(effects
@@ -15660,7 +15660,7 @@
 				(justify left)
 			)
 		)
-		(pin "CAM2_GPIO1" output
+		(pin "CAM1_GPIO1" output
 			(at 187.96 90.17 180)
 			(uuid "9db5cc1c-56e3-42f3-a15b-a0fbc57aafbf")
 			(effects
@@ -15670,7 +15670,7 @@
 				(justify left)
 			)
 		)
-		(pin "CAM2_SCL" input
+		(pin "CAM1_SCL" input
 			(at 187.96 95.25 180)
 			(uuid "52f9b795-46c9-4ca0-bcd6-513035f0c10c")
 			(effects
@@ -15680,7 +15680,7 @@
 				(justify left)
 			)
 		)
-		(pin "CAM2_SDA" input
+		(pin "CAM1_SDA" input
 			(at 187.96 97.79 180)
 			(uuid "5ddfe6a0-17ab-4857-8ad6-0a8ef09dd9f7")
 			(effects
@@ -15690,7 +15690,7 @@
 				(justify left)
 			)
 		)
-		(pin "CAM1_GPIO2" output
+		(pin "CAM0_GPIO2" output
 			(at 187.96 82.55 180)
 			(uuid "d8f23b7d-ab25-4361-837b-6bc64df7701e")
 			(effects
@@ -15700,7 +15700,7 @@
 				(justify left)
 			)
 		)
-		(pin "CAM1_SCL" input
+		(pin "CAM0_SCL" input
 			(at 187.96 85.09 180)
 			(uuid "cfe887bd-1a1a-4405-a61a-4446d38101bb")
 			(effects
@@ -15710,7 +15710,7 @@
 				(justify left)
 			)
 		)
-		(pin "CAM1_GPIO1" output
+		(pin "CAM0_GPIO1" output
 			(at 187.96 80.01 180)
 			(uuid "ecd10edf-ede4-4abb-84a8-499fbd6d0bb2")
 			(effects
@@ -15720,7 +15720,7 @@
 				(justify left)
 			)
 		)
-		(pin "CAM1_SDA" input
+		(pin "CAM0_SDA" input
 			(at 187.96 87.63 180)
 			(uuid "c74b5c31-4d4d-4376-b4e7-edf2268a31bf")
 			(effects
@@ -15730,7 +15730,7 @@
 				(justify left)
 			)
 		)
-		(pin "DPHY1_C{DPHY}" bidirectional
+		(pin "DPHY0_C{DPHY}" bidirectional
 			(at 187.96 74.93 180)
 			(uuid "e6ee4f65-693a-45dd-be55-7837a1b804fd")
 			(effects
@@ -15740,7 +15740,7 @@
 				(justify left)
 			)
 		)
-		(pin "DPHY2_C{DPHY}" bidirectional
+		(pin "DPHY1_C{DPHY}" bidirectional
 			(at 187.96 77.47 180)
 			(uuid "ead8af6a-5cc2-4710-8dc6-2e27e3e29d97")
 			(effects

@@ -117,8 +117,8 @@ flowchart TB
     CM5 -- USB 2.0 host --> USBH[USB host J802]
     R5V --> HSW[U801 TPS2553 host power switch, VBUS_EN] --> USBH
     CM5 -- Ethernet 10/100 --> ETH[Ethernet J401]
-    CM5 -- MIPI0, I2C_2 --> CSI1[CSI1 J301]
-    CM5 -- MIPI1, I2C_3 --> CSI2[CSI2 J302]
+    CM5 -- MIPI0, I2C_2 --> CAM0[CAM0 J301]
+    CM5 -- MIPI1, I2C_3 --> CAM1[CAM1 J302]
     CM5 -- FAN_PWM --> WD[U203 TPS3813 watchdog]
     WD -- PMIC_Enable via U205, WDT ARM and RUN/FLASH --> CM5
 ```
@@ -179,7 +179,7 @@ The CM5 itself is not part of the BOM. Upgrade paths fit the existing footprint 
 - **J801 USB-C**: JAE DX07S016JA1R1500, USB 2.0 device port of the CM5 and 5V input. CC1/CC2 go to the CM5 for power negotiation.
 - **J802 USB host**: Molex PicoBlade 533984004, 4-pin. 1 GND, 2 D+, 3 D-, 4 5V (switched).
 - **J401 Ethernet**: Molex PicoBlade 533984004, 4-pin, 10/100 without magnetics, for Amphenol or Botblox switches that carry the magnetics. 1 TRD1_N, 2 TRD1_P, 3 TRD0_N, 4 TRD0_P.
-- **J301, J302 CSI1, CSI2**: Hirose FH12A-22S-0.5SH(55), 22-pin 0.5 mm FPC, Raspberry Pi 4-lane pinout, top contact.
+- **J301, J302 CAM0, CAM1**: Hirose FH12A-22S-0.5SH(55), 22-pin 0.5 mm FPC, Raspberry Pi 4-lane pinout, top contact.
     - **Handling**: the latch is the flip-lock lever along the back of the connector, and it breaks easily. Open it by lifting the lever with a thumb or fingertip, not a fingernail, and stop as soon as it comes free – lifting it further pulls it off its shaft. Slide the cable in straight and all the way, parallel to the board, with the exposed contacts facing up. Close the lever by pressing it down with even pressure on both ends, without moving the cable; if the cable slips, open the lever and start again. Don't press the lever down with no cable in, and don't pull the cable out while the lever is closed (Hirose FH12 catalog, 2010.9, p. 19).
 - **BT201 RTC backup**: Keystone 2998 for 6.8 mm cells.
 - **J9101 bacBus GPIO breakout**: 2×8 1.27 mm socket (DNP), A_GPIO_1 to A_GPIO_16. Not connected to the CM5. Non-sequential pin order due to routing.
@@ -188,8 +188,8 @@ The CM5 itself is not part of the BOM. Upgrade paths fit the existing footprint 
     - SPI0 (GPIO9 to GPIO11, chip selects GPIO8 and GPIO7): CAN controllers
     - SPI1 (GPIO19 to GPIO21, chip selects GPIO18 and GPIO17): IMU, FRAM
     - I2C_1 (GPIO2/3): I/O expander, PoL telemetry
-    - I2C_2 (SCL0/SDA0, pins 80/82): CSI1
-    - I2C_3 (ID_SC/ID_SD, GPIO1/0): CSI2
+    - I2C_2 (SCL0/SDA0, pins 80/82): CAM0
+    - I2C_3 (ID_SC/ID_SD, GPIO1/0): CAM1
     - UART2 (GPIO4/5): M.2
     - PCIe x1 to J501, USB 2.0 device to J801, USB 2.0 host to J802, Ethernet 10/100 to J401
     - SYNC_PULSE (GPIO14) from the bacBus
@@ -289,12 +289,12 @@ SPI1 (GPIO21 SCK, GPIO20 PICO, GPIO19 POCI) is shared by two devices. Both chip 
 
 | Connector | MIPI | I2C | Camera GPIOs |
 |---|---|---|---|
-| J301 CSI1 | MIPI0 (pins 115 to 141) | I2C_2, SCL0/SDA0, 1.8k pull-ups on the CM5 (p. 19) | CAM_GPIO0/1 (pins 97/100) |
-| J302 CSI2 | MIPI1 (pins 175 to 196) | I2C_3, GPIO1/0, R211/R210 10k pull-ups | GPIO22/23 |
+| J301 CAM0 | MIPI0 (pins 115 to 141) | I2C_2, SCL0/SDA0, 1.8k pull-ups on the CM5 (p. 19) | CAM_GPIO0/1 (pins 97/100) |
+| J302 CAM1 | MIPI1 (pins 175 to 196) | I2C_3, GPIO1/0, R211/R210 10k pull-ups | GPIO22/23 |
 
 Both connectors use the Raspberry Pi 22-pin 4-lane pinout and take 3.3 V from +3V3 (C301/C302 10 µF).
 
-In Raspberry Pi's naming, J301 is `cam0` and J302 is `cam1`. `camera_auto_detect` finds no sensor on the carrier, so set the overlays by hand in `config.txt`. Tested on v2r1 with a Camera Module 3 (IMX708) on both connectors, under Raspberry Pi OS:
+The names follow Raspberry Pi's: J301 (CAM0) is `cam0`, J302 (CAM1) is `cam1`. `camera_auto_detect` finds no sensor on the carrier, so set the overlays by hand in `config.txt`. Tested on v2r1 with a Camera Module 3 (IMX708) on both connectors, under Raspberry Pi OS:
 
 ```
 camera_auto_detect=0
@@ -333,8 +333,8 @@ Dir is seen from the CM5. GPIO_VREF (pin 78) is +3V3, all GPIOs are 3.3 V.
 
 | Pin | CM5 | Net | Dir | Function | Notes |
 |---|---|---|---|---|---|
-| 36 | GPIO0 (ID_SD) | I2C_3_SDA | IO | CSI2 camera I2C | R210 10k |
-| 35 | GPIO1 (ID_SC) | I2C_3_SCL | IO | CSI2 camera I2C | R211 10k |
+| 36 | GPIO0 (ID_SD) | I2C_3_SDA | IO | CAM1 camera I2C | R210 10k |
+| 35 | GPIO1 (ID_SC) | I2C_3_SCL | IO | CAM1 camera I2C | R211 10k |
 | 58 | GPIO2 | I2C_1_SDA | IO | I2C_1 | 1.8k on the CM5 |
 | 56 | GPIO3 | I2C_1_SCL | IO | I2C_1 | 1.8k on the CM5 |
 | 54 | GPIO4 | M.2_UART_TX | O | UART2 TX to M.2 | R502 100k |
@@ -355,8 +355,8 @@ Dir is seen from the CM5. GPIO_VREF (pin 78) is +3V3, all GPIOs are 3.3 V.
 | 26 | GPIO19 | SPI_1_PER_POCI | I | SPI1 MISO | R215 100k |
 | 27 | GPIO20 | SPI_1_PER_PICO | O | SPI1 MOSI | |
 | 25 | GPIO21 | SPI_1_PER_SCL | O | SPI1 SCLK | |
-| 46 | GPIO22 | CAM2_GPIO1 | O | CSI2 pin 17 | |
-| 47 | GPIO23 | CAM2_GPIO2 | O | CSI2 pin 18 | |
+| 46 | GPIO22 | CAM1_GPIO1 | O | CAM1 pin 17 | |
+| 47 | GPIO23 | CAM1_GPIO2 | O | CAM1 pin 18 | |
 | 45 | GPIO24 | IMU_WAKE | O | BNO086 PS0/WAKE | R605 5k1 pull-up |
 | 41 | GPIO25 | CAN_1_~INT | I | CAN 1 interrupt | R1004 100k |
 | 24 | GPIO26 | CAN_2_~INT | I | CAN 2 interrupt | R1009 100k |
@@ -375,7 +375,7 @@ All 28 GPIOs are in use.
 | 21 | LED_nACT | D104 through JP104, CM5 activity |
 | 57 to 75 | SD interface | not connected |
 | 76 | VBAT | BT201 through R201 |
-| 80, 82 | SCL0, SDA0 | I2C_2 to CSI1 |
+| 80, 82 | SCL0, SDA0 | I2C_2 to CAM0 |
 | 84, 86 | CM5_3.3V | +3V3 |
 | 88, 90 | CM5_1.8V | not connected |
 | 89, 91 | WL_nDisable, BT_nDisable | JP107, JP108 |
@@ -383,7 +383,7 @@ All 28 GPIOs are in use.
 | 93 | nRPIBOOT | SW103 RUN/FLASH |
 | 94, 96 | CC1, CC2 | J801 |
 | 95 | LED_nPWR | U201, D103 |
-| 97, 100 | CAM_GPIO0/1 | CSI1 |
+| 97, 100 | CAM_GPIO0/1 | CAM0 |
 | 99 | PMIC_Enable | SW102, watchdog through SW201 WDT ARM and SW103 RUN/FLASH |
 | 101 | USB_OTG_ID | not connected, pulled up on the CM5 |
 | 102, 104, 106, 109, 110, 112, 116, 118, 122, 124 | PCIe | J501, PCIE_PWR_EN to the PoL and the M.2 load switch U502 |
