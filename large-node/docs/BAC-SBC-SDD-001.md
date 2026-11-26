@@ -178,6 +178,13 @@ Every active instance, BacSbc's and those of the F Prime subtopologies, asks for
 glibc's thread minimum on aarch64 is 128 KiB, and F Prime clamps a stack at or below it to the
 minimum with a warning at every start (`RociConfig` overrides the subtopologies' sizes).
 
+On Linux F Prime starts each active instance with SCHED_RR at its priority, the higher first: the rate groups
+at 43, 42 and 41; `cspBridge` and `cmdSeq` at 40; the CSP threads at 39 (`CspInterface::CSP_THREAD_PRIORITY`:
+`CspRouter`, `CspInterfaceRx`, and libcsp's SocketCAN receive threads, which inherit it from the thread that
+opens the interfaces); `hkCollector` at 38; `cmdDisp` at 35 and the GDS link's receive thread at 34; ComCcsds
+at 30 and 29; the event, telemetry, file and data product threads between 24 and 21; the on-board
+event log (`comLog`) at 18; and `camCapture` at 1, the bottom of the range.
+
 ### 4.1 CspBridge (Priority 40)
 
 Encodes and decodes the BAC protocol for the MCU nodes. The CSP transport
@@ -211,7 +218,7 @@ Encodes and decodes the BAC protocol for the MCU nodes. The CSP transport
   NODE_RECOVERED, MCU_FDIR_ALERT, MCU_POWER_ALERT, MCU_CMD_ACK, MCU_TIME_SENT, MCU_PARAM_VALUE and their
   failure counterparts), ports (schedIn, cspSend/cspTransact/cspRecv, pingIn/pingOut)
 
-### 4.2 HkCollector (Priority 50)
+### 4.2 HkCollector (Priority 38)
 
 Collects housekeeping telemetry from:
 - The carrier's BNO086 (orientation), on SPI1 CE0. The v2 carrier has no power monitor of its own, so the
@@ -242,7 +249,7 @@ Scheduled by the 1 Hz rate group. Publishes telemetry channels for downlink.
   events (SENSOR_READ_OK, SENSOR_READ_FAIL, IMU_CYCLE), ports (schedIn, imuSpi, imuInt, imuReset, imuWake,
   pingIn/pingOut)
 
-### 4.3 CamCapture (Priority 90)
+### 4.3 CamCapture (Priority 1)
 
 Captures still images from the dual CSI cameras. Triggered by ground command,
 or by the 0.25 Hz rate group when automatic capture is enabled.
@@ -254,7 +261,7 @@ or by the 0.25 Hz rate group when automatic capture is enabled.
 - **Storage bounds**: below `STORAGE_RESERVE_KIB` (32 MiB) free the capture is refused with `STORAGE_LOW`; systemd-tmpfiles removes images older than 30 days
 - **Automatic capture**: off after every reboot; `SET_AUTO_CAPTURE` sets the period in scheduler ticks, 0 disables it
 - **Downlink**: on request through `Svc::FileDownlink` (`SendFile`, or `SendPartial` for a byte range), procedure in `ground/README.md`
-- Lower priority to avoid interfering with time-critical tasks
+- **Priority**: 1, the lowest of SCHED_RR, and `SCHED_RESET_ON_FORK` on its thread, so `rpicam-still` and `bac-thumbnail` run at SCHED_OTHER, below every flight software thread
 - **FPP model**: commands (CAPTURE, SET_CAMERA, SET_AUTO_CAPTURE, RESET_COUNTERS), telemetry (captureCount, captureFailCount, lastCaptureTime, lastFileSize, lastThumbSize, autoCapturePeriod, storageFreeKiB), events (CAPTURE_START, CAPTURE_COMPLETE, CAPTURE_FAIL, THUMBNAIL_READY, THUMBNAIL_FAIL, AUTO_CAPTURE_SET, STORAGE_LOW), ports (schedIn, pingIn/pingOut)
 
 ### 4.4 Framework Components (via Subtopologies)

@@ -30,6 +30,9 @@ class CspInterface final : public CspInterfaceComponentBase {
     //! CSP socket listen backlog.
     static constexpr U32 CSP_CONN_BACKLOG = 10;
 
+    //! SCHED_RR priority of CspRouter, CspInterfaceRx and libcsp's SocketCAN receive threads.
+    static constexpr FwTaskPriorityType CSP_THREAD_PRIORITY = 39;
+
     //! Construct CspInterface object
     explicit CspInterface(const char* const compName);
 

@@ -17,6 +17,8 @@
 #include <linux/can/error.h>
 #include <linux/can/raw.h>
 #include <net/if.h>
+#include <pthread.h>
+#include <sched.h>
 #include <sys/socket.h>
 #include <unistd.h>
 
@@ -43,6 +45,34 @@ static_assert(sizeof(struct bac_param_req) <= sizeof(csp_packet_t::data),
               "parameter request does not fit one CSP packet");
 static_assert(sizeof(struct bac_param_resp) <= sizeof(csp_packet_t::data),
               "parameter response does not fit one CSP packet");
+
+namespace {
+
+//! The calling thread at SCHED_RR and the given priority while in scope, then back to its own scheduling.
+class RealTimeScope {
+  public:
+    explicit RealTimeScope(int priority) {
+        sched_param raised = {};
+        raised.sched_priority = priority;
+        m_raised = (pthread_getschedparam(pthread_self(), &m_policy, &m_param) == 0) &&
+                   (pthread_setschedparam(pthread_self(), SCHED_RR, &raised) == 0);
+    }
+    ~RealTimeScope() {
+        if (m_raised) {
+            (void)pthread_setschedparam(pthread_self(), m_policy, &m_param);
+        }
+    }
+    RealTimeScope(const RealTimeScope&) = delete;
+    RealTimeScope& operator=(const RealTimeScope&) = delete;
+    bool raised() const { return m_raised; }
+
+  private:
+    int m_policy = SCHED_OTHER;
+    sched_param m_param = {};
+    bool m_raised = false;
+};
+
+}  // namespace
 #endif
 
 namespace Roci {
@@ -112,6 +142,12 @@ void CspInterface ::openCan2(const char* name) {
 
 void CspInterface ::configure(const char* canInterface, const char* redundantInterface) {
 #ifdef BAC_HAS_LIBCSP
+    // libcsp's SocketCAN receive threads take the scheduling of the thread that opens the interfaces.
+    const RealTimeScope realTime(static_cast<int>(CSP_THREAD_PRIORITY));
+    if (!realTime.raised()) {
+        Fw::Logger::log("CspInterface: the CAN receive threads run without a real-time priority\n");
+    }
+
     // Initialize libcsp core
     csp_init();
 
@@ -150,11 +186,11 @@ void CspInterface ::configure(const char* canInterface, const char* redundantInt
 
     // Start CSP router task. libcsp v2 has no csp_route_start_task(); a task
     // must pump csp_route_work() so incoming frames are routed to sockets.
-    Os::Task::Arguments routerArgs(Os::TaskString("CspRouter"), routerTaskEntry, this);
+    Os::Task::Arguments routerArgs(Os::TaskString("CspRouter"), routerTaskEntry, this, CSP_THREAD_PRIORITY);
     const Os::Task::Status routerStatus = m_routerTask.start(routerArgs);
 
     // Spawn the receive task.
-    Os::Task::Arguments args(Os::TaskString("CspInterfaceRx"), rxTaskEntry, this);
+    Os::Task::Arguments args(Os::TaskString("CspInterfaceRx"), rxTaskEntry, this, CSP_THREAD_PRIORITY);
     const Os::Task::Status rxStatus = m_rxTask.start(args);
 
     if (routerStatus != Os::Task::OP_OK || rxStatus != Os::Task::OP_OK) {

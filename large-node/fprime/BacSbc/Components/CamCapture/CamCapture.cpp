@@ -18,6 +18,7 @@
 #include <Os/FileSystem.hpp>
 
 #include <fcntl.h>
+#include <sched.h>
 #include <signal.h>
 #include <sys/wait.h>
 #include <time.h>
@@ -252,6 +253,13 @@ bool CamCapture ::buildThumbPath(const char* imagePath, char* thumbPath, FwSizeT
 bool CamCapture ::runProgram(const char* const argv[], U32 timeoutMs, char* reason, FwSizeType reasonSize) {
     FW_ASSERT(argv != nullptr);
     FW_ASSERT(argv[0] != nullptr);
+
+    // The children start at SCHED_OTHER, whatever the priority of this thread.
+    sched_param param = {};
+    const int policy = sched_getscheduler(0);
+    if ((policy >= 0) && (sched_getparam(0, &param) == 0)) {
+        (void)sched_setscheduler(0, policy | SCHED_RESET_ON_FORK, &param);
+    }
 
     const pid_t pid = fork();
     if (pid < 0) {

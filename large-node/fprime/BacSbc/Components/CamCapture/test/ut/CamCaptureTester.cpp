@@ -7,6 +7,7 @@
 
 #include "CamCaptureTester.hpp"
 
+#include <sched.h>
 #include <sys/stat.h>
 
 #include <cstdio>
@@ -152,6 +153,7 @@ void CamCaptureTester ::test_capture_success() {
 
     ASSERT_CMD_RESPONSE_SIZE(1);
     ASSERT_CMD_RESPONSE(0, CamCapture::OPCODE_CAPTURE, 10, Fw::CmdResponse::OK);
+    EXPECT_NE(sched_getscheduler(0) & SCHED_RESET_ON_FORK, 0) << "the capture program kept this thread's priority";
 
     EXPECT_TRUE(Os::FileSystem::exists(expected)) << "the image was not kept";
     char latest[FileNameStringSize];
