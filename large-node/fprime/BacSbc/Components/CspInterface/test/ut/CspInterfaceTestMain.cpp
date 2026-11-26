@@ -61,6 +61,11 @@ TEST(Failover, WatchNeedsAnInterface) {
     tester.test_watch_needs_an_interface();
 }
 
+TEST(Failover, Can2Absent) {
+    Roci::CspInterfaceTester tester;
+    tester.test_can2_absent();
+}
+
 int main(int argc, char** argv) {
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();

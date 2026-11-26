@@ -66,6 +66,11 @@ TEST(Imu, WrongChannel) {
     tester.test_wrong_channel();
 }
 
+TEST(Imu, CycleThrottle) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_cycle_throttle();
+}
+
 TEST(Commands, ResetAndPoll) {
     BacSbc::HkCollectorTester tester;
     tester.test_commands();

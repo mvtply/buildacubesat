@@ -39,7 +39,7 @@ class HkCollectorTester : public HkCollectorGTestBase {
     //! Release with WAKE high, the boot traffic drained, one Set Feature, then the quaternion
     void test_boot_and_stream();
 
-    //! Several reports in one packet and across packets: the newest wins
+    //! Reports in one packet and across packets: the newest wins, and one read with two logs no IMU_CYCLE
     void test_newest_report_wins();
 
     //! A packet longer than a read: its complete reports decode, the rest is drained
@@ -71,6 +71,9 @@ class HkCollectorTester : public HkCollectorGTestBase {
 
     //! Control traffic, unknown reports and empty packets carry no quaternion, and the trace names each
     void test_wrong_channel();
+
+    //! A part that never streams: IMU_CYCLE stops at ten a minute and comes back the next minute
+    void test_cycle_throttle();
 
     //! RESET and POLL_SENSORS answer OK, and a ping comes back
     void test_commands();

@@ -72,6 +72,9 @@ class CspInterface final : public CspInterfaceComponentBase {
     //! A raw socket on one interface that sees no data frame, only its bus-off error frames; -1 on failure.
     static int openBusOffWatch(const char* name);
 
+    //! Open CAN 2 receiving, with no route; CAN2_ABSENT when the hardware has no such interface.
+    void openCan2(const char* name);
+
     // ------------------------------------------------------------------
     // Worker tasks
     // ------------------------------------------------------------------

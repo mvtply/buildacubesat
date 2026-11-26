@@ -242,7 +242,7 @@ void HkCollectorTester ::test_boot_and_stream() {
     ASSERT_TLM_imuTemp_SIZE(0);
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
     ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
-    ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::LOW, 1, 1, "3/FB");
+    ASSERT_EVENTS_IMU_CYCLE_SIZE(0);
     ASSERT_EQ(m_setFeatures, 1U);
 
     // Every read took a whole packet in one transfer
@@ -274,11 +274,15 @@ void HkCollectorTester ::test_newest_report_wins() {
     ASSERT_EQ(m_packetCount, 0U);
     this->clearHistory();
 
-    // Within one packet the last report wins
+    // Within one packet the last report wins, and one read with two rotation vectors is a normal cycle
     this->queuePacket(UT_SHTP_CH_REPORTS, cargo, sizeof(cargo));
+    const U32 reads = m_reads;
     this->cycle();
+    ASSERT_EQ(m_reads, reads + 1U);
     ASSERT_TLM_imuQuatX(0, 55);
     ASSERT_TLM_imuQuatW(0, 88);
+    ASSERT_TLM_sensorStatus(0, 0x4);
+    ASSERT_EVENTS_IMU_CYCLE_SIZE(0);
 }
 
 void HkCollectorTester ::test_long_packet_fragment() {
@@ -423,7 +427,7 @@ void HkCollectorTester ::test_report_after_tick() {
     ASSERT_TLM_sensorStatus(0, 0x4);
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
     ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
-    ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::HIGH, 1, 1, "3/FB");
+    ASSERT_EVENTS_IMU_CYCLE_SIZE(0);
     ASSERT_GE(m_intPolls, 40U);
     ASSERT_LE(m_intPolls, 40U + UT_POLLS_AROUND);
     ASSERT_EQ(m_setFeatures, 1U);
@@ -565,6 +569,23 @@ void HkCollectorTester ::test_commands() {
     (void)this->component.doDispatch();
     ASSERT_from_pingOut_SIZE(1);
     ASSERT_from_pingOut(0, 0x5A5AU);
+}
+
+void HkCollectorTester ::test_cycle_throttle() {
+    m_alive = false;
+    this->setTestTime(Fw::Time(TimeBase::TB_WORKSTATION_TIME, 0, 1000, 0));
+
+    // Eleven empty cycles after the release, within one minute: ten events
+    for (U32 i = 0; i < 12U; ++i) {
+        this->cycle();
+    }
+    ASSERT_EVENTS_IMU_CYCLE_SIZE(10);
+    this->clearHistory();
+
+    // A minute after the first one, the throttle lets the next one out
+    this->setTestTime(Fw::Time(TimeBase::TB_WORKSTATION_TIME, 0, 1061, 0));
+    this->cycle();
+    ASSERT_EVENTS_IMU_CYCLE_SIZE(1);
 }
 
 }  // namespace BacSbc

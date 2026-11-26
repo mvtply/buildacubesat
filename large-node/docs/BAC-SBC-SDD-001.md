@@ -1,8 +1,8 @@
 # BAC-SBC-SDD-001 – SBC Software Design Description
 
 **Document ID:** BAC-SBC-SDD-001
-**Version:** 0.10.11 (Draft)
-**Date:** 2026-11-19
+**Version:** 0.10.12 (Draft)
+**Date:** 2026-11-21
 **Status:** Draft – aarch64 Yocto image, networking, GDS and RAUC A/B OTA validated on CM5 hardware
 **License:** CC BY-SA 4.0
 
@@ -190,7 +190,9 @@ Encodes and decodes the BAC protocol for the MCU nodes. The CSP transport
   ATA6563 stays low, the transceiver's normal mode, while `bac-can2` is up, so CAN 2 takes part in the bus and
   acknowledges frames. A raw socket watches CAN 1 for bus-off error frames on the 1 Hz tick, and the
   first one moves the default route to CAN 2 for good (`BUS_OFF`, `FAILOVER`, `canRoute` 2), the one-way rule
-  of the EPS; without CAN 2 the bus offs are only reported. The image restarts a bus-off controller after
+  of the EPS; without CAN 2 the bus offs are only reported, and a `BAC_CAN_IF2` the hardware lacks gives
+  `CAN2_ABSENT`, an activity event, in place of `TRANSPORT_ERROR`. The watch closes once the route has
+  moved. The image restarts a bus-off controller after
   100 ms, so a lasting fault keeps raising them and a deployment restarted on a dead CAN 1 still fails over.
   A bus off takes the controller's own transmit errors, as from a short between CAN_H and CAN_L or a bus
   stuck dominant; an open or cut CAN 1, where no node acknowledges, only takes it to error passive, so
@@ -230,8 +232,10 @@ Scheduled by the 1 Hz rate group. Publishes telemetry channels for downlink.
   rotation vector, since each Set Feature restarts the stream. A silent BNO086 counts as failed after three
   cycles, the time it needs to leave reset and stream, and `SENSOR_READ_FAIL` carries the `Drv.SpiStatus` of
   the step that failed: `SPI_OPEN_ERR` with the device or a pin not open, `SPI_CONFIG_ERR` when H_INTN never
-  answered WAKE, `SPI_OTHER_ERR` when no rotation vector came. `IMU_CYCLE`, a diagnostic, gives per cycle
-  H_INTN at the tick, the reads and rotation vectors, and the channel and first report ID of each read
+  answered WAKE, `SPI_OTHER_ERR` when no rotation vector came. `IMU_CYCLE`, a diagnostic, gives for each
+  cycle with no rotation vector or other than one read, ten a minute at most, H_INTN at the tick, the reads
+  and rotation vectors, and the channel and first report ID of each read; one read with two rotation
+  vectors, which the part sends now and then, is a normal cycle
 - **Threading**: `schedIn` is async, so the transfers run on HkCollector's own thread, one cycle at a time
   with `POLL_SENSORS`, and a tick the queue cannot take is dropped
 - **FPP model**: commands (RESET, POLL_SENSORS), telemetry (imuQuat[W/X/Y/Z], imuTemp, sensorStatus),
@@ -586,3 +590,4 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.10.9 | 2026-11-19 | Gui (community) | §10.3 the clock systemd-timesyncd saves on `/data/timesync`, shared by both RAUC slots, so an update starts from the latest saved time; `bac-timesync-data.service` makes the directory only on a mounted `/data`. |
 | 0.10.10 | 2026-11-18 | Gui (community) | §10.1 the RTC cell: the CM5 PMIC charges the carrier's MS621T at 3.0 V (`dtparam=rtc_bbat_vchg=3000000`), as measured on board 1 (bac-hardware #90), with R201 and D201 unfitted (bac-hardware #87); `v4l-utils` and `media-ctl` in `packagegroup-bac-bringup` for the camera bench (bac-hardware #90). |
 | 0.10.11 | 2026-11-19 | Gui (community) | §10.1 DHCP on eth0 and wlan0 with the interface's MAC as the client ID: networkd's default derives from the machine-id, which each RAUC slot has of its own, so the address changed with every update (#247). |
+| 0.10.12 | 2026-11-21 | Gui (community) | §4.1 a `BAC_CAN_IF2` the hardware lacks gives `CAN2_ABSENT`, not `TRANSPORT_ERROR`, and the bus-off watch closes at the failover; §4.2 `IMU_CYCLE` only for a cycle with no rotation vector or other than one read, ten a minute at most (#258) |

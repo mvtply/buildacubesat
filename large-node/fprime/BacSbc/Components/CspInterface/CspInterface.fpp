@@ -144,6 +144,13 @@ module Roci {
             format "CspInterface: send to node {} port {} failed: {}" \
             throttle 10
 
+        @ The CAN 2 interface does not exist on this hardware, so the failover stays off.
+        event CAN2_ABSENT(
+            iface: string size 16 @< SocketCAN interface that was asked for
+        ) \
+            severity activity low \
+            format "CspInterface: no {} on this hardware, the failover stays off"
+
         ###############################################################################
         # Standard AC Ports: Required for Events                                      #
         ###############################################################################

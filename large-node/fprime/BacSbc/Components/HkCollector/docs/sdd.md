@@ -36,11 +36,14 @@ A reports packet is walked report by report: Base Timestamp Reference and
 Timestamp Rebase are stepped over, rotation vectors decoded, the newest
 winning; any other report, or a rotation vector cut short, ends the walk.
 
-Each cycle logs IMU_CYCLE, a diagnostic the event manager filters by default
-and the console of the image shows: H_INTN at the tick, the reads, the rotation
+Each cycle with no rotation vector or other than one read logs IMU_CYCLE, ten
+a minute at most, a diagnostic the event manager filters by default and the
+console of the image shows: H_INTN at the tick, the reads, the rotation
 vectors, and per read the channel and first report ID (`3/FB`), with `?ID`
 where the walk of a reports packet stopped, `-` for an empty read and `SF` for
-the Set Feature, so a bench run tells why a cycle had no rotation vector.
+the Set Feature, so a bench run tells why a cycle had no rotation vector. One
+read with two rotation vectors, which the part sends now and then, is a
+normal cycle.
 
 `schedIn` is async, so the transfers run on the component's own thread, one
 cycle at a time with `POLL_SENSORS`, and a tick the queue cannot take is
@@ -86,3 +89,4 @@ stops answering.
 | 2026-11 | Drop the INA260 reads and channels; bit 2 of `sensorStatus` stays the BNO086 |
 | 2026-11 | BNO086 over SPI1 with H_INTN, NRST and PS0/WAKE on GPIO; `schedIn` async; three settle cycles |
 | 2026-11 | From the bench on the v2r1 carrier: one transfer per packet, a wait for the stream's next report, the Set Feature again only after a reset complete or three empty cycles, IMU_CYCLE |
+| 2026-11 | IMU_CYCLE only for a cycle with no rotation vector or other than one read, ten a minute at most (#258) |

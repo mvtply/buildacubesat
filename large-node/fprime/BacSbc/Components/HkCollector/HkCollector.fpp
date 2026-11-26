@@ -48,7 +48,7 @@ module BacSbc {
             severity diagnostic \
             format "HkCollector: sensor read complete"
 
-        @ One BNO086 cycle: H_INTN at the tick, reads, rotation vectors, channel and first ID per read.
+        @ A BNO086 cycle with no rotation vector or other than one read, ten a minute at most.
         event IMU_CYCLE(
             intAtTick: Fw.Logic,
             reads: U8,
@@ -56,7 +56,8 @@ module BacSbc {
             entries: string size 96
         ) \
             severity diagnostic \
-            format "HkCollector: BNO086 cycle, H_INTN {} at the tick, {} reads, {} rotation vectors: {}"
+            format "HkCollector: BNO086 cycle, H_INTN {} at the tick, {} reads, {} rotation vectors: {}" \
+            throttle 10 every {seconds = 60}
 
         @ A sensor read failed; errCode is the Drv.SpiStatus of the step that failed.
         event SENSOR_READ_FAIL(

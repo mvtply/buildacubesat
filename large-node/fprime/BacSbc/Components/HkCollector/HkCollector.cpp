@@ -154,7 +154,9 @@ Drv::SpiStatus HkCollector::pollImu() {
         m_imuConfigured = false;
         m_imuSilentCycles = 0;
     }
-    this->log_DIAGNOSTIC_IMU_CYCLE(intAtTick, m_imuReads, m_imuVectors, Fw::String(m_imuTrace));
+    if ((m_imuReads != 1U) || (m_imuVectors == 0U)) {
+        this->log_DIAGNOSTIC_IMU_CYCLE(intAtTick, m_imuReads, m_imuVectors, Fw::String(m_imuTrace));
+    }
     if (status != Drv::SpiStatus::SPI_OK) {
         return status;
     }

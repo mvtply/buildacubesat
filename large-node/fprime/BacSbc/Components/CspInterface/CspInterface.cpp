@@ -93,6 +93,21 @@ int CspInterface ::openBusOffWatch(const char* name) {
     }
     return sock;
 }
+
+void CspInterface ::openCan2(const char* name) {
+    if (if_nametoindex(name) == 0U) {
+        this->log_ACTIVITY_LO_CAN2_ABSENT(Fw::String(name));
+        return;
+    }
+    csp_iface_t* can2Iface = nullptr;
+    const int error = csp_can_socketcan_open_and_add_interface(name, "CAN2", BAC_NODE_SBC, 500000, true, &can2Iface);
+    if ((error != CSP_ERR_NONE) || (can2Iface == nullptr)) {
+        this->log_WARNING_HI_TRANSPORT_ERROR(Fw::String("Failed to open the CAN 2 interface; failover is off"));
+        return;
+    }
+    m_can2Iface = can2Iface;
+    m_can2Name = name;
+}
 #endif
 
 void CspInterface ::configure(const char* canInterface, const char* redundantInterface) {
@@ -123,15 +138,7 @@ void CspInterface ::configure(const char* canInterface, const char* redundantInt
 
     // CAN 2 receives from the start, but carries no route until a failover.
     if ((redundantInterface != nullptr) && (redundantInterface[0] != '\0')) {
-        csp_iface_t* can2Iface = nullptr;
-        error = csp_can_socketcan_open_and_add_interface(redundantInterface, "CAN2", BAC_NODE_SBC, 500000, true,
-                                                         &can2Iface);
-        if ((error != CSP_ERR_NONE) || (can2Iface == nullptr)) {
-            this->log_WARNING_HI_TRANSPORT_ERROR(Fw::String("Failed to open the CAN 2 interface; failover is off"));
-        } else {
-            m_can2Iface = can2Iface;
-            m_can2Name = redundantInterface;
-        }
+        this->openCan2(redundantInterface);
     }
     m_busOffSock = openBusOffWatch(canInterface);
     if (m_busOffSock < 0) {
@@ -295,6 +302,9 @@ void CspInterface ::failover() {
     m_can2Iface->is_default = 1;
     m_canIface->is_default = 0;
     m_failedOver = true;
+    // The route never comes back to CAN 1, so nothing reads the watch any more.
+    (void)::close(m_busOffSock);
+    m_busOffSock = -1;
     this->log_WARNING_HI_FAILOVER(m_can2Name);
     Fw::Logger::log("CspInterface: bus off on %s, the default route moves to %s\n", m_canName.toChar(),
                     m_can2Name.toChar());

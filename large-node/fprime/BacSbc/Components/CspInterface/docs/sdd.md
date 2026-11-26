@@ -9,7 +9,8 @@ leaks upward.
 It can run two interfaces, the two CAN lines of the bacBus. CAN 1 carries the
 default route. CAN 2, when configured, receives from the start but carries no
 route until CAN 1 goes bus off; then the route moves to CAN 2 for good, with no
-fail back and no watch on CAN 2, the rule the EPS applies to its own pair.
+fail back and no watch on CAN 2, the rule the EPS applies to its own pair; the
+watch on CAN 1 closes then, since nothing reads it any more.
 CAN 2's transceiver is out of standby all along: the image holds its STBY pin
 low while `bac-can2` is up, so CAN 2 takes part in the bus and acknowledges frames.
 
@@ -46,17 +47,19 @@ The libcsp counters of the SocketCAN interface (`csp_iface_t`), written on each 
 | Name | Description |
 |---|---|
 | `CONNECTED` | CSP initialized and listening on the CAN interface |
-| `TRANSPORT_ERROR` | Interface open, connect, alloc or worker start failure, CAN 2 or the bus-off watch that could not open |
+| `TRANSPORT_ERROR` | Interface open, connect, alloc or worker start failure, a CAN 2 that exists but could not open, or the bus-off watch that could not open |
 | `BUS_OFF` | CAN 1 went bus off; throttled to 5, re-armed by a tick with no bus off |
 | `FAILOVER` | The default route moved to CAN 2, once |
+| `CAN2_ABSENT` | The CAN 2 interface does not exist on this hardware, so the failover stays off (activity low) |
 
 ## Configuration
 
 `configure(canInterface, redundantInterface)` runs after topology wiring (see
 `BacSbcTopology.cpp`) with the SocketCAN names of CAN 1 (`-c`, `bac-can1`) and
 CAN 2 (`-r`, `bac-can2`; none when empty); `bac-sbc.service`
-passes `BAC_CAN_IF` and `BAC_CAN_IF2`. The CSP node address is `BAC_NODE_SBC`
-from the shared headers.
+passes `BAC_CAN_IF` and `BAC_CAN_IF2`. A CAN 2 name the hardware lacks gives
+`CAN2_ABSENT`, not an error, so a board with one CAN starts clean. The CSP node
+address is `BAC_NODE_SBC` from the shared headers.
 
 ## Failover
 
@@ -85,8 +88,9 @@ BAC-FSW-SDD-001 §5.5.
 
 They need the native libcsp build (`-DBAC_ENABLE_NATIVE_LIBCSP=ON`) and run
 against stub CSP interfaces: the send results and the SEND_FAILED throttle, the
-telemetry of one and two interfaces, and the failover, with error frames written
-into a socket pair that stands in for the bus-off watch. The end-to-end run
+telemetry of one and two interfaces, the failover, with error frames written
+into a socket pair that stands in for the bus-off watch, and a CAN 2 that does
+not exist. The end-to-end run
 (`tests/e2e`, `--vcan2`) drives the real watch on a virtual CAN.
 
 ## Change Log
@@ -95,3 +99,4 @@ into a socket pair that stands in for the bus-off watch. The end-to-end run
 |---|---|
 | 2026-07-16 | Initial version, extracted from CspBridge |
 | 2026-11 | CAN 2 receiving with no route, and the one-way failover on a CAN 1 bus off |
+| 2026-11 | The bus-off watch closes at the failover; a missing CAN 2 is `CAN2_ABSENT`, not an error (#258) |

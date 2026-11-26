@@ -222,9 +222,9 @@ void CspInterfaceTester ::test_bus_off_fails_over() {
     EXPECT_EQ(stubIface.tx, onCan1);
     EXPECT_EQ(stubIface2.tx, onCan2 + 1U);
 
-    // For good: a later bus off changes nothing
+    // For good: the watch closed, so a later tick reads nothing and the route stays
+    EXPECT_EQ(this->component.m_busOffSock, -1);
     this->clearHistory();
-    this->inject(CAN_ERR_FLAG | CAN_ERR_BUSOFF);
     this->invoke_to_schedIn(0, 0);
     ASSERT_EVENTS_SIZE(0);
     ASSERT_TLM_canRoute(0, 2);
@@ -282,6 +282,15 @@ void CspInterfaceTester ::test_watch_needs_an_interface() {
     EXPECT_EQ(CspInterface::openBusOffWatch("nocan9"), -1);
     // lo is no CAN device: socket() or bind() refuses it, depending on the kernel
     EXPECT_EQ(CspInterface::openBusOffWatch("lo"), -1);
+}
+
+void CspInterfaceTester ::test_can2_absent() {
+    this->component.openCan2("nocan9");
+
+    ASSERT_EVENTS_CAN2_ABSENT_SIZE(1);
+    ASSERT_EVENTS_CAN2_ABSENT(0, "nocan9");
+    ASSERT_EVENTS_TRANSPORT_ERROR_SIZE(0);
+    EXPECT_EQ(this->component.m_can2Iface, nullptr);
 }
 
 }  // namespace Roci
