@@ -106,9 +106,11 @@ static_assert((BAC_NODE_MCU1 < CspBridge::MAX_NODES) && (BAC_NODE_MCU2 < CspBrid
               "a tracked node needs a per-node slot and an aliveNodes bit");
 static_assert(CspBridge::MAX_NODES <= 64, "aliveNodes is 64 bits with bit n = node n");
 
+static_assert(McuNode::NUM_CONSTANTS == 3, "isMcuNode() names every McuNode");
+
 //! True when a CSP node address is a value of the McuNode enum.
 static bool isMcuNode(U8 node) {
-    return McuNode(static_cast<McuNode::T>(node)).isValid();
+    return (node == BAC_NODE_EPS) || (node == BAC_NODE_MCU1) || (node == BAC_NODE_MCU2);
 }
 
 //! Wrap a CSP node address that isMcuNode() accepts in the FPP enum for event reporting.

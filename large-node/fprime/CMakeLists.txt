@@ -14,6 +14,10 @@ project(BacSbc C CXX)
 ###
 include("${CMAKE_CURRENT_LIST_DIR}/lib/fprime/cmake/FPrime.cmake")
 # NOTE: register custom targets between these two lines
+# The first undefined behavior report stops the unit test.
+if(ENABLE_SANITIZER_UNDEFINED_BEHAVIOR)
+    add_compile_options(-fno-sanitize-recover=undefined)
+endif()
 fprime_setup_included_code()
 
 
