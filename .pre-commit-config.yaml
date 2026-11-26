@@ -156,6 +156,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^(scripts/net-data-test\.py|large-node/yocto/meta-bac/recipes-bac/network/(bac-net_1\.0\.bb|files/(bac-net-data(\.service)?|[^/]+\.network)))$
+      - id: boot-timeout-test
+        name: boot timeout and emergency reboot test
+        entry: python3 scripts/boot-timeout-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/boot-timeout-test\.py|large-node/docs/BAC-SBC-SDD-001\.md|large-node/yocto/meta-bac/(conf/machine/bac-cm5-carrier\.conf|recipes-bac/rauc-rpi/(bac-boot-timeout\.bb|files/50-bac-(boot-timeout|emergency-reboot)\.conf)))$
       - id: can-names-test
         name: CAN interface names test
         entry: python3 scripts/can-names-test.py

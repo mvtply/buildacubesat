@@ -541,6 +541,13 @@ FATAL threshold of most pings, and systemd aborts and restarts BacSbc
 the board (`StartLimitAction=reboot`): within 5 minutes of a boot, the third
 failure.
 
+A boot that never reaches `multi-user.target` reboots after 10 minutes (`JobTimeoutSec=10min` and
+`JobTimeoutAction=reboot` in a drop-in of the target, from `bac-boot-timeout`), and so does emergency mode,
+where a failed mount or file system check of the boot ends up: `emergency.service` stops after 10 minutes
+(`RuntimeMaxSec=10min`) and its failure reboots (`FailureAction=reboot`). PID 1 keeps feeding U203 in both
+cases, so without them the board waited for good; with them the first boot of an update falls back to the
+old slot, since the tryboot flag holds for one boot, and a good slot tries again.
+
 The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 + systemd), #78 (bac-net), #79 (reliable RTC-less boot) and #84 (RAUC OTA).
 

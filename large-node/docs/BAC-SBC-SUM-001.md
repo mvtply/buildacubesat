@@ -207,6 +207,10 @@ ip -d link show bac-can1          # CAN interface (see "Known issues")
 To see telemetry, run the GDS on the host (step 8) before/while the CM5 boots –
 `bac-sbc` is an F Prime TcpClient that connects out to the GDS.
 
+A boot that stops short of `multi-user.target`, or falls into emergency mode after a failed mount or
+file system check, reboots after 10 minutes. At the serial console the emergency shell lasts those
+10 minutes.
+
 ---
 
 ## 6. Deploy to the eMMC (standalone, no USB)
