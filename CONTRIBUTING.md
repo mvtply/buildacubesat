@@ -132,6 +132,8 @@ This adds a line such as `Signed-off-by: Ada Lovelace <ada@example.org>` from yo
 - Avoid speculative architecture without implementation intent.
 - Clearly distinguish between requirements, proposals, and decisions.
 - Where applicable, reference relevant hardware or protocol documents.
+- A new F Prime telemetry channel goes into a packet of `large-node/fprime/BacSbc/Top/BacSbcPackets.fppi`, or into its omitted list: FPP refuses a channel that is in neither. A packet id keeps its layout for good, since the ground decodes a packet by its id, so a changed layout takes a new id.
+- A pull request that changes BAC-SBC-SDD-001 adds its history row as `large-node/docs/sdd-history/<branch>.md` and leaves the header and the history table alone; the batch docs pull request folds the rows in merge order and sets the version.
 
 ---
 
