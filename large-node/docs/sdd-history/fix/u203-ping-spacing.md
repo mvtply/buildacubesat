@@ -1,0 +1,1 @@
+| | 2026-11-25 | Gui (community) | §10.1 the carrier watchdog U203: a kernel patch lets `gpio-wdt` take `min_hw_heartbeat_ms` from the overlay, 800 ms, and the watchdog core holds back a ping that comes sooner after the last, so PID 1 opening the device, three pings in about 20 ms, no longer gives two rising WDI edges inside U203's lower window boundary. |

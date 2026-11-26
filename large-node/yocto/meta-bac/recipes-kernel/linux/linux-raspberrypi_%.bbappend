@@ -13,3 +13,5 @@ SRC_URI += "file://bac-sensors.cfg"
 SRC_URI += "file://bac-camera.cfg"
 SRC_URI += "file://squashfs.cfg"
 SRC_URI += "file://bac-watchdog.cfg"
+# gpio-wdt takes min_hw_heartbeat_ms: U203 resets on rising WDI edges inside its lower window boundary.
+SRC_URI += "file://0001-gpio_wdt-min_hw_heartbeat_ms.patch"

@@ -120,6 +120,15 @@ repos:
 
   - repo: local
     hooks:
+      - id: u203-window-test
+        name: U203 watchdog window test
+        entry: python3 scripts/u203-window-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/u203-window-test\.py|large-node/yocto/meta-bac/recipes-(bsp/bac-dtoverlays/files/bac-u203-wdi-overlay\.dts|kernel/linux/(linux-raspberrypi_%\.bbappend|files/0001-gpio_wdt-min_hw_heartbeat_ms\.patch)))$
+
+  - repo: local
+    hooks:
       - id: event-log-trim-test
         name: event log trim test
         entry: python3 scripts/event-log-trim-test.py

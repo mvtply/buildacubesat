@@ -28,6 +28,8 @@
 				gpios = <&rp1_gpio 45 0>;
 				hw_algo = "toggle";
 				hw_margin_ms = <4000>;
+				// Pings at least 800 ms apart: rising WDI edges at least 1.6 s apart, past the 1.4 s worst case.
+				min_hw_heartbeat_ms = <800>;
 				always-running;
 			};
 		};
