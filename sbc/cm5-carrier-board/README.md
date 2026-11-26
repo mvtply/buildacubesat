@@ -160,6 +160,7 @@ flowchart TB
 | U203 | TI TPS3813K33DBVR | Window watchdog | Industrial | TPS3813K33MDBVREP (enhanced product, drop-in) |
 | U204 | TI TLV75533PDBVR | Always-on 3V3 for the watchdog | Industrial | TLV73333PQDBVRQ1 (automotive, 300 mA max) |
 | U205 | TI SN74LVC1G07DBVR | Open-drain PMIC_Enable driver for the watchdog | Industrial | SN74LVC1G07QDBVRQ1 (automotive) |
+| SW101, SW102 | Panasonic EVQPUC02K | Power and reset buttons, side actuated | Commercial (−20 to +70 °C) | – (a −40 to +85 °C part on the same footprint is open, see 12.) |
 | SW103 | Nidec CAS-220TB | RUN/FLASH slide switch (DPDT, gold contacts), dev builds | Industrial | – |
 | SW201 | YE DSHP01TSGET | WDT ARM DIP switch (gold contacts), dev builds | – | – |
 | U201 | TI SN74AHCT1G14DBVR | Power LED inverter | Industrial | – |
@@ -178,7 +179,8 @@ The CM5 itself is not part of the BOM. Upgrade paths fit the existing footprint 
 - **J801 USB-C**: JAE DX07S016JA1R1500, USB 2.0 device port of the CM5 and 5V input. CC1/CC2 go to the CM5 for power negotiation.
 - **J802 USB host**: Molex PicoBlade 533984004, 4-pin. 1 GND, 2 D+, 3 D-, 4 5V (switched).
 - **J401 Ethernet**: Molex PicoBlade 533984004, 4-pin, 10/100 without magnetics, for Amphenol or Botblox switches that carry the magnetics. 1 TRD1_N, 2 TRD1_P, 3 TRD0_N, 4 TRD0_P.
-- **J301, J302 CSI1, CSI2**: Hirose FH12A-22S-0.5SH(55), 22-pin 0.5 mm FPC, Raspberry Pi 4-lane pinout.
+- **J301, J302 CSI1, CSI2**: Hirose FH12A-22S-0.5SH(55), 22-pin 0.5 mm FPC, Raspberry Pi 4-lane pinout, top contact.
+    - **Handling**: the latch is the flip-lock lever along the back of the connector, and it breaks easily. Open it by lifting the lever with a thumb or fingertip, not a fingernail, and stop as soon as it comes free – lifting it further pulls it off its shaft. Slide the cable in straight and all the way, parallel to the board, with the exposed contacts facing up. Close the lever by pressing it down with even pressure on both ends, without moving the cable; if the cable slips, open the lever and start again. Don't press the lever down with no cable in, and don't pull the cable out while the lever is closed (Hirose FH12 catalog, 2010.9, p. 19).
 - **BT201 RTC backup**: Keystone 2998 for 6.8 mm cells.
 - **J9101 bacBus GPIO breakout**: 2×8 1.27 mm socket (DNP), A_GPIO_1 to A_GPIO_16. Not connected to the CM5. Non-sequential pin order due to routing.
 - **Communication**:
@@ -593,8 +595,8 @@ The power test points sit in one row: TP708 (bacBus 5V), TP104 (GND), TP707 (USB
 
 ### 11.3. Buttons
 
-- **SW101**: PWR_BUT, C&K KMS223GP LFG. Press briefly to power on or off; hold for more than 5 s to force the CM5 to shut down (CM5 datasheet p. 14).
-- **SW102**: RESET, C&K KMS223GP LFG. Pulls PMIC_Enable low; the CM5 turns off while held and restarts on release. Resets the CM5 without power cycling the board. The CM5 datasheet recommends this only after an OS shutdown (p. 14).
+- **SW101**: PWR_BUT, Panasonic EVQPUC02K. Press briefly to power on or off; hold for more than 5 s to force the CM5 to shut down (CM5 datasheet p. 14).
+- **SW102**: RESET, Panasonic EVQPUC02K. Pulls PMIC_Enable low; the CM5 turns off while held and restarts on release. Resets the CM5 without power cycling the board. The CM5 datasheet recommends this only after an OS shutdown (p. 14).
 - **SW103**: RUN/FLASH, Nidec CAS-220TB slide switch (dev builds). FLASH pulls nRPIBOOT low for RPIBOOT (USB device boot, firmware install) and opens the watchdog reset path. RUN for normal operation.
 - **SW201**: WDT ARM, YE DSHP01TSGET DIP switch (dev builds). On connects the watchdog to PMIC_Enable, see 8. Ships off.
 
@@ -633,6 +635,7 @@ The power test points sit in one row: TP708 (bacBus 5V), TP104 (GND), TP707 (USB
 - **eFuse status**: U701's PG and ~FLT only reach test points. A readout is planned for v3r1 ([#95](https://codeberg.org/buildacubesat-project/bac-hardware/issues/95)).
 - **Ethernet**: 10/100 only and without magnetics. Use an external switch or magnetics module.
 - **Payload power**: without R726 (flight builds), the CM5 is off until the EPS drives A_PAYLOAD_EN high. A latched eFuse fault is cleared by driving A_PAYLOAD_EN low (below 0.45 V) or removing power.
+- **Button temperature range**: SW101 and SW102 (Panasonic EVQPUC02K) are rated −20 to +70 °C (EVQPU datasheet p. 1), narrower than the rest of the board. v2r1 used the C&K KMS223GP LFG, which PCBWay can't source. A side-actuated switch rated −40 to +85 °C on the same footprint is still to be found.
 - **SYNC_PULSE** reaches GPIO14 through a series resistor, which limits the current into the RP1 while the CM5 is off and other nodes drive the line.
 
 ## 13. Revision History
@@ -641,7 +644,7 @@ The power test points sit in one row: TP708 (bacBus 5V), TP104 (GND), TP707 (USB
 |---|---|---|
 | v1r1 | 2025-04-03 | Respin of CM5 MINIMA Rev2 for the _Build a CubeSat_ structure: single bacBus on the Xp side, M.2 Key M for 2230/2242, two CSI connectors, 10/100 Ethernet via PicoBlade, USB-C, MCP251863 CAN, two INA260 current sensors, BNO086 IMU. |
 | v2r1 | 2026-11-06 | Second-generation design, sample run. CM5 only; bacBus pinout v4r2 on the Ym side; one MCP251863 per bacBus CAN line; 5V eFuse with A_PAYLOAD_EN control; 3V3 PoL for the M.2 slot from USB (v1 needed the EPS for the PCIe 3.3 V); M.2 up to 2260; BNO086 on SPI with an external 32.768 kHz clock; SPI FRAM; TCAL9538 I/O expander for the bacBus control lines; external window watchdog; RTC backup cell; USB host port; INA260 current sensors removed. |
-| v2r2 | Unreleased | Dev Kit v1r1 release. 5V eFuse enable driven directly by A_PAYLOAD_EN, with a bias resistor in dev builds (JP701 and JP702 removed); watchdog on an always-on supply with an open-drain PMIC_Enable driver, RUN/FLASH and WDT ARM switches instead of J101/J202, window ratio default WDR high; both CAN transceivers start in standby (10k); activity LED driven directly, power LED inverter with TTL input; pull-down footprints on A_3V3_BKP_EN, HDRM_EN and RF_EN (DNP, for a stack without an EPS), A_EPS_OK (DNP) and SAFE_MODE (fitted); TPS2121 status pull-ups fitted, 22 µF on both bus inputs and 100 nF soft-start capacitors; M.2 3V3 load switch (TPS22965); SYNC_PULSE series resistor; current-limited USB host power (TPS2553-1) on VBUS_EN; CAN split-termination capacitors 4n7 C0G in 0603; ITIMER resistor 33k; PoL in single-supply configuration, VCC off USB VBUS; 1k series resistor for the RTC cell, carrier charging diode removed; IMU CLKSEL1 tied high (JP601 removed); USB_OTG_ID jumper removed; duplicate FRAM chip select pull-up removed; I2C_1 and watchdog test points; jumpers renamed JP107–JP109. PCIe lane polarity unchanged (fix in v3r1). |
+| v2r2 | Unreleased | Dev Kit v1r1 release. 5V eFuse enable driven directly by A_PAYLOAD_EN, with a bias resistor in dev builds (JP701 and JP702 removed); watchdog on an always-on supply with an open-drain PMIC_Enable driver, RUN/FLASH and WDT ARM switches instead of J101/J202, window ratio default WDR high; both CAN transceivers start in standby (10k); activity LED driven directly, power LED inverter with TTL input; pull-down footprints on A_3V3_BKP_EN, HDRM_EN and RF_EN (DNP, for a stack without an EPS), A_EPS_OK (DNP) and SAFE_MODE (fitted); TPS2121 status pull-ups fitted, 22 µF on both bus inputs and 100 nF soft-start capacitors; M.2 3V3 load switch (TPS22965); SYNC_PULSE series resistor; current-limited USB host power (TPS2553-1) on VBUS_EN; CAN split-termination capacitors 4n7 C0G in 0603; ITIMER resistor 33k; PoL in single-supply configuration, VCC off USB VBUS; 1k series resistor for the RTC cell, carrier charging diode removed; IMU CLKSEL1 tied high (JP601 removed); USB_OTG_ID jumper removed; duplicate FRAM chip select pull-up removed; I2C_1 and watchdog test points; jumpers renamed JP107–JP109; PWR_BUT and RESET buttons now Panasonic EVQPUC02K (−20 to +70 °C). PCIe lane polarity unchanged (fix in v3r1). |
 
 ## 14. Notes
 
