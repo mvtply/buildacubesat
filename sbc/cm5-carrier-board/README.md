@@ -178,7 +178,7 @@ The CM5 itself is not part of the BOM. Upgrade paths fit the existing footprint 
 - **J501 M.2 Key M**: Amphenol MDT420M01002 on the bottom side, PCIe x1, for 2230, 2242 and 2260 cards (M2.5 solder nuts M501 to M503).
 - **J801 USB-C**: JAE DX07S016JA1R1500, USB 2.0 device port of the CM5 and 5V input. CC1/CC2 go to the CM5 for power negotiation.
 - **J802 USB host**: Molex PicoBlade 533984004, 4-pin. 1 GND, 2 D+, 3 D-, 4 5V (switched).
-- **J401 Ethernet**: Molex PicoBlade 533984004, 4-pin, 10/100 without magnetics, for Amphenol or Botblox switches that carry the magnetics. 1 TRD1_N, 2 TRD1_P, 3 TRD0_N, 4 TRD0_P.
+- **J401 Ethernet**: Molex PicoBlade 533984004, 4-pin, 10/100 without magnetics. A plain PicoBlade-to-RJ45 cable into a normal switch or PC port works, since the port at the far end carries the magnetics (Botblox sells such cables). 1 TRD1_N, 2 TRD1_P, 3 TRD0_N, 4 TRD0_P.
 - **J301, J302 CAM0, CAM1**: Hirose FH12A-22S-0.5SH(55), 22-pin 0.5 mm FPC, Raspberry Pi 4-lane pinout, top contact.
     - **Handling**: the latch is the flip-lock lever along the back of the connector, and it breaks easily. Open it by lifting the lever with a thumb or fingertip, not a fingernail, and stop as soon as it comes free – lifting it further pulls it off its shaft. Slide the cable in straight and all the way, parallel to the board, with the exposed contacts facing up. Close the lever by pressing it down with even pressure on both ends, without moving the cable; if the cable slips, open the lever and start again. Don't press the lever down with no cable in, and don't pull the cable out while the lever is closed (Hirose FH12 catalog, 2010.9, p. 19).
 - **BT201 RTC backup**: Keystone 2998 for 6.8 mm cells.
@@ -307,7 +307,7 @@ The stock `cam1` overlay doesn't drive J302's power enable (GPIO22), hence the `
 
 ### 6.8. Ethernet
 
-J401 carries pairs 0 and 1 of the CM5's Ethernet PHY for 10/100 operation. There are no magnetics on the board; they sit on the external switch. Pairs 2 and 3 are not connected, so Gigabit is not available. D401/D402 ESD752 protect the pairs. D105 shows the PHY activity (Ethernet_nLED3).
+J401 carries pairs 0 and 1 of the CM5's Ethernet PHY for 10/100 operation. There are no magnetics on the board; the port at the other end of the cable carries them, so a plain PicoBlade-to-RJ45 cable into a switch or PC works. Pairs 2 and 3 are not connected, so Gigabit is not available. D401/D402 ESD752 protect the pairs. D105 shows the PHY activity (Ethernet_nLED3).
 
 ### 6.9. RTC Backup
 
@@ -633,7 +633,7 @@ The power test points sit in one row: TP708 (bacBus 5V), TP104 (GND), TP707 (USB
 - **No VBUS overvoltage protection**: D802 clamps around 36 V (ESD751 datasheet, section 6.6), and U703's PVIN is rated 18 V absolute maximum (FS1603 datasheet p. 5). Use 5 V USB supplies only. Overvoltage protection is planned for v3r1 ([#94](https://codeberg.org/buildacubesat-project/bac-hardware/issues/94)).
 - **PCIe lane polarity**: see 6.5.
 - **eFuse status**: U701's PG and ~FLT only reach test points. A readout is planned for v3r1 ([#95](https://codeberg.org/buildacubesat-project/bac-hardware/issues/95)).
-- **Ethernet**: 10/100 only and without magnetics. Use an external switch or magnetics module.
+- **Ethernet**: 10/100 only. No magnetics on the board – the link relies on the magnetics of the switch or PC port at the other end of the cable, so the carrier side has no galvanic isolation.
 - **Payload power**: without R726 (flight builds), the CM5 is off until the EPS drives A_PAYLOAD_EN high. A latched eFuse fault is cleared by driving A_PAYLOAD_EN low (below 0.45 V) or removing power.
 - **Button temperature range**: SW101 and SW102 (Panasonic EVQPUC02K) are rated −20 to +70 °C (EVQPU datasheet p. 1), narrower than the rest of the board. v2r1 used the C&K KMS223GP LFG, which PCBWay can't source. A side-actuated switch rated −40 to +85 °C on the same footprint is still to be found.
 - **SYNC_PULSE** reaches GPIO14 through a series resistor, which limits the current into the RP1 while the CM5 is off and other nodes drive the line.
