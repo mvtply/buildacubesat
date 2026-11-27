@@ -112,7 +112,7 @@ static k_timeout_t receive_window(void)
 	return K_MSEC(next - clock);
 #else
 	/* Finite windows leave TX and status responsive. No flight MAC is implied. */
-	return K_MSEC(20);
+	return K_MSEC(CONFIG_ROCI_FORWARD_RX_WINDOW_MS);
 #endif
 }
 
@@ -137,7 +137,6 @@ static void air_task(void *a, void *b, void *c)
 	printk("FORWARD_BOOT endpoint=2 session=%u\n", link.session);
 	while (true) {
 		uint64_t now = (uint64_t)k_uptime_get();
-		int length = 0;
 
 		k_mutex_lock(&lock, K_FOREVER);
 		int error = link.error;
@@ -161,7 +160,7 @@ static void air_task(void *a, void *b, void *c)
 		}
 		if (roci_radio_check_tx_permission() == 0 && transmit_slot(&last_slot)) {
 			k_mutex_lock(&lock, K_FOREVER);
-			length = roci_link_next(&link, now, frame, sizeof(frame));
+			int length = roci_link_next(&link, now, frame, sizeof(frame));
 			k_mutex_unlock(&lock);
 			if (length > 0) {
 				int result = roci_radio_send(frame, (size_t)length);
@@ -174,16 +173,17 @@ static void air_task(void *a, void *b, void *c)
 				}
 			}
 		}
-		if (length <= 0) {
-			int received = roci_radio_receive(frame, sizeof(frame), receive_window());
+		/* Always listen after TX: a slow send can outlast the retry timer.
+		 * Retrying first would starve ACK reception until attempts run out.
+		 */
+		int received = roci_radio_receive(frame, sizeof(frame), receive_window());
 
-			if (received > 0) {
-				k_mutex_lock(&lock, K_FOREVER);
-				(void)roci_link_input(&link, frame, (size_t)received);
-				k_mutex_unlock(&lock);
-			} else {
-				radio_error(received);
-			}
+		if (received > 0) {
+			k_mutex_lock(&lock, K_FOREVER);
+			(void)roci_link_input(&link, frame, (size_t)received);
+			k_mutex_unlock(&lock);
+		} else {
+			radio_error(received);
 		}
 		k_sleep(K_MSEC(1));
 	}

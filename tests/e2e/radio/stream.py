@@ -9,7 +9,6 @@ import argparse
 import ctypes
 import hashlib
 import json
-import os
 from pathlib import Path
 import select
 import socket
@@ -27,6 +26,28 @@ def connect(host, port):
             if time.monotonic() >= deadline:
                 raise
             time.sleep(0.5)
+
+
+def decode_reply(reply, sequence, received, pending):
+    """Validate a single host-RPC reply before acknowledging or delivering bytes."""
+    if len(reply) < 7:
+        raise RuntimeError('Short RPC response')
+    accepted, incoming, length, error = struct.unpack('<HHBh', reply[:7])
+    if error or length > 200 or len(reply) != 7 + length:
+        raise RuntimeError(f'RPC failed or malformed: status={error} length={length}')
+    if accepted > sequence:
+        raise RuntimeError('Unexpected host acceptance sequence')
+    if length and incoming == 0:
+        raise RuntimeError('Unexpected host delivery sequence')
+    minimum = sequence - 1 if pending else sequence
+    if accepted < minimum or incoming < received:
+        return None  # A delayed reply must not roll progress back or deliver twice.
+    if length:
+        if incoming != received and (received == 65535 or incoming != received + 1):
+            raise RuntimeError('Unexpected host delivery sequence')
+    elif incoming != received:
+        raise RuntimeError('Host delivery sequence advanced without payload')
+    return accepted, incoming, reply[7:]
 
 
 def main():
@@ -92,24 +113,21 @@ def main():
                     raise RuntimeError("Host sequence exhausted; restart both endpoints")
                 sequence += 1
         reply = exchange(struct.pack('<HHB', sequence, received, len(pending)) + pending)
-        if reply is None:
+        decoded = None if reply is None else decode_reply(reply, sequence, received, bool(pending))
+        if decoded is None:
             if time.monotonic() - last_reply > 60:
-                raise RuntimeError("CSP RPC has not replied for 60 host seconds")
+                raise RuntimeError("Host RPC has made no valid reply for 60 host seconds")
             retries += 1
             time.sleep(0.02)
             continue
         last_reply = time.monotonic()
-        if len(reply) < 7:
-            raise RuntimeError('Short RPC response')
-        accepted, incoming, length, error = struct.unpack('<HHBh', reply[:7])
-        if error or length > 200 or len(reply) != 7 + length:
-            raise RuntimeError(f'RPC failed or malformed: status={error} length={length}')
+        accepted, incoming, payload = decoded
         if pending and accepted == sequence:
             sent_count += len(pending)
             pending = b''
-        if length:
-            if incoming == (received + 1) & 65535:
-                raw = decoder.decompress(reply[7:], 4096)
+        if payload:
+            if incoming != received:
+                raw = decoder.decompress(payload, 4096)
                 if decoder.unconsumed_tail:
                     raise RuntimeError('Lab decompression limit exceeded')
                 stream.sendall(raw)
@@ -117,8 +135,6 @@ def main():
                 received_hash.update(raw)
                 received = incoming
                 checkpoint('received', received_count, received_hash.hexdigest())
-            elif incoming != received:
-                raise RuntimeError('Unexpected host delivery sequence')
         if time.monotonic() - last_report > 1:
             status = dict(mode=args.mode, source_bytes=source_count, received_bytes=received_count,
                           accepted_compressed_bytes=sent_count, rpc_retries=retries)

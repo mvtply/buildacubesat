@@ -24,6 +24,10 @@ static size_t exchange(uint16_t sequence, uint16_t acknowledgement, uint8_t leng
 int main(void)
 {
 	assert(roci_link_init(&link, 7) == 0);
+	/* Sequence zero is reserved for empty initial polls, never a payload. */
+	assert(exchange(0, 0, 1) == 7);
+	assert(response[5] == (uint8_t)(uint16_t)(int16_t)-EPROTO);
+	assert(host.host_last == 0 && link.tx_count == 0);
 	/* Lost replies and repeated polls do not enqueue twice. */
 	assert(exchange(1, 0, 200) == 7);
 	assert(host.host_last == 1 && link.tx_count == 1);
@@ -47,6 +51,12 @@ int main(void)
 	assert(host.host_out == 1 && host.pending_length == 3);
 	assert(memcmp(response + 7, "abc", 3) == 0);
 	assert(exchange(4, 2, 0) == 10);
+	assert(response[5] == (uint8_t)(uint16_t)(int16_t)-EPROTO);
+	assert(host.pending_length == 3);
+	/* An invalid TX sequence cannot ACK away the queued uplink. */
+	assert(exchange(8, 1, 1) == 10);
+	assert(response[5] == (uint8_t)(uint16_t)(int16_t)-EPROTO);
+	assert(host.pending_length == 3);
 	assert(exchange(4, 0, 0) == 10);
 	assert(exchange(4, 1, 0) == 7);
 	assert(host.pending_length == 0);
@@ -69,5 +79,13 @@ int main(void)
 	assert(exchange(0, 1, 1) == 7);
 	assert(response[5] == (uint8_t)(uint16_t)(int16_t)-EOVERFLOW);
 	assert(host.host_last == UINT16_MAX && link.tx_count == ROCI_LINK_QUEUE_DEPTH);
+	/* RX host sequence exhaustion fails before consuming another queued message. */
+	host.host_out = UINT16_MAX;
+	host.pending_length = 0;
+	link.rx_count = 1;
+	link.rx[link.rx_head].length = 1;
+	assert(exchange(UINT16_MAX, UINT16_MAX, 0) == 7);
+	assert(response[5] == (uint8_t)(uint16_t)(int16_t)-EOVERFLOW);
+	assert(link.rx_count == 1);
 	return 0;
 }

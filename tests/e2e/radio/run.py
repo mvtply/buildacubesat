@@ -53,6 +53,7 @@ def main():
     # Render using the same registry, validation and shared CAN hub as #265.
     sys.path.insert(0, str(ROOT / 'tests/e2e'))
     from harness.scenario import render, ready
+    from harness.log_watch import LogErrorWatcher
     commands = render(config, args.vcan, out)
     scenario = out / 'scenario.resc'
     scenario.write_text(commands)
@@ -65,16 +66,14 @@ def main():
         children.append((name, process))
         return process
 
+    errors = LogErrorWatcher([out / 'renode.txt', out / 'ground-uart.txt',
+                              *[out / (n['slot'] + '-uart.txt') for n in config['nodes']]])
+
     def healthy():
         for name, process in children:
             if process.poll() is not None:
                 raise RuntimeError(f'{name} exited {process.returncode}; inspect {out}')
-        for path in [out / 'renode.txt', out / 'ground-uart.txt',
-                     *[out / (n['slot'] + '-uart.txt') for n in config['nodes']]]:
-            text = path.read_text(errors='replace') if path.exists() else ''
-            if any(marker in text.lower() for marker in
-                   ('exception', 'forward_fatal', 'there was an error', 'error while', '[error]', '[fatal]')):
-                raise RuntimeError(f'Simulator/firmware error in {path}')
+        errors.check()
 
     subprocess.run(['ip', 'link', 'add', 'dev', args.vcan, 'type', 'vcan'], check=True)
     subprocess.run(['ip', 'link', 'set', args.vcan, 'up'], check=True)

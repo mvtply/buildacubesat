@@ -378,9 +378,9 @@ class RadioTrafficTests(unittest.TestCase):
         self.assertEqual(checker._reassemble(frames[:1] + frames[2:], 11), [])
         self.assertEqual(checker._reassemble(frames[:1] + [frames[2], frames[1]] + frames[3:], 11), [])
 
-    def traffic(self, request_dst=8, request_port=19, reply_source_port=19, request_payload=bytes(5)):
+    def traffic(self, request_dst=8, request_port=19, reply_source_port=19, request_payload=bytes(5), reply_error=0):
         return (packet(1001, 26, request_dst, request_port, request_payload, source_port=32) +
-                packet(1002, 8, 26, 32, bytes(7), source_port=reply_source_port))
+                packet(1002, 8, 26, 32, bytes(5) + reply_error.to_bytes(2, 'little', signed=True), source_port=reply_source_port))
 
     def config(self):
         return dict(nodes=[dict(slot='mcu1', profile='radio-forward', address=8)], radio=dict(slot='mcu1'))
@@ -389,7 +389,7 @@ class RadioTrafficTests(unittest.TestCase):
         rep = checker.Report()
         self.assertEqual(checker.check_radio_bus(rep, self.config(), self.traffic()), 8)
         self.assertFalse(rep.failed(), rep.results)
-        for kwargs in (dict(request_dst=9), dict(request_port=20), dict(reply_source_port=18),
+        for kwargs in (dict(request_dst=9), dict(request_port=20), dict(reply_source_port=18), dict(reply_error=-110),
                        dict(request_payload=bytes([0, 0, 0, 0, 200]))):
             with self.subTest(kwargs=kwargs):
                 rep = checker.Report()

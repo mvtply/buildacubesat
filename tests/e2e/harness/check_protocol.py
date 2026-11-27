@@ -601,6 +601,8 @@ def check_radio_bus(rep, config, frames):
     responses = [p for port in range(32, 64) for p in _reassemble(replies, port)]
     rep.check('complete forwarding replies have bounded lengths', bool(responses) and all(
         7 <= len(p) <= 207 and p[4] <= 200 and len(p) == p[4] + 7 for p in responses))
+    rep.check('forwarding replies report no protocol or terminal errors', bool(responses) and all(
+        len(p) >= 7 and int.from_bytes(p[5:7], 'little', signed=True) == 0 for p in responses))
     return node
 
 

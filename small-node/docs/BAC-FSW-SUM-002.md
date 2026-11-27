@@ -379,7 +379,12 @@ Hardware session IDs use the CSPRNG and reject zero or an unavailable source;
 32-bit random IDs have a residual collision probability and do not provide
 anti-replay security. Session or sequence exhaustion requires an explicit
 restart; pending commands are not automatically replayed. Finite RX windows
-leave TX and status responsive. A validated flight MAC/duty-cycle policy remains
+leave status readable and give each TX attempt a receive turn before retrying,
+even when transmission takes longer than the retry timer. The non-Renode window
+is configured by `ROCI_FORWARD_RX_WINDOW_MS` (default 1000 ms); match it to the
+selected profile's airtime and margin. The synthetic slot scheduler chooses its
+own window. `small-node/tests/radio_forward_runtime` checks the real worker with
+a fake 600 ms TX and a configured receive window. A validated flight MAC/duty-cycle policy remains
 future work. The bench-only `ROCI_FORWARD_RENODE_SLOTS` option replaces the
 session source and schedule with synthetic test-control registers; never flash
 that image or the compile-test pinout on hardware.

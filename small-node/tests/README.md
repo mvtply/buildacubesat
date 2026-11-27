@@ -178,6 +178,9 @@ four tests red, each one the test written for that defect.
 - `radio_link`: standalone CMake/CTest cases for framing, fragments, retries,
   loss, duplicates, queues, CRC, ordering, reset/sequence failure and host RPC
   acknowledgement. Runs under ASan/UBSan on Linux through the E2E unit hook.
+- `radio_forward_runtime`: the real worker and CSP socket setup with fake radio
+  operations. A TX longer than the retry interval must still enter RX before
+  another attempt, using the configured finite receive window.
 - `radio_forward`: Renode-only ground modem fixture using the real service,
   driver and Semtech library. The spacecraft uses `small-node/app` with
   `radio_forward.conf`; `space.conf` only supplies synthetic simulation options.

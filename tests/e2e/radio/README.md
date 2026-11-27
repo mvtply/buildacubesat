@@ -44,8 +44,10 @@ graph TD
         end
 
         VCAN["Container-local vcan0"]
-        SBC_ADAPTER["SBC stream adapter<br>Test CSP address 26 / RPC to radio port 19<br>Lab compression / stream reconstruction"]
-        SBC["Native BacSbc / F Prime<br>CSP address 24"]
+        subgraph SBC_SIM["Satellite SBC simulation - native Linux, outside Renode"]
+            SBC_ADAPTER["SBC stream adapter<br>Test CSP address 26 / RPC to radio port 19<br>Lab compression / stream reconstruction"]
+            SBC["Native BacSbc / F Prime<br>CSP address 24"]
+        end
 
         GROUND_ADAPTER <-->|Emulated UART connection| UART
         CAN <-->|SocketCAN bridge| VCAN
@@ -57,6 +59,7 @@ graph TD
     GDS <-->|TCP over Docker network| GROUND_ADAPTER
 
     style GDS fill:#4a90d9,stroke:#2c5f8a,color:#fff
+    style SBC_SIM fill:#f3e8ff,stroke:#7c3aed,stroke-width:2px,color:#3b0764
     style SBC fill:#4a90d9,stroke:#2c5f8a,color:#fff
     style GROUND_FW fill:#5ba55b,stroke:#3a7a3a,color:#fff
     style SPACE_FW fill:#5ba55b,stroke:#3a7a3a,color:#fff
@@ -65,6 +68,9 @@ graph TD
     style GROUND_MODEL fill:#f7e9c1,stroke:#c77c25,color:#000
     style SPACE_MODEL fill:#f7e9c1,stroke:#c77c25,color:#000
 ```
+
+The SBC box is part of the satellite simulation and runs natively inside the
+E2E bench container. Renode hosts the spacecraft radio and ground-modem MCU guests.
 
 The portable core is `small-node/app/src/services/roci_radio_link.[ch]`.
 `roci_forward.c` integrates it into the radio-node app, and the ground fixture
@@ -119,8 +125,9 @@ not that an application executed it. BUSY does not confirm delivery.
 The core uses four-message TX and RX queues, one partial reassembly buffer,
 no heap allocation, ordered stop-and-wait fragments, duplicate rejection and
 piggyback acknowledgements. A full receiver withholds final acceptance and
-reports BUSY. Retries occur after 500 virtual milliseconds, with eight attempts
-without acknowledgement. BUSY restarts the loss retry budget, but a separate
+reports BUSY. A retry becomes due after 500 virtual milliseconds, with eight attempts
+without acknowledgement; the next receive/transmit opportunity determines when
+it is actually sent. BUSY restarts the loss retry budget, but a separate
 30-second virtual message deadline bounds a permanently blocked consumer.
 On exhaustion, the session fails explicitly and queued messages are not
 reported as delivered.
@@ -166,10 +173,22 @@ cmake -S tests/e2e/radio -B build/forward-adapter
 cmake --build build/forward-adapter -j2
 ```
 
+For the worker scheduling regression with a fake slow radio:
+
+```sh
+west build -b native_sim/native/64 small-node/tests/radio_forward_runtime \
+  -d build/forward-runtime -o=-j2 -- -DEXTRA_ZEPHYR_MODULES="$PWD/small-node"
+build/forward-runtime/zephyr/zephyr.exe
+```
+
 The ground image is a test fixture only. `space.conf` supplies test settings for
 the normal app; its name does not select a different application. The synthetic
 40 ms slots and session registers require the Renode model. Hardware needs its
-own verified devicetree, CSPRNG and link scheduling/airtime validation.
+own verified devicetree, CSPRNG and link scheduling/airtime validation. Outside
+the synthetic slots, `ROCI_FORWARD_RX_WINDOW_MS` defaults to 1000 ms; tune it to
+the selected profile's airtime and margin. RX always follows a TX attempt, even
+if that attempt outlasts the retry timer. A flight MAC and profile-derived
+RX/retry timing remain with #207.
 
 Build the native SBC with libcsp and its dictionary using the commands in the
 [E2E README](../README.md); these are not rebuilt by the runner. Initialize the
@@ -218,7 +237,9 @@ Each run gets a fresh directory under `build/runs/radio`; `latest` points to it.
 Read `ground-uart.txt`, `mcu1-uart.txt` (or `mcu2-uart.txt`), `packets.txt`,
 `candump.txt`, `bac-sbc.txt` and the two adapter status/checkpoint files.
 GDS files/logs are under `build/runs/radio/gds`. SIGINT/SIGTERM terminates child
-process groups, including adapters, and returns a signal exit status. Simulator
+process groups, including adapters, and returns a signal exit status. Log error
+monitoring reads newly appended bytes, including markers split across reads,
+and resets its position if a log is truncated or replaced. Simulator
 exceptions, a terminal link error or an unexpected child exit fail the run.
 
 The smoke test requires a new execution event back through GDS for each command,
@@ -262,8 +283,11 @@ a lost reply does not enqueue it twice. A full TX queue leaves the accepted
 sequence unchanged: the client retains and retries the chunk. Empty polls do
 not enqueue. A reply's uplink chunk remains pending until the client explicitly
 acknowledges that sequence; duplicate polls do not consume another chunk.
-Invalid lengths return no response. Out-of-order requests and terminal failures
-return an error. Sequences never wrap: restart both endpoints before exhaustion.
+Invalid lengths return no response. Payload sequence zero, out-of-order
+requests and future receive acknowledgements return an error without changing
+the queued message/acknowledgement state. Terminal link failures return an error
+too. The host adapter ignores stale replies and rejects impossible future or wrapped
+acceptance/delivery sequences before acknowledging or delivering bytes. Sequences never wrap: restart both endpoints before exhaustion.
 
 Accepted means enqueued locally. RF delivery is separately counted when the
 peer acknowledges its queue acceptance; neither is application execution.

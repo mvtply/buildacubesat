@@ -61,13 +61,14 @@ config BAC_NODE_EPS
 	  (#56 and #57).
 
 config ROCI_NODE_RADIO
-	bool "Radio node application (no radio backend yet)"
+	bool "Radio node application"
 	depends on LIBCSP && GPIO
 	select ROCI_RADIO_SERVICE
 	help
-	  Run CSP heartbeat and housekeeping services while the LR2021 driver
-	  is being developed (issue #172). The radio reports unavailable and
-	  cannot transmit. No radio hardware is required to run this mode.
+	  Run CSP heartbeat and housekeeping services, with an optional LR2021
+	  backend and stream forwarder. Without a backend, the radio reports
+	  unavailable while CAN services remain active. No radio hardware is
+	  required for the default foundation configuration.
 
 endchoice
 
@@ -140,6 +141,18 @@ config ROCI_FORWARD_CLIENT_ADDRESS
 	depends on ROCI_RADIO_FORWARD
 	default BAC_PEER_ADDRESS
 	range 1 62
+
+config ROCI_FORWARD_RX_WINDOW_MS
+	int "Forwarding receive window (ms)"
+	depends on ROCI_RADIO_FORWARD
+	default 1000
+	range 10 15000
+	help
+	  Finite listen window after each TX attempt or idle poll. It must cover
+	  the selected profile's packet airtime and scheduling margin; the default
+	  is for the current SF7/125 kHz settings, not every supported profile.
+	  The synthetic Renode slot scheduler supplies its own window instead.
+	  Profile-derived timing and a validated flight MAC remain with #207.
 
 config ROCI_FORWARD_RENODE_SLOTS
 	bool "Synthetic Renode slots and session source (never hardware)"
