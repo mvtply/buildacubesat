@@ -439,3 +439,12 @@ GDS integration and automated command
 round trips for telecommand on port 12, SYNC on 9 and parameter read on 13
 remain follow-ups under #128. The radio profile here tests CAN participation;
 it does not model the LoRa ground link or photo capture.
+
+## Optional radio and GDS integration
+
+The default Compose service and seven MCU combinations above remain satellite-only.
+The opt-in [radio/GDS setup](radio/README.md) uses the same TOML loader, firmware
+profile registry, shared CAN hub and protocol checker. `radio-gds.toml` selects
+the normal radio-node application in MCU1 and a separate simulated ground modem;
+EPS and MCU2 can be added using the node tables from the satellite presets.
+The GDS commands then traverse the simulated radio link in both directions.

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+common:
+  platform_allow: [native_sim/native/64]
+  tags: [small-node, radio]
+tests:
+  roci.radio.input_fault: {}
+  roci.radio.input_fault_latch:
+    extra_configs:
+      - CONFIG_ROCI_RADIO_RF_EN_LATCH=y

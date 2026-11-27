@@ -34,6 +34,10 @@ PROFILES = {
         slots=("mcu1", "mcu2"), platform="micromod_stm32f405", performance_mips=168,
         uart="usart1", checks=DEFAULT_CHECKS,
     ),
+    "radio-forward": FirmwareProfile(
+        slots=("mcu1", "mcu2"), platform="micromod_stm32f405", performance_mips=168,
+        uart="usart1", checks=DEFAULT_CHECKS,
+    ),
 }
 
 

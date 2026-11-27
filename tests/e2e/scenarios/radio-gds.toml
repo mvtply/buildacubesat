@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# Full app in MCU1 plus a simulated ground modem; add EPS/MCU2 as in all.toml.
+[sbc]
+binary = "../../../build/native/bin/Linux/BacSbc"
+
+[nodes.mcu1]
+profile = "radio-forward"
+elf = "../../../build/radio-forward/zephyr/zephyr.elf"
+
+[radio]
+slot = "mcu1"
+ground_elf = "../../../build/ground/zephyr/zephyr.elf"
+adapter = "../../../build/forward-adapter/libforward_csp.so"
+gds_host = "bac-gds"

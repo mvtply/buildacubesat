@@ -1,8 +1,8 @@
 # BAC-FSW-SUM-002 – Radio Node Build and Simulation Guide
 
 **Document ID:** BAC-FSW-SUM-002
-**Version:** 0.4.3 (Draft)
-**Date:** 2026-11-17
+**Version:** 0.5.0 (Draft)
+**Date:** 2026-11-27
 **Status:** Draft – optional LR2021 software backend; physical carrier/radio validation pending
 **License:** CC BY-SA 4.0
 
@@ -356,7 +356,44 @@ synthetic 60-second ceiling. There is no LoRa airtime, interference, collision,
 range or propagation model, and the two guests exchange packets directly.
 No CAN, SBC, ground modem or GDS participates in this test.
 
-### 7.2 Native F Prime over CAN
+### 7.2 Radio forwarding and GDS E2E
+
+Rocinante's optional forwarding service runs inside the normal radio-node app,
+not a replacement spacecraft test application. Append `radio_forward.conf`
+after `radio_node.conf`, the slot overlay and `radio_lr2021.conf` to build it.
+It starts after the radio and CAN services; an unavailable backend or session
+source leaves heartbeat and housekeeping running without enabling forwarding.
+The setting defaults off. The operational RF_EN latch remains disabled; this
+change does not implement the cease-emission policy from #226.
+
+The proposed stream service uses CSP port 19, pending maintainer allocation,
+and only accepts the configured `ROCI_FORWARD_CLIENT_ADDRESS` (normally the
+SBC). That check is not authentication. It carries opaque chunks, not an
+arbitrary CSP routing tunnel. Four-message TX/RX queues, fragmentation, CRC,
+ACKs, bounded retries, duplicate rejection and backpressure are implemented in
+`roci_radio_link`; ACK means acceptance into the receiver queue, not command
+execution. `roci_forward_get_status()` exposes queue depth, delivery/retry/error
+counters locally; this does not extend the on-wire housekeeping packet.
+
+Hardware session IDs use the CSPRNG and reject zero or an unavailable source;
+32-bit random IDs have a residual collision probability and do not provide
+anti-replay security. Session or sequence exhaustion requires an explicit
+restart; pending commands are not automatically replayed. Finite RX windows
+leave TX and status responsive. A validated flight MAC/duty-cycle policy remains
+future work. The bench-only `ROCI_FORWARD_RENODE_SLOTS` option replaces the
+session source and schedule with synthetic test-control registers; never flash
+that image or the compile-test pinout on hardware.
+
+See the [radio E2E guide](../../tests/e2e/radio/README.md) for build commands,
+the provisional packet contract, failure semantics, logs and the diagram.
+It connects GDS through a simulated ground modem and LR2021 pair to the actual
+radio-node app, CAN and native SBC. The existing multi-node runner chooses the
+satellite nodes through TOML. TCP/UART/CSP stream adapters and zlib compression
+are explicit test fixtures; a native F Prime radio transport, physical ground
+modem, authentication, photo/file transfer and profile-derived airtime (#207)
+are not provided by this integration.
+
+### 7.3 Native F Prime over CAN
 
 `renode/scripts/radio-socketcan.resc` boots the ARM firmware on the existing
 MicroMod model and bridges CAN to Linux SocketCAN. After building `build-radio`
@@ -410,11 +447,11 @@ liveness deadlines.
 ## 8. Hardware Limitations and Follow-Up
 
 The optional driver is a software implementation, not a hardware-validated
-Ebyte board support package. There is no verified carrier SPI/GPIO overlay or
-integrated CAN/CSP-to-LoRa data path yet. Remaining hardware work includes
+Ebyte board support package. There is no verified carrier SPI/GPIO overlay. The optional CAN/CSP-to-LoRa
+data path is exercised in simulation, not validated on physical hardware. Remaining hardware work includes
 final BUSY/reset/IRQ routing, RF-switch/DIO and PA settings, Ebyte SDK/licensing
 clarification, TX/RX against actual radios, timeout recovery, RF_EN read failures
-and measured inhibit/abort behaviour. STM32U5 build/board coverage remains a
+on physical hardware and measured inhibit/abort behaviour. STM32U5 build/board coverage remains a
 follow-up. This work does not close issue #172.
 
 The pinned Semtech dependency and its original Clear BSD licence are documented
@@ -424,8 +461,8 @@ code is Apache-2.0. This is not an upstream Zephyr driver submission.
 The minimal Renode smoke test in section 7.1 derives from the #173 experiment;
 run-specific results belong in the PR review record. Its synthetic command
 acceptance and packet exchange cannot establish physical module compatibility.
-Broader simulated-link/ground-modem/E2E integration remains separate work.
-The CAN-only entry point in section 7.2 is independent of the driver smoke test.
+The optional ground-modem/E2E integration is described in section 7.2.
+The CAN-only entry point in section 7.3 is independent of the driver smoke test.
 
 The MicroMod STM32F405 HSE is confirmed at **12 MHz** and the processor board
 target was corrected in [PR #191](https://codeberg.org/buildacubesat-project/bac-software/pulls/191).
@@ -456,3 +493,5 @@ bench validation. Renode radio modeling is discussed separately in issue #173.
 | 0.4.1 | 2026-11-09 | Clarified interim live RF_EN checks, the enable-latch follow-up (#208) and placeholder air-interface defaults (#207). |
 | 0.4.2 | 2026-11-16 | #208: readable status during RX, finite receive windows, separate RX timeout counts, configuration caching, explicit recovery, pinned-vendor checksum hook and smoke image CI coverage; optional RAM-only RF_EN latch defaults off, with operational enablement and cease-emission remaining separate. |
 | 0.4.3 | 2026-11-17 | #248 review: enforce latch bench/test gating, detect chip resets, bound bench cache age and disable reuse operationally pending thermal validation, distinguish RX transport errors, and strengthen independent sequence and Renode regression checks. |
+
+| 0.5.0 | 2026-11-27 | Opt-in radio-app forwarding, unreadable RF_EN regressions and selectable-node radio/GDS simulation. |

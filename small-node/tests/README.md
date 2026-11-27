@@ -168,3 +168,18 @@ it go red, and revert. A test nobody has seen fail is decoration, and this
 suite was checked that way: swapping the 5V and 3V3 rail cases, inverting the
 charger standby, and changing the divider numerator from 6625 to 6600 turned
 four tests red, each one the test written for that defect.
+
+## Radio transport tests
+
+- `radio_input_fault`: a fake GPIO returns actual `-EIO`/`-EWOULDBLOCK` read
+  failures through the GPIO API. The real service must not call the LoRa send
+  backend before permission is established; the opt-in latch variant checks
+  its existing post-release behavior too.
+- `radio_link`: standalone CMake/CTest cases for framing, fragments, retries,
+  loss, duplicates, queues, CRC, ordering, reset/sequence failure and host RPC
+  acknowledgement. Runs under ASan/UBSan on Linux through the E2E unit hook.
+- `radio_forward`: Renode-only ground modem fixture using the real service,
+  driver and Semtech library. The spacecraft uses `small-node/app` with
+  `radio_forward.conf`; `space.conf` only supplies synthetic simulation options.
+
+The full shared-CAN/GDS harness lives under `tests/e2e/radio`; see its README.

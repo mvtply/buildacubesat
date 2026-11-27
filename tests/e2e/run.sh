@@ -59,6 +59,11 @@ done
 if [ -n "$SCENARIO" ]; then
     [ -z "$EPS_ELF$SBC_BIN$VCAN2$INTERVAL_OVERRIDE" ] || { echo "--scenario cannot be combined with --eps-elf, --sbc-bin, --vcan2 or publication interval flags" >&2; exit 2; }
     SBC_BIN="$(python3 "$REPO_ROOT/tests/e2e/harness/scenario.py" "$SCENARIO" --out "$OUT_DIR" --vcan "$VCAN")"
+    if python3 -c 'import json,sys; sys.exit("radio" not in json.load(open(sys.argv[1])))' "$OUT_DIR/scenario.json"; then
+        RADIO_ARGS=(--manifest "$OUT_DIR/scenario.json" --out "$OUT_DIR" --vcan "$VCAN")
+        if [ "$INTERACTIVE" -eq 0 ]; then RADIO_ARGS+=(--seconds "$SECONDS_TO_RUN"); fi
+        exec python3 -u "$REPO_ROOT/tests/e2e/radio/run.py" "${RADIO_ARGS[@]}"
+    fi
 else
     # DEPRECATED: compatibility with the original EPS-only CLI. Remove this
     # branch, its dedicated .resc dispatch and checker path after scenario

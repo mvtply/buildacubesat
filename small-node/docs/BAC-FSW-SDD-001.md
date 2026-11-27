@@ -1,8 +1,8 @@
 # Build a CubeSat – Flight Software Architecture
 
 **Document ID:** BAC-FSW-SDD-001
-**Version:** 0.4.6 (Draft)
-**Date:** 2026-11-16
+**Version:** 0.4.7 (Draft)
+**Date:** 2026-11-27
 **Status:** Draft – Community Review
 **License:** CC BY-SA 4.0
 
@@ -385,6 +385,18 @@ For the Dev Kit the SBC holds the OBC role. The OBC is a role, not a node: small
 ### 3.3 MCU-1 – Microcontroller Unit 1
 
 **Role:** Primary radio communications and navigation subsystem.
+
+The optional Rocinante stream-forwarding implementation is enabled by
+`ROCI_RADIO_FORWARD` in the normal radio-node app; it is off by default.
+It connects a source-filtered CSP client to bounded LoRa TX/RX queues, with
+framing, fragmentation, acknowledgements, retries and duplicate rejection.
+CSP port 19 and the v1 stream format are proposals pending maintainer review,
+not a replacement for the encoding design in section 6.3. Queue acceptance,
+peer delivery and application execution remain separate observations.
+[BAC-FSW-SUM-002 section 7.2](BAC-FSW-SUM-002.md#72-radio-forwarding-and-gds-e2e)
+describes its limits and the shared-CAN/GDS simulation. The radio air profile
+(#207), operational cease-emission policy (#226), authenticated transport and
+hardware validation remain separate.
 
 > **Note:** MCU role assignments are preliminary and based on the habSat-25.1 test flight configuration. The community may reassign roles as the orbital architecture matures.
 
@@ -1507,6 +1519,7 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | 0.4.4 | 2026-11-12 | G. Ito | SBC application components: HkCollector reads the BNO086 over SPI1, the v2 carrier's bus for it, and its status says what is left: the reads on the carrier. |
 | 0.4.5 | 2026-11-12 | G. Ito | R11: the SBC fails over the same way as the EPS, one way on a CAN 1 bus off. §5.5 and R11: an open CAN 1 raises no bus off, so neither node fails over on it; the heartbeat-driven switchover is for that case. |
 | 0.4.6 | 2026-11-16 | G. Ito | §9 Tier 1: the power threshold alerts take the same queue and sender, so neither alert port holds the health loop and its watchdog pulses. |
+| 0.4.7 | 2026-11-27 | Tiago Cabrita | §3 MCU-1: optional radio-app stream forwarding, provisional CSP port and queue/delivery semantics; selectable-node radio/GDS simulation in SUM-002. |
 
 ---
 

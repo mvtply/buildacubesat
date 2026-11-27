@@ -124,6 +124,32 @@ config ROCI_RADIO_LORA_BACKEND
 	  Opt-in real backend. The devicetree must supply a lora0 alias.
 	  RF_EN remains required for TX; an absent input denies permission.
 
+config ROCI_RADIO_FORWARD
+	bool "Bounded radio stream forwarding service"
+	depends on ROCI_NODE_RADIO && ROCI_RADIO_LORA_BACKEND && LIBCSP
+	default n
+	help
+	  Run the proposed v1 stream protocol on CSP port 19. One configured
+	  client may enqueue chunks and poll accepted uplink chunks. The link
+	  handles fragmentation, bounded queues, ACKs, retries and backpressure.
+	  This is an opt-in protocol proposal, not an allocated flight service.
+	  Hardware requires a CSPRNG and a validated module/carrier configuration.
+
+config ROCI_FORWARD_CLIENT_ADDRESS
+	int "CSP address permitted to use the forwarder"
+	depends on ROCI_RADIO_FORWARD
+	default BAC_PEER_ADDRESS
+	range 1 62
+
+config ROCI_FORWARD_RENODE_SLOTS
+	bool "Synthetic Renode slots and session source (never hardware)"
+	depends on ROCI_RADIO_FORWARD && BAC_BENCH_IMAGE
+	default n
+	help
+	  Use the Renode test-control registers for a per-run session ID and
+	  alternating 40 ms slots. This is a test schedule, not a flight MAC
+	  or profile-derived airtime. The ground test guest occupies slot 1.
+
 config ROCI_RADIO_RF_EN_LATCH
 	bool "Experimental RF_EN release latch (verification only)"
 	depends on ROCI_RADIO_SERVICE && (BAC_BENCH_IMAGE || ZTEST)

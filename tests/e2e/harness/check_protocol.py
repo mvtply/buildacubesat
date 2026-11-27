@@ -58,6 +58,8 @@ PORT_TIME = 10
 PORT_HK = 11
 PORT_PWR_ALERT = 16
 PORT_FDIR = 17
+PORT_RADIO_FORWARD = 19
+RADIO_ADAPTER = 26  # Test adapter only; not a flight node allocation.
 
 # Mirrors BAC_PORT_MAX in shared/include/bac/csp_ports.h
 PORT_MAX_BIND = 31
@@ -110,6 +112,7 @@ class Frame:
         return {
             "src": (ext >> CFP2_SRC_OFFSET) & CFP2_SRC_MASK,
             "dport": (ext >> CFP2_DPORT_OFFSET) & CFP2_DPORT_MASK,
+            "sport": (ext >> 6) & 0x3F,
         }
 
 
@@ -281,22 +284,37 @@ def expected_frames(payload_len):
     return 1 + ((payload_len - first) + 7) // 8
 
 
-def _fragment_runs(frames, dport):
-    """Frame counts of each packet that began on the given destination port."""
-    runs = []
-    # Packets interleave across buses and senders; each pair reassembles on its own.
+def _complete_packets(frames, dport):
+    """CFP2 connection identity includes priority, destination, sender and SC.
+
+    Bits 0..4 are begin/end and the rolling fragment counter. Keeping the
+    remaining CAN ID matches libcsp's CFP2_ID_CONN_MASK, plus the interface.
+    Concurrent packets from one sender must not replace each other's buffers.
+    """
     current = {}
     for f in frames:
-        key = (f.iface, f.sender)
+        key = (f.iface, f.can_id >> 5)
+        counter = (f.can_id >> 2) & 7
         if f.begin:
             ext = f.header_extension
-            current[key] = 1 if ext and ext["dport"] == dport else None
+            current[key] = ([bytearray(f.data[4:]), 1, 1]
+                            if ext and ext["dport"] == dport and counter == 0 else None)
         elif current.get(key) is not None:
-            current[key] += 1
+            packet = current[key]
+            if counter != packet[2]:
+                current.pop(key)
+                continue
+            packet[0] += f.data
+            packet[1] += 1
+            packet[2] = (counter + 1) & 7
         if current.get(key) is not None and f.end:
-            runs.append(current[key])
-            current[key] = None
-    return runs
+            data, count, _ = current.pop(key)
+            yield f.ts, bytes(data), count
+
+
+def _fragment_runs(frames, dport):
+    """Frame counts of complete packets on the given destination port."""
+    return [count for _, _, count in _complete_packets(frames, dport)]
 
 
 def check_delivery(rep, frames, log, node=NODE_EPS):
@@ -325,19 +343,7 @@ def _reassemble(frames, dport):
 
 def _reassemble_timed(frames, dport):
     """Complete packets with the host timestamp of their final CAN frame."""
-    packets = []
-    current = {}
-    for f in frames:
-        key = (f.iface, f.sender)
-        if f.begin:
-            ext = f.header_extension
-            current[key] = bytearray(f.data[4:]) if ext and ext["dport"] == dport else None
-        elif current.get(key) is not None:
-            current[key] += f.data
-        if current.get(key) is not None and f.end:
-            packets.append((f.ts, bytes(current[key])))
-            current[key] = None
-    return packets
+    return [(ts, data) for ts, data, _ in _complete_packets(frames, dport)]
 
 
 CHECKPOINT_RE = re.compile(r"E2E_CHECKPOINT (start|end) ([0-9.]+) ([0-9.]+)")
@@ -567,6 +573,37 @@ def check_failover(rep, frames, log, vcan, vcan2):
     rep.check("time message sent on CAN 2", len(time_msgs) > 0, f"{len(time_msgs)} packets")
 
 
+def check_radio_bus(rep, config, frames):
+    radio = config.get('radio')
+    if radio is None:
+        return None
+    selected = [n for n in config['nodes'] if n['slot'] == radio.get('slot')
+                and n['profile'] == 'radio-forward']
+    rep.begin('Radio adapter:')
+    if len(selected) != 1:
+        rep.check('radio slot selects the forwarding application', False)
+        return None
+    node = selected[0]['address']
+    requests = [f for f in frames if f.sender == RADIO_ADAPTER]
+    replies = [f for f in frames if f.sender == node and f.dst == RADIO_ADAPTER]
+    request_headers, reply_headers = _exts(requests), _exts(replies)
+    rep.check('adapter addresses only the selected radio',
+              bool(requests) and {f.dst for f in requests} == {node})
+    rep.check('adapter requests use the forwarding contract', bool(request_headers) and all(
+        e['src'] == RADIO_ADAPTER and e['dport'] == PORT_RADIO_FORWARD
+        and 32 <= e['sport'] <= 63 for e in request_headers))
+    rep.check('radio replies target client ephemeral ports', bool(reply_headers) and all(
+        e['src'] == node and e['sport'] == PORT_RADIO_FORWARD
+        and 32 <= e['dport'] <= 63 for e in reply_headers))
+    payloads = _reassemble(requests, PORT_RADIO_FORWARD)
+    rep.check('complete forwarding requests have bounded lengths', bool(payloads) and all(
+        5 <= len(p) <= 205 and p[4] <= 200 and len(p) == p[4] + 5 for p in payloads))
+    responses = [p for port in range(32, 64) for p in _reassemble(replies, port)]
+    rep.check('complete forwarding replies have bounded lengths', bool(responses) and all(
+        7 <= len(p) <= 207 and p[4] <= 200 and len(p) == p[4] + 7 for p in responses))
+    return node
+
+
 def check_scenario(config, frames, log, renode_log):
     """Check each selected slot separately; a healthy peer cannot hide a dead one."""
     rep = Report()
@@ -580,11 +617,14 @@ def check_scenario(config, frames, log, renode_log):
         rep.begin("Scenario:")
         rep.check("supported firmware profiles selected", False, str(exc))
         return rep.render()
+    radio_node = check_radio_bus(rep, config, frames)
     addresses = {n["address"] for n in config["nodes"]}
     rep.begin("Shared deployment:")
     check_deployment_health(rep, log)
     rep.begin("Shared bus:")
     unknown = {f.sender for f in frames} - addresses - {NODE_SBC}
+    if radio_node is not None:
+        unknown.discard(RADIO_ADAPTER)
     rep.check("only selected sources transmitted", not unknown, f"unexpected sources {sorted(unknown)}")
     sbc_destinations = {f.dst for f in frames if f.sender == NODE_SBC}
     rep.check("SBC addressed selected nodes", not sbc_destinations - addresses,
@@ -598,7 +638,9 @@ def check_scenario(config, frames, log, renode_log):
         rep.begin(f"{selected['slot']} ({selected['profile']}, address {node}):")
         # Keep both directions for this peer only. Do not filter by destination
         # on the uplink: an incorrectly addressed node must still fail checks.
-        peer = [f for f in frames if f.sender == node or (f.sender == NODE_SBC and f.dst == node)]
+        peer = [f for f in frames
+                if (f.sender == node and not (node == radio_node and f.dst == RADIO_ADAPTER))
+                or (f.sender == NODE_SBC and f.dst == node)]
         observed = check_run_health(rep, peer, renode_log,
                                     selected["heartbeat_ms"], selected["hk_ms"], node=node,
                                     checks=profile.checks)

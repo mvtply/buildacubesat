@@ -12,13 +12,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from harness import check_protocol as checker
 
 
-def packet(ts, sender, dst, port, payload, iface="vcan0"):
-    ext = ((sender << 18) | (port << 12)).to_bytes(4, "big")
+def packet(ts, sender, dst, port, payload, iface="vcan0", source_port=0, packet_id=0):
+    ext = ((sender << 18) | (port << 12) | (source_port << 6)).to_bytes(4, "big")
     chunks = [ext + payload[:4]]
     chunks.extend(payload[i:i + 8] for i in range(4, len(payload), 8))
     frames = []
     for i, chunk in enumerate(chunks):
-        can_id = (dst << 13) | (sender << 7) | ((i % 8) << 2)
+        can_id = (dst << 13) | (sender << 7) | ((packet_id & 3) << 5) | ((i % 8) << 2)
         can_id |= 2 if i == 0 else 0
         can_id |= 1 if i == len(chunks) - 1 else 0
         frames.append(checker.Frame(ts, can_id, chunk, iface))
@@ -357,3 +357,41 @@ class RunHealthTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RadioTrafficTests(unittest.TestCase):
+    def test_same_sender_interleaved_packets_keep_cfp2_identity(self):
+        hk = packet(1001, 8, 24, 11, bytes(range(64)), packet_id=0)
+        reply = packet(1001, 8, 26, 32, bytes(207), source_port=19, packet_id=1)
+        frames = [hk[0], *reply, *hk[1:]]
+        self.assertEqual(checker._reassemble(frames, 11), [bytes(range(64))])
+        self.assertEqual(checker._fragment_runs(frames, 11), [9])
+        self.assertEqual(checker._reassemble(frames, 32), [bytes(207)])
+        # Destination alone is insufficient: simultaneous same-peer packets
+        # also have distinct sender counters.
+        other = packet(1001, 8, 24, 11, bytes(64), packet_id=1)
+        interleaved = [f for pair in zip(hk, other) for f in pair]
+        self.assertEqual(checker._reassemble(interleaved, 11), [bytes(range(64)), bytes(64)])
+
+    def test_missing_or_reordered_fragment_is_not_a_complete_packet(self):
+        frames = packet(1001, 8, 24, 11, bytes(64))
+        self.assertEqual(checker._reassemble(frames[:1] + frames[2:], 11), [])
+        self.assertEqual(checker._reassemble(frames[:1] + [frames[2], frames[1]] + frames[3:], 11), [])
+
+    def traffic(self, request_dst=8, request_port=19, reply_source_port=19, request_payload=bytes(5)):
+        return (packet(1001, 26, request_dst, request_port, request_payload, source_port=32) +
+                packet(1002, 8, 26, 32, bytes(7), source_port=reply_source_port))
+
+    def config(self):
+        return dict(nodes=[dict(slot='mcu1', profile='radio-forward', address=8)], radio=dict(slot='mcu1'))
+
+    def test_radio_rpc_is_checked_before_normal_peer_filtering(self):
+        rep = checker.Report()
+        self.assertEqual(checker.check_radio_bus(rep, self.config(), self.traffic()), 8)
+        self.assertFalse(rep.failed(), rep.results)
+        for kwargs in (dict(request_dst=9), dict(request_port=20), dict(reply_source_port=18),
+                       dict(request_payload=bytes([0, 0, 0, 0, 200]))):
+            with self.subTest(kwargs=kwargs):
+                rep = checker.Report()
+                checker.check_radio_bus(rep, self.config(), self.traffic(**kwargs))
+                self.assertTrue(rep.failed(), 'incorrect radio traffic must not be ignored')
