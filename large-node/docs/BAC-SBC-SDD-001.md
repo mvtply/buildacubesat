@@ -1,7 +1,7 @@
 # BAC-SBC-SDD-001 – SBC Software Design Description
 
 **Document ID:** BAC-SBC-SDD-001
-**Version:** 0.10.12 (Draft)
+**Version:** 0.10.13 (Draft)
 **Date:** 2026-11-21
 **Status:** Draft – aarch64 Yocto image, networking, GDS and RAUC A/B OTA validated on CM5 hardware
 **License:** CC BY-SA 4.0
@@ -78,7 +78,11 @@ The TCAL9538 carries A_EPS_OK (P0), SAFE_MODE (P1), A_3V3_BKP_EN (P2), HDRM_EN
 (P3), RF_EN (P4), PMUX1_ST and PMUX2_ST (P5 and P6) and M.2_PWR_OK (P7), all
 inputs: the EPS alone drives the bacBus control lines and the carrier reads them
 (carrier README §6.3, #209), so the image leaves the eight ports as the expander
-starts, inputs. Only a stack without an EPS would make P2 to P4 outputs, with
+starts, inputs, named after the schematic by the `bac-tcal9538` overlay (`gpio-line-names`,
+no interrupt, since a 1 Hz read is enough). With the pull-ups of v2r2 (R908 and R909, on the
+CM5's +3V3), PMUX1_ST reads 1 on USB power and 0 on the bus, and PMUX2_ST reads 1 with the M.2
+rail from the PoL and also with no M.2 rail, so it reads together with M.2_PWR_OK; on v2r1 the
+two float. Only a stack without an EPS would make P2 to P4 outputs, with
 the pull-downs v2r2 has footprints for (R905 to R907, DNP) holding the lines low
 until it does. GPIO14 and GPIO15 cannot be UART0 on this carrier, so the
 image turns uart0 off and puts the kernel console on the system UART
@@ -448,7 +452,7 @@ systemd service. The whole platform is delivered and updated as an A/B image.
 | Sensors | `bac-sensors.cfg` | `ina2xx` (INA260 ×2) on v1r1; the v2 carrier has no current sensor (bac-hardware #44); the RP1's DesignWare I2C controller built in, for I2C_1 (`/dev/i2c-1`, the TCAL9538 and the FS1603) |
 | Input pulls | `gpio=12,15=ip,pn` | GPIO12 (BNO086 H_INTN, R606 100k pull-up) and GPIO15 (TCAL9538 ~INT, R901 10k pull-up) as inputs with no RP1 pull: the RP1 starts them with a pull-down, which held H_INTN near 1.1 V while the IMU was in reset |
 | SPI1 | `dtoverlay=spi1-2cs` | BNO086 on `/dev/spidev1.0`, FRAM on `/dev/spidev1.1` (`kernel-module-spidev`) |
-| Control lines | `dtoverlay=pca953x,addr=0x70,pca9538` | TCAL9538 as a gpiochip (`kernel-module-gpio-pca953x`), `libgpiod-tools` in the image; nothing drives its lines, which are inputs while an EPS is in the stack |
+| Control lines | `dtoverlay=bac-tcal9538` | TCAL9538 as a gpiochip (`kernel-module-gpio-pca953x`), its eight lines named as on the schematic, `libgpiod-tools` in the image; nothing drives its lines, which are inputs while an EPS is in the stack |
 | Console and fan | `enable_uart=0`, `dtparam=uart0=off`, `dtparam=cooling_fan=off`, `console=ttyAMA10` | GPIO14/15 stay SYNC_PULSE and the expander's ~INT (`enable_uart=1` turns UART0 back on after the dtparam), GPIO45 stays the watchdog WDI |
 | RTC cell | `dtparam=rtc_bbat_vchg=3000000` | The CM5 PMIC charges the RTC backup cell at 3.0 V: on the carrier the rechargeable Seiko MS621T (BT201), through R201 (1k) in series, which holds the charge current to 1 mA at 2 V, 0.4 mA at 2.6 V and 0.2 mA at 2.8 V, and D201 removed (bac-hardware #91); the v2r1 boards have R201 and D201 unfitted (bac-hardware #87). A CM5 charges no cell by default; a board with a primary cell, such as the CR2032 the CM5 IO board's socket is specified for, must not run with it |
 | M.2 UART | `dtoverlay=uart2-pi5` | UART2 on GPIO4/5 |
@@ -518,9 +522,15 @@ host keys, which stay the same in both slots, and root's `authorized_keys`, and
 in `/data/timesync` the clock systemd-timesyncd saves, through a `BindPaths` of
 its unit, so an update to the other slot starts from the latest saved time and
 not from the older one that slot kept. `bac-timesync-data.service` makes that
-directory only on a mounted `/data`, after `data.mount`. Without `/data` mounted
-the journal stays in RAM, the host keys are made on the rootfs and timesyncd
-keeps its clock in the slot.
+directory only on a mounted `/data`, after `data.mount`.
+Each slot's machine-id names its journal directory, so at boot `bac-journal-prune`
+removes the directories of machine-ids neither slot has, the dead ones each update
+leaves (#257), and removes nothing when it cannot read the other slot's id.
+`/data/boot/config-user.txt` holds the user's options for `config.txt`, which ends
+with an include of it after a bare `dtoverlay=`: the bundle's hook copies it into the
+firmware slot RAUC writes, and `bac-config-user` into the running one for the next boot.
+Without `/data` mounted the journal stays in RAM, the host keys are made on the rootfs
+and timesyncd keeps its clock in the slot.
 
 A bundle's version is the `projectVersion` of the BacSbc it packages, the
 `git describe` string that F Prime writes into the dictionary, so
@@ -607,3 +617,4 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 | 0.10.10 | 2026-11-18 | Gui (community) | §10.1 the RTC cell: the CM5 PMIC charges the carrier's MS621T at 3.0 V (`dtparam=rtc_bbat_vchg=3000000`), as measured on board 1 (bac-hardware #90), with R201 and D201 unfitted (bac-hardware #87); `v4l-utils` and `media-ctl` in `packagegroup-bac-bringup` for the camera bench (bac-hardware #90). |
 | 0.10.11 | 2026-11-19 | Gui (community) | §10.1 DHCP on eth0 and wlan0 with the interface's MAC as the client ID: networkd's default derives from the machine-id, which each RAUC slot has of its own, so the address changed with every update (#247). |
 | 0.10.12 | 2026-11-21 | Gui (community) | §4.1 a `BAC_CAN_IF2` the hardware lacks gives `CAN2_ABSENT`, not `TRANSPORT_ERROR`, and the bus-off watch closes at the failover; §4.2 `IMU_CYCLE` only for a cycle with no rotation vector or other than one read, ten a minute at most (#258) |
+| 0.10.13 | 2026-11-21 | Gui (community) | §2.1 and §10.1 the TCAL9538 lines named by the `bac-tcal9538` overlay, and what PMUX1_ST and PMUX2_ST read with the pull-ups of v2r2; §10.3 `bac-journal-prune` (#257) and `/data/boot/config-user.txt` with the bundle's hook and `bac-config-user` |

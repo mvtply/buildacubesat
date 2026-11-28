@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+
+[Unit]
+Description=Remove the journal directories of machine-ids no RAUC slot has
+After=bac-journal-data.service local-fs.target
+ConditionPathIsMountPoint=/data
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/bac-journal-prune
+
+[Install]
+WantedBy=multi-user.target

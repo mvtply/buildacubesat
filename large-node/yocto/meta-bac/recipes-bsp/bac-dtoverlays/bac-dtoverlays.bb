@@ -4,8 +4,8 @@ SUMMARY = "Device tree overlays of the CM5 carrier that no firmware package ship
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/Apache-2.0;md5=89aea4e17d99a7cacdbeed46a0096b10"
 
-SRC_URI = "file://bac-u203-wdi-overlay.dts file://bac-csi2-power-overlay.dts"
-BAC_DTOVERLAYS = "bac-u203-wdi bac-csi2-power"
+SRC_URI = "file://bac-u203-wdi-overlay.dts file://bac-tcal9538-overlay.dts file://bac-csi2-power-overlay.dts"
+BAC_DTOVERLAYS = "bac-u203-wdi bac-tcal9538 bac-csi2-power"
 
 DEPENDS = "dtc-native"
 INHIBIT_DEFAULT_DEPS = "1"

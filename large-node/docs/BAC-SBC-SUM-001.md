@@ -242,6 +242,7 @@ eMMC: root on `/dev/mmcblk0p2`, no cmdline/fstab fixups required.
 | WiFi SSID / passphrase | `/data/wpa_supplicant-wlan0.conf`, seeded from a placeholder on the first boot |
 | GDS host the FSW connects to | `/data/bac-sbc.env` (`BAC_GDS_HOST`, `BAC_GDS_PORT`) |
 | SSH keys of root | `/data/ssh/authorized_keys` |
+| Options for `config.txt` | `/data/boot/config-user.txt`, read after the image's own lines; an update copies it into the new slot, `bac-config-user` into the running one for the next boot |
 | CAN SPI overlay (MCP251863) | `large-node/yocto/meta-bac/conf/machine/bac-cm5-carrier.conf` (`RPI_EXTRA_CONFIG`) |
 
 What lives on `/data` survives RAUC updates. A static address, for example the
@@ -259,6 +260,15 @@ Gateway=192.168.3.1
 DNS=192.168.3.1
 EOF
 systemctl restart bac-net-data && networkctl reload && networkctl reconfigure wlan0
+```
+
+An option for `config.txt` goes in `/data/boot/config-user.txt`. On a v2r1 carrier, whose
+RTC cell has no series resistor, this turns the charging off:
+
+```bash
+mkdir -p /data/boot
+echo 'dtparam=rtc_bbat_vchg=0' > /data/boot/config-user.txt
+bac-config-user && reboot
 ```
 
 ---

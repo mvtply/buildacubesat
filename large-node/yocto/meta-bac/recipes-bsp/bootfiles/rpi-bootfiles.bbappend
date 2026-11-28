@@ -13,7 +13,7 @@
 
 # ov5647 is missing from the kernel deploy too.
 do_deploy:append() {
-    for overlay in mcp251xfd spi1-2cs pca953x ov5647; do
+    for overlay in mcp251xfd spi1-2cs ov5647; do
         install -m 0644 ${S}/overlays/$overlay.dtbo ${DEPLOYDIR}/$overlay.dtbo
     done
 }

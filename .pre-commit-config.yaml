@@ -177,6 +177,18 @@ repos:
         language: system
         pass_filenames: false
         files: ^(scripts/can-names-test\.py|large-node/yocto/meta-bac/recipes-bac/(network/(bac-net_1\.0\.bb|files/.*\.(link|network))|fprime/files/bac-sbc\.(service|env\.example)))$
+      - id: config-user-test
+        name: config-user.txt of /data test
+        entry: python3 scripts/config-user-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/config-user-test\.py|large-node/yocto/meta-bac/(conf/machine/bac-cm5-carrier\.conf|recipes-bac/rauc-rpi/(bac-update-bundle\.bb|files/bac-bundle-hooks\.sh)))$
+      - id: journal-prune-test
+        name: journal prune test
+        entry: python3 scripts/journal-prune-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/journal-prune-test\.py|large-node/yocto/meta-bac/recipes-bac/journal/.*)$
 
 # Note: west build check and clang-tidy require a full Zephyr build
 # environment with compile_commands.json. These are suited for CI

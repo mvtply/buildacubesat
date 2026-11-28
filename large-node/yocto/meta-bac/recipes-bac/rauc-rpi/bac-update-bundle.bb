@@ -43,5 +43,10 @@ RAUC_SLOT_firmware = "bac-bootfs"
 RAUC_SLOT_firmware[type] = "boot"
 RAUC_SLOT_firmware[file] = "bac-bootfs.vfat"
 
+# The firmware slot RAUC writes takes /data/boot/config-user.txt along.
+SRC_URI += "file://bac-bundle-hooks.sh"
+RAUC_BUNDLE_HOOKS[file] = "bac-bundle-hooks.sh"
+RAUC_SLOT_firmware[hooks] = "post-install"
+
 RAUC_KEY_FILE = "${THISDIR}/files/keys/ca.key.pem"
 RAUC_CERT_FILE = "${THISDIR}/files/keys/ca.cert.pem"

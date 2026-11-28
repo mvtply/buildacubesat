@@ -1,0 +1,27 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Puts /data/boot/config-user.txt into the firmware slot this boot came from; the next boot reads it.
+set -eu
+
+src=${BAC_CONFIG_USER:-/data/boot/config-user.txt}
+
+part=$(fdtget /sys/firmware/fdt /chosen/bootloader partition)
+case "$part" in
+2 | 3) dev=/dev/mmcblk0p$part ;;
+*)
+	echo "bac-config-user: boot partition $part is no firmware slot" >&2
+	exit 1
+	;;
+esac
+
+mnt=$(mktemp -d)
+mount -t vfat "$dev" "$mnt"
+trap 'umount "$mnt"; rmdir "$mnt"' EXIT
+if [ -f "$src" ]; then
+	cp "$src" "$mnt/config-user.txt"
+	echo "bac-config-user: $src is on $dev for the next boot"
+else
+	rm -f "$mnt/config-user.txt"
+	echo "bac-config-user: no $src, so $dev boots with the image's config.txt alone"
+fi
+sync

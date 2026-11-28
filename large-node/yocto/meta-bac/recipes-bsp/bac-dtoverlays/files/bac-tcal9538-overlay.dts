@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: Apache-2.0
+// The carrier's TCAL9538 (U901) at 0x70 on I2C_1, its eight lines named as on the schematic.
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2712";
+
+	fragment@0 {
+		target = <&i2c_arm>;
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "okay";
+
+			tcal9538: gpio@70 {
+				compatible = "nxp,pca9538";
+				reg = <0x70>;
+				gpio-controller;
+				#gpio-cells = <2>;
+				gpio-line-names = "A_EPS_OK", "SAFE_MODE", "A_3V3_BKP_EN", "HDRM_EN",
+						  "RF_EN", "PMUX1_ST", "PMUX2_ST", "M.2_PWR_OK";
+				status = "okay";
+			};
+		};
+	};
+};
