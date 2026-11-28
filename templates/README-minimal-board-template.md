@@ -17,7 +17,7 @@
     - **Schematics**: [Included (PDF) / WIP / Not Included]
     - **Gerbers, Drill and Centroid**: [Included (ZIP) / WIP / Not Included]
     - **BOM**: [Included (CSV, HTML) / WIP / Not Included]
-    - **Panel File**: [Included / WIP / Not Included]
+    - **Panel File**: [Included in release / WIP] (leave this line out when the board is not panelized)
     - **Instructions**:
         - **Ordering**: [Included (PCBWay: MD) / WIP / Not Included]
         - **Sourcing**: [Included (DigiKey: CSV, URL) / Included (PCBWay list) / WIP / Not Included]
@@ -25,7 +25,7 @@
     - **3D Model**: [Included (STEP) / WIP / Not Included]
     - **3D Render**: [Included (WebP) / WIP / Not Included]
 
-    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/[tag]/[tag].webp)
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/[tag]/bac-[tag]-render.webp)
 
 ## Overview
 

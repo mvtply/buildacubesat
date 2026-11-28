@@ -1,10 +1,12 @@
-![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/[tag]/[tag]-render.webp)
+![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/[tag]/bac-[tag]-render.webp)
 
 ## [vXrX] – [YYYY-MM-DD]
 
 **Subsystem**: [Subsystem]
-**Status**: `[DEVELOPMENT | TESTING | RELEASED | DEPRECATED | DO NOT USE]` (one label, Project & Tooling Guide §2.11)
+**Status**: `[DEVELOPMENT | TESTING | RELEASED | DEPRECATED | DO NOT USE | ARCHIVED | EXTERNAL]` (one label, Project & Tooling Guide §2.11)
 **Docs**: [bac.page/](https://bac.page/)
+**Superseded by**: [[vXrX]](<RELEASE_URL>) (optional: a later revision of this board)
+**Successor**: [[Board Name vXrX]](<RELEASE_URL>) (optional: a different board that replaces this one)
 
 ### Overview
 
@@ -25,7 +27,7 @@
 ### Manufacturing / Assembly
 
 * Version: [vXrX]
-* Tested: [Yes | No | Partially]
+* Tested: [Yes | Yes (copper identical to vXrX) | No | Partially]
 * Notes:
    * [Any notes relevant to manufacturing or testing status, e.g. "Will be updated after testing NLT [quarter]."]
 
@@ -39,18 +41,20 @@
 * Gerbers, Drill and Centroid: [Included (ZIP) | Not Included]
 * Schematics: [Included (PDF) | Not Included]
 * BOM: [Included (CSV, HTML) | Not Included]
-* Panel File: [Included | Not Included]
+* Panel File: Included in release (leave this line out when the board is not panelized)
 * Ordering instructions: [Included (PCBWay: MD) | Not Included]
-* Sourcing instructions: [Included (DigiKey: CSV, URL) | Not Included]
+* Sourcing instructions: [Included (DigiKey: URL) | Not Included]
 * Assembly instructions: [Included (PCBWay: MD) | Not Included]
 * Pinout diagram: [Included (WebP) | Not Included]
 * 3D Render: [Included (WebP) | Not Included]
 * 3D Model: [Included (STEP) | Not Included]
+* Frozen dev project: [Included (ZIP) | Not Included]
 
 ### Version Control
 
 * [Repo](<REPO_URL>)
 * [Commit `hash`](<COMMIT_URL>)
+* [Design files at this tag](<TREE_URL_AT_TAG>)
 
 ### Notes
 
@@ -59,6 +63,8 @@
 ### Testing Progress, Bugs and Future Enhancements
 
 ### [vXrX] Test Report
+
+[For a revision that is not tested yet, keep only "Deferred". Results inherited from the previous revision go under "Confirmed Working (vXrX)", naming that revision.]
 
 **Confirmed Working**
 
