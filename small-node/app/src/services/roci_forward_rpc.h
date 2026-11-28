@@ -13,11 +13,15 @@
  *        LE16 signed errno, bytes. Queue acceptance is not RF delivery.
  * Sequences never wrap: restart both endpoints before exhausting 65535.
  */
+/* These fields are used by the implementation and callers; this header is also
+ * checked as a standalone translation unit. */
+/* cppcheck-suppress-begin unusedStructMember */
 struct roci_forward_rpc {
 	uint16_t host_last, host_out;
 	uint8_t pending[ROCI_FORWARD_HOST_MAX];
 	int pending_length;
 };
+/* cppcheck-suppress-end unusedStructMember */
 
 /* Invalid lengths/capacity return zero without changing state or output. */
 size_t roci_forward_rpc(struct roci_forward_rpc *state, struct roci_link *link,
