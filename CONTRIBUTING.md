@@ -34,7 +34,7 @@ git commit -s
 This adds a line such as `Signed-off-by: Ada Lovelace <ada@example.org>` from your `user.name` and `user.email`. The address has to match the commit's author address. Signing off is not the same as signing a commit with a GPG or SSH key – it needs no key.
 
 - You keep the copyright in your contribution.
-- Your contribution is licensed under the license of the design you change, CERN-OHL-S-2.0 (see `LICENSE`) – the same license everyone receives it under. Nothing is relicensed, and there is nothing else to sign.
+- Your contribution is licensed under CERN-OHL-S-2.0 (see `LICENSE`) – the same license everyone receives it under. Nothing is relicensed, and there is nothing else to sign.
 - A check on every pull request fails if a commit has no sign-off matching its author. To sign off a branch you already pushed, run `git rebase --signoff <base>` with the branch you opened the pull request against (for example `upstream/main`), then `git push --force-with-lease`. For the last commit alone, `git commit --amend -s --no-edit` is enough.
 
 ## 3. Code of Conduct
