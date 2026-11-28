@@ -1,11 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # Runner for the end-to-end protocol validation. Carries Renode and the CAN
-# tooling only; the two artifacts under test are built elsewhere and mounted
+# tooling only; SBC and selected MCU artifacts are built elsewhere and mounted
 # in, so this image does not duplicate the Zephyr SDK or the F Prime
 # toolchain that bac-fbuild already provides.
 
-FROM debian:bookworm-slim
+# Match this to the libc used to build the mounted native SBC executable.
+ARG BASE_IMAGE=debian:bookworm-slim
+FROM ${BASE_IMAGE}
 
 ENV DEBIAN_FRONTEND=noninteractive
 

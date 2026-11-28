@@ -35,13 +35,19 @@ payload of the frame whose begin bit is set.
 """
 
 import argparse
+import json
 import math
 import re
 import sys
 from collections import Counter
 from pathlib import Path
 
-NODE_IDS_H = Path(__file__).resolve().parents[2] / "shared/include/bac/node_ids.h"
+if __package__:
+    from .profiles import DEFAULT_CHECKS, get_profile
+else:
+    from profiles import DEFAULT_CHECKS, get_profile
+
+NODE_IDS_H = Path(__file__).resolve().parents[3] / "shared/include/bac/node_ids.h"
 _NODES = dict(re.findall(r"^#define\s+(BAC_NODE_\w+)\s+(\d+)", NODE_IDS_H.read_text("utf-8"), re.M))
 NODE_SBC = int(_NODES["BAC_NODE_SBC"])
 NODE_EPS = int(_NODES["BAC_NODE_EPS"])
@@ -123,12 +129,13 @@ class Report:
     def __init__(self):
         self.results = []
         self.section = ""
+        self.node_name = "EPS"
 
     def begin(self, section):
         self.section = section
 
     def check(self, name, ok, detail=""):
-        self.results.append((self.section, name, bool(ok), detail))
+        self.results.append((self.section, name.replace("EPS", self.node_name), bool(ok), detail))
 
     def note(self, name, detail=""):
         """Record a check the run could not exercise: SKIP, counted apart."""
@@ -161,7 +168,7 @@ class Report:
         return 0 if not bad else 1
 
 
-def check_bus(rep, frames):
+def check_bus(rep, frames, node=NODE_EPS, checks=DEFAULT_CHECKS, shared_checks=True):
     """Everything provable from the wire alone.
 
     The bus is bidirectional. The EPS transmits unprompted; the SBC answers
@@ -169,38 +176,44 @@ def check_bus(rep, frames):
     distribution in CspBridge::schedIn_handler. Checking each direction
     separately is what makes a one-way link visible: a run where the SBC
     never speaks means it never decoded a heartbeat, whatever the wire shows.
+    When frames have already been scoped to a scenario peer, shared checks
+    belong to the complete capture and must not be reported as per-peer proof.
     """
     rep.check("bus carried traffic", len(frames) > 0, f"{len(frames)} frames")
     if not frames:
         return
 
-    uplink = [f for f in frames if f.sender == NODE_EPS]
+    uplink = [f for f in frames if f.sender == node]
     downlink = [f for f in frames if f.sender == NODE_SBC]
-    other = [f for f in frames if f.sender not in (NODE_EPS, NODE_SBC)]
+    other = [f for f in frames if f.sender not in (node, NODE_SBC)]
 
     rep.check("EPS transmitted", len(uplink) > 0, f"{len(uplink)} frames")
-    rep.check(
-        "SBC transmitted",
-        len(downlink) > 0,
-        f"{len(downlink)} frames; the SBC only speaks after decoding a heartbeat",
-    )
-    rep.check("no traffic from a third address", not other, f"{len(other)} frames")
+    if "time" in checks or downlink:
+        rep.check(
+            "SBC transmitted",
+            len(downlink) > 0,
+            f"{len(downlink)} frames; the SBC only speaks after decoding a heartbeat",
+        )
+    if shared_checks:
+        rep.check("no traffic from a third address", not other, f"{len(other)} frames")
 
     rep.check(
         "EPS addressed the SBC",
         uplink and {f.dst for f in uplink} == {NODE_SBC},
         f"destinations {sorted({f.dst for f in uplink})}",
     )
-    rep.check(
-        "SBC addressed the EPS",
-        downlink and {f.dst for f in downlink} == {NODE_EPS},
-        f"destinations {sorted({f.dst for f in downlink})}",
-    )
+    if shared_checks and ("time" in checks or downlink):
+        rep.check(
+            "SBC addressed the EPS",
+            downlink and {f.dst for f in downlink} == {node},
+            f"destinations {sorted({f.dst for f in downlink})}",
+        )
 
     up_src = {e["src"] for e in _exts(uplink)}
-    rep.check("EPS header extension source", up_src == {NODE_EPS}, f"sources {sorted(up_src)}")
+    rep.check("EPS header extension source", up_src == {node}, f"sources {sorted(up_src)}")
     down_src = {e["src"] for e in _exts(downlink)}
-    rep.check("SBC header extension source", down_src == {NODE_SBC}, f"sources {sorted(down_src)}")
+    if "time" in checks or downlink:
+        rep.check("SBC header extension source", down_src == {NODE_SBC}, f"sources {sorted(down_src)}")
 
     up_ports = Counter(e["dport"] for e in _exts(uplink))
     rep.check(
@@ -208,17 +221,19 @@ def check_bus(rep, frames):
         up_ports.get(PORT_HEARTBEAT, 0) > 0,
         f"{up_ports.get(PORT_HEARTBEAT, 0)} packets",
     )
-    rep.check(
-        "housekeeping seen on port 11",
-        up_ports.get(PORT_HK, 0) > 0,
-        f"{up_ports.get(PORT_HK, 0)} packets",
-    )
+    if "housekeeping" in checks:
+        rep.check(
+            "housekeeping seen on port 11",
+            up_ports.get(PORT_HK, 0) > 0,
+            f"{up_ports.get(PORT_HK, 0)} packets",
+        )
     down_ports = Counter(e["dport"] for e in _exts(downlink))
-    rep.check(
-        "time distribution seen on port 10",
-        down_ports.get(PORT_TIME, 0) > 0,
-        f"{down_ports.get(PORT_TIME, 0)} packets",
-    )
+    if "time" in checks:
+        rep.check(
+            "time distribution seen on port 10",
+            down_ports.get(PORT_TIME, 0) > 0,
+            f"{down_ports.get(PORT_TIME, 0)} packets",
+        )
 
     used_ports = set(up_ports) | set(down_ports)
     rep.check(
@@ -230,11 +245,16 @@ def check_bus(rep, frames):
     # Frame counts are derived from the struct sizes in msg_defs.h rather
     # than hardcoded, so a change to a wire struct that is not matched by
     # the transport shows up here instead of silently passing.
-    for name, port, size, subset in (
-        ("heartbeat", PORT_HEARTBEAT, SIZEOF_HEARTBEAT, uplink),
-        ("housekeeping", PORT_HK, SIZEOF_MCU_HK_PKT, uplink),
-        ("time message", PORT_TIME, SIZEOF_TIME_MSG, downlink),
+    for capability, name, port, size, subset in (
+        ("heartbeat", "heartbeat", PORT_HEARTBEAT, SIZEOF_HEARTBEAT, uplink),
+        ("housekeeping", "housekeeping", PORT_HK, SIZEOF_MCU_HK_PKT, uplink),
+        ("time", "time message", PORT_TIME, SIZEOF_TIME_MSG, downlink),
     ):
+        # Optional services need not emit, but any observed packets must still
+        # obey their wire format even when the profile does not require them.
+        if capability not in checks and not any(
+                ext["dport"] == port for ext in _exts(subset)):
+            continue
         runs = _fragment_runs(subset, port)
         want = expected_frames(size)
         rep.check(
@@ -279,9 +299,9 @@ def _fragment_runs(frames, dport):
     return runs
 
 
-def check_delivery(rep, frames, log):
+def check_delivery(rep, frames, log, node=NODE_EPS):
     """Require the deployment to decode each alert port seen on the wire."""
-    up_ports = Counter(e["dport"] for e in _exts([f for f in frames if f.sender == NODE_EPS]))
+    up_ports = Counter(e["dport"] for e in _exts([f for f in frames if f.sender == node]))
 
     for name, port, markers in (
         ("FDIR alert", PORT_FDIR, ("FDIR node", "FDIR from node")),
@@ -347,7 +367,8 @@ def observation_window(renode_log):
     return start, end
 
 
-def check_run_health(rep, frames, renode_log, heartbeat_ms, hk_ms):
+def check_run_health(rep, frames, renode_log, heartbeat_ms, hk_ms, node=NODE_EPS,
+                     checks=DEFAULT_CHECKS):
     """Reject simulator exceptions, sparse traffic and an early-dead EPS."""
     exceptions = [line.strip() for line in renode_log.splitlines() if EXCEPTION_RE.search(line)]
     detail = next((line for line in exceptions if re.search(r"\b\w+Exception\b", line)),
@@ -363,18 +384,21 @@ def check_run_health(rep, frames, renode_log, heartbeat_ms, hk_ms):
     host_seconds = end[0] - start[0]
     virtual_seconds = end[1] - start[1]
     hb_period, hk_period = heartbeat_ms / 1000, hk_ms / 1000
+    longest_period = max(hb_period, hk_period) if "housekeeping" in checks else hb_period
     rep.check("observation covers at least three publication periods",
-              virtual_seconds >= 3 * max(hb_period, hk_period),
+              virtual_seconds >= 3 * longest_period,
               f"{virtual_seconds:.3f}s virtual / {host_seconds:.3f}s host; "
               "increase --seconds if too short")
     # Exclude startup traffic, which preceded the native deployment. Absolute
     # candump timestamps are required: -td deltas cannot locate this window.
     observed = [f for f in frames if start[0] <= f.ts <= end[0]]
-    uplink = [f for f in observed if f.sender == NODE_EPS and f.dst == NODE_SBC]
+    uplink = [f for f in observed if f.sender == node and f.dst == NODE_SBC]
     for name, port, size, period in (
         ("heartbeat", PORT_HEARTBEAT, SIZEOF_HEARTBEAT, hb_period),
         ("housekeeping", PORT_HK, SIZEOF_MCU_HK_PKT, hk_period),
     ):
+        if name not in checks:
+            continue
         packets = [(ts, p) for ts, p in _reassemble_timed(uplink, port) if len(p) == size]
         # Heartbeat sleeps at a fixed cadence. HK sleeps *after* collecting
         # sensors, so its configured sleep is not its publication period.
@@ -400,9 +424,9 @@ def check_run_health(rep, frames, renode_log, heartbeat_ms, hk_ms):
     return observed
 
 
-def check_link_quality(rep, frames):
+def check_link_quality(rep, frames, node=NODE_EPS):
     """Housekeeping sequence and error counter, reassembled from the bus."""
-    packets = [p for p in _reassemble([f for f in frames if f.sender == NODE_EPS], PORT_HK)
+    packets = [p for p in _reassemble([f for f in frames if f.sender == node], PORT_HK)
                if len(p) >= SIZEOF_MCU_HK_PKT]
     rep.check(
         "housekeeping packets reassembled from the bus",
@@ -451,8 +475,8 @@ def check_link_quality(rep, frames):
     )
 
 
-def check_deployment(rep, log, minimum_heartbeats=1):
-    """Everything provable from the large node's own decode."""
+def check_deployment_health(rep, log):
+    """Checks over the complete deployment log, once per run."""
     rep.check(
         "deployment opened the interface",
         "INIT CAN" in log or "CspInterface: initialized" in log,
@@ -464,14 +488,38 @@ def check_deployment(rep, log, minimum_heartbeats=1):
         "stub mode reports itself connected while receiving nothing",
     )
 
+    rep.check(
+        "no decode errors reported",
+        "packet too short" not in log.lower(),
+        "",
+    )
+    rep.check(
+        "no unhandled ports",
+        "unhandled port" not in log,
+        "an unhandled port means the two port maps disagree",
+    )
+
+
+def check_deployment(rep, log, minimum_heartbeats=1, node=None, checks=DEFAULT_CHECKS,
+                     shared_checks=True):
+    """Everything provable from the large node's own decode."""
+    selected_node = node is not None
+    if shared_checks:
+        check_deployment_health(rep, log)
+
     hb = re.findall(r"CspBridge: heartbeat node=(\d+) state=(\d+) uptime=(\d+)s seq=(\d+)", log)
+    if node is not None:
+        hb = [h for h in hb if int(h[0]) == node]
+    else:
+        node = NODE_EPS
     rep.check("deployment decoded heartbeats", len(hb) > 0, f"{len(hb)} decoded")
-    eps_hb = [h for h in hb if int(h[0]) == NODE_EPS]
+    eps_hb = [h for h in hb if int(h[0]) == node]
     rep.check("decoded EPS heartbeat count scales with observation", len(eps_hb) >= minimum_heartbeats,
               f"{len(eps_hb)} decoded, need >= {minimum_heartbeats}")
     if hb:
         nodes = {int(n) for n, _, _, _ in hb}
-        rep.check("heartbeats attributed to the EPS", nodes == {NODE_EPS}, f"nodes {nodes}")
+        if shared_checks:
+            rep.check("heartbeats attributed to the EPS", nodes == {node}, f"nodes {nodes}")
 
         seqs = [int(s) for _, _, _, s in hb]
         rep.check(
@@ -487,21 +535,16 @@ def check_deployment(rep, log, minimum_heartbeats=1):
             f"states {states} (0 boot, 1 nominal, 2 safe, 3 error)",
         )
 
-    rep.check(
-        "deployment sent the clock to the EPS",
-        "MCU_TIME_SENT" in log,
-        "emitted once a node is seen alive, so it also proves the decode fed FDIR state",
-    )
-    rep.check(
-        "no decode errors reported",
-        "packet too short" not in log.lower(),
-        "",
-    )
-    rep.check(
-        "no unhandled ports",
-        "unhandled port" not in log,
-        "an unhandled port means the two port maps disagree",
-    )
+    if "time" in checks:
+        sent_nodes = {int(n) for n in re.findall(
+            r"MCU_TIME_SENT[^\n]*?\bMCU node (?:[A-Z][A-Z0-9_]* \()?(\d+)\)?:", log)}
+        clock_sent = node in sent_nodes if selected_node else "MCU_TIME_SENT" in log
+        rep.check(
+            "deployment sent the clock to the EPS",
+            clock_sent,
+            (f"MCU_TIME_SENT nodes {sorted(sent_nodes)}" if selected_node else
+             "emitted once a node is seen alive, so it also proves the decode fed FDIR state"),
+        )
 
 
 def check_failover(rep, frames, log, vcan, vcan2):
@@ -524,6 +567,59 @@ def check_failover(rep, frames, log, vcan, vcan2):
     rep.check("time message sent on CAN 2", len(time_msgs) > 0, f"{len(time_msgs)} packets")
 
 
+def check_scenario(config, frames, log, renode_log):
+    """Check each selected slot separately; a healthy peer cannot hide a dead one."""
+    rep = Report()
+    if not config.get("nodes"):
+        rep.begin("Scenario:")
+        rep.check("at least one node selected", False)
+        return rep.render()
+    try:
+        profiles = [get_profile(n["profile"], n["slot"]) for n in config["nodes"]]
+    except (ValueError, KeyError) as exc:
+        rep.begin("Scenario:")
+        rep.check("supported firmware profiles selected", False, str(exc))
+        return rep.render()
+    addresses = {n["address"] for n in config["nodes"]}
+    rep.begin("Shared deployment:")
+    check_deployment_health(rep, log)
+    rep.begin("Shared bus:")
+    unknown = {f.sender for f in frames} - addresses - {NODE_SBC}
+    rep.check("only selected sources transmitted", not unknown, f"unexpected sources {sorted(unknown)}")
+    sbc_destinations = {f.dst for f in frames if f.sender == NODE_SBC}
+    rep.check("SBC addressed selected nodes", not sbc_destinations - addresses,
+              f"destinations {sorted(sbc_destinations)}")
+    hb_nodes = {int(n) for n in re.findall(r"CspBridge: heartbeat node=(\d+)", log)}
+    rep.check("only selected heartbeats decoded", not hb_nodes - addresses,
+              f"decoded nodes {sorted(hb_nodes)}")
+    for selected, profile in zip(config["nodes"], profiles):
+        node = selected["address"]
+        rep.node_name = selected["slot"]
+        rep.begin(f"{selected['slot']} ({selected['profile']}, address {node}):")
+        # Keep both directions for this peer only. Do not filter by destination
+        # on the uplink: an incorrectly addressed node must still fail checks.
+        peer = [f for f in frames if f.sender == node or (f.sender == NODE_SBC and f.dst == node)]
+        observed = check_run_health(rep, peer, renode_log,
+                                    selected["heartbeat_ms"], selected["hk_ms"], node=node,
+                                    checks=profile.checks)
+        check_bus(rep, peer, node=node, checks=profile.checks, shared_checks=False)
+        minimum = 1
+        try:
+            start, end = observation_window(renode_log)
+            minimum = required_packets(end[1] - start[1], selected["heartbeat_ms"])
+        except ValueError:
+            pass
+        check_deployment(rep, log, minimum, node=node, checks=profile.checks, shared_checks=False)
+        # Alerts must be attributed to this peer, not satisfied by another node.
+        node_token = rf"(?:{node}\b|[A-Z][A-Z0-9_]* \({node}\))"
+        alert_source = rf"(?:FDIR|PWR) node[= ]{node_token}|(?:FDIR|power alert) from node {node_token}"
+        peer_log = "\n".join(line for line in log.splitlines() if re.search(alert_source, line))
+        check_delivery(rep, observed, peer_log, node=node)
+        if "housekeeping" in profile.checks:
+            check_link_quality(rep, peer, node=node)
+    return rep.render()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--candump", required=True, help="candump -ta capture of the run")
@@ -531,6 +627,7 @@ def main():
     ap.add_argument("--renode-log", required=True, help="Renode stdout with observation checkpoints")
     ap.add_argument("--heartbeat-ms", type=int, default=500, help="firmware heartbeat interval (default: 500)")
     ap.add_argument("--hk-ms", type=int, default=1000, help="firmware HK publication interval (default: 1000)")
+    ap.add_argument("--scenario-json", help="validated scenario manifest emitted by the runner")
     ap.add_argument("--vcan", default="vcan0", help="CAN 1 interface (default: vcan0)")
     ap.add_argument("--vcan2", help="CAN 2 interface of a failover run")
     args = ap.parse_args()
@@ -541,6 +638,13 @@ def main():
     with open(args.sbc_log, "r", encoding="utf-8", errors="replace") as fh:
         log = fh.read()
 
+    if args.scenario_json:
+        config = json.loads(Path(args.scenario_json).read_text())
+        return check_scenario(config, frames, log,
+                              Path(args.renode_log).read_text(encoding="utf-8", errors="replace"))
+
+    # Deprecated EPS-only checker entry point. Remove with run.sh's legacy
+    # CLI after dual-CAN failover/callers migrate to the scenario path.
     rep = Report()
     rep.begin("Run health, from independent timing and the Renode log:")
     renode_log = Path(args.renode_log).read_text(encoding="utf-8", errors="replace")

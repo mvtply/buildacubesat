@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# SBC is mandatory. Paths are relative to this file.
+[sbc]
+binary = "../../../build/native/bin/Linux/BacSbc"
+
+[nodes.eps]
+profile = "eps"
+elf = "../../../build/eps/zephyr/zephyr.elf"
+
+[nodes.mcu2]
+profile = "radio"
+elf = "../../../build/radio-mcu2/zephyr/zephyr.elf"

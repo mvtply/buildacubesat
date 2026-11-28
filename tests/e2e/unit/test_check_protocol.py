@@ -1,16 +1,15 @@
 # SPDX-License-Identifier: Apache-2.0
 """Regression fixtures for the EPS checker; no Docker or hardware needed."""
 
-import importlib.util
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-SPEC = importlib.util.spec_from_file_location("checker", Path(__file__).with_name("check_protocol.py"))
-checker = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(checker)
+# unittest discovery starts in unit/; expose its sibling harness package.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from harness import check_protocol as checker
 
 
 def packet(ts, sender, dst, port, payload, iface="vcan0"):
@@ -27,7 +26,7 @@ def packet(ts, sender, dst, port, payload, iface="vcan0"):
 
 
 def fixture(virtual_seconds=10, speed=0.5, hk_period=1):
-    frames, lines = [], ["CspInterface: initialized", "MCU_TIME_SENT"]
+    frames, lines = [], ["CspInterface: initialized", "MCU_TIME_SENT : MCU node EPS (1): time set to epoch 1"]
     for seq in range(int(virtual_seconds * 2)):
         virtual = (seq + 1) / 2
         ts = 1000 + virtual / speed

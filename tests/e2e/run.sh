@@ -10,10 +10,15 @@
 # networking or with anything else on the machine.
 #
 # Usage:
+#   run.sh --scenario <path.toml> [--seconds N | --interactive]
+# Legacy EPS-only CLI (deprecated; scheduled for removal):
 #   run.sh --eps-elf <path> --sbc-bin <path> [--seconds N] [--out DIR] [--vcan2 IF]
 
 set -euo pipefail
 
+INTERACTIVE=0
+SECONDS_OVERRIDE=0
+SCENARIO=""
 EPS_ELF=""
 SBC_BIN=""
 SECONDS_TO_RUN=20
@@ -22,18 +27,26 @@ VCAN="vcan0"
 VCAN2=""
 HEARTBEAT_MS=500
 HK_MS=1000
+INTERVAL_OVERRIDE=""
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 while [ $# -gt 0 ]; do
+    if [ "$1" = "--interactive" ]; then
+        INTERACTIVE=1
+        shift
+        continue
+    fi
+    [ $# -ge 2 ] || { echo "missing value for $1" >&2; exit 2; }
     case "$1" in
+        --scenario) SCENARIO="$2"; shift 2 ;;
         --eps-elf) EPS_ELF="$2"; shift 2 ;;
         --sbc-bin) SBC_BIN="$2"; shift 2 ;;
-        --seconds) SECONDS_TO_RUN="$2"; shift 2 ;;
+        --seconds) SECONDS_OVERRIDE=1; SECONDS_TO_RUN="$2"; shift 2 ;;
         --out)     OUT_DIR="$2"; shift 2 ;;
         --vcan)    VCAN="$2"; shift 2 ;;
         --vcan2)   VCAN2="$2"; shift 2 ;;
-        --heartbeat-ms) HEARTBEAT_MS="$2"; shift 2 ;;
-        --hk-ms) HK_MS="$2"; shift 2 ;;
+        --heartbeat-ms) INTERVAL_OVERRIDE=1; HEARTBEAT_MS="$2"; shift 2 ;;
+        --hk-ms) INTERVAL_OVERRIDE=1; HK_MS="$2"; shift 2 ;;
         *) echo "unknown argument: $1" >&2; exit 2 ;;
     esac
 done
@@ -42,15 +55,27 @@ for value in "$SECONDS_TO_RUN" "$HEARTBEAT_MS" "$HK_MS"; do
     [[ "$value" =~ ^[1-9][0-9]*$ ]] || { echo "duration and intervals must be positive integers" >&2; exit 2; }
 done
 
-[ -n "$EPS_ELF" ] || { echo "--eps-elf is required" >&2; exit 2; }
-[ -n "$SBC_BIN" ] || { echo "--sbc-bin is required" >&2; exit 2; }
-[ -f "$EPS_ELF" ] || { echo "no such file: $EPS_ELF" >&2; exit 2; }
-[ "$VCAN2" != "$VCAN" ] || { echo "--vcan2 must name another interface" >&2; exit 2; }
+[ "$INTERACTIVE" -eq 0 ] || [ "$SECONDS_OVERRIDE" -eq 0 ] || { echo "--interactive cannot be combined with --seconds" >&2; exit 2; }
+if [ -n "$SCENARIO" ]; then
+    [ -z "$EPS_ELF$SBC_BIN$VCAN2$INTERVAL_OVERRIDE" ] || { echo "--scenario cannot be combined with --eps-elf, --sbc-bin, --vcan2 or publication interval flags" >&2; exit 2; }
+    SBC_BIN="$(python3 "$REPO_ROOT/tests/e2e/harness/scenario.py" "$SCENARIO" --out "$OUT_DIR" --vcan "$VCAN")"
+else
+    # DEPRECATED: compatibility with the original EPS-only CLI. Remove this
+    # branch, its dedicated .resc dispatch and checker path after scenario
+    # mode supports dual-CAN failover and existing callers have migrated.
+    # SBC + EPS remains supported through scenarios/eps.toml.
+    [ -n "$EPS_ELF" ] || { echo "--eps-elf is required" >&2; exit 2; }
+    [ -n "$SBC_BIN" ] || { echo "--sbc-bin is required" >&2; exit 2; }
+    [ -f "$EPS_ELF" ] || { echo "no such file: $EPS_ELF" >&2; exit 2; }
+    [ "$VCAN2" != "$VCAN" ] || { echo "--vcan2 must name another interface" >&2; exit 2; }
 
-# Renode is invoked from small-node/, because the .resc files reference their
-# platform and peripheral files relative to that directory. Resolve the two
-# artifact paths first so a caller can pass them relative to wherever it is.
-EPS_ELF="$(realpath "$EPS_ELF")"
+    # Renode is invoked from small-node/, because the .resc files reference their
+    # platform and peripheral files relative to that directory. Resolve the two
+    # artifact paths first so a caller can pass them relative to wherever it is.
+    EPS_ELF="$(realpath "$EPS_ELF")"
+    SBC_BIN="$(python3 "$REPO_ROOT/tests/e2e/harness/scenario.py" --legacy-eps "$EPS_ELF" --legacy-sbc "$SBC_BIN" \
+        --heartbeat-ms "$HEARTBEAT_MS" --hk-ms "$HK_MS" --out "$OUT_DIR" --vcan "$VCAN")"
+fi
 SBC_BIN="$(realpath "$SBC_BIN")"
 [ -x "$SBC_BIN" ] || { echo "not executable: $SBC_BIN" >&2; exit 2; }
 
@@ -124,15 +149,20 @@ setsid candump -ta "$VCAN" ${VCAN2:+"$VCAN2"} > "$CANDUMP_LOG" &
 PIDS+=($!)
 sleep 1
 
-echo "== 3. EPS firmware in Renode =="
-echo "   $EPS_ELF"
-RENODE_ARGS=(-e "set bin @$EPS_ELF" -e "set vcan \"$VCAN\"")
-if [ -n "$VCAN2" ]; then
-    RENODE_ARGS+=(-e "set vcan2 \"$VCAN2\"" -e "include @renode/scripts/eps-socketcan-dual.resc")
+echo "== 3. selected firmware in Renode =="
+echo "   ${SCENARIO:-$EPS_ELF}"
+if [ -n "$SCENARIO" ]; then
+    RENODE_ARGS=(-e "include \"$OUT_DIR/scenario.resc\"")
 else
-    RENODE_ARGS+=(-e "include @renode/scripts/eps-socketcan.resc")
+    # Deprecated EPS-only script dispatch; migrate/remove with the CLI above.
+    RENODE_ARGS=(-e "set bin \"$EPS_ELF\"" -e "set vcan \"$VCAN\"")
+    if [ -n "$VCAN2" ]; then
+        RENODE_ARGS+=(-e "set vcan2 \"$VCAN2\"" -e "include @renode/scripts/eps-socketcan-dual.resc")
+    else
+        RENODE_ARGS+=(-e "include @renode/scripts/eps-socketcan.resc")
+    fi
 fi
-RENODE_ARGS+=(-e "include @../tests/e2e/monitor.py" -e "start")
+RENODE_ARGS+=(-e "include @../tests/e2e/harness/monitor.py" -e "start")
 (
     cd "$REPO_ROOT/small-node"
     exec {MONITOR_FD}>&-
@@ -142,23 +172,31 @@ RENODE_ARGS+=(-e "include @../tests/e2e/monitor.py" -e "start")
 RENODE_PID=$!
 PIDS+=("$RENODE_PID")
 
+nodes_ready() {
+    if [ -n "$SCENARIO" ]; then
+        python3 "$REPO_ROOT/tests/e2e/harness/scenario.py" --manifest "$OUT_DIR/scenario.json" --ready-capture "$CANDUMP_LOG"
+    else
+        [ -s "$CANDUMP_LOG" ]
+    fi
+}
+
 # The EPS brings up CSP and its services before it transmits anything. Wait
 # for the bus to show the first frame rather than guessing a duration.
-echo "   waiting for the first frame on the bus"
+echo "   waiting for selected nodes on the bus"
 for _ in $(seq 1 180); do
-    [ -s "$CANDUMP_LOG" ] && break
+    nodes_ready && break
     kill -0 "$RENODE_PID" 2>/dev/null || break
-    grep -Eq 'Exception' "$RENODE_LOG" && break
+    grep -Eq 'Exception|There was an error executing command|Error while' "$RENODE_LOG" && break
     sleep 1
 done
-if [ ! -s "$CANDUMP_LOG" ]; then
-    echo "no CAN traffic after 180s" >&2
+if ! nodes_ready; then
+    echo "selected nodes did not become ready within 180s" >&2
     echo
     echo "== renode (last 40 lines) =="
     tail -n 40 "$RENODE_LOG" || true
     exit 1
 fi
-echo "   first frame seen"
+echo "   selected nodes ready"
 
 echo
 echo "== 4. F Prime deployment =="
@@ -216,6 +254,29 @@ if [ -n "$VCAN2" ]; then
 fi
 checkpoint start
 
+if [ "$INTERACTIVE" -eq 1 ]; then
+    echo "== interactive session: stop with Ctrl+C or docker compose down =="
+    echo "Logs: $OUT_DIR"
+    while true; do
+        for p in "${PIDS[@]}"; do
+            if ! kill -0 "$p" 2>/dev/null; then
+                echo "session process $p exited unexpectedly" >&2
+                tail -n 30 "$SBC_LOG" "$RENODE_LOG" >&2
+                exit 1
+            fi
+        done
+        if grep -Eq 'Exception|There was an error executing command|Error while' "$RENODE_LOG"; then
+            echo "Renode reported an error during the interactive session" >&2
+            tail -n 30 "$RENODE_LOG" >&2
+            exit 1
+        fi
+        sleep 1 &
+        TIMER_PID=$!
+        wait "$TIMER_PID"
+        TIMER_PID=""
+    done
+fi
+
 echo
 echo "== 5. running for ${SECONDS_TO_RUN}s =="
 # wait is interrupted immediately by a trapped signal; a foreground sleep
@@ -248,10 +309,10 @@ sleep 1
 echo
 echo "== 6. checks =="
 rc="$process_rc"
-python3 "$REPO_ROOT/tests/e2e/check_protocol.py" \
+python3 "$REPO_ROOT/tests/e2e/harness/check_protocol.py" \
     --candump "$CANDUMP_LOG" --sbc-log "$SBC_LOG" --renode-log "$RENODE_LOG" \
     --heartbeat-ms "$HEARTBEAT_MS" --hk-ms "$HK_MS" \
-    --vcan "$VCAN" ${VCAN2:+--vcan2 "$VCAN2"} || rc=$?
+    --vcan "$VCAN" ${VCAN2:+--vcan2 "$VCAN2"} ${SCENARIO:+--scenario-json "$OUT_DIR/scenario.json"} || rc=$?
 
 if [ "$rc" -ne 0 ]; then
     # The run usually happens inside a --rm container, so anything left only

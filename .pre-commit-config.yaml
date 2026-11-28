@@ -140,10 +140,10 @@ repos:
     hooks:
       - id: e2e-checker-tests
         name: E2E checker regression tests
-        entry: python3 -m unittest discover -s tests/e2e -p test_*.py
+        entry: python3 -m unittest discover -s tests/e2e/unit -p test_*.py
         language: system
         pass_filenames: false
-        files: ^tests/e2e/(check_protocol\.py|test_.*\.py|run\.sh|monitor\.py)$
+        files: ^(tests/e2e/(harness/.*\.py|unit/.*\.py|run\.sh|scenarios/.*\.toml)|shared/include/bac/node_ids\.h)$
 
   - repo: local
     hooks:
