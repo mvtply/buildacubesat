@@ -126,6 +126,19 @@ dev signing keys are gitignored; generate them once:
 sh large-node/yocto/meta-bac/recipes-bac/rauc-rpi/files/keys/generate-dev-keys.sh
 ```
 
+The script also writes `recipes-core/rauc/files/keyring.pem`, which the image installs as
+`/etc/rauc/keyring.pem`: the certificates whose bundles the board accepts. With only the dev
+certificate in it, a board takes only the bundles signed on the build host that made it. For it to take
+the project's release bundles as well, append the release certificate to the keyring before building,
+once the project publishes it (#90):
+
+```bash
+cat <release-cert.pem> >> large-node/yocto/meta-bac/recipes-core/rauc/files/keyring.pem
+```
+
+RAUC then accepts a bundle signed by either key. `generate-dev-keys.sh -f` writes the keyring anew, so
+append the release certificate again after it.
+
 Layer revisions the image was last built with (2026-11-09, the CM5 carrier v2
 image, kernel 6.6.63-v8-16k):
 
@@ -300,6 +313,38 @@ the venv of step 2 installs. From the repository root, this takes the pin as the
 ```bash
 pip install "$(grep '^fprime-gds==' large-node/fprime/lib/fprime/requirements.txt)"
 ```
+
+---
+
+## 9. Update a board over RAUC
+
+An update writes a bundle into the slot that is not running and boots it once. The board keeps the new
+slot once that boot is marked good; until then a power cycle brings the old slot back. A bundle comes
+from `bitbake bac-update-bundle` (step 3), in `tmp/deploy/images/bac-cm5-carrier/`.
+
+```bash
+scp bac-update-bundle-bac-cm5-carrier-<build>.raucb root@<cm5-ip>:/data/
+ssh root@<cm5-ip>
+rauc install /data/bac-update-bundle-bac-cm5-carrier-<build>.raucb   # writes the other slot, no reboot
+reboot                         # a warm reboot boots the new slot once
+rauc status                    # after the boot: the new slot under "Booted from" and "Activated"
+rm /data/bac-update-bundle-bac-cm5-carrier-<build>.raucb
+```
+
+- `rauc install` checks the bundle's signature against `/etc/rauc/keyring.pem` and refuses a bundle
+  signed by a key the keyring does not know; step 3 says how a build of your own takes the release
+  certificate too.
+- `rauc install` does not reboot. Use `reboot`: the one boot into the new slot is armed for a warm
+  reboot only, and a power cycle clears it.
+- Keep the power on until `rauc status` shows the new slot under both "Booted from" and "Activated".
+  Its boot status reads good as soon as it has booted, but the board keeps it only once the image has
+  marked it good by itself, after BacSbc and a CAN interface have been up for 30 s, and synced the boot
+  partition; a power cycle before that brings the old slot back, and the bundle has to be installed
+  again. On the dev CM5 that took 37 s from the start of the kernel.
+- If the board does not come back after the reboot, power it off and on: as long as the new slot has
+  not been marked good, the board boots the old one. A boot that never completes also reboots by
+  itself after 10 minutes, into the old slot.
+- `/data`, and what lives there, survives the update (step 7).
 
 ---
 

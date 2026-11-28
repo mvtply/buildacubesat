@@ -1,8 +1,8 @@
 # BAC-FSW-SUM-001 – EPS Build, Flash and Bring-up Guide
 
 **Document ID:** BAC-FSW-SUM-001
-**Version:** 0.3.10 (Draft)
-**Date:** 2026-11-11
+**Version:** 0.3.11 (Draft)
+**Date:** 2026-11-24
 **Status:** Draft – bring-up in progress on EPS Main Board v2r4
 **License:** CC BY-SA 4.0
 
@@ -212,8 +212,28 @@ then Connect (expect Device ID `0x413` at around 3.3 V). Erasing & Programming
 tab, select `build/zephyr/zephyr.elf`, leave the start address blank, tick
 Verify, then Start Programming.
 
-Fallback runners if you are not using an ST-Link: `--runner jlink`,
-`--runner openocd`, `--runner dfu-util`.
+Fallback runners if you are not using an ST-Link: `--runner jlink` and
+`--runner openocd`, both over J801.
+
+**Over USB, without a probe.** The STM32's system bootloader takes the
+firmware over the USB-C port in DFU mode. Close JP801 (BOOT0 to 3V3), connect
+the USB-C port as in section 4 and press SW801 (RESET MCU): the board shows up
+as `0483:df11` (`dfu-util -l`). Then:
+
+```sh
+west flash --runner dfu-util
+```
+
+Open JP801 again and press SW801 to boot the new firmware. Keep JP803 open:
+the system bootloader does not pulse WDI_EXT, so with JP803 closed U802 resets
+the MCU within 6 to 12 s, in the middle of the download. This path has not
+been tried on a v2r4 yet; SWD stays the reference, and the option bytes below
+take SWD.
+
+**The MCU carrier.** Its MicroMod STM32F405 processor board takes the same two
+paths, for a build of the `micromod_stm32f405` board: SWD on J102, the same
+10-pin connector as J801, or DFU over its USB-C port J501, entered by holding
+SW102 (BOOT) while pressing and releasing SW101 (RESET).
 
 **Brown-out reset level, once per board.** The STM32 ships with its brown-out
 reset off (BOR_LEV = 11 in FLASH_OPTCR). With JP803 open, the default on the
@@ -754,6 +774,7 @@ by someone actually trying this end to end.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 0.3.11 | 2026-11-24 | Gui (community) | Section 6: flashing over USB DFU without a probe, with JP801, SW801 and JP803 open, not yet tried on a v2r4, and the two paths of the MCU carrier, SWD on J102 and DFU with SW102 and SW101. |
 | 0.3.10 | 2026-11-11 | Gui (community) | Header: the date of the last revision, and the status and target for v2r4, the default build, with the v2r3.1 sample boards on board revision 2.3.1. |
 | 0.3.9 | 2026-11-10 | Gui (community) | Section 7: over USB the boot log always reads `input USB`, so the VPV case is read from bit 0 of `eps_status` in housekeeping. |
 | 0.3.8 | 2026-11-10 | Gui (community) | Section 5: where to set `CONFIG_ROCI_HDRM_INHIBIT_S`, why 1800 s is the floor outside a bench image, and its cap at 65535 s. |
