@@ -233,7 +233,7 @@ Truth table: SN74LVC157A datasheet SCAS292S, Section 6.3 (p. 9). Set the mux bef
 
 All on I2C_2 (MicroMod I2C1, pull-ups R108/R109 2k2):
 
-- **U301 Micro Crystal RV-3032-C7 RTC**: backup from BT301 (Seiko MS621T, charged through the RTC's trickle charger, R301 1k series). EVI input on SYNC_PULSE (1 Hz from the bacBus, R110 1k series) for timestamping or synchronisation. CLKOUT is not routed. JP101 can feed the backup cell to the processor's RTC_3V pin (72), see 10.4.
+- **U301 Micro Crystal RV-3032-C7 RTC**: backup from BT301 (Seiko MS621T, charged through the RTC's trickle charger, R301 1k series). EVI input on SYNC_PULSE (1 Hz from the bacBus, R110 1k series) for timestamping or synchronization. CLKOUT is not routed. JP101 can feed the backup cell to the processor's RTC_3V pin (72), see 10.4.
 - **U303 ST LIS2MDL** magnetometer, I2C mode (CS tied high), DRDY not connected.
 - **U405 TI INA3221** power monitor, see 6.1.
 - **U601 TI TCAL9538** I/O expander on the bacBus control lines:

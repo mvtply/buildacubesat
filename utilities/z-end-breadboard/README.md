@@ -44,7 +44,7 @@ This first revision is in testing: a sample round is being ordered to check the 
 ## Hole Pattern
 
 - **Central aperture**: 12 mm diameter
-- **Grid**: 24× 3.4 mm holes on a 5 × 5 grid at 10 mm pitch around the aperture (the centre position is the aperture) – for M3 hardware or to pass U.FL connectors through
+- **Grid**: 24× 3.4 mm holes on a 5 × 5 grid at 10 mm pitch around the aperture (the center position is the aperture) – for M3 hardware or to pass U.FL connectors through
 - **SMA**: 4× 6.4 mm holes for SMA bulkhead connectors
 - **SMP**: 4× 5.3 mm holes for SMP connectors
 - **Cable-tie slots**: 4 groups of 4 slots for securing RF cables

@@ -1,8 +1,8 @@
-# MCU MicroMod Carrier Single v1 – Zephyr firmware notes
+# MCU MicroMod Carrier Single v1 – Zephyr Firmware Notes
 
 These notes target Zephyr main, checked against v4.5.0-rc1 on 2026-10-08. `nxp,pcal9538`, `microcrystal,rv3032` and `infineon,fm25xxx` are not in Zephyr 3.7.1, which bac-software builds on for now (see [bac-software#193](https://codeberg.org/buildacubesat-project/bac-software/issues/193)). Pin allocation matches schematic v1r1 as of 2026-10-26 (netlist with the consolidated interrupt line: F1_EN on D1, CAN B STB on BATT_VIN/3, expander RESET on A1, shared INT on I2C_INT).
 
-## Processor boards
+## Processor Boards
 
 | Processor board | Zephyr board | Notes |
 |---|---|---|
@@ -27,7 +27,7 @@ Structure the carrier as a shield:
 
 Careful with the names: the carrier's I2C_2 is MicroMod I2C1, which is `micromod_1_i2c`.
 
-## Pin map
+## Pin Map
 
 | Function | MicroMod | Nexus | STM32 F405 | Teensy (pin / pad) | nRF52840 |
 |---|---|---|---|---|---|
@@ -87,7 +87,7 @@ Pin quirks:
 - **EVI / SYNC_PULSE timestamping is a TODO in the driver.** Configure the EVI and timestamp registers yourself with `mfd_rv3032_write_reg8()`. Don't set `evi-gpios`: EVI is driven by the bus, not by the MCU.
 - JP101 (RTC-3V3-EN) is open by default: the backup cell only runs the RV-3032. Close it only for a processor board with a dedicated backup input on pin 72 (Teensy, the BAC F405 respin). Never close it on the nRF52840: pin 72 is that board's 3.3 V rail.
 
-## I/O expander – TCAL9538
+## I/O Expander – TCAL9538
 
 - Use `compatible = "nxp,pcal9538"`. It has the same register map (TCAL9538 p. 24).
 - Ports:
@@ -116,7 +116,7 @@ Pin quirks:
   - A second source asserting while the first is still low produces no new edge: after every interrupt, loop over the expander, the RTC and the function board until the line is high again.
   - `reset-gpios` is on A1 (38, nexus 1), connected on all three boards.
 
-## Power monitor – INA3221
+## Power Monitor – INA3221
 
 - Use `ti,ina3221` with `shunt-resistors = <50 50 50>` (mΩ).
 - Channels:
@@ -152,7 +152,7 @@ Pin quirks:
 - Accessed through the Zephyr EEPROM API.
 - WP# and HOLD# are tied high, so there's no hardware write protection.
 
-## Power, reset, boot
+## Power, Reset, Boot
 
 - **STM32F405 brown-out reset is off by default** (option byte BOR_LEV = 11). Set level 3 (~2.7 V) once per board:
   `STM32_Programmer_CLI -c port=SWD -ob BOR_LEV=0`, then check with `-ob displ` (RM0090, option bytes).
@@ -167,13 +167,13 @@ Pin quirks:
   - Teensy: pin 2.
 - **Watchdog:** use the on-chip one (IWDG / WDT / RTWDOG) until the processor boards get an external watchdog.
 
-## Debug and logging
+## Debug and Logging
 
 - **STM32 and nRF52840:** SWD on J102; RTT works over SWDIO/SWCLK. SWO isn't wired.
 - **Teensy:** no SWD. Use USB CDC ACM or a UART console.
 - `micromod_1_uart` (UART1) only reaches J701 when the TMUX1309A selects it (J701 pin 3 pulled to GND).
 
-## Devicetree sketch
+## Devicetree Sketch
 
 Main shield overlay:
 

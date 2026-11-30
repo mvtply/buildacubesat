@@ -31,19 +31,19 @@ To reach from the EPS to the first board on the Zm side, the 40 or 45 mm interco
 
 **Version 4** introduces a simplified and more robust system architecture with **CAN-based intra-satellite communication**, improved **power distribution**, and additional **system-wide control and safety signals**.
 
-### Redundant CAN architecture
+### Redundant CAN Architecture
 
 *   All intra-sat communication now uses **dual redundant CAN buses**
 *   Legacy buses (I2C, SPI, etc.) have been removed from the interconnect
 *   CAN routing has been optimized for node placement and signal integrity
 
-### Improved power distribution
+### Improved Power Distribution
 
 *   **VBAT is now exposed for power delivery**, not only voltage sensing
 *   Improved routing for **power rails on the EPS**
 *   Dedicated backup 3.3 V rail support
 
-### System-wide control signals
+### System-wide Control Signals
 
 Several control and status signals were added to simplify system coordination:
 
@@ -54,11 +54,11 @@ Several control and status signals were added to simplify system coordination:
 *   `RF_EN`: enables RF subsystems
 *   `PAYLOAD_EN`: enables payload subsystem
 
-### Timing synchronization
+### Timing Synchronization
 
 *   `SYNC_PULSE` provides a **system-wide timing reference** for timestamp synchronization.
 
-### Redundant deployment detection
+### Redundant Deployment Detection
 
 *   A second deployment switch group `DEPLOY_SW_2` provides redundancy.
 
@@ -112,14 +112,14 @@ Board nets are the names the BAC boards use on their root sheet. bacBus B uses t
 
 The following files are provided to simplify hardware design using bacBus.
 
-### Pinout definition
+### Pinout Definition
 
 - [bacbus-v4r2-pinout.pdf](./bacbus-v4r2-pinout.pdf)
 - [bacbus-v4r2-pinout.csv](./bacbus-v4r2-pinout.csv)
 
 Contains the full pin definition including signal descriptions and electrical constraints.
 
-### Pin-to-position lookup table
+### Pin-to-position Lookup Table
 
 - [bacbus-v4r2-pin-lut.csv](./bacbus-v4r2-pin-lut.csv)
 
@@ -132,7 +132,7 @@ Provides mappings between:
 
 This simplifies schematic integration and automated symbol generation.
 
-### KiKit panel configuration
+### KiKit Panel Configuration
 
 KiKit configuration for panelizing **bacBus interconnect boards**.
 

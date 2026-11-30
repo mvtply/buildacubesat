@@ -2,13 +2,13 @@
 
 KiCad 10 project template for Zm (nadir) or Zp (zenith) antenna development, part of the [Build a CubeSat](https://buildacubesat.space/) project.
 
-## Structural compatibility
+## Structural Compatibility
 
 Compatible with the **End Frame for Deployable Antenna v1r2** structural part ([see release](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-antenna-v1r2)) .
 
 - The mechanical part is included in the project as a **preview**, tied in via the OSHW footprint, with a matching schematic symbol (N101 Housing) representing the frame.
 
-## Layer stack-up
+## Layer Stack-up
 
 - Ships with the **default 6-layer stack-up**.
 - Antenna development may require a different layer count – edit this in KiCad's Stack-Up Editor as needed for your design.
@@ -30,7 +30,7 @@ Compatible with the **End Frame for Deployable Antenna v1r2** structural part ([
 
 - **3 fiducials**, placed on the **B.Cu side**.
 
-## User layer annotations
+## User Layer Annotations
 
 The template includes annotations on several `User.*` layers to help with component
 height planning and RF routing within the stack-up:
@@ -41,7 +41,7 @@ height planning and RF routing within the stack-up:
 | **User.3** | Marks **B.Cu center-area max. component height** = 6 mm + standoff height, and, in the hatched edge region, **edge max component height** = standoff height − 0.5 mm |
 | **User.4** | Shows **ideal RF cable routing paths**, for routing and attaching coax to the corresponding features on adjacent PCBs in the stack-up |
 
-## Back solder mask (B.Mask)
+## Back Solder Mask (B.Mask)
 
 Along the coax routing markings, the template includes a set of raised openings intended for applying **adhesive for strain relief** on the coax lines.
 

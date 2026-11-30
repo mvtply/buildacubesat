@@ -38,7 +38,7 @@ Values are openEMS results ({{ tool }} {{ tool_tag }}; reference cases `{{ 2200.
 
 ![Stack section]({{ generated }}/drawings/2200_stack.svg)
 
-## How it works
+## How It Works
 
 A cross-shaped patch ({{ 2200.arm }} × {{ 2200.width }} mm arms for {{ 2200.centre_mhz }} MHz, {{ 2400.arm }} × {{ 2400.width }} for {{ 2400.centre_mhz }} MHz) sits {{ gap }} mm above a ground plane on an air gap. The cross has two orthogonal half-wave modes, one per arm; two probes at {{ 2200.feed }} mm from the center, one on each arm, excite them through capacitive pads (r {{ 2200.pad }} mm) on the underside of the patch board. An {{ hybrid }} 90° hybrid on the underside of the ground board drives the probes in quadrature, which gives circular polarization over a bandwidth set by the hybrid rather than by the patch, and absorbs whatever the two probes reflect in a 50 Ω load instead of sending it back to the radio. The camera tube passes through the center of both boards, where the field of both modes is zero, and is soldered to the patch and to the ground plane.
 
@@ -57,7 +57,7 @@ Design rationale, in the order the decisions were made:
 
 One ground board, two patch boards. Drawings and board files under `{{ generated }}/` are produced from `design/` by `bac-antenna report`, so coordinates in the drawings, the board files and the model cannot drift apart.
 
-### Ground board (shared)
+### Ground Board (Shared)
 
 Ground plane on the top (antenna) side; hybrid, load, hand-select links, SMP jack and the two probe lines on the underside. {{ gb }} mm RO4003C for flight, {{ ground_proto }} for the prototype.
 
@@ -74,7 +74,7 @@ Ground plane on the top (antenna) side; hybrid, load, hand-select links, SMP jac
 - solder mask both sides; top mask opened around the bore for the tube fillet and at the four M3 holes for chassis grounding
 - SMP: THT right-angle jack at (30, −13), axis −45°, cable to the −34° egress point; the bench prototype gets the limited-detent variant of the same family on the same footprint
 
-### Patch boards (one per band)
+### Patch Boards (One per Band)
 
 Patch on the outer face, two capacitive feed pads on the inner face. {{ top }} mm RO4003C for flight, {{ patch_proto_mm }} mm FR4 for the prototype. No solder mask on either side, which matches the model.
 
@@ -95,7 +95,7 @@ The patch is ordered 3 % long and trimmed to length on the bench with the VNA co
 
 ![Patch board 2200]({{ generated }}/drawings/2200_top.svg)
 
-### Board files
+### Board Files
 
 `{{ generated }}/boards/` holds the three boards as generated from the model: outline, holes, the ground plane, the hybrid, links, loads and SMP with their nets and the routed 50 Ω lines on the ground board; the patch zone, feed pads with the pin clearance and the trim ticks on the patch boards. They open in KiCad 8 or later. The KiCad project under `kicad/` is built from them by hand: vendor SMP footprint, zones filled, DRC, BAC template. The geometry itself is never edited there – change `design/` and regenerate.
 
@@ -110,7 +110,7 @@ The patch is ordered 3 % long and trimmed to length on the bench with the VNA co
 4. Solder the tube to the patch (bare ring around the bore).
 5. Check: probe S11 minimum on center, and the tube bond (see Measurements).
 
-## Bill of materials
+## Bill of Materials
 
 Per antenna, both bands identical except the patch board.
 

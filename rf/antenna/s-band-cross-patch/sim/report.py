@@ -150,7 +150,7 @@ def _(mo, np, sphere):
     T, P = np.meshgrid(np.radians(th), np.radians(ph2), indexing="ij")
     fig = go.Figure(go.Surface(x=R * np.sin(T) * np.cos(P), y=R * np.sin(T) * np.sin(P), z=R * np.cos(T), surfacecolor=G2,
                                colorscale="Viridis", colorbar={"title": "dBic"}))
-    fig.update_layout(title="Realized RHCP gain at band centre (radius = gain above -15 dBic)", scene={"aspectmode": "data"}, height=560)
+    fig.update_layout(title="Realized RHCP gain at band center (radius = gain above -15 dBic)", scene={"aspectmode": "data"}, height=560)
     fig
     return G, G2, P, R, T, fig, floor, go, ph, ph2, th
 

@@ -1,4 +1,4 @@
-# Simulation results
+# Simulation Results
 
 `runs/` holds the result directories copied from the tool's `runs/` (bac-antenna-optimizer in [bac-utils](https://github.com/buildacubesat/bac-utils), tag in `../antenna.toml`), one folder per sweep or reference run, as
 `bac-antenna` wrote them (`cp -r runs/* sim/runs/`). The `.gitignore` at the folder root keeps the field data

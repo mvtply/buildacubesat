@@ -1,8 +1,8 @@
-# Test plan – BAC S-band camera-through patch
+# Test Plan – BAC S-band Camera-through Patch
 
 Three tiers: what a VNA on the bench can settle, what needs a chamber, and what needs environmental facilities. Each measurement names the simulated quantity it is compared against, because the point of the prototype is to correlate the model, not only to check a spec.
 
-## 0. Equipment note
+## 0. Equipment Note
 
 The band is 2.2–2.45 GHz. A NanoVNA-H or H4 stops at 1.5 GHz (harmonic mode above 300 MHz, unusable here); a NanoVNA V2 / SAA-2N or a NanoVNA-F V2 covers 3 GHz, a LiteVNA 6 GHz. Any of the latter is enough for tier 1 – S11 accuracy of ±0.5 dB and a 50 dB S21 range are plenty. Calibrate at the end of the SMP–SMA test cable with an SMA kit; the cable's own phase does not matter for the magnitudes below.
 
@@ -23,9 +23,9 @@ Uses the FR4 prototype: 1.0 mm FR4 ground board, 0.6 mm FR4 patch board at 62.5 
 | 1.7 | Load dissipation | thermal camera or thermocouple on R_L2 at 2 W CW (needs a transmitter) | 3 % → 65 mW | no visible rise beyond a few K |
 | 1.8 | Hand-select links | repeat 1.6 with R_in2/R_L1 instead of R_in1/R_L2 | same S11 | identical within 1 dB |
 
-1.3 doubles as the trim procedure: stop at the arm length where the measured minimum sits 39 MHz below band center for the FR4 board (that offset is the FR4 stack, and the flight board on RO4003C lands on center at the same arm length), or trim to center for a bench-optimised FR4 unit.
+1.3 doubles as the trim procedure: stop at the arm length where the measured minimum sits 39 MHz below band center for the FR4 board (that offset is the FR4 stack, and the flight board on RO4003C lands on center at the same arm length), or trim to center for a bench-optimized FR4 unit.
 
-## 2. Range (pattern and gain)
+## 2. Range (Pattern and Gain)
 
 Any university antenna lab or EMC test house with a chamber; a small anechoic room is enough at this size. Bring the prototype on a 3U-sized aluminum box, since the bus behind the panel changes the rear lobe.
 
@@ -39,7 +39,7 @@ Any university antenna lab or EMC test house with a chamber; a small anechoic ro
 | 2.6 | Front-to-back and rear-hemisphere power | 11.6 dB, 11 % (10 % with the bus) | full θ cut, with the mock-up bus |
 | 2.7 | 2400 MHz patch board | 10.96 dBic, −5.0 dBic at 60° | same session, swap the patch board |
 
-## 3. Environmental (flight build)
+## 3. Environmental (Flight Build)
 
 | # | Measurement | Expectation | Note |
 |---|---|---|---|
@@ -48,6 +48,6 @@ Any university antenna lab or EMC test house with a chamber; a small anechoic ro
 | 3.3 | Random vibration, then 1.1 and 1.5 | no change | the 0.5 mm patch board with 30 mm arm tips in free air is the mechanically weakest part; if its first mode is a problem, 0.813 mm laminate is the fallback |
 | 3.4 | Thermal cycling, then 1.5 | tube joint and pin joints survive | the tube-to-patch solder ring is the joint that matters electrically |
 
-## 4. Order of work
+## 4. Order of Work
 
 1.1–1.6 on the first FR4 prototype, in that order; 1.3 sets the arm length for the RO4003C flight boards. 2.1–2.4 with the same prototype as soon as a chamber slot exists, 2.7 in the same session. 3.x only on the RO4003C build.
