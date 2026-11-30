@@ -52,10 +52,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Check out bac-hardware
-        uses: https://code.forgejo.org/actions/checkout@v4
-        with:
-          repository: buildacubesat-project/bac-hardware
-          path: ext/bac-hardware
+        # A plain clone: the job's token cannot read another repository, which the checkout action
+        # needs. Large files are left as pointers; the pages only pull text in.
+        run: |
+          GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://codeberg.org/buildacubesat-project/bac-hardware.git ext/bac-hardware
       - name: Install uv
         run: curl -LsSf https://astral.sh/uv/install.sh | sh
       - name: Build
@@ -71,10 +71,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Check out bac-hardware
-        uses: https://code.forgejo.org/actions/checkout@v4
-        with:
-          repository: buildacubesat-project/bac-hardware
-          path: ext/bac-hardware
+        # A plain clone: the job's token cannot read another repository, which the checkout action
+        # needs. Large files are left as pointers; the pages only pull text in.
+        run: |
+          GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://codeberg.org/buildacubesat-project/bac-hardware.git ext/bac-hardware
       - name: Install uv
         run: curl -LsSf https://astral.sh/uv/install.sh | sh
       - name: Build
