@@ -39,7 +39,7 @@ on:
 jobs:
   check:
     if: ${{ forge.event_name == 'pull_request' }}
-    runs-on: codeberg-small-lazy
+    runs-on: codeberg-small
     steps:
       - name: Check out
         uses: https://code.forgejo.org/actions/checkout@v4
