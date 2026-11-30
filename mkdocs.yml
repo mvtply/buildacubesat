@@ -1,0 +1,125 @@
+# Build a CubeSat – documentation site
+# Built with Zensical, which reads this file in the MkDocs format.
+# Build:  uv run zensical build --strict
+# Serve:  uv run zensical serve
+
+site_name: Build a CubeSat Docs
+site_description: Documentation for Build a CubeSat, the open-source CubeSat platform.
+site_url: https://docs.buildacubesat.space/
+repo_url: https://codeberg.org/buildacubesat-project/bac-docs
+repo_name: buildacubesat-project/bac-docs
+edit_uri: _edit/main/docs/
+copyright: >-
+  Build a CubeSat by nihil.space GmbH · Text licensed under CC BY-SA 4.0 ·
+  <a href="https://buildacubesat.space/policies/legal-notice">Legal Notice</a>
+
+docs_dir: docs
+strict: true
+
+theme:
+  name: material
+  custom_dir: overrides       # holds only the BAC symbol, as an icon
+  language: en
+  font: false                 # fonts are self-hosted, see docs/stylesheets/fonts.css
+  icon:
+    logo: bac/symbol          # overrides/.icons/bac/symbol.svg, inlined so it takes the text color
+    repo: fontawesome/brands/git-alt
+  palette:                    # follows the system setting; the colors come from tokens.css
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - content.action.edit
+    - search.suggest
+    - toc.follow
+
+extra_css:
+  - stylesheets/fonts.css
+  - stylesheets/tokens.css
+  - stylesheets/material.css
+
+plugins:
+  - search
+  - macros:
+      module_name: main
+      on_undefined: strict
+      on_error_fail: true       # a failing macro stops the build
+  - git-revision-date-localized:
+      type: iso_date
+      fallback_to_build_date: true
+      enable_creation_date: false
+      strict: false
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+      title: On This Page
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - getting-started/index.md
+      - Learn About CubeSats: getting-started/learn.md
+      - Project Philosophy: getting-started/philosophy.md
+  - Architecture:
+      - architecture/index.md
+      - Node Classes: architecture/node-classes.md
+      - Rocinante: architecture/rocinante.md
+      - bacBus: architecture/bacbus.md
+      - Coordinate Frame: architecture/coordinate-frame.md
+      - Operating Modes: architecture/operating-modes.md
+      - Ground Segment: architecture/ground-segment.md
+  - Dev Kit:
+      - dev-kit/index.md
+      - In the Box: dev-kit/in-the-box.md
+      - Bring Your Own: dev-kit/bring-your-own.md
+      - Safety: dev-kit/safety.md
+      - Assembly: dev-kit/assembly.md
+      - Small Node: dev-kit/small-node.md
+      - Large Node: dev-kit/large-node.md
+      - First Telemetry: dev-kit/first-telemetry.md
+      - Software Releases and Updates: dev-kit/software-updates.md
+      - Next Steps: dev-kit/next-steps.md
+  - Reference:
+      - reference/index.md
+      - bacBus Pinout: reference/bacbus-pinout.md
+      - CSP Ports and Node IDs: reference/csp.md
+      - Hardware Index: reference/hardware.md
+      - Structure Parts and Fasteners: reference/structure.md
+      - Status Labels: reference/status-labels.md
+  - Troubleshooting: troubleshooting.md
+  - Contributing:
+      - contributing/index.md
+      - Repositories and Licensing: contributing/repositories.md
+      - Conventions: contributing/conventions.md
+      - Release Process: contributing/release-process.md
+      - Community: contributing/community.md
+  - Roadmap: roadmap.md
+  - Support the Project: support.md
+  - Glossary: glossary.md

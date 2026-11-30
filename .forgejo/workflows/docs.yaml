@@ -1,0 +1,73 @@
+name: Docs
+
+# Builds the docs site with Zensical. A pull request builds it as a check; a push to main builds it
+# and publishes it to https://docs.buildacubesat.space on Codeberg Pages (git-pages). The publish
+# job can also be started by hand: Actions, this workflow, Run workflow, on main.
+#
+# Publishing needs two DNS records on buildacubesat.space:
+#   docs                             CNAME  codeberg.page.
+#   _git-pages-forge-allowlist.docs  TXT    https://codeberg.org/buildacubesat-project/bac-docs.git
+#
+# The whole history is fetched because the pages take their last-updated date from it. Images are
+# in Git LFS (.gitattributes): once a page under docs/ carries one, the checkouts need `lfs: true`.
+
+on:
+  pull_request:
+    paths:
+      - docs/**
+      - data/**
+      - overrides/**
+      - main.py
+      - mkdocs.yml
+      - pyproject.toml
+      - uv.lock
+      - .forgejo/workflows/docs.yaml
+  push:
+    branches:
+      - main
+    paths:
+      - docs/**
+      - data/**
+      - overrides/**
+      - main.py
+      - mkdocs.yml
+      - pyproject.toml
+      - uv.lock
+      - .forgejo/workflows/docs.yaml
+  workflow_dispatch:
+
+jobs:
+  check:
+    if: ${{ forge.event_name == 'pull_request' }}
+    runs-on: codeberg-small-lazy
+    steps:
+      - name: Check out
+        uses: https://code.forgejo.org/actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install uv
+        run: curl -LsSf https://astral.sh/uv/install.sh | sh
+      - name: Build
+        run: |
+          "$HOME/.local/bin/uv" run --locked zensical build --strict
+
+  publish:
+    if: ${{ forge.event_name != 'pull_request' && forge.ref == 'refs/heads/main' }}
+    runs-on: codeberg-small
+    steps:
+      - name: Check out
+        uses: https://code.forgejo.org/actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install uv
+        run: curl -LsSf https://astral.sh/uv/install.sh | sh
+      - name: Build
+        run: |
+          "$HOME/.local/bin/uv" run --locked zensical build --strict
+      - name: Publish
+        uses: https://codeberg.org/git-pages/action@v2
+        with:
+          site: https://docs.buildacubesat.space/
+          server: codeberg.page
+          token: ${{ forge.token }}
+          source: site/

@@ -1,0 +1,126 @@
+# Values that more than one page of the docs site uses. Read by main.py.
+
+[links]
+site = "https://buildacubesat.space"
+docs = "https://docs.buildacubesat.space"
+discord = "https://bac.page/discord"
+conduct = "https://bac.page/conduct"
+youtube = "https://www.youtube.com/@buildacubesat"
+resources = "https://cubesat-resources.space"
+patreon = "https://bac.page/patreon"
+youtube_join = "https://bac.page/youtube-join"
+kofi = "https://bac.page/kofi"
+paypal = "https://bac.page/paypal-donate"
+guides = "https://github.com/buildacubesat/bac-design/tree/main/guides"
+tooling_guide = "https://github.com/buildacubesat/bac-design/blob/main/guides/bac-project-and-tooling-guide.md"
+identity_guide = "https://github.com/buildacubesat/bac-design/blob/main/guides/bac-identity-guide.md"
+trademark_policy = "https://github.com/buildacubesat/bac-design/blob/main/guides/bac-trademark-policy.md"
+release_checklist = "https://github.com/buildacubesat/bac-design/blob/main/checklists/bac-hardware-release-checklist.md"
+templates = "https://codeberg.org/buildacubesat-project/bac-docs/src/branch/main/templates"
+devkit = "https://bac.page/devkit-v1"
+glossary = "https://bac.page/glossary"
+overview = "https://github.com/buildacubesat/bac-design/blob/main/guides/bac-project-overview.md"
+interface_guide = "https://github.com/buildacubesat/bac-design/blob/main/guides/bac-interface-design-guide.md"
+bacbus = "https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/bacbus"
+
+[repos.hardware]
+name = "bac-hardware"
+url = "https://codeberg.org/buildacubesat-project/bac-hardware"
+holds = "Electronics: the board designs in KiCad, the bacBus definition and the parts catalogs"
+license = "CERN OHL-S 2.0"
+
+[repos.structure]
+name = "bac-structure"
+url = "https://codeberg.org/buildacubesat-project/bac-structure"
+holds = "The mechanical parts of the structure"
+license = "CERN OHL-S 2.0"
+
+[repos.software]
+name = "bac-software"
+url = "https://codeberg.org/buildacubesat-project/bac-software"
+holds = "Rocinante, the flight software"
+license = "Apache-2.0"
+
+[repos.docs]
+name = "bac-docs"
+url = "https://codeberg.org/buildacubesat-project/bac-docs"
+holds = "This site and the document templates"
+license = "CC BY-SA 4.0"
+
+[repos.design]
+name = "bac-design"
+url = "https://github.com/buildacubesat/bac-design"
+holds = "The guides, the brand assets and the fonts"
+license = "CC BY-SA 4.0 for the guides; the names and logos follow the Trademark Policy"
+
+[repos.utils]
+name = "bac-utils"
+url = "https://github.com/buildacubesat/bac-utils"
+holds = "Command-line tools and engineering notebooks"
+license = "MIT"
+
+# The status labels of the Project & Tooling Guide, Section 2.11. The guide is the source; a change
+# there is repeated here.
+[[status_labels]]
+label = "DEVELOPMENT"
+meaning = "Design in progress, no release; do not order"
+
+[[status_labels]]
+label = "TESTING"
+meaning = "Released for testing, or samples ordered; may change before release"
+
+[[status_labels]]
+label = "RELEASED"
+meaning = "Tested; works as expected"
+
+[[status_labels]]
+label = "DEPRECATED"
+meaning = "Works, but superseded; no further revisions"
+
+[[status_labels]]
+label = "DO NOT USE"
+meaning = "Known defect; do not build or order"
+
+[[status_labels]]
+label = "ARCHIVED"
+meaning = "Moved out of the repository with the yearly archive; its releases remain"
+
+[[status_labels]]
+label = "EXTERNAL"
+meaning = "Third-party item; no design files in BAC"
+
+# Fasteners and torques of the structure. The bac-structure README is the source; a change there is
+# repeated here. "flight" is left out where one length serves both.
+[[fasteners]]
+joint = "Rail to PCB clamp"
+development = "14 mm"
+flight = "16 mm"
+
+[[fasteners]]
+joint = "Rail to PCB holder (FDM)"
+development = "14 mm"
+
+[[fasteners]]
+joint = "Rail to EPS bay (nut)"
+development = "14 mm"
+
+[[fasteners]]
+joint = "Rail to EPS bay (threaded)"
+development = "10 mm"
+
+[[fasteners]]
+joint = "Rail to end frame, end cap or end plate"
+development = "14 mm"
+
+[[fasteners]]
+joint = "EPS PCB to EPS bay"
+development = "30 mm"
+
+# Starting values for the flight bolts, lubricated threads; not confirmed by test yet.
+[[torques]]
+joint = "M3 A2-70 bolt into A2 nut"
+torque = "0.7 Nm (TBC)"
+
+[[torques]]
+joint = "M3 A2-70 bolt into tapped aluminum 6061-T6"
+torque = "0.5 Nm (TBC)"

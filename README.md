@@ -1,10 +1,49 @@
 # Build a CubeSat – Documentation
 
-Documentation for the Build a CubeSat (BAC) project.
+Documentation for the Build a CubeSat (BAC) project: the source of the docs site, [docs.buildacubesat.space](https://docs.buildacubesat.space), and the document templates the other repositories use.
 
-This repository is being restructured for MkDocs ahead of the Dev Kit v1 release.
+The site is being filled ahead of the Dev Kit v1 release. A page that is not written yet says so.
 
 Subscribe to the [YouTube channel](https://www.youtube.com/@buildacubesat) for progress updates and [join the Discord](https://bac.page/discord) for current discussions.
+
+## Repository Layout
+
+| Path | Holds |
+| --- | --- |
+| `docs/` | The pages of the site, in Markdown |
+| `data/values.toml` | Values that more than one page uses: links, repositories, status labels, fastener lengths and torques |
+| `main.py` | The macros that bring those values into the pages |
+| `mkdocs.yml` | The configuration of the site and its navigation |
+| `overrides/` | The BAC symbol, as the icon in the site header |
+| `templates/` | Templates for board READMEs, release summaries, and fabrication and assembly instructions |
+| `content/` | Working files of the video episodes |
+| `production/` | Quality control material |
+| `store/` | The Dev Kit v1 product sheet |
+| `archive/` | Superseded documents |
+
+## Building the Site
+
+The site is built with [Zensical](https://zensical.org), the successor of Material for MkDocs; it reads `mkdocs.yml` in the MkDocs format. [uv](https://docs.astral.sh/uv/) manages the environment.
+
+```sh
+uv run zensical serve            # preview on http://localhost:8000
+uv run zensical build --strict   # the build the workflow runs; a broken link or a failing macro stops it
+```
+
+A pull request builds the site as a check. A push to `main` builds it and publishes it.
+
+## Writing Pages
+
+- Headings in Title Case, American spelling, no emoji – the conventions of the [BAC Project & Tooling Guide](https://github.com/buildacubesat/bac-design/blob/main/guides/bac-project-and-tooling-guide.md) apply to every page.
+- Link into the repositories; do not copy from them. A board's README and its release notes are the authority on that board.
+- A value that more than one page uses goes into `data/values.toml` and reaches the pages through a macro.
+- A page that is not written yet carries the `stub` macro with what it will hold.
+
+Three things under `docs/` and `overrides/` are copies and are not edited here:
+
+- `docs/stylesheets/tokens.css` is generated from the design tokens in [bac-design](https://github.com/buildacubesat/bac-design) by `bac-design-tokens` in [bac-utils](https://github.com/buildacubesat/bac-utils): `uv run --no-sync bac-design-tokens --export ../bac-docs/docs/stylesheets/tokens.css --self-hosted-fonts`.
+- `docs/assets/fonts/` holds Nunito Sans and IBM Plex Mono from bac-design, each under the SIL Open Font License, with the license texts beside them.
+- `overrides/.icons/bac/symbol.svg` is the BAC symbol from bac-design.
 
 ## Contributing
 
@@ -12,8 +51,8 @@ Contributions are welcome – see [CONTRIBUTING.md](CONTRIBUTING.md) for how cha
 
 ## License
 
-The documentation in this repository is licensed under [CC BY-SA 4.0](LICENSE). Documentation that ships with a design lives in that design's repository and follows its license.
+The documentation in this repository is licensed under [CC BY-SA 4.0](LICENSE). Documentation that ships with a design lives in that design's repository and follows its license. The code that builds the site, `main.py` and `pyproject.toml`, is licensed under the MIT License.
 
 Copyright (c) 2025–2026 nihil.space GmbH and Build a CubeSat contributors.
 
-The Build a CubeSat and Rocinante names and logos are not covered by this license; see the [BAC Trademark Policy](https://github.com/buildacubesat/bac-design/blob/main/guides/bac-trademark-policy.md).
+The Build a CubeSat and Rocinante names and logos are not covered by this license; see the [BAC Trademark Policy](https://github.com/buildacubesat/bac-design/blob/main/guides/bac-trademark-policy.md). The fonts in `docs/assets/fonts/` keep their own license, the SIL Open Font License 1.1.
