@@ -1,4 +1,4 @@
-# EPS Charger Module – BQ25306
+# EPS Charger Module BQ25306 v1
 
 **Subsystem**: EPS<br>
 **Status**: `TESTING`<br>

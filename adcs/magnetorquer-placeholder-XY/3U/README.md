@@ -1,4 +1,4 @@
-# Magnetorquer Placeholder XY 3U
+# ADCS Magnetorquer Placeholder XY 3U v1
 
 **Subsystem**: ADCS
 

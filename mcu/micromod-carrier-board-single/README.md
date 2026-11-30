@@ -1,4 +1,4 @@
-# Build a CubeSat MCU MicroMod Carrier Board Single v1
+# MCU MicroMod Carrier Board Single v1
 
 **Subsystem**: MCU carrier (small and medium nodes)<br>
 **Status**: `TESTING`<br>

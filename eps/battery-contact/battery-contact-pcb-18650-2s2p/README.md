@@ -1,4 +1,4 @@
-# EPS Battery Contact PCB 18650 2S2P
+# EPS Battery Contact PCB 18650 2S2P v2
 
 **Subsystem**: EPS<br>
 **Status**: `TESTING`<br>

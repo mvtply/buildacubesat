@@ -1,4 +1,4 @@
-# Panel PV PCB
+# Panel PV PCB v1
 
 **Subsystem**: Panels<br>
 **Status**: `DO NOT USE`

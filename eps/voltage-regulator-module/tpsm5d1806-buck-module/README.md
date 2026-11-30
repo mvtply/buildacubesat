@@ -1,4 +1,4 @@
-# EPS Buck Converter Module – TPSM5D1806
+# EPS Buck Module TPSM5D1806 v2
 
 **Subsystem**: EPS<br>
 **Status**: `TESTING`<br>

@@ -33,6 +33,7 @@ Each board carries one status label (BAC Project & Tooling Guide §2.11):
 | `EXTERNAL` | Third-party item; no design files in BAC |
 
 ## Board Index
+<!-- --8<-- [start:board-index] -->
 
 Manufacturing files (Gerbers, BOMs, ordering instructions for PCBWay) are provided in the [Codeberg release section](https://codeberg.org/buildacubesat-project/bac-hardware/releases).
 
@@ -107,6 +108,7 @@ Manufacturing files (Gerbers, BOMs, ordering instructions for PCBWay) are provid
 | ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-breadboard-v2r2/bac-utilities-breadboard-v2r2-render.webp) | [Utility Breadboard](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/utilities/breadboard) | `RELEASED` | [utils-breadboard-v2r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-breadboard-v2r2) | v2r2 | 2026-11-06 | No | Yes | Yes (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-z-end-breadboard-v1r1/bac-utilities-z-end-breadboard-v1r1-render.webp) | [Z-End Breadboard](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/utilities/z-end-breadboard) | `TESTING` | [utils-z-end-breadboard-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-z-end-breadboard-v1r1) | v1r1 | 2026-11-06 | No | No | Yes (PCBWay) |
 | – | [SWD Breakout](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/utilities/swd-breakout) | `DEVELOPMENT` | – | v1r1 | Unreleased | – | – | – |
+<!-- --8<-- [end:board-index] -->
 
 ## Repository Notes
 
@@ -128,6 +130,7 @@ Each board folder is structured like this; a few boards sit one level deeper, e.
     graphics/       # DXF edge cuts, preview renders, etc.
     kicad10/        # KiCad project files (older boards: kicad9/)
     docs/           # PDFs and such, if any are needed
+    releases/       # One release summary per release (vXrX.md), with its test report
     README.md       # Board-specific documentation
 ```
 

@@ -1,4 +1,4 @@
-# Panel Hatch PCB
+# Panel Hatch PCB v1
 
 **Subsystem**: Panels<br>
 **Status**: `DO NOT USE`

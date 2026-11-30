@@ -1,4 +1,4 @@
-# Inhibit Deployment Switch PCB
+# Inhibit Deployment Switch PCB v1
 
 **Subsystem**: Inhibits<br>
 **Status**: `TESTING`<br>
