@@ -245,7 +245,7 @@ All on I2C_1 (GPIO2/3, 1.8k pull-ups on the CM5, CM5 datasheet p. 18):
 | Port | Net | Direction | Notes |
 |---|---|---|---|
 | P0 | A_EPS_OK | in | from the EPS, R903 10k pull-down DNP |
-| P1 | SAFE_MODE | out (OBC) or in (payload) | R904 10k pull-down, fitted |
+| P1 | SAFE_MODE | in | R904 10k pull-down, fitted |
 | P2 | A_3V3_BKP_EN | in | from the EPS, R905 DNP |
 | P3 | HDRM_EN | in | from the EPS, R906 DNP |
 | P4 | RF_EN | in | from the EPS, R907 DNP |
@@ -253,7 +253,7 @@ All on I2C_1 (GPIO2/3, 1.8k pull-ups on the CM5, CM5 datasheet p. 18):
 | P6 | PMUX2_ST | in | M.2 3V3 source, high = PoL, low = bus; R909 10k pull-up |
 | P7 | M.2_PWR_OK | in | PoL power good, R714 100k to 3V3_POL |
 
-After power-on, all ports are inputs with the internal pulls disabled (TCAL9538 datasheet, pp. 25–26). A_EPS_OK, A_3V3_BKP_EN, HDRM_EN and RF_EN are driven only by the EPS, and the carrier reads them ([EPS main board README](../../eps/main-board/README.md), section 8); an OBC requests 3V3_BKP power over CSP. SAFE_MODE is an output of the OBC: in the Dev Kit the carrier is the OBC and the firmware drives P1, and R904 holds the line low until it does. As a payload node the carrier only reads SAFE_MODE; R904 can stay or be removed. R903 stays DNP, since a pull-up would report "EPS OK" without an EPS. Only in a stack without an EPS does the firmware configure P2–P4 as outputs, with R905–R907 fitted to keep the lines low until it does and while the CM5 is off. The expander's ~RESET is on GPIO6 (R902 10k pull-up), its open-drain ~INT on GPIO15 (R901 10k pull-up).
+After power-on, all ports are inputs with the internal pulls disabled (TCAL9538 datasheet, pp. 25–26). A_EPS_OK, A_3V3_BKP_EN, HDRM_EN and RF_EN are driven only by the EPS, and the carrier reads them ([EPS main board README](../../eps/main-board/README.md), section 8); an OBC requests 3V3_BKP power over CSP. SAFE_MODE is driven by the EPS as well; an OBC that isn't the EPS requests it from the EPS. The carrier only reads it, as OBC and as payload node, and R904 holds the line low while no EPS drives it. R903 stays DNP, since a pull-up would report "EPS OK" without an EPS. Only in a stack without an EPS does the firmware configure P2–P4 as outputs, with R905–R907 fitted to keep the lines low until it does and while the CM5 is off. The expander's ~RESET is on GPIO6 (R902 10k pull-up), its open-drain ~INT on GPIO15 (R901 10k pull-up).
 
 ### 6.4. SPI Peripherals
 
@@ -505,7 +505,7 @@ GPIO0/1 (ID_SD/ID_SC): no fixed devices. Camera module on J302 only.
 | Ref | Default | Function | Notes |
 |---|---|---|---|
 | R903 | 10k, DNP | A_EPS_OK pull-down | |
-| R904 | 10k | SAFE_MODE pull-down | holds the line low until the OBC firmware drives it; can be removed for the payload role |
+| R904 | 10k | SAFE_MODE pull-down | holds the line low while no EPS drives it |
 | R905, R906, R907 | 10k, DNP | A_3V3_BKP_EN, HDRM_EN, RF_EN pull-downs | fit only in a stack without an EPS; with an EPS, its own pull-downs hold these lines |
 | R908, R909 | 10k | PMUX1_ST, PMUX2_ST pull-ups to +3V3 | TPS2121 asks for 6k to 20k (p. 6) |
 | R901, R902 | 10k | ~INT and ~RESET pull-ups | |
