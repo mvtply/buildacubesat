@@ -36,6 +36,11 @@ Passive M.2 Key-M card-edge interconnect that connects two bacBus boards 55 mm a
 - **Dimensions**: 22 mm × 47.5 mm
 - **Thickness**: 0.8 mm
 - **Layer Count**: 2
+- **Copper Weight**: 1 oz
+- **Stackup**:
+    1. F.Cu – Mixed
+    2. B.Cu – Mixed
+- **Impedance Targets**: Not controlled
 - **Panelization**: Yes, 25 boards per panel (5 × 5), with the [KiKit panel configuration](../../README.md#kikit-panel-configuration) of the family
 - **Stacking**: bridges the bacBus connectors of two neighboring boards, bacBus pinout [v4r2](../../README.md#pinout-v4r2)
 - **ECAD**: KiCad 10
@@ -46,7 +51,7 @@ Passive M.2 Key-M card-edge interconnect that connects two bacBus boards 55 mm a
 
 ## Known Limitations & Design Decisions
 
-- **Two layers, 0.8 mm**: a 4-layer board with two internal ground planes is on hold for cost, until the CAN signal integrity is verified.
+- **Two layers, no controlled impedance**: this is the development version. The flight version is planned as a 4-layer board (mixed, GND, GND, mixed) with 2 oz copper and controlled impedance, 120 Ω differential for CAN and 50 Ω single-ended. It is on hold for cost, until the CAN signal integrity of the 2-layer boards is verified.
 - **Named by spacing**: since v2r3 the board is named after the PCB-to-PCB spacing it bridges. In v2r2 it was the 50 mm variant; only the name changed.
 
 ## Revision History
