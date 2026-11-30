@@ -1,5 +1,10 @@
+---
+hide:
+  - toc
+---
+
 # Hardware Index
 
-The board index is in the [README of bac-hardware]({{ repos.hardware.url }}): every board with its revision, its status label and its release. Manufacturing files are published with each release.
+Every board with its revision, its status label and its release. The tables are the board index of [bac-hardware]({{ repos.hardware.url }}), pulled in when this site is built: the repository is their source, and this page follows it within a day.
 
-{{ stub("the boards by subsystem, each with its current revision, status label, release and documentation link.") }}
+--8<-- "README.md:board-index"

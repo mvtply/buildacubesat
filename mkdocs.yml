@@ -73,6 +73,11 @@ markdown_extensions:
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      # Text pulled in from the board folders of bac-hardware, which is checked out (or linked) at
+      # ext/bac-hardware. A file or section that is missing stops the build.
+      base_path: [ext/bac-hardware]
+      check_paths: true
   - pymdownx.superfences
 
 validation:

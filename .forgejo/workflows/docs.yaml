@@ -4,6 +4,10 @@ name: Docs
 # and publishes it to https://docs.buildacubesat.space on Codeberg Pages (git-pages). The publish
 # job can also be started by hand: Actions, this workflow, Run workflow, on main.
 #
+# Some pages pull text in from bac-hardware (the board index, release summaries), so that repository
+# is checked out to ext/bac-hardware, and the site is rebuilt every night to pick up what changed
+# there.
+#
 # Publishing needs two DNS records on buildacubesat.space:
 #   docs                             CNAME  codeberg.page.
 #   _git-pages-forge-allowlist.docs  TXT    https://codeberg.org/buildacubesat-project/bac-docs.git
@@ -34,6 +38,8 @@ on:
       - pyproject.toml
       - uv.lock
       - .forgejo/workflows/docs.yaml
+  schedule:
+    - cron: '23 3 * * *'
   workflow_dispatch:
 
 jobs:
@@ -45,6 +51,11 @@ jobs:
         uses: https://code.forgejo.org/actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Check out bac-hardware
+        uses: https://code.forgejo.org/actions/checkout@v4
+        with:
+          repository: buildacubesat-project/bac-hardware
+          path: ext/bac-hardware
       - name: Install uv
         run: curl -LsSf https://astral.sh/uv/install.sh | sh
       - name: Build
@@ -59,6 +70,11 @@ jobs:
         uses: https://code.forgejo.org/actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Check out bac-hardware
+        uses: https://code.forgejo.org/actions/checkout@v4
+        with:
+          repository: buildacubesat-project/bac-hardware
+          path: ext/bac-hardware
       - name: Install uv
         run: curl -LsSf https://astral.sh/uv/install.sh | sh
       - name: Build

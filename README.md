@@ -15,6 +15,7 @@ Subscribe to the [YouTube channel](https://www.youtube.com/@buildacubesat) for p
 | `main.py` | The macros that bring those values into the pages |
 | `mkdocs.yml` | The configuration of the site and its navigation |
 | `overrides/` | The BAC symbol, as the icon in the site header |
+| `ext/` | Not in git: the checkout of bac-hardware that pages pull text from |
 | `templates/` | Templates for board READMEs, release summaries, and fabrication and assembly instructions |
 | `content/` | Working files of the video episodes |
 | `production/` | Quality control material |
@@ -30,7 +31,13 @@ uv run zensical serve            # preview on http://localhost:8000
 uv run zensical build --strict   # the build the workflow runs; a broken link or a failing macro stops it
 ```
 
-A pull request builds the site as a check. A push to `main` builds it and publishes it.
+A pull request builds the site as a check. A push to `main` builds it and publishes it, and so does a nightly run, which picks up what changed in bac-hardware.
+
+Some pages pull text in from bac-hardware. The build looks for that repository at `ext/bac-hardware`; link your checkout there once:
+
+```sh
+mkdir -p ext && ln -sfn ~/bac/bac-hardware-main ext/bac-hardware
+```
 
 ## Writing Pages
 
@@ -38,6 +45,7 @@ A pull request builds the site as a check. A push to `main` builds it and publis
 - Link into the repositories; do not copy from them. A board's README and its release notes are the authority on that board.
 - A value that more than one page uses goes into `data/values.toml` and reaches the pages through a macro.
 - A page that is not written yet carries the `stub` macro with what it will hold.
+- Text that belongs to a board stays in its folder in bac-hardware and is pulled in with a snippet line: `--8<-- "README.md:board-index"` for a marked section, `--8<-- "eps/main-board/releases/v2r4.md"` for a whole file. Such text uses full URLs, because a relative link breaks once the text is shown here.
 
 Three things under `docs/` and `overrides/` are copies and are not edited here:
 

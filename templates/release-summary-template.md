@@ -1,3 +1,5 @@
+<!-- Where this goes: save the filled-in summary as releases/[vXrX].md in the board folder and commit it with the release. The Codeberg release takes this text as its body, and the docs site pulls the file into the board's page, so the file is the only copy to edit. Links are full URLs: a relative link breaks once the text is shown elsewhere. Delete this comment. -->
+
 ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/[tag]/bac-[tag]-render.webp)
 
 ## [vXrX] – [YYYY-MM-DD]

@@ -1,7 +1,8 @@
 # Settings for bac-convention-check in this repository.
 #
 # content/ holds the working files of the video episodes and archive/ holds superseded documents:
-# both stay as they were written. site/ is the build output of the docs site.
+# both stay as they were written. site/ is the build output of the docs site and ext/ holds the
+# checkout of bac-hardware that pages pull text from.
 
 [exclude]
-"*" = ["content/**", "archive/**", "site/**"]
+"*" = ["content/**", "archive/**", "site/**", "ext/**"]
