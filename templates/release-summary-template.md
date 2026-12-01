@@ -1,4 +1,4 @@
-<!-- Where this goes: save the filled-in summary as releases/[vXrX].md in the board folder and commit it with the release. The Codeberg release takes this text as its body, and the docs site pulls the file into the board's page, so the file is the only copy to edit. Links are full URLs: a relative link breaks once the text is shown elsewhere. Delete this comment. -->
+<!-- Where this goes: save the filled-in summary as releases/[vXrX].md in the board folder and commit it with the release. The Codeberg release takes this text as its body, and the docs site pulls the file into the board's page, so the file is the only copy to edit. Links are full URLs: a relative link breaks once the text is shown elsewhere. Nested list items are indented by four spaces, which every renderer nests. Delete this comment. -->
 
 ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/[tag]/bac-[tag]-render.webp)
 
@@ -18,20 +18,20 @@
 ### Changes in [vXrX]
 
 * Added:
-   * [Added item]
+    * [Added item]
 * Changed:
-   * [Changed item]
+    * [Changed item]
 * Fixed:
-   * [Fixed item]
+    * [Fixed item]
 * Removed:
-   * [Removed item]
+    * [Removed item]
 
 ### Manufacturing / Assembly
 
 * Version: [vXrX]
 * Tested: [Yes | Yes (copper identical to vXrX) | No | Partially]
 * Notes:
-   * [Any notes relevant to manufacturing or testing status, e.g. "Will be updated after testing NLT [quarter]."]
+    * [Any notes relevant to manufacturing or testing status, e.g. "Will be updated after testing NLT [quarter]."]
 
 ### Compatibility
 

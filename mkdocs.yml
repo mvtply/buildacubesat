@@ -73,10 +73,12 @@ markdown_extensions:
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
+  - pymdownx.magiclink            # a bare URL becomes a link, as it does on Codeberg
   - pymdownx.snippets:
       # Text pulled in from the board folders of bac-hardware, which is checked out (or linked) at
-      # ext/bac-hardware. A file or section that is missing stops the build.
-      base_path: [ext/bac-hardware]
+      # ext/bac-hardware. A file or section that is missing stops the build. The board pages pull
+      # from ext/boards, where main.py puts the newest release summary of each board.
+      base_path: [ext/bac-hardware, ext]
       check_paths: true
   - pymdownx.superfences
 
@@ -116,6 +118,15 @@ nav:
       - bacBus Pinout: reference/bacbus-pinout.md
       - CSP Ports and Node IDs: reference/csp.md
       - Hardware Index: reference/hardware.md
+      - Boards:
+          - reference/boards/index.md
+          - EPS Main Board: reference/boards/eps-main-board.md
+          - EPS Buck Module: reference/boards/eps-buck-module.md
+          - EPS Charger Module: reference/boards/eps-charger-module.md
+          - EPS Battery Contact PCB: reference/boards/eps-battery-contact.md
+          - MCU MicroMod Carrier: reference/boards/mcu-micromod-carrier.md
+          - SBC CM5 Carrier: reference/boards/sbc-cm5-carrier.md
+          - Utility Z-End Breadboard: reference/boards/utils-z-end-breadboard.md
       - Structure Parts and Fasteners: reference/structure.md
       - Status Labels: reference/status-labels.md
   - Troubleshooting: troubleshooting.md

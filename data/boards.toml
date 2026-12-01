@@ -1,0 +1,53 @@
+# The boards that have a page of their own on the docs site. Read by main.py.
+#
+# A board page shows the release summary of the board's newest revision. The summary is the file
+# releases/vXrX.md in the board's folder in bac-hardware; main.py finds the newest one at build
+# time, so a new release needs no change here. A new board needs an entry here, a page under
+# docs/reference/boards/ and a line in the navigation of mkdocs.yml.
+#
+#   page    file name of the page, without .md
+#   name    the board's name, without a version
+#   folder  the board's folder in bac-hardware
+#   tag     the board's release tag, without the revision
+
+[[boards]]
+page = "eps-main-board"
+name = "EPS Main Board"
+folder = "eps/main-board"
+tag = "eps-main-board"
+
+[[boards]]
+page = "eps-buck-module"
+name = "EPS Buck Module TPSM5D1806"
+folder = "eps/voltage-regulator-module/tpsm5d1806-buck-module"
+tag = "eps-buck-module-tpsm5d1806"
+
+[[boards]]
+page = "eps-charger-module"
+name = "EPS Charger Module BQ25306"
+folder = "eps/battery-charger-module/bq25306-charger-module"
+tag = "eps-charger-module-bq25306"
+
+[[boards]]
+page = "eps-battery-contact"
+name = "EPS Battery Contact PCB 18650 2S2P"
+folder = "eps/battery-contact/battery-contact-pcb-18650-2s2p"
+tag = "eps-battery-contact-18650-2s2p"
+
+[[boards]]
+page = "mcu-micromod-carrier"
+name = "MCU MicroMod Carrier Board Single"
+folder = "mcu/micromod-carrier-board-single"
+tag = "mcu-micromod-carrier-board-single"
+
+[[boards]]
+page = "sbc-cm5-carrier"
+name = "SBC CM5 Carrier Board"
+folder = "sbc/cm5-carrier-board"
+tag = "sbc-cm5-carrier-board"
+
+[[boards]]
+page = "utils-z-end-breadboard"
+name = "Utility Z-End Breadboard PCB"
+folder = "utilities/z-end-breadboard"
+tag = "utils-z-end-breadboard"

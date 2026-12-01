@@ -12,10 +12,11 @@ Subscribe to the [YouTube channel](https://www.youtube.com/@buildacubesat) for p
 | --- | --- |
 | `docs/` | The pages of the site, in Markdown |
 | `data/values.toml` | Values that more than one page uses: links, repositories, status labels, fastener lengths and torques |
-| `main.py` | The macros that bring those values into the pages |
+| `data/boards.toml` | The boards that have a page of their own, with their folder in bac-hardware |
+| `main.py` | The macros that bring those values into the pages, and the code that finds each board's newest release summary |
 | `mkdocs.yml` | The configuration of the site and its navigation |
 | `overrides/` | The BAC symbol, as the icon in the site header |
-| `ext/` | Not in git: the checkout of bac-hardware that pages pull text from |
+| `ext/` | Not in git: the checkout of bac-hardware that pages pull text from, and `ext/boards/`, the release summaries as the build prepares them |
 | `templates/` | Templates for board READMEs, release summaries, and fabrication and assembly instructions |
 | `content/` | Working files of the video episodes |
 | `production/` | Quality control material |
@@ -45,7 +46,8 @@ mkdir -p ext && ln -sfn ~/bac/bac-hardware-main ext/bac-hardware
 - Link into the repositories; do not copy from them. A board's README and its release notes are the authority on that board.
 - A value that more than one page uses goes into `data/values.toml` and reaches the pages through a macro.
 - A page that is not written yet carries the `stub` macro with what it will hold.
-- Text that belongs to a board stays in its folder in bac-hardware and is pulled in with a snippet line: `--8<-- "README.md:board-index"` for a marked section, `--8<-- "eps/main-board/releases/v2r4.md"` for a whole file. Such text uses full URLs, because a relative link breaks once the text is shown here.
+- Text that belongs to a board stays in its folder in bac-hardware and is pulled in with a snippet line, such as `--8<-- "README.md:board-index"` for a marked section. Such text uses full URLs, because a relative link breaks once the text is shown here.
+- A board page under `docs/reference/boards/` shows the release summary of the board's newest revision, `releases/vXrX.md` in its folder. The build finds the newest one, so a new release needs no change here. A new board needs three things: an entry in `data/boards.toml`, a page (copy an existing one and change the two names) and a line in the navigation of `mkdocs.yml`.
 
 Three things under `docs/` and `overrides/` are copies and are not edited here:
 
