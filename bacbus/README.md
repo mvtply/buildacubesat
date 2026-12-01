@@ -68,6 +68,7 @@ Several control and status signals were added to simplify system coordination:
 
 ### Table
 
+<!-- --8<-- [start:pinout-table] -->
 | Pin number | Pin name | Board net (bacBus A) | Type | Bus domain | Notes |
 | --- | --- | --- | --- | --- | --- |
 | 1 | <span style="background-color:#6f8fbf; padding:4px 6px; border-radius:4px;">CAN_1_L</span> | `A_CAN_1_N` | Differential signal | per bus | Primary CAN bus 1, low |
@@ -100,11 +101,8 @@ Several control and status signals were added to simplify system coordination:
 
 Board nets are the names the BAC boards use on their root sheet. bacBus B uses the same names with the `B_` prefix; lines without a prefix are shared between both buses. The connector sheets label 3V3_MAIN and 5V_MAIN as `A_3V3_MAIN` and `A_5V_MAIN`, and the root sheet connects them to the regulator nets `A_VREG_3V3` and `A_VREG_5V`.
 
-**Connector position 75**: the pin numbers above are bacBus pins; the [pin-to-position lookup table](#pin-to-position-lookup-table) maps them to connector positions, which differ between the Zp connector and the mirrored Zm connector. On the Zp connector, position 75 is GND. On the Zm connector it has no counterpart, and the boards and interconnects tie it to 5V_MAIN instead, so 5V_MAIN has 4 contacts on the Zp connector and 5 on the Zm connector.
-
-### Diagram
-
-![bacBus Pinout](./bacbus-v4r2-pinout.webp)
+**Connector position 75**: the pin numbers above are bacBus pins; the [pin-to-position lookup table](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/bacbus#pin-to-position-lookup-table) maps them to connector positions, which differ between the Zp connector and the mirrored Zm connector. On the Zp connector, position 75 is GND. On the Zm connector it has no counterpart, and the boards and interconnects tie it to 5V_MAIN instead, so 5V_MAIN has 4 contacts on the Zp connector and 5 on the Zm connector.
+<!-- --8<-- [end:pinout-table] -->
 
 ---
 
@@ -114,7 +112,6 @@ The following files are provided to simplify hardware design using bacBus.
 
 ### Pinout Definition
 
-- [bacbus-v4r2-pinout.pdf](./bacbus-v4r2-pinout.pdf)
 - [bacbus-v4r2-pinout.csv](./bacbus-v4r2-pinout.csv)
 
 Contains the full pin definition including signal descriptions and electrical constraints.

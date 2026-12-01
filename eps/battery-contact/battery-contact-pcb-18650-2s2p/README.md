@@ -19,7 +19,7 @@
     - **BOM**: Included (CSV)
     - **Panel File**: Included in release
     - **Instructions**:
-        - **Ordering**: Included (PCBWay: MD, separate files for snap-apart and 1×4 panel variants)
+        - **Ordering**: Included (PCBWay: MD, separate files for snap-apart and 4×1 panel variants)
         - **Sourcing**: Not Included
         - **Assembly**: Not Included (hand assembly – see Notes)
     - **3D Model**: Included (STEP)
@@ -43,7 +43,7 @@ Two contact PCBs are required per battery pack – one on the Ym side and one on
     1. F.Cu – Power
     2. B.Cu – Power
 - **Impedance Targets**: Not controlled
-- **Panelization**: Released in two variants – single snap-apart (Ym+Yp manufactured as one, V-scored by PCBWay on the break line) and 1×4 panel (4 snap-apart pairs = 8 individual PCBs after separation)
+- **Panelization**: Released in two variants – single snap-apart (Ym+Yp manufactured as one, V-scored by PCBWay on the break line) and 4×1 panel (4 snap-apart pairs = 8 individual PCBs after separation)
 - **Mounting**: Held in place by 18650 cells and EPS bay inserts; no fasteners
 - **ECAD**: Schematic and layout created in KiCad 9.0.8 and migrated to KiCad 10 for release
 
@@ -77,7 +77,7 @@ KiKit configuration for panelizing battery contact boards:
 |---|---|---|
 | v2r2 | 2026-11-06 | Thin schematic; contact domes Keystone 5136 instead of Snaptron FB07; unused Ym-side pin groups (J3/J4) removed from the schematic; balancing resistor R1 (was R101) on the R-0603-100 footprint; new worksheet; docs link bac.page/eps-18650-2s2p-v2r2 in title blocks and silkscreen |
 | v2r1 | 2026-05-07 | New contact pair spacing fits a 2.54 mm grid; passive balancing changed from solder jumper to DNP 0603 resistor footprint (100R); 5 mm central area reserved for active balancing (matches EPS Bay Insert v3r1 pocket) |
-| v1r2 | 2025-03-19 | Introduced 1×4 panel variant; added passive balancing solder jumper |
+| v1r2 | 2025-03-19 | Introduced 4×1 panel variant; added passive balancing solder jumper |
 | v1r1 | 2024 | Initial release |
 
 ## Notes
