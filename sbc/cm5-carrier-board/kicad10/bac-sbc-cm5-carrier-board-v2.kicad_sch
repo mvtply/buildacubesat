@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "Build a CubeSat CM5 Carrier Board v2")
-		(date "2026-11-27")
+		(date "2026-12-01")
 		(rev "2")
 		(company "nihil.space GmbH")
 		(comment 1 "M. Imboden, source: P. Colangeli")
@@ -2826,8 +2826,16 @@
 		(uuid "a15acb77-73d5-476b-8177-f0ebb07413a6")
 	)
 	(no_connect
+		(at 27.94 123.19)
+		(uuid "a1845bae-18a4-421e-8731-d459c18bc1f5")
+	)
+	(no_connect
 		(at 275.59 68.58)
 		(uuid "a91a8a33-9ba0-47eb-a2fc-b91bd27f43ec")
+	)
+	(no_connect
+		(at 27.94 127)
+		(uuid "add03fff-0def-4bf7-ad2d-43776dea6345")
 	)
 	(no_connect
 		(at 275.59 88.9)
@@ -3913,16 +3921,6 @@
 	)
 	(wire
 		(pts
-			(xy 27.94 123.19) (xy 15.24 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ef254bd-6432-4833-a31a-21ed1f7bebef")
-	)
-	(wire
-		(pts
 			(xy 149.86 118.11) (xy 148.59 118.11)
 		)
 		(stroke
@@ -4060,16 +4058,6 @@
 			(type default)
 		)
 		(uuid "9109dbb6-970d-4f95-a5b5-f8bc3a725a75")
-	)
-	(wire
-		(pts
-			(xy 27.94 127) (xy 15.24 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "92450064-4981-44eb-b0b2-cbced2b18a4b")
 	)
 	(wire
 		(pts
@@ -5369,16 +5357,6 @@
 			)
 		)
 	)
-	(label "PMUX2_ST"
-		(at 15.24 127 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1a0e6615-3aa7-4a1c-9ab0-17de0224cf07")
-	)
 	(label "HDRM_EN"
 		(at 279.4 69.85 90)
 		(effects
@@ -6183,16 +6161,6 @@
 				(justify left)
 			)
 		)
-	)
-	(label "PMUX1_ST"
-		(at 15.24 123.19 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "700b5ab6-58ec-4332-993b-dc8681d8c7fd")
 	)
 	(label "SPI_0_CAN_SCL"
 		(at 213.36 40.64 0)
@@ -10540,9 +10508,9 @@
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom no)
-		(on_board yes)
+		(on_board no)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "9856a50c-f40d-4054-a72a-c231ea9fa35c")
 		(property "Reference" "TP105"
 			(at 35.56 123.19 90)
@@ -11269,9 +11237,9 @@
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom no)
-		(on_board yes)
+		(on_board no)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "b3b34ecf-6b0c-4c13-8283-b7375d55710a")
 		(property "Reference" "TP106"
 			(at 35.56 127 90)

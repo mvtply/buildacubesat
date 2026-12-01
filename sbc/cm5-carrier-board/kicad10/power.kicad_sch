@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "Build a CubeSat CM5 Carrier Board v2")
-		(date "2026-11-27")
+		(date "2026-12-01")
 		(rev "2")
 		(company "nihil.space GmbH")
 		(comment 1 "M. Imboden, source: P. Colangeli")
@@ -2453,6 +2453,12 @@
 		(uuid "86d994cd-b4e9-4a64-a8d1-7d84a502665d")
 	)
 	(junction
+		(at 177.8 74.93)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "886e8a53-e56e-4b9a-b336-b44279e9a605")
+	)
+	(junction
 		(at 96.52 73.66)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2463,12 +2469,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9155cbd7-4e5f-4f35-a2f1-deda9610e902")
-	)
-	(junction
-		(at 177.8 74.93)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "92c80341-3b25-4ed2-afa3-e04b284e918d")
 	)
 	(junction
 		(at 91.44 149.86)
@@ -3428,16 +3428,6 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 74.93) (xy 181.61 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "598a9501-e656-4840-99e5-201f07007a8b")
-	)
-	(wire
-		(pts
 			(xy 144.78 97.79) (xy 144.78 99.06)
 		)
 		(stroke
@@ -4088,6 +4078,16 @@
 	)
 	(wire
 		(pts
+			(xy 177.8 74.93) (xy 177.8 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "96188a9c-233e-4257-aa4a-a10a0645334d")
+	)
+	(wire
+		(pts
 			(xy 69.85 177.8) (xy 69.85 179.07)
 		)
 		(stroke
@@ -4225,16 +4225,6 @@
 			(type dash)
 		)
 		(uuid "a881eb8d-a679-4315-bc78-0a42022cd21a")
-	)
-	(wire
-		(pts
-			(xy 177.8 74.93) (xy 177.8 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a8ef1caf-3fee-4e41-b946-f5b9c4f5256e")
 	)
 	(wire
 		(pts
@@ -11895,90 +11885,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 181.61 74.93 270)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bdb71b26-a4cb-43e7-aa2a-2d27d123afb8")
-		(property "Reference" "TP706"
-			(at 184.15 77.47 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 187.325 73.6601 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "bac KiCad Library Footprints v1:TestPoint-THTPad-D1.2mm-Drill0.8mm-NoSilkCircle"
-			(at 181.61 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 181.61 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "TestPoit - Not a component"
-			(at 181.61 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "94c8908a-81e4-40f9-ba0d-c88b96fcaf8e")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90/18c5e293-aac0-4809-86ac-b06eca4e1c93"
-					(reference "TP706")
-					(unit 1)
-				)
-			)
-			(project "power"
-				(path "/bc054aef-c324-4c35-90e4-644d79be2e30"
-					(reference "TP706")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "bac Library Symbols v1:bac C")
 		(at 124.46 93.98 0)
 		(mirror y)
@@ -13352,7 +13258,7 @@
 		(dnp no)
 		(uuid "ee0531d0-2fd8-4d44-b20d-743da9e3ca44")
 		(property "Reference" "R715"
-			(at 181.61 63.5 90)
+			(at 184.15 63.5 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13362,7 +13268,7 @@
 			)
 		)
 		(property "Value" "10R"
-			(at 181.61 64.77 90)
+			(at 184.15 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

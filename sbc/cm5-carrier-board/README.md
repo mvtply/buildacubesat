@@ -79,7 +79,7 @@ v1 started as a respin of Pierluigi Colangeli's [CM5 MINIMA Rev2](https://github
 
 The 5V rail that powers the CM5 can be switched by the EPS through the bacBus line A_PAYLOAD_EN, so the CM5 can run as a payload that is off by default. Dev builds bias this control on (R726 fitted), so the board boots from USB alone.
 
-**v2r1 boards**: this README describes v2r2, which ships with Dev Kit v1r1. The v2r1 sample-run boards of the current release predate the v2r2 changes listed in 13. In practice: the 5V eFuse enable is not driven directly by A_PAYLOAD_EN and has no bias resistor, the watchdog has no always-on supply, no open-drain PMIC_Enable driver and solder jumpers (J101, J202) instead of the RUN/FLASH and WDT ARM switches, the M.2 slot has no 3V3 load switch, the USB host 5V is not switched or current-limited, SYNC_PULSE has no series resistor, A_3V3_BKP_EN, HDRM_EN and RF_EN have no pull-down footprints, and the RTC cell has no series resistor (see [6.9](#69-rtc-backup)).
+**v2r1 boards**: this README describes v2r2, which ships with Dev Kit v1r1. The v2r1 sample-run boards of the current release predate the v2r2 changes listed in 13. In practice: the 5V eFuse enable is not driven directly by A_PAYLOAD_EN and has no bias resistor, the watchdog has no always-on supply, no open-drain PMIC_Enable driver and solder jumpers (J101, J202) instead of the BOOTLDR and WDT ARM switches, the M.2 slot has no 3V3 load switch, the USB host 5V is not switched or current-limited, SYNC_PULSE has no series resistor, A_3V3_BKP_EN, HDRM_EN and RF_EN have no pull-down footprints, and the RTC cell has no series resistor (see [6.9](#69-rtc-backup)).
 
 ## 2. Block Diagram
 
@@ -120,7 +120,7 @@ flowchart TB
     CM5 -- MIPI0, I2C_2 --> CAM0[CAM0 J301]
     CM5 -- MIPI1, I2C_3 --> CAM1[CAM1 J302]
     CM5 -- FAN_PWM --> WD[U203 TPS3813 watchdog]
-    WD -- PMIC_Enable via U205, WDT ARM and RUN/FLASH --> CM5
+    WD -- PMIC_Enable via U205, WDT ARM and BOOTLDR --> CM5
 ```
 
 ## 3. Specifications
@@ -161,7 +161,7 @@ flowchart TB
 | U204 | TI TLV75533PDBVR | Always-on 3V3 for the watchdog | Industrial | TLV73333PQDBVRQ1 (automotive, 300 mA max) |
 | U205 | TI SN74LVC1G07DBVR | Open-drain PMIC_Enable driver for the watchdog | Industrial | SN74LVC1G07QDBVRQ1 (automotive) |
 | SW101, SW102 | Panasonic EVQPUC02K | Power and reset buttons, side actuated | Commercial (−20 to +70 °C) | – (a −40 to +85 °C part on the same footprint is open, see 12.) |
-| SW103 | Nidec CAS-220TB | RUN/FLASH slide switch (DPDT, gold contacts), dev builds | Industrial | – |
+| SW103 | Nidec CAS-220TB | BOOTLDR slide switch, RUN/FLASH (DPDT, gold contacts), dev builds | Industrial | – |
 | SW201 | YE DSHP01TSGET | WDT ARM DIP switch (gold contacts), dev builds | – | – |
 | U201 | TI SN74AHCT1G14DBVR | Power LED inverter | Industrial | – |
 | U801 | TI TPS2553DBVR-1 | USB host power switch, current-limited, latch-off | Industrial | – |
@@ -380,11 +380,11 @@ All 28 GPIOs are in use.
 | 88, 90 | CM5_1.8V | not connected |
 | 89, 91 | WL_nDisable, BT_nDisable | JP107, JP108 |
 | 92 | PWR_Button | SW101 |
-| 93 | nRPIBOOT | SW103 RUN/FLASH |
+| 93 | nRPIBOOT | SW103 BOOTLDR |
 | 94, 96 | CC1, CC2 | J801 |
 | 95 | LED_nPWR | U201, D103 |
 | 97, 100 | CAM_GPIO0/1 | CAM0 |
-| 99 | PMIC_Enable | SW102, watchdog through SW201 WDT ARM and SW103 RUN/FLASH |
+| 99 | PMIC_Enable | SW102, watchdog through SW201 WDT ARM and SW103 BOOTLDR |
 | 101 | USB_OTG_ID | not connected, pulled up on the CM5 |
 | 102, 104, 106, 109, 110, 112, 116, 118, 122, 124 | PCIe | J501, PCIE_PWR_EN to the PoL and the M.2 load switch U502 |
 | 103, 105 | USB | J801 |
@@ -407,7 +407,7 @@ All 28 GPIOs are in use.
 
 ## 8. CM5 Watchdog Behavior
 
-U203 is a TI TPS3813K33 window watchdog. It runs from 3V3_WD, an always-on 3.3 V LDO (U204, TLV75533) fed from +5V, so it keeps running while the CM5 is off. Its ~RESET output (R219 10k pull-up to 3V3_WD) drives the CM5's PMIC_Enable (100k pull-up to 5 V on the CM5, CM5 datasheet p. 20) through U205, an SN74LVC1G07 open-drain buffer, then SW201 (WDT ARM) and the second pole of SW103 (RUN/FLASH). Pulling PMIC_Enable low turns the CM5 off; it restarts when PMIC_Enable is released. C213 (1u, DNP) can stretch the ~25 ms reset pulse, should the PMIC need a longer one.
+U203 is a TI TPS3813K33 window watchdog. It runs from 3V3_WD, an always-on 3.3 V LDO (U204, TLV75533) fed from +5V, so it keeps running while the CM5 is off. Its ~RESET output (R219 10k pull-up to 3V3_WD) drives the CM5's PMIC_Enable (100k pull-up to 5 V on the CM5, CM5 datasheet p. 20) through U205, an SN74LVC1G07 open-drain buffer, then SW201 (WDT ARM) and the second pole of SW103 (BOOTLDR). Pulling PMIC_Enable low turns the CM5 off; it restarts when PMIC_Enable is released. C213 (1u, DNP) can stretch the ~25 ms reset pulse, should the PMIC need a longer one.
 
 WDI is driven by Fan_PWM (GPIO45), the only free CM5 output. It is open-drain (p. 17), hence the 5k1 pull-up (R218) to +3V3. Logic is inverted: GPIO45 high pulls WDI low, and the rising edge comes when GPIO45 goes low again. Only rising edges count (TPS3813 datasheet SLVS331J, p. 11; confirmed on v2r1, falling edges are ignored). TP201 is on WDI, TP202 on ~RESET.
 
@@ -424,15 +424,15 @@ SW201 (WDT ARM) ships off: the watchdog runs but cannot reset the CM5. Firmware 
 
 ### 8.2. Optional Configuration
 
-Switch WDT ARM on, with RUN/FLASH in RUN, to let the watchdog reset the CM5.
+Switch WDT ARM on, with BOOTLDR in RUN, to let the watchdog reset the CM5.
 
 - **Only with the BAC image.** Nothing else feeds WDI the way U203 expects: stock images either run the fan PWM on Fan_PWM (edges faster than the lower boundary) or leave it static (timeout). With WDT ARM on, they end in a reset loop.
-- RUN/FLASH in FLASH pulls nRPIBOOT low and opens the watchdog's reset path, so rpiboot and EEPROM recovery work whatever WDT ARM is set to.
+- BOOTLDR in FLASH pulls nRPIBOOT low and opens the watchdog's reset path, so rpiboot and EEPROM recovery work whatever WDT ARM is set to.
 - At power-up, ~RESET holds PMIC_Enable low for about 25 ms after 3V3_WD crosses 2.93 V, then the CM5 starts.
 - The first rising edge on WDI must follow within t_window, 11.3 s worst case. The boot to the service that pulses WDI must fit in that time (on v2r1 the first rising edge came about 4 s after the CM5's 3.3 V).
 - A missed window pulls PMIC_Enable low for about 25 ms and the CM5 restarts.
 - After an OS shutdown the watchdog times out and pulses PMIC_Enable. On v2r1, such a pulse did not wake a CM5 from soft-off, so a shutdown stays off; to be confirmed on v2r2.
-- The watchdog itself cannot be disabled; WDT ARM and RUN/FLASH are the only ways to take it out of the reset path.
+- The watchdog itself cannot be disabled; WDT ARM and BOOTLDR are the only ways to take it out of the reset path.
 
 ## 9. I2C Address Table
 
@@ -527,7 +527,7 @@ GPIO0/1 (ID_SD/ID_SC): no fixed devices. Camera module on J302 only.
 | C208, C209 | 0.1u, 0.1u | WDT timing, in series | 50 nF, about 20 s |
 | JP201 | 1–2 (VDD) | WDR window ratio | 2–3 for GND |
 | SW201 | off | WDT ARM: watchdog to PMIC_Enable | dev builds |
-| SW103 | RUN | RUN/FLASH: FLASH pulls nRPIBOOT low and opens the watchdog reset path | dev builds |
+| SW103 | RUN | BOOTLDR, RUN/FLASH: FLASH pulls nRPIBOOT low and opens the watchdog reset path | dev builds |
 | R218 | 5k1 | WDI pull-up | Fan_PWM is open-drain |
 | R219 | 10k | ~RESET pull-up to 3V3_WD | |
 | C213 | 1u, DNP | Reset pulse stretch | only if the PMIC needs a longer pulse |
@@ -579,7 +579,7 @@ TP104, TP704 and TP707 to TP709 are 1.2 mm through-hole pads for probes or wires
 | TP902 | I2C_1_SDA | I2C_1 data |
 | TP903 | GND | |
 
-The power test points sit in one row: TP708 (bacBus 5V), TP104 (GND), TP707 (USB 5V), TP709 (GND).
+The power test points sit in one row, labelled `5VBUS|G|5VUSB` on the silkscreen: TP708 (bacBus 5V), TP104 (GND), TP707 (USB 5V). TP709 (GND, marked `G`) sits next to them, by TP704.
 
 ### 11.2. Indicators
 
@@ -594,7 +594,7 @@ The power test points sit in one row: TP708 (bacBus 5V), TP104 (GND), TP707 (USB
 
 - **SW101**: PWR_BUT, Panasonic EVQPUC02K. Press briefly to power on or off; hold for more than 5 s to force the CM5 to shut down (CM5 datasheet p. 14).
 - **SW102**: RESET, Panasonic EVQPUC02K. Pulls PMIC_Enable low; the CM5 turns off while held and restarts on release. Resets the CM5 without power cycling the board. The CM5 datasheet recommends this only after an OS shutdown (p. 14).
-- **SW103**: RUN/FLASH, Nidec CAS-220TB slide switch (dev builds). FLASH pulls nRPIBOOT low for RPIBOOT (USB device boot, firmware install) and opens the watchdog reset path. RUN for normal operation.
+- **SW103**: BOOTLDR, Nidec CAS-220TB slide switch (dev builds), positions RUN and FLASH. FLASH pulls nRPIBOOT low for RPIBOOT (USB device boot, firmware install) and opens the watchdog reset path. RUN for normal operation.
 - **SW201**: WDT ARM, YE DSHP01TSGET DIP switch (dev builds). On connects the watchdog to PMIC_Enable, see 8. Ships off.
 
 ### 11.4. Jumpers
@@ -641,7 +641,7 @@ The power test points sit in one row: TP708 (bacBus 5V), TP104 (GND), TP707 (USB
 |---|---|---|
 | v1r1 | 2025-04-03 | Respin of CM5 MINIMA Rev2 for the _Build a CubeSat_ structure: single bacBus on the Xp side, M.2 Key M for 2230/2242, two CSI connectors, 10/100 Ethernet via PicoBlade, USB-C, MCP251863 CAN, two INA260 current sensors, BNO086 IMU. |
 | v2r1 | 2026-11-06 | Second-generation design, sample run. CM5 only; bacBus pinout v4r2 on the Ym side; one MCP251863 per bacBus CAN line; 5V eFuse with A_PAYLOAD_EN control; 3V3 PoL for the M.2 slot from USB (v1 needed the EPS for the PCIe 3.3 V); M.2 up to 2260; BNO086 on SPI with an external 32.768 kHz clock; SPI FRAM; TCAL9538 I/O expander for the bacBus control lines; external window watchdog; RTC backup cell; USB host port; INA260 current sensors removed. |
-| v2r2 | Unreleased | Dev Kit v1r1 release. 5V eFuse enable driven directly by A_PAYLOAD_EN, with a bias resistor in dev builds (JP701 and JP702 removed); watchdog on an always-on supply with an open-drain PMIC_Enable driver, RUN/FLASH and WDT ARM switches instead of J101/J202, window ratio default WDR high; both CAN transceivers start in standby (10k); activity LED driven directly, power LED inverter with TTL input; pull-down footprints on A_3V3_BKP_EN, HDRM_EN and RF_EN (DNP, for a stack without an EPS), A_EPS_OK (DNP) and SAFE_MODE (fitted); TPS2121 status pull-ups fitted, 22 µF on both bus inputs and 100 nF soft-start capacitors; M.2 3V3 load switch (TPS22965); SYNC_PULSE series resistor; current-limited USB host power (TPS2553-1) on VBUS_EN; CAN split-termination capacitors 4n7 C0G in 0603; ITIMER resistor 33k; PoL in single-supply configuration, VCC off USB VBUS; 1k series resistor for the RTC cell, carrier charging diode removed; IMU CLKSEL1 tied high (JP601 removed); USB_OTG_ID jumper removed; duplicate FRAM chip select pull-up removed; I2C_1 and watchdog test points; jumpers renamed JP107–JP109; PWR_BUT and RESET buttons now Panasonic EVQPUC02K (−20 to +70 °C). PCIe lane polarity unchanged (fix in v3r1). |
+| v2r2 | Unreleased | Dev Kit v1r1 release. 5V eFuse enable driven directly by A_PAYLOAD_EN, with a bias resistor in dev builds (JP701 and JP702 removed); watchdog on an always-on supply with an open-drain PMIC_Enable driver, BOOTLDR and WDT ARM switches instead of J101/J202, window ratio default WDR high; both CAN transceivers start in standby (10k); activity LED driven directly, power LED inverter with TTL input; pull-down footprints on A_3V3_BKP_EN, HDRM_EN and RF_EN (DNP, for a stack without an EPS), A_EPS_OK (DNP) and SAFE_MODE (fitted); TPS2121 status pull-ups fitted, 22 µF on both bus inputs and 100 nF soft-start capacitors; M.2 3V3 load switch (TPS22965); SYNC_PULSE series resistor; current-limited USB host power (TPS2553-1) on VBUS_EN; CAN split-termination capacitors 4n7 C0G in 0603; ITIMER resistor 33k; PoL in single-supply configuration, VCC off USB VBUS; 1k series resistor for the RTC cell, carrier charging diode removed; IMU CLKSEL1 tied high (JP601 removed); USB_OTG_ID jumper removed; duplicate FRAM chip select pull-up removed; I2C_1 and watchdog test points; jumpers renamed JP107–JP109; PWR_BUT and RESET buttons now Panasonic EVQPUC02K (−20 to +70 °C). PCIe lane polarity unchanged (fix in v3r1). |
 
 ## 14. Notes
 
@@ -668,12 +668,12 @@ Checks for the first v2r2 boards, collected from the v2r1 bring-up and the v2r2 
 - Switching J802 off when it's unused is not needed.
 - Once confirmed: #281 closes with a SUM line – J802's 5V follows VBUS_EN, which RP1's first USB controller drives high once Linux brings it up.
 
-**Watchdog** (WDT ARM on, RUN/FLASH in RUN, BAC image)
+**Watchdog** (WDT ARM on, BOOTLDR in RUN, BAC image)
 
 - After `poweroff`, the CM5 stays off.
 - After a kernel panic (`echo c > /proc/sysrq-trigger`), U203's ~25 ms pulse restarts the CM5. If it doesn't, fit C213 (pulse stretch). Note the EEPROM settings `POWER_OFF_ON_HALT` and `WAKE_ON_GPIO`.
 - Cold boot: the first rising WDI edge (TP201) comes within 11.3 s of +5V – U203 now starts with +5V, not with the CM5's 3.3 V. Also measure the reboot gap.
-- RUN/FLASH in FLASH: rpiboot works with WDT ARM on.
+- BOOTLDR in FLASH: rpiboot works with WDT ARM on.
 
 **Other**
 
