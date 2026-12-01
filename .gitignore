@@ -37,7 +37,10 @@ resources/devkits/
 **/fabrication/
 **/assembly/
 **/release/
-**/releases/
+**/releases/*
+
+# Release summaries (releases/vXrX.md) are tracked: the docs site and the Codeberg release take their text from them
+!**/releases/*.md
 
 # Large binaries
 **/*.zip
