@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+# EPS with the modelled sensors and both PGOOD inputs high, CAN1 bridged to the host interface $vcan.
+# Run from small-node/; the machine waits for start or emulation RunFor.
+
+using sysbus
+
+$bin       ?= @app/build_eps_node/zephyr/zephyr.elf
+$platform  ?= @renode/platforms/eps_stm32f405.repl
+$fixed_can ?= @renode/platforms/bac_stmcan.repl
+$sensors   ?= @renode/platforms/bac_eps_sensors.repl
+$vcan      ?= "vcan0"
+$quantum   ?= "0.000005"
+
+include @renode/peripherals/BacStmCan.cs
+include @renode/peripherals/BacIna219.cs
+include @renode/peripherals/BacAds1115.cs
+include @renode/peripherals/BacTmp1075.cs
+
+emulation CreateCANHub "canHub"
+
+mach create "eps"
+machine LoadPlatformDescription $platform
+sysbus Unregister sysbus.can2
+sysbus Unregister sysbus.can1
+machine LoadPlatformDescription $fixed_can
+machine LoadPlatformDescription $sensors
+sysbus LoadELF $bin
+connector Connect sysbus.can1 canHub
+cpu PerformanceInMips 72
+
+machine CreateSocketCANBridge "socketcan" $vcan
+connector Connect socketcan canHub
+
+emulation SetGlobalQuantum $quantum
+
+# VREG_2 (3V3) PGOOD on PC1, VREG_1 (5V) PGOOD on PC2
+sysbus.gpioPortC OnGPIO 1 true
+sysbus.gpioPortC OnGPIO 2 true
+
+# 0.368792 V on AIN1 is a 7.60 V battery behind the 105.1k/5.1k divider; AIN0 is the load switch SNS at 0.2 V/A
+sysbus.i2c1.ads1115 AIN1 0.368792
+sysbus.i2c1.ads1115 AIN0 0
+sysbus.i2c1.tmp1075 Temperature 25.0
+sysbus.i2c2.ina3v3 BusVoltage 3.30
+sysbus.i2c2.ina3v3 Current 0.12
+sysbus.i2c2.inaChg BusVoltage 7.60
+sysbus.i2c2.inaChg Current 0.35
+sysbus.i2c2.ina5v BusVoltage 5.05
+sysbus.i2c2.ina5v Current 0.80
