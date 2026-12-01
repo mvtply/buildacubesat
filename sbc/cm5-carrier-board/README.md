@@ -175,10 +175,10 @@ The CM5 itself is not part of the BOM. Upgrade paths fit the existing footprint 
 
 - **bacBus A (Ym)**: J9001 (A1, Zp) and J9002 (A2, Zm), Amphenol MDT350M01001VT, pinout v4r2. J9002 sits mirrored on the bottom side. Pin 75 is GND on J9001 and A_VREG_5V on J9002, a consequence of the connector arrangement. B1 and B2 (Yp side) are not fitted.
 - **J201, J203 CM5 connectors**: Amphenol 10164227-1001A1RLF, GPIO and high-speed connectors.
-- **J501 M.2 Key M**: Amphenol MDT420M01002 on the bottom side, PCIe x1, for 2230, 2242 and 2260 cards (M2.5 solder nuts M501 to M503).
+- **J501 M.2 Key M**: Amphenol MDT420M01002 on the bottom side, PCIe x1, for 2230, 2242 and 2260 cards (M2.5 solder nuts M501 to M503). All three nuts are fitted, so every card length can be mounted. If a longer card touches a nut it doesn't use (parts on the card's underside), desolder that nut – the pads have thermal relief for this.
 - **J801 USB-C**: JAE DX07S016JA1R1500, USB 2.0 device port of the CM5 and 5V input. CC1/CC2 go to the CM5 for power negotiation.
 - **J802 USB host**: Molex PicoBlade 533984004, 4-pin. 1 GND, 2 D+, 3 D-, 4 5V (switched).
-- **J401 Ethernet**: Molex PicoBlade 533984004, 4-pin, 10/100 without magnetics. A plain PicoBlade-to-RJ45 cable into a normal switch or PC port works, since the port at the far end carries the magnetics (Botblox sells such cables). 1 TRD1_N, 2 TRD1_P, 3 TRD0_N, 4 TRD0_P.
+- **J401 Ethernet**: Molex PicoBlade 533984004, 4-pin, 10/100 without magnetics. The link relies on the magnetics of the port at the far end of a plain PicoBlade-to-RJ45 cable (Botblox sells such cables). Tested on v2r1 with an unmanaged desktop switch; other switches and PC ports are expected to work but are untested. 1 TRD1_N, 2 TRD1_P, 3 TRD0_N, 4 TRD0_P.
 - **J301, J302 CAM0, CAM1**: Hirose FH12A-22S-0.5SH(55), 22-pin 0.5 mm FPC, Raspberry Pi 4-lane pinout, top contact.
     - **Handling**: the latch is the flip-lock lever along the back of the connector, and it breaks easily. Open it by lifting the lever with a thumb or fingertip, not a fingernail, and stop as soon as it comes free – lifting it further pulls it off its shaft. Slide the cable in straight and all the way, parallel to the board, with the exposed contacts facing up. Close the lever by pressing it down with even pressure on both ends, without moving the cable; if the cable slips, open the lever and start again. Don't press the lever down with no cable in, and don't pull the cable out while the lever is closed (Hirose FH12 catalog, 2010.9, p. 19).
 - **BT201 RTC backup**: Keystone 2998 for 6.8 mm cells.
@@ -211,7 +211,7 @@ The CM5 itself is not part of the BOM. Upgrade paths fit the existing footprint 
 - **eFuse U701**: latch-off. Current limit about 6.6 A (R703 1k, TPS25981 datasheet SLVSGG6D, Eq. 5, p. 22) as a short-circuit backstop well above the TPS2121 limit, slew rate about 0.7 V/ms (C703 4n7, Eq. 4, p. 22), overcurrent blanking about 3.5 ms (C702 4n7, Eq. 6, p. 22). R702 (33k) sits between ITIMER and C702 for noise immunity, as TI recommends for low-voltage use (30k, p. 23; 33k is the nearest catalog value). EN/OVLO is tied to GND, OVLO is not used. A latched fault clears when EN/UVLO goes below 0.45 V or the input is removed (p. 27). PG and ~FLT are on TP702 and TP701 only, without pull-ups; on the bench, bias them with 100k to +5V_MUX.
 - Pin-compatible variants of the TPS259814L: auto-retry (TPS259814A) and with an external FET driver (TPS259813x), see datasheet rev. C, p. 3.
 - **Source selection** (U702, U704) uses the TPS2121 comparator mode with fast switchover (5 µs typical, TPS2121 datasheet p. 7). The overvoltage lockout is about 6.0 V on both 5V inputs and about 4.05 V on both 3V3 inputs. Each bus input has 22 µF at the pins (C716, C717). The selected source is reported on PMUX1_ST and PMUX2_ST (expander P5 and P6): high for the USB/PoL input, low for the bus input (p. 18). The pull-ups are on +3V3, so the status reads only while the CM5 runs.
-- **3V3 PoL** (U703, TDK FS1603A-3300): fixed 3.3 V output, only runs while USB VBUS is present. Single-supply configuration (FS1603 datasheet pp. 2, 15): PVIN from USB VBUS, VIN through an RC filter (R715 10R, C709 2u2), VCC (pin 10) only on its own capacitor C710 (2u2), so VCC stays off USB VBUS. Enabled by the CM5's PCIE_PWR_EN (R713 100k pull-down), power good on M.2_PWR_OK (expander P7), telemetry on I2C_1 at 0x08.
+- **3V3 PoL** (U703, TDK FS1603A-3300): fixed 3.3 V output, only runs while USB VBUS is present. Single-supply configuration (FS1603 datasheet pp. 2, 15): PVIN from USB VBUS, VIN through an RC filter (R715 2R7, C709 2u2; FS1603 datasheet rev. 1.1 p. 22), VCC (pin 10) only on its own capacitor C710 (2u2), so VCC stays off USB VBUS. Enabled by the CM5's PCIE_PWR_EN (R713 100k pull-down), power good on M.2_PWR_OK (expander P7), telemetry on I2C_1 at 0x08.
 - **M.2 3V3**: U502 (TI TPS22965) switches U704's output (3V3_PMUX) to the slot on PCIE_PWR_EN, so the card is off whenever the CM5 does not request it, also when the bus supplies the rail. C503 (1n) on CT sets a rise time of about 1.3 ms (TPS22965 datasheet SLVSBJ0F, p. 18). NVMe boot needs PCIE_PWR_EN high.
 - **+3V3** comes from the CM5 and is limited to 600 mA in total, 300 mA per pin (CM5 datasheet p. 19). It also feeds both CSI connectors; budget camera modules accordingly.
 - bacBus 3V3_BKP, VBAT, RBF, DEPLOY_SW_1/2 and A_RESERVED_1 to 3 are passed between J9001 and J9002 only.
@@ -228,7 +228,7 @@ Two Microchip MCP251863 (MCP2518FD controller and ATA6563 transceiver in one pac
 | CAN 2 (A_CAN_2) | U1003 | GPIO7 (CE1) | GPIO26 | GPIO13 | Y1001, 20 MHz crystal (C1008/C1009 10p) |
 
 - The two clock sources are intentional, to compare CAN 1 on the TCXO with CAN 2 on the crystal. The device tree needs 40 MHz and 20 MHz respectively.
-- **Standby**: STBY high selects standby, the transceiver has an internal pull-up to VIO (ATA6563 datasheet DS20005790E, p. 5; MCP251863 datasheet DS20006624A, Table 9-8, p. 90). R1005 and R1010 (10k to +3V3) make both transceivers start in standby, so a CM5 that doesn't drive the pins stays quiet on the bus. Firmware takes them to normal mode through GPIO27 and GPIO13. The transceivers run from +3V3, so they are unpowered while the CM5 is off.
+- **Standby**: STBY high selects standby, the transceiver has an internal pull-up to VIO (ATA6563 datasheet DS20005790E, p. 5; MCP251863 datasheet DS20006624A, Table 9-8, p. 90). R1005 and R1010 (10k to +3V3) make both transceivers start in standby, so a CM5 that doesn't drive the pins stays quiet on the bus. Firmware takes them to normal mode through GPIO27 and GPIO13. The controller and the transceiver's logic side (VDD, VIO) run from +3V3, the bus side (VCC) from +5V. With the CM5 shut down but 5 V still present, +3V3 is off while VCC stays powered.
 - TXCAN and TXD as well as RXD and RXCAN are separate pins on the MCP251863 and are joined on the board.
 - ~INT has a 100k pull-up (R1004, R1009). INT0/INT1 and CLKO are not connected.
 - **Termination**: JP1001 (CAN 1) and JP1002 (CAN 2) are three-pad solder jumpers for split termination (2 × 60.4 Ω, 4n7 to GND). Open by default. Close both gaps (A–C and B–C) on the two end nodes of each bus only.
@@ -276,7 +276,7 @@ SPI1 (GPIO21 SCK, GPIO20 PICO, GPIO19 POCI) is shared by two devices. Both chip 
 - PERST#, CLKREQ# and PEWAKE# go to the CM5, which pulls CLKREQ# and PEWAKE# up internally (p. 20).
 - SUSCLK (pin 68) gets 32.768 kHz from U501.
 - The M.2 UART (pins 20/22) goes to the CM5's UART2 on GPIO4/5, with 100k pull-ups (R501, R502) on the switched rail.
-- LED1# (pin 10) drives D106.
+- LED1# (pin 10) drives D106, which is fed from +3V3_M.2, so nothing reaches the card through the LED while the slot is off.
 - Power: see 6.1. The CM5 drives PCIE_PWR_EN low to signal that the card can be powered down (p. 20).
 
 ### 6.6. USB
@@ -307,7 +307,7 @@ The stock `cam1` overlay doesn't drive J302's power enable (GPIO22), hence the `
 
 ### 6.8. Ethernet
 
-J401 carries pairs 0 and 1 of the CM5's Ethernet PHY for 10/100 operation. There are no magnetics on the board; the port at the other end of the cable carries them, so a plain PicoBlade-to-RJ45 cable into a switch or PC works. Pairs 2 and 3 are not connected, so Gigabit is not available. D401/D402 ESD752 protect the pairs. D105 shows the PHY activity (Ethernet_nLED3).
+J401 carries pairs 0 and 1 of the CM5's Ethernet PHY for 10/100 operation. There are no magnetics on the board; the port at the other end of the cable carries them. This was tested with an unmanaged desktop switch (see 5.). Pairs 2 and 3 are not connected, so Gigabit is not available. D401/D402 ESD752 protect the pairs. D105 shows the PHY activity (Ethernet_nLED3).
 
 ### 6.9. RTC Backup
 
@@ -487,7 +487,7 @@ GPIO0/1 (ID_SD/ID_SC): no fixed devices. Camera module on J302 only.
 | ADDR | GND | I2C address | 0x08 (FS1603 datasheet p. 17) |
 | R713 | 100k | EN pull-down | PoL off until PCIE_PWR_EN is high |
 | R714 | 100k | PG pull-up to 3V3_POL | |
-| R715, C709 | 10R, 2u2 | VIN filter from USB VBUS | single-supply configuration |
+| R715, C709 | 2R7, 2u2 | VIN filter from USB VBUS | single-supply configuration |
 | C710 | 2u2 | VCC (internal regulator) | not connected to VIN |
 
 ### 10.4. CAN (U1002, U1003, MCP251863)
@@ -641,7 +641,7 @@ The power test points sit in one row, labelled `5VBUS|G|5VUSB` on the silkscreen
 |---|---|---|
 | v1r1 | 2025-04-03 | Respin of CM5 MINIMA Rev2 for the _Build a CubeSat_ structure: single bacBus on the Xp side, M.2 Key M for 2230/2242, two CSI connectors, 10/100 Ethernet via PicoBlade, USB-C, MCP251863 CAN, two INA260 current sensors, BNO086 IMU. |
 | v2r1 | 2026-11-06 | Second-generation design, sample run. CM5 only; bacBus pinout v4r2 on the Ym side; one MCP251863 per bacBus CAN line; 5V eFuse with A_PAYLOAD_EN control; 3V3 PoL for the M.2 slot from USB (v1 needed the EPS for the PCIe 3.3 V); M.2 up to 2260; BNO086 on SPI with an external 32.768 kHz clock; SPI FRAM; TCAL9538 I/O expander for the bacBus control lines; external window watchdog; RTC backup cell; USB host port; INA260 current sensors removed. |
-| v2r2 | Unreleased | Dev Kit v1r1 release. 5V eFuse enable driven directly by A_PAYLOAD_EN, with a bias resistor in dev builds (JP701 and JP702 removed); watchdog on an always-on supply with an open-drain PMIC_Enable driver, BOOTLDR and WDT ARM switches instead of J101/J202, window ratio default WDR high; both CAN transceivers start in standby (10k); activity LED driven directly, power LED inverter with TTL input; pull-down footprints on A_3V3_BKP_EN, HDRM_EN and RF_EN (DNP, for a stack without an EPS), A_EPS_OK (DNP) and SAFE_MODE (fitted); TPS2121 status pull-ups fitted, 22 µF on both bus inputs and 100 nF soft-start capacitors; M.2 3V3 load switch (TPS22965); SYNC_PULSE series resistor; current-limited USB host power (TPS2553-1) on VBUS_EN; CAN split-termination capacitors 4n7 C0G in 0603; ITIMER resistor 33k; PoL in single-supply configuration, VCC off USB VBUS; 1k series resistor for the RTC cell, carrier charging diode removed; IMU CLKSEL1 tied high (JP601 removed); USB_OTG_ID jumper removed; duplicate FRAM chip select pull-up removed; I2C_1 and watchdog test points; jumpers renamed JP107–JP109; PWR_BUT and RESET buttons now Panasonic EVQPUC02K (−20 to +70 °C). PCIe lane polarity unchanged (fix in v3r1). |
+| v2r2 | Unreleased | Dev Kit v1r1 release. 5V eFuse enable driven directly by A_PAYLOAD_EN, with a bias resistor in dev builds (JP701 and JP702 removed); watchdog on an always-on supply with an open-drain PMIC_Enable driver, BOOTLDR and WDT ARM switches instead of J101/J202, window ratio default WDR high; both CAN transceivers start in standby (10k); activity LED driven directly, power LED inverter with TTL input; pull-down footprints on A_3V3_BKP_EN, HDRM_EN and RF_EN (DNP, for a stack without an EPS), A_EPS_OK (DNP) and SAFE_MODE (fitted); TPS2121 status pull-ups fitted, 22 µF on both bus inputs and 100 nF soft-start capacitors; M.2 3V3 load switch (TPS22965); SYNC_PULSE series resistor; current-limited USB host power (TPS2553-1) on VBUS_EN; CAN split-termination capacitors 4n7 C0G in 0603; ITIMER resistor 33k; PoL in single-supply configuration, VCC off USB VBUS, VIN filter 2R7; M.2 activity LED fed from the switched M.2 rail; 1k series resistor for the RTC cell, carrier charging diode removed; IMU CLKSEL1 tied high (JP601 removed); USB_OTG_ID jumper removed; duplicate FRAM chip select pull-up removed; I2C_1 and watchdog test points; jumpers renamed JP107–JP109; PWR_BUT and RESET buttons now Panasonic EVQPUC02K (−20 to +70 °C). PCIe lane polarity unchanged (fix in v3r1). |
 
 ## 14. Notes
 
@@ -681,7 +681,8 @@ Checks for the first v2r2 boards, collected from the v2r1 bring-up and the v2r2 
 - **CAN**: both transceivers sit in standby until the driver takes them out. Measure the CAN 2 crystal frequency (20 MHz, load capacitors C1008/C1009).
 - **LEDs**: brightness of D101 (1k, from 3.3 V) against D102/D103 (5k1).
 - **FRAM**: U603 (CY15B102Q) answers RDID as 2 Mbit ([#86](https://codeberg.org/buildacubesat-project/bac-hardware/issues/86)).
-- **M.2 nuts**: M501–M503 fitted and on GND.
+- **M.2 nuts**: M501–M503 fitted and on GND. Check the Dev Kit SSD against the nuts it doesn't use.
+- **Slow USB droop** ([#80](https://codeberg.org/buildacubesat-project/bac-hardware/issues/80)): bacBus 5V at 5.00 V, USB from a bench supply, CM5 running. Lower the USB voltage slowly from 5.1 V to 4.2 V and back. Scope TP707 and TP103 and read PMUX1_ST (P5): note the switchover voltage (about 4.4 V by design), whether the mux chatters, and how low TP103 gets against the CM5's 4.75 V minimum. Repeat on the M.2 rail at TP102 under NVMe writes (switchover at about 2.9 V).
 - **Deferred from v2r1**: UART2 loopback on a test card, CAN 2 failover with bac-sbc running ([bac-software#246](https://codeberg.org/buildacubesat-project/bac-software/issues/246)), the EPS lines with an EPS in the stack, SYNC_PULSE through R220 with another node driving it, the TCXO's share of the +3V3 current; optional: CLKO spurs on a spectrum analyser.
 
 ## 15. Acknowledgments
