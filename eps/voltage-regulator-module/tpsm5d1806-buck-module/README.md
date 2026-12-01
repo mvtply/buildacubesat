@@ -125,9 +125,9 @@ The LEDs show the rail voltage, not PGOOD. There are no test points on the switc
 ## Known Limitations & Design Decisions
 
 - **2S packs only on the EPS**: VIN is 4.5–15 V with 16 V abs max (p. 5). A full 4S pack (16.8 V) is above the abs max, and a 1S pack is below the 6.5 V minimum for the 5 V rail at 1 MHz.
-- **Output power not yet characterized**: the deliverable output current per rail and with both rails loaded is still to be measured on v2r3. Earlier revisions stayed well below TI's 6 A per output rating; the cause is still to be investigated. Up to v2r2 the outputs had only polymer capacitors and no ceramic, below TI's ceramic minimum – one candidate cause.
+- **Output power not yet characterized**: the deliverable output current per rail and with both rails loaded is still to be measured on v2r3. Earlier revisions stayed well below TI's 6 A per output rating; the cause is still to be investigated. Up to v2r2 the outputs had only polymer capacitors and no ceramic, below TI's ceramic minimum – one candidate cause ([#113](https://codeberg.org/buildacubesat-project/bac-hardware/issues/113)).
 - **85 °C maximum**: the X5R output capacitors are rated to 85 °C.
-- **Standby current**: the quiescent draw of the module is high for flight use and still to be characterized on v2r3.
+- **Standby current**: the quiescent draw of the module is high for flight use and still to be characterized on v2r3 ([#114](https://codeberg.org/buildacubesat-project/bac-hardware/issues/114)).
 - **EN mapping and PGOOD on older modules**: modules up to v2r2 have EN1/EN2 swapped and a PGOOD divider instead of open-drain outputs. Use v2r3 or later with the EPS main board v2r4.
 - **Schematic standard**: thin schematic – passives carry Value and Footprint only; the BOM resolves parts from the catalogs in [`resources/`](../../../resources/).
 
@@ -144,6 +144,8 @@ The LEDs show the rail voltage, not PGOOD. There are no test points on the switc
 ## Notes
 
 **Not flight-rated.** For development, ground testing, and suborbital applications only.
+
+The open tests on v2r3 are tracked in [#112](https://codeberg.org/buildacubesat-project/bac-hardware/issues/112), the changes collected for v2r4 in [#135](https://codeberg.org/buildacubesat-project/bac-hardware/issues/135).
 
 ## License
 

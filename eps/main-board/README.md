@@ -570,13 +570,13 @@ The schematic values are the short forms of these labels (BAT-BYP, WD-WINDOW, WD
 
 - **Only 2S packs with the current modules**: see 11.5.
 - **Buck module revision**: buck modules up to v2r2 have EN1/EN2 swapped (A_VREG_1_EN / PC0 switches 3.3 V, A_VREG_2_EN / PC3 switches 5 V) and a PGOOD divider that gives no valid logic low and puts 5 V via 90k on PC1/PC2. Use buck module v2r3 or later with this board.
-- **Charging with the deployment switches pressed**: the charger feeds the load switch output side (VBAT). With the deployment switches pressed, charge current only flows through the TPS1HB08 body diode. Charge with the switches released. Moving the charger to the cell side is evaluated for v3r1; it would also close the early-boot path described in 7.4.
+- **Charging with the deployment switches pressed**: the charger feeds the load switch output side (VBAT). With the deployment switches pressed, charge current only flows through the TPS1HB08 body diode. Charge with the switches released. Moving the charger to the cell side is evaluated for v3r1 ([#60](https://codeberg.org/buildacubesat-project/bac-hardware/issues/60)); it would also close the early-boot path described in 7.4.
 - **3V3 off does not mean VBAT off**: RBF and the UVLO only gate the EPS LDO. The load switch (deployment switches) stays on, so VBAT stays on the regulator module input and on bacBus VBAT.
-- **3V3_BKP is the EPS's own 3V3**: a short or overload on bacBus 3V3_BKP or the panel 3V3 pins pulls down the EPS MCU rail too (LDO current limit and thermal shutdown).
+- **3V3_BKP is the EPS's own 3V3**: a short or overload on bacBus 3V3_BKP or the panel 3V3 pins pulls down the EPS MCU rail too (LDO current limit and thermal shutdown). A switched panel 3V3 is on the v3r1 list ([#108](https://codeberg.org/buildacubesat-project/bac-hardware/issues/108)).
 - **LDO thermal budget** (U301, LDO40L, DFN6, RthJA 42 °C/W, TJ max 125 °C; DS12711 Table 3, p. 5; Table 4, p. 6): I_max = (125 °C − Ta) / (42 °C/W × (VIN − 3.3 V)). 2S at 8.4 V: 303 mA at 60 °C, 187 mA at 85 °C. 12 V PD via JP401: 274 mA at 25 °C, 178 mA at 60 °C. 4S at 16.8 V: 115 mA at 60 °C, 70 mA at 85 °C. The EPS itself draws ~45 mA typ, ~100 mA peak; the rest is the 3V3_BKP budget for bacBus and panels, and 4S leaves almost nothing. RthJA is a JEDEC still-air figure; in vacuum it is worse – confirm with a thermal test.
 - **EPS reset drops the bacBus control lines** (SAFE_MODE, A_EPS_OK, A_PAYLOAD_EN, A_3V3_BKP_EN, RF_EN, HDRM_EN) until the firmware restores them. A released RF_EN or HDRM_EN is held by the latch on the enabled node (see 7.4).
-- **USB VBUS sensing**: PA9 (USB_OTG_FS_VBUS) is not connected; R804/C817 are not on the board. USB VBUS sensing is disabled in firmware, and the device always presents as connected while powered. ADC-based VBUS sensing is planned for v3.
-- **USB ESD protection**: D+/D– and CC are protected by ESD752 parts rated for 24 V working voltage; there is no protection rated for 3.3 V / 5 V lines.
+- **USB VBUS sensing**: PA9 (USB_OTG_FS_VBUS) is not connected; R804/C817 are not on the board. USB VBUS sensing is disabled in firmware, and the device always presents as connected while powered. ADC-based VBUS sensing is planned for v3 ([#106](https://codeberg.org/buildacubesat-project/bac-hardware/issues/106)).
+- **USB ESD protection**: D+/D– and CC are protected by ESD752 parts rated for 24 V working voltage; there is no protection rated for 3.3 V / 5 V lines. Low-voltage protection is on the v3r1 list ([#109](https://codeberg.org/buildacubesat-project/bac-hardware/issues/109)).
 - **Single charger and regulator module**: Only one position each for charger and voltage regulator modules. No hot-redundancy for power conversion.
 - **Limited side panel connectivity**: The magnetorquer (1, 14) and I2C (5, 6) pins are not connected on any side (see 5.1), but THT test points are supplied in the side panel pad footprints for experimentation (J1201–J1204).
 - **No cell balancing**: The modular nature does not accommodate for cell balancing cleanly. In future versions which will be intended for qualification and flight, cell balancing will be implemented.
@@ -584,7 +584,7 @@ The schematic values are the short forms of these labels (BAT-BYP, WD-WINDOW, WD
 - **bacBus B is pass-through only**: The Yp side carries power and signals through but is not actively managed by the EPS MCU. No CAN transceiver or sensing on this side.
 - **DSW_1 and DSW_2 merge at the load switch**: Both deployment switch lines connect to the same load switch enable input. This may change in future revisions. See 7.1.
 - **Only one VPV line**: Solar input is merged into one line (VPV). Four pins are reserved for power input at the charger module, with the idea of having a separate line for each side in the future for per-side MPPT.
-- **PA4 reserved**: PA4 on the MCU is reserved for LDO_MUX_STAT in v3 and is currently unconnected. See 8.
+- **PA4 reserved**: PA4 on the MCU is reserved for LDO_MUX_STAT in v3 ([#107](https://codeberg.org/buildacubesat-project/bac-hardware/issues/107)) and is currently unconnected. See 8.
 - **INA219 shunts fixed at 20 mΩ**: The four-terminal shunts on the charger and regulator module pads (R401, R601, R602) are not meant for easy swapping. Changing them requires recalibrating the INA219 full-scale range in firmware.
 - **USB-C limited to USB 2.0 FS**: No high-speed data lines are routed. The USB-C connector is used for power delivery and basic USB 2.0 FS communication only.
 - **Battery bypass jumper (JP401)**: see 11.15. The UVLO threshold and load switch behavior may not be appropriate for all input voltages in this configuration. Use with caution.
@@ -592,7 +592,7 @@ The schematic values are the short forms of these labels (BAT-BYP, WD-WINDOW, WD
 
 ## 15. Open Verification
 
-Not yet verified on v2r4 hardware. Checks that need the EPS firmware name the bac-software issue that tracks them.
+Not yet verified on v2r4 hardware. Checks that need the EPS firmware name the bac-software issue that tracks them. The list as a whole is tracked in [#110](https://codeberg.org/buildacubesat-project/bac-hardware/issues/110).
 
 - Watchdog: JP803 closed, pulses stopped (`wdt_park`) → reset after 6.3–11.6 s; pulsing at 2.5 s → no resets over 10 min
 - Watchdog with the EPS firmware, JP803 closed: a REBOOT telecommand → one clean reset, no second one; nothing acknowledging on CAN1 at boot (SBC not up yet, no other node) → no reset loop; the longest stall of the rail-health loop measured ([bac-software#179](https://codeberg.org/buildacubesat-project/bac-software/issues/179))
@@ -612,6 +612,10 @@ Not yet verified on v2r4 hardware. Checks that need the EPS firmware name the ba
 - BOR: level 3 set with STM32CubeProgrammer → boot log `BOR level 3`, `eps_status` bits 4–5 read 3 ([bac-software#180](https://codeberg.org/buildacubesat-project/bac-software/issues/180))
 - HDRM_EN (PB1): rises after `CONFIG_ROCI_HDRM_INHIBIT_S`, `hdrm_inhibit_left_s` counts down, `SET_HDRM_EN` 0 forces it low ([bac-software#192](https://codeberg.org/buildacubesat-project/bac-software/issues/192))
 - CAN: the boot log shows no "broadcast filter failed" on either bus ([bac-software#220](https://codeberg.org/buildacubesat-project/bac-software/issues/220))
+- RF_EN (timed inhibit): rises after 45 minutes of EPS uptime, see 7.4
+- SW101: the YE DSHP01TSGET fits the Copal CHS-01B footprint
+- J201–J204: the Mill-Max 0337 solder receptacles fit the holes tuned for the 0630 press-fit part
+- SWD and the DFU boot pins are reachable with the board in the stack
 
 ## 16. Revision History
 
@@ -628,6 +632,8 @@ Not yet verified on v2r4 hardware. Checks that need the EPS firmware name the ba
 ## 17. Notes
 
 Designed for development and suborbital test environments. Not flight-qualified.
+
+The changes collected for v3r1 are tracked in [#134](https://codeberg.org/buildacubesat-project/bac-hardware/issues/134).
 
 ## 18. License
 

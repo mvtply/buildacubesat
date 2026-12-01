@@ -61,6 +61,8 @@ This first revision is in testing: a sample round is being ordered to check the 
 
 This board is not flight-qualified and is intended for development and integration use only.
 
+The checks of the sample round are tracked in [#120](https://codeberg.org/buildacubesat-project/bac-hardware/issues/120).
+
 ## License
 
 [CERN OHL-S 2.0](../../LICENSE)

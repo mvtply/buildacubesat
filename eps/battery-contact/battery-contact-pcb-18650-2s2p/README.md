@@ -86,6 +86,7 @@ KiKit configuration for panelizing battery contact boards:
 - The board is intended for hand assembly only: contact domes can be reflowed using the centroid file, but the Mill-Max pins are placed and soldered manually.
 - This board is not flight-qualified.
 - Recommended cell type: LG MJ1.
+- The open tests on v2r2 are tracked in [#119](https://codeberg.org/buildacubesat-project/bac-hardware/issues/119).
 
 ## License
 

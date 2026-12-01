@@ -522,7 +522,7 @@ No fixed devices. Function board devices only.
 - **Pin 49 (BATT_VIN/3)** carries the CAN B standby output. The carrier has no battery divider. Processor boards must not load this pin.
 - **Shared interrupt line**: one line for the RTC, the expander and the function board. The sources are open-drain and level-active; firmware must service all sources until the line releases. The RTC and expander interrupts therefore live on I2C_2 but signal on the I2C_1 INT pin.
 - **nRF52840**: no CAN controller of its own, so only one CAN bus at a time, through the MCP2518FD (CAN_MUX selects which, see 6.2).
-- **CAN mux inputs without pull-ups**: R801/R802 are not on the v1r1 PCB, so the processor's CAN TX floats into the mux until the CAN driver runs. Firmware holds the affected transceiver in standby until then, see 6.2. r2 fits R802 on the processor TX and removes R801 from the schematic.
+- **CAN mux inputs without pull-ups**: R801/R802 are not on the v1r1 PCB, so the processor's CAN TX floats into the mux until the CAN driver runs. Firmware holds the affected transceiver in standby until then, see 6.2. r2 fits R802 on the processor TX and removes R801 from the schematic ([#99](https://codeberg.org/buildacubesat-project/bac-hardware/issues/99)).
 - **TCAN334 variants**: since SHDN (pin 5) is unused, several TCAN33x parts fit the footprint:
 
 | Part | Pin 8 | Pin 5 | Effect on this board |
@@ -534,7 +534,7 @@ No fixed devices. Function board devices only.
 | TCAN337(G) | S (silent) | FAULT, open-drain | silent mode as TCAN330; the FAULT output is tied to GND and unusable |
 
   All are pin-compatible, but only the TCAN334 variants preserve the standby and wake behavior. The G variants support 5 Mbit/s instead of 1 Mbit/s.
-- **USB protection** is 24 V class (ESD751 on VBUS, ESD752 on D+/D-). The TLV75533 LDO on VBUS is rated for 5.5 V input, so use a well-behaved 5 V source. A 5 V TVS on VBUS is planned for the next revision.
+- **USB protection** is 24 V class (ESD751 on VBUS, ESD752 on D+/D-). The TLV75533 LDO on VBUS is rated for 5.5 V input, so use a well-behaved 5 V source. A 5 V TVS on VBUS is planned for the next revision ([#100](https://codeberg.org/buildacubesat-project/bac-hardware/issues/100)).
 - **MCP2518FD CLKO** is unconnected and toggles at SYSCLK/10 (4 MHz) by default. It cannot be switched off: OSC.CLKODIV only sets the divider to 1, 2, 4 or 10 (MCP2518FD datasheet DS20006027B, Register 3-1, p. 17), and IOCON.SOF replaces the clock with a start-of-frame pulse (Register 3-2, p. 19). Firmware sets SOF mode (Zephyr: `sof-on-clko`), so the pin only pulses at each frame start. **RV-3032 CLKOUT** is not routed; firmware disables it.
 - **SiT5000 TCXO** draws about 32 mA, the largest 3V3 load on the carrier. If the frequency stability is not needed, a ±50 ppm XO in the same footprint draws about 4 mA: SiT8918B (pin 1 NC option) or the AEC-Q100 SiT8924B. Revision A of the SiT8918 (SiT8918AE) is NRND. ±50 ppm is well within CAN bit-timing tolerance.
 - **UART multiplexer**: U701 was an ST STG3856QTR, which ST lists as obsolete. The TMUX1309A keeps the select lines, pull-ups and truth table. The processor's RX1 floats whenever no source drives the selected path: both selects low, no function board fitted, or the function board not yet powered (F1_EN). Enable the processor's internal pull-up on RX1 in firmware.
@@ -551,6 +551,7 @@ No fixed devices. Function board devices only.
 
 - Not flight-qualified. Development hardware.
 - Zephyr firmware notes for this carrier: `docs/zephyr-notes.md`.
+- The changes collected for v1r2 are tracked in [#133](https://codeberg.org/buildacubesat-project/bac-hardware/issues/133).
 
 ## 14. License
 

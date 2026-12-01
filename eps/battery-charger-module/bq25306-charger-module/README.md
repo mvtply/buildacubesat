@@ -162,6 +162,8 @@ All test points are on the back.
 
 Not flight-rated. For development and suborbital testing only.
 
+The open tests on v1r4 are tracked in [#115](https://codeberg.org/buildacubesat-project/bac-hardware/issues/115), the changes collected for v1r5 in [#136](https://codeberg.org/buildacubesat-project/bac-hardware/issues/136).
+
 ## License
 
 [CERN OHL-S 2.0](../../../LICENSE)
