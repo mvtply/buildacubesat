@@ -6,12 +6,13 @@
 	(paper "A4")
 	(title_block
 		(title "Build a CubeSat CM5 Carrier Board v2")
-		(date "2026-11-06")
-		(rev "1")
+		(date "2026-12-01")
+		(rev "2")
 		(company "nihil.space GmbH")
 		(comment 1 "M. Imboden, source: P. Colangeli")
 		(comment 2 "CERN-OHL-S-2.0")
 		(comment 3 "https://buildacubesat.space")
+		(comment 4 "https://bac.page/cm5-carrier-v2r2")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_02x08_Counter_Clockwise"
@@ -579,7 +580,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Non-sequential arrangement due tue routing constraints"
+	(text "Non-sequential arrangement due to routing constraints"
 		(exclude_from_sim no)
 		(at 104.14 80.01 0)
 		(effects
@@ -589,6 +590,19 @@
 			(justify left top)
 		)
 		(uuid "3b923c2b-e05a-4661-9582-cfe96ced2558")
+	)
+	(text "bacBus GPIO Breakout"
+		(exclude_from_sim no)
+		(at 12.7 13.97 0)
+		(effects
+			(font
+				(size 5.08 5.08)
+				(thickness 1.016)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "7d795b0e-9e86-426b-a3f8-05abfd58136b")
 	)
 	(text_box "2x08 Connector for bacBus GPIOs\n"
 		(exclude_from_sim no)
@@ -1001,28 +1015,6 @@
 			)
 		)
 		(property "Description" "Generic connector, double row, 02x08, counter clockwise pin numbering scheme (similar to DIP package numbering), script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 140.97 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 140.97 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" "True"
 			(at 140.97 104.14 0)
 			(hide yes)
 			(show_name no)

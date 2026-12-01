@@ -6,13 +6,13 @@
 	(paper "A4")
 	(title_block
 		(title "Build a CubeSat CM5 Carrier Board v2")
-		(date "2026-11-06")
-		(rev "1")
+		(date "2026-12-01")
+		(rev "2")
 		(company "nihil.space GmbH")
 		(comment 1 "M. Imboden, source: P. Colangeli")
 		(comment 2 "CERN-OHL-S-2.0")
 		(comment 3 "https://buildacubesat.space")
-		(comment 4 "https://bac.page/")
+		(comment 4 "https://bac.page/cm5-carrier-v2r2")
 	)
 	(lib_symbols
 		(symbol "bac Library Symbols v1:bac M.2 Key M bacBus Connector"
@@ -1486,20 +1486,20 @@
 	)
 	(text "bacBus M.2 Connectors"
 		(exclude_from_sim no)
-		(at 17.78 21.59 0)
+		(at 12.7 13.97 0)
 		(effects
 			(font
 				(size 5.08 5.08)
 				(thickness 1.016)
 				(bold yes)
 			)
-			(justify left)
+			(justify left top)
 		)
 		(uuid "0e97c853-ff21-472c-9c6e-26e4ba9b4633")
 	)
 	(text "Pinout v4r2: http://bac.page/bacBus-v4r2-pinout"
 		(exclude_from_sim no)
-		(at 17.526 173.228 0)
+		(at 16.51 170.942 0)
 		(effects
 			(font
 				(size 1.905 1.905)
@@ -1513,7 +1513,7 @@
 	)
 	(text "Current:\n0.5 A max per pin\n3V3: 6 pins = 3 A per connector x 2 connectors = 6 A max total\n5V: 4 pins = 2 A per connector x 2 connectors = 4 A max total\nVBAT: 4 pins = 2 A per connector x 2 connectors = 4 A max total\n"
 		(exclude_from_sim no)
-		(at 17.526 186.436 0)
+		(at 16.51 181.61 0)
 		(effects
 			(font
 				(size 1.905 1.905)
@@ -5849,39 +5849,6 @@
 				)
 			)
 		)
-		(property "BOM" ""
-			(at 110.49 161.798 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 110.49 164.084 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Amphenol ICC"
-			(at 110.49 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Manufacturer PN" "MDT350M01001VT"
 			(at 110.49 99.06 0)
 			(hide yes)
@@ -6171,39 +6138,6 @@
 		)
 		(property "Description" "67 Position Female Connector M.2 (NGFF) Mini Card Gold 0.020\" (0.50mm) Black"
 			(at 246.38 159.258 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 246.38 161.798 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" "True"
-			(at 246.38 164.084 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Amphenol ICC"
-			(at 246.38 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6595,39 +6529,6 @@
 				)
 			)
 		)
-		(property "BOM" "False"
-			(at 185.42 161.798 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" "True"
-			(at 185.42 164.084 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Amphenol ICC"
-			(at 185.42 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Manufacturer PN" "MDT350M01001VT"
 			(at 185.42 99.06 0)
 			(hide yes)
@@ -6917,39 +6818,6 @@
 		)
 		(property "Description" "67 Position Female Connector M.2 (NGFF) Mini Card Gold 0.020\" (0.50mm) Black"
 			(at 49.53 159.258 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" ""
-			(at 49.53 161.798 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 49.53 164.084 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Amphenol ICC"
-			(at 49.53 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

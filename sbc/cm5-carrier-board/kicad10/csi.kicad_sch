@@ -6,13 +6,13 @@
 	(paper "A4")
 	(title_block
 		(title "Build a CubeSat CM5 Carrier Board v2")
-		(date "2026-11-06")
-		(rev "1")
+		(date "2026-12-01")
+		(rev "2")
 		(company "nihil.space GmbH")
 		(comment 1 "M. Imboden, source: P. Colangeli")
 		(comment 2 "CERN-OHL-S-2.0")
 		(comment 3 "https://buildacubesat.space")
-		(comment 4 "Respun from \"CM5 MINIMA REV2\" by Pierluigi Colangeli")
+		(comment 4 "https://bac.page/cm5-carrier-v2r2")
 		(comment 5 "https://github.com/piecol/CM5_MINIMA_REV2")
 	)
 	(lib_symbols
@@ -68,7 +68,7 @@
 					)
 				)
 			)
-			(property "Description" "Hirose FH12-22AS-0.5SH(55) FPC Connector, top contact"
+			(property "Description" "Hirose FH12A-22S-0.5SH(55) FPC connector, 22 positions, 0.5 mm pitch, top contact"
 				(at -0.254 -33.02 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1516,7 +1516,7 @@
 		)
 		(uuid "f48387b1-d607-4db2-a7d7-cb41fac9851a")
 	)
-	(text_box "CSI1 FFC Connector"
+	(text_box "CAM0 FFC Connector"
 		(exclude_from_sim no)
 		(at 100.965 58.42 0)
 		(size 48.895 83.185)
@@ -1536,7 +1536,7 @@
 		)
 		(uuid "4664e1c4-af79-4c17-a3f1-e64fe1ece92f")
 	)
-	(text_box "CSI2 FFC Connector"
+	(text_box "CAM1 FFC Connector"
 		(exclude_from_sim no)
 		(at 151.13 58.42 0)
 		(size 48.895 83.185)
@@ -2660,7 +2660,7 @@
 		)
 		(uuid "ffdaa68c-921a-4554-961d-094aa63f2801")
 	)
-	(label "DPHY1_C.D1_N"
+	(label "DPHY0_C.D1_N"
 		(at 137.16 83.82 180)
 		(effects
 			(font
@@ -2670,7 +2670,7 @@
 		)
 		(uuid "04868955-3be1-4602-9dcd-7344ec2d157d")
 	)
-	(label "DPHY1_C.D0_P"
+	(label "DPHY0_C.D0_P"
 		(at 137.16 78.74 180)
 		(effects
 			(font
@@ -2680,7 +2680,7 @@
 		)
 		(uuid "347575ad-ea74-4a01-a0e3-e096a6034846")
 	)
-	(label "DPHY1_C.C_P"
+	(label "DPHY0_C.C_P"
 		(at 137.16 93.98 180)
 		(effects
 			(font
@@ -2690,7 +2690,7 @@
 		)
 		(uuid "35a56738-1c30-4fa1-bbc3-ad6634edca86")
 	)
-	(label "DPHY2_C.D2_N"
+	(label "DPHY1_C.D2_N"
 		(at 186.69 99.06 180)
 		(effects
 			(font
@@ -2700,7 +2700,7 @@
 		)
 		(uuid "448c9de8-6b45-4857-8abd-e438ac5dc457")
 	)
-	(label "DPHY1_C.D3_N"
+	(label "DPHY0_C.D3_N"
 		(at 137.16 106.68 180)
 		(effects
 			(font
@@ -2710,7 +2710,7 @@
 		)
 		(uuid "4ef6fada-d6e4-423d-82ca-507334db3233")
 	)
-	(label "DPHY2_C.C_N"
+	(label "DPHY1_C.C_N"
 		(at 186.69 91.44 180)
 		(effects
 			(font
@@ -2720,7 +2720,7 @@
 		)
 		(uuid "65fbc260-45d1-45ef-a56a-1a268e741277")
 	)
-	(label "DPHY1_C.D1_P"
+	(label "DPHY0_C.D1_P"
 		(at 137.16 86.36 180)
 		(effects
 			(font
@@ -2730,7 +2730,7 @@
 		)
 		(uuid "72a8a91c-7683-44a6-9aff-c6695e096bad")
 	)
-	(label "DPHY2_C.D2_P"
+	(label "DPHY1_C.D2_P"
 		(at 186.69 101.6 180)
 		(effects
 			(font
@@ -2740,7 +2740,7 @@
 		)
 		(uuid "786db70d-dacf-494b-8ecf-6834c64bdc8d")
 	)
-	(label "DPHY1_C.D2_P"
+	(label "DPHY0_C.D2_P"
 		(at 137.16 101.6 180)
 		(effects
 			(font
@@ -2750,7 +2750,7 @@
 		)
 		(uuid "8dd196d5-0cac-470a-aad6-74a5506098e0")
 	)
-	(label "DPHY2_C.D3_N"
+	(label "DPHY1_C.D3_N"
 		(at 186.69 106.68 180)
 		(effects
 			(font
@@ -2760,7 +2760,7 @@
 		)
 		(uuid "92e4bde3-7925-4bc1-8b90-1937e62731dd")
 	)
-	(label "DPHY1_C.C_N"
+	(label "DPHY0_C.C_N"
 		(at 137.16 91.44 180)
 		(effects
 			(font
@@ -2770,7 +2770,7 @@
 		)
 		(uuid "944a1952-4409-4ed1-b7fe-3baf12e57987")
 	)
-	(label "DPHY1_C.D0_N"
+	(label "DPHY0_C.D0_N"
 		(at 137.16 76.2 180)
 		(effects
 			(font
@@ -2780,7 +2780,7 @@
 		)
 		(uuid "97fbed29-b06d-425d-b28e-825cd7f59c41")
 	)
-	(label "DPHY2_C.D1_N"
+	(label "DPHY1_C.D1_N"
 		(at 186.69 83.82 180)
 		(effects
 			(font
@@ -2790,7 +2790,7 @@
 		)
 		(uuid "c0c2c043-a633-4006-8eed-a3503974d1ca")
 	)
-	(label "DPHY2_C.D3_P"
+	(label "DPHY1_C.D3_P"
 		(at 186.69 109.22 180)
 		(effects
 			(font
@@ -2800,7 +2800,7 @@
 		)
 		(uuid "c500116b-8d33-4041-9253-b0216e315432")
 	)
-	(label "DPHY2_C.D0_P"
+	(label "DPHY1_C.D0_P"
 		(at 186.69 78.74 180)
 		(effects
 			(font
@@ -2810,7 +2810,7 @@
 		)
 		(uuid "cb5edfe4-082d-4c0c-a737-ee0a8da0d295")
 	)
-	(label "DPHY2_C.D0_N"
+	(label "DPHY1_C.D0_N"
 		(at 186.69 76.2 180)
 		(effects
 			(font
@@ -2820,7 +2820,7 @@
 		)
 		(uuid "d17eb424-405a-4157-bd9c-a1e0b0b91bbb")
 	)
-	(label "DPHY2_C.D1_P"
+	(label "DPHY1_C.D1_P"
 		(at 186.69 86.36 180)
 		(effects
 			(font
@@ -2830,7 +2830,7 @@
 		)
 		(uuid "e328f602-dd24-46db-96f8-1330da3a0117")
 	)
-	(label "DPHY1_C.D3_P"
+	(label "DPHY0_C.D3_P"
 		(at 137.16 109.22 180)
 		(effects
 			(font
@@ -2840,7 +2840,7 @@
 		)
 		(uuid "e89518b9-1323-43e1-ab0f-8472c200cb8a")
 	)
-	(label "DPHY1_C.D2_N"
+	(label "DPHY0_C.D2_N"
 		(at 137.16 99.06 180)
 		(effects
 			(font
@@ -2850,7 +2850,7 @@
 		)
 		(uuid "ea270a4e-64d1-45c9-a30a-8ca5c1ab96e2")
 	)
-	(label "DPHY2_C.C_P"
+	(label "DPHY1_C.C_P"
 		(at 186.69 93.98 180)
 		(effects
 			(font
@@ -2860,7 +2860,7 @@
 		)
 		(uuid "f8a6968d-abfd-411a-a5e2-45d833deb8ea")
 	)
-	(hierarchical_label "DPHY2_C{DPHY}"
+	(hierarchical_label "DPHY1_C{DPHY}"
 		(shape bidirectional)
 		(at 168.91 72.39 180)
 		(effects
@@ -2871,7 +2871,7 @@
 		)
 		(uuid "13862114-3c1d-47d1-87e5-97b440d77401")
 	)
-	(hierarchical_label "CAM2_GPIO2"
+	(hierarchical_label "CAM1_GPIO2"
 		(shape output)
 		(at 186.69 116.84 180)
 		(effects
@@ -2882,7 +2882,7 @@
 		)
 		(uuid "189c15d3-5bba-4be9-9859-7f82c302e682")
 	)
-	(hierarchical_label "CAM2_SCL"
+	(hierarchical_label "CAM1_SCL"
 		(shape input)
 		(at 186.69 121.92 180)
 		(effects
@@ -2893,7 +2893,7 @@
 		)
 		(uuid "29674774-a722-4023-b842-9e30dfbfd8cd")
 	)
-	(hierarchical_label "CAM1_SDA"
+	(hierarchical_label "CAM0_SDA"
 		(shape input)
 		(at 137.16 124.46 180)
 		(effects
@@ -2904,7 +2904,7 @@
 		)
 		(uuid "74e9a5b7-f8e5-48f4-866a-60751bdd9722")
 	)
-	(hierarchical_label "CAM1_GPIO2"
+	(hierarchical_label "CAM0_GPIO2"
 		(shape output)
 		(at 137.16 116.84 180)
 		(effects
@@ -2915,7 +2915,7 @@
 		)
 		(uuid "7f4e6b0c-0501-4d62-9b87-9a7a288889b3")
 	)
-	(hierarchical_label "CAM1_GPIO1"
+	(hierarchical_label "CAM0_GPIO1"
 		(shape output)
 		(at 137.16 114.3 180)
 		(effects
@@ -2926,7 +2926,7 @@
 		)
 		(uuid "93fbcb6b-9d0e-4208-9213-fbf345251817")
 	)
-	(hierarchical_label "CAM1_SCL"
+	(hierarchical_label "CAM0_SCL"
 		(shape input)
 		(at 137.16 121.92 180)
 		(effects
@@ -2937,7 +2937,7 @@
 		)
 		(uuid "a54c18b3-2af8-4808-be33-42f5d5481479")
 	)
-	(hierarchical_label "CAM2_SDA"
+	(hierarchical_label "CAM1_SDA"
 		(shape input)
 		(at 186.69 124.46 180)
 		(effects
@@ -2948,7 +2948,7 @@
 		)
 		(uuid "bd7ed197-6ddc-4726-b45a-01f82b6453f1")
 	)
-	(hierarchical_label "DPHY1_C{DPHY}"
+	(hierarchical_label "DPHY0_C{DPHY}"
 		(shape bidirectional)
 		(at 119.38 72.39 180)
 		(effects
@@ -2959,7 +2959,7 @@
 		)
 		(uuid "caaa769b-5b13-47a3-8091-7eccfdef077e")
 	)
-	(hierarchical_label "CAM2_GPIO1"
+	(hierarchical_label "CAM1_GPIO1"
 		(shape output)
 		(at 186.69 114.3 180)
 		(effects
@@ -2982,25 +2982,23 @@
 		(dnp no)
 		(uuid "008de129-62f0-4f66-9e13-85f3badfd9cc")
 		(property "Reference" "J301"
-			(at 147.32 67.31 0)
+			(at 135.89 66.675 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Value" "Hirose FH12A-22S-0.5SH"
-			(at 147.32 69.85 0)
+			(at 135.89 69.215 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:Hirose-FH12A-22S-0.5SH-FPC-CSI-DSI"
@@ -3025,19 +3023,8 @@
 				)
 			)
 		)
-		(property "Description" "Hirose FH12-22AS-0.5SH(55) FPC Connector, top contact"
+		(property "Description" "Hirose FH12A-22S-0.5SH(55) FPC connector, 22 positions, 0.5 mm pitch, top contact"
 			(at 147.066 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Hirose"
-			(at 147.32 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3148,25 +3135,23 @@
 		(dnp no)
 		(uuid "13707850-13ec-4ae1-90e8-47be501d4327")
 		(property "Reference" "C301"
-			(at 120.015 129.5399 0)
+			(at 121.285 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10u"
-			(at 120.015 132.0799 0)
+			(at 121.285 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0805-10u"
@@ -3180,7 +3165,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/catalog/specsheets/Murata_GRM.pdf"
+		(property "Datasheet" ""
 			(at 116.84 142.494 0)
 			(hide yes)
 			(show_name no)
@@ -3202,128 +3187,8 @@
 				)
 			)
 		)
-		(property "C Class" "X7R"
-			(at 116.84 144.526 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "R Rated Power" ""
-			(at 116.84 146.558 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 120.65 134.62 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(justify left)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 116.84 147.574 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Tolerance" "10%"
-			(at 116.84 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 116.84 149.606 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer PN" "GRM21BZ71E106KE15L"
+		(property "Manufacturer PN" ""
 			(at 116.84 150.622 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Package" "0805"
-			(at 125.73 132.08 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "C D Rated Voltage" "25V"
-			(at 116.84 145.542 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "BOM" ""
-			(at 116.84 142.748 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 117.094 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Max Height" ""
-			(at 116.84 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3437,25 +3302,23 @@
 		(dnp no)
 		(uuid "61487e98-af1d-4b53-9163-8628434f88a5")
 		(property "Reference" "C302"
-			(at 170.815 129.5399 0)
+			(at 172.085 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10u"
-			(at 170.815 132.0799 0)
+			(at 172.085 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:C-0805-10u"
@@ -3469,7 +3332,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/catalog/specsheets/Murata_GRM.pdf"
+		(property "Datasheet" ""
 			(at 167.64 142.494 0)
 			(hide yes)
 			(show_name no)
@@ -3491,128 +3354,8 @@
 				)
 			)
 		)
-		(property "C Class" "X7R"
-			(at 167.64 144.526 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "R Rated Power" ""
-			(at 167.64 146.558 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 171.45 134.62 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-				(justify left)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 167.64 147.574 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Tolerance" "10%"
-			(at 167.64 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 167.64 149.606 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer PN" "GRM21BZ71E106KE15L"
+		(property "Manufacturer PN" ""
 			(at 167.64 150.622 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Package" "0805"
-			(at 176.53 132.08 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "C D Rated Voltage" "25V"
-			(at 167.64 145.542 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "BOM" ""
-			(at 167.64 142.748 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 167.894 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Max Height" ""
-			(at 167.64 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3726,25 +3469,23 @@
 		(dnp no)
 		(uuid "81db910f-0cfa-4e31-85ef-19db2b0ea151")
 		(property "Reference" "J302"
-			(at 196.85 68.58 0)
+			(at 185.42 67.945 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Value" "Hirose FH12A-22S-0.5SH"
-			(at 196.85 71.12 0)
+			(at 185.42 70.485 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:Hirose-FH12A-22S-0.5SH-FPC-CSI-DSI"
@@ -3769,19 +3510,8 @@
 				)
 			)
 		)
-		(property "Description" "Hirose FH12-22AS-0.5SH(55) FPC Connector, top contact"
+		(property "Description" "Hirose FH12A-22S-0.5SH(55) FPC connector, 22 positions, 0.5 mm pitch, top contact"
 			(at 196.596 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Hirose"
-			(at 196.85 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3987,7 +3717,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -4065,7 +3794,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" ""

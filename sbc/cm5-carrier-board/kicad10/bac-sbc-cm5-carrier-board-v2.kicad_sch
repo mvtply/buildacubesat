@@ -6,13 +6,13 @@
 	(paper "A4")
 	(title_block
 		(title "Build a CubeSat CM5 Carrier Board v2")
-		(date "2026-11-06")
-		(rev "1")
+		(date "2026-12-01")
+		(rev "2")
 		(company "nihil.space GmbH")
 		(comment 1 "M. Imboden, source: P. Colangeli")
 		(comment 2 "CERN-OHL-S-2.0")
 		(comment 3 "https://buildacubesat.space")
-		(comment 4 "https://bac.page/cm5-carrier-v2")
+		(comment 4 "https://bac.page/cm5-carrier-v2r2")
 	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
@@ -724,7 +724,296 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "bac Library Symbols v1:CK KMS223GP LFG"
+		(symbol "bac Library Symbols v1:Nidec CAS-220TB"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SW"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Nidec CAS-220TB"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "bac KiCad Library Footprints v1:Nidec-CAS-220TB"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.nidec-components.com/e/catalog/switch/cas.pdf"
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Slide switch DPDT, top setting, SMD gull wing, gold contacts"
+				(at 0 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer PN" "CAS-220TB"
+				(at 0 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "switch slide DPDT ON-ON CAS-220"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Nidec CAS-220TB_1_1"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.651 0.254) (xy 1.778 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 2.54)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 -2.54)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 5.08 2.54 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "Nidec CAS-220TB_2_1"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.651 0.254) (xy 1.778 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 2.54)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 -2.54)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 5.08 2.54 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "bac Library Symbols v1:Panasonic EVQPUC02K"
 			(pin_names
 				(offset 0.254)
 			)
@@ -743,7 +1032,7 @@
 					)
 				)
 			)
-			(property "Value" "CK KMS223GP LFG"
+			(property "Value" "Panasonic EVQPUC02K"
 				(at 0.254 5.334 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -753,7 +1042,7 @@
 					)
 				)
 			)
-			(property "Footprint" "bac KiCad Library Footprints v1:CK-KMS223GP-LFG"
+			(property "Footprint" "bac KiCad Library Footprints v1:Panasonic-EVQPUC02K"
 				(at -0.254 -8.128 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -765,7 +1054,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.ckswitches.com/media/1482/kms.pdf"
+			(property "Datasheet" "https://industry.panasonic.com/ap/en/products/control/switch/light-touch/number/evqpuc02k"
 				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -777,7 +1066,7 @@
 					)
 				)
 			)
-			(property "Description" "Tactile Switch SPST-NO Side Actuated Surface Mount, Right Angle"
+			(property "Description" "Tactile switch SPST-NO, side actuated, SMD gull wing, with bosses, 2.2 N"
 				(at 0.254 -5.842 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -788,7 +1077,7 @@
 					)
 				)
 			)
-			(property "Manufacturer PN" "KMS223GP LFG"
+			(property "Manufacturer PN" "EVQPUC02K"
 				(at 0.254 -5.842 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -799,7 +1088,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "KMS231GPLFS"
+			(property "ki_keywords" "tactile switch side EVQPU TSD4A"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -810,7 +1099,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "SMT_231GPLFS"
+			(property "ki_fp_filters" "Panasonic*EVQPUC02K*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -821,7 +1110,7 @@
 					)
 				)
 			)
-			(symbol "CK KMS223GP LFG_0_1"
+			(symbol "Panasonic EVQPUC02K_0_1"
 				(rectangle
 					(start -3.81 3.81)
 					(end 3.81 -3.81)
@@ -886,7 +1175,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 0 180)
+					(at -7.62 0 0)
 					(length 5.08)
 					(hide yes)
 					(name "3"
@@ -904,27 +1193,8 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 7.62 0 180)
-					(length 5.08)
-					(hide yes)
-					(name "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 			)
-			(symbol "CK KMS223GP LFG_1_1"
+			(symbol "Panasonic EVQPUC02K_1_1"
 				(pin passive line
 					(at 7.62 0 180)
 					(length 5.08)
@@ -944,17 +1214,17 @@
 					)
 				)
 				(pin passive line
-					(at -7.62 0 0)
+					(at 7.62 0 180)
 					(length 5.08)
 					(hide yes)
-					(name "5"
+					(name "4"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "5"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2056,7 +2326,7 @@
 	)
 	(text "BT-~{EN}: Disable Bluetooth = Short Pads\n(if required for regulatory compliance)"
 		(exclude_from_sim no)
-		(at 45.085 146.685 0)
+		(at 44.45 153.67 0)
 		(effects
 			(font
 				(size 0.635 0.635)
@@ -2080,7 +2350,7 @@
 	)
 	(text "~{RESET}_BUT: push to turn\nPMIC off. For resetting\nwithout power cycling\nthe board."
 		(exclude_from_sim no)
-		(at 45.085 126.365 0)
+		(at 44.45 125.73 0)
 		(effects
 			(font
 				(size 0.635 0.635)
@@ -2089,9 +2359,9 @@
 		)
 		(uuid "53e7c365-43e0-48eb-ac9b-58d5adbb7d8f")
 	)
-	(text "~{BOOT}: Force RPIBOOT = Short Pads \n(for USB device mode, firmware install)"
+	(text "~{BOOT}: RUN/FLASH in FLASH = rpiboot\n(USB device mode, firmware install, bypass watchdog)"
 		(exclude_from_sim no)
-		(at 45.085 133.985 0)
+		(at 44.45 139.7 0)
 		(effects
 			(font
 				(size 0.635 0.635)
@@ -2113,7 +2383,7 @@
 	)
 	(text "EEPROM_~{WP}: Write Protection = Short Pads\n(Enables EEPROM hardware write protection)"
 		(exclude_from_sim no)
-		(at 45.085 158.115 0)
+		(at 44.45 160.02 0)
 		(effects
 			(font
 				(size 0.5842 0.5842)
@@ -2135,7 +2405,7 @@
 	)
 	(text "PWR_BUT: push briefly to\npower on or off; hold for\nmore than 5 seconds to\nforce CM5 to shut down"
 		(exclude_from_sim no)
-		(at 45.085 113.665 0)
+		(at 44.45 113.03 0)
 		(effects
 			(font
 				(size 0.635 0.635)
@@ -2144,7 +2414,7 @@
 		)
 		(uuid "785263c9-5779-4029-b18f-c1a8785653e0")
 	)
-	(text "Documentation: bac.page/cm5-carrier-v2"
+	(text "Documentation: bac.page/cm5-carrier-v2r2"
 		(exclude_from_sim no)
 		(at 13.97 22.86 0)
 		(effects
@@ -2154,13 +2424,13 @@
 				(bold yes)
 			)
 			(justify left top)
-			(href "https://bac.page/cm5-carrier-v2")
+			(href "https://bac.page/cm5-carrier-v2r2")
 		)
 		(uuid "ace7427d-e38a-46d0-80c7-f2b081b2094b")
 	)
 	(text "WL-~{EN}: Disable WiFi = Short Pads\n(if required for regulatory compliance)"
 		(exclude_from_sim no)
-		(at 45.085 140.335 0)
+		(at 44.45 147.32 0)
 		(effects
 			(font
 				(size 0.635 0.635)
@@ -2168,17 +2438,6 @@
 			(justify left top)
 		)
 		(uuid "daec827d-137b-4d04-bee2-3a819e91df27")
-	)
-	(text "USBOTG_ID: Set USB Host Mode = Short Pads\n(correct OS driver must be used)"
-		(exclude_from_sim no)
-		(at 45.085 151.765 0)
-		(effects
-			(font
-				(size 0.5842 0.5842)
-			)
-			(justify left top)
-		)
-		(uuid "e21341b8-72b2-4165-9646-809d965b2d81")
 	)
 	(text "Alt: UART_2_TX"
 		(exclude_from_sim no)
@@ -2397,16 +2656,16 @@
 		(uuid "b68ae993-e1cd-4d62-8695-59c5c798aabc")
 	)
 	(junction
-		(at 72.39 146.05)
+		(at 72.39 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0f889cb2-cbb8-488c-b7d3-3d15b23eea89")
+	)
+	(junction
+		(at 72.39 152.4)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "386871a3-431e-40d1-abce-362cee071e51")
-	)
-	(junction
-		(at 72.39 151.13)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4d817750-c763-4f57-9300-05927d9a9a5b")
 	)
 	(junction
 		(at 71.12 184.15)
@@ -2415,13 +2674,13 @@
 		(uuid "4e7e2f4a-8676-4580-a3fe-832f44373a5e")
 	)
 	(junction
-		(at 72.39 139.7)
+		(at 72.39 146.05)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8dcf78c7-762a-4303-aaab-b22f299b73ce")
 	)
 	(junction
-		(at 72.39 125.73)
+		(at 72.39 124.46)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "96353956-5f9b-477e-bc8b-a904358437ae")
@@ -2431,12 +2690,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "97a58e61-39be-4bb9-8171-e9acbb683cc0")
-	)
-	(junction
-		(at 72.39 133.35)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9f930e01-3af2-44c5-a912-1d413a9cb27a")
 	)
 	(junction
 		(at 71.12 189.23)
@@ -2451,7 +2704,7 @@
 		(uuid "c109fe25-2be0-4010-b1ad-8e7038240b81")
 	)
 	(junction
-		(at 72.39 157.48)
+		(at 72.39 158.75)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d2ac763e-ac3d-4e5c-bee4-1fa5404c7edc")
@@ -2525,6 +2778,10 @@
 		(uuid "6314d6dd-2fb7-46d5-be94-157db610f687")
 	)
 	(no_connect
+		(at 71.12 139.7)
+		(uuid "6767a94d-bc1c-411f-abf4-c49b2d08b687")
+	)
+	(no_connect
 		(at 242.57 154.94)
 		(uuid "697e2893-c20a-4683-8533-c34b90334ef4")
 	)
@@ -2569,8 +2826,16 @@
 		(uuid "a15acb77-73d5-476b-8177-f0ebb07413a6")
 	)
 	(no_connect
+		(at 27.94 123.19)
+		(uuid "a1845bae-18a4-421e-8731-d459c18bc1f5")
+	)
+	(no_connect
 		(at 275.59 68.58)
 		(uuid "a91a8a33-9ba0-47eb-a2fc-b91bd27f43ec")
+	)
+	(no_connect
+		(at 27.94 127)
+		(uuid "add03fff-0def-4bf7-ad2d-43776dea6345")
 	)
 	(no_connect
 		(at 275.59 88.9)
@@ -2716,6 +2981,16 @@
 	)
 	(wire
 		(pts
+			(xy 148.59 95.25) (xy 149.86 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c9d5415-3413-45c2-9252-2462d9e29cf1")
+	)
+	(wire
+		(pts
 			(xy 27.94 146.05) (xy 15.24 146.05)
 		)
 		(stroke
@@ -2846,6 +3121,16 @@
 	)
 	(wire
 		(pts
+			(xy 71.12 134.62) (xy 72.39 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e96b6f5-58d6-43f2-bd45-1ddf1ea3ff3e")
+	)
+	(wire
+		(pts
 			(xy 151.13 45.72) (xy 151.13 46.99)
 		)
 		(stroke
@@ -2906,17 +3191,7 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 133.35) (xy 62.23 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "252833e3-3707-4352-bfe3-636d2b801226")
-	)
-	(wire
-		(pts
-			(xy 54.61 125.73) (xy 55.88 125.73)
+			(xy 54.61 124.46) (xy 55.88 124.46)
 		)
 		(stroke
 			(width 0)
@@ -2996,7 +3271,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 151.13) (xy 72.39 157.48)
+			(xy 72.39 152.4) (xy 72.39 158.75)
 		)
 		(stroke
 			(width 0)
@@ -3056,17 +3331,7 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 57.15) (xy 97.79 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3b11237e-df49-457a-920f-4e60957d7fbb")
-	)
-	(wire
-		(pts
-			(xy 72.39 113.03) (xy 72.39 125.73)
+			(xy 72.39 111.76) (xy 72.39 124.46)
 		)
 		(stroke
 			(width 0)
@@ -3176,7 +3441,7 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 139.7) (xy 62.23 139.7)
+			(xy 59.69 146.05) (xy 62.23 146.05)
 		)
 		(stroke
 			(width 0)
@@ -3186,7 +3451,7 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 146.05) (xy 62.23 146.05)
+			(xy 59.69 152.4) (xy 62.23 152.4)
 		)
 		(stroke
 			(width 0)
@@ -3366,16 +3631,6 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 151.13) (xy 62.23 151.13)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5d7a8868-fa88-4878-9b43-a4f48ab2ddc6")
-	)
-	(wire
-		(pts
 			(xy 149.86 105.41) (xy 148.59 105.41)
 		)
 		(stroke
@@ -3386,7 +3641,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 139.7) (xy 72.39 146.05)
+			(xy 72.39 146.05) (xy 72.39 152.4)
 		)
 		(stroke
 			(width 0)
@@ -3536,7 +3791,7 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 125.73) (xy 72.39 125.73)
+			(xy 71.12 124.46) (xy 72.39 124.46)
 		)
 		(stroke
 			(width 0)
@@ -3663,16 +3918,6 @@
 			(type default)
 		)
 		(uuid "7c42f028-58a9-4e05-b085-f4880dce29cb")
-	)
-	(wire
-		(pts
-			(xy 27.94 123.19) (xy 15.24 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ef254bd-6432-4833-a31a-21ed1f7bebef")
 	)
 	(wire
 		(pts
@@ -3816,26 +4061,6 @@
 	)
 	(wire
 		(pts
-			(xy 27.94 127) (xy 15.24 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "92450064-4981-44eb-b0b2-cbced2b18a4b")
-	)
-	(wire
-		(pts
-			(xy 72.39 125.73) (xy 72.39 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "93308a04-abbe-4a90-9201-f721937ae92b")
-	)
-	(wire
-		(pts
 			(xy 241.3 132.08) (xy 242.57 132.08)
 		)
 		(stroke
@@ -3926,7 +4151,7 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 113.03) (xy 55.88 113.03)
+			(xy 54.61 111.76) (xy 55.88 111.76)
 		)
 		(stroke
 			(width 0)
@@ -3936,13 +4161,23 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 157.48) (xy 62.23 157.48)
+			(xy 59.69 158.75) (xy 62.23 158.75)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "9d13dd90-e636-4c0b-a8b4-3293700a4c7b")
+	)
+	(wire
+		(pts
+			(xy 60.96 137.16) (xy 59.69 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e7ceb57-b2e2-4268-8257-67a15a19df01")
 	)
 	(wire
 		(pts
@@ -3953,16 +4188,6 @@
 			(type default)
 		)
 		(uuid "9e8382fa-5204-44f4-ad33-b939411320ca")
-	)
-	(wire
-		(pts
-			(xy 72.39 146.05) (xy 72.39 151.13)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9e9e48fc-7710-4030-b2a8-45a27df537b3")
 	)
 	(wire
 		(pts
@@ -4304,6 +4529,16 @@
 		)
 		(uuid "bb962296-36d1-4cbc-959d-41355008eaca")
 	)
+	(wire
+		(pts
+			(xy 187.96 129.54) (xy 182.88 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd0195f7-f82f-4fd7-a9a7-54a4ec6bf1c4")
+	)
 	(bus
 		(pts
 			(xy 186.69 151.13) (xy 187.96 151.13)
@@ -4326,7 +4561,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 113.03) (xy 71.12 113.03)
+			(xy 72.39 111.76) (xy 71.12 111.76)
 		)
 		(stroke
 			(width 0)
@@ -4366,7 +4601,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 133.35) (xy 72.39 139.7)
+			(xy 72.39 124.46) (xy 72.39 146.05)
 		)
 		(stroke
 			(width 0)
@@ -4516,7 +4751,7 @@
 	)
 	(wire
 		(pts
-			(xy 72.39 157.48) (xy 72.39 160.02)
+			(xy 72.39 158.75) (xy 72.39 160.02)
 		)
 		(stroke
 			(width 0)
@@ -4593,6 +4828,16 @@
 			(type default)
 		)
 		(uuid "e242f254-0505-4a06-828d-0cb3b360f71a")
+	)
+	(wire
+		(pts
+			(xy 187.96 114.3) (xy 182.88 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2f34623-566b-4c82-875f-a0e6c9b5672a")
 	)
 	(wire
 		(pts
@@ -4973,7 +5218,7 @@
 			)
 		)
 	)
-	(label "LED_PI_ACT"
+	(label "LED_PI_~{ACT}"
 		(at 149.86 77.47 0)
 		(fields_autoplaced yes)
 		(effects
@@ -5049,16 +5294,6 @@
 		)
 		(uuid "0c879d41-dd0a-40b6-b6df-220a5606c13e")
 	)
-	(label "USBOTG_ID"
-		(at 60.96 151.13 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0d9605c5-94a3-427a-8ac4-c4b636bd8de7")
-	)
 	(label "USB2_PI{USB}"
 		(at 96.52 67.31 180)
 		(effects
@@ -5069,7 +5304,7 @@
 		)
 		(uuid "0e10f638-4d74-401f-9eac-12f818892370")
 	)
-	(label "DPHY2_PI{DPHY}"
+	(label "DPHY1_PI{DPHY}"
 		(at 149.86 102.87 0)
 		(effects
 			(font
@@ -5078,6 +5313,16 @@
 			(justify left bottom)
 		)
 		(uuid "0ee33413-4e57-48fd-bf4d-adccbdee06ca")
+	)
+	(label "M.2_PWR_EN"
+		(at 182.88 129.54 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0fdb2a38-cb70-4e75-b86d-1c1708e6ba9f")
 	)
 	(label "I2C_3_SCL"
 		(at 186.69 95.25 180)
@@ -5111,16 +5356,6 @@
 				(justify left)
 			)
 		)
-	)
-	(label "PMUX2_ST"
-		(at 15.24 127 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1a0e6615-3aa7-4a1c-9ab0-17de0224cf07")
 	)
 	(label "HDRM_EN"
 		(at 279.4 69.85 90)
@@ -5208,8 +5443,18 @@
 		)
 		(uuid "2055d84a-6e68-4d5d-a108-6f72b9f1f848")
 	)
+	(label "~{BOOT}"
+		(at 59.69 137.16 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "20596849-42b4-439c-a7ec-21f6934cef6a")
+	)
 	(label "PWR_BUT"
-		(at 54.61 113.03 180)
+		(at 54.61 111.76 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5219,7 +5464,7 @@
 		)
 		(uuid "20cb3a62-a5a9-4d8f-accb-d8317fafbabf")
 		(property "Netclass" ""
-			(at 54.61 114.3 0)
+			(at 54.61 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5231,7 +5476,7 @@
 			)
 		)
 	)
-	(label "LED_PI_ACT"
+	(label "LED_PI_~{ACT}"
 		(at 153.67 161.29 0)
 		(fields_autoplaced yes)
 		(effects
@@ -5373,7 +5618,7 @@
 		)
 		(uuid "2b01ea09-57f2-4b8f-802e-a585b8bf550a")
 	)
-	(label "DPHY2_PI{DPHY}"
+	(label "DPHY1_PI{DPHY}"
 		(at 186.69 77.47 180)
 		(effects
 			(font
@@ -5545,7 +5790,7 @@
 		)
 		(uuid "3d0899cc-7f4f-4f09-b24e-6e9676d3d520")
 	)
-	(label "CAM1_GPIO1"
+	(label "CAM0_GPIO1"
 		(at 149.86 105.41 0)
 		(effects
 			(font
@@ -5656,16 +5901,6 @@
 				(justify left)
 			)
 		)
-	)
-	(label "USBOTG_ID"
-		(at 96.52 57.15 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4b471987-271f-416a-8799-07e31c9d09eb")
 	)
 	(label "M.2_UART_TX"
 		(at 149.86 87.63 0)
@@ -5927,16 +6162,6 @@
 			)
 		)
 	)
-	(label "PMUX1_ST"
-		(at 15.24 123.19 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "700b5ab6-58ec-4332-993b-dc8681d8c7fd")
-	)
 	(label "SPI_0_CAN_SCL"
 		(at 213.36 40.64 0)
 		(fields_autoplaced yes)
@@ -6003,6 +6228,16 @@
 		)
 		(uuid "762af38c-77aa-420b-a486-9d1f96b30b63")
 	)
+	(label "VBUS_EN"
+		(at 182.88 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "784256ae-3d80-4771-91bd-3566b5ccf3fe")
+	)
 	(label "M.2_PWR_OK"
 		(at 267.97 53.34 0)
 		(effects
@@ -6033,7 +6268,7 @@
 		)
 		(uuid "81d812ca-61fb-48fc-ae7b-9cfc8dda9454")
 	)
-	(label "CAM2_GPIO2"
+	(label "CAM1_GPIO2"
 		(at 149.86 118.11 0)
 		(effects
 			(font
@@ -6062,6 +6297,16 @@
 			(justify left bottom)
 		)
 		(uuid "87bc2620-0789-4065-843c-3e6ff8c3f68a")
+	)
+	(label "VBUS_EN"
+		(at 149.86 95.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "88951011-6e1b-4e62-8870-6206482746ed")
 	)
 	(label "I2C_2_SCL"
 		(at 186.69 85.09 180)
@@ -6096,7 +6341,7 @@
 			)
 		)
 	)
-	(label "CAM2_GPIO1"
+	(label "CAM1_GPIO1"
 		(at 149.86 115.57 0)
 		(effects
 			(font
@@ -6149,29 +6394,6 @@
 		)
 		(uuid "9852d9be-599c-4661-9c02-a7a580659db2")
 	)
-	(label "~{BOOT}"
-		(at 60.96 133.35 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9adecced-e98a-4b6d-a5b8-87c7622611f4")
-		(property "Netclass" ""
-			(at 60.96 134.62 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify right)
-			)
-		)
-	)
 	(label "SPI_1_PER_PICO"
 		(at 31.75 88.9 180)
 		(fields_autoplaced yes)
@@ -6196,7 +6418,7 @@
 		)
 	)
 	(label "BT-~{EN}"
-		(at 60.96 146.05 180)
+		(at 59.69 152.4 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6248,7 +6470,7 @@
 			)
 		)
 	)
-	(label "CAM2_GPIO1"
+	(label "CAM1_GPIO1"
 		(at 186.69 90.17 180)
 		(effects
 			(font
@@ -6354,7 +6576,7 @@
 		)
 		(uuid "aa4c3954-315d-44ca-b710-566124bfdc22")
 	)
-	(label "CAM1_GPIO2"
+	(label "CAM0_GPIO2"
 		(at 186.69 82.55 180)
 		(effects
 			(font
@@ -6417,7 +6639,7 @@
 		)
 		(uuid "ad4fa6b5-fb75-4efc-a86f-3fc4a315d652")
 	)
-	(label "CAM2_GPIO2"
+	(label "CAM1_GPIO2"
 		(at 186.69 92.71 180)
 		(effects
 			(font
@@ -6705,7 +6927,7 @@
 		)
 	)
 	(label "EEPROM_~{WP}"
-		(at 60.96 157.48 180)
+		(at 59.69 158.75 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6833,7 +7055,7 @@
 			)
 		)
 	)
-	(label "DPHY1_PI{DPHY}"
+	(label "DPHY0_PI{DPHY}"
 		(at 186.69 74.93 180)
 		(effects
 			(font
@@ -6940,7 +7162,7 @@
 		(uuid "f1b47c4b-a516-49ee-b3ab-e90c9e3df674")
 	)
 	(label "WL-~{EN}"
-		(at 60.96 139.7 180)
+		(at 59.69 146.05 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7005,7 +7227,7 @@
 			)
 		)
 	)
-	(label "CAM1_GPIO1"
+	(label "CAM0_GPIO1"
 		(at 186.69 80.01 180)
 		(effects
 			(font
@@ -7015,7 +7237,7 @@
 		)
 		(uuid "fab60a31-23f6-41ab-baa5-28874426133f")
 	)
-	(label "DPHY1_PI{DPHY}"
+	(label "DPHY0_PI{DPHY}"
 		(at 149.86 100.33 0)
 		(effects
 			(font
@@ -7025,7 +7247,7 @@
 		)
 		(uuid "fb61674d-dff5-433d-b612-38b6c8bd2787")
 	)
-	(label "CAM1_GPIO2"
+	(label "CAM0_GPIO2"
 		(at 149.86 107.95 0)
 		(effects
 			(font
@@ -7036,7 +7258,7 @@
 		(uuid "fbf1ffe5-d377-4439-b59b-eca6dd09286b")
 	)
 	(label "~{RESET}"
-		(at 54.61 125.73 180)
+		(at 54.61 124.46 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7046,7 +7268,7 @@
 		)
 		(uuid "fdbed368-6640-4305-879d-f8abca07098b")
 		(property "Netclass" ""
-			(at 54.61 127 0)
+			(at 54.61 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7112,17 +7334,6 @@
 			)
 		)
 		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
-			(at 148.59 175.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
 			(at 148.59 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -7289,17 +7500,6 @@
 				)
 			)
 		)
-		(property "BOM" "False"
-			(at 148.59 161.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "1c1d5f2e-435f-4af7-baab-3a78bf450479")
 		)
@@ -7456,17 +7656,6 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Würth Elektronik"
-			(at 139.7 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Manufacturer PN" "150060VS55040"
 			(at 139.7 189.23 0)
 			(hide yes)
@@ -7548,28 +7737,6 @@
 		)
 		(property "Description" "Green 573nm LED, diffused, 2V, 0603"
 			(at 139.954 169.672 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Package" "0603"
-			(at 139.7 161.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Würth Elektronik"
-			(at 139.7 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7781,13 +7948,13 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "5k1"
 			(at 89.916 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -7802,7 +7969,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+		(property "Datasheet" ""
 			(at 91.44 181.356 0)
 			(hide yes)
 			(show_name no)
@@ -7824,93 +7991,7 @@
 				)
 			)
 		)
-		(property "Package" "0402"
-			(at 92.456 179.07 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 92.202 180.34 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Tolerance" "1%"
-			(at 91.44 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C Class" ""
-			(at 91.44 183.388 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C D Rated Voltage" ""
-			(at 91.44 184.404 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "R Rated Power" "0.13W"
-			(at 91.44 183.134 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 91.44 186.436 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer" "Vishay Dale"
-			(at 91.44 188.468 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer PN" "TNPW04021K00FHED"
+		(property "Manufacturer PN" ""
 			(at 91.44 189.484 0)
 			(hide yes)
 			(show_name no)
@@ -7918,39 +7999,6 @@
 			(effects
 				(font
 					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "BOM" ""
-			(at 91.44 183.642 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 91.44 181.356 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Notes" ""
-			(at 91.44 175.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -7971,7 +8019,7 @@
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 67.31 157.48 0)
+		(at 67.31 158.75 0)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -7981,8 +8029,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1a311421-078a-4f8a-895a-2eb8f545c03a")
-		(property "Reference" "J105"
-			(at 67.31 160.02 0)
+		(property "Reference" "JP109"
+			(at 67.31 161.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7992,7 +8040,7 @@
 			)
 		)
 		(property "Value" "SolderJumper_2_Open"
-			(at 67.31 160.655 0)
+			(at 67.31 161.925 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8003,7 +8051,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:SolderJumper-2P-Paste-Open-D1.5mm"
-			(at 67.31 157.48 0)
+			(at 67.31 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8014,7 +8062,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 67.31 157.48 0)
+			(at 67.31 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8025,73 +8073,7 @@
 			)
 		)
 		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 67.31 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "C Class" ""
-			(at 67.31 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "R Rated Power" ""
-			(at 67.31 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating" ""
-			(at 67.31 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 67.31 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" ""
-			(at 67.31 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 67.31 157.48 0)
+			(at 67.31 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8102,29 +8084,7 @@
 			)
 		)
 		(property "Manufacturer PN" ""
-			(at 67.31 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 67.31 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 67.31 157.48 0)
+			(at 67.31 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8143,187 +8103,7 @@
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
-					(reference "J105")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 67.31 133.35 0)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1a6faf52-df2e-4c6a-ae1e-10d5dca81caa")
-		(property "Reference" "J101"
-			(at 67.31 135.89 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SolderJumper_2_Open"
-			(at 67.31 136.525 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "bac KiCad Library Footprints v1:SolderJumper-2P-Paste-Open-D1.5mm"
-			(at 67.31 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 67.31 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 67.31 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "C Class" ""
-			(at 67.31 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "R Rated Power" ""
-			(at 67.31 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating" ""
-			(at 67.31 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 67.31 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" ""
-			(at 67.31 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 67.31 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer PN" ""
-			(at 67.31 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 67.31 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 67.31 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "46b0614a-2a1e-4b9e-acfb-f11cbc8193f3")
-		)
-		(pin "2"
-			(uuid "3ab7b43e-e9c0-41c9-becd-d97b8ddf1704")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
-					(reference "J101")
+					(reference "JP109")
 					(unit 1)
 				)
 			)
@@ -8429,14 +8209,13 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 24.13 118.11 0)
+			(at 21.59 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" ""
@@ -8494,10 +8273,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "2e43df83-7e54-4539-a5d0-b100b82a57e7")
 		(property "Reference" "FID104"
-			(at 31.75 181.6099 0)
+			(at 31.75 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8508,7 +8286,8 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 31.75 184.15 0)
+			(at 31.75 184.1501 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8551,84 +8330,7 @@
 				)
 			)
 		)
-		(property "C Class" ""
-			(at 29.21 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "R Rated Power" ""
-			(at 29.21 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating" ""
-			(at 29.21 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 29.21 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" ""
-			(at 29.21 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 29.21 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Manufacturer PN" ""
-			(at 29.21 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
 			(at 29.21 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -8735,20 +8437,18 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "3c2ee953-6296-46f2-9ea1-f5b8de0a7f16")
 		(property "Reference" "TP101"
-			(at 33.655 107.9499 90)
+			(at 35.56 107.95 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "3V3P"
+		(property "Value" "+3V3"
 			(at 33.655 109.2199 90)
 			(hide yes)
 			(show_name no)
@@ -8757,7 +8457,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -8784,17 +8483,6 @@
 		)
 		(property "Description" "TestPoit - Not a component"
 			(at 27.94 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 27.94 107.95 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8871,28 +8559,6 @@
 		)
 		(property "Description" "White LED, diffused, 2.8V, 0603"
 			(at 99.314 169.672 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Package" "0603"
-			(at 99.06 161.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Würth Elektronik"
-			(at 99.06 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9016,20 +8682,18 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "4756459d-ddd8-4d03-8891-b2d57cee7fcf")
 		(property "Reference" "TP116"
-			(at 33.655 165.0999 90)
+			(at 35.56 165.1 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "UART_RTSP"
+		(property "Value" "SPI_1_FRAM_~{CS}"
 			(at 33.655 166.3699 90)
 			(hide yes)
 			(show_name no)
@@ -9038,7 +8702,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -9065,17 +8728,6 @@
 		)
 		(property "Description" "TestPoit - Not a component"
 			(at 27.94 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 27.94 165.1 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9107,20 +8759,18 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "4b3c223f-1a0e-4857-9eee-736fcdf7704a")
 		(property "Reference" "TP108"
-			(at 33.655 134.6199 90)
+			(at 35.56 134.62 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "I2C_SCL_P"
+		(property "Value" "SPI_0_CAN_POCI"
 			(at 33.655 135.8899 90)
 			(hide yes)
 			(show_name no)
@@ -9129,7 +8779,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -9156,17 +8805,6 @@
 		)
 		(property "Description" "TestPoit - Not a component"
 			(at 27.94 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 27.94 134.62 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9252,17 +8890,6 @@
 				)
 			)
 		)
-		(property "BOM" "False"
-			(at 148.59 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "dbf3c83f-8f2c-4614-9e45-5e5979005503")
 		)
@@ -9305,7 +8932,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9320,7 +8947,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+		(property "Datasheet" ""
 			(at 91.44 167.386 0)
 			(hide yes)
 			(show_name no)
@@ -9342,127 +8969,8 @@
 				)
 			)
 		)
-		(property "Package" "0402"
-			(at 92.456 165.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 92.202 166.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Tolerance" "1%"
-			(at 91.44 167.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C Class" ""
-			(at 91.44 169.418 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C D Rated Voltage" ""
-			(at 91.44 170.434 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "R Rated Power" "0.13W"
-			(at 91.44 169.164 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 91.44 172.466 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer" "Vishay Dale"
-			(at 91.44 174.498 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer PN" "TNPW04021K00FHED"
+		(property "Manufacturer PN" ""
 			(at 91.44 175.514 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "BOM" ""
-			(at 91.44 169.672 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 91.44 167.386 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Max Height" ""
-			(at 91.44 173.482 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9669,7 +9177,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9684,7 +9192,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+		(property "Datasheet" ""
 			(at 132.08 181.356 0)
 			(hide yes)
 			(show_name no)
@@ -9706,93 +9214,7 @@
 				)
 			)
 		)
-		(property "Package" "0402"
-			(at 133.096 179.07 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 132.842 180.34 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Tolerance" "1%"
-			(at 132.08 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C Class" ""
-			(at 132.08 183.388 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C D Rated Voltage" ""
-			(at 132.08 184.404 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "R Rated Power" "0.13W"
-			(at 132.08 183.134 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 132.08 186.436 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer" "Vishay Dale"
-			(at 132.08 188.468 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer PN" "TNPW04021K00FHED"
+		(property "Manufacturer PN" ""
 			(at 132.08 189.484 0)
 			(hide yes)
 			(show_name no)
@@ -9800,39 +9222,6 @@
 			(effects
 				(font
 					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "BOM" ""
-			(at 132.08 183.642 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 132.08 181.356 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Notes" ""
-			(at 132.08 175.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9915,17 +9304,6 @@
 				)
 			)
 		)
-		(property "BOM" "False"
-			(at 67.31 184.15 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "94a55afa-fa68-476f-abc4-a5ccd1ce97a9")
 		)
@@ -9959,13 +9337,13 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "5k1"
 			(at 89.916 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9980,7 +9358,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+		(property "Datasheet" ""
 			(at 91.44 195.326 0)
 			(hide yes)
 			(show_name no)
@@ -10002,93 +9380,7 @@
 				)
 			)
 		)
-		(property "Package" "0402"
-			(at 92.456 193.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 92.202 194.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Tolerance" "1%"
-			(at 91.44 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C Class" ""
-			(at 91.44 197.358 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C D Rated Voltage" ""
-			(at 91.44 198.374 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "R Rated Power" "0.13W"
-			(at 91.44 197.104 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 91.44 200.406 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer" "Vishay Dale"
-			(at 91.44 202.438 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer PN" "TNPW04021K00FHED"
+		(property "Manufacturer PN" ""
 			(at 91.44 203.454 0)
 			(hide yes)
 			(show_name no)
@@ -10096,39 +9388,6 @@
 			(effects
 				(font
 					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "BOM" ""
-			(at 91.44 197.612 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 91.44 195.326 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Notes" ""
-			(at 91.44 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -10202,17 +9461,6 @@
 		)
 		(property "Description" "Mounting Hole with connection"
 			(at 67.31 173.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 67.31 173.99 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10298,17 +9546,6 @@
 				)
 			)
 		)
-		(property "BOM" "False"
-			(at 107.95 175.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "9fda5108-5306-4969-9593-53cabdf5cf23")
 		)
@@ -10325,8 +9562,8 @@
 		)
 	)
 	(symbol
-		(lib_id "bac Library Symbols v1:CK KMS223GP LFG")
-		(at 63.5 125.73 0)
+		(lib_id "bac Library Symbols v1:Panasonic EVQPUC02K")
+		(at 63.5 124.46 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10336,7 +9573,7 @@
 		(dnp no)
 		(uuid "6d5855aa-c0b0-4d7c-ba27-eff476b88384")
 		(property "Reference" "SW102"
-			(at 63.5 118.745 0)
+			(at 63.5 117.475 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10345,8 +9582,8 @@
 				)
 			)
 		)
-		(property "Value" "CK KMS223GP LFG"
-			(at 62.865 120.65 0)
+		(property "Value" "Panasonic EVQPUC02K"
+			(at 62.865 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10355,8 +9592,8 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:CK-KMS223GP-LFG"
-			(at 63.246 133.858 0)
+		(property "Footprint" "bac KiCad Library Footprints v1:Panasonic-EVQPUC02K"
+			(at 63.246 132.588 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10367,8 +9604,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ckswitches.com/media/1482/kms.pdf"
-			(at 63.5 135.89 0)
+		(property "Datasheet" "https://industry.panasonic.com/ap/en/products/control/switch/light-touch/number/evqpuc02k"
+			(at 63.5 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10379,8 +9616,8 @@
 				)
 			)
 		)
-		(property "Description" "Tactile Switch SPST-NO Side Actuated Surface Mount, Right Angle"
-			(at 63.754 131.572 0)
+		(property "Description" "Tactile switch SPST-NO, side actuated, SMD gull wing, with bosses, 2.2 N"
+			(at 63.754 130.302 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10390,19 +9627,8 @@
 				)
 			)
 		)
-		(property "Manufacturer" "C&K"
-			(at 63.5 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer PN" "KMS223GP LFG"
-			(at 63.5 125.73 0)
+		(property "Manufacturer PN" "EVQPUC02K"
+			(at 63.5 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10420,9 +9646,6 @@
 		)
 		(pin "1"
 			(uuid "c9f3174b-694b-4772-903c-d37e39e6b569")
-		)
-		(pin "5"
-			(uuid "a04a6b55-a6fc-4b7e-9b79-ed3705ab7cda")
 		)
 		(pin "2"
 			(uuid "5439e705-3944-43fc-9401-039f0d152c24")
@@ -10463,7 +9686,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -10478,7 +9701,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+		(property "Datasheet" ""
 			(at 132.08 167.386 0)
 			(hide yes)
 			(show_name no)
@@ -10500,93 +9723,7 @@
 				)
 			)
 		)
-		(property "Package" "0402"
-			(at 133.096 165.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 132.842 166.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Tolerance" "1%"
-			(at 132.08 167.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C Class" ""
-			(at 132.08 169.418 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C D Rated Voltage" ""
-			(at 132.08 170.434 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "R Rated Power" "0.13W"
-			(at 132.08 169.164 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 132.08 172.466 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer" "Vishay Dale"
-			(at 132.08 174.498 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer PN" "TNPW04021K00FHED"
+		(property "Manufacturer PN" ""
 			(at 132.08 175.514 0)
 			(hide yes)
 			(show_name no)
@@ -10594,39 +9731,6 @@
 			(effects
 				(font
 					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "BOM" ""
-			(at 132.08 169.672 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 132.08 167.386 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Notes" ""
-			(at 132.08 161.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -10709,28 +9813,6 @@
 				)
 			)
 		)
-		(property "Package" "0603"
-			(at 99.06 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Würth Elektronik"
-			(at 99.06 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Manufacturer PN" "150060WS75000"
 			(at 99.06 189.23 0)
 			(hide yes)
@@ -10767,20 +9849,18 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "7cbaf2f1-4817-4606-a0b9-f2b8d7861b0c")
 		(property "Reference" "TP107"
-			(at 33.655 130.8099 90)
+			(at 35.56 130.81 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "2V5"
+		(property "Value" "SPI_0_CAN_PICO"
 			(at 33.655 132.0799 90)
 			(hide yes)
 			(show_name no)
@@ -10789,7 +9869,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -10825,8 +9904,95 @@
 				)
 			)
 		)
-		(property "BOM" "False"
-			(at 27.94 130.81 90)
+		(pin "1"
+			(uuid "195f36d9-d3ad-44e0-ba6c-ad0e11a8b91b")
+		)
+		(instances
+			(project "bac-sbc-cm5-carrier-board-v2"
+				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
+					(reference "TP107")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "bac Library Symbols v1:Nidec CAS-220TB")
+		(at 66.04 137.16 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7e64f056-8155-4cb5-992a-5a815b2fa9f3")
+		(property "Reference" "SW103"
+			(at 57.15 131.445 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Nidec CAS-220TB"
+			(at 57.15 133.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bac KiCad Library Footprints v1:Nidec-CAS-220TB"
+			(at 66.04 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.nidec-components.com/e/catalog/switch/cas.pdf"
+			(at 66.04 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Slide switch DPDT, top setting, SMD gull wing, gold contacts"
+			(at 66.04 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer PN" "CAS-220TB"
+			(at 66.04 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Build" "dev"
+			(at 66.04 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10837,12 +10003,27 @@
 			)
 		)
 		(pin "1"
-			(uuid "195f36d9-d3ad-44e0-ba6c-ad0e11a8b91b")
+			(uuid "177420dd-2dcc-4011-866b-e0b6e910e7c1")
+		)
+		(pin "2"
+			(uuid "4875b72e-7d75-4257-9061-4c2d738169c7")
+		)
+		(pin "3"
+			(uuid "11cef351-deb3-4ea4-bcb2-17b7e2d0b603")
+		)
+		(pin "4"
+			(uuid "68015f17-f272-409f-8e78-9f03ecbad875")
+		)
+		(pin "5"
+			(uuid "cb35c754-13ae-43f6-81d4-d7c57c1c5839")
+		)
+		(pin "6"
+			(uuid "30e484c5-b0f2-4e95-921c-b78547f51e28")
 		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
-					(reference "TP107")
+					(reference "SW103")
 					(unit 1)
 				)
 			)
@@ -11014,7 +10195,7 @@
 		(dnp no)
 		(uuid "8a428f43-d2a6-47b8-81aa-2c0381b02b19")
 		(property "Reference" "FID106"
-			(at 31.75 191.77 0)
+			(at 31.75 193.0401 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11025,7 +10206,8 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 31.75 194.31 0)
+			(at 31.75 194.3101 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11068,84 +10250,7 @@
 				)
 			)
 		)
-		(property "C Class" ""
-			(at 29.21 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "R Rated Power" ""
-			(at 29.21 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating" ""
-			(at 29.21 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 29.21 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" ""
-			(at 29.21 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 29.21 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Manufacturer PN" ""
-			(at 29.21 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
 			(at 29.21 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -11329,20 +10434,18 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "92a0cdaf-c8c1-480c-acbc-1a9e45c9a521")
 		(property "Reference" "TP102"
-			(at 33.655 111.7599 90)
+			(at 35.56 111.76 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "5VP"
+		(property "Value" "+3V3_M.2"
 			(at 33.655 113.0299 90)
 			(hide yes)
 			(show_name no)
@@ -11351,7 +10454,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -11378,17 +10480,6 @@
 		)
 		(property "Description" "TestPoit - Not a component"
 			(at 27.94 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 27.94 111.76 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11417,23 +10508,21 @@
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom no)
-		(on_board yes)
+		(on_board no)
 		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
+		(dnp yes)
 		(uuid "9856a50c-f40d-4054-a72a-c231ea9fa35c")
 		(property "Reference" "TP105"
-			(at 33.655 123.1899 90)
+			(at 35.56 123.19 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "GND"
+		(property "Value" "PMUX1_ST"
 			(at 33.655 124.4599 90)
 			(hide yes)
 			(show_name no)
@@ -11442,7 +10531,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -11478,17 +10566,6 @@
 				)
 			)
 		)
-		(property "BOM" "False"
-			(at 27.94 123.19 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "451f4c12-ee5b-4e08-853c-5290cffeb332")
 		)
@@ -11502,7 +10579,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
+		(lib_id "power:+3.3V")
 		(at 125.73 187.96 0)
 		(unit 1)
 		(body_style 1)
@@ -11523,8 +10600,8 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
-			(at 125.476 183.896 0)
+		(property "Value" "+3V3_M.2"
+			(at 125.73 183.515 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11555,7 +10632,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
 			(at 125.73 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -11580,7 +10657,7 @@
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 67.31 139.7 0)
+		(at 67.31 146.05 0)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -11590,8 +10667,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a6ad90fe-dbf5-4792-a54c-7d36652e5282")
-		(property "Reference" "J102"
-			(at 67.31 142.24 0)
+		(property "Reference" "JP107"
+			(at 67.31 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11601,7 +10678,7 @@
 			)
 		)
 		(property "Value" "SolderJumper_2_Open"
-			(at 67.31 142.875 0)
+			(at 67.31 149.225 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11612,7 +10689,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:SolderJumper-2P-Paste-Open-D1.5mm"
-			(at 67.31 139.7 0)
+			(at 67.31 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11623,7 +10700,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 67.31 139.7 0)
+			(at 67.31 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11634,73 +10711,7 @@
 			)
 		)
 		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 67.31 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "C Class" ""
-			(at 67.31 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "R Rated Power" ""
-			(at 67.31 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating" ""
-			(at 67.31 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 67.31 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" ""
-			(at 67.31 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 67.31 139.7 0)
+			(at 67.31 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11711,29 +10722,7 @@
 			)
 		)
 		(property "Manufacturer PN" ""
-			(at 67.31 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 67.31 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 67.31 139.7 0)
+			(at 67.31 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11752,187 +10741,7 @@
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
-					(reference "J102")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 67.31 151.13 0)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a954fa50-e0da-4e40-bf4c-ff20b1d58920")
-		(property "Reference" "J104"
-			(at 67.31 153.67 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SolderJumper_2_Open"
-			(at 67.31 154.305 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "bac KiCad Library Footprints v1:SolderJumper-2P-Paste-Open-D1.5mm"
-			(at 67.31 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 67.31 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 67.31 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "C Class" ""
-			(at 67.31 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "R Rated Power" ""
-			(at 67.31 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating" ""
-			(at 67.31 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 67.31 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" ""
-			(at 67.31 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 67.31 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer PN" ""
-			(at 67.31 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 67.31 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 67.31 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e4559e36-877b-49ba-8d00-0794cc253b47")
-		)
-		(pin "2"
-			(uuid "131f19e6-13b0-4e72-8066-56c129300214")
-		)
-		(instances
-			(project "bac-sbc-cm5-carrier-board-v2"
-				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
-					(reference "J104")
+					(reference "JP107")
 					(unit 1)
 				)
 			)
@@ -11948,20 +10757,18 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "abd214eb-9336-4e4d-8afd-580b203ad0c2")
 		(property "Reference" "TP111"
-			(at 33.655 146.0499 90)
+			(at 35.56 146.05 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "SPI_MISOP"
+		(property "Value" "SPI_0_CAN_2_~{CS}"
 			(at 33.655 147.3199 90)
 			(hide yes)
 			(show_name no)
@@ -11970,7 +10777,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -11997,17 +10803,6 @@
 		)
 		(property "Description" "TestPoit - Not a component"
 			(at 27.94 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 27.94 146.05 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12041,7 +10836,7 @@
 		(dnp no)
 		(uuid "ac277c3a-ea51-4834-b775-6986a5df1f11")
 		(property "Reference" "FID103"
-			(at 19.05 191.77 0)
+			(at 19.05 193.0401 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12052,7 +10847,8 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 19.05 194.31 0)
+			(at 19.05 194.3101 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12095,84 +10891,7 @@
 				)
 			)
 		)
-		(property "C Class" ""
-			(at 16.51 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "R Rated Power" ""
-			(at 16.51 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating" ""
-			(at 16.51 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 16.51 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" ""
-			(at 16.51 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 16.51 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Manufacturer PN" ""
-			(at 16.51 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
 			(at 16.51 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -12202,20 +10921,18 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "adba0681-f723-47af-9133-4a76619993df")
 		(property "Reference" "TP113"
-			(at 33.655 153.6699 90)
+			(at 35.56 153.67 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "SPI_~{CS}OP"
+		(property "Value" "SPI_1_PER_POCI"
 			(at 33.655 154.9399 90)
 			(hide yes)
 			(show_name no)
@@ -12224,7 +10941,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -12251,17 +10967,6 @@
 		)
 		(property "Description" "TestPoit - Not a component"
 			(at 27.94 153.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 27.94 153.67 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12305,7 +11010,7 @@
 				)
 			)
 		)
-		(property "Value" "+3V3_M.2"
+		(property "Value" "3V3_PMUX"
 			(at 62.23 30.48 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12448,10 +11153,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "b3a23551-8108-4812-8f51-2e431bd5c4e1")
 		(property "Reference" "FID101"
-			(at 19.05 181.6099 0)
+			(at 19.05 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12462,7 +11166,8 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 19.05 184.15 0)
+			(at 19.05 184.1501 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12505,84 +11210,7 @@
 				)
 			)
 		)
-		(property "C Class" ""
-			(at 16.51 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "R Rated Power" ""
-			(at 16.51 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating" ""
-			(at 16.51 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 16.51 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" ""
-			(at 16.51 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 16.51 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Manufacturer PN" ""
-			(at 16.51 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
 			(at 16.51 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -12609,23 +11237,21 @@
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom no)
-		(on_board yes)
+		(on_board no)
 		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
+		(dnp yes)
 		(uuid "b3b34ecf-6b0c-4c13-8283-b7375d55710a")
 		(property "Reference" "TP106"
-			(at 33.655 126.9999 90)
+			(at 35.56 127 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "1V8"
+		(property "Value" "PMUX2_ST"
 			(at 33.655 128.2699 90)
 			(hide yes)
 			(show_name no)
@@ -12634,7 +11260,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -12661,17 +11286,6 @@
 		)
 		(property "Description" "TestPoit - Not a component"
 			(at 27.94 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 27.94 127 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12757,17 +11371,6 @@
 				)
 			)
 		)
-		(property "BOM" "False"
-			(at 107.95 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "1dfe421b-9e44-482f-8a01-1efe6b82e572")
 		)
@@ -12785,7 +11388,7 @@
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 67.31 146.05 0)
+		(at 67.31 152.4 0)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -12795,8 +11398,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b506bef1-c23e-4f00-937f-fc3893cdaa77")
-		(property "Reference" "J103"
-			(at 67.31 148.59 0)
+		(property "Reference" "JP108"
+			(at 67.31 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12806,7 +11409,7 @@
 			)
 		)
 		(property "Value" "SolderJumper_2_Open"
-			(at 67.31 149.225 0)
+			(at 67.31 155.575 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12817,7 +11420,7 @@
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:SolderJumper-2P-Paste-Open-D1.5mm"
-			(at 67.31 146.05 0)
+			(at 67.31 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12828,7 +11431,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 67.31 146.05 0)
+			(at 67.31 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12839,73 +11442,7 @@
 			)
 		)
 		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 67.31 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "C Class" ""
-			(at 67.31 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "R Rated Power" ""
-			(at 67.31 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating" ""
-			(at 67.31 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 67.31 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" ""
-			(at 67.31 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 67.31 146.05 0)
+			(at 67.31 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12916,29 +11453,7 @@
 			)
 		)
 		(property "Manufacturer PN" ""
-			(at 67.31 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 67.31 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 67.31 146.05 0)
+			(at 67.31 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12957,7 +11472,7 @@
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
-					(reference "J103")
+					(reference "JP108")
 					(unit 1)
 				)
 			)
@@ -12973,10 +11488,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "ba8ab3c9-caea-452c-837f-e6a946ef8fb6")
 		(property "Reference" "FID105"
-			(at 31.75 186.69 0)
+			(at 31.75 187.9601 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12987,7 +11501,8 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 31.75 189.23 0)
+			(at 31.75 189.2301 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13030,84 +11545,7 @@
 				)
 			)
 		)
-		(property "C Class" ""
-			(at 29.21 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "R Rated Power" ""
-			(at 29.21 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating" ""
-			(at 29.21 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 29.21 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" ""
-			(at 29.21 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 29.21 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Manufacturer PN" ""
-			(at 29.21 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
 			(at 29.21 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -13137,17 +11575,15 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "bb15be21-e36b-4433-91ca-cc46ad019ad3")
 		(property "Reference" "TP104"
-			(at 33.655 119.3799 90)
+			(at 35.56 119.38 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "GND"
@@ -13159,7 +11595,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "bac KiCad Library Footprints v1:TestPoint-THTPad-D1.2mm-Drill0.8mm-NoSilkCircle"
@@ -13186,17 +11621,6 @@
 		)
 		(property "Description" "TestPoit - Not a component"
 			(at 27.94 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 27.94 119.38 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13273,28 +11697,6 @@
 		)
 		(property "Description" "Green 573nm LED, diffused, 2V, 0603"
 			(at 139.954 183.642 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Package" "0603"
-			(at 139.7 175.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Würth Elektronik"
-			(at 139.7 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13418,20 +11820,18 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "c230f1c4-ad3d-4e7f-8804-d8496c5a6bd2")
 		(property "Reference" "TP109"
-			(at 33.655 138.4299 90)
+			(at 35.56 138.43 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "I2C_SDAP"
+		(property "Value" "SPI_0_CAN_SCL"
 			(at 33.655 139.6999 90)
 			(hide yes)
 			(show_name no)
@@ -13440,7 +11840,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -13467,17 +11866,6 @@
 		)
 		(property "Description" "TestPoit - Not a component"
 			(at 27.94 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 27.94 138.43 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13654,8 +12042,8 @@
 		)
 	)
 	(symbol
-		(lib_id "bac Library Symbols v1:CK KMS223GP LFG")
-		(at 63.5 113.03 0)
+		(lib_id "bac Library Symbols v1:Panasonic EVQPUC02K")
+		(at 63.5 111.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13665,7 +12053,7 @@
 		(dnp no)
 		(uuid "cf40ca0b-8468-48f9-993b-e38ca413cd28")
 		(property "Reference" "SW101"
-			(at 63.5 105.41 0)
+			(at 63.5 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13674,8 +12062,8 @@
 				)
 			)
 		)
-		(property "Value" "CK KMS223GP LFG"
-			(at 62.865 107.95 0)
+		(property "Value" "Panasonic EVQPUC02K"
+			(at 62.865 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13684,8 +12072,8 @@
 				)
 			)
 		)
-		(property "Footprint" "bac KiCad Library Footprints v1:CK-KMS223GP-LFG"
-			(at 63.246 121.158 0)
+		(property "Footprint" "bac KiCad Library Footprints v1:Panasonic-EVQPUC02K"
+			(at 63.246 119.888 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13696,8 +12084,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ckswitches.com/media/1482/kms.pdf"
-			(at 63.5 123.19 0)
+		(property "Datasheet" "https://industry.panasonic.com/ap/en/products/control/switch/light-touch/number/evqpuc02k"
+			(at 63.5 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13708,8 +12096,8 @@
 				)
 			)
 		)
-		(property "Description" "Tactile Switch SPST-NO Side Actuated Surface Mount, Right Angle"
-			(at 63.754 118.872 0)
+		(property "Description" "Tactile switch SPST-NO, side actuated, SMD gull wing, with bosses, 2.2 N"
+			(at 63.754 117.602 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13719,19 +12107,8 @@
 				)
 			)
 		)
-		(property "Manufacturer" "C&K"
-			(at 63.5 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer PN" "KMS223GP LFG"
-			(at 63.5 113.03 0)
+		(property "Manufacturer PN" "EVQPUC02K"
+			(at 63.5 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13749,9 +12126,6 @@
 		)
 		(pin "1"
 			(uuid "f7736286-69a9-4cda-b44e-6d2bbc8061a2")
-		)
-		(pin "5"
-			(uuid "256b37fb-108d-4796-aa45-252acaf78f80")
 		)
 		(pin "2"
 			(uuid "c6afd396-36e4-40f4-8f9e-af860d5766ef")
@@ -13792,7 +12166,7 @@
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 0.762 0.762)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -13807,7 +12181,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+		(property "Datasheet" ""
 			(at 132.08 195.326 0)
 			(hide yes)
 			(show_name no)
@@ -13829,93 +12203,7 @@
 				)
 			)
 		)
-		(property "Package" "0402"
-			(at 133.096 193.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Rating" "${Tolerance} ${C D Rated Voltage}${R Rated Power} ${C Class} ${Rating Notes}"
-			(at 132.842 194.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.762 0.762)
-				)
-			)
-		)
-		(property "Tolerance" "1%"
-			(at 132.08 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C Class" ""
-			(at 132.08 197.358 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "C D Rated Voltage" ""
-			(at 132.08 198.374 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "R Rated Power" "0.13W"
-			(at 132.08 197.104 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 132.08 200.406 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer" "Vishay Dale"
-			(at 132.08 202.438 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "Manufacturer PN" "TNPW04021K00FHED"
+		(property "Manufacturer PN" ""
 			(at 132.08 203.454 0)
 			(hide yes)
 			(show_name no)
@@ -13923,39 +12211,6 @@
 			(effects
 				(font
 					(size 0.635 0.635)
-				)
-			)
-		)
-		(property "BOM" ""
-			(at 132.08 197.612 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DNP" ""
-			(at 132.08 195.326 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Notes" ""
-			(at 132.08 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)
@@ -14062,20 +12317,18 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "d4fb0302-8a0b-439b-979e-aeda61eb1ca9")
 		(property "Reference" "TP118"
-			(at 33.655 172.7199 90)
+			(at 35.56 172.72 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "GPIO1P"
+		(property "Value" "M.2_UART_RX"
 			(at 33.655 173.9899 90)
 			(hide yes)
 			(show_name no)
@@ -14084,7 +12337,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -14111,17 +12363,6 @@
 		)
 		(property "Description" "TestPoit - Not a component"
 			(at 27.94 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 27.94 172.72 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14153,20 +12394,18 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "d8b05f17-db54-449b-90bd-5aaff1164a27")
 		(property "Reference" "TP115"
-			(at 33.655 161.2899 90)
+			(at 35.56 161.29 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "UART_RXP"
+		(property "Value" "SPI_1_IMU_~{CS}"
 			(at 33.655 162.5599 90)
 			(hide yes)
 			(show_name no)
@@ -14175,7 +12414,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -14202,17 +12440,6 @@
 		)
 		(property "Description" "TestPoit - Not a component"
 			(at 27.94 161.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 27.94 161.29 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14322,20 +12549,18 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "dcbf38b4-1be9-4de7-ba42-fc192b2a36ba")
 		(property "Reference" "TP103"
-			(at 33.655 115.5699 90)
+			(at 35.56 115.57 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "VBATTP"
+		(property "Value" "+5V"
 			(at 33.655 116.8399 90)
 			(hide yes)
 			(show_name no)
@@ -14344,7 +12569,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -14371,17 +12595,6 @@
 		)
 		(property "Description" "TestPoit - Not a component"
 			(at 27.94 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 27.94 115.57 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14413,20 +12626,18 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "dec49c2c-6c81-468b-bce5-f6b26963dba3")
 		(property "Reference" "TP110"
-			(at 33.655 142.2399 90)
+			(at 35.56 142.24 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "SPI_MOSIP"
+		(property "Value" "SPI_0_CAN_1_~{CS}"
 			(at 33.655 143.5099 90)
 			(hide yes)
 			(show_name no)
@@ -14435,7 +12646,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -14462,17 +12672,6 @@
 		)
 		(property "Description" "TestPoit - Not a component"
 			(at 27.94 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 27.94 142.24 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14581,20 +12780,18 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "ed4d1fc8-9d83-4e1d-80ad-ee9b46c7e3ea")
 		(property "Reference" "TP117"
-			(at 33.655 168.9099 90)
+			(at 35.56 168.91 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "UART_CTSP"
+		(property "Value" "M.2_UART_TX"
 			(at 33.655 170.1799 90)
 			(hide yes)
 			(show_name no)
@@ -14603,7 +12800,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -14630,17 +12826,6 @@
 		)
 		(property "Description" "TestPoit - Not a component"
 			(at 27.94 168.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 27.94 168.91 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14749,20 +12934,18 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "f02a11d7-ea62-472f-bbfc-b52d0ed31019")
 		(property "Reference" "TP114"
-			(at 33.655 157.4799 90)
+			(at 35.56 157.48 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "UART_TXP"
+		(property "Value" "SPI_1_PER_SCL"
 			(at 33.655 158.7499 90)
 			(hide yes)
 			(show_name no)
@@ -14771,7 +12954,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -14798,17 +12980,6 @@
 		)
 		(property "Description" "TestPoit - Not a component"
 			(at 27.94 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 27.94 157.48 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14894,17 +13065,6 @@
 				)
 			)
 		)
-		(property "BOM" "False"
-			(at 67.31 179.07 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "aa848cb2-0c35-46c2-b1bf-ea940068267b")
 		)
@@ -14971,17 +13131,6 @@
 			)
 		)
 		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
-			(at 107.95 161.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
 			(at 107.95 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -15071,17 +13220,6 @@
 				)
 			)
 		)
-		(property "BOM" "False"
-			(at 67.31 189.23 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(pin "1"
 			(uuid "e5348dde-5172-4c5a-9783-c031dace5bb6")
 		)
@@ -15104,10 +13242,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "f575f755-b640-41b6-a9f7-39d3495af72e")
 		(property "Reference" "FID102"
-			(at 19.05 186.69 0)
+			(at 19.05 187.9601 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15118,7 +13255,8 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 19.05 189.23 0)
+			(at 19.05 189.2301 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15161,84 +13299,7 @@
 				)
 			)
 		)
-		(property "C Class" ""
-			(at 16.51 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "R Rated Power" ""
-			(at 16.51 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating" ""
-			(at 16.51 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Rating Notes" ""
-			(at 16.51 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" ""
-			(at 16.51 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 16.51 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Manufacturer PN" ""
-			(at 16.51 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
 			(at 16.51 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -15313,28 +13374,6 @@
 		)
 		(property "Description" "White LED, diffused, 2.8V, 0603"
 			(at 99.314 183.642 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Package" "0603"
-			(at 99.06 175.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Würth Elektronik"
-			(at 99.06 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15459,17 +13498,16 @@
 		(dnp no)
 		(uuid "ffa3d608-9f20-4049-9ace-cc74b3f3c411")
 		(property "Reference" "TP112"
-			(at 33.655 149.225 90)
+			(at 35.56 149.2251 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "SPI_SCKP"
+		(property "Value" "SPI_1_PER_PICO"
 			(at 33.655 151.13 90)
 			(hide yes)
 			(show_name no)
@@ -15478,7 +13516,6 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
@@ -15505,17 +13542,6 @@
 		)
 		(property "Description" "TestPoit - Not a component"
 			(at 27.94 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "BOM" "False"
-			(at 27.94 149.86 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16375,7 +14401,7 @@
 				(justify right)
 			)
 		)
-		(pin "LED_PI_ACT" output
+		(pin "LED_PI_~{ACT}" output
 			(at 148.59 77.47 0)
 			(uuid "e4130611-7116-46f6-8d61-0df37a483e7e")
 			(effects
@@ -16425,16 +14451,6 @@
 				(justify right)
 			)
 		)
-		(pin "USBOTG_ID" input
-			(at 97.79 57.15 180)
-			(uuid "928f416f-11d7-4952-a12a-7be47f8319db")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(pin "USB_PI_CC1" input
 			(at 97.79 59.69 180)
 			(uuid "74c66c84-88ca-46d6-8457-7e1c36245017")
@@ -16455,7 +14471,7 @@
 				(justify left)
 			)
 		)
-		(pin "DPHY1_PI{DPHY}" input
+		(pin "DPHY0_PI{DPHY}" input
 			(at 148.59 100.33 0)
 			(uuid "73f355e7-f263-4cdd-af33-9fa043eafb10")
 			(effects
@@ -16465,7 +14481,7 @@
 				(justify right)
 			)
 		)
-		(pin "DPHY2_PI{DPHY}" input
+		(pin "DPHY1_PI{DPHY}" input
 			(at 148.59 102.87 0)
 			(uuid "a597acff-949a-474b-8807-8669213db7b6")
 			(effects
@@ -16825,6 +14841,16 @@
 				(justify right)
 			)
 		)
+		(pin "VBUS_EN" output
+			(at 148.59 95.25 0)
+			(uuid "955787d9-f706-4cfa-9156-b2b0a2770d31")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
 			(project "bac-sbc-cm5-carrier-board-v2"
 				(path "/5fd15a71-9cc4-4835-a35e-9dc958848e90"
@@ -16913,7 +14939,7 @@
 				(justify left)
 			)
 		)
-		(pin "+3V3" output
+		(pin "3V3_PMUX" output
 			(at 57.15 35.56 0)
 			(uuid "587ff914-554b-4545-92b7-118202b86c74")
 			(effects
@@ -17217,7 +15243,7 @@
 				(justify left top)
 			)
 		)
-		(pin "P01" bidirectional
+		(pin "P0" bidirectional
 			(at 266.7 35.56 0)
 			(uuid "89a59a4d-1c6e-4e3c-bfb3-53728fae4e2a")
 			(effects
@@ -17227,7 +15253,7 @@
 				(justify right)
 			)
 		)
-		(pin "P02" bidirectional
+		(pin "P1" bidirectional
 			(at 266.7 38.1 0)
 			(uuid "2fc6c41d-7521-47df-81f3-c448f1b1b14c")
 			(effects
@@ -17237,7 +15263,7 @@
 				(justify right)
 			)
 		)
-		(pin "P03" bidirectional
+		(pin "P2" bidirectional
 			(at 266.7 40.64 0)
 			(uuid "a022e7d8-ca8f-4573-8fcc-413c42b6c940")
 			(effects
@@ -17247,7 +15273,7 @@
 				(justify right)
 			)
 		)
-		(pin "P04" bidirectional
+		(pin "P3" bidirectional
 			(at 266.7 43.18 0)
 			(uuid "97d88e3f-a803-4bf7-89e6-cf1e94240580")
 			(effects
@@ -17257,7 +15283,7 @@
 				(justify right)
 			)
 		)
-		(pin "P05" bidirectional
+		(pin "P4" bidirectional
 			(at 266.7 45.72 0)
 			(uuid "1b804e07-e1b9-4d62-9c36-e0bb4c8f8da2")
 			(effects
@@ -17267,7 +15293,7 @@
 				(justify right)
 			)
 		)
-		(pin "P06" bidirectional
+		(pin "P5" bidirectional
 			(at 266.7 48.26 0)
 			(uuid "6de25403-1f34-4f7b-a938-832a015a07f0")
 			(effects
@@ -17277,7 +15303,7 @@
 				(justify right)
 			)
 		)
-		(pin "P07" bidirectional
+		(pin "P6" bidirectional
 			(at 266.7 50.8 0)
 			(uuid "755215f8-f84d-4785-bcf8-9f754847585a")
 			(effects
@@ -17287,7 +15313,7 @@
 				(justify right)
 			)
 		)
-		(pin "P08" bidirectional
+		(pin "P7" bidirectional
 			(at 266.7 53.34 0)
 			(uuid "9d0572f2-72e1-42bb-a1ae-c8759dc59976")
 			(effects
@@ -17592,7 +15618,7 @@
 				(justify left top)
 			)
 		)
-		(pin "CAM2_GPIO2" output
+		(pin "CAM1_GPIO2" output
 			(at 187.96 92.71 180)
 			(uuid "5ee91603-4731-4dff-b558-a92159dc24fc")
 			(effects
@@ -17602,7 +15628,7 @@
 				(justify left)
 			)
 		)
-		(pin "CAM2_GPIO1" output
+		(pin "CAM1_GPIO1" output
 			(at 187.96 90.17 180)
 			(uuid "9db5cc1c-56e3-42f3-a15b-a0fbc57aafbf")
 			(effects
@@ -17612,7 +15638,7 @@
 				(justify left)
 			)
 		)
-		(pin "CAM2_SCL" input
+		(pin "CAM1_SCL" input
 			(at 187.96 95.25 180)
 			(uuid "52f9b795-46c9-4ca0-bcd6-513035f0c10c")
 			(effects
@@ -17622,7 +15648,7 @@
 				(justify left)
 			)
 		)
-		(pin "CAM2_SDA" input
+		(pin "CAM1_SDA" input
 			(at 187.96 97.79 180)
 			(uuid "5ddfe6a0-17ab-4857-8ad6-0a8ef09dd9f7")
 			(effects
@@ -17632,7 +15658,7 @@
 				(justify left)
 			)
 		)
-		(pin "CAM1_GPIO2" output
+		(pin "CAM0_GPIO2" output
 			(at 187.96 82.55 180)
 			(uuid "d8f23b7d-ab25-4361-837b-6bc64df7701e")
 			(effects
@@ -17642,7 +15668,7 @@
 				(justify left)
 			)
 		)
-		(pin "CAM1_SCL" input
+		(pin "CAM0_SCL" input
 			(at 187.96 85.09 180)
 			(uuid "cfe887bd-1a1a-4405-a61a-4446d38101bb")
 			(effects
@@ -17652,7 +15678,7 @@
 				(justify left)
 			)
 		)
-		(pin "CAM1_GPIO1" output
+		(pin "CAM0_GPIO1" output
 			(at 187.96 80.01 180)
 			(uuid "ecd10edf-ede4-4abb-84a8-499fbd6d0bb2")
 			(effects
@@ -17662,7 +15688,7 @@
 				(justify left)
 			)
 		)
-		(pin "CAM1_SDA" input
+		(pin "CAM0_SDA" input
 			(at 187.96 87.63 180)
 			(uuid "c74b5c31-4d4d-4376-b4e7-edf2268a31bf")
 			(effects
@@ -17672,7 +15698,7 @@
 				(justify left)
 			)
 		)
-		(pin "DPHY1_C{DPHY}" bidirectional
+		(pin "DPHY0_C{DPHY}" bidirectional
 			(at 187.96 74.93 180)
 			(uuid "e6ee4f65-693a-45dd-be55-7837a1b804fd")
 			(effects
@@ -17682,7 +15708,7 @@
 				(justify left)
 			)
 		)
-		(pin "DPHY2_C{DPHY}" bidirectional
+		(pin "DPHY1_C{DPHY}" bidirectional
 			(at 187.96 77.47 180)
 			(uuid "ead8af6a-5cc2-4710-8dc6-2e27e3e29d97")
 			(effects
@@ -17888,7 +15914,7 @@
 				(justify right)
 			)
 		)
-		(pin "+3V3_M.2" input
+		(pin "+3V3_M.2" output
 			(at 212.09 129.54 0)
 			(uuid "8a9f6d18-564e-4eea-b8d4-1c8517356bc3")
 			(effects
@@ -17911,6 +15937,16 @@
 		(pin "UART_TX" output
 			(at 187.96 134.62 180)
 			(uuid "77cf33e7-86ef-41ca-a7b3-b7a7d72db13b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "M.2_PWR_EN" input
+			(at 187.96 129.54 180)
+			(uuid "5b6c4607-2b04-4a23-b138-216a1758863b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18014,6 +16050,16 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+		(pin "VBUS_EN" input
+			(at 187.96 114.3 180)
+			(uuid "4cefd496-d2a2-44be-9f0b-e4e46d6d65f3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(instances

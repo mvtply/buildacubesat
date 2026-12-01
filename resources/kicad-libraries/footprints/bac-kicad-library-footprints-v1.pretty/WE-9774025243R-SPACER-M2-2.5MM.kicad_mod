@@ -324,10 +324,18 @@
 	)
 	(pad "" np_thru_hole circle
 		(at 0 0)
-		(size 5.3 5.3)
+		(size 3 3)
 		(drill 3)
-		(layers "F.Cu" "F.Mask")
+		(layers "*.Cu" "*.Mask")
 		(uuid "8cc4db86-69cf-4da4-8df2-01e5b50764e3")
+	)
+	(pad "1" smd circle
+		(at 0 0)
+		(size 5.3 5.3)
+		(layers "F.Cu" "F.Mask")
+		(solder_mask_margin 0.102)
+		(zone_connect 1)
+		(uuid "b2407ab1-eaf3-4ebe-ba23-c43c1c35128f")
 	)
 	(embedded_fonts no)
 	(model "${BAC_LIB_DIR}/3d/WE-9774025243R-SPACER-M2-2.5MM.step"
