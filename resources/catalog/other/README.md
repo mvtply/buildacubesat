@@ -15,6 +15,7 @@
 - Confirm the CM5 M2/M2.5 spacer fitment and unverified dimensions. Confirm Samtec SMA and TTM coupler heights against their drawings.
 - Verify the Epson-to-G8 crystal footprint, Geyer replacement ordering/geometry and controlled drawing for the legacy 9 pF crystal. Gain margins in notes are calculated assumptions, not startup measurements.
 - Verify the TEWA thermistor curves and lead reach at the actual module mounting height. Preserve the bench finding that the shorter lead variant does not reach the pack when the module is on headers.
+- Side tactile switch rated -40 to +85 °C on the `Panasonic-EVQPUC02K` footprint (bac-hardware #138, #105): Würth `436331045822` is the candidate. Check its land pattern and contact pairs against the footprint and find a distributor code before it replaces the reference.
 - Check remaining unverified rows and source references in the CSV. A catalog cleanup does not close hardware checks.
 
 <!-- bac-kicad-maintain showcase: begin -->
@@ -27,6 +28,7 @@
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 0.11.1 | 2026-12-01 | Slot `switch-tactile-side`: Würth `436331045822` (WS-TASU 4.7 × 3.5 mm side push with bosses, -40 to +85 °C) added as an unverified alternative on the `Panasonic-EVQPUC02K` footprint, the candidate for the wider temperature range. |
 | 0.11.0 | 2026-11-25 | Slot `switch-tactile-side`: Panasonic `EVQPUC02K` (LCSC C79174) becomes the reference on the new `Panasonic-EVQPUC02K` footprint, from the Panasonic EVQPU datasheet p. 2 (ES103), first on the CM5 carrier v2r2 (SW101/SW102); SHOU HAN `TSD4A 250gf-DZ` (LCSC C431531) added as a drop-in-behavior alternative on the same footprint; C&K `KMS223GP LFG` moves to a different-footprint alternative until the EPS main and MCU carrier next revs. |
 | 0.10.0 | 2026-11-23 | Slot `conn-swd-box-smd`: hanxia `HX JN1.27-2x5 TP H4.9` (LCSC C42372555) becomes the reference on the SWD breakout v1r1, on the same `CNC-Tech-3220-10-0300-00` footprint; CNC Tech `3220-10-0300-00` moves to a drop-in alternative; Samtec `FTSH-105-01-F-DV-K-TR` added as a different-footprint alternative (unverified). |
 | 0.9.0 | 2026-11-23 | YE `DSHP01TSGET` moves to the new `YE-DSHP01TSGET` footprint, a bac copy of the KiCad stock Copal CHS-01B footprint with the same geometry, for the flight bypass pad on the CM5 carrier v2r2. |

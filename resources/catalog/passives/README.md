@@ -167,7 +167,9 @@ Sorted by value, package, grade and role. `P` is `power_w`, the rating to design
 | 20m | 0612 | flight | shunt | `L4CA0612LR020FNR-A` | metal-foil | 1 % | 50 | 1 | aec-q200 | active |  |
 | 50m | 0306 | dev | shunt | `L4CC0306QLR050FNR` | metal-foil | 1 % | 50 | 0.33 | commercial | active | C20349409 |
 | 50m | 0306 | flight | shunt | `L4CC0306QLR050FNR` | metal-foil | 1 % | 50 | 0.33 | accepted | active | C20349409 |
-| 2R7 | 0603 | dev | default | `RC0603FR-072R7L` | thick-film | 1 % |  | 0.1 | commercial | active | C309560 |
+| 2R7 | 0603 | dev | default | `RC0603FR-072R7L` | thick-film | 1 % | 200 | 0.1 | commercial | active | C309560 |
+| 2R7 | 0603 | flight | default | `TNPW06032R70FHEA` | thin-film | 1 % | 50 | 0.11 | aec-q200 | active |  |
+| 2R7 | 0603 | flight | alternative | `CRCW06032R70FKEA` | thick-film | 1 % | 100 | 0.1 | aec-q200 | conditional | C4169291 |
 | 10R | 0603 | dev | default | `RT0603BRD0710RL` | thin-film | 0.1 % | 25 | 0.1 | commercial | active | C861082 |
 | 10R | 0603 | flight | default | `TNPW060310R0BEEA` | thin-film | 0.1 % | 25 | 0.11 | aec-q200 | active | C844675 |
 | 22R | 0402 | dev | default | `RC0402FR-0722RL` | thick-film | 1 % | 100 | 0.062 | commercial | active | C114765 |
@@ -318,13 +320,15 @@ Numbers are plain and unformatted; display formatting (thousands separator, perc
 - Input polymer candidate `T598D476M025ATE060`: land pattern, converter ripple/loop checks and category-voltage limits remain applicable. Verify that the buck board separately provides the required ceramic input network (decisions 6 and 38).
 - Littelfuse shunts: confirm the manufacturer derating curves against decision 25 and obtain explicit operating-temperature limits; temperature-cycling test limits are not operating ratings. The 20m flight row still has no verified LCSC code. Cut-tape DigiKey codes are now recorded (decision 35).
 - The flight resistor-power policy (decision 25) remains a proposal awaiting a separate policy decision.
+- 2R7 0603 flight (decision 39): `TNPW06032R70FHEA` had no stocked listing on 2026-12-01; recheck before a flight order. The `CRCW06032R70FKEA` alternative needs the R715 current checked against decision 25.
 - Verify historical 2u2/4u7 0603-to-0805 migrations, CM5 560p filter use, LIS2MDL capacitor ESR conditions and assembled bulk-capacitor clearance against the relevant board files. Catalog cleanup does not close these hardware checks.
-- 3 flight rows lack an LCSC code; 1 lack a DigiKey code. Flight selection does not require either distributor. Recheck stock when ordering.
+- 4 flight rows lack an LCSC code; 2 lack a DigiKey code. Flight selection does not require either distributor. Recheck stock when ordering.
 
 ## 8. Version History
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.5.3 | 2026-12-01 | 2R7 0603 flight rows for R715 on the CM5 carrier v2r2: default `TNPW06032R70FHEA`, stocked alternative `CRCW06032R70FKEA` (decision 39); dev row TCR and DigiKey code filled in |
 | v0.5.2 | 2026-12-01 | 2R7 0603 dev row (`RC0603FR-072R7L`) for the FS1603 VIN filter on the CM5 carrier v2r2; no flight row yet |
 | v0.5.1 | 2026-11-23 | Flight 10p 0402 `GCM1555C1H100FA16D` active, released for the CM5 carrier v2r2 (decision 14) |
 | v0.5.0 | 2026-11-11 | One preferred row per value, package and grade (decision 36): 22n 0805 and 47n 1206 C0G defaults, 10u 1210 at 50 V in both grades; 4p7 tolerance as the exact fraction of ±0.1 pF and the 22n 0805 heights (decision 37); Littelfuse cut-tape DigiKey codes; superseded 47u 1411 flight proposal removed; TPSM5D1806 ceramic input requirement (decision 38); sections 2, 3 and 7 rewritten; tables regenerated |
