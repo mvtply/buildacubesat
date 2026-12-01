@@ -54,8 +54,14 @@ jobs:
       - name: Check out bac-hardware
         # A plain clone: the job's token cannot read another repository, which the checkout action
         # needs. Large files are left as pointers; the pages only pull text in.
+        # Three tries: Codeberg answers a clone with a gateway error now and then.
         run: |
-          GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://codeberg.org/buildacubesat-project/bac-hardware.git ext/bac-hardware
+          for try in 1 2 3; do
+            GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://codeberg.org/buildacubesat-project/bac-hardware.git ext/bac-hardware && break
+            rm -rf ext/bac-hardware
+            sleep 20
+          done
+          test -d ext/bac-hardware/.git
       - name: Install uv
         run: curl -LsSf https://astral.sh/uv/install.sh | sh
       - name: Build
@@ -73,8 +79,14 @@ jobs:
       - name: Check out bac-hardware
         # A plain clone: the job's token cannot read another repository, which the checkout action
         # needs. Large files are left as pointers; the pages only pull text in.
+        # Three tries: Codeberg answers a clone with a gateway error now and then.
         run: |
-          GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://codeberg.org/buildacubesat-project/bac-hardware.git ext/bac-hardware
+          for try in 1 2 3; do
+            GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://codeberg.org/buildacubesat-project/bac-hardware.git ext/bac-hardware && break
+            rm -rf ext/bac-hardware
+            sleep 20
+          done
+          test -d ext/bac-hardware/.git
       - name: Install uv
         run: curl -LsSf https://astral.sh/uv/install.sh | sh
       - name: Build
