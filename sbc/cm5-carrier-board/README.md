@@ -542,7 +542,7 @@ GPIO0/1 (ID_SD/ID_SC): no fixed devices. Camera module on J302 only.
 
 ### 11.1. Test Points
 
-TP104, TP201, TP202, TP704 and TP706 to TP709 are 1.2 mm through-hole pads for probes or wires, the others 1 mm SMD pads. 3V3_PMUX (U704 output, U502 input) has no test point; probe it at C714/C715. The source status lines have no test points either: probe PMUX1_ST at R908 pin 2 and PMUX2_ST at R909 pin 2, or read them through the expander (P5, P6). TP105 and TP106 stay in the schematic but are not on the board.
+TP104, TP704 and TP706 to TP709 are 1.2 mm through-hole pads for probes or wires, the others 1 mm SMD pads. 3V3_PMUX (U704 output, U502 input) has no test point; probe it at C714/C715. The source status lines have no test points either: probe PMUX1_ST at R908 pin 2 and PMUX2_ST at R909 pin 2, or read them through the expander (P5, P6). TP105 and TP106 stay in the schematic but are not on the board.
 
 | Ref | Net | Function |
 |---|---|---|
