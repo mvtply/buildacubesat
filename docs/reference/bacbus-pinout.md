@@ -1,5 +1,10 @@
+---
+hide:
+  - toc
+---
+
 # bacBus Pinout
 
-The current pinout is bacBus v4r2. Its source is the pinout table in the [bacBus folder of bac-hardware]({{ links.bacbus }}), together with the revision history.
+The current pinout is bacBus v4r2. The table below is the one in the [bacBus folder of bac-hardware]({{ links.bacbus }}), pulled in when this site is built. The machine-readable source is [`bacbus-v4r2-pinout.csv`]({{ links.bacbus }}/bacbus-v4r2-pinout.csv) in the same folder, and [`bacbus-v4r2-pin-lut.csv`]({{ links.bacbus }}/bacbus-v4r2-pin-lut.csv) maps the bus pins to connector positions.
 
-{{ stub("the pinout table, rendered from the source file in bac-hardware so that the two cannot drift apart.") }}
+--8<-- "bacbus/README.md:pinout-table"
