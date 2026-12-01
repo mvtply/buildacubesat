@@ -130,11 +130,13 @@ config ROCI_RADIO_FORWARD
 	depends on ROCI_NODE_RADIO && ROCI_RADIO_LORA_BACKEND && LIBCSP
 	default n
 	help
-	  Run the proposed v1 stream protocol on CSP port 19. One configured
+	  Run the provisional v1 stream protocol on allocated CSP port 19. One configured
 	  client may enqueue chunks and poll accepted uplink chunks. The link
 	  handles fragmentation, bounded queues, ACKs, retries and backpressure.
-	  This is an opt-in protocol proposal, not an allocated flight service.
-	  Hardware requires a CSPRNG and a validated module/carrier configuration.
+	  The build fails without a CSPRNG or the bench-only Renode session source.
+	  Hardware requires a validated module/carrier configuration.
+	  Enable an entropy driver and its devicetree device before selecting this
+	  service, or use the bench-only synthetic Renode session source.
 
 config ROCI_FORWARD_CLIENT_ADDRESS
 	int "CSP address permitted to use the forwarder"
@@ -160,7 +162,8 @@ config ROCI_FORWARD_RENODE_SLOTS
 	default n
 	help
 	  Use the Renode test-control registers for a per-run session ID and
-	  alternating 40 ms slots. This is a test schedule, not a flight MAC
+	  alternating 40 ms slots, instead of requiring a CSPRNG for the session.
+	  Enable alongside ROCI_RADIO_FORWARD. This is a test schedule, not a flight MAC
 	  or profile-derived airtime. The ground test guest occupies slot 1.
 
 config ROCI_RADIO_RF_EN_LATCH

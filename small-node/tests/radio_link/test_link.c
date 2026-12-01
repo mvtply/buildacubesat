@@ -48,7 +48,7 @@ static void setup(void)
 
 static void boundaries(void)
 {
-	const size_t sizes[] = {1, 191, 192, 193, 1024};
+	const size_t sizes[] = {1, 191, 192, 193, ROCI_LINK_MESSAGE_MAX};
 	uint8_t input[ROCI_LINK_MESSAGE_MAX], output[ROCI_LINK_MESSAGE_MAX];
 
 	for (size_t i = 0; i < sizeof(input); i++) {
@@ -64,13 +64,14 @@ static void boundaries(void)
 		assert(a.tx_count == 0U);
 	}
 	assert(a.delivered == 5U && b.received == 5U);
-	assert(a.sent == 11U); /* 1+1+1+2+6 fragments, not one packet per message. */
+	assert(a.sent == 7U); /* 1+1+1+2+2 fragments, not one packet per message. */
+	assert(roci_link_submit(&a, input, ROCI_LINK_MESSAGE_MAX + 1U) == -EMSGSIZE);
 	puts("PASS boundaries, fragmentation and exact reassembly");
 }
 
 static void loss_and_duplicates(void)
 {
-	uint8_t input[500], output[500];
+	uint8_t input[ROCI_LINK_MESSAGE_MAX], output[ROCI_LINK_MESSAGE_MAX];
 
 	memset(input, 0xA5, sizeof(input));
 	setup();
@@ -79,7 +80,7 @@ static void loss_and_duplicates(void)
 	pump(ROCI_LINK_RETRY_MS + 30U);
 	assert(a.retries == 1U);
 	pump(200);
-	assert(roci_link_receive(&b, output, sizeof(output)) == 500);
+	assert(roci_link_receive(&b, output, sizeof(output)) == (int)sizeof(input));
 	assert(memcmp(input, output, sizeof(input)) == 0);
 	assert(roci_link_receive(&b, output, sizeof(output)) == -EAGAIN);
 
@@ -97,7 +98,7 @@ static void loss_and_duplicates(void)
 
 static void corruption_and_ordering(void)
 {
-	uint8_t input[300] = {1};
+	uint8_t input[ROCI_LINK_MESSAGE_MAX] = {1};
 	uint8_t second[ROCI_LINK_FRAME_MAX];
 
 	setup();
@@ -126,7 +127,7 @@ static void corruption_and_ordering(void)
 
 static void backpressure(void)
 {
-	uint8_t data[300] = {1}, out[300];
+	uint8_t data[ROCI_LINK_MESSAGE_MAX] = {1}, out[ROCI_LINK_MESSAGE_MAX];
 
 	setup();
 	for (unsigned int i = 0; i < ROCI_LINK_QUEUE_DEPTH; i++) {
@@ -142,19 +143,20 @@ static void backpressure(void)
 	assert(a.busy > 0U && a.error == 0);
 	assert(a.tx_count == 1U && a.delivered == ROCI_LINK_QUEUE_DEPTH);
 	assert(b.rx_count == ROCI_LINK_QUEUE_DEPTH && b.backpressure != 0U);
-	assert(roci_link_receive(&b, out, sizeof(out)) == 300 && out[0] == 0U);
+	assert(roci_link_receive(&b, out, sizeof(out)) == (int)sizeof(data) && out[0] == 0U);
 	pump(ROCI_LINK_RETRY_MS + 100U);
 	assert(a.delivered == ROCI_LINK_QUEUE_DEPTH + 1U);
 	for (unsigned int i = 1; i < ROCI_LINK_QUEUE_DEPTH; i++) {
-		assert(roci_link_receive(&b, out, sizeof(out)) == 300 && out[0] == i);
+		assert(roci_link_receive(&b, out, sizeof(out)) == (int)sizeof(data) && out[0] == i);
 	}
-	assert(roci_link_receive(&b, out, sizeof(out)) == 300 && out[0] == 99U);
+	assert(roci_link_receive(&b, out, sizeof(out)) == (int)sizeof(data) && out[0] == 99U);
 	puts("PASS bounded queues, receiver backpressure and ordered delivery");
 }
 
 static void duplex(void)
 {
-	uint8_t left[1024], right[1024], out[1024];
+	uint8_t left[ROCI_LINK_MESSAGE_MAX], right[ROCI_LINK_MESSAGE_MAX];
+	uint8_t out[ROCI_LINK_MESSAGE_MAX];
 
 	memset(left, 0x11, sizeof(left));
 	memset(right, 0x22, sizeof(right));
@@ -166,9 +168,9 @@ static void duplex(void)
 	pump(1000);
 	assert(a.delivered == 4U && b.delivered == 4U);
 	for (unsigned int i = 0; i < ROCI_LINK_QUEUE_DEPTH; i++) {
-		assert(roci_link_receive(&a, out, sizeof(out)) == 1024);
+		assert(roci_link_receive(&a, out, sizeof(out)) == (int)sizeof(out));
 		assert(memcmp(out, right, sizeof(out)) == 0);
-		assert(roci_link_receive(&b, out, sizeof(out)) == 1024);
+		assert(roci_link_receive(&b, out, sizeof(out)) == (int)sizeof(out));
 		assert(memcmp(out, left, sizeof(out)) == 0);
 	}
 	puts("PASS simultaneous bidirectional traffic and piggyback acknowledgements");
@@ -260,6 +262,55 @@ static void stalled_consumer(void)
 	puts("PASS a permanently blocked consumer reaches the message deadline");
 }
 
+static void oversized_peer(void)
+{
+	/* Valid first fragment of a 500-byte message from session 111 to 222.
+	 * CRC independently generated with Python zlib over bytes 0..23 + payload.
+	 * It must be rejected before the first ACK, not left blocking the host RPC.
+	 */
+	uint8_t oversized[ROCI_LINK_FRAME_MAX] = {
+		'R', 'L', 1,    1, 111, 0, 0, 0, 222, 0, 0,    0,    1,    0,
+		0,   3,   0xf4, 1, 192, 0, 0, 0, 0,   0, 0x94, 0x9c, 0x32, 0x9f,
+	};
+	uint8_t data[200], output[200];
+
+	memset(oversized + ROCI_LINK_HEADER_SIZE, 0xa5, ROCI_LINK_PAYLOAD_MAX);
+	memset(data, 0x42, sizeof(data));
+	setup();
+	assert(roci_link_input(&b, oversized, sizeof(oversized)) == -EBADMSG);
+	assert(!b.ack_pending && b.rx_count == 0U && b.rx_fragment == 0U);
+	assert(b.partial_total == 0U && b.error == 0 && b.invalid == 1U);
+	/* A bad peer message must not poison subsequent valid traffic. */
+	assert(roci_link_submit(&a, data, sizeof(data)) == 0);
+	pump(300);
+	assert(roci_link_receive(&b, output, sizeof(output)) == (int)sizeof(data));
+	assert(memcmp(data, output, sizeof(data)) == 0);
+	assert(a.delivered == 1U && b.received == 1U);
+	puts("PASS oversized peer rejected before acknowledgement; host-sized traffic still flows");
+}
+
+static void absent_peer(void)
+{
+	assert(roci_link_init(&a, 111U) == 0);
+	for (unsigned int i = 0; i < ROCI_LINK_ATTEMPTS; i++) {
+		/* Model the worker's one-second receive opportunities. */
+		now = (uint64_t)i * 1000U;
+		assert(roci_link_next(&a, now, frame, sizeof(frame)) == ROCI_LINK_HEADER_SIZE);
+		assert(frame[3] == 4U); /* HELLO */
+		assert(roci_link_next(&a, now + ROCI_LINK_RETRY_MS - 1U, frame, sizeof(frame)) ==
+		       0);
+	}
+	assert(a.hello_attempts == ROCI_LINK_ATTEMPTS && !a.ready);
+	now = ROCI_LINK_ATTEMPTS * 1000U;
+	assert(roci_link_next(&a, now, frame, sizeof(frame)) == -ENOTCONN);
+	assert(roci_link_next(&a, now + 1000U, frame, sizeof(frame)) == -ENOTCONN);
+	assert(roci_link_submit(&a, (const uint8_t *)"x", 1) == -ENOTCONN);
+	/* Only explicit reinitialization clears the terminal session state. */
+	assert(roci_link_init(&a, 333U) == 0);
+	assert(roci_link_next(&a, now, frame, sizeof(frame)) == ROCI_LINK_HEADER_SIZE);
+	puts("PASS eight unanswered HELLOs end the session until explicit restart");
+}
+
 int main(int argc, char **argv)
 {
 	static const struct {
@@ -273,7 +324,9 @@ int main(int argc, char **argv)
 		     {"reset", failure_and_reset},
 		     {"sequence", sequence_limit},
 		     {"wire", wire_vector},
-		     {"stalled", stalled_consumer}};
+		     {"stalled", stalled_consumer},
+		     {"oversized", oversized_peer},
+		     {"hello", absent_peer}};
 	assert(roci_link_init(NULL, 1) == -EINVAL);
 	assert(roci_link_init(&a, 0) == -EINVAL);
 	bool found = false;

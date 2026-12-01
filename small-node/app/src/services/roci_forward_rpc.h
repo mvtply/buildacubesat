@@ -3,9 +3,11 @@
 #define ROCI_FORWARD_RPC_H
 #include "roci_radio_link.h"
 
-#define ROCI_FORWARD_HOST_MAX     200U
+#define ROCI_FORWARD_HOST_MAX     ROCI_LINK_MESSAGE_MAX
 #define ROCI_FORWARD_REQUEST_MAX  (ROCI_FORWARD_HOST_MAX + 5U)
 #define ROCI_FORWARD_RESPONSE_MAX (ROCI_FORWARD_HOST_MAX + 7U)
+
+_Static_assert(ROCI_FORWARD_HOST_MAX <= UINT8_MAX, "Host length must fit its wire field");
 
 /* One stream client per endpoint. All calls are serialized by the caller.
  * Request: LE16 sequence, LE16 receive ACK, U8 length, bytes.

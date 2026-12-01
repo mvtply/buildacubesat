@@ -11,7 +11,7 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
   target_compile_options(radio_link_test PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
   target_link_options(radio_link_test PRIVATE -fsanitize=address,undefined)
 endif()
-foreach(CASE boundaries loss corruption backpressure duplex reset sequence wire stalled)
+foreach(CASE boundaries loss corruption backpressure duplex reset sequence wire stalled oversized hello)
   add_test(NAME radio_link_${CASE} COMMAND radio_link_test ${CASE})
 endforeach()
 

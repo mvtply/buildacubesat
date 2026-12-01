@@ -58,7 +58,7 @@
 #define BAC_NODE_MCU1   8   /**< STM32F405 MCU-1 carrier board                */
 #define BAC_NODE_MCU2   9   /**< STM32F405 MCU-2 carrier board                */
 #define BAC_NODE_EPS    1   /**< EPS MCU on the EPS Main Board                */
-#define BAC_NODE_GND    40  /**< Ground station (via radio link)              */
+#define BAC_NODE_GND    40  /**< Ground-side CSP tools; CSP does not cross RF */
 
 /* CFP2 all-subnets broadcast. Reserved: Zephyr nodes install an exact-match
  * destination filter, so they do not receive it today (see issue #125). */

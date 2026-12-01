@@ -7,11 +7,12 @@
  * Both the Zephyr MCU firmware (small-node/) and the F Prime SBC
  * software (large-node/) include this header to prevent port number drift.
  *
- * Port range allocation (per TN-001 Appendix B):
+ * Port range allocation (TN-001 Appendix B, platform/user ranges agreed in #291):
  *   0-6    : libcsp reserved services (CMP, PING, PS, MEMFREE, REBOOT, etc.)
  *   7      : reserved
  *   8-18   : BAC application services
- *   19-31  : future expansion
+ *   19-25  : BAC platform services (19 radio stream, 20 reserved node status)
+ *   26-31  : mission/user services; not allocated by the BAC platform
  */
 
 #ifndef BAC_CSP_PORTS_H
@@ -40,8 +41,14 @@
 #define BAC_PORT_FDIR       17  /**< FDIR notifications (anomaly reports)  */
 #define BAC_PORT_FILE       18  /**< File transfer (CFDP-lite or custom)  */
 
-/* Proposed opt-in radio stream protocol; requires maintainer allocation. */
+/* --- BAC platform services (19-25) --- */
+/* Allocated service port; the opt-in v1 stream wire contract is provisional. */
 #define ROCI_PORT_RADIO_FORWARD 19
+#define ROCI_PORT_NODE_STATUS   20 /**< Reserved for node status (#279); not implemented */
+
+/* Ports 21-25 remain reserved for platform services. Ports 26-31 are for
+ * missions/users and will not be allocated by the BAC platform.
+ */
 
 #define BAC_PORT_MAX        31  /**< CSP_PORT_MAX_BIND on both nodes       */
 

@@ -108,9 +108,12 @@ class RunnerTests(unittest.TestCase):
                 adapter_mock = root / 'python3'
                 adapter_mock.write_text('#!' + sys.executable + '\n' + r'''import os,sys,subprocess,signal,time
 from pathlib import Path
-if len(sys.argv) < 3 or not sys.argv[2] in ('sbc', 'ground') or not sys.argv[1].endswith('/radio/stream.py'):
+args = sys.argv[1:]
+if args and args[0] == '-u':
+    args = args[1:]
+if len(args) < 2 or args[1] not in ('sbc', 'ground') or not args[0].endswith('/radio/stream.py'):
     os.execv(sys.executable, [sys.executable, *sys.argv[1:]])
-name = sys.argv[2] + '-adapter'
+name = args[1] + '-adapter'
 root = Path(os.environ['E2E_MOCK_DIR'])
 child = subprocess.Popen(['sleep','1000'])
 (root / (name + '.pids')).write_text(f'{os.getpid()} {child.pid}')
@@ -192,6 +195,10 @@ while True: time.sleep(1)
                             self.assertIn('== 6. checks ==', text)
                     if radio:
                         self.assertIn('-a 127.0.0.1 -p 50010', (root / 'BacSbc.args').read_text())
+                        if interactive_exception:
+                            for role in ('sbc', 'ground'):
+                                self.assertTrue((root / (role + '-adapter.pids')).exists(),
+                                                f'{role} adapter escaped the interpreter mock')
                     else:
                         self.assertEqual((root / 'BacSbc.args').read_text(),
                                          '-c vcan0' + (' -r vcan1' if dual else ''))

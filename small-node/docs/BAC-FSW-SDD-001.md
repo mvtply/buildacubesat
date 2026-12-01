@@ -390,8 +390,12 @@ The optional Rocinante stream-forwarding implementation is enabled by
 `ROCI_RADIO_FORWARD` in the normal radio-node app; it is off by default.
 It connects a source-filtered CSP client to bounded LoRa TX/RX queues, with
 framing, fragmentation, acknowledgements, retries and duplicate rejection.
-CSP port 19 and the v1 stream format are proposals pending maintainer review,
-not a replacement for the encoding design in section 6.3. Queue acceptance,
+CSP port 19 is allocated to this service; the v1 stream format remains
+provisional. CSP stays on bacBus: the radio carries an opaque stream, not CSP
+packets. Ground CSP addresses 40–43 remain for ground-side tools. The production
+F Prime radio transport of BAC-SBC-TN-002 remains a follow-up; this PR uses a
+test adapter at the SBC. This does not replace the encoding design in section
+6.3. Queue acceptance,
 peer delivery and application execution remain separate observations.
 [BAC-FSW-SUM-002 section 7.2](BAC-FSW-SUM-002.md#72-radio-forwarding-and-gds-e2e)
 describes its limits and the shared-CAN/GDS simulation. The radio air profile
@@ -697,7 +701,7 @@ SYNC is per-node unicast: across N nodes the k-th trigger leaves the OBC after t
 
 **CSP Application Port Allocation:**
 
-CSP application traffic uses fixed destination ports (defined in `shared/include/bac/csp_ports.h`). Ports 0 to 7 are reserved by libcsp and the project, 8 to 18 are BAC application services, and 19 to 31 are reserved for future use.
+CSP application traffic uses fixed destination ports (defined in `shared/include/bac/csp_ports.h`). Ports 0 to 7 are reserved by libcsp and the project, 8 to 18 are BAC application services, 19 to 25 are BAC platform services, and 26 to 31 are reserved for missions/users and will not be allocated by the BAC platform. Port 19 is allocated to radio stream forwarding and port 20 is reserved for the node-status service of #279; its packet is not implemented here.
 
 Broadcast is defined by CFP2 at address `0x3FFF` and is reserved rather than in use. Both node types receive it: the large node's SocketCAN driver installs a filter for it, and the Zephyr nodes add a second CAN filter for `0x3FFF` next to the driver's exact-match one, on each CAN interface, feeding a shadow CSP interface with its own fragment buffers and RX thread (`CONFIG_ROCI_CSP_BROADCAST_RX`). A broadcast is delivered as addressed to the receiving node. The firmware still refuses to send one, since no BAC service uses broadcast yet. Tracked in issue #125.
 
@@ -714,6 +718,10 @@ Broadcast is defined by CFP2 at address `0x3FFF` and is reserved rather than in 
 | 16 | PWR_ALERT | EPS -> SBC | Power threshold alert (UV/OV/OC/OT) |
 | 17 | FDIR | node -> SBC | FDIR notification |
 | 18 | FILE | node <-> SBC | File transfer (CFDP-lite or custom) |
+| 19 | RADIO_FORWARD | SBC <-> radio node | Opaque stream forwarding; provisional v1 format |
+| 20 | NODE_STATUS | node -> SBC | Reserved for #279; not implemented |
+| 21–25 | Reserved platform | — | Future BAC platform services |
+| 26–31 | Mission/user | — | Available to missions/users, outside BAC platform allocation |
 
 The 64-byte `bac_mcu_hk_pkt` is sized so it intentionally fragments over CAN (CSP CFP v2, roughly nine classic CAN frames at the 8-byte MTU), so the fragmentation path is exercised on every housekeeping cycle.
 

@@ -7,11 +7,19 @@
 #include <errno.h>
 #include <string.h>
 #include <zephyr/kernel.h>
+#include <zephyr/logging/log.h>
 #include <zephyr/random/random.h>
 #if defined(CONFIG_ROCI_FORWARD_RENODE_SLOTS)
 #include <zephyr/sys/sys_io.h>
 #endif
 
+LOG_MODULE_REGISTER(roci_forward);
+
+/* A Kconfig dependency alone can warn and silently drop this service on 3.7.
+ * Keep an explicitly requested forwarder enabled and fail its compilation.
+ */
+BUILD_ASSERT(IS_ENABLED(CONFIG_CSPRNG_ENABLED) || IS_ENABLED(CONFIG_ROCI_FORWARD_RENODE_SLOTS),
+	     "Radio forwarding requires a CSPRNG or the bench-only Renode session source");
 BUILD_ASSERT(CONFIG_CSP_BUFFER_SIZE >= ROCI_FORWARD_RESPONSE_MAX,
 	     "Forwarding replies must fit in a CSP buffer");
 BUILD_ASSERT(CONFIG_CSP_PORT_MAX_BIND >= ROCI_PORT_RADIO_FORWARD,
@@ -125,6 +133,22 @@ static void radio_error(int result)
 	}
 }
 
+/* Caller holds lock. The harness consumes raw statistics only in bench images. */
+static void report_stats(void)
+{
+#if defined(CONFIG_BAC_BENCH_IMAGE)
+	printk("FORWARD_STATS endpoint=2 tx=%u delivered=%u rx=%u retries=%u "
+	       "duplicates=%u invalid=%u full=%u radio_errors=%u\n",
+	       link.sent, link.delivered, link.received, link.retries, link.duplicates,
+	       link.invalid, link.backpressure, status.radio_errors);
+#else
+	LOG_DBG("tx=%u delivered=%u rx=%u retries=%u duplicates=%u invalid=%u "
+		"full=%u radio_errors=%u",
+		link.sent, link.delivered, link.received, link.retries, link.duplicates,
+		link.invalid, link.backpressure, status.radio_errors);
+#endif
+}
+
 static void air_task(void *a, void *b, void *c)
 {
 	uint8_t frame[ROCI_LINK_FRAME_MAX];
@@ -145,11 +169,7 @@ static void air_task(void *a, void *b, void *c)
 			announced = true;
 		}
 		if (now >= report_at) {
-			printk("FORWARD_STATS endpoint=2 tx=%u delivered=%u rx=%u retries=%u "
-			       "duplicates=%u invalid=%u full=%u radio_errors=%u\n",
-			       link.sent, link.delivered, link.received, link.retries,
-			       link.duplicates, link.invalid, link.backpressure,
-			       status.radio_errors);
+			report_stats();
 			report_at = now + 1000U;
 		}
 		k_mutex_unlock(&lock);
@@ -194,12 +214,9 @@ static int boot_session(uint32_t *session)
 #if defined(CONFIG_ROCI_FORWARD_RENODE_SLOTS)
 	*session = sys_read32(0x1001007C);
 	return 0;
-#elif defined(CONFIG_CSPRNG_ENABLED)
-	*session = 0U;
-	return sys_csrand_get(session, sizeof(*session));
 #else
 	*session = 0U;
-	return -ENOTSUP;
+	return sys_csrand_get(session, sizeof(*session));
 #endif
 }
 

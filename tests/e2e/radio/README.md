@@ -32,7 +32,7 @@ graph TD
             subgraph SPACE["Spacecraft radio - STM32F405 / Zephyr"]
                 SPACE_MODEL["LR2021 peripheral model"]
                 SPACE_DRIVER["LR2021 driver / pinned Semtech library<br>Zephyr SPI / GPIO"]
-                SPACE_FW["roci_radio / Zephyr LoRa API<br>Radio-node app / forwarding service<br>CSP address 8, proposed port 19"]
+                SPACE_FW["roci_radio / Zephyr LoRa API<br>Radio-node app / forwarding service<br>CSP address 8, port 19"]
                 CAN["CSP / CFP2 over emulated bxCAN"]
 
                 SPACE_MODEL <--> SPACE_DRIVER
@@ -78,12 +78,15 @@ in `small-node/tests/radio_forward` shares the same host-RPC implementation.
 The spacecraft retains the ordinary heartbeat/HK/time services. The satellite
 nodes are selected through the existing TOML loader and share one CAN hub.
 
-CSP port 19 is a proposed allocation defined in `shared/include/bac/csp_ports.h`,
-requiring maintainer agreement. `ROCI_FORWARD_CLIENT_ADDRESS` defaults to the
+CSP port 19 is allocated in `shared/include/bac/csp_ports.h`; the v1 wire
+contract remains provisional. Port 20 is reserved for node status (#279),
+19–25 are platform-service ports, and 26–31 belong to missions/users.
+`ROCI_FORWARD_CLIENT_ADDRESS` defaults to the
 SBC address; the simulation explicitly selects adapter address 26 so it does
 not compete with the native SBC at 24. Source filtering is not authentication.
-Only opaque stream chunks are exposed: this does not route arbitrary CSP
-commands through the radio. All existing firmware defaults remain unchanged.
+Only opaque stream chunks are exposed: CSP stays on bacBus and no CSP packet
+crosses RF, following BAC-SBC-TN-002. Addresses 40–43 remain for ground-side CSP
+tools, not RF routing. All existing firmware defaults remain unchanged.
 
 CSP RPC replies use a 500 ms host timeout. An independently acknowledged host
 sequence prevents lost replies from enqueueing or delivering a message twice;
@@ -109,7 +112,7 @@ All multibyte integers are little-endian. Frames are at most 220 bytes:
 | 12 | 2 | Message sequence, starting at 1 |
 | 14 | 1 | Zero-based fragment index |
 | 15 | 1 | Fragment count |
-| 16 | 2 | Total message length, 1–1024 bytes |
+| 16 | 2 | Total message length, 1–200 bytes |
 | 18 | 1 | This fragment's length, at most 192 bytes |
 | 19 | 1 | ACK/BUSY fragment index |
 | 20 | 2 | ACK/BUSY message sequence |
@@ -123,7 +126,8 @@ final ACK confirms the complete message entered the receiver's bounded queue,
 not that an application executed it. BUSY does not confirm delivery.
 
 The core uses four-message TX and RX queues, one partial reassembly buffer,
-no heap allocation, ordered stop-and-wait fragments, duplicate rejection and
+a shared 200-byte link/host maximum, no heap allocation, ordered stop-and-wait
+fragments, duplicate rejection and
 piggyback acknowledgements. A full receiver withholds final acceptance and
 reports BUSY. A retry becomes due after 500 virtual milliseconds, with eight attempts
 without acknowledgement; the next receive/transmit opportunity determines when
@@ -131,6 +135,17 @@ it is actually sent. BUSY restarts the loss retry budget, but a separate
 30-second virtual message deadline bounds a permanently blocked consumer.
 On exhaustion, the session fails explicitly and queued messages are not
 reported as delivered.
+
+Oversized DATA is rejected before its first fragment is acknowledged, so it
+cannot occupy a queue with a message the host RPC cannot drain.
+
+Before a connection, eight unanswered HELLO attempts end the session with
+`-ENOTCONN`. They are due no sooner than 500 virtual ms apart, at the next
+permitted TX opportunity; with the default 1000 ms receive window and a quick
+TX this is about eight virtual seconds (not a guaranteed contact window). The
+worker then stops until the node/bench is restarted. The ground modem must
+therefore be listening within this initial budget. No autonomous backoff or
+reconnection is provided; contact scheduling belongs with the MAC of #207.
 
 A boot/session ID must change on each MCU restart. This fixture obtains one
 from the Renode test-control peripheral, not a proposed hardware nonce source.
@@ -169,6 +184,13 @@ west build -b micromod_stm32f405 small-node/tests/radio_forward \
   -DOVERLAY_CONFIG=ground.conf \
   -DDTC_OVERLAY_FILE="$PWD/small-node/tests/radio_forward/ground.overlay"
 
+# Non-Renode entropy path, COMPILE ONLY: this pinout is not a hardware BSP.
+west build -b micromod_stm32f405 small-node/app \
+  -d build/radio-forward-csprng -o=-j2 -- \
+  -DBOARD_ROOT="$PWD/small-node" -DEXTRA_ZEPHYR_MODULES="$PWD/small-node" \
+  '-DOVERLAY_CONFIG=radio_node.conf;slot_mcu1.conf;radio_lr2021.conf;radio_forward.conf;../tests/radio_forward/csprng.conf' \
+  -DDTC_OVERLAY_FILE="$PWD/small-node/tests/radio_forward/csprng.overlay"
+
 cmake -S tests/e2e/radio -B build/forward-adapter
 cmake --build build/forward-adapter -j2
 ```
@@ -193,6 +215,11 @@ RX/retry timing remain with #207.
 Build the native SBC with libcsp and its dictionary using the commands in the
 [E2E README](../README.md); these are not rebuilt by the runner. Initialize the
 F Prime submodule before building the GDS image.
+
+The portable sanitizer test needs Linux, CMake, CTest, a C compiler and Ninja
+or Make. It runs CTest under `setarch -R`, matching `scripts/coverage.sh`, to
+avoid older ASan/ASLR failures. Missing tools or containers that forbid this
+personality change produce an explicit skip, not a sanitizer pass.
 
 ## Run and test
 
@@ -303,8 +330,11 @@ by a Renode shared-clock test register; neither
 is calculated from a LoRa profile or a flight MAC. Airtime/profile integration
 remains coordinated with #207. No physical RF performance is represented.
 
-Maintainer acceptance of the proposed CSP contract, a native F Prime
-radio transport component, ground hardware interface, authentication,
+A native F Prime radio transport component, ground hardware interface, authentication,
 cease-emission policy, automatic session recovery and hardware validation
 remain separate. The default radio preset has no EPS; it can be added through TOML. Photo
 capture and file-downlink validation remain separate.
+
+Per-second `FORWARD_STATS` lines are emitted with `printk` only when
+`BAC_BENCH_IMAGE` is enabled. Other app builds use the forwarder's debug logger,
+so ordinary firmware does not print those lines every second.

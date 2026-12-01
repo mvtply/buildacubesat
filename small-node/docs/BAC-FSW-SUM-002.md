@@ -366,7 +366,7 @@ source leaves heartbeat and housekeeping running without enabling forwarding.
 The setting defaults off. The operational RF_EN latch remains disabled; this
 change does not implement the cease-emission policy from #226.
 
-The proposed stream service uses CSP port 19, pending maintainer allocation,
+The stream service uses allocated CSP port 19, with a provisional v1 format,
 and only accepts the configured `ROCI_FORWARD_CLIENT_ADDRESS` (normally the
 SBC). That check is not authentication. It carries opaque chunks, not an
 arbitrary CSP routing tunnel. Four-message TX/RX queues, fragmentation, CRC,
@@ -375,9 +375,19 @@ ACKs, bounded retries, duplicate rejection and backpressure are implemented in
 execution. `roci_forward_get_status()` exposes queue depth, delivery/retry/error
 counters locally; this does not extend the on-wire housekeeping packet.
 
+The link and host RPC share a 200-byte message limit; an oversized peer message
+is refused before acknowledging its first fragment. Hardware forwarding requires
+`CSPRNG_ENABLED` at build time: enable the entropy device in devicetree
+and its driver, or use the bench-only Renode session source. CI compiles both
+paths. The CSPRNG compile fixture uses `tests/radio_forward/csprng.overlay` and
+`csprng.conf`; its synthetic pinout is not a verified hardware BSP.
 Hardware session IDs use the CSPRNG and reject zero or an unavailable source;
 32-bit random IDs have a residual collision probability and do not provide
-anti-replay security. Session or sequence exhaustion requires an explicit
+anti-replay security. Eight unanswered HELLO attempts terminate the initial handshake with `-ENOTCONN`
+(about 8 virtual seconds with the default receive window and a quick TX; timing
+depends on TX opportunities). A late ground modem will require a node/bench
+restart. There is no automatic reconnection or replay; contact scheduling and
+backoff stay with #207. Session or sequence exhaustion requires an explicit
 restart; pending commands are not automatically replayed. Finite RX windows
 leave status readable and give each TX attempt a receive turn before retrying,
 even when transmission takes longer than the retry timer. The non-Renode window

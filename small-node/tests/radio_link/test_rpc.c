@@ -87,5 +87,16 @@ int main(void)
 	assert(exchange(UINT16_MAX, UINT16_MAX, 0) == 7);
 	assert(response[5] == (uint8_t)(uint16_t)(int16_t)-EOVERFLOW);
 	assert(link.rx_count == 1);
+	/* The largest message the link accepts always fits a host response. */
+	assert(roci_link_init(&link, 7) == 0);
+	memset(&host, 0, sizeof(host));
+	link.rx_count = 1;
+	link.rx[0].length = ROCI_LINK_MESSAGE_MAX;
+	memset(link.rx[0].data, 0xa5, ROCI_LINK_MESSAGE_MAX);
+	assert(exchange(0, 0, 0) == ROCI_FORWARD_RESPONSE_MAX);
+	assert(response[4] == ROCI_FORWARD_HOST_MAX && response[5] == 0 && response[6] == 0);
+	assert(host.pending_length == ROCI_FORWARD_HOST_MAX && link.rx_count == 0);
+	assert(memcmp(response + 7, link.rx[0].data, ROCI_FORWARD_HOST_MAX) == 0);
+	assert(exchange(0, 1, 0) == 7 && host.pending_length == 0);
 	return 0;
 }

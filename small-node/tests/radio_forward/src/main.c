@@ -11,9 +11,8 @@
 #include <errno.h>
 #include <string.h>
 
-#define HOST_MAX     200U
-#define REQUEST_MAX  (HOST_MAX + 5U)
-#define RESPONSE_MAX (HOST_MAX + 7U)
+#define REQUEST_MAX  ROCI_FORWARD_REQUEST_MAX
+#define RESPONSE_MAX ROCI_FORWARD_RESPONSE_MAX
 #define SLOT_MS      40U /* Synthetic test schedule, not the flight MAC/profile. */
 static struct roci_link link;
 K_MUTEX_DEFINE(link_lock);

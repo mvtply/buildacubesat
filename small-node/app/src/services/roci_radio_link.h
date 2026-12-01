@@ -12,7 +12,10 @@
  * One owner at a time; the caller supplies locking and monotonic milliseconds.
  * A session ID must be nonzero and change on every endpoint restart.
  */
-#define ROCI_LINK_MESSAGE_MAX 1024U
+/* One complete message must fit the stream consumer's one-byte host length.
+ * Share this limit with the RPC so no acknowledged message can wedge its queue.
+ */
+#define ROCI_LINK_MESSAGE_MAX 200U
 #define ROCI_LINK_PAYLOAD_MAX 192U
 #define ROCI_LINK_HEADER_SIZE 28U
 #define ROCI_LINK_FRAME_MAX   (ROCI_LINK_HEADER_SIZE + ROCI_LINK_PAYLOAD_MAX)
