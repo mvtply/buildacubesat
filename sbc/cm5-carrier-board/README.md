@@ -5,14 +5,14 @@
 **Docs**: [bac.page/cm5-carrier-v2](https://bac.page/cm5-carrier-v2)
 
 **Design Files**:
-- **Version**: v2r2 (in development)
+- **Version**: v2r2
 - **KiCad**: [`kicad10/`](kicad10/)
 
 **Manufacturing Files**:
-- **Version**: v2r1
+- **Version**: v2r2
 - **KiCad**: v10
-- **Date**: 2026-11-06
-- **Release**: [sbc-cm5-carrier-board-v2r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/sbc-cm5-carrier-board-v2r1)
+- **Date**: 2026-12-01
+- **Release**: [sbc-cm5-carrier-board-v2r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/sbc-cm5-carrier-board-v2r2)
 - **Artifacts**:
     - **Schematics**: Included (PDF)
     - **Gerbers, Drill and Centroid**: Included (ZIP)
@@ -24,7 +24,7 @@
     - **3D Model**: Included (STEP)
     - **3D Render**: Included (WebP)
 
-    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/sbc-cm5-carrier-board-v2r1/bac-sbc-cm5-carrier-board-v2r1-render.webp)
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/sbc-cm5-carrier-board-v2r2/bac-sbc-cm5-carrier-board-v2r2-render.webp)
 
 ## Table of Contents
 
@@ -79,7 +79,7 @@ v1 started as a respin of Pierluigi Colangeli's [CM5 MINIMA Rev2](https://github
 
 The 5V rail that powers the CM5 can be switched by the EPS through the bacBus line A_PAYLOAD_EN, so the CM5 can run as a payload that is off by default. Dev builds bias this control on (R726 fitted), so the board boots from USB alone.
 
-**v2r1 boards**: this README describes v2r2, which ships with Dev Kit v1r1. The v2r1 sample-run boards of the current release predate the v2r2 changes listed in 13. In practice: the 5V eFuse enable is not driven directly by A_PAYLOAD_EN and has no bias resistor, the watchdog has no always-on supply, no open-drain PMIC_Enable driver and solder jumpers (J101, J202) instead of the BOOTLDR and WDT ARM switches, the M.2 slot has no 3V3 load switch, the USB host 5V is not switched or current-limited, SYNC_PULSE has no series resistor, A_3V3_BKP_EN, HDRM_EN and RF_EN have no pull-down footprints, and the RTC cell has no series resistor (see [6.9](#69-rtc-backup)).
+**v2r1 boards**: this README describes v2r2, which ships with Dev Kit v1r1. The v2r1 sample-run boards of the [previous release](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/sbc-cm5-carrier-board-v2r1) predate the v2r2 changes listed in 13. In practice: the 5V eFuse enable is not driven directly by A_PAYLOAD_EN and has no bias resistor, the watchdog has no always-on supply, no open-drain PMIC_Enable driver and solder jumpers (J101, J202) instead of the BOOTLDR and WDT ARM switches, the M.2 slot has no 3V3 load switch, the USB host 5V is not switched or current-limited, SYNC_PULSE has no series resistor, A_3V3_BKP_EN, HDRM_EN and RF_EN have no pull-down footprints, and the RTC cell has no series resistor (see [6.9](#69-rtc-backup)).
 
 ## 2. Block Diagram
 
@@ -641,7 +641,7 @@ The power test points sit in one row, labelled `5VBUS|G|5VUSB` on the silkscreen
 |---|---|---|
 | v1r1 | 2025-04-03 | Respin of CM5 MINIMA Rev2 for the _Build a CubeSat_ structure: single bacBus on the Xp side, M.2 Key M for 2230/2242, two CSI connectors, 10/100 Ethernet via PicoBlade, USB-C, MCP251863 CAN, two INA260 current sensors, BNO086 IMU. |
 | v2r1 | 2026-11-06 | Second-generation design, sample run. CM5 only; bacBus pinout v4r2 on the Ym side; one MCP251863 per bacBus CAN line; 5V eFuse with A_PAYLOAD_EN control; 3V3 PoL for the M.2 slot from USB (v1 needed the EPS for the PCIe 3.3 V); M.2 up to 2260; BNO086 on SPI with an external 32.768 kHz clock; SPI FRAM; TCAL9538 I/O expander for the bacBus control lines; external window watchdog; RTC backup cell; USB host port; INA260 current sensors removed. |
-| v2r2 | Unreleased | Dev Kit v1r1 release. 5V eFuse enable driven directly by A_PAYLOAD_EN, with a bias resistor in dev builds (JP701 and JP702 removed); watchdog on an always-on supply with an open-drain PMIC_Enable driver, BOOTLDR and WDT ARM switches instead of J101/J202, window ratio default WDR high; both CAN transceivers start in standby (10k); activity LED driven directly, power LED inverter with TTL input; pull-down footprints on A_3V3_BKP_EN, HDRM_EN and RF_EN (DNP, for a stack without an EPS), A_EPS_OK (DNP) and SAFE_MODE (fitted); TPS2121 status pull-ups fitted, 22 µF on both bus inputs and 100 nF soft-start capacitors; M.2 3V3 load switch (TPS22965); SYNC_PULSE series resistor; current-limited USB host power (TPS2553-1) on VBUS_EN; CAN split-termination capacitors 4n7 C0G in 0603; ITIMER resistor 33k; PoL in single-supply configuration, VCC off USB VBUS, VIN filter 2R7; M.2 activity LED fed from the switched M.2 rail; 1k series resistor for the RTC cell, carrier charging diode removed; IMU CLKSEL1 tied high (JP601 removed); USB_OTG_ID jumper removed; duplicate FRAM chip select pull-up removed; I2C_1 and watchdog test points; jumpers renamed JP107–JP109; PWR_BUT and RESET buttons now Panasonic EVQPUC02K (−20 to +70 °C). PCIe lane polarity unchanged (fix in v3r1). |
+| v2r2 | 2026-12-01 | Dev Kit v1r1 release. 5V eFuse enable driven directly by A_PAYLOAD_EN, with a bias resistor in dev builds (JP701 and JP702 removed); watchdog on an always-on supply with an open-drain PMIC_Enable driver, BOOTLDR and WDT ARM switches instead of J101/J202, window ratio default WDR high; both CAN transceivers start in standby (10k); activity LED driven directly, power LED inverter with TTL input; pull-down footprints on A_3V3_BKP_EN, HDRM_EN and RF_EN (DNP, for a stack without an EPS), A_EPS_OK (DNP) and SAFE_MODE (fitted); TPS2121 status pull-ups fitted, 22 µF on both bus inputs and 100 nF soft-start capacitors; M.2 3V3 load switch (TPS22965); SYNC_PULSE series resistor; current-limited USB host power (TPS2553-1) on VBUS_EN; CAN split-termination capacitors 4n7 C0G in 0603; ITIMER resistor 33k; PoL in single-supply configuration, VCC off USB VBUS, VIN filter 2R7; M.2 activity LED fed from the switched M.2 rail; 1k series resistor for the RTC cell, carrier charging diode removed; IMU CLKSEL1 tied high (JP601 removed); USB_OTG_ID jumper removed; duplicate FRAM chip select pull-up removed; I2C_1 and watchdog test points; jumpers renamed JP107–JP109; PWR_BUT and RESET buttons now Panasonic EVQPUC02K (−20 to +70 °C). PCIe lane polarity unchanged (fix in v3r1). |
 
 ## 14. Notes
 
@@ -651,7 +651,7 @@ The power test points sit in one row, labelled `5VBUS|G|5VUSB` on the silkscreen
 
 ### 14.1. v2r2 Bench Checks
 
-Checks for the first v2r2 boards, collected from the v2r1 bring-up and the v2r2 changes. Results go on [#91](https://codeberg.org/buildacubesat-project/bac-hardware/issues/91).
+Checks for the first v2r2 boards, collected from the v2r1 bring-up and the v2r2 changes. Results go on [#137](https://codeberg.org/buildacubesat-project/bac-hardware/issues/137).
 
 **Power**
 
