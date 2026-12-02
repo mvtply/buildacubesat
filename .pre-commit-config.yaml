@@ -135,6 +135,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^(scripts/event-log-trim-test\.py|large-node/yocto/meta-bac/recipes-bac/fprime/files/(bac-event-log-trim(\.service)?|bac-sbc\.service))$
+      - id: sbc-user-test
+        name: BacSbc user test
+        entry: python3 scripts/sbc-user-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/sbc-user-test\.py|large-node/yocto/meta-bac/recipes-bac/fprime/(bac-fprime_0\.1\.0\.bb|files/(bac-sbc\.service|bac-fprime-dirs\.conf|99-bac-sbc\.rules)))$
 
   - repo: local
     hooks:

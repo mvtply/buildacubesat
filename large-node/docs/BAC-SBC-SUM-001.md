@@ -254,6 +254,7 @@ eMMC: root on `/dev/mmcblk0p2`, no cmdline/fstab fixups required.
 | CAN bring-up (`bac-can1` and `bac-can2` @ 500 kbit/s, named by chip select) | `large-node/yocto/meta-bac/recipes-bac/network/files/{10-bac-can1,11-bac-can2}.link` and `{30-bac-can1,31-bac-can2}.network` |
 | WiFi SSID / passphrase | `/data/wpa_supplicant-wlan0.conf`, seeded from a placeholder on the first boot |
 | GDS host the FSW connects to | `/data/bac-sbc.env` (`BAC_GDS_HOST`, `BAC_GDS_PORT`) |
+| Files of the FSW, which runs as the `bac-sbc` user | `/data/images` (`BAC_IMAGE_DIR`), `/data/log` (`BAC_LOG_DIR`) and its working directory `/data/bac-sbc`, all owned by `bac-sbc`; another directory set in `/data/bac-sbc.env` has to be one `bac-sbc` can write |
 | SSH keys of root | `/data/ssh/authorized_keys` |
 | Options for `config.txt` | `/data/boot/config-user.txt`, read after the image's own lines; an update copies it into the new slot, `bac-config-user` into the running one for the next boot |
 | CAN SPI overlay (MCP251863) | `large-node/yocto/meta-bac/conf/machine/bac-cm5-carrier.conf` (`RPI_EXTRA_CONFIG`) |

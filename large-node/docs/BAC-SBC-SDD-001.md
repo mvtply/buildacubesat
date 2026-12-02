@@ -76,8 +76,9 @@ collide with.
 
 The TCAL9538 carries A_EPS_OK (P0), SAFE_MODE (P1), A_3V3_BKP_EN (P2), HDRM_EN
 (P3), RF_EN (P4), PMUX1_ST and PMUX2_ST (P5 and P6) and M.2_PWR_OK (P7), all
-inputs: the EPS alone drives the bacBus control lines and the carrier reads them
-(carrier README §6.3, #209), so the image leaves the eight ports as the expander
+inputs: the EPS alone drives the bacBus control lines, SAFE_MODE among them,
+and the carrier reads them (carrier README §6.3, #209); an OBC that is not the
+EPS asks the EPS for safe mode. So the image leaves the eight ports as the expander
 starts, inputs, named after the schematic by the `bac-tcal9538` overlay (`gpio-line-names`,
 no interrupt, since a 1 Hz read is enough). With the pull-ups of v2r2 (R908 and R909, on the
 CM5's +3V3), PMUX1_ST reads 1 on USB power and 0 on the bus, and PMUX2_ST reads 1 with the M.2
@@ -423,7 +424,7 @@ own.
 
 | Item | Value |
 |------|-------|
-| Directory | `/data/log`, made when missing; `-l` of `bac-sbc`, `BAC_LOG_DIR` of `bac-sbc.service` and `bac-event-log-trim.service`, both read from `/data/bac-sbc.env` |
+| Directory | `/data/log`, made at boot by systemd-tmpfiles and owned by the `bac-sbc` user, for which BacSbc cannot make it on `/data`; `-l` of `bac-sbc`, `BAC_LOG_DIR` of `bac-sbc.service` and `bac-event-log-trim.service`, both read from `/data/bac-sbc.env` |
 | File | `ev_<time base>_<seconds>_<microseconds>.com`, a new one at each start and every 1 MiB |
 | Path length | At most `FW_CMD_STRING_MAX_SIZE` (40) bytes, the size of a command string, so `FileDownlink.SendFile` takes it: a `static_assert` holds for the default directory and a longer `-l` logs a warning at start |
 | Budget | 64 MiB, `BAC_LOG_BUDGET` of `bac-event-log-trim.service`, also read from `/data/bac-sbc.env`: `bac-event-log-trim.timer` runs `bac-event-log-trim` an hour, removing the oldest files over it; by size since a clock set after boot would age every file at once |
@@ -462,7 +463,7 @@ systemd service. The whole platform is delivered and updated as an A/B image.
 | SquashFS | `squashfs.cfg` | `CONFIG_SQUASHFS` so RAUC can mount plain bundles |
 | Root access | `BAC_DEV_IMAGE` (`layer.conf`, default `"1"`), `core-image-minimal.bbappend` | `ssh-server-openssh` always; with `"1"` a development image, `empty-root-password`, `allow-empty-password` and `allow-root-login`, labelled in `/etc/issue`, `/etc/motd` and the bundle's description; with `"0"` root is locked and logs in only over SSH with a key in `/data/ssh/authorized_keys` |
 | Power key | `bac-power-key.cfg` | `gpio-keys` built in for the CM5's `pwr_button` (PWR_BUT, SW101 on the carrier): a short press is `KEY_POWER`, which systemd-logind takes as a poweroff; held for more than 5 s, the PMIC cuts the power whatever the image does |
-| Flight SW | `bac-fprime` (#77) | packages the prebuilt aarch64 BacSbc binary, autostarts via `bac-sbc.service` after systemd-networkd, without waiting for `network-online.target`: BacSbc retries the GDS itself, so a board without a network starts it at once |
+| Flight SW | `bac-fprime` (#77) | packages the prebuilt aarch64 BacSbc binary, autostarts via `bac-sbc.service` after systemd-networkd, without waiting for `network-online.target`: BacSbc retries the GDS itself, so a board without a network starts it at once. BacSbc runs as the `bac-sbc` system user, not root: in the `spi`, `gpio` and `video` groups, to which `99-bac-sbc.rules` gives `/dev/spidev*` and the RP1's gpiochip, by its driver `pinctrl-rp1` (the BNO086 and its lines), while the TCAL9538's stays root's, since A_3V3_BKP_EN, HDRM_EN and RF_EN on it are the EPS's; with `LimitRTPRIO=99`, so the F Prime tasks keep their SCHED_RR priorities; with `NoNewPrivileges=yes`, so nothing it starts gains privileges through a setuid binary; and in `/data/bac-sbc`, where the topology's relative `PrmDb.dat` and `./DpCat` land. systemd-tmpfiles gives it `/data/images`, `/data/log` and `/data/bac-sbc`; `/data` and `/data/bac-sbc.env` stay root's |
 | Networking | `bac-net` (#78) | DHCP on eth0 and wlan0, with the MAC as the client ID and eth0's route first, WiFi (wlan0, CYW43455/brcmfmac), `bac-can1` and `bac-can2` bring-up via systemd-networkd, named by chip select in `10-bac-can1.link` and `11-bac-can2.link`; the image's `.network` files are in `/usr/lib/systemd/network`, and `bac-net-data` links each `/data/network/*.network` into `/run/systemd/network`, where it replaces the file of the same name |
 | Bring-up | `packagegroup-bac-bringup` | can-utils, i2c-tools, libgpiod-tools, spitools, nvme-cli, pciutils, usbutils, ethtool, memtester, and v4l-utils and media-ctl for the cameras, for the bench; not in the flight image, added with `IMAGE_INSTALL:append = " packagegroup-bac-bringup"` in `local.conf` |
 

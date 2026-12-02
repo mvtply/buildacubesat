@@ -86,10 +86,11 @@ with open(os.path.join(YOCTO, "fprime", "files", "bac-sbc.env.example"), encodin
         wrong.append("the example must not pin the CAN interfaces, so a new board follows the image's names")
 
 pre = [v for v in value(service, "Service", "ExecStartPre") if "/data/bac-sbc.env" in v]
-if len(pre) != 1 or not pre[0].startswith("-"):
+prefixes = re.match(r"[-+@:!]*", pre[0]).group(0) if pre else ""
+if len(pre) != 1 or "-" not in prefixes:
     wrong.append("bac-sbc.service must migrate /data/bac-sbc.env once per start, ignoring a missing file")
 else:
-    command = pre[0][1:].replace("$$", "$")
+    command = pre[0][len(prefixes):].replace("$$", "$")
     if migrate(command, OLD_ENV) != MIGRATED:
         wrong.append("the migration must comment out the kernel names an old example seeded")
     for text in KEPT:

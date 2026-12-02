@@ -24,11 +24,18 @@ SRC_URI = " \
     file://bac-event-log-trim \
     file://bac-event-log-trim.service \
     file://bac-event-log-trim.timer \
+    file://99-bac-sbc.rules \
 "
 
-inherit systemd
+inherit systemd useradd
 SYSTEMD_SERVICE:${PN} = "bac-sbc.service bac-event-log-trim.timer"
 SYSTEMD_AUTO_ENABLE = "enable"
+
+USERADD_PACKAGES = "${PN}"
+GROUPADD_PARAM:${PN} = "--system spi; --system gpio"
+# spi and gpio for the BNO086 on /dev/spidev1.0 and its gpiochip0 lines, video for the cameras.
+USERADD_PARAM:${PN} = "--system --user-group --groups spi,gpio,video --home-dir /data/bac-sbc --no-create-home \
+                       --shell /sbin/nologin bac-sbc"
 
 RDEPENDS:${PN} = "libstdc++ jpeg-tools"
 
@@ -79,6 +86,9 @@ do_install() {
     # GDS config template, seeded to /data/bac-sbc.env on first boot (tmpfiles).
     install -d ${D}${datadir}/bac
     install -m 0644 ${WORKDIR}/bac-sbc.env.example ${D}${datadir}/bac/bac-sbc.env.example
+
+    install -d ${D}${nonarch_base_libdir}/udev/rules.d
+    install -m 0644 ${WORKDIR}/99-bac-sbc.rules ${D}${nonarch_base_libdir}/udev/rules.d/
 }
 
 FILES:${PN} = " \
@@ -92,4 +102,5 @@ FILES:${PN} = " \
     ${nonarch_libdir}/tmpfiles.d/bac-fprime-dirs.conf \
     ${systemd_unitdir}/system-preset/90-bac.preset \
     ${datadir}/bac/bac-sbc.env.example \
+    ${nonarch_base_libdir}/udev/rules.d/99-bac-sbc.rules \
 "
