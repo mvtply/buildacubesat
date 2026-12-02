@@ -15,7 +15,7 @@ Subscribe to the [YouTube channel](https://www.youtube.com/@buildacubesat) for p
 | `data/boards.toml` | The boards that have a page of their own, with their folder in bac-hardware |
 | `main.py` | The macros that bring those values into the pages, and the code that finds each board's newest release summary |
 | `mkdocs.yml` | The configuration of the site and its navigation |
-| `overrides/` | The BAC symbol, as the icon in the site header |
+| `overrides/` | The BAC symbol, as the icon in the site header; three theme partials (eyebrow above the title, Lucide date icons, one-line footer) |
 | `ext/` | Not in git: the checkout of bac-hardware that pages pull text from, and `ext/boards/`, the release summaries as the build prepares them |
 | `templates/` | Templates for board READMEs, release summaries, and fabrication and assembly instructions |
 | `content/` | Working files of the video episodes |
@@ -48,12 +48,16 @@ mkdir -p ext && ln -sfn ~/bac/bac-hardware-main ext/bac-hardware
 - A page that is not written yet carries the `stub` macro with what it will hold.
 - Text that belongs to a board stays in its folder in bac-hardware and is pulled in with a snippet line, such as `--8<-- "README.md:board-index"` for a marked section. Such text uses full URLs, because a relative link breaks once the text is shown here.
 - A board page under `docs/reference/boards/` shows the release summary of the board's newest revision, `releases/vXrX.md` in its folder. The build finds the newest one, so a new release needs no change here. A new board needs three things: an entry in `data/boards.toml`, a page (copy an existing one and change the two names) and a line in the navigation of `mkdocs.yml`.
+- A status label is written with the `status` macro, such as `{{ status("TESTING") }}`: it renders the chip of its state (shape, color, word) and stops the build on an unknown label.
+- Callouts use the admonition kinds `note`, `tip`, `warning` and `danger`; they render as info, pass, caution and alarm in the colors of the Interface Design Guide.
 
 Three things under `docs/` and `overrides/` are copies and are not edited here:
 
 - `docs/stylesheets/tokens.css` is generated from the design tokens in [bac-design](https://github.com/buildacubesat/bac-design) by `bac-design-tokens` in [bac-utils](https://github.com/buildacubesat/bac-utils): `uv run --no-sync bac-design-tokens --export ../bac-docs/docs/stylesheets/tokens.css --self-hosted-fonts`.
 - `docs/assets/fonts/` holds Nunito Sans and IBM Plex Mono from bac-design, each under the SIL Open Font License, with the license texts beside them.
 - `overrides/.icons/bac/symbol.svg` is the BAC symbol from bac-design.
+
+The three files in `overrides/partials/` are the theme's own partials with small changes, each named in its first line; compare them with the theme's after a Zensical update.
 
 ## Contributing
 

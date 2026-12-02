@@ -122,6 +122,7 @@ def define_env(env) -> None:
     for name, table in values.items():
         env.variables[name] = table
     labels = [entry["label"] for entry in values["status_labels"]]
+    states = {entry["label"]: entry["state"] for entry in values["status_labels"]}
     with BOARDS.open("rb") as handle:
         entries = tomllib.load(handle)["boards"]
     if not HARDWARE.is_dir():
@@ -131,10 +132,11 @@ def define_env(env) -> None:
 
     @env.macro
     def status(label: str) -> str:
-        """A status label as the guide sets it: uppercase, inline code. An unknown label stops the build."""
+        """A status label as a chip: the shape and fill of its state and the word (Interface Design Guide,
+        Section 2.1). An unknown label stops the build."""
         if label not in labels:
             raise ValueError(f"{label!r} is not a status label (Project & Tooling Guide, Section 2.11)")
-        return f"`{label}`"
+        return f'<span class="bac-chip bac-chip--{states[label]}"><span class="bac-chip__shape"></span>{label}</span>'
 
     @env.macro
     def stub(holds: str) -> str:
@@ -143,7 +145,7 @@ def define_env(env) -> None:
 
     @env.macro
     def status_table() -> str:
-        return _table(["Label", "Meaning"], [[f"`{e['label']}`", e["meaning"]] for e in values["status_labels"]])
+        return _table(["Label", "Meaning"], [[status(e["label"]), e["meaning"]] for e in values["status_labels"]])
 
     @env.macro
     def repo_table() -> str:
@@ -165,7 +167,7 @@ def define_env(env) -> None:
         board = boards[page]
         rows = [
             f"- **Revision**: {board['heading']}",
-            f"- **Status**: `{board['status']}`",
+            f"- **Status**: {status(board['status'])}",
         ]
         if board["subsystem"]:
             rows.append(f"- **Subsystem**: {board['subsystem']}")
@@ -189,7 +191,7 @@ def define_env(env) -> None:
     @env.macro
     def board_table() -> str:
         rows = [
-            [f"[{b['name']}]({b['page']}.md)", b["release"], f"`{b['status']}`", b["subsystem"]]
+            [f"[{b['name']}]({b['page']}.md)", f"`{b['release']}`", status(b["status"]), b["subsystem"]]
             for b in boards.values()
         ]
         return _table(["Board", "Revision", "Status", "Subsystem"], rows)

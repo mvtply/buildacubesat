@@ -63,30 +63,37 @@ license = "MIT"
 # there is repeated here.
 [[status_labels]]
 label = "DEVELOPMENT"
+state = "planned"
 meaning = "Design in progress, no release; do not order"
 
 [[status_labels]]
 label = "TESTING"
+state = "info"
 meaning = "Released for testing, or samples ordered; may change before release"
 
 [[status_labels]]
 label = "RELEASED"
+state = "nominal"
 meaning = "Tested; works as expected"
 
 [[status_labels]]
 label = "DEPRECATED"
+state = "caution"
 meaning = "Works, but superseded; no further revisions"
 
 [[status_labels]]
 label = "DO NOT USE"
+state = "alarm"
 meaning = "Known defect; do not build or order"
 
 [[status_labels]]
 label = "ARCHIVED"
+state = "planned"
 meaning = "Moved out of the repository with the yearly archive; its releases remain"
 
 [[status_labels]]
 label = "EXTERNAL"
+state = "info"
 meaning = "Third-party item; no design files in BAC"
 
 # Fasteners and torques of the structure. The bac-structure README is the source; a change there is

@@ -10,20 +10,38 @@ repo_url: https://codeberg.org/buildacubesat-project/bac-docs
 repo_name: buildacubesat-project/bac-docs
 edit_uri: _edit/main/docs/
 copyright: >-
-  Build a CubeSat by nihil.space GmbH · Text licensed under CC BY-SA 4.0 ·
-  <a href="https://buildacubesat.space/policies/legal-notice">Legal Notice</a>
+  <a href="https://buildacubesat.space">Build a CubeSat</a> by nihil.space GmbH · Content licensed under
+  CC BY-SA 4.0 · <a href="https://buildacubesat.space/policies/legal-notice">Legal Notice</a>
 
 docs_dir: docs
 strict: true
 
 theme:
   name: material
-  custom_dir: overrides       # holds only the BAC symbol, as an icon
+  custom_dir: overrides       # the BAC symbol as an icon; partials: content (eyebrow), source-file (Lucide), copyright (one line)
   language: en
   font: false                 # fonts are self-hosted, see docs/stylesheets/fonts.css
   icon:
     logo: bac/symbol          # overrides/.icons/bac/symbol.svg, inlined so it takes the text color
-    repo: fontawesome/brands/git-alt
+    repo: lucide/git-branch   # Lucide throughout (Identity Guide, Section 8)
+    edit: lucide/pencil
+    view: lucide/eye
+    search: lucide/search
+    menu: lucide/menu
+    close: lucide/x
+    copy: lucide/copy
+    previous: lucide/arrow-left
+    next: lucide/arrow-right
+    top: lucide/arrow-up
+    admonition:               # the warning takes the caution triangle
+      note: lucide/info
+      info: lucide/info
+      tip: lucide/circle-check
+      success: lucide/circle-check
+      warning: lucide/triangle-alert
+      caution: lucide/triangle-alert
+      danger: lucide/octagon-alert
+      failure: lucide/octagon-alert
   palette:                    # follows the system setting; the colors come from tokens.css
     - media: "(prefers-color-scheme: light)"
       scheme: default
