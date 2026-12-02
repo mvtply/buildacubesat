@@ -2,7 +2,7 @@
 
 **Subsystem**: MCU<br>
 **Status**: `DEVELOPMENT`<br>
-**Docs**: [bac.page/f405](https://bac.page/f405) (planned)
+**Docs**: [bac.page/micromod-f405-v1r1](https://bac.page/micromod-f405-v1r1) (planned)
 
 **Design Files**:
 - **Version**: v1r1
