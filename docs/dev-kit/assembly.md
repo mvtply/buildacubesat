@@ -19,5 +19,3 @@ Until then, the fastener lengths and torques are under [Structure Parts and Fast
 | Zm end | [{{ boards["sbc-cm5-carrier"].name }}](../reference/boards/sbc-cm5-carrier.md), the large node | Interconnect 20 mm |
 | Zm end | Utility Breadboard | – |
 | Zm end | End Plate | – |
-
-At each Z end, four Deployment Switch Pocket Nut Inserts sit in the switch pockets of the rails and hold the nuts for the end piece, and a Handling Fixture 2U goes on the end.
