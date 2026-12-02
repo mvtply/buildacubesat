@@ -153,6 +153,21 @@ image, kernel 6.6.63-v8-16k):
 > `large-node/fprime/build-artifacts/aarch64-linux/` (it expects the repo next to the
 > Yocto workspace). Run step 2 before building.
 
+The CM5 takes its Wi-Fi antenna from `config.txt`, at boot only. The machine
+conf picks its PCB antenna (`BAC_RPI_WIFI_ANT ?= "ant1"`); a CM5 with an
+antenna on its U.FL connector needs `BAC_RPI_WIFI_ANT = "ant2"` in
+`conf/local.conf`. On the v2 carrier the PCB antenna sits over the board's
+ground planes, which the CM5 datasheet (section 4.1.2) advises against, but it
+serves on the bench. The carrier's Ethernet port J401 is 10/100 on a 4-pin
+PicoBlade, with no magnetics on the board: a plain PicoBlade-to-RJ45 cable into
+a normal switch or PC port works, since the port at the other end carries them,
+and the carrier side has no galvanic isolation (carrier README section 6.8;
+Botblox sells such cables). It takes DHCP like Wi-Fi, with eth0's route first,
+and is the steadier link for SSH and the GDS tunnel. Where Wi-Fi through the PCB
+antenna is weak, an antenna on the CM5's U.FL connector, with `dtparam=ant2` in
+`/data/boot/config-user.txt`, gives a better link; Raspberry Pi's antenna kit is
+the certified one, but others will work too.
+
 Build:
 
 ```bash

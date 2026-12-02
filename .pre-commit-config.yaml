@@ -105,6 +105,15 @@ repos:
 
   - repo: local
     hooks:
+      - id: wifi-antenna-test
+        name: CM5 Wi-Fi antenna in config.txt test
+        entry: python3 scripts/wifi-antenna-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/wifi-antenna-test\.py|large-node/yocto/meta-bac/conf/machine/bac-cm5-carrier\.conf)$
+
+  - repo: local
+    hooks:
       - id: check-wire-structs
         name: packed struct size assertion
         entry: python3 scripts/check-wire-structs.py
