@@ -46,6 +46,7 @@ Consolidated from the EPS v2r3, CM5 carrier v2r1, buck module v2r2, charger modu
 | 36 | All | Preferred defaults | 22n 0805 C0G and 47n 1206 C0G timing options become defaults in each grade. 10u 1210 defaults are 50 V in both grades: dev `CC1210KKX7R9BB106` (X7R), flight `GCJ32EC71H106KA01L` (soft-termination X7S, conditional on an effective-capacitance check, section 3.1). The 25 V flight rows `GCJ32ER71E106KA18L` (soft X7R, manufacturer approval sheet still needed) and `C1210C106K3RACAUTO` (standard X7R) stay alternatives for rails up to 5 V. Match the exact footprint; no package migration is automatic. | Accepted for catalog selection; stated conditions apply |
 | 37 | All | Catalog accuracy and cleanup | Represent 4p7 ±0.1 pF as tolerance fraction 0.02127659574468085. Fill the two 22n 0805 maximum heights with 1.2 mm from the existing 1.1 ±0.1 mm part data. Remove superseded flight output proposal T598B476M010ATE070; keep the legacy dev part. Update exact shunt cut-tape sourcing and consolidate transient/duplicated notes. Preserve IDs, schemas, unresolved checks and the proposed status of decision 25. | Accepted |
 | 38 | Buck C1, C2 | Ceramic input-capacitance requirement | TPSM5D1806 SLUSDV8B 7.3.6 requires at least 88 µF of ceramic input capacitance (4 × 22 µF or 2 × 47 µF), placed at both VIN sides. Polymer bulk does not replace that ceramic network. Verify the actual board input capacitors and conditions separately; output requirements remain in decision 34. | Requirement confirmed; board check open |
+| 39 | MicroMod processor STM32F405 C7, C8, C16 | 0402 where 0603 is not needed | Manuel, 2026-12-02: parts that do not need 0603 go to 0402. 4p7 C0G 0402 keeps ±0.1 pF (dev `CQ0402BRNPO9BN4R7`, LCSC C577382; flight `GCM1555C1H4R7BA16D`, sourcing open). 1u 0402 dev `CC0402KRX5R6BB105` (X5R 10 V, LCSC C106254) – about half its capacitance remains at 3.3 V bias, enough for VDDA decoupling; flight `GCM155C71A105KE38D` (X7S 10 V, AEC-Q200), sourcing open. | Rows added |
 
 ## 2. Sourcing items
 
@@ -55,6 +56,7 @@ The CSVs own current supplier codes. [README section 7](README.md#7-open-items) 
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.6.2 | 2026-12-02 | Decision 39 added: 0402 for parts that do not need 0603 (4p7 C0G, 1u) |
 | v0.6.1 | 2026-11-23 | Decision 14: flight 10p 0402 released for the CM5 carrier v2r2 |
 | v0.6.0 | 2026-11-11 | Decisions 36–38 added: preferred defaults, catalog accuracy and cleanup, buck ceramic input requirement; decisions 6, 32, 33 and 35 annotated; sourcing table replaced by a pointer to the CSVs and README section 7 |
 | v0.5.0 | 2026-11-09 | Decision 35 added: Littelfuse L4CA/L4CC shunts replace TFT, 2m removed; decisions 17, 18 and 29 superseded; sourcing table updated |

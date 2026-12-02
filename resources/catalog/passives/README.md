@@ -91,6 +91,8 @@ Sorted by value, package, grade and role. Ratings are manufacturer values; apply
 
 | Value | Pkg | Grade | Role | MPN | Dielectric | V | Tol. | Term. | Qual. | Status | LCSC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4p7 | 0402 | dev | default | `CQ0402BRNPO9BN4R7` | C0G | 50 | ±0.1 pF | standard | commercial | active | C577382 |
+| 4p7 | 0402 | flight | default | `GCM1555C1H4R7BA16D` | C0G | 50 | ±0.1 pF | standard | aec-q200 | sourcing-open |  |
 | 4p7 | 0603 | dev | default | `CC0603BRNPO9BN4R7` | C0G | 50 | ±0.1 pF | standard | commercial | active | C327022 |
 | 4p7 | 0603 | flight | default | `GCM1885C1H4R7BA16D` | C0G | 50 | ±0.1 pF | standard | aec-q200 | active | C5749586 |
 | 10p | 0402 | dev | default | `CC0402JRNPO9BN100` | C0G | 50 | 5 % | standard | commercial | active | C106199 |
@@ -133,6 +135,8 @@ Sorted by value, package, grade and role. Ratings are manufacturer values; apply
 | 0.22u | 0603 | flight | alternative | `GCM188R71E224KA55D` | X7R | 25 | 10 % | standard | aec-q200 | active | C161217 |
 | 0.47u | 0603 | dev | default | `CC0603KRX7R8BB474` | X7R | 25 | 10 % | standard | commercial | active | C326058 |
 | 0.47u | 0603 | flight | default | `GCM188R71E474KA64D` | X7R | 25 | 10 % | standard | aec-q200 | active | C161219 |
+| 1u | 0402 | dev | default | `CC0402KRX5R6BB105` | X5R | 10 | 10 % | standard | commercial | active | C106254 |
+| 1u | 0402 | flight | default | `GCM155C71A105KE38D` | X7S | 10 | 10 % | standard | aec-q200 | sourcing-open |  |
 | 1u | 0603 | dev | default | `CC0603KRX7R8BB105` | X7R | 25 | 10 % | standard | commercial | active | C106858 |
 | 1u | 0603 | flight | default | `GCJ188R71E105KA01D` | X7R | 25 | 10 % | soft | aec-q200 | active | C908553 |
 | 1u | 0603 | flight | alternative | `GCM188R71E105KA64D` | X7R | 25 | 10 % | standard | aec-q200 | active | C85862 |
@@ -325,6 +329,7 @@ Numbers are plain and unformatted; display formatting (thousands separator, perc
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.5.3 | 2026-12-02 | 4p7 0402 C0G (dev `CQ0402BRNPO9BN4R7`, flight `GCM1555C1H4R7BA16D` sourcing-open) and 1u 0402 (dev `CC0402KRX5R6BB105`, flight `GCM155C71A105KE38D` sourcing-open) for the MicroMod processor STM32F405 v1r1 (decision 39) |
 | v0.5.2 | 2026-12-01 | 2R7 0603 dev row (`RC0603FR-072R7L`) for the FS1603 VIN filter on the CM5 carrier v2r2; no flight row yet |
 | v0.5.1 | 2026-11-23 | Flight 10p 0402 `GCM1555C1H100FA16D` active, released for the CM5 carrier v2r2 (decision 14) |
 | v0.5.0 | 2026-11-11 | One preferred row per value, package and grade (decision 36): 22n 0805 and 47n 1206 C0G defaults, 10u 1210 at 50 V in both grades; 4p7 tolerance as the exact fraction of ±0.1 pF and the 22n 0805 heights (decision 37); Littelfuse cut-tape DigiKey codes; superseded 47u 1411 flight proposal removed; TPSM5D1806 ceramic input requirement (decision 38); sections 2, 3 and 7 rewritten; tables regenerated |
