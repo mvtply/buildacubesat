@@ -174,7 +174,11 @@ def define_env(env) -> None:
 
     @env.macro
     def fastener_table() -> str:
-        rows = [[f["joint"], f["development"], f.get("flight", f["development"])] for f in values["fasteners"]]
+        def flight(f: dict) -> str:
+            value = f.get("flight", f["development"])
+            return "Not for flight" if value == "none" else value
+
+        rows = [[f["joint"], f["development"], flight(f)] for f in values["fasteners"]]
         return _table(["Joint", "Development", "Flight"], rows)
 
     @env.macro

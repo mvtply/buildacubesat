@@ -106,6 +106,7 @@ flight = "16 mm"
 [[fasteners]]
 joint = "Rail to PCB holder (FDM)"
 development = "14 mm"
+flight = "none"           # printed holders are for development only; flight uses the clamps
 
 [[fasteners]]
 joint = "Rail to EPS bay (nut)"
@@ -122,6 +123,11 @@ development = "14 mm"
 [[fasteners]]
 joint = "EPS PCB to EPS bay"
 development = "30 mm"
+
+[[fasteners]]
+joint = "Handling fixture to rail (axial, into the nut insert)"
+development = "30 mm"
+flight = "none"
 
 # Starting values for the flight bolts, lubricated threads; not confirmed by test yet.
 [[torques]]
