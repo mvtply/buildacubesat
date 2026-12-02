@@ -1,0 +1,322 @@
+# What ships in Dev Kit v1r1, from the kit list of 2026-11-30. Read by main.py for the In the Box page.
+#
+# A board names its page in data/boards.toml and takes its revision, status and release from its newest
+# release summary, so it is written down once. Every other item carries its own revision, status and link.
+# `quantity` counts single pieces: a set of four rails is 4. Shipping materials are not listed.
+
+kit = "Dev Kit v1r1"
+
+[[groups]]
+id = "boards"
+title = "Boards"
+intro = "Assembled, apart from the two breadboards."
+
+[[groups]]
+id = "interconnects"
+title = "bacBus Interconnects"
+intro = "Passive boards that join two stacked boards on the bus; the length names the spacing between the two boards."
+
+[[groups]]
+id = "structure"
+title = "Structure"
+intro = "Machined aluminum (6061-T6), from bac-structure."
+
+[[groups]]
+id = "printed"
+title = "Printed Parts"
+intro = "FDM, PLA."
+
+[[groups]]
+id = "fasteners"
+title = "Fasteners"
+intro = "A2 stainless steel, socket head bolts. The counts include spares."
+
+[[groups]]
+id = "tools"
+title = "Tools"
+
+[[groups]]
+id = "spares"
+title = "Spares"
+intro = "Other lengths and spare parts, for your own stack."
+
+[[groups]]
+id = "storage"
+title = "Storage and Handling"
+intro = "Printed, PLA. The kit ships in them; keep them."
+
+# Boards
+
+[[items]]
+group = "boards"
+board = "eps-main-board"
+quantity = 1
+note = "Switches, battery receptacles and jumpers fitted"
+
+[[items]]
+group = "boards"
+board = "eps-battery-contact"
+quantity = 2
+note = "A pair for the 2S2P pack, contact pins fitted"
+
+[[items]]
+group = "boards"
+board = "eps-buck-module"
+quantity = 1
+
+[[items]]
+group = "boards"
+board = "eps-charger-module"
+quantity = 1
+
+[[items]]
+group = "boards"
+board = "mcu-micromod-carrier"
+quantity = 2
+note = "One per small node"
+
+[[items]]
+group = "boards"
+board = "sbc-cm5-carrier"
+quantity = 1
+note = "BOOTLDR switch fitted"
+
+[[items]]
+group = "boards"
+name = "Utility Breadboard"
+quantity = 2
+revision = "v2r2"
+status = "RELEASED"
+url = "https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-breadboard-v2r2"
+note = "Bare PCBs; both go in the stack"
+
+# bacBus interconnects
+
+[[items]]
+group = "interconnects"
+name = "Interconnect 20 mm"
+quantity = 4
+revision = "v2r3"
+status = "RELEASED"
+url = "https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/bacbus-interconnect-20mm-v2r3"
+
+[[items]]
+group = "interconnects"
+name = "Interconnect 40 mm"
+quantity = 1
+revision = "v2r3"
+status = "RELEASED"
+url = "https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/bacbus-interconnect-40mm-v2r3"
+
+# Structure
+
+[[items]]
+group = "structure"
+name = "Rail 2U"
+quantity = 4
+revision = "v2r1"
+status = "RELEASED"
+url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-2U-v2r1"
+
+[[items]]
+group = "structure"
+name = "EPS Bay"
+quantity = 1
+revision = "v4r3"
+status = "RELEASED"
+url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-v4r3"
+
+[[items]]
+group = "structure"
+name = "End Frame"
+quantity = 1
+revision = "v1r1"
+status = "RELEASED"
+url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-v1r1"
+
+[[items]]
+group = "structure"
+name = "End Plate"
+quantity = 1
+revision = "v1r1"
+status = "RELEASED"
+url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-plate-v1r1"
+
+# Printed parts
+
+[[items]]
+group = "printed"
+name = "EPS Bay Insert"
+quantity = 4
+revision = "v3r1"
+status = "RELEASED"
+url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-insert-v3r1"
+
+[[items]]
+group = "printed"
+name = "EPS Bay Insert Standoff"
+quantity = 4
+revision = "v3r1"
+status = "RELEASED"
+url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-insert-standoff-v3r1"
+
+[[items]]
+group = "printed"
+name = "PCB Holder 50 mm"
+quantity = 8
+revision = "v1r1"
+status = "RELEASED"
+url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-fdm-v1r1"
+
+[[items]]
+group = "printed"
+name = "18650 Dummy"
+quantity = 4
+revision = "v1r1"
+status = "DEVELOPMENT"
+url = "https://codeberg.org/buildacubesat-project/bac-structure/issues/10"
+link = "bac-structure#10"
+note = "Stand-ins for the cells"
+
+# Fasteners
+
+[[items]]
+group = "fasteners"
+name = "M2.5 × 5 bolt"
+quantity = 5
+
+[[items]]
+group = "fasteners"
+name = "M2.5 washer"
+quantity = 5
+
+[[items]]
+group = "fasteners"
+name = "M3 × 10 bolt"
+quantity = 10
+
+[[items]]
+group = "fasteners"
+name = "M3 × 14 bolt"
+quantity = 50
+
+[[items]]
+group = "fasteners"
+name = "M3 × 30 bolt"
+quantity = 10
+
+[[items]]
+group = "fasteners"
+name = "M3 nut"
+quantity = 50
+
+[[items]]
+group = "fasteners"
+name = "M3 washer"
+quantity = 80
+
+# Tools
+
+[[items]]
+group = "tools"
+name = "Hex key 2 mm"
+quantity = 1
+note = "For the M2.5 bolts"
+
+[[items]]
+group = "tools"
+name = "Hex key 2.5 mm"
+quantity = 1
+note = "For the M3 bolts"
+
+[[items]]
+group = "tools"
+name = "Alignment shim"
+quantity = 5
+note = "Brass flat stock, 1.5 × 3 × 30 mm"
+
+[[items]]
+group = "tools"
+name = "Utility SWD Breakout"
+quantity = 1
+revision = "v1r1"
+status = "DEVELOPMENT"
+url = "https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/utilities/swd-breakout"
+link = "design files"
+note = "The 10-pin debug cable to 2.54 mm pins"
+
+[[items]]
+group = "tools"
+name = "SWD ribbon cable"
+quantity = 1
+note = "10-pin, 1.27 mm, 150 mm"
+
+# Spares
+
+[[items]]
+group = "spares"
+name = "Interconnect 25 mm"
+quantity = 2
+revision = "v2r3"
+status = "RELEASED"
+url = "https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/bacbus-interconnect-25mm-v2r3"
+
+[[items]]
+group = "spares"
+name = "Interconnect 40 mm"
+quantity = 1
+revision = "v2r3"
+status = "RELEASED"
+url = "https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/bacbus-interconnect-40mm-v2r3"
+
+[[items]]
+group = "spares"
+name = "Interconnect 45 mm"
+quantity = 1
+revision = "v2r3"
+status = "RELEASED"
+url = "https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/bacbus-interconnect-45mm-v2r3"
+
+[[items]]
+group = "spares"
+name = "PCB Holder 30 mm"
+quantity = 8
+revision = "v1r1"
+status = "RELEASED"
+url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-fdm-v1r1"
+
+[[items]]
+group = "spares"
+name = "EPS Bay Insert Standoff"
+quantity = 4
+revision = "v3r1"
+status = "RELEASED"
+url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-insert-standoff-v3r1"
+
+# Storage and handling
+
+[[items]]
+group = "storage"
+name = "Storage case"
+quantity = 1
+note = "A 5F sustainer with a 1F drawer"
+
+[[items]]
+group = "storage"
+name = "Handling fixtures 2U"
+quantity = 1
+revision = "v1r1"
+status = "DEVELOPMENT"
+url = "https://codeberg.org/buildacubesat-project/bac-structure/issues/10"
+link = "bac-structure#10"
+note = "Hold the assembled 2U stack"
+
+[[items]]
+group = "storage"
+name = "Deployment switch pocket insert"
+quantity = 1
+revision = "v1r1"
+status = "DEVELOPMENT"
+url = "https://codeberg.org/buildacubesat-project/bac-structure/issues/10"
+link = "bac-structure#10"
+note = "Fills the switch pocket of a rail for transport"

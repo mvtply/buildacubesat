@@ -1,6 +1,18 @@
 # Dev Kit
 
-Dev Kit v1 is the first BAC development kit: development hardware for the bench, not flight hardware. The [product page]({{ links.devkit }}) has availability.
+Dev Kit v1 is a 2U CubeSat stack for the bench. It has four nodes – the electrical power system (EPS), two more small nodes and a large node – joined by the bacBus and held in the aluminum structure. With it you can build and flash Rocinante, the flight software, run the nodes together over CAN, and add boards of your own to the bus.
+
+It is development hardware, not flight hardware. Its boards are in testing – they carry the {{ status("TESTING") }} label, and their open items are listed on each [board page](../reference/boards/index.md). The [product page]({{ links.devkit }}) has the price and availability.
+
+## What Is in the Stack
+
+| Node | Board | Runs ([Node Classes](../architecture/node-classes.md)) |
+| --- | --- | --- |
+| EPS | [{{ boards["eps-main-board"].name }}](../reference/boards/eps-main-board.md) with a charger and a buck module, on a 2S2P pack of 18650 cells | Zephyr, with the Rocinante EPS firmware |
+| Small node, twice | [{{ boards["mcu-micromod-carrier"].name }}](../reference/boards/mcu-micromod-carrier.md) with a MicroMod processor board | Zephyr |
+| Large node | [{{ boards["sbc-cm5-carrier"].name }}](../reference/boards/sbc-cm5-carrier.md) with a Raspberry Pi Compute Module 5 | Linux and NASA F Prime |
+
+The processor boards, the Compute Module and the cells are not in the box: see [Bring Your Own](bring-your-own.md).
 
 ## In This Section
 

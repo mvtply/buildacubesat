@@ -13,6 +13,7 @@ Subscribe to the [YouTube channel](https://www.youtube.com/@buildacubesat) for p
 | `docs/` | The pages of the site, in Markdown |
 | `data/values.toml` | Values that more than one page uses: links, repositories, status labels, fastener lengths and torques |
 | `data/boards.toml` | The boards that have a page of their own, with their folder in bac-hardware |
+| `data/dev-kit.toml` | What ships in the Dev Kit, for the In the Box page; a board takes its revision and status from its board page |
 | `main.py` | The macros that bring those values into the pages, and the code that finds each board's newest release summary |
 | `mkdocs.yml` | The configuration of the site and its navigation |
 | `overrides/` | The BAC symbol, as the icon in the site header; three theme partials (eyebrow above the title, Lucide date icons, one-line footer) |
