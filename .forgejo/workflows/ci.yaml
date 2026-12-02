@@ -121,6 +121,7 @@ jobs:
             smoke_endpoint: 2
             rf_en_latch: 'y'
             dtc_overlay: small-node/tests/lr2021_compile/board.overlay
+          # The T2 to T5 scenarios do not depend on the board, so the reference board alone builds them.
           - board: micromod_stm32f405
             overlay: weact_t2_server.conf
           - board: micromod_stm32f405
@@ -137,30 +138,10 @@ jobs:
             overlay: weact_t5_a.conf
           - board: micromod_stm32f405
             overlay: weact_t5_b.conf
-          - board: micromod_stm32f405
-            overlay: weact_test.conf
           - board: stm32f405_core
             overlay: node_a.conf
           - board: stm32f405_core
             overlay: node_b.conf
-          - board: stm32f405_core
-            overlay: weact_t2_server.conf
-          - board: stm32f405_core
-            overlay: weact_t2_client.conf
-          - board: stm32f405_core
-            overlay: weact_t3_a.conf
-          - board: stm32f405_core
-            overlay: weact_t3_b.conf
-          - board: stm32f405_core
-            overlay: weact_t4_server.conf
-          - board: stm32f405_core
-            overlay: weact_t4_client.conf
-          - board: stm32f405_core
-            overlay: weact_t5_a.conf
-          - board: stm32f405_core
-            overlay: weact_t5_b.conf
-          - board: stm32f405_core
-            overlay: weact_test.conf
           - board: eps_stm32f405
             overlay: eps_node.conf
           - board: eps_stm32f405

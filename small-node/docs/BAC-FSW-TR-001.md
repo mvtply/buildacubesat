@@ -1,7 +1,7 @@
 # CSP over CAN PoC Test Report
 
 **Document ID:** BAC-FSW-TR-001
-**Version:** 0.1.0 (Draft)
+**Version:** 0.1.1 (Draft)
 **License:** CC BY-SA 4.0
 
 ---
@@ -640,6 +640,9 @@ west build -b stm32f405_core app -d app/build_weact_a \
      -DPython3_EXECUTABLE=/usr/local/bin/python3.11
 ```
 
+`weact_test.conf` has since been removed: it set the same three options as `node_b.conf`, which
+builds the same T1 client image.
+
 ### 7.2 Flash
 
 ```bash
@@ -730,3 +733,4 @@ graph TB
 | Version | Date | Author | Changes |
 |---|---|---|---|
 | 0.1.0 | 2026-03-22 | Gui | Initial release – T1–T5 hardware validation results |
+| 0.1.1 | 2026-11-30 | Gui | §7.1 `weact_test.conf` is gone; `node_b.conf` builds the same image |

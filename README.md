@@ -188,7 +188,7 @@ covered by `.gitignore`.
 After the workspace is initialized, build a board target with:
 
 ```bash
-west build -b weact_stm32f405_core small-node/app
+west build -b micromod_stm32f405 small-node/app
 ```
 
 To re-sync after the manifest changes (e.g. after pulling new commits that
