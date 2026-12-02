@@ -177,6 +177,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^(scripts/boot-timeout-test\.py|large-node/docs/BAC-SBC-SDD-001\.md|large-node/yocto/meta-bac/(conf/machine/bac-cm5-carrier\.conf|recipes-bac/rauc-rpi/(bac-boot-timeout\.bb|files/50-bac-(boot-timeout|emergency-reboot)\.conf)))$
+      - id: boot-check-test
+        name: boot check before mark-good test
+        entry: python3 scripts/boot-check-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/boot-check-test\.py|large-node/yocto/meta-bac/recipes-bac/rauc-rpi/files/(bac-boot-check(\.service)?|50-bac-sync\.conf))$
       - id: can-names-test
         name: CAN interface names test
         entry: python3 scripts/can-names-test.py

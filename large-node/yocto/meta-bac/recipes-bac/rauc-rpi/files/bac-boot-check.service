@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+
+[Unit]
+Description=BAC CubeSat: BacSbc and a CAN interface up before RAUC marks the slot good
+After=bac-sbc.service systemd-networkd.service
+Before=boot-complete.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/bac-boot-check
+TimeoutStartSec=3min
+
+[Install]
+RequiredBy=boot-complete.target

@@ -510,12 +510,18 @@ image lacks); the kernel ships SquashFS to mount them. The update flow:
 ```
 rauc install <bundle>   # writes the inactive slot, arms tryboot
 reboot                  # WARM reboot: firmware tryboots into the new slot
-rauc status             # confirm "Booted from rootfs.1 (B)"
-rauc status mark-good   # commit the slot; autoboot.txt flips permanently
+rauc status             # "Booted from rootfs.1 (B)", and "Activated" once it is good
 ```
 
-On a successful boot `tryboot_a_b=1` makes the firmware commit the swap and the
-previous slot is preserved for rollback. Persistent data lives in `/data`, so it
+RAUC's `rauc-mark-good.service` commits the slot, rewriting `autoboot.txt`, once
+`boot-complete.target` is reached, and `bac-boot-check.service` holds that target:
+it passes when `bac-sbc` has run with no restart and `bac-can1` or `bac-can2` has
+been up, together, for 30 s, within 120 s. When it fails on the first boot of an
+update, the tryboot that `/chosen/bootloader/tryboot` reports, it reboots, and the
+firmware boots the previous slot. On a boot of a committed slot it only fails, and
+the slot stays as it is. `rauc-mark-good` then syncs, since `/boot` is vfat mounted
+without `sync` and would keep the new `autoboot.txt` in the page cache for up to
+30 s. The previous slot is preserved for rollback. Persistent data lives in `/data`, so it
 survives updates: the WiFi supplicant config, the network files of
 `/data/network`, the camera images, the journal (`/var/log/journal` points to
 `/data/journal`, synced every 15 s and capped at 64 MiB), in `/data/ssh` the SSH

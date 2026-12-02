@@ -337,14 +337,16 @@ rm /data/bac-update-bundle-bac-cm5-carrier-<build>.raucb
   certificate too.
 - `rauc install` does not reboot. Use `reboot`: the one boot into the new slot is armed for a warm
   reboot only, and a power cycle clears it.
-- Keep the power on until `rauc status` shows the new slot under both "Booted from" and "Activated".
-  Its boot status reads good as soon as it has booted, but the board keeps it only once the image has
-  marked it good by itself, after BacSbc and a CAN interface have been up for 30 s, and synced the boot
-  partition; a power cycle before that brings the old slot back, and the bundle has to be installed
-  again. On the dev CM5 that took 37 s from the start of the kernel.
+- Keep the power on until `rauc status` shows the new slot under both "Booted from" and "Activated",
+  and `systemctl is-active rauc-mark-good` says `active`. Its boot status reads good as soon as it has
+  booted, but the board keeps it only once the image has marked it good by itself, after BacSbc and a
+  CAN interface have been up for 30 s, and synced the boot partition, which is when
+  `rauc-mark-good.service` turns active; a power cycle before that brings the old slot back, and the
+  bundle has to be installed again. On the dev CM5 that took 37 s from the start of the kernel.
 - If the board does not come back after the reboot, power it off and on: as long as the new slot has
-  not been marked good, the board boots the old one. A boot that never completes also reboots by
-  itself after 10 minutes, into the old slot.
+  not been marked good, the board boots the old one. A boot that stops short of `multi-user.target`,
+  or sits in emergency mode, also reboots by itself after 10 minutes, into the old slot; with WDT ARM
+  off, as v2r2 ships, a hang before systemd can act needs that power cycle.
 - `/data`, and what lives there, survives the update (step 7).
 
 ---

@@ -1,0 +1,47 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Holds boot-complete.target, and rauc-mark-good behind it, until bac-sbc has run without a restart and a CAN
+# interface has been up, together, for BAC_CHECK_STABLE_S; a failure on an update's tryboot reboots the old slot.
+set -u
+CTL=${BAC_SYSTEMCTL:-systemctl}
+FDTGET=${BAC_FDTGET:-fdtget}
+NET=${BAC_SYSFS_NET:-/sys/class/net}
+WAIT=${BAC_CHECK_WAIT_S:-120}
+STABLE=${BAC_CHECK_STABLE_S:-30}
+
+sbc() {
+    $CTL show -p "$1" --value bac-sbc.service
+}
+
+can_up() {
+    for name in bac-can1 bac-can2; do
+        [ "$(cat "$NET/$name/operstate" 2> /dev/null)" = up ] && return 0
+    done
+    return 1
+}
+
+fail() {
+    echo "bac-boot-check: $1"
+    if [ "$($FDTGET /sys/firmware/fdt /chosen/bootloader tryboot 2> /dev/null)" = 1 ]; then
+        echo "bac-boot-check: the first boot of an update, so back to the previous slot"
+        $CTL --no-block reboot
+    fi
+    exit 1
+}
+
+up=0
+elapsed=0
+# Success is decided right after a sample, so a change in the last second fails too.
+while :; do
+    [ "$(sbc NRestarts)" = 0 ] || fail "bac-sbc restarted"
+    if [ "$(sbc ActiveState)" = active ] && can_up; then
+        [ "$up" -lt "$STABLE" ] || break
+        up=$((up + 1))
+    else
+        up=0
+    fi
+    [ "$elapsed" -lt "$WAIT" ] || fail "bac-sbc and a CAN interface were not up together for $STABLE s within $WAIT s"
+    sleep 1
+    elapsed=$((elapsed + 1))
+done
+echo "bac-boot-check: bac-sbc and a CAN interface up for $STABLE s"

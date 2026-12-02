@@ -29,8 +29,15 @@ conditional (firmware >= 2025-03-10): `boot_partition=2` -> `cmdline-a.txt`
 
 RAUC uses a custom bootloader backend (`bootloader=custom`) that reads/writes
 `autoboot.txt` and sets the one-shot tryboot flag via `vcmailbox`. On a
-successful boot `tryboot_a_b=1` makes the firmware commit the swap, and
-`rauc status mark-good` promotes the slot permanently.
+successful boot `rauc status mark-good`, run by `rauc-mark-good.service`,
+promotes the slot permanently.
+
+`rauc-mark-good.service` waits for `boot-complete.target`, which
+`bac-boot-check.service` (`bac-boot-check.bb`) holds until `bac-sbc` has run with
+no restart and a CAN interface has been up, together, for 30 s, within 120 s. If
+that fails on an update's tryboot, it reboots and the firmware boots the old slot;
+on a committed slot it only fails. A drop-in of `rauc-mark-good.service` syncs
+after the mark, since `/boot` is a vfat mounted without `sync`.
 
 ### Partition layout (`wic/bac-cm5-rauc-fw.wks.in`)
 
@@ -95,10 +102,16 @@ bitbake core-image-minimal bac-update-bundle
 # on the target
 rauc install /path/to/bundle.raucb     # writes the inactive slot, arms tryboot
 reboot                                  # WARM reboot (see note below)
-rauc status                             # -> Booted from rootfs.1 (B)
-rauc status mark-good                   # commit the new slot (auto on healthy boot)
+rauc status                             # -> Booted from rootfs.1 (B), Activated once bac-boot-check passes
+journalctl -u bac-boot-check            # what held or failed the mark
 ```
 
 > **Important:** the tryboot flag is volatile. A cold power-cycle clears it and
 > the board boots the old slot. Always use a **warm reboot** (`reboot`) to
 > confirm an update.
+>
+> If the first boot of an update hangs, that power cycle is the way back: the
+> firmware boots the old slot, since nothing committed the new one. A boot that
+> stops short of `multi-user.target`, or sits in emergency mode, reboots by itself
+> after 10 minutes (`bac-boot-timeout`); with WDT ARM off, as v2r2 ships, a hang
+> before systemd can act has nothing else to reset the board.
