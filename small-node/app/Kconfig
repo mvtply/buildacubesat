@@ -265,7 +265,8 @@ config BAC_PWR_ALERT
 	  and send a bac_pwr_alert to the SBC on BAC_PORT_PWR_ALERT when a limit
 	  is crossed. The alerts go through the queue and the sender thread of
 	  BAC_FDIR, so a check never waits on the bus. Edge-triggered (one
-	  alert per crossing). This is
+	  alert per crossing), re-armed once the reading is back past the
+	  threshold by the BAC_PWR_HYST_* margin. This is
 	  notification only; the hardware UVLO/OCP and the rail-monitor safing
 	  handle protection.
 
@@ -328,6 +329,27 @@ config BAC_PWR_BAT_OV_MV
 config BAC_PWR_OT_MC
 	int "LDO over-temperature threshold (milli-Celsius)"
 	default 70000
+
+config BAC_PWR_HYST_MV
+	int "Voltage alert hysteresis (mV)"
+	default 50
+	range 0 500
+	help
+	  A voltage alert re-arms once the reading is back past its threshold
+	  by this much: the 7200 mV battery alert re-arms at 7250 mV.
+
+config BAC_PWR_HYST_MA
+	int "Over-current alert hysteresis (mA)"
+	default 200
+	range 0 1000
+
+config BAC_PWR_HYST_MC
+	int "Over-temperature alert hysteresis (milli-Celsius)"
+	default 5000
+	range 0 20000
+	help
+	  5 degC, the gap between the default limits of the TMP1075 (75 and
+	  80 degC).
 
 endif # BAC_PWR_ALERT
 

@@ -43,6 +43,18 @@ BUILD_ASSERT((CONFIG_BAC_PWR_OT_MC / 100) <= UINT16_MAX,
 #define OC_3V3_MA MIN(CONFIG_BAC_PWR_3V3_OC_MA, BAC_INA219_CLIP_MA(DT_NODELABEL(ina219_3v3)))
 #define OC_5V_MA  MIN(CONFIG_BAC_PWR_5V_OC_MA, BAC_INA219_CLIP_MA(DT_NODELABEL(ina219_5v)))
 
+BUILD_ASSERT(OC_3V3_MA > CONFIG_BAC_PWR_HYST_MA && OC_5V_MA > CONFIG_BAC_PWR_HYST_MA,
+	     "an over-current alert must be able to re-arm");
+BUILD_ASSERT(CONFIG_BAC_PWR_3V3_UV_MV + CONFIG_BAC_PWR_HYST_MV <
+		     CONFIG_BAC_PWR_3V3_OV_MV - CONFIG_BAC_PWR_HYST_MV,
+	     "3V3 under- and over-voltage bands overlap");
+BUILD_ASSERT(CONFIG_BAC_PWR_5V_UV_MV + CONFIG_BAC_PWR_HYST_MV <
+		     CONFIG_BAC_PWR_5V_OV_MV - CONFIG_BAC_PWR_HYST_MV,
+	     "5V under- and over-voltage bands overlap");
+BUILD_ASSERT(CONFIG_BAC_PWR_BAT_UV_MV + CONFIG_BAC_PWR_HYST_MV <
+		     CONFIG_BAC_PWR_BAT_OV_MV - CONFIG_BAC_PWR_HYST_MV,
+	     "battery under- and over-voltage bands overlap");
+
 static void send_alert(enum bac_pwr_alert_type type, enum bac_pwr_rail rail, uint16_t measured,
 		       uint16_t threshold)
 {
@@ -60,9 +72,9 @@ static void send_alert(enum bac_pwr_alert_type type, enum bac_pwr_rail rail, uin
 }
 
 /* Edge-evaluate one condition: alert once on the OK->active transition, re-arm
- * when it clears. For OT the measured/threshold fields carry deci-Celsius. */
-static void eval(bool active, int bit, enum bac_pwr_alert_type type, enum bac_pwr_rail rail,
-		 uint16_t measured, uint16_t threshold)
+ * once `clear` holds. For OT the measured/threshold fields carry deci-Celsius. */
+static void eval(bool active, bool clear, int bit, enum bac_pwr_alert_type type,
+		 enum bac_pwr_rail rail, uint16_t measured, uint16_t threshold)
 {
 	const uint16_t m = (uint16_t)(1U << bit);
 
@@ -71,7 +83,7 @@ static void eval(bool active, int bit, enum bac_pwr_alert_type type, enum bac_pw
 			active_mask |= m;
 			send_alert(type, rail, measured, threshold);
 		}
-	} else {
+	} else if (clear) {
 		active_mask &= (uint16_t)~m;
 	}
 }
@@ -83,34 +95,43 @@ void bac_pwr_alert_check(void)
 
 	if (bac_ina219_read(BAC_INA219_RAIL_3V3, &r) == 0) {
 		(void)roci_power_check_rail_output(BAC_RAIL_3V3_MAIN, r.bus_mV);
-		eval(r.bus_mV < CONFIG_BAC_PWR_3V3_UV_MV, ALERT_3V3_UV, BAC_PWR_UNDER_VOLTAGE,
-		     BAC_RAIL_3V3_MAIN, r.bus_mV, CONFIG_BAC_PWR_3V3_UV_MV);
-		eval(r.bus_mV > CONFIG_BAC_PWR_3V3_OV_MV, ALERT_3V3_OV, BAC_PWR_OVER_VOLTAGE,
-		     BAC_RAIL_3V3_MAIN, r.bus_mV, CONFIG_BAC_PWR_3V3_OV_MV);
-		eval(r.current_mA > OC_3V3_MA, ALERT_3V3_OC, BAC_PWR_OVER_CURRENT,
-		     BAC_RAIL_3V3_MAIN, (uint16_t)r.current_mA, OC_3V3_MA);
+		eval(r.bus_mV < CONFIG_BAC_PWR_3V3_UV_MV,
+		     r.bus_mV >= CONFIG_BAC_PWR_3V3_UV_MV + CONFIG_BAC_PWR_HYST_MV, ALERT_3V3_UV,
+		     BAC_PWR_UNDER_VOLTAGE, BAC_RAIL_3V3_MAIN, r.bus_mV, CONFIG_BAC_PWR_3V3_UV_MV);
+		eval(r.bus_mV > CONFIG_BAC_PWR_3V3_OV_MV,
+		     r.bus_mV <= CONFIG_BAC_PWR_3V3_OV_MV - CONFIG_BAC_PWR_HYST_MV, ALERT_3V3_OV,
+		     BAC_PWR_OVER_VOLTAGE, BAC_RAIL_3V3_MAIN, r.bus_mV, CONFIG_BAC_PWR_3V3_OV_MV);
+		eval(r.current_mA > OC_3V3_MA, r.current_mA <= OC_3V3_MA - CONFIG_BAC_PWR_HYST_MA,
+		     ALERT_3V3_OC, BAC_PWR_OVER_CURRENT, BAC_RAIL_3V3_MAIN, (uint16_t)r.current_mA,
+		     OC_3V3_MA);
 	}
 
 	if (bac_ina219_read(BAC_INA219_RAIL_5V, &r) == 0) {
 		(void)roci_power_check_rail_output(BAC_RAIL_5V_MAIN, r.bus_mV);
-		eval(r.bus_mV < CONFIG_BAC_PWR_5V_UV_MV, ALERT_5V_UV, BAC_PWR_UNDER_VOLTAGE,
-		     BAC_RAIL_5V_MAIN, r.bus_mV, CONFIG_BAC_PWR_5V_UV_MV);
-		eval(r.bus_mV > CONFIG_BAC_PWR_5V_OV_MV, ALERT_5V_OV, BAC_PWR_OVER_VOLTAGE,
-		     BAC_RAIL_5V_MAIN, r.bus_mV, CONFIG_BAC_PWR_5V_OV_MV);
-		eval(r.current_mA > OC_5V_MA, ALERT_5V_OC, BAC_PWR_OVER_CURRENT, BAC_RAIL_5V_MAIN,
-		     (uint16_t)r.current_mA, OC_5V_MA);
+		eval(r.bus_mV < CONFIG_BAC_PWR_5V_UV_MV,
+		     r.bus_mV >= CONFIG_BAC_PWR_5V_UV_MV + CONFIG_BAC_PWR_HYST_MV, ALERT_5V_UV,
+		     BAC_PWR_UNDER_VOLTAGE, BAC_RAIL_5V_MAIN, r.bus_mV, CONFIG_BAC_PWR_5V_UV_MV);
+		eval(r.bus_mV > CONFIG_BAC_PWR_5V_OV_MV,
+		     r.bus_mV <= CONFIG_BAC_PWR_5V_OV_MV - CONFIG_BAC_PWR_HYST_MV, ALERT_5V_OV,
+		     BAC_PWR_OVER_VOLTAGE, BAC_RAIL_5V_MAIN, r.bus_mV, CONFIG_BAC_PWR_5V_OV_MV);
+		eval(r.current_mA > OC_5V_MA, r.current_mA <= OC_5V_MA - CONFIG_BAC_PWR_HYST_MA,
+		     ALERT_5V_OC, BAC_PWR_OVER_CURRENT, BAC_RAIL_5V_MAIN, (uint16_t)r.current_mA,
+		     OC_5V_MA);
 	}
 
 	if (bac_ads1115_read_battery_mV(&v) == 0) {
-		eval(v < CONFIG_BAC_PWR_BAT_UV_MV, ALERT_BAT_UV, BAC_PWR_UNDER_VOLTAGE,
-		     BAC_RAIL_VBAT, (uint16_t)v, CONFIG_BAC_PWR_BAT_UV_MV);
-		eval(v > CONFIG_BAC_PWR_BAT_OV_MV, ALERT_BAT_OV, BAC_PWR_OVER_VOLTAGE,
-		     BAC_RAIL_VBAT, (uint16_t)v, CONFIG_BAC_PWR_BAT_OV_MV);
+		eval(v < CONFIG_BAC_PWR_BAT_UV_MV,
+		     v >= CONFIG_BAC_PWR_BAT_UV_MV + CONFIG_BAC_PWR_HYST_MV, ALERT_BAT_UV,
+		     BAC_PWR_UNDER_VOLTAGE, BAC_RAIL_VBAT, (uint16_t)v, CONFIG_BAC_PWR_BAT_UV_MV);
+		eval(v > CONFIG_BAC_PWR_BAT_OV_MV,
+		     v <= CONFIG_BAC_PWR_BAT_OV_MV - CONFIG_BAC_PWR_HYST_MV, ALERT_BAT_OV,
+		     BAC_PWR_OVER_VOLTAGE, BAC_RAIL_VBAT, (uint16_t)v, CONFIG_BAC_PWR_BAT_OV_MV);
 	}
 
 	if (bac_tmp1075_read_mC(&v) == 0) {
 		/* deci-Celsius in the alert fields so the value fits uint16_t. */
-		eval(v > CONFIG_BAC_PWR_OT_MC, ALERT_TEMP_OT, BAC_PWR_OVER_TEMP, BAC_RAIL_3V3_BKP,
-		     (uint16_t)(v / 100), (uint16_t)(CONFIG_BAC_PWR_OT_MC / 100));
+		eval(v > CONFIG_BAC_PWR_OT_MC, v <= CONFIG_BAC_PWR_OT_MC - CONFIG_BAC_PWR_HYST_MC,
+		     ALERT_TEMP_OT, BAC_PWR_OVER_TEMP, BAC_RAIL_3V3_BKP, (uint16_t)(v / 100),
+		     (uint16_t)(CONFIG_BAC_PWR_OT_MC / 100));
 	}
 }

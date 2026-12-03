@@ -150,6 +150,58 @@ ZTEST(roci_pwr_alert, test_crossing_alerts_once_until_it_clears)
 	expect(1, BAC_PWR_UNDER_VOLTAGE, BAC_RAIL_3V3_MAIN);
 }
 
+ZTEST(roci_pwr_alert, test_value_hovering_at_threshold_alerts_once)
+{
+	battery_mV = CONFIG_BAC_PWR_BAT_UV_MV - 6;
+	bac_pwr_alert_check();
+	battery_mV = CONFIG_BAC_PWR_BAT_UV_MV + CONFIG_BAC_PWR_HYST_MV - 1;
+	bac_pwr_alert_check();
+	battery_mV = CONFIG_BAC_PWR_BAT_UV_MV - 6;
+	bac_pwr_alert_check();
+	zassert_true(wait_sent(1));
+	k_msleep(50);
+	zassert_equal(atomic_get(&sent_count), 1,
+		      "a crossing inside the hysteresis band re-alerted");
+	expect(0, BAC_PWR_UNDER_VOLTAGE, BAC_RAIL_VBAT);
+
+	battery_mV = CONFIG_BAC_PWR_BAT_UV_MV + CONFIG_BAC_PWR_HYST_MV;
+	bac_pwr_alert_check();
+	battery_mV = CONFIG_BAC_PWR_BAT_UV_MV - 6;
+	bac_pwr_alert_check();
+	zassert_true(wait_sent(2), "past the hysteresis band the next crossing alerts again");
+	expect(1, BAC_PWR_UNDER_VOLTAGE, BAC_RAIL_VBAT);
+}
+
+ZTEST(roci_pwr_alert, test_alerts_above_a_limit_rearm_below_the_band)
+{
+	rails[BAC_INA219_RAIL_5V].current_mA = CONFIG_BAC_PWR_5V_OC_MA + 1;
+	ldo_mC = CONFIG_BAC_PWR_OT_MC + 1;
+	bac_pwr_alert_check();
+	rails[BAC_INA219_RAIL_5V].current_mA = CONFIG_BAC_PWR_5V_OC_MA - CONFIG_BAC_PWR_HYST_MA + 1;
+	ldo_mC = CONFIG_BAC_PWR_OT_MC - CONFIG_BAC_PWR_HYST_MC + 1;
+	bac_pwr_alert_check();
+	rails[BAC_INA219_RAIL_5V].current_mA = CONFIG_BAC_PWR_5V_OC_MA + 1;
+	ldo_mC = CONFIG_BAC_PWR_OT_MC + 1;
+	bac_pwr_alert_check();
+	zassert_true(wait_sent(2));
+	k_msleep(50);
+	zassert_equal(atomic_get(&sent_count), 2,
+		      "a crossing inside the hysteresis band re-alerted");
+	expect(0, BAC_PWR_OVER_CURRENT, BAC_RAIL_5V_MAIN);
+	zassert_equal(sent[0].threshold, CONFIG_BAC_PWR_5V_OC_MA);
+	expect(1, BAC_PWR_OVER_TEMP, BAC_RAIL_3V3_BKP);
+
+	rails[BAC_INA219_RAIL_5V].current_mA = CONFIG_BAC_PWR_5V_OC_MA - CONFIG_BAC_PWR_HYST_MA;
+	ldo_mC = CONFIG_BAC_PWR_OT_MC - CONFIG_BAC_PWR_HYST_MC;
+	bac_pwr_alert_check();
+	rails[BAC_INA219_RAIL_5V].current_mA = CONFIG_BAC_PWR_5V_OC_MA + 1;
+	ldo_mC = CONFIG_BAC_PWR_OT_MC + 1;
+	bac_pwr_alert_check();
+	zassert_true(wait_sent(4), "below the hysteresis band the next crossing alerts again");
+	expect(2, BAC_PWR_OVER_CURRENT, BAC_RAIL_5V_MAIN);
+	expect(3, BAC_PWR_OVER_TEMP, BAC_RAIL_3V3_BKP);
+}
+
 ZTEST(roci_pwr_alert, test_clipped_current_counts_as_over_current)
 {
 	const int32_t range_mA = BAC_INA219_RANGE_MA(DT_NODELABEL(ina219_3v3));
