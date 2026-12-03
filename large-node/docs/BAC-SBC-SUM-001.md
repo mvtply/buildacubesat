@@ -3,8 +3,8 @@
 **License:** CC BY-SA 4.0
 
 Step-by-step guide to go from a clean checkout to the F Prime flight software
-running on the Raspberry Pi Compute Module 5 (CM5), first from a USB stick and
-then standalone from the eMMC.
+running on the Raspberry Pi Compute Module 5 (CM5): building the image, writing it
+to the eMMC over USB, bringing the board up and updating it over RAUC.
 
 All repository paths below are **relative to the `bac-software` checkout**.
 The Yocto workspace lives **outside** the repo (it pulls in poky and the meta
@@ -28,7 +28,11 @@ expected to sit next to the `bac-software` checkout:
 - Linux x86_64 with ~60 GB free disk.
 - Yocto (scarthgap) host packages: `gawk wget git diffstat unzip texinfo gcc build-essential chrpath socat cpio python3 python3-pip python3-pexpect xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev pylint xterm python3-subunit zstd liblz4-tool file locales`.
 - For the F Prime cross-compile: Python 3.10+, `python3-venv`, `meson`/`ninja`, and the **ARM GNU toolchain for aarch64** (the BAC setup uses `gcc-arm-10.2-2020.11-x86_64-aarch64-none-linux-gnu` unpacked in `/opt/toolchains`).
-- `bmap-tools` for flashing (`sudo apt install bmap-tools`).
+- To write the eMMC, `bmap-tools` and `parted` (`sudo apt install bmap-tools parted`), and `rpiboot`
+  from Raspberry Pi's [usbboot](https://github.com/raspberrypi/usbboot), built as its README says with
+  `sudo apt install git libusb-1.0-0-dev pkg-config build-essential`, then
+  `git clone --recurse-submodules --shallow-submodules --depth=1 https://github.com/raspberrypi/usbboot`,
+  `cd usbboot` and `make`.
 
 ---
 
@@ -179,53 +183,70 @@ Image (compressed wic + bmap):
 
 ```
 build/tmp/deploy/images/bac-cm5-carrier/core-image-minimal-bac-cm5-carrier.rootfs.wic.bz2
+build/tmp/deploy/images/bac-cm5-carrier/core-image-minimal-bac-cm5-carrier.rootfs.wic.bmap
 ```
 
 ---
 
-## 4. Flash to a USB stick (first boot)
+## 4. Write the image to the eMMC
 
-The recommended bring-up path is: boot the CM5 from USB once, then copy the
-image to the eMMC. Identify the USB device first (**double-check** it is the
-stick, not a system disk):
+The build host writes the eMMC through the carrier's USB-C port J801. With the BOOTLDR switch
+SW103 in FLASH, the CM5 boots from USB (RPIBOOT), and `rpiboot` sends it Raspberry Pi's mass storage
+gadget, which shows the eMMC to the host as a USB disk. A write replaces everything on the eMMC,
+`/data` included. Later images go in over RAUC (step 9), which keeps `/data`.
 
-```bash
-lsblk -o NAME,SIZE,TYPE,VENDOR,MODEL
-sudo wipefs -a /dev/sdX
-sudo bmaptool copy core-image-minimal-bac-cm5-carrier.rootfs.wic.bz2 /dev/sdX
-```
+1. With the carrier off, set SW103 to FLASH (on a v2r1 carrier, close J101).
+2. On the build host, in the usbboot checkout, start `rpiboot`, which waits for the CM5.
 
-### 4a. USB-boot fixup (cmdline + fstab)
+   ```bash
+   sudo ./rpiboot -d mass-storage-gadget64
+   ```
 
-The wic targets the **eMMC** device names. To boot the same image from **USB**,
-the boot partition and root must be referenced by `PARTUUID` (which follows the
-partition regardless of `sdX` vs `mmcblk0`). Mount the boot partition (`sdX1`)
-and edit `cmdline.txt`, and the rootfs (`sdX2`) `/etc/fstab`:
+3. Connect J801 to the build host and power the carrier. Once `rpiboot` has loaded the gadget, the
+   eMMC shows up as a new disk. Identify it (**double-check** it is the CM5, not a system disk) and
+   write the image. `bmaptool` takes the `.wic.bmap` next to the `.wic.bz2`, writes only the blocks
+   it maps and checks their SHA256 sums while it writes. Without the `.wic.bmap` it stops with
+   `bmap file not found`.
 
-- `cmdline.txt`: change `root=/dev/mmcblk0p2` → `root=PARTUUID=<ptuuid>-02`.
-- `/etc/fstab`: change the `/boot` line from `/dev/mmcblk0p1` →
-  `PARTUUID=<ptuuid>-01 ... defaults,nofail`.
+   ```bash
+   lsblk -o NAME,SIZE,TYPE,VENDOR,MODEL
+   sudo bmaptool copy core-image-minimal-bac-cm5-carrier.rootfs.wic.bz2 /dev/sdX
+   ```
 
-Get `<ptuuid>` (the disk identifier) with:
+4. Optionally, before the first boot, put your Wi-Fi network and an SSH key for root on the data
+   partition, the seventh, which the board mounts as `/data` (step 7). The first boot keeps a
+   `wpa_supplicant-wlan0.conf` that is already there instead of copying in the placeholder. The
+   placeholder has `country=BR`, so set `country=` to the code of your country.
 
-```bash
-sudo blkid -s PTUUID -o value /dev/sdX
-```
+   ```bash
+   sudo partprobe /dev/sdX
+   sudo mount /dev/sdX7 /mnt
+   sudo install -m 0600 wpa_supplicant-wlan0.conf /mnt/wpa_supplicant-wlan0.conf
+   sudo install -d -m 0700 /mnt/ssh
+   sudo install -m 0600 ~/.ssh/id_ed25519.pub /mnt/ssh/authorized_keys
+   sudo umount /mnt
+   ```
 
-> On the **eMMC** these fixups are not needed – `mmcblk0p1`/`mmcblk0p2` are the
-> real devices there. This step is only because we boot the eMMC-targeted image
-> from USB.
+5. Power the carrier off, set SW103 back to RUN (on a v2r1, open J101), unplug the build host and
+   power the carrier on.
+
+The image is laid out for RAUC's A/B slots. The firmware reads `autoboot.txt` on p1 and boots slot A
+(boot files on p2, root on p5) or slot B (p3 and p6), and p7 is `/data`. Its kernel command lines,
+`/etc/fstab` and RAUC's slots name the eMMC's partitions (`/dev/mmcblk0pN`), so the image is meant
+for the eMMC. Written to a USB stick, it would still take its root and `/data` from the eMMC.
 
 ---
 
-## 5. Boot the CM5 from USB and validate
+## 5. First boot and validate
 
-Insert the stick, power the CM5. The image has OpenSSH and an empty root
-password (debug-tweaks). It comes up on WiFi (`wlan0`, see config in step 7).
+A development image (`BAC_DEV_IMAGE = "1"`, step 3) has OpenSSH and root with no password. An image
+built with `BAC_DEV_IMAGE = "0"` lets root in only over SSH with a key in `/data/ssh/authorized_keys`
+(step 4, item 4). eth0 takes its address over DHCP on a cable into the LAN (step 3 describes the
+cable), and wlan0 joins the network in `/data/wpa_supplicant-wlan0.conf` (step 7).
 
 ```bash
 # from the build host / LAN:
-ssh root@<cm5-ip>                 # the address DHCP gave wlan0 (or eth0)
+ssh root@<cm5-ip>                 # the address DHCP gave eth0 or wlan0
 systemctl is-system-running       # expect: running
 systemctl is-active bac-sbc       # expect: active (F Prime autostarts)
 ip -br addr                       # wlan0 has its DHCP address
@@ -241,23 +262,11 @@ file system check, reboots after 10 minutes. At the serial console the emergency
 
 ---
 
-## 6. Deploy to the eMMC (standalone, no USB)
+## 6. Write a board again
 
-With the CM5 booted from USB, write the same image to the eMMC and then boot
-without the stick. The eMMC is `/dev/mmcblk0`; the USB stick is `/dev/sd*`.
-
-From the build host, stream the image to the CM5's eMMC over the network:
-
-```bash
-bzcat core-image-minimal-bac-cm5-carrier.rootfs.wic.bz2 \
-  | ssh root@<cm5-ip> "dd of=/dev/mmcblk0 bs=1M; sync"
-```
-
-Then power off, **remove the USB stick**, and power on. The CM5 boots from the
-eMMC: root on `/dev/mmcblk0p2`, no cmdline/fstab fixups required.
-
-> First boot of a freshly written image: WiFi associates automatically because
-> `wpa_supplicant@wlan0` is enabled at build time by `bac-net`.
+Step 4 also brings back a board whose two slots no longer boot. It erases `/data`, so first copy what
+you want to keep from it (`scp -r root@<cm5-ip>:/data .`). A new image for a board that runs goes in
+over RAUC (step 9), which writes the slot that is not running and keeps `/data`.
 
 ---
 
