@@ -13,6 +13,8 @@
 - Keystone 5136: confirm the drawing and exact ordering identity; LCSC C5506959 lists 5136TR rather than bulk 5136. Resolve the code/MPN mismatch before ordering.
 - YE-to-Nidec DIP-switch land patterns and the three flight LED polarity/land-pattern comparisons remain unverified. The Nidec orderables and operating ranges have manufacturer sources.
 - Confirm the CM5 M2/M2.5 spacer fitment and unverified dimensions. Confirm Samtec SMA and TTM coupler heights against their drawings.
+- Rosenberger SMP (`conn-rf-smp-smd`): check the `Rosenberger-19S101-40ML5` footprint against Rosenberger PCB layout B 120 and the 4.1 mm height against the drawing; LCSC and DigiKey codes for the full-detent `19S161-40ML5` are open.
+- HSE: `crystal-16m-3225` (16 MHz) is the BAC HSE crystal from 2026-12-03. New boards use it; boards with `crystal-20m-3225` move over in later revisions.
 - Verify the Epson-to-G8 crystal footprint, Geyer replacement ordering/geometry and controlled drawing for the legacy 9 pF crystal. Gain margins in notes are calculated assumptions, not startup measurements.
 - Verify the TEWA thermistor curves and lead reach at the actual module mounting height. Preserve the bench finding that the shorter lead variant does not reach the pack when the module is on headers.
 - Side tactile switch rated -40 to +85 °C on the `Panasonic-EVQPUC02K` footprint (bac-hardware #138, #105): Würth `436331045822` is the candidate. Check its land pattern and contact pairs against the footprint and find a distributor code before it replaces the reference.
@@ -28,6 +30,10 @@
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 0.14.1 | 2026-12-03 | `crystal-16m-3225` becomes the BAC HSE crystal (Manuel): new boards use it, boards with `crystal-20m-3225` move over in later revisions; notes on both rows and in "Current use and open items". |
+| 0.14.0 | 2026-12-03 | New slot `conn-rf-smp-smd`: Rosenberger `19S101-40ML5` (limited detent; J2/J3 on the MicroMod Function LR2021 v1r1, in development) on the new `Rosenberger-19S101-40ML5` footprint (Rosenberger PCB layout B 120, geometry from the CERN KiCad library); `19S161-40ML5` (full detent) added as the flight candidate on the same land pattern; both unverified. |
+| 0.13.0 | 2026-12-02 | New slot `crystal-16m-3225`: ECS `ECS-160-9-33B-CTP-TR` (Y1, 16 MHz HSE on the MicroMod processor STM32U5 v1r1, in development) on the same `Crystal_SMD_WE_CFPX-180-4Pin_3.2x2.5mm` footprint and load capacitors as the 20 MHz ECS-33B; unverified. |
+| 0.12.0 | 2026-12-02 | New slot `pfet-sot23`: Alpha & Omega `AO3401A` (Q1, BOOT0 inverter on the MicroMod processor STM32F405 v1r1, in development) on the stock `Package_TO_SOT_SMD:SOT-23` footprint, from the AOS datasheet Rev 3.1 p. 1-2; unverified (pinout, LCSC and DigiKey codes). |
 | 0.11.1 | 2026-12-01 | Slot `switch-tactile-side`: Würth `436331045822` (WS-TASU 4.7 × 3.5 mm side push with bosses, -40 to +85 °C) added as an unverified alternative on the `Panasonic-EVQPUC02K` footprint, the candidate for the wider temperature range. |
 | 0.11.0 | 2026-11-25 | Slot `switch-tactile-side`: Panasonic `EVQPUC02K` (LCSC C79174) becomes the reference on the new `Panasonic-EVQPUC02K` footprint, from the Panasonic EVQPU datasheet p. 2 (ES103), first on the CM5 carrier v2r2 (SW101/SW102); SHOU HAN `TSD4A 250gf-DZ` (LCSC C431531) added as a drop-in-behavior alternative on the same footprint; C&K `KMS223GP LFG` moves to a different-footprint alternative until the EPS main and MCU carrier next revs. |
 | 0.10.0 | 2026-11-23 | Slot `conn-swd-box-smd`: hanxia `HX JN1.27-2x5 TP H4.9` (LCSC C42372555) becomes the reference on the SWD breakout v1r1, on the same `CNC-Tech-3220-10-0300-00` footprint; CNC Tech `3220-10-0300-00` moves to a drop-in alternative; Samtec `FTSH-105-01-F-DV-K-TR` added as a different-footprint alternative (unverified). |
