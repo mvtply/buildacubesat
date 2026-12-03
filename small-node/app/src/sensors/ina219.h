@@ -11,6 +11,9 @@
 /** Full-scale current in mA of a ti,ina219 node: 40 mV << pg across shunt-milliohm. */
 #define BAC_INA219_RANGE_MA(node) ((40000 << DT_PROP(node, pg)) / DT_PROP(node, shunt_milliohm))
 
+/** Start of the top 1% of the range, where the reading clips just under full scale. */
+#define BAC_INA219_CLIP_MA(node) (BAC_INA219_RANGE_MA(node) - BAC_INA219_RANGE_MA(node) / 100)
+
 /**
  * On-board INA219 power-rail monitor wrappers (EPS I2C2).
  *

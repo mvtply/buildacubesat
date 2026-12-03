@@ -291,6 +291,10 @@ config BAC_PWR_3V3_OV_MV
 config BAC_PWR_3V3_OC_MA
 	int "3V3 rail over-current threshold (mA)"
 	default 4000
+	help
+	  A reading in the top 1% of the INA219 range counts as over-current
+	  too, since the INA219 clips there: 3960 mA with the 4 A range of
+	  the v2r4 board.
 
 config BAC_PWR_5V_UV_MV
 	int "5V rail under-voltage threshold (mV)"
@@ -302,7 +306,11 @@ config BAC_PWR_5V_OV_MV
 
 config BAC_PWR_5V_OC_MA
 	int "5V rail over-current threshold (mA)"
-	default 4000
+	default 3500
+	help
+	  Below the 4 A limit of the 5V rail and the 4 A range of its INA219
+	  on the v2r4 board. A reading in the top 1% of that range counts as
+	  over-current too.
 
 config BAC_PWR_BAT_UV_MV
 	int "Battery under-voltage threshold (mV)"

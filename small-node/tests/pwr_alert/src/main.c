@@ -150,6 +150,31 @@ ZTEST(roci_pwr_alert, test_crossing_alerts_once_until_it_clears)
 	expect(1, BAC_PWR_UNDER_VOLTAGE, BAC_RAIL_3V3_MAIN);
 }
 
+ZTEST(roci_pwr_alert, test_clipped_current_counts_as_over_current)
+{
+	const int32_t range_mA = BAC_INA219_RANGE_MA(DT_NODELABEL(ina219_3v3));
+
+	zassert_true(CONFIG_BAC_PWR_3V3_OC_MA >= range_mA,
+		     "the threshold under test is past full scale");
+	rails[BAC_INA219_RAIL_3V3].current_mA = (int16_t)(range_mA - 1);
+	bac_pwr_alert_check();
+	zassert_true(wait_sent(1), "a clipped reading must raise the alert");
+	expect(0, BAC_PWR_OVER_CURRENT, BAC_RAIL_3V3_MAIN);
+	zassert_equal(sent[0].measured, range_mA - 1);
+	zassert_equal(sent[0].threshold, BAC_INA219_CLIP_MA(DT_NODELABEL(ina219_3v3)));
+	zassert_equal(sent[0].threshold, 3960, "v2r4: 1% under the 4000 mA of 80 mV over 20 mOhm");
+}
+
+ZTEST(roci_pwr_alert, test_5v_threshold_sits_under_full_scale)
+{
+	rails[BAC_INA219_RAIL_5V].current_mA = CONFIG_BAC_PWR_5V_OC_MA + 1;
+	bac_pwr_alert_check();
+	zassert_true(wait_sent(1));
+	expect(0, BAC_PWR_OVER_CURRENT, BAC_RAIL_5V_MAIN);
+	zassert_equal(sent[0].threshold, CONFIG_BAC_PWR_5V_OC_MA);
+	zassert_true(CONFIG_BAC_PWR_5V_OC_MA < BAC_INA219_CLIP_MA(DT_NODELABEL(ina219_5v)));
+}
+
 ZTEST(roci_pwr_alert, test_failed_read_neither_clears_nor_alerts)
 {
 	ldo_mC = CONFIG_BAC_PWR_OT_MC + 5000;

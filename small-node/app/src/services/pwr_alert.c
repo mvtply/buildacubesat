@@ -40,6 +40,9 @@ static uint16_t active_mask;
 BUILD_ASSERT((CONFIG_BAC_PWR_OT_MC / 100) <= UINT16_MAX,
 	     "CONFIG_BAC_PWR_OT_MC does not fit bac_pwr_alert.threshold");
 
+#define OC_3V3_MA MIN(CONFIG_BAC_PWR_3V3_OC_MA, BAC_INA219_CLIP_MA(DT_NODELABEL(ina219_3v3)))
+#define OC_5V_MA  MIN(CONFIG_BAC_PWR_5V_OC_MA, BAC_INA219_CLIP_MA(DT_NODELABEL(ina219_5v)))
+
 static void send_alert(enum bac_pwr_alert_type type, enum bac_pwr_rail rail, uint16_t measured,
 		       uint16_t threshold)
 {
@@ -84,8 +87,8 @@ void bac_pwr_alert_check(void)
 		     BAC_RAIL_3V3_MAIN, r.bus_mV, CONFIG_BAC_PWR_3V3_UV_MV);
 		eval(r.bus_mV > CONFIG_BAC_PWR_3V3_OV_MV, ALERT_3V3_OV, BAC_PWR_OVER_VOLTAGE,
 		     BAC_RAIL_3V3_MAIN, r.bus_mV, CONFIG_BAC_PWR_3V3_OV_MV);
-		eval(r.current_mA > CONFIG_BAC_PWR_3V3_OC_MA, ALERT_3V3_OC, BAC_PWR_OVER_CURRENT,
-		     BAC_RAIL_3V3_MAIN, (uint16_t)r.current_mA, CONFIG_BAC_PWR_3V3_OC_MA);
+		eval(r.current_mA > OC_3V3_MA, ALERT_3V3_OC, BAC_PWR_OVER_CURRENT,
+		     BAC_RAIL_3V3_MAIN, (uint16_t)r.current_mA, OC_3V3_MA);
 	}
 
 	if (bac_ina219_read(BAC_INA219_RAIL_5V, &r) == 0) {
@@ -94,8 +97,8 @@ void bac_pwr_alert_check(void)
 		     BAC_RAIL_5V_MAIN, r.bus_mV, CONFIG_BAC_PWR_5V_UV_MV);
 		eval(r.bus_mV > CONFIG_BAC_PWR_5V_OV_MV, ALERT_5V_OV, BAC_PWR_OVER_VOLTAGE,
 		     BAC_RAIL_5V_MAIN, r.bus_mV, CONFIG_BAC_PWR_5V_OV_MV);
-		eval(r.current_mA > CONFIG_BAC_PWR_5V_OC_MA, ALERT_5V_OC, BAC_PWR_OVER_CURRENT,
-		     BAC_RAIL_5V_MAIN, (uint16_t)r.current_mA, CONFIG_BAC_PWR_5V_OC_MA);
+		eval(r.current_mA > OC_5V_MA, ALERT_5V_OC, BAC_PWR_OVER_CURRENT, BAC_RAIL_5V_MAIN,
+		     (uint16_t)r.current_mA, OC_5V_MA);
 	}
 
 	if (bac_ads1115_read_battery_mV(&v) == 0) {
