@@ -79,7 +79,7 @@ The catalog, not the symbol, decides dielectric, tolerance and rating: a CAN spl
 ### 3.2 Resistors
 
 - Dev: Yageo RC 1 % thick film as the default; Yageo RT 0.1 % / 25 ppm thin film where the value needs it or where sourcing favors RT (same footprint); KOA RN73H for 657k (same part as flight, decision 30); Littelfuse L4CA (0612) and L4CC (0306) four-terminal shunts (decision 35).
-- Flight: Vishay TNPW thin film, AEC-Q200 – 1 % / 50 ppm (F…H codes) for general values, 0.1 % / 25 ppm (B…E codes) where the dev part is 0.1 %; Vishay MCT automotive jumper; Littelfuse L4CA -A (AEC-Q200) for the 20m shunt and the L4CC dev part, accepted, for 50m (decision 35); KOA RN73H for 657k, which is outside the TNPW0603 range.
+- Flight: Vishay TNPW thin film, AEC-Q200 – 1 % / 50 ppm (F…H codes) for general values, 0.1 % / 25 ppm (B…E codes) where the dev part is 0.1 %; Vishay MCT (0603) and MCS (0402) automotive jumpers; Littelfuse L4CA -A (AEC-Q200) for the 20m shunt and the L4CC dev part, accepted, for 50m (decision 35); KOA RN73H for 657k, which is outside the TNPW0603 range.
 - Power: `power_w` is the rating to design against (for TNPW the general-mode P70). `power_max_w` is the manufacturer's advanced-mode ceiling and not a design budget. Continuous voltage at the selected power limit is min(`voltage_max_v`, √(P_allowed × R)), where P_allowed includes the applicable temperature derating and design margin. The TNPW `temp_max_c` of 175 °C is the manufacturer advanced-mode limit, not permission to use the selected general-mode budget above 125 °C.
 - Proposed flight power policy (approval pending, decision 25): design to ≤50 % of the temperature-derated general-mode rating. TNPW derates linearly from 70 °C to zero at 125 °C, so at ≤70 °C the budgets are 35 / 55 / 70 mW for 0402 / 0603 / 0805 and at a local 85 °C reference 25 / 40 / 51 mW. Shunts use their own curve: the 20m 0612 at 1 W, if it derates from 70 °C to zero at 155 °C (to be confirmed on the L4CA curve, decision 35), gives a 0.5 W budget and 5 A at ≤70 °C, about 4.5 A at 85 °C; 6 A continuous dissipates 0.72 W and exceeds the policy. Validate local PCB temperature, self-heating and heat removal in thermal vacuum, and pulses against the manufacturer pulse curves.
 - Kelvin shunts need the four-pad footprint with independent sense routing. The rated voltage is the drop across the element, not the rail.
@@ -165,6 +165,8 @@ Sorted by value, package, grade and role. `P` is `power_w`, the rating to design
 
 | Value | Pkg | Grade | Role | MPN | Technology | Tol. | TCR | P (W) | Qual. | Status | LCSC |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0R | 0402 | dev | jumper | `RC0402JR-070RL` | jumper |  |  |  | commercial | active | C60485 |
+| 0R | 0402 | flight | jumper | `MCS0402MZ0000ZE000` | jumper |  |  |  | aec-q200 | sourcing-open |  |
 | 0R | 0603 | dev | jumper | `RC0603JR-070RL` | jumper |  |  |  | commercial | active | C95177 |
 | 0R | 0603 | flight | jumper | `MCT0603MZ0000ZP500` | jumper |  |  |  | aec-q200 | active | C4085635 |
 | 20m | 0612 | dev | shunt | `L4CA0612LR020FNR` | metal-foil | 1 % | 50 | 1 | commercial | active | C20349386 |
@@ -323,12 +325,13 @@ Numbers are plain and unformatted; display formatting (thousands separator, perc
 - Littelfuse shunts: confirm the manufacturer derating curves against decision 25 and obtain explicit operating-temperature limits; temperature-cycling test limits are not operating ratings. The 20m flight row still has no verified LCSC code. Cut-tape DigiKey codes are now recorded (decision 35).
 - The flight resistor-power policy (decision 25) remains a proposal awaiting a separate policy decision.
 - Verify historical 2u2/4u7 0603-to-0805 migrations, CM5 560p filter use, LIS2MDL capacitor ESR conditions and assembled bulk-capacitor clearance against the relevant board files. Catalog cleanup does not close these hardware checks.
-- 3 flight rows lack an LCSC code; 1 lack a DigiKey code. Flight selection does not require either distributor. Recheck stock when ordering.
+- 6 flight rows lack an LCSC code; 4 lack a DigiKey code. Flight selection does not require either distributor. Recheck stock when ordering.
 
 ## 8. Version history
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.5.4 | 2026-12-03 | 0R 0402 jumper (dev `RC0402JR-070RL`, flight `MCS0402MZ0000ZE000` sourcing-open) for the RF series links on the MicroMod Function LR2021 v1r1 (decision 40); open-item counts updated |
 | v0.5.3 | 2026-12-02 | 4p7 0402 C0G (dev `CQ0402BRNPO9BN4R7`, flight `GCM1555C1H4R7BA16D` sourcing-open) and 1u 0402 (dev `CC0402KRX5R6BB105`, flight `GCM155C71A105KE38D` sourcing-open) for the MicroMod processor STM32F405 v1r1 (decision 39) |
 | v0.5.2 | 2026-12-01 | 2R7 0603 dev row (`RC0603FR-072R7L`) for the FS1603 VIN filter on the CM5 carrier v2r2; no flight row yet |
 | v0.5.1 | 2026-11-23 | Flight 10p 0402 `GCM1555C1H100FA16D` active, released for the CM5 carrier v2r2 (decision 14) |

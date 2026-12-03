@@ -47,6 +47,7 @@ Consolidated from the EPS v2r3, CM5 carrier v2r1, buck module v2r2, charger modu
 | 37 | All | Catalog accuracy and cleanup | Represent 4p7 ±0.1 pF as tolerance fraction 0.02127659574468085. Fill the two 22n 0805 maximum heights with 1.2 mm from the existing 1.1 ±0.1 mm part data. Remove superseded flight output proposal T598B476M010ATE070; keep the legacy dev part. Update exact shunt cut-tape sourcing and consolidate transient/duplicated notes. Preserve IDs, schemas, unresolved checks and the proposed status of decision 25. | Accepted |
 | 38 | Buck C1, C2 | Ceramic input-capacitance requirement | TPSM5D1806 SLUSDV8B 7.3.6 requires at least 88 µF of ceramic input capacitance (4 × 22 µF or 2 × 47 µF), placed at both VIN sides. Polymer bulk does not replace that ceramic network. Verify the actual board input capacitors and conditions separately; output requirements remain in decision 34. | Requirement confirmed; board check open |
 | 39 | MicroMod processor STM32F405 C7, C8, C16 | 0402 where 0603 is not needed | Manuel, 2026-12-02: parts that do not need 0603 go to 0402. 4p7 C0G 0402 keeps ±0.1 pF (dev `CQ0402BRNPO9BN4R7`, LCSC C577382; flight `GCM1555C1H4R7BA16D`, sourcing open). 1u 0402 dev `CC0402KRX5R6BB105` (X5R 10 V, LCSC C106254) – about half its capacitance remains at 3.3 V bias, enough for VDDA decoupling; flight `GCM155C71A105KE38D` (X7S 10 V, AEC-Q200), sourcing open. | Rows added |
+| 40 | MicroMod Function LR2021 R1, R16 | 0R 0402 for RF series links | Both RF chains (module pin, shunt pad, 0R, shunt pad, SMP) use 0402 to keep the pad discontinuity small at 2.4 GHz, following decision 39. Dev `RC0402JR-070RL` (Yageo RC jumper, rated 1 A, LCSC C60485); flight `MCS0402MZ0000ZE000` (Vishay MC AT automotive jumper, 0402 counterpart of `MCT0603MZ0000ZP500`; ≤ 20 mΩ, Imax 0.63 A, doc 28952 p. 2), LCSC and DigiKey listings not found yet. The 0402 flight jumper carries less current than the 0603 one (0.63 A vs 1 A); supply links stay 0603. | Rows added |
 
 ## 2. Sourcing items
 
@@ -56,6 +57,7 @@ The CSVs own current supplier codes. [README section 7](README.md#7-open-items) 
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.6.3 | 2026-12-03 | Decision 40 added: 0R 0402 jumper for RF series links |
 | v0.6.2 | 2026-12-02 | Decision 39 added: 0402 for parts that do not need 0603 (4p7 C0G, 1u) |
 | v0.6.1 | 2026-11-23 | Decision 14: flight 10p 0402 released for the CM5 carrier v2r2 |
 | v0.6.0 | 2026-11-11 | Decisions 36–38 added: preferred defaults, catalog accuracy and cleanup, buck ceramic input requirement; decisions 6, 32, 33 and 35 annotated; sourcing table replaced by a pointer to the CSVs and README section 7 |

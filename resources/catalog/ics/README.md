@@ -102,6 +102,7 @@ Schematics stay thin (see [Schematics and BOMs](../../../README.md#schematics-an
 | `fram-soic8w` | 2 Mbit SPI F-RAM | `CY15B102Q-SXET` | `CYEL15B102Q-SXM` (drop-in) | mcu-carrier-single-v1r1 |
 | `gpio-exp-uqfn16` | 8-bit I/O expander, I2C | `TCAL9538RSVR` | `PCA9538PW/Q900` (different-footprint) | mcu-carrier-single-v1r1 |
 | `mcu-lqfp64` | MCU, Cortex-M4 (STM32F405RG) | `STM32F405RGT7` | reference accepted | eps-main-v2r3 |
+| `mcu-u5-lqfp64` | MCU, Cortex-M33 (STM32U5, LQFP64 without SMPS) | `STM32U5A5RJT6` | none found | mcu-micromod-processor-stm32u5-v1r1 (in development) |
 | `imu-lga28` | 9-axis IMU with sensor fusion, I2C/SPI | `BNO086` | none found | cm5-carrier-v2 |
 | `can-ctrl-xcvr-vqfn28` | CAN FD controller with integrated transceiver, SPI | `MCP251863T-E/9PX` | `MCP251863T-E/9PXVAO` (drop-in) | cm5-carrier-v2 |
 | `pol-lga` | Point-of-load buck module, 3.3 V, 3 A | `FS1603A-3300-AL` | none found | cm5-carrier-v2 |
@@ -373,6 +374,16 @@ Operating temperature in °C; ambient unless notes specify TJ. `unverified` flag
 | alternative | drop-in-behavior | `STM32F405RGT6` | STMicroelectronics | LQFP64 | industrial | -40 to 85 |  |  | −40 to 85 °C instead of −40 to 105 °C. |
 | alternative | drop-in-behavior | `STM32F415RGT6` | STMicroelectronics | LQFP64 | industrial | -40 to 85 |  | unverified | Adds the crypto/hash processor. |
 
+### `mcu-u5-lqfp64` – MCU, Cortex-M33 (STM32U5, LQFP64 without SMPS)
+
+| Role | Compat | MPN | Mfr. | Pkg | Qual. | Temp | LCSC | Flags | Difference |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| reference | reference | `STM32U5A5RJT6` | STMicroelectronics | LQFP64 | industrial | -40 to 85 | C22454506 | unverified |  |
+| alternative | drop-in-behavior | `STM32U595RJT6` | STMicroelectronics | LQFP64 | industrial | -40 to 85 |  | unverified | No AES, SAES, PKA or OTFDEC; otherwise the same die options as the U5A5 (4 MB, 2.5 MB SRAM, OTG_HS PHY). |
+| alternative | drop-in-behavior | `STM32U585RIT6` | STMicroelectronics | LQFP64 | industrial | -40 to 85 | C5271042 | unverified | 2 MB flash, 786 KB SRAM; USB is OTG_FS on PA11/PA12 (AF10) instead of OTG_HS, so firmware needs a different USB node. Keeps AES and PKA. |
+| alternative | drop-in-behavior | `STM32U575RIT6` | STMicroelectronics | LQFP64 | industrial | -40 to 85 |  | unverified | 2 MB flash, 786 KB SRAM, OTG_FS instead of OTG_HS, no AES/PKA. |
+| alternative | drop-in-behavior | `STM32U575RGT6` | STMicroelectronics | LQFP64 | industrial | -40 to 85 | C5270980 | unverified | 1 MB flash, 786 KB SRAM, OTG_FS instead of OTG_HS, no AES/PKA. |
+
 ### `imu-lga28` – 9-axis IMU with sensor fusion, I2C/SPI
 
 | Role | Compat | MPN | Mfr. | Pkg | Qual. | Temp | LCSC | Flags | Difference |
@@ -448,6 +459,8 @@ Numbers are plain and unformatted.
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.10.0 | 2026-12-02 | Four slots for the MicroMod function LR2021 v1r1 (in development): `logic-buf8-tssop20` (SN74LVC244APWR, flight SN74LVC244AQPWRQ1), `logic-buf-3s-sot23-5` (SN74LVC1G125DBVR, flight SN74LVC1G125QDBVRQ1), `eeprom-i2c-tssop8` (M24C02-RDW6TP, no flight row) and `rf-lora-module-26x16` (Ebyte E80-400M2212S on the new `Ebyte-E80-xxxM2212S` footprint); all unverified; sections 3 and 4 not regenerated – run `bac-kicad-maintain apply . --catalog` |
+| v0.9.0 | 2026-12-02 | New slot `mcu-u5-lqfp64` for the MicroMod processor STM32U5 v1r1 (in development): `STM32U5A5RJT6` reference, `STM32U595RJT6`, `STM32U585RIT6`, `STM32U575RIT6` and `STM32U575RGT6` as drop-in-behavior alternatives (same LQFP64 LDO pinout per ST open pin data), from DS13543 Rev 3; all unverified; sections 3 and 4 edited by hand – regenerate with `bac-kicad-maintain apply . --catalog` |
 | v0.8.0 | 2026-11-24 | Two slots for the CM5 carrier v2r2: `load-switch-wson8` (TPS22965DSGR, fix 9) and `usb-switch-sot23-6` (TPS2553DBVR-1, fix 12); flight rows unverified; sections 3 and 4 edited by hand – regenerate with `bac-kicad-maintain apply . --catalog` |
 | v0.7.0 | 2026-11-23 | Three slots for the CM5 carrier v2r2: `logic-inv-st-sot23-5` (SN74AHCT1G14DBVR, flight SN74AHCT1G14QDBVRQ1 unverified), `logic-buf-od-sot23-5` (SN74LVC1G07DBVR, flight SN74LVC1G07QDBVRQ1), `osc-32k-2520` (ECS-327MVATX-2-CN-TR, no flight candidate); sections 3 and 4 regenerated |
 | v0.6.0 | 2026-11-11 | Compatibility and verification audit: `drop-in-behavior` where a rating, qualification or default state differs; OVLO (TPS259813A), shutdown (TCAN330G) and BQB package data corrected; ADC differences rebased on the ADS1115 and its LCSC code added; TPS3842A010/A011, MCP2518FD VAO, MCP2517FD and STM32F415 back to unverified; BNO086 and TPSM5D1806 marked development-only (`Build` field for flight exclusion); `TPS3813K33DBVR` used on the CM5 carrier; sections 2, 6 and 7 rewritten; sections 3 and 4 regenerated |
