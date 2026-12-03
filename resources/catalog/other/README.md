@@ -30,6 +30,7 @@
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 0.14.2 | 2026-12-03 | Slot `conn-swd-box-smd`: Samtec `FTSH-105-01-F-DV-K-TR` gets its DigiKey code (SAM13160CT-ND) and land pattern from the Samtec footprint drawing rev H (0.74 × 2.79 mm pads, 1.28 mm between rows); still different-footprint and unverified (key orientation, no BAC footprint). |
 | 0.14.1 | 2026-12-03 | `crystal-16m-3225` becomes the BAC HSE crystal (Manuel): new boards use it, boards with `crystal-20m-3225` move over in later revisions; notes on both rows and in "Current use and open items". |
 | 0.14.0 | 2026-12-03 | New slot `conn-rf-smp-smd`: Rosenberger `19S101-40ML5` (limited detent; J2/J3 on the MicroMod Function LR2021 v1r1, in development) on the new `Rosenberger-19S101-40ML5` footprint (Rosenberger PCB layout B 120, geometry from the CERN KiCad library); `19S161-40ML5` (full detent) added as the flight candidate on the same land pattern; both unverified. |
 | 0.13.0 | 2026-12-02 | New slot `crystal-16m-3225`: ECS `ECS-160-9-33B-CTP-TR` (Y1, 16 MHz HSE on the MicroMod processor STM32U5 v1r1, in development) on the same `Crystal_SMD_WE_CFPX-180-4Pin_3.2x2.5mm` footprint and load capacitors as the 20 MHz ECS-33B; unverified. |
