@@ -10,7 +10,8 @@ PART      part family (rail)
 VARIANT   one variant, a comma-separated list, or "all" (default)
 FINISH    none (finished sizes, default) | dev | flight (anodise per part, see std.ANODISE) | a coating in µm
 GROWTH    share of the coating that grows outward, 0..1 (default 0.5)
-FORMATS   step, stl, 3mf, fcstd (default step,fcstd); files are named bac-<part>-<variant>-<vNrM>[-<finish>]-model.<ext>
+FORMATS   step, stl, 3mf, fcstd (default step; fcstd holds the solid only, no parameters)
+          files are named bac-<part>-<variant>-<vNrM>[-<finish>]-model.<ext>
 OUT       output folder (default ./fabrication)
 CHECK     run the part checks on the finished geometry (default yes)
 """
@@ -38,7 +39,7 @@ def main():
     variants = family.VARIANTS if wanted == ["all"] else wanted
     stage = settings.env_str("FINISH", "none").strip().lower()
     growth = settings.env_float("GROWTH", 0.5)
-    formats = settings.env_list("FORMATS", ["step", "fcstd"])
+    formats = settings.env_list("FORMATS", ["step"])
     out = settings.env_str("OUT", os.path.normpath(os.path.join(_here, "..", "fabrication")))
     os.makedirs(out, exist_ok=True)
     say(f"BUILD {family.NAME}  finish {stage}  -> {out}")
