@@ -1,6 +1,6 @@
 # MicroMod Function LR2021 PCB
 
-**Subsystem**: MCU<br>
+**Subsystem**: RF<br>
 **Status**: `DEVELOPMENT`<br>
 **Docs**: [bac.page/micromod-lr2021-v1r1](https://bac.page/micromod-lr2021-v1r1) (planned)
 
@@ -31,7 +31,7 @@ The MicroMod interface (function board outline and pin assignment) is SparkFun's
 
 - **Radio (U1)**: Ebyte E80-400M2212S – Semtech LR2021, 410–493 MHz up to 22 dBm and 2.4–2.5 GHz up to 12 dBm, 32 MHz TCXO, SPI. Supply 2.5–3.7 V; transmit about 102 mA at 433 MHz, receive about 7.4 mA (Ebyte E80-xxxM2212S user manual v1.0, p. 2). Pinout and land pattern from the manual's drawing (p. 3); The reference circuit asks for 22 µF + 100 nF at VCC (p. 9): VRF has C4 (at U2) and C5 (at the module), 10 µF each, and C6 0.1 µF at the module pin.
 - **Radio supply (U2)**: TI TPS22965 load switch from +3V3, ON = PWR_EN (pin 71). The carrier's R105 holds PWR_EN low, so the radio is off until the processor enables it. Quick output discharge empties VRF when off; CT = 1 nF gives about 1.33 ms rise time at 3.3 V (SLVSBJ0F, p. 18).
-- **Bus isolation (U3, U4)**: SPI_1 is shared with the carrier's MCP2518FD and FRAM. An unpowered module would clamp the bus through its pin diodes, so all radio signals pass through buffers that run from VRF and have Ioff (high impedance when unpowered): SN74LVC244A (SCAS414AG, p. 1) for SCK, SDI, CS, RESET towards the module and BUSY, DIO8, DIO9, DIO7 towards the host; SN74LVC1G125 (SCES223U, p. 1) drives SPI_SDO only while the module's NSS is low.
+- **Bus isolation (U3, U4)**: SPI_1 is shared with the carrier's MCP2518FD and FRAM. An unpowered module would clamp the bus through its pin diodes, so all radio signals pass through buffers that run from VRF and have Ioff (high impedance when unpowered): SN74LVC244A (SCAS414AG, p. 1) for RESET, SDI, SCK, CS towards the module and BUSY, DIO8, DIO7, DIO9 towards the host; SN74LVC1G125 (SCES223U, p. 1) drives SPI_SDO only while the module's NSS is low.
 - **Pull resistors**: host side R2–R6 keep IRQ, DIO9, DIO7 low and BUSY, RESET high while the radio is off; module side R7–R11 define BUSY, DIO7–DIO9 (high impedance after reset) and MISO (high impedance while NSS is high) at the buffer inputs.
 - **ID EEPROM (U5)**: ST M24C02-R, 2 Kbit, on the function board I2C. E0–E2 come from the card edge; the carrier grounds them, so the address is 0x50 (DS9398, p. 9). WC is pulled high by R12 (write protected); bridge JP1 to program it.
 - **RF outputs**: module pin 12 (sub-GHz) → R1 0R → J2, and pin 15 (2.4 GHz) → R16 0R → J3 (pins p. 3, both about 50 Ω p. 1 of the Ebyte manual), each with two DNP shunt pads (C10/C11, C12/C13) for matching or harmonic filtering. Remove R1 or R16 to use the module's own IPEX connector for that band instead.
@@ -40,15 +40,15 @@ The MicroMod interface (function board outline and pin assignment) is SparkFun's
 
 ## Pin Assignment
 
-| Pad | Function board name | Carrier net | Use | STM32F405 board |
+| Pad | Function board name | Carrier net | Use | Processor pin |
 | --- | --- | --- | --- | --- |
 | 3, 5, 7 | SPI_SCK, SPI_SDI, SPI_SDO | SPI_1 | SCK, MOSI in (U3), MISO out (U4) | PA5, PA7, PA6 |
 | 49 | F1/CS | SPI_1_~CS2 | NSS (U3) | PC4 |
-| 47 | F0/INT | D1 | DIO8, radio IRQ (U3), R2 pull-down | PC0 |
-| 53 | F3 | GPIO0 | BUSY (U3), R3 pull-up | PD2 |
-| 55 | F4 | GPIO1 | NRESET (U3), R4 pull-up | PA8 |
+| 47 | F0/INT | D1 | BUSY (U3), R3 pull-up | PC0 |
+| 51 | F2/PWM | PWM1 | DIO8, radio IRQ (U3), R2 pull-down | PC6 |
+| 53 | F3 | GPIO0 | DIO7 (U3), R6 pull-down | PD2 |
 | 59 | F6 | GPIO3 | DIO9, second IRQ option (U3), R5 pull-down | PC8 |
-| 61 | F7 | GPIO4 | DIO7 (U3), R6 pull-down | PC9 |
+| 61 | F7 | GPIO4 | NRESET (U3), R4 pull-up | PC9 |
 | 38 | A0 | ADC1 | VRF / 2 | PC5 |
 | 71 | PWR_EN | F1_EN | U2 ON | PC1 |
 | 19, 21 | I2C_SDA, I2C_SCL | I2C_1 | ID EEPROM | PB11, PB10 |
@@ -57,14 +57,16 @@ The MicroMod interface (function board outline and pin assignment) is SparkFun's
 | 73 | 3.3V | +3V3 | U2 input, EEPROM | – |
 | 1, 2, 8, 33, 39, 45, 75 | GND | GND | ground | – |
 
-Not connected: VCC 5 V (72, 74), USB_VIN (70), I2C_INT (23), UART and flow control (13, 15, 16, 18), DFU (4, 6, 10, 66, 68), USB host (35, 37), CAN (41, 43), F2/PWM (51), F5 (57 – on the STM32F405 board it is PA0, which shares EXTI0 with F0), and the pads the function board standard does not define.
+Processor pins are those of the MicroMod Processor STM32F405 v1r1. The six F lines land on the same pins on the MicroMod Processor STM32U5A5 v1r1; the processor card pads are 10 (D0) for F0, 55 for F1, 32 (PWM0) for F2, 40 (G0) for F3, 46 (G3) for F6 and 48 (G4) for F7. On the STM32U5A5 each line besides CS has its own EXTI line (F0, F2, F3, F6, F7: EXTI 0, 6, 2, 8, 9); on the STM32F405 PC8 shares EXTI8 with PA8 (G1, F4), which this board leaves unused.
+
+Not connected: VCC 5 V (72, 74), USB_VIN (70), I2C_INT (23), UART and flow control (13, 15, 16, 18), DFU (4, 6, 10, 66, 68), USB host (35, 37), CAN (41, 43), F4 (55), F5 (57), and the pads the function board standard does not define.
 
 ## Firmware Notes
 
 - SPI mode 0. The LR2021 runs SPI up to 16 MHz (DS Rev. 2.2, p. 73); through the buffers use 8 MHz or less.
 - Power-up: drive PWR_EN high, wait about 5 ms, pulse RESET low for at least 100 µs (DS Rev. 2.2, p. 76), wait for BUSY low.
 - DIO5 and DIO6 drive the module's internal RF switch (from the vendor SDK); configure them as RF switch outputs. They are on test points only.
-- IRQ: the vendor SDK uses DIO8 (F0); the manual's reference circuit shows DIO9 (F6). Both reach the processor.
+- IRQ: the vendor SDK uses DIO8 (F2/PWM – PC6, EXTI6 on both processor boards); the manual's reference circuit shows DIO9 (F6 – PC8, EXTI8). Both reach the processor. BUSY is on F0/INT (PC0). The F lines follow the board routing, not the usual F0 = interrupt convention.
 - TCXO: the vendor SDK sets the TCXO supply to 2.2 V – check against the bac-software driver.
 - With PWR_EN low, BUSY reads high and the IRQ lines read low.
 
@@ -73,7 +75,9 @@ Not connected: VCC 5 V (72, 74), USB_VIN (70), I2C_INT (23), UART and flow contr
 - **RF**: RF_ANT_SUBG/RF_OUT_SUBG and RF_ANT_2G4/RF_OUT_2G4 are 50 Ω grounded coplanar lines on F.Cu over In1 GND – net class `RF 50R`, 0.18 mm track with 0.2 mm gaps for the 0.1 mm prepreg in the project stackup; recompute once PCBWay confirms the stackup. Each band runs straight from its module pin through the shunt pad, the 0R and the second shunt pad into the SMP's signal tab (about 7 mm), with GND stitching vias along both sides and around the SMP ground ring. The pi parts are 0402 to keep the pad discontinuity small at 2.4 GHz.
 - **SMP land pattern**: the ground is a 5.2 mm square with a 4.0 mm round cut-out; the centre contact leaves as a tab through a 2.0 mm slot facing the module. The footprint keeps copper pour out of the ring and the slot. Footprint geometry follows the CERN KiCad library's ROSENBERGER_19S101-40ML5; check it against drawing B 120 before ordering.
 - **Module**: no tracks under the module on any layer (Ebyte manual, chapter 5, p. 9); In1 stays solid GND. Ground pad 27 (3 × 3 pads) needs vias to the GND planes. Keep-out drawings on User.Comments.
-- **Clamp points**: the carrier's screw heads clamp the long edges 44 mm from the contact edge (carrier MP201/MP202). No parts, tracks or vias within 3.5 mm of those points (User.Comments drawings).
+- **Screw notches and clamp points**: both long edges have the MicroMod function-board notch, a half circle R 1.75 mm centred on the edge 44 mm from the contact edge (SparkFun `M.2-CARD-E-22_FUNCTION_STANDARD`). The carrier's M2.5 screws (spacers MP201/MP202, 0.2 mm inside the board edge) pass through them and their heads clamp the board. No parts, tracks or vias within 3.5 mm of those points (User.Comments drawings).
+- **Signal routing**: every net is routed, on F.Cu and B.Cu only, with the pin order planned per side so no bundle crosses another. Module left pads (NRESET, DIO7–DIO9) drop through a via column beside the pads and run on B.Cu below the module to vias above U3; module right pads (BUSY, NSS, SCK, MOSI) run on F.Cu around the module corner into U3's top row; U3's bottom row goes straight down to card pads 61–47 with the host pull resistors between the tracks. SPI_SCK and SPI_SDI cross on B.Cu from the card edge to vias under U3; SPI_SDO drops straight from U4. Tracks 0.15 mm, supply 0.25–0.4 mm, vias 0.5/0.2 mm.
+- **GND vias**: three KiCad groups, each selectable with one click – `GND vias: RF fence and module pad` (36, along both RF lines, around the SMP rings and under module pad 27; keep), `GND stitching: 5 mm grid` (45) and `GND stitching: 2.5 mm fill (optional)` (129). The fill is optional: In1 is a solid plane 0.1 mm under F.Cu, and DRC is unchanged without it.
 - **Card edge**: copper pours stop above the fingers; the bevel needs gold fingers and no inner-layer copper at the edge.
 - **Bottom side**: no parts. The carrier has nothing under the function board except J201 and the two spacers.
 

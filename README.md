@@ -16,6 +16,7 @@ The designs are licensed under [CERN OHL-S 2.0](LICENSE) – see [Licensing](#li
 * **bacBus** – Custom M.2-based interconnect standard (M.2 Key-M form factor)
 * **Inhibits** – Deployment switch PCB
 * **RF** – S-band cross patch antenna that the camera looks through
+* **Network** – Passive 5-port Ethernet switch PCB for payload nodes (in development)
 * **Utilities** – Breadboard PCB, Z-end breadboard PCB and SWD breakout for development and testing
 
 ## Status Labels
@@ -53,7 +54,6 @@ Manufacturing files (Gerbers, BOMs, ordering instructions for PCBWay) are provid
 | ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/mcu-micromod-carrier-board-single-v1r1/bac-mcu-micromod-carrier-board-single-v1r1-render.webp) | [MicroMod Carrier Board Single](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/mcu/micromod-carrier-board-single) | `TESTING` | [mcu-micromod-carrier-board-single-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/mcu-micromod-carrier-board-single-v1r1) | v1r1 | 2026-11-06 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/mcu-micromod-carrier-board-single-v1r1/bac-mcu-micromod-carrier-board-single-v1r1-schematic.pdf) | Yes | Yes (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/mcu-micromod-processor-stm32f405-v1r1/bac-mcu-micromod-processor-stm32f405-v1r1-render.webp) | [MicroMod Processor STM32F405](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/mcu/micromod-processor-stm32f405) | `TESTING` | [mcu-micromod-processor-stm32f405-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/mcu-micromod-processor-stm32f405-v1r1) | v1r1 | 2026-12-03 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/mcu-micromod-processor-stm32f405-v1r1/bac-mcu-micromod-processor-stm32f405-v1r1-schematic.pdf) | Yes | Yes (PCBWay) |
 | – | [MicroMod Processor STM32U5](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/mcu/micromod-processor-stm32u5) | `DEVELOPMENT` | – | v1r1 | Unreleased | – | – | – |
-| – | [MicroMod Function LR2021](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/mcu/micromod-function-lr2021) | `DEVELOPMENT` | – | v1r1 | Unreleased | – | – | – |
 | ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/mcu-micromod-main-board-dual-function-single-bacbus-v1r1/bac-mcu-micromod-main-board-dual-function-single-bacbus-v1r1.webp) | [MicroMod Main Board (Dual Function, Single bacBus)](https://codeberg.org/buildacubesat-archive/bac-hardware/src/branch/main/mcu/micromod-main-board/dual-function-single-bacbus) | `ARCHIVED` | [mcu-micromod-main-board-dual-function-single-bacbus-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/mcu-micromod-main-board-dual-function-single-bacbus-v1r1) | v1r1 | 2025-04-03 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/mcu-micromod-main-board-dual-function-single-bacbus-v1r1/bac-mcu-micromod-main-board-dual-function-single-bacbus-v1-schematic.pdf) | Yes | Yes (PCBWay) |
 
 ### SBC
@@ -103,6 +103,13 @@ Manufacturing files (Gerbers, BOMs, ordering instructions for PCBWay) are provid
 | Render | Board Name | Status | Latest Release | Version | Date | Schematic | BOM | Ordering Info |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ![render](https://codeberg.org/buildacubesat-project/bac-hardware/raw/branch/main/rf/antenna/s-band-cross-patch/docs/renders/assembly.webp) | [S-Band Cross Patch Antenna](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/rf/antenna/s-band-cross-patch) | `DEVELOPMENT` | – | v1r1 | Unreleased | – | – | – |
+| – | [MicroMod Function LR2021](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/rf/micromod-function-lr2021) | `DEVELOPMENT` | – | v1r1 | Unreleased | – | – | – |
+
+### Network
+
+| Render | Board Name | Status | Latest Release | Version | Date | Schematic | BOM | Ordering Info |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| – | [Ethernet Switch](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/network/ethernet-switch) | `DEVELOPMENT` | – | v1r1 | Unreleased | – | – | – |
 
 ### Utilities
 
