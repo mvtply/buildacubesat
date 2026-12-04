@@ -114,6 +114,7 @@ static K_THREAD_STACK_DEFINE(led_stack, LED_STACK_SIZE);
 static struct k_thread led_thread_data;
 static K_THREAD_STACK_DEFINE(rail_mon_stack, RAIL_MON_STACK_SIZE);
 static struct k_thread rail_mon_thread_data;
+static K_TIMER_DEFINE(rail_mon_tick, NULL, NULL);
 
 enum bac_node_state bac_eps_get_mode(void)
 {
@@ -362,6 +363,8 @@ static void rail_monitor_task(void *p1, void *p2, void *p3)
 	}
 
 	LOG_INF("Rail monitor started — interval %d ms", CONFIG_BAC_RAIL_MONITOR_INTERVAL_MS);
+	k_timer_start(&rail_mon_tick, K_MSEC(CONFIG_BAC_RAIL_MONITOR_INTERVAL_MS),
+		      K_MSEC(CONFIG_BAC_RAIL_MONITOR_INTERVAL_MS));
 
 	while (1) {
 		const bool pg1 = gpio_pin_get_dt(&vreg1_pgood) > 0;
@@ -409,7 +412,7 @@ static void rail_monitor_task(void *p1, void *p2, void *p3)
 
 		/* Stays last in the loop, after every check. */
 		roci_watchdog_service();
-		k_sleep(K_MSEC(CONFIG_BAC_RAIL_MONITOR_INTERVAL_MS));
+		(void)k_timer_status_sync(&rail_mon_tick);
 	}
 }
 
