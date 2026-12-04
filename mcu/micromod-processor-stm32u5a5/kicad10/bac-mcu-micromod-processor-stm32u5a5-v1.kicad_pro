@@ -86,7 +86,24 @@
           "width": 0.2
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "annular_width|148310000|107990000|906d844d-f14b-41f2-acef-442ec9c403c2|00000000-0000-0000-0000-000000000000",
+          "ok"
+        ],
+        [
+          "lib_footprint_mismatch|156850000|100900000|d811b35c-b8b4-55e1-9fdc-7fc31a77d65b|00000000-0000-0000-0000-000000000000",
+          "Ok"
+        ],
+        [
+          "missing_courtyard|156850000|100900000|d811b35c-b8b4-55e1-9fdc-7fc31a77d65b|00000000-0000-0000-0000-000000000000",
+          "Ok"
+        ],
+        [
+          "text_height|142000000|98500000|d390306c-ce7c-5562-9318-5e654ff9f8ee|00000000-0000-0000-0000-000000000000",
+          "Ok"
+        ]
+      ],
       "meta": {
         "filename": "board_design_settings.json",
         "version": 2
@@ -135,7 +152,7 @@
         "silk_over_copper": "warning",
         "silk_overlap": "warning",
         "skew_out_of_range": "error",
-        "solder_mask_bridge": "error",
+        "solder_mask_bridge": "ignore",
         "starved_thermal": "error",
         "text_height": "warning",
         "text_on_edge_cuts": "error",
@@ -549,7 +566,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "bac-mcu-micromod-processor-stm32u5-v1.kicad_pro",
+    "filename": "bac-mcu-micromod-processor-stm32u5a5-v1.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -575,7 +592,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.125,
+        "clearance": 0.1,
         "diff_pair_gap": 0.1,
         "diff_pair_width": 0.15,
         "line_style": 0,
@@ -787,8 +804,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "bac-mcu-micromod-processor-stm32u5-v1.kicad_sch",
-        "name": "bac-mcu-micromod-processor-stm32u5-v1",
+        "filename": "bac-mcu-micromod-processor-stm32u5a5-v1.kicad_sch",
+        "name": "bac-mcu-micromod-processor-stm32u5a5-v1",
         "uuid": "5fd15a71-9cc4-4835-a35e-9dc958848e90"
       }
     ],
@@ -798,7 +815,7 @@
   "sheets": [
     [
       "5fd15a71-9cc4-4835-a35e-9dc958848e90",
-      "bac-mcu-micromod-processor-stm32u5-v1"
+      "bac-mcu-micromod-processor-stm32u5a5-v1"
     ]
   ],
   "text_variables": {},
