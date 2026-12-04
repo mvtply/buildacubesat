@@ -459,6 +459,7 @@ Numbers are plain and unformatted.
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.11.0 | 2026-12-03 | New slot `eth-switch-5p-qfn48` for the Ethernet switch v1r1 (in development): IC Plus `IP175G`, commercial 0 to 70 °C, accepted for v1r1 only; row unverified, no flight candidate; sections 3 and 4 not regenerated |
 | v0.10.0 | 2026-12-02 | Four slots for the MicroMod function LR2021 v1r1 (in development): `logic-buf8-tssop20` (SN74LVC244APWR, flight SN74LVC244AQPWRQ1), `logic-buf-3s-sot23-5` (SN74LVC1G125DBVR, flight SN74LVC1G125QDBVRQ1), `eeprom-i2c-tssop8` (M24C02-RDW6TP, no flight row) and `rf-lora-module-26x16` (Ebyte E80-400M2212S on the new `Ebyte-E80-xxxM2212S` footprint); all unverified; sections 3 and 4 not regenerated – run `bac-kicad-maintain apply . --catalog` |
 | v0.9.0 | 2026-12-02 | New slot `mcu-u5-lqfp64` for the MicroMod processor STM32U5 v1r1 (in development): `STM32U5A5RJT6` reference, `STM32U595RJT6`, `STM32U585RIT6`, `STM32U575RIT6` and `STM32U575RGT6` as drop-in-behavior alternatives (same LQFP64 LDO pinout per ST open pin data), from DS13543 Rev 3; all unverified; sections 3 and 4 edited by hand – regenerate with `bac-kicad-maintain apply . --catalog` |
 | v0.8.0 | 2026-11-24 | Two slots for the CM5 carrier v2r2: `load-switch-wson8` (TPS22965DSGR, fix 9) and `usb-switch-sot23-6` (TPS2553DBVR-1, fix 12); flight rows unverified; sections 3 and 4 edited by hand – regenerate with `bac-kicad-maintain apply . --catalog` |
