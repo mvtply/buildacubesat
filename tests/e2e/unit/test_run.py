@@ -40,6 +40,7 @@ if name == 'candump':
             print(f'({time.time()}) vcan0 {canid:08X} [{len(chunk)}] {chunk.hex(" ")}', flush=True)
 elif name == 'BacSbc':
     print('INIT CAN: device: [vcan0]', flush=True)
+    print('CspInterface: connected to CAN interface', flush=True)
     time.sleep(float(os.environ.get('E2E_MOCK_STARTUP_DELAY', '0')))
     if '-r' in sys.argv:
         print('CspInterface: initialized (interface=vcan0, node=24, redundant=vcan1)', flush=True)
@@ -51,6 +52,11 @@ elif name == 'BacSbc':
         time.sleep(0.3)
         stop(None, None)
 if name == 'renode':
+    if os.environ.get('E2E_MOCK_RADIO'):
+        import re
+        script = next(x.split('include ', 1)[1].strip('"') for x in sys.argv if x.startswith('include "'))
+        for logfile in re.findall(r'CreateFileBackend "([^"\n]+)"', Path(script).read_text()):
+            Path(logfile).write_text('FORWARD_READY endpoint=2\n')
     began = time.monotonic()
     for line in sys.stdin:
         with (root / 'renode.commands').open('a') as fh:
@@ -79,7 +85,7 @@ def running(pid):
 
 @unittest.skipUnless(os.name == 'posix' and Path('/proc').exists(), 'Linux runner lifecycle checks')
 class RunnerTests(unittest.TestCase):
-    def exercise(self, sig=None, early_exit=False, renode_crash=False, startup_delay=0, dual=False, scenario=False, interactive=False, post_exit=False, interactive_exception=False):
+    def exercise(self, sig=None, early_exit=False, renode_crash=False, startup_delay=0, dual=False, scenario=False, interactive=False, post_exit=False, interactive_exception=False, radio=False):
         with tempfile.TemporaryDirectory(prefix='bac-e2e-runner-') as tmp:
             root = Path(tmp)
             for name in ('ip', 'candump', 'renode', 'BacSbc', 'cansend'):
@@ -92,9 +98,36 @@ class RunnerTests(unittest.TestCase):
             scenario_path = root / 'selected.toml'
             scenario_path.write_text('[sbc]\nbinary="BacSbc"\n[nodes.eps]\nprofile="eps"\nelf="eps.elf"\n'
                                      '[nodes.mcu1]\nprofile="radio"\nelf="radio.elf"\n')
+            if radio:
+                for name in ('ground.elf', 'adapter.so'):
+                    (root / name).touch()
+                scenario_path.write_text(scenario_path.read_text().replace('profile="radio"', 'profile="radio-forward"') +
+                                         '[radio]\nslot="mcu1"\nground_elf="ground.elf"\nadapter="adapter.so"\n')
+                # Only adapter launches are replaced; scenario parsing stays real.
+                import sys
+                adapter_mock = root / 'python3'
+                adapter_mock.write_text('#!' + sys.executable + '\n' + r'''import os,sys,subprocess,signal,time
+from pathlib import Path
+args = sys.argv[1:]
+if args and args[0] == '-u':
+    args = args[1:]
+if len(args) < 2 or args[1] not in ('sbc', 'ground') or not args[0].endswith('/radio/stream.py'):
+    os.execv(sys.executable, [sys.executable, *sys.argv[1:]])
+name = args[1] + '-adapter'
+root = Path(os.environ['E2E_MOCK_DIR'])
+child = subprocess.Popen(['sleep','1000'])
+(root / (name + '.pids')).write_text(f'{os.getpid()} {child.pid}')
+def stop(*args):
+    child.terminate(); child.wait(); sys.exit(0)
+signal.signal(signal.SIGTERM, stop)
+while True: time.sleep(1)
+''')
+                adapter_mock.chmod(0o755)
             artifact_args = (['--scenario', str(scenario_path)] if scenario else
                              ['--eps-elf', str(elf), '--sbc-bin', str(root / 'BacSbc')])
             env = dict(os.environ, E2E_MOCK_DIR=str(root), PATH=f'{root}:{os.environ["PATH"]}')
+            if radio:
+                env['E2E_MOCK_RADIO'] = '1'
             if early_exit:
                 env['E2E_MOCK_EXIT'] = '1'
             if renode_crash:
@@ -121,7 +154,7 @@ class RunnerTests(unittest.TestCase):
                                 self.fail('runner did not reach observation')
                             time.sleep(0.02)
                         if interactive:
-                            while '== interactive session:' not in (root / 'output').read_text():
+                            while ('FORWARD_LAB_STARTED' if radio else '== interactive session:') not in (root / 'output').read_text():
                                 if proc.poll() is not None or time.monotonic() > deadline:
                                     self.fail('runner did not enter interactive mode')
                                 time.sleep(0.02)
@@ -134,7 +167,7 @@ class RunnerTests(unittest.TestCase):
                         output.seek(0)
                         text = output.read()
                         if interactive_exception:
-                            self.assertIn('Renode reported an error during the interactive session', text)
+                            self.assertIn('Simulator/firmware error' if radio else 'Renode reported an error during the interactive session', text)
                         if post_exit:
                             self.assertIn('exited unexpectedly', text)
                             self.assertNotIn('== 6. checks ==', text)
@@ -160,8 +193,15 @@ class RunnerTests(unittest.TestCase):
                                         (root / 'renode.commands').read_text().splitlines()]
                             self.assertEqual(commands[:3], ['pause', 'start', 'e2e_checkpoint'])
                             self.assertIn('== 6. checks ==', text)
-                    self.assertEqual((root / 'BacSbc.args').read_text(),
-                                     '-c vcan0' + (' -r vcan1' if dual else ''))
+                    if radio:
+                        self.assertIn('-a 127.0.0.1 -p 50010', (root / 'BacSbc.args').read_text())
+                        if interactive_exception:
+                            for role in ('sbc', 'ground'):
+                                self.assertTrue((root / (role + '-adapter.pids')).exists(),
+                                                f'{role} adapter escaped the interpreter mock')
+                    else:
+                        self.assertEqual((root / 'BacSbc.args').read_text(),
+                                         '-c vcan0' + (' -r vcan1' if dual else ''))
                     if interactive:
                         self.assertNotIn('== 6. checks ==', (root / 'output').read_text())
                     if scenario:
@@ -187,6 +227,15 @@ class RunnerTests(unittest.TestCase):
                         for pid in map(int, pid_file.read_text().split()):
                             if running(pid):
                                 os.kill(pid, signal.SIGKILL)
+
+    def test_radio_simulator_failure_cleans_up_adapters(self):
+        self.exercise(scenario=True, interactive=True, radio=True, interactive_exception=True)
+
+    def test_radio_sigterm_cleans_up_adapters_and_process_groups(self):
+        self.exercise(sig=signal.SIGTERM, scenario=True, interactive=True, radio=True)
+
+    def test_radio_sigint_cleans_up_adapters_and_process_groups(self):
+        self.exercise(sig=signal.SIGINT, scenario=True, interactive=True, radio=True)
 
     def test_interactive_sigterm_and_satellite_arguments(self):
         self.exercise(signal.SIGTERM, scenario=True, interactive=True)

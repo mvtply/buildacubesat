@@ -172,10 +172,10 @@ namespace Antmicro.Renode.Peripherals.RadioLab
                     if(mode == Mode.Tx && tx.Count == 0) { Bad(); mode = Mode.Standby; break; }
                     operation.Enabled = false;
                     operation.Value = 0;
-                    // Fixed 100 ms TX delay, NOT LoRa airtime. RX timeout uses vendor RTC steps.
+                    // Synthetic TX delay (100 ms by default), NOT LoRa airtime.
                     ulong timeoutUs = Math.Max(1UL, timeout * 1000000UL / 32768UL);
-                    txExpires = mode == Mode.Tx && timeoutUs < 100000UL;
-                    operation.Limit = mode == Mode.Tx ? Math.Min(100000UL, timeoutUs) : timeoutUs;
+                    txExpires = mode == Mode.Tx && timeoutUs < txDelayUs;
+                    operation.Limit = mode == Mode.Tx ? Math.Min(txDelayUs, timeoutUs) : timeoutUs;
                     if(mode == Mode.Rx && timeout == 0xFFFFFF) operation.Limit = 60000000UL;
                     operation.Enabled = true;
                     if(mode == Mode.Rx && busyOnRx) { forceBusy = true; Busy.Set(); }
@@ -312,6 +312,12 @@ namespace Antmicro.Renode.Peripherals.RadioLab
 
         public GPIO Busy { get; private set; }
         public GPIO IRQ { get; private set; }
+        public void SetTxDelayMicroseconds(ulong delay)
+        {
+            if(delay == 0 || delay > 1000000) throw new ArgumentOutOfRangeException("delay");
+            txDelayUs = delay;
+        }
+        private ulong txDelayUs = 100000UL;
         public void SetCorruption(bool enabled) { corruptPackets = enabled; }
         private enum Mode { Standby = 1, Rx = 4, Tx = 5 }
         private const uint RxDone = 1U << 18, TxDone = 1U << 19, Timeout = 1U << 21;

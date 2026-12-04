@@ -61,13 +61,14 @@ config BAC_NODE_EPS
 	  (#56 and #57).
 
 config ROCI_NODE_RADIO
-	bool "Radio node application (no radio backend yet)"
+	bool "Radio node application"
 	depends on LIBCSP && GPIO
 	select ROCI_RADIO_SERVICE
 	help
-	  Run CSP heartbeat and housekeeping services while the LR2021 driver
-	  is being developed (issue #172). The radio reports unavailable and
-	  cannot transmit. No radio hardware is required to run this mode.
+	  Run CSP heartbeat and housekeeping services, with an optional LR2021
+	  backend and stream forwarder. Without a backend, the radio reports
+	  unavailable while CAN services remain active. No radio hardware is
+	  required for the default foundation configuration.
 
 endchoice
 
@@ -123,6 +124,47 @@ config ROCI_RADIO_LORA_BACKEND
 	help
 	  Opt-in real backend. The devicetree must supply a lora0 alias.
 	  RF_EN remains required for TX; an absent input denies permission.
+
+config ROCI_RADIO_FORWARD
+	bool "Bounded radio stream forwarding service"
+	depends on ROCI_NODE_RADIO && ROCI_RADIO_LORA_BACKEND && LIBCSP
+	default n
+	help
+	  Run the provisional v1 stream protocol on allocated CSP port 19. One configured
+	  client may enqueue chunks and poll accepted uplink chunks. The link
+	  handles fragmentation, bounded queues, ACKs, retries and backpressure.
+	  The build fails without a CSPRNG or the bench-only Renode session source.
+	  Hardware requires a validated module/carrier configuration.
+	  Enable an entropy driver and its devicetree device before selecting this
+	  service, or use the bench-only synthetic Renode session source.
+
+config ROCI_FORWARD_CLIENT_ADDRESS
+	int "CSP address permitted to use the forwarder"
+	depends on ROCI_RADIO_FORWARD
+	default BAC_PEER_ADDRESS
+	range 1 62
+
+config ROCI_FORWARD_RX_WINDOW_MS
+	int "Forwarding receive window (ms)"
+	depends on ROCI_RADIO_FORWARD
+	default 1000
+	range 10 15000
+	help
+	  Finite listen window after each TX attempt or idle poll. It must cover
+	  the selected profile's packet airtime and scheduling margin; the default
+	  is for the current SF7/125 kHz settings, not every supported profile.
+	  The synthetic Renode slot scheduler supplies its own window instead.
+	  Profile-derived timing and a validated flight MAC remain with #207.
+
+config ROCI_FORWARD_RENODE_SLOTS
+	bool "Synthetic Renode slots and session source (never hardware)"
+	depends on ROCI_RADIO_FORWARD && BAC_BENCH_IMAGE
+	default n
+	help
+	  Use the Renode test-control registers for a per-run session ID and
+	  alternating 40 ms slots, instead of requiring a CSPRNG for the session.
+	  Enable alongside ROCI_RADIO_FORWARD. This is a test schedule, not a flight MAC
+	  or profile-derived airtime. The ground test guest occupies slot 1.
 
 config ROCI_RADIO_RF_EN_LATCH
 	bool "Experimental RF_EN release latch (verification only)"

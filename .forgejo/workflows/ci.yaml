@@ -102,6 +102,18 @@ jobs:
           - board: micromod_stm32f405
             overlay: "radio_node.conf;slot_mcu1.conf;radio_lr2021.conf"
             dtc_overlay: small-node/tests/lr2021_compile/board.overlay
+          - board: micromod_stm32f405
+            overlay: "radio_node.conf;slot_mcu1.conf;radio_lr2021.conf;radio_forward.conf;../tests/radio_forward/space.conf"
+            dtc_overlay: small-node/tests/lr2021_compile/board.overlay
+          # Compile the real entropy path too: forwarding cannot silently vanish
+          # on a board whose RNG devicetree node was left disabled.
+          - board: micromod_stm32f405
+            overlay: "radio_node.conf;slot_mcu1.conf;radio_lr2021.conf;radio_forward.conf;../tests/radio_forward/csprng.conf"
+            dtc_overlay: small-node/tests/radio_forward/csprng.overlay
+          - board: micromod_stm32f405
+            app: small-node/tests/radio_forward
+            overlay: ground.conf
+            dtc_overlay: small-node/tests/radio_forward/ground.overlay
           # Both Renode-only endpoints must compile even on the macOS runner.
           - board: micromod_stm32f405
             app: small-node/tests/lr2021_smoke

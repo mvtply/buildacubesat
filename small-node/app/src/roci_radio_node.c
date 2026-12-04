@@ -4,6 +4,7 @@
 #include "services/heartbeat.h"
 #include "services/hk.h"
 #include "services/roci_radio.h"
+#include "services/roci_forward.h"
 
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
@@ -30,6 +31,14 @@ void roci_radio_node_run(void)
 	bac_hk_server_start();
 	bac_hk_publish_start();
 	LOG_INF("Radio node bus services started");
+#if defined(CONFIG_ROCI_RADIO_FORWARD)
+	if (ret == 0) {
+		ret = roci_forward_start();
+		if (ret != 0) {
+			LOG_ERR("Forwarding unavailable: %d; bus services remain active", ret);
+		}
+	}
+#endif
 
 	while (1) {
 		k_sleep(K_FOREVER);

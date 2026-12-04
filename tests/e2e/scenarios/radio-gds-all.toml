@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+# All satellite slots, the forwarding app in MCU1, and a simulated ground modem.
+[sbc]
+binary = "../../../build/native/bin/Linux/BacSbc"
+
+[nodes.mcu1]
+profile = "radio-forward"
+elf = "../../../build/radio-forward/zephyr/zephyr.elf"
+
+[radio]
+slot = "mcu1"
+ground_elf = "../../../build/ground/zephyr/zephyr.elf"
+adapter = "../../../build/forward-adapter/libforward_csp.so"
+gds_host = "bac-gds"
+
+[nodes.eps]
+profile = "eps"
+elf = "../../../build/eps/zephyr/zephyr.elf"
+
+[nodes.mcu2]
+profile = "radio"
+elf = "../../../build/radio-mcu2/zephyr/zephyr.elf"

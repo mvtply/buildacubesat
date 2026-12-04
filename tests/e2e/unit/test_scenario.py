@@ -59,6 +59,8 @@ class ScenarioTests(unittest.TestCase):
                     for slots in itertools.combinations(('eps', 'mcu1', 'mcu2'), size)}
         seen = set()
         for path in sorted(presets.glob('*.toml')):
+            if path.stem.startswith('radio-gds'):
+                continue  # Radio transport is checked separately below.
             with self.subTest(preset=path.name), patch.object(
                     scenario, 'artifact', side_effect=lambda value, base, **kwargs: str((base / value).resolve())):
                 config = scenario.load(path)
@@ -75,6 +77,56 @@ class ScenarioTests(unittest.TestCase):
                 self.assertEqual(script.count('mach create '), len(selected))
                 self.assertEqual(script.count('CreateSocketCANBridge'), 1)
         self.assertEqual(seen, expected)
+
+    def test_radio_presets_add_one_ground_modem_and_one_bridge(self):
+        presets = Path(scenario.__file__).parents[1] / 'scenarios'
+        for path in sorted(presets.glob('radio-gds*.toml')):
+            with self.subTest(preset=path.name), patch.object(
+                    scenario, 'artifact', side_effect=lambda value, base, **kwargs: str((base / value).resolve())):
+                config = scenario.load(path)
+                script = scenario.render(config, 'vcan0')
+                self.assertEqual(script.count('CreateSocketCANBridge'), 1)
+                self.assertEqual(script.count('mach create '), len(config['nodes']) + 1)
+                self.assertEqual(config['radio']['slot'], 'mcu1')
+                self.assertEqual(sum(n['profile'] == 'radio-forward' for n in config['nodes']), 1)
+
+    def radio_text(self):
+        for name in ('ground.elf', 'adapter.so', 'eps.elf'):
+            (self.root / name).touch()
+        return self.text.replace('profile="radio"', 'profile="radio-forward"') + (
+            '[radio]\nslot="mcu1"\nground_elf="ground.elf"\nadapter="adapter.so"\n')
+
+    def test_radio_transport_keeps_shared_can_hub_and_selected_nodes(self):
+        text = self.radio_text() + '[nodes.eps]\nprofile="eps"\nelf="eps.elf"\n'
+        config = self.load(text)
+        script = scenario.render(config, 'vcan0', self.root)
+        self.assertEqual(script.count('CreateCANHub'), 1)
+        self.assertEqual(script.count('CreateSocketCANBridge'), 1)
+        self.assertEqual(script.count('mach create '), 3)
+        self.assertIn('lr2021-ground.repl', script)
+        self.assertIn('lr2021-smoke-2.repl', script)
+        self.assertIn('connector Connect sysbus.can1 canHub', script)
+        self.assertTrue(script.rstrip().endswith('emulation SetGlobalQuantum "0.0001"'))
+        self.assertEqual(config['radio']['slot'], 'mcu1')
+
+    def test_radio_transport_rejects_missing_wrong_or_aliased_endpoints(self):
+        text = self.radio_text()
+        cases = [text.replace('slot="mcu1"', 'slot="eps"'),
+                 text.replace('profile="radio-forward"', 'profile="radio"'),
+                 text.replace('ground.elf', 'radio.elf'),
+                 text.replace('adapter.so', 'missing.so'),
+                 text.replace('[radio]', 'address=26\n[radio]'),
+                 text + 'gds_host="bad;host"\n',
+                 text.split('[radio]')[0]]
+        for value in cases:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.load(value)
+
+    def test_radio_mcu2_and_other_three_node_presets_remain_selectable(self):
+        text = self.radio_text().replace('mcu1', 'mcu2')
+        config = self.load(text)
+        self.assertEqual(config['nodes'][0]['address'], scenario.SLOTS['mcu2'])
+        self.assertIn('mach set "mcu2"', scenario.render(config, 'vcan0'))
 
     def test_relative_artifacts_and_shared_address_defaults(self):
         config = self.load()

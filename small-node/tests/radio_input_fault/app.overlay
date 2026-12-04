@@ -1,0 +1,12 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/ {
+  aliases { lora0 = &test_lora; };
+  test_lora: test-lora { compatible = "bac,test-lora"; };
+  fault_gpio: fault-gpio {
+    compatible = "bac,test-rf-input";
+    gpio-controller;
+    #gpio-cells = <2>;
+    ngpios = <2>;
+  };
+  zephyr,user { rf-en-gpios = <&fault_gpio 1 GPIO_ACTIVE_HIGH>; };
+};

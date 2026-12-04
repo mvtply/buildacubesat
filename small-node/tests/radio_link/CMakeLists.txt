@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+cmake_minimum_required(VERSION 3.20)
+project(roci_radio_link_tests C)
+enable_testing()
+add_executable(radio_link_test test_link.c ../../app/src/services/roci_radio_link.c)
+target_include_directories(radio_link_test PRIVATE ../../app/src/services)
+target_compile_options(radio_link_test PRIVATE -Wall -Wextra -Werror -Wconversion -Wshadow)
+# Assertions are the test oracle, including in Release builds.
+target_compile_options(radio_link_test PRIVATE -UNDEBUG)
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+  target_compile_options(radio_link_test PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+  target_link_options(radio_link_test PRIVATE -fsanitize=address,undefined)
+endif()
+foreach(CASE boundaries loss corruption backpressure duplex reset sequence wire stalled oversized hello)
+  add_test(NAME radio_link_${CASE} COMMAND radio_link_test ${CASE})
+endforeach()
+
+add_executable(radio_rpc_test test_rpc.c
+  ../../app/src/services/roci_forward_rpc.c ../../app/src/services/roci_radio_link.c)
+target_include_directories(radio_rpc_test PRIVATE ../../app/src/services)
+target_compile_options(radio_rpc_test PRIVATE -Wall -Wextra -Werror -Wconversion -Wshadow -UNDEBUG)
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+  target_compile_options(radio_rpc_test PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+  target_link_options(radio_rpc_test PRIVATE -fsanitize=address,undefined)
+endif()
+add_test(NAME radio_host_rpc COMMAND radio_rpc_test)

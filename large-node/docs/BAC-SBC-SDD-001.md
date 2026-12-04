@@ -322,6 +322,15 @@ and do not need explicit allocation. BAC custom component base IDs use
 
 ## 6. Topology Connections
 
+The radio transport design in BAC-SBC-TN-002 keeps CSP on bacBus and carries an
+opaque F Prime/CCSDS stream over RF, rather than routing CSP packets over the air.
+The optional radio-node forwarder uses allocated CSP port 19; the production SBC
+transport component remains a follow-up and the E2E uses a test stream adapter.
+In `csp_ports.h`, 19–25 are BAC platform-service ports (20 is reserved for node
+status, #279), while 26–31 belong to missions/users and will not be allocated by
+the platform. The v1 forwarding format remains provisional. Ground addresses
+40–43 remain for tools speaking CSP on the ground, not for routing CSP over RF.
+
 The deployment topology (`topology.fpp`) uses v4 subtopology imports and
 pattern specifiers to define connections:
 
@@ -370,7 +379,7 @@ All CSP protocol definitions are in `shared/include/bac/`:
 | Header | Contents |
 |--------|----------|
 | `node_ids.h` | CSP node addresses (EPS=1, MCU1=8, MCU2=9, SBC=24, GND=40) |
-| `csp_ports.h` | CSP port assignments per TN-001 (HB=8, SYNC=9, TIME=10, HK=11, CMD=12, PARAM=13, FUNC=14, VERIFY=15, PWR_ALERT=16, FDIR=17, FILE=18) |
+| `csp_ports.h` | CSP port assignments: application services 8–18; platform services 19–25 (radio stream=19, node status=20 reserved for #279); mission/user services 26–31, outside BAC platform allocation |
 | `msg_defs.h` | Packed message structs (heartbeat 11B, full MCU HK 64B, FDIR 12B, time 10B, power alert 10B, telecommand 20B), enums |
 
 ## 9. Ground Interface

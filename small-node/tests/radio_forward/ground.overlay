@@ -1,0 +1,11 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+#include "../lr2021_compile/board.overlay"
+/* Renode-only data UART; move test RF_EN/IRQ away from PA2/PA3. */
+/ { zephyr,user { rf-en-gpios = <&gpioa 0 GPIO_ACTIVE_HIGH>; }; };
+&compile_radio { irq-gpios = <&gpioa 4 GPIO_ACTIVE_HIGH>; };
+&usart2 {
+	status = "okay";
+	pinctrl-0 = <&usart2_tx_pa2 &usart2_rx_pa3>;
+	pinctrl-names = "default";
+	current-speed = <115200>;
+};

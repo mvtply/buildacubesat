@@ -83,3 +83,10 @@ target_sources_ifdef(CONFIG_ROCI_NODE_RADIO app PRIVATE
     src/services/heartbeat.c
     src/services/hk.c
 )
+
+# Opt-in stream forwarding runs in the normal radio-node application.
+target_sources_ifdef(CONFIG_ROCI_RADIO_FORWARD app PRIVATE
+    src/services/roci_radio_link.c
+    src/services/roci_forward_rpc.c
+    src/services/roci_forward.c
+)

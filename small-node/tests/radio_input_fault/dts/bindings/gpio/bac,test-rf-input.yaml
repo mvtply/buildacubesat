@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+description: Test GPIO with controllable input read failures
+compatible: "bac,test-rf-input"
+include: gpio-controller.yaml
+properties:
+  "#gpio-cells":
+    const: 2
+gpio-cells:
+  - pin
+  - flags

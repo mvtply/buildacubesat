@@ -11,11 +11,15 @@ namespace Antmicro.Renode.Peripherals.RadioLab
     {
         public Lr2021TestControl(IMachine machine, int endpointId)
         {
+            this.machine = machine;
             this.endpointId = endpointId;
+            Reset();
         }
 
         public uint ReadDoubleWord(long offset)
         {
+            if(offset == 0x7C) return bootSession;
+            if(offset == 0x80) return (uint)(machine.ElapsedVirtualTime.TimeElapsed.TotalMilliseconds);
             Func<uint, uint> read;
             return readers.TryGetValue(endpointId, out read) ? read((uint)offset) : 0;
         }
@@ -26,7 +30,7 @@ namespace Antmicro.Renode.Peripherals.RadioLab
             if(writers.TryGetValue(endpointId, out write)) write((uint)offset, value);
         }
 
-        public void Reset() { }
+        public void Reset() { bootSession = (++bootCounter << 8) | (uint)endpointId; }
         public long Size { get { return 0x1000; } }
         public void SetTraceFile(string path) { tracePath = path; }
 
@@ -48,6 +52,9 @@ namespace Antmicro.Renode.Peripherals.RadioLab
             }
         }
 
+        private readonly IMachine machine;
+        private uint bootSession;
+        private static uint bootCounter;
         private readonly int endpointId;
         private static readonly object sync = new object();
         private static string tracePath;

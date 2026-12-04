@@ -51,7 +51,7 @@ def load(path):
     path = Path(path).resolve()
     with path.open('rb') as stream:
         raw = tomllib.load(stream)
-    keys(raw, ("sbc", "nodes"), "scenario")
+    keys(raw, ("sbc", "nodes", "radio"), "scenario")
     sbc = raw.get("sbc", {})
     keys(sbc, ("binary",), "sbc")
     binary = artifact(sbc.get("binary"), path.parent, executable=True)
@@ -80,7 +80,27 @@ def load(path):
                            elf=elf,
                            heartbeat_ms=positive(config.get("heartbeat_ms", 500), f"{slot}.heartbeat_ms"),
                            hk_ms=positive(config.get("hk_ms", 1000), f"{slot}.hk_ms")))
-    return dict(sbc=binary, nodes=result)
+    resolved = dict(sbc=binary, nodes=result)
+    if "radio" in raw:
+        if 26 in used:
+            raise ValueError("radio adapter address 26 is reserved in radio scenarios")
+        radio = raw["radio"]
+        keys(radio, ("slot", "ground_elf", "adapter", "gds_host"), "radio")
+        slot = radio.get("slot")
+        selected = [n for n in result if n['slot'] == slot and n['profile'] == 'radio-forward']
+        if len(selected) != 1 or sum(n['profile'] == 'radio-forward' for n in result) != 1:
+            raise ValueError("radio.slot must select the only radio-forward node")
+        host = radio.get("gds_host", "bac-gds")
+        if not isinstance(host, str) or not re.fullmatch(r"[a-zA-Z0-9_.-]+", host):
+            raise ValueError("invalid GDS hostname")
+        ground = artifact(radio.get("ground_elf"), path.parent)
+        if ground in images:
+            raise ValueError("ground and spacecraft require distinct firmware artifacts")
+        resolved['radio'] = dict(slot=slot, ground_elf=ground,
+                                adapter=artifact(radio.get("adapter"), path.parent), gds_host=host)
+    elif any(n['profile'] == 'radio-forward' for n in result):
+        raise ValueError("radio-forward requires a radio table with a ground modem")
+    return resolved
 
 
 def render(config, vcan, out=None):
@@ -88,6 +108,9 @@ def render(config, vcan, out=None):
         raise ValueError("invalid vCAN interface name")
     lines = ['using sysbus', 'include @renode/peripherals/BacStmCan.cs',
              'emulation CreateCANHub "canHub"']
+    if 'radio' in config:
+        lines[1:1] = ['include @renode/peripherals/Lr2021TestControl.cs',
+                      'include @renode/peripherals/Lr2021Subset.cs']
     for node in config['nodes']:
         profile = get_profile(node['profile'], node['slot'])
         lines.extend([
@@ -99,6 +122,15 @@ def render(config, vcan, out=None):
             'connector Connect sysbus.can1 canHub',
             f'cpu PerformanceInMips {profile.performance_mips}',
         ])
+        if node['profile'] == 'radio-forward':
+            lines.extend(['machine LoadPlatformDescription @renode/platforms/lr2021-smoke-2.repl',
+                          'sysbus.spi1.lr2021 SetTxDelayMicroseconds 5000',
+                          'sysbus.gpioPortA OnGPIO 3 true'])
+            if out is not None:
+                trace = str(Path(out).resolve() / 'packets.txt')
+                if any(c in trace for c in '\\"\n\r\t'):
+                    raise ValueError('unsafe radio trace path')
+                lines.append(f'sysbus.radio SetTraceFile "{trace}"')
         if out is not None:
             log_path = str(Path(out).resolve() / (node['slot'] + '-uart.txt'))
             if any(c in log_path for c in '\n\r\t\\"'):
@@ -109,6 +141,23 @@ def render(config, vcan, out=None):
     lines.extend([f'machine CreateSocketCANBridge "socketcan" "{vcan}"',
                   'connector Connect socketcan canHub',
                   'emulation SetGlobalQuantum "0.000005"'])
+    if 'radio' in config:
+        ground = config['radio']['ground_elf']
+        lines.extend(['mach create "ground"',
+                      'machine LoadPlatformDescription @renode/platforms/micromod_stm32f405.repl',
+                      'machine LoadPlatformDescription @renode/platforms/lr2021-ground.repl',
+                      f'sysbus LoadELF "{ground}"',
+                      'sysbus.spi1.lr2021 SetTxDelayMicroseconds 5000',
+                      'cpu PerformanceInMips 168',
+                      'sysbus.gpioPortA OnGPIO 0 true',
+                      'emulation CreateServerSocketTerminal 3462 "groundData" false',
+                      'connector Connect sysbus.usart2 groundData'])
+        if out is not None:
+            lines.extend([f'sysbus.usart1 CreateFileBackend "{Path(out).resolve() / "ground-uart.txt"}" true',
+                          f'sysbus.radio SetTraceFile "{Path(out).resolve() / "packets.txt"}"'])
+        # Checkpoints use the spacecraft clock after adding the separate modem.
+        lines.append(f'mach set "{config["radio"]["slot"]}"')
+        lines.append('emulation SetGlobalQuantum "0.0001"')
     return '\n'.join(lines) + '\n'
 
 
