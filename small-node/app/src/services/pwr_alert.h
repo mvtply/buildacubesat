@@ -10,7 +10,7 @@
  * Reads the regulated rails (INA219 3V3 / 5V), the battery voltage (ADS1115)
  * and the LDO temperature (TMP1075), and compares them against the
  * CONFIG_BAC_PWR_* thresholds. Edge-triggered: an alert is sent once when a
- * condition becomes active and is re-armed when it clears, so a sustained
+ * condition becomes active and re-armed past its BAC_PWR_HYST_* band, so a sustained
  * fault does not spam the bus. Notification only; protection is handled by the
  * hardware UVLO/OCP and the rail-monitor safing.
  *

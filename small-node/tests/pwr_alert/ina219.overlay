@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* The rail INA219 nodes of eps_stm32f405.dts, disabled: the suite fakes the reads. */
+&i2c0 {
+	ina219_3v3: ina219@40 {
+		compatible = "ti,ina219";
+		reg = <0x40>;
+		shunt-milliohm = <20>;
+		lsb-microamp = <13>;
+		pg = <1>;
+		status = "disabled";
+	};
+
+	ina219_5v: ina219@45 {
+		compatible = "ti,ina219";
+		reg = <0x45>;
+		shunt-milliohm = <20>;
+		lsb-microamp = <13>;
+		pg = <1>;
+		status = "disabled";
+	};
+};
