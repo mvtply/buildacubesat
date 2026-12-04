@@ -103,7 +103,7 @@ Manufacturing files (Gerbers, BOMs, ordering instructions for PCBWay) are provid
 | Render | Board Name | Status | Latest Release | Version | Date | Schematic | BOM | Ordering Info |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ![render](https://codeberg.org/buildacubesat-project/bac-hardware/raw/branch/main/rf/antenna/s-band-cross-patch/docs/renders/assembly.webp) | [S-Band Cross Patch Antenna](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/rf/antenna/s-band-cross-patch) | `DEVELOPMENT` | – | v1r1 | Unreleased | – | – | – |
-| – | [MicroMod Function LR2021](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/rf/micromod-function-lr2021) | `DEVELOPMENT` | – | v1r1 | Unreleased | – | – | – |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/rf-micromod-function-lr2021-v1r1/bac-rf-micromod-function-lr2021-v1r1-render.webp) | [MicroMod Function LR2021](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/rf/micromod-function-lr2021) | `TESTING` | [rf-micromod-function-lr2021-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/rf-micromod-function-lr2021-v1r1) | v1r1 | 2026-12-04 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/rf-micromod-function-lr2021-v1r1/bac-rf-micromod-function-lr2021-v1r1-schematic.pdf) | Yes | Yes (PCBWay) |
 
 ### Network
 

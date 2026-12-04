@@ -1,16 +1,34 @@
-# MicroMod Function LR2021 PCB
+# Build a CubeSat MicroMod Function LR2021 v1
 
 **Subsystem**: RF<br>
-**Status**: `DEVELOPMENT`<br>
-**Docs**: [bac.page/micromod-lr2021-v1r1](https://bac.page/micromod-lr2021-v1r1) (planned)
+**Status**: `TESTING`<br>
+**Docs**: [bac.page/micromod-lr2021-v1r1](https://bac.page/micromod-lr2021-v1r1)
 
 **Design Files**:
 - **Version**: v1r1
 - **KiCad**: [`kicad10/`](kicad10/)
 
+**Manufacturing Files**:
+- **Version**: v1r1
+- **KiCad**: v10
+- **Date**: 2026-12-04
+- **Release**: [rf-micromod-function-lr2021-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/rf-micromod-function-lr2021-v1r1)
+- **Artifacts**:
+    - **Schematics**: Included (PDF)
+    - **Gerbers, Drill and Centroid**: Included (ZIP)
+    - **BOM**: Included (CSV, HTML)
+    - **Instructions**:
+        - **Ordering**: Included (PCBWay: MD)
+        - **Sourcing**: Not Included
+        - **Assembly**: Included (PCBWay: MD)
+    - **3D Model**: Included (STEP)
+    - **3D Render**: Included (WebP)
+
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/rf-micromod-function-lr2021-v1r1/bac-rf-micromod-function-lr2021-v1r1-render.webp)
+
 ## Overview
 
-The MicroMod Function LR2021 is a LoRa radio function board for the [MCU MicroMod Carrier](../micromod-carrier-board-single/). It turns an MCU node into the radio node – the backup radio next to the SatNOGS COMMS respin – and works with the LR2021 driver in [bac-software](https://codeberg.org/buildacubesat-project/bac-software).
+The MicroMod Function LR2021 is a LoRa radio function board for the [MCU MicroMod Carrier](../../mcu/micromod-carrier-board-single/). It turns an MCU node into the radio node – the backup radio next to the SatNOGS COMMS respin – and works with the LR2021 driver in [bac-software](https://codeberg.org/buildacubesat-project/bac-software).
 
 The radio is an Ebyte E80-400M2212S module (Semtech LR2021, built-in TCXO and RF front end). The board adds what the module needs to sit on a shared node: a load switch on the carrier's function-board enable, buffers that keep the shared SPI bus clean while the radio is off, an ID EEPROM and 50 Ω SMP outputs for both bands, sub-GHz and 2.4 GHz. The module is the one on Ebyte's E80-400MBL-02 evaluation kit, which is used for the driver work. It is designed for the BAC MCU MicroMod Carrier, not for MicroMod carriers in general.
 
@@ -100,11 +118,23 @@ Not connected: VCC 5 V (72, 74), USB_VIN (70), I2C_INT (23), UART and flow contr
 | TP3, TP4 | DIO5, DIO6 (internal RF switch) |
 | TP5, TP6 | DIO10, DIO11 |
 
+## Known Limitations & Design Decisions
+
+- **Designed for the BAC MCU MicroMod Carrier**: only the pads that carrier uses are connected.
+- **Interrupt on F2, not F0**: the F lines follow the board routing – BUSY F0, CS F1, IRQ (DIO8) F2, DIO7 F3, DIO9 F6, NRESET F7. Firmware has to use this map.
+- **No hardware RF inhibit**: the board does not see the bacBus RF_EN line; the carrier only takes it to its I/O expander. Firmware has to hold PWR_EN low while RF_EN is low. A hardware interlock is planned for v2 and needs RF_EN on the carrier's function socket.
+- **50 Ω lines not verified**: the 0.18 mm coplanar lines are calculated for the 0.1 mm prepreg of the 0.8 mm 4-layer stackup; PCBWay's build of that stackup is still to be confirmed.
+- **Module ground pad**: the pitch of the nine pads under the module (pad 27) is read from the Ebyte drawing as about 1.45 mm; the land pattern takes 1.4 to 1.5 mm.
+- **TP3 next to the module**: its courtyard overlaps the module's by about 0.4 mm (DRC exclusion). The module body ends 1.4 mm before the pad.
+- **SMP jacks**: the land pattern takes the limited-detent 19S101-40ML5 (fitted) and the full-detent 19S161-40ML5. Check the height of the mated cable plugs against the stack pitch.
+- **Flight parts**: no flight candidate for the Ebyte module (U1) and the ID EEPROM (U5). The catalog rows of U1–U5, J2/J3 and the flight LED are not yet verified against their datasheets; C12/C13 (1 pF, not fitted) have no catalog row.
+- **3D models**: the module and the SMP jacks are simplified envelopes.
+
 ## Revision History
 
 | Version | Date | Summary |
 |---|---|---|
-| v1r1 | 2026-12-02 | Initial design, in development |
+| v1r1 | 2026-12-04 | Initial release, CERN-OHL-S 2.0 |
 
 ## Notes
 
