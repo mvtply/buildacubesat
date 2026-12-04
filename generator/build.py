@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: CERN-OHL-S-2.0
+"""Build part variants and export them.
+
+Run from the repository root with FreeCAD's command-line interpreter; settings come from the environment:
+
+    PART=rail VARIANT=3U-chamfer freecadcmd generator/build.py
+    PART=rail VARIANT=all FINISH=dev FORMATS=step,stl freecadcmd generator/build.py
+
+PART      part family (rail)
+VARIANT   one variant, a comma-separated list, or "all" (default)
+FINISH    none (finished sizes, default) | dev | flight (anodise per part, see std.ANODISE) | a coating in µm
+GROWTH    share of the coating that grows outward, 0..1 (default 0.5)
+FORMATS   step, stl, 3mf, fcstd (default step; fcstd holds the solid only, no parameters)
+          files are named bac-<part>-<variant>-<vNrM>[-<finish>]-model.<ext>
+OUT       output folder (default ./fabrication)
+CHECK     run the part checks on the finished geometry (default yes)
+"""
+
+import os
+import sys
+import time
+
+_here = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
+for _p in (_here, os.path.join(_here, "vendor")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from bac_cad import export, settings  # noqa: E402
+from bac_cad.geom import BuildError  # noqa: E402
+from bac_cad.run import guarded, say  # noqa: E402
+
+from bac_structure import parts, std  # noqa: E402
+
+
+def main():
+    t0 = time.time()
+    family = parts.get(settings.env_str("PART", "rail"))
+    wanted = settings.env_list("VARIANT", ["all"])
+    variants = family.VARIANTS if wanted == ["all"] else wanted
+    stage = settings.env_str("FINISH", "none").strip().lower()
+    growth = settings.env_float("GROWTH", 0.5)
+    formats = settings.env_list("FORMATS", ["step"])
+    out = settings.env_str("OUT", os.path.normpath(os.path.join(_here, "..", "fabrication")))
+    os.makedirs(out, exist_ok=True)
+    say(f"BUILD {family.NAME}  finish {stage}  -> {out}")
+    failed = []
+    for v in variants:
+        t = time.time()
+        finish = std.finish(family, v, stage, growth)
+        shape = family.build(v, finish)
+        stem = std.stem(family, v, finish) + "-model"
+        for fmt in formats:
+            path = os.path.join(out, f"{stem}.{fmt}")
+            if fmt == "step":
+                export.step(shape, path, stem)
+            elif fmt == "stl":
+                export.stl(shape, path)
+            elif fmt == "3mf":
+                export.threemf(shape, path)
+            elif fmt == "fcstd":
+                export.document(path, [(stem, shape)])
+            else:
+                raise BuildError(f"unknown format {fmt!r}")
+        problems = []
+        if settings.env_bool("CHECK", True):
+            ref = shape if finish.is_nominal else family.build(v, std.Finish.NONE)
+            problems = family.check(ref, v)
+        say(f"PART {stem:48s} vol {shape.Volume:10.2f}  faces {len(shape.Faces):4d}  {time.time() - t:5.1f} s")
+        for msg in problems:
+            say(f"  CHECK FAILED {msg}")
+        failed += [f"{v}: {m}" for m in problems]
+    if failed:
+        raise BuildError(f"{len(failed)} check(s) failed")
+    say(f"DONE {len(variants)} variant(s) in {time.time() - t0:.0f} s")
+
+
+guarded(main)
