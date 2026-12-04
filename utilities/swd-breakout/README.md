@@ -1,12 +1,31 @@
 # Utility SWD Breakout PCB v1
 
 **Subsystem**: Utilities<br>
-**Status**: `DEVELOPMENT`<br>
+**Status**: `TESTING`<br>
 **Docs**: [bac.page/swd-v1r1](https://bac.page/swd-v1r1)
 
 **Design Files**:
 - **Version**: v1r1
 - **KiCad**: [`kicad10/`](kicad10/)
+
+**Manufacturing Files**:
+- **Version**: v1r1
+- **KiCad**: v10
+- **Date**: 2026-12-03
+- **Release**: [utils-swd-breakout-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-swd-breakout-v1r1)
+- **Artifacts**:
+    - **Schematics**: Included (PDF)
+    - **Gerbers, Drill and Centroid**: Included (ZIP)
+    - **BOM**: Included (CSV, HTML)
+    - **Panel File**: Included in release
+    - **Instructions**:
+        - **Ordering**: Included (PCBWay: MD)
+        - **Sourcing**: Not Included (J1 only, LCSC C42372555 in the dev BOM)
+        - **Assembly**: Included (PCBWay: MD)
+    - **3D Model**: Included (STEP)
+    - **3D Render**: Included (WebP)
+
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-swd-breakout-v1r1/bac-utilities-swd-breakout-v1r1-render.webp)
 
 ## Overview
 
@@ -56,13 +75,14 @@ KiKit configuration for the 5 × 5 panel (90.1 mm × 84.1 mm):
 - **Square corners**: needed for V-cuts; the Adafruit board has rounded corners.
 - **Connector close to the V-cut**: J1's body ends 0.65 mm from the top and bottom edges. Copper stays clear of the V-cut, but break the panel carefully.
 - **No panel copper fill**: the rails carry no hatched copper, because KiKit's fill runs into the fiducial mask openings.
+- **Untested**: v1r1 is a sample round for Dev Kit v1r1 and has not been tested yet.
 - **Schematic standard**: thin schematic – J1 carries its `Manufacturer PN`; J2 and J3 leave it empty and are excluded from the BOM.
 
 ## Revision History
 
 | Version | Date | Summary |
 |---|---|---|
-| v1r1 | 2026-11-23 | Initial version, in development |
+| v1r1 | 2026-12-03 | Initial version, sample round for Dev Kit v1r1 |
 
 ## Notes
 
