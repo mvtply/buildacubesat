@@ -164,6 +164,34 @@ def define_env(env) -> None:
         return f'!!! note "This Page Is Not Written Yet"\n\n    It will hold {holds}'
 
     @env.macro
+    def placeholder(holds: str, kind: str = "Drawing", ratio: str = "4:3") -> str:
+        """A picture that is still to come: an inline SVG that says what will be shown there."""
+        import html
+        import textwrap
+
+        across, down = (int(n) for n in ratio.split(":"))
+        width, height = 800, round(800 * down / across)
+        lines = textwrap.wrap(holds, 46)
+        top = height / 2 - (len(lines) - 1) * 17 + 14
+        text = "".join(
+            f'<tspan x="{width / 2}" y="{top + 34 * n:.0f}">{html.escape(line)}</tspan>'
+            for n, line in enumerate(lines)
+        )
+        ink = "fill:var(--md-default-fg-color--light);text-anchor:middle"
+        return (
+            f'<svg class="bac-placeholder" viewBox="0 0 {width} {height}" role="img" '
+            f'aria-label="Placeholder: {html.escape(holds, quote=True)}" '
+            f'style="display:block;width:100%;max-width:38rem;margin:1.2em 0">'
+            f'<rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="6" '
+            f'style="fill:var(--md-code-bg-color);stroke:var(--md-default-fg-color--lighter);'
+            f'stroke-width:2;stroke-dasharray:10 8"/>'
+            f'<text x="{width / 2}" y="{top - 44:.0f}" style="{ink};font-family:var(--font-mono);'
+            f'font-size:18px;letter-spacing:0.08em;text-transform:uppercase">'
+            f"{html.escape(kind)} to come</text>"
+            f'<text style="{ink};font-size:26px">{text}</text></svg>'
+        )
+
+    @env.macro
     def status_table() -> str:
         return _table(["Label", "Meaning"], [[status(e["label"]), e["meaning"]] for e in values["status_labels"]])
 

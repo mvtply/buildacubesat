@@ -21,6 +21,8 @@ Before you start, read [Safety](safety.md), and fit the processor boards and the
 | Zm end | Utility Breadboard | – |
 | Zm end | End Plate | – |
 
+{{ placeholder("The whole stack from the side, Zp at the top, every part named", ratio="3:4") }}
+
 ## CAN Termination
 
 Each CAN bus needs a termination at its two ends and nowhere else. In the kit, the two Utility Breadboards at the ends of the stack carry it: one 120 Ω through-hole resistor for each CAN bus on each breadboard, fitted before the kit ships. Every other board ships with its split termination open.
@@ -30,6 +32,8 @@ If you take a breadboard out, the board that becomes the end of the stack has to
 ## Board Orientation
 
 Every board with bacBus connectors faces its top side (the top copper layer in KiCad) toward Zp. The bacBus connectors then line up from board to board, and the interconnects fit.
+
+{{ placeholder("One board seen from Zp, with its top side and the bacBus A and B edges marked", ratio="16:9") }}
 
 ## Joints and Fasteners
 
@@ -48,10 +52,27 @@ The kit has spares of every M3 part; see [In the Box](in-the-box.md#fasteners).
 
 Each corner of the EPS bay has, from Zp to Zm: a through hole, an alignment shim slot across a pin hole, a tapped hole, a second shim slot across a pin hole, and a second through hole. The pin holes are not used. The brass shims from the kit set the rail's position while it is fixed; do one corner at a time.
 
+{{ placeholder("One corner of the EPS bay: through hole, shim slot, tapped hole, shim slot, through hole", ratio="16:9") }}
+
 1. Put two alignment shims into the two slots of the corner.
 2. Hold the rail against the corner, on the shims.
 3. Fix it with the M3 × 10 into the tapped hole, washer under the head.
 4. Fit the Zm through hole: M3 × 14 with a washer outside, a washer and a nut inside the bay.
 5. Pull the shims out.
-6. When all four rails are on, build the EPS bay. This step gets its own instructions, written around the cells; until they are on this page, do not fit cells.
+6. When all four rails are on, build the battery pack into the EPS bay ([The Battery Pack](#the-battery-pack), not written yet; until it is, do not fit cells).
 7. Fit the Zp through hole of each corner like the Zm one.
+
+## The Battery Pack
+
+!!! warning "Not Written Yet"
+    The steps for the battery pack are being written. Until they are on this page, do not fit cells.
+
+{{ placeholder("Which describes you? Kit as shipped: swap the dummies for cells. Loose parts, with cells. Loose parts, with dummies", kind="Chooser", ratio="16:9") }}
+
+{{ placeholder("The two ends of the pack: EPS bay inserts in pairs, a battery contact PCB in each") }}
+
+{{ placeholder("The cells standing in one end, polarity matched to the silkscreen") }}
+
+{{ placeholder("The pack lifted into the EPS bay") }}
+
+{{ placeholder("Standoffs, EPS main board and four M3 x 30 bolts closing the bay") }}
