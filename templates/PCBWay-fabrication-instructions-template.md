@@ -19,8 +19,8 @@ Min Track/Spacing: 6/6 mil, 0.15/0.15 mm
 Min Hole Size: 8 mil, 0.2 mm  
 Surface Finish: ENIG 1U" (bacBus interconnects and other M.2 cards: ENIG for development, Hard Gold Au 10 µ" / Ni 120 µ" only for flight)  
 Finished Copper: 1 oz outer, 1 oz inner (also the default for 6-layer boards, stackup PCBWay-6L-O1oz-I1oz | 2 oz outer with 1 oz or 2 oz inner only for high thermal loading)  
-Solder Mask: Green (White for bacBus interconnects and other M.2 cards | Red for mechanical prototypes)  
-Silkscreen: White (Black on white solder mask | None for flight, where possible)  
+Solder Mask: Green (also for bacBus interconnects and other M.2 cards | Red for mechanical prototypes)  
+Silkscreen: White (None for flight, where possible)  
 Edge Connector: No (Yes | No)  
 Castellations: No (Yes only for EPS modules)  
 Via Processing: Tented (default for development, also for 0.2 mm vias in pads | Filled and Capped, IPC-4761 Type VII, only where a design needs flat via-in-pad pads)  
