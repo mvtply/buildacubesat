@@ -162,6 +162,15 @@ repos:
 
   - repo: local
     hooks:
+      - id: eps-sensors-test
+        name: EPS sensor models against the devicetree and msg_defs.h
+        entry: python3 small-node/renode/tools/eps-sensors-test.py
+        language: system
+        pass_filenames: false
+        files: ^(small-node/(renode/(tools/eps[-_]sensors.*\.py|platforms/bac_eps_sensors\.repl|scripts/eps-sensors\.resc)|boards/bac/eps_stm32f405/eps_stm32f405\.dts|app/src/services/power\.c)|shared/include/bac/(msg_defs|node_ids)\.h|tests/e2e/harness/check_protocol\.py)$
+
+  - repo: local
+    hooks:
       - id: check-lr20xx-vendor
         name: pinned Semtech checksums
         entry: python3 scripts/check-lr20xx-vendor.py

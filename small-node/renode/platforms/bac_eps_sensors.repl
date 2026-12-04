@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: Apache-2.0
+// EPS v2r4 off-chip sensors at their eps_stm32f405.dts buses and addresses; needs the BacIna219, BacAds1115 and BacTmp1075 includes.
+
+ads1115: Sensors.BacAds1115 @ i2c1 0x48
+
+tmp1075: Sensors.BacTmp1075 @ i2c1 0x49
+
+ina3v3: Sensors.BacIna219 @ i2c2 0x40
+    shuntOhms: 0.02
+
+inaChg: Sensors.BacIna219 @ i2c2 0x42
+    shuntOhms: 0.02
+
+ina5v: Sensors.BacIna219 @ i2c2 0x45
+    shuntOhms: 0.02

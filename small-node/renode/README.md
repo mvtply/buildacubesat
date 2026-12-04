@@ -82,15 +82,39 @@ renode renode/scripts/single-node-eps.resc
 # (monitor) start
 ```
 
-The simulation does not model the off-board sensors (TMP1075, INA219 x3,
+This script does not model the off-board sensors (TMP1075, INA219 x3,
 ADS1115), so the firmware will report `-ENODEV` and fall back to the
 placeholder values from `bac_hk_fill`. CSP and CAN1 init still run; the
 rail-health monitor reads the PGOOD inputs at their Renode default
 level (low), which exercises the PGOOD-loss FDIR path once on first
 poll and then leaves `EPS_OK` low / LED in `SAFE` (fast blink). For a
 nominal trace the PGOOD pins can be forced high in the Renode monitor
-with `sysbus.gpioPortC WritePin 1 true; sysbus.gpioPortC WritePin 2 true`
+with `sysbus.gpioPortC OnGPIO 1 true; sysbus.gpioPortC OnGPIO 2 true`
 before `start`.
+
+### EPS with Modelled Sensors
+
+`scripts/eps-sensors.resc` adds `BacIna219`, `BacAds1115` and `BacTmp1075` at
+the I2C addresses of `eps_stm32f405.dts` (EPS v2r4, 20 mOhm shunts), starts
+with both PGOOD inputs high and bridges CAN1 to a host vcan. Inputs are set
+from the monitor, for example `sysbus.i2c2.inaChg Current 0.35` or
+`sysbus.i2c1.tmp1075 Temperature 25.0`. The battery is the ADS1115 `AIN1`
+voltage behind the BAT_VSNS divider.
+
+`tools/eps_sensors.py verify` runs the image through 34 virtual seconds of
+nominal readings, a battery ramp through 7.20 V, a 3V3 overvoltage, a 5V
+undervoltage, 75 °C and a 5V PGOOD loss. It checks the housekeeping values,
+the power alerts, the FDIR alert, SAFE and the 5V cut on CAN. It creates
+vcan0, so it runs in the e2e image:
+
+```bash
+# From bac-software/ root, after building the EPS image as above
+docker run --rm --cap-add NET_ADMIN -v "$PWD":/work -w /work bac-e2e:local \
+    python3 small-node/renode/tools/eps_sensors.py verify --out build/eps-sensors
+```
+
+With `--skew 0.05` the nominal battery input is 50 mV off, and the run must
+fail. Validated with Renode 1.16.1.
 
 ### Radio-Node Foundation with SocketCAN
 
@@ -120,17 +144,22 @@ renode-test renode/tests/t[1-5]*.robot renode/tests/eps_dual_can_init.robot
 renode/
 ├── README.md
 ├── peripherals/
-│   └── BacStmCan.cs                   Repository-local STMCAN compatibility wrapper
+│   ├── BacStmCan.cs                   Repository-local STMCAN compatibility wrapper
+│   ├── BacIna219.cs                   TI INA219 for the ti,ina219 driver
+│   ├── BacAds1115.cs                  TI ADS1115 for the ti,ads1115 driver
+│   └── BacTmp1075.cs                  TI TMP1075 for the ti,tmp112 driver
 ├── platforms/
 │   ├── micromod_stm32f405.repl       Extends stm32f4.repl (CCM RAM, Cortex-M4F, 168 MHz)
 │   ├── eps_stm32f405.repl            Extends stm32f4.repl (CCM RAM, Cortex-M4F, 72 MHz)
-│   └── bac_stmcan.repl               Replaces CAN1 with BacStmCan
+│   ├── bac_stmcan.repl               Replaces CAN1 with BacStmCan
+│   └── bac_eps_sensors.repl          EPS sensors at their devicetree addresses
 ├── scripts/
 │   ├── single-node.resc              1 MCU (MicroMod) – debug and unit testing
 │   ├── single-node-eps.resc          1 MCU (EPS Main Board v2r3) – EPS node app
 │   ├── dual-node.resc                2 MCUs via virtual CAN bus (GUI mode)
 │   ├── dual-node-headless.resc       2 MCUs headless – UART via TCP sockets
 │   ├── dual-node-socketcan.resc      2 MCUs + SocketCAN bridge to host
+│   ├── eps-sensors.resc              EPS with modelled sensors + SocketCAN bridge to host
 │   └── radio-socketcan.resc          Radio foundation + SocketCAN (see ../docs/BAC-FSW-SUM-002.md)
 ├── tests/
 │   ├── t1_can_raw.robot              T1: Raw CAN TX/RX (100 frames)
@@ -139,6 +168,8 @@ renode/
 │   ├── t4_fragmented.robot           T4: Fragmented HK 64B
 │   └── t5_bus_error.robot            T5: Bus Error Recovery
 └── tools/
+    ├── eps_sensors.py                EPS with modelled sensors, checked on CAN
+    ├── eps-sensors-test.py           eps_sensors.py against the devicetree and msg_defs.h
     └── setup-vcan.sh                 Create vcan0 interface on host Linux
 ```
 
@@ -148,6 +179,7 @@ renode/
 |--------|-------|-----|------|----------|
 | `single-node.resc` | 1 (MicroMod, 168 MHz) | No | GUI (usart1) | Debug, unit tests, GDB attach |
 | `single-node-eps.resc` | 1 (EPS, 72 MHz) | No (libcsp+can1 init still runs) | GUI (uart4 J803) | EPS node app boot, sensor bring-up |
+| `eps-sensors.resc` | 1 (EPS, 72 MHz) | CANHub + vcan0 | None | EPS with modelled sensors, `tools/eps_sensors.py` |
 | `dual-node.resc` | 2 (MicroMod) | CANHub | GUI (showAnalyzer) | PoC tests T1–T5 with GUI |
 | `dual-node-headless.resc` | 2 (MicroMod) | CANHub | TCP sockets (3457/3458) | Headless CI/WSL testing |
 | `dual-node-socketcan.resc` | 2 (MicroMod) | CANHub + vcan0 | GUI | SBC integration, Wireshark |
@@ -206,7 +238,8 @@ TCAN334G x2, TPS3813K33 watchdog, TPS1HB08 load switch) are not
 modelled in the .repl – they are off-chip peripherals reached through
 the STM32 I2C / CAN / GPIO controllers that the upstream stm32f4.repl
 already provides. The simulation boots fine; sensor reads return errors
-which the firmware's `-ENODEV` fallbacks tolerate.
+which the firmware's `-ENODEV` fallbacks tolerate. `bac_eps_sensors.repl`
+adds models of the TMP1075, the three INA219 and the ADS1115 on top of it.
 
 ### Peripherals Inherited from `stm32f4.repl`
 
