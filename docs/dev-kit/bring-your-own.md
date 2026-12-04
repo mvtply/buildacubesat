@@ -34,9 +34,12 @@ The SparkFun MicroMod STM32 Processor is the only processor board the Rocinante 
 - An antistatic mat and wrist strap.
 - A fireproof bag or box for charging and storing the cells.
 - A small torque screwdriver for M2.5 and M3, for the torques under [Structure Parts and Fasteners](../reference/structure.md).
+- An external Wi-Fi antenna with a U.FL plug for the CM5, such as the Raspberry Pi Antenna Kit. The CM5's own antenna loses packets on the carrier ([Large Node](large-node.md#wi-fi-antenna)).
 
 ## Optional
 
 - RTC backup cells, Seiko MS621T (rechargeable), for the holders on the EPS main board, the MCU carriers and the CM5 carrier. No board ships with one. Without a cell the clocks run while the board has power and start over after a power cycle. Fit only rechargeable cells: the boards charge them.
+- An Ethernet cable from Molex PicoBlade to RJ45 (Botblox sells one) for the CM5 carrier's Ethernet port J401: a steadier link to the large node than Wi-Fi. The carrier has no magnetics; the port at the RJ45 end provides them.
+- A USB-CAN adapter (a CANable 2.0 is tested), only to talk to the EPS over CAN without the CM5, as in the EPS bring-up guide. The kit does not need one: the CM5 carrier has its own CAN controllers.
 - An NVMe card (M.2 2230 to 2260) for the CM5 carrier.
 - MicroMod function boards and Raspberry Pi cameras for your own payloads.

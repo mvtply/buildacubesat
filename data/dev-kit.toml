@@ -9,7 +9,7 @@ kit = "Dev Kit v1r1"
 [[groups]]
 id = "boards"
 title = "Boards"
-intro = "Assembled, apart from the two breadboards."
+intro = "Assembled. The two breadboards are bare PCBs apart from their CAN termination resistors."
 
 [[groups]]
 id = "interconnects"
@@ -43,7 +43,7 @@ intro = "Other lengths and spare parts, for your own stack."
 [[groups]]
 id = "storage"
 title = "Storage"
-intro = "Printed, PLA. The kit ships in the case; keep it. The case and its insert are a licensed design, not open source, so their files are not published."
+intro = "Printed, PLA. The kit ships in the case; keep it. The case is a licensed design, not open source, so its files are not published."
 
 # Boards
 
@@ -88,7 +88,7 @@ quantity = 2
 revision = "v2r2"
 status = "RELEASED"
 url = "https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-breadboard-v2r2"
-note = "Bare PCBs; both go in the stack"
+note = "One at each end of the stack, with a 120 Ω CAN termination resistor for each bus fitted"
 
 # bacBus interconnects
 
@@ -183,13 +183,13 @@ note = "Stand-ins for the cells"
 [[items]]
 group = "fasteners"
 name = "M2.5 × 5 bolt"
-quantity = 7
-note = "One for each solder nut: processor and function board on each MCU carrier, the M.2 card on the CM5 carrier"
+quantity = 10
+note = "One for each solder nut: three on each MCU carrier (processor board and function board), one for the M.2 card on the CM5 carrier"
 
 [[items]]
 group = "fasteners"
 name = "M2.5 washer"
-quantity = 7
+quantity = 10
 note = "One per M2.5 bolt"
 
 [[items]]
@@ -304,10 +304,4 @@ url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps
 group = "storage"
 name = "Storage case"
 quantity = 1
-note = "A 5F sustainer with a 1F drawer; the cover has an indent, since the 2U stack is 1 mm taller than the case"
-
-[[items]]
-group = "storage"
-name = "Storage case insert"
-quantity = 1
-note = "Sits in the bottom of the case and holds the stack"
+note = "A 5F sustainer with a 1F drawer. The insert that holds the stack is part of the case, and the cover has an indent, since the 2U stack is 1 mm taller than the case"

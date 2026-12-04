@@ -1,8 +1,9 @@
 # Assembly
 
-{{ stub("the assembly of the kit, step by step, from the structure to the stacked boards, with fasteners and torques.") }}
+!!! note "Step-by-Step Pictures Follow"
+    The full sequence, with a picture for each step, comes with renders of the assembled kit. This page already has the order of the stack, every joint with its fasteners, and the steps for the EPS bay.
 
-Until then, the fastener lengths and torques are under [Structure Parts and Fasteners](../reference/structure.md), and the order of the stack is below.
+Before you start, read [Safety](safety.md), and fit the processor boards and the CM5 to their carriers ([Small Node](small-node.md), [Large Node](large-node.md)). The torques are under [Structure Parts and Fasteners](../reference/structure.md).
 
 ## The Stack
 
@@ -19,3 +20,38 @@ Until then, the fastener lengths and torques are under [Structure Parts and Fast
 | Zm end | [{{ boards["sbc-cm5-carrier"].name }}](../reference/boards/sbc-cm5-carrier.md), the large node | Interconnect 20 mm |
 | Zm end | Utility Breadboard | – |
 | Zm end | End Plate | – |
+
+## CAN Termination
+
+Each CAN bus needs a termination at its two ends and nowhere else. In the kit, the two Utility Breadboards at the ends of the stack carry it: one 120 Ω through-hole resistor for each CAN bus on each breadboard, fitted before the kit ships. Every other board ships with its split termination open.
+
+If you take a breadboard out, the board that becomes the end of the stack has to terminate instead: close both gaps of its split-termination jumpers, JP901 and JP1001 on the EPS main board or an MCU carrier, JP1001 and JP1002 on the CM5 carrier.
+
+## Board Orientation
+
+Every board with bacBus connectors faces its top side (the top copper layer in KiCad) toward Zp. The bacBus connectors then line up from board to board, and the interconnects fit.
+
+## Joints and Fasteners
+
+| Joint | Bolt | Washer | Nut | Per Kit |
+| --- | --- | --- | --- | ---: |
+| Rail to EPS bay, through hole | M3 × 14 | Outside and inside | Inside the bay | 8 |
+| Rail to EPS bay, tapped hole | M3 × 10 | Outside | – | 4 |
+| Rail to PCB holder | M3 × 14 | Outside | Inside, no washer | 16 |
+| End frame and end plate to rail, from the inside into a tapped hole in the rail | M3 × 14 | Under the head | – | 8 |
+| EPS main board through the standoffs and inserts to the EPS bay | M3 × 30 | Under the head | In the hex pocket of the bay | 4 |
+| Processor board, function board, M.2 card | M2.5 × 5 | Under the head | Solder nut on the board | 7 |
+
+The kit has spares of every M3 part; see [In the Box](in-the-box.md#fasteners).
+
+## Rails and the EPS Bay
+
+Each corner of the EPS bay has, from Zp to Zm: a through hole, an alignment shim slot across a pin hole, a tapped hole, a second shim slot across a pin hole, and a second through hole. The pin holes are not used. The brass shims from the kit set the rail's position while it is fixed; do one corner at a time.
+
+1. Put two alignment shims into the two slots of the corner.
+2. Hold the rail against the corner, on the shims.
+3. Fix it with the M3 × 10 into the tapped hole, washer under the head.
+4. Fit the Zm through hole: M3 × 14 with a washer outside, a washer and a nut inside the bay.
+5. Pull the shims out.
+6. When all four rails are on, build the EPS bay. This step gets its own instructions, written around the cells; until they are on this page, do not fit cells.
+7. Fit the Zp through hole of each corner like the Zm one.
