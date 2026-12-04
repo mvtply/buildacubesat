@@ -28,6 +28,8 @@ The SD card interface is not routed on the carrier, so the CM5 needs its eMMC. A
 
 The SparkFun MicroMod STM32 Processor is the only processor board the Rocinante firmware supports at first. The carrier is also wired for the Teensy MicroMod and the SparkFun MicroMod nRF52840, and they should work, but they are not tested. Function boards are optional; none is needed for the kit.
 
+{{ placeholder("What you add: four cells, a 12 V USB-C PD supply, a CM5 with its heat sink, two MicroMod processor boards", kind="Photo", ratio="16:9") }}
+
 ## Recommended
 
 - A multimeter.

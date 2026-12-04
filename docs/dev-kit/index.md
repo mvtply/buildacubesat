@@ -4,6 +4,8 @@ Dev Kit v1 is a 2U CubeSat stack for the bench. It has four nodes – the electr
 
 It is development hardware, not flight hardware. Its boards are in testing – they carry the {{ status("TESTING") }} label, and their open items are listed on each [board page](../reference/boards/index.md). The [product page]({{ links.devkit }}) has the price and availability.
 
+{{ placeholder("The assembled Dev Kit v1r1 on the bench", kind="Photo", ratio="16:9") }}
+
 ## What Is in the Stack
 
 | Node | Board | Runs ([Node Classes](../architecture/node-classes.md)) |
