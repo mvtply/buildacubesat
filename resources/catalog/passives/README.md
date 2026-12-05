@@ -334,6 +334,7 @@ Numbers are plain and unformatted; display formatting (thousands separator, perc
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.5.6 | 2026-12-03 | Dev rows for the Ethernet switch v1r1 (in development), unverified: 33p 0402 C0G (`CC0402JRNPO9BN330`), 1n 2 kV 1206 X7R (`CC1206KKX7RDBB102`), 6k19 0402 (`RT0402FRE076K19L`), 75R 0402 (`RC0402FR-0775RL`), 4k7 0402 (`RC0402FR-074K7L`); no flight rows, decisions and open-item counts not updated |
 | v0.5.5 | 2026-12-03 | 0R 0402 jumper (dev `RC0402JR-070RL`, flight `MCS0402MZ0000ZE000` sourcing-open) for the RF series links on the MicroMod Function LR2021 v1r1 (decision 41); open-item counts updated |
 | v0.5.4 | 2026-12-02 | 4p7 0402 C0G (dev `CQ0402BRNPO9BN4R7`, flight `GCM1555C1H4R7BA16D` sourcing-open) and 1u 0402 (dev `CC0402KRX5R6BB105`, flight `GCM155C71A105KE38D` sourcing-open) for the MicroMod processor STM32F405 v1r1 (decision 40) |
 | v0.5.3 | 2026-12-01 | 2R7 0603 flight rows for R715 on the CM5 carrier v2r2: default `TNPW06032R70FHEA`, stocked alternative `CRCW06032R70FKEA` (decision 39); dev row TCR and DigiKey code filled in |

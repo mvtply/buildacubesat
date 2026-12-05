@@ -30,6 +30,7 @@
 
 | Version | Date | Change |
 | :-- | :-- | :-- |
+| 0.15.0 | 2026-12-03 | Four slots for the Ethernet switch v1r1 (in development), all rows unverified: `magnetics-10-100-smd16` (Pulse `HX1188NLT`), `crystal-25m-3225` (ECS `ECS-250-20-33-JTN-TR3`), `conn-picoblade-4p-ra` (Molex `532610471`, right angle, KiCad standard footprint) and `ferrite-220r-0603` (Murata `BLM18PG221SN1D`). |
 | 0.14.3 | 2026-12-04 | `crystal-16m-3225`: used on the MicroMod processor STM32U5A5 v1r1 (board renamed); ESR and C0 for the gm_crit estimate taken from the ECS-33B datasheet; `pfet-sot23` (AO3401A, Q1 on both MicroMod processor boards) lists the STM32U5A5 board and drops "(in development)" |
 | 0.14.2 | 2026-12-03 | Slot `conn-swd-box-smd`: Samtec `FTSH-105-01-F-DV-K-TR` gets its DigiKey code (SAM13160CT-ND) and land pattern from the Samtec footprint drawing rev H (0.74 × 2.79 mm pads, 1.28 mm between rows); still different-footprint and unverified (key orientation, no BAC footprint). |
 | 0.14.1 | 2026-12-03 | `crystal-16m-3225` becomes the BAC HSE crystal (Manuel): new boards use it, boards with `crystal-20m-3225` move over in later revisions; notes on both rows and in "Current use and open items". |
