@@ -42,6 +42,10 @@ resources/devkits/
 # Release summaries (releases/vXrX.md) are tracked: the docs site and the Codeberg release take their text from them
 !**/releases/*.md
 
+# Retired library files: the #unused- prefix marks 3D models and footprints no longer
+# in use. They stay on the local disk but are not tracked (escaped: a leading # is a comment).
+\#unused-*
+
 # Large binaries
 **/*.zip
 
