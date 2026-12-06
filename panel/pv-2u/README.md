@@ -12,13 +12,13 @@
 
 ## Overview
 
-A fixed, non-modular 2U PV side panel – a sketch of the planned modular 0.5U panels on one board. The outline is the magnetorquer placeholder XY 2U v1r2 without its inner aperture, with the same six M3 holes. The cells sit on the spots of the modular v1r3 panel (two per 0.5U module, 24.6 mm pitch, centered between the screw holes), so the cell layout carries over when the panel is split into modules.
+A fixed, non-modular 2U PV side panel – a sketch of the planned modular 0.5U panels on one board. The outline is the magnetorquer placeholder XY 2U v1r2 without its inner aperture and without the end notches (left over from the modular panels), with the same six M3 holes and the small indents at the Z ends. The cells sit on the spots of the modular v1r3 panel (two per 0.5U module, 24.6 mm pitch, 1.6 mm apart, centred between the screw holes, 0.95 mm to the M3 heads), so the cell layout carries over when the panel is split into modules. The end cells are 2.1 mm from the indents at the Z ends.
 
-Eight Anysolar SM141K10TF cells form four strings of two cells in series (2s4p). The panel is also a test bed for cell mounting: TF cells are soldered from the back through plated holes, TFS cells are bonded with conductive epoxy to SMD pads. Each string is one 0.5U bay and has its own LM73100 ideal diode to `VPV`; each cell has a BAS116 bypass diode.
+Eight Anysolar SM141K10TF cells form four strings of two cells in series (2s4p). The panel is also a test bed for cell mounting: TF cells are soldered from the back through plated holes, TFS cells are bonded with conductive epoxy to SMD pads. Each string is one 0.5U bay and has its own LM73100 ideal diode to `VPV`; each cell has a BAS116 bypass diode. A Mill-Max pogo strip on the back connects the panel to the side panel pads of the EPS main board v2r4; RBF and the deployment switch line are broken out on test pads.
 
 ## Specifications
 
-- **Dimensions**: 218.4 mm × 79.2 mm (magnetorquer placeholder XY 2U v1r2 outline)
+- **Dimensions**: 218.4 mm × 79.2 mm (magnetorquer placeholder XY 2U v1r2 outline, end notches removed)
 - **Thickness**: 1.6 mm
 - **Layer Count**: 2
 - **Impedance Targets**: Not controlled
@@ -37,14 +37,32 @@ Eight Anysolar SM141K10TF cells form four strings of two cells in series (2s4p).
 | U1 to U4 | TI LM73100RPWR | Ideal diode per string to `VPV` |
 | R1 to R12 | 330k, 68k, 24k3 | UVLO/OVLO ladder per string |
 | C1 to C8 | 0.1u (IN), 1u (OUT) | LM73100 input and output capacitors |
+| J1 | Mill-Max 810-22-010-40-005191 | Pogo strip onto the EPS side panel pads |
 | TP1, TP2 | THT pads | Bench wires, `VPV` and GND |
-| TP3 to TP6 | SMD pads | Placeholder for the EPS contact |
+| TP3 | THT pad | Deployment switch line |
+| TP4 to TP15 | SMD pads | RBF and GND pad pairs on the front |
 | H1 to H6 | M3 | Mounting holes, GND |
 
 ## Connectors and Interfaces
 
 - **TP1 (`VPV`), TP2 (GND)**: THT pads in the free column at the first screw hole, for bench wires to the EPS VPV input.
-- **TP3 to TP6**: placeholder on the back for the EPS main board v2r4 side panel contact, pins 3 (GND), 4 (`VPV`), 7 (`VPV`) and 8 (GND) of the `bac-EPS-v2-Side-Panel-Contact-Pads` pattern, at the EPS top face: z = +15.825 mm with the EPS bay centred as in the dev kits (board underside at +14.225 mm). The board is marked Zp/Zm; the B.Fab layer shows both EPS faces. The contact itself is a row of pogo pins on the panel (part still open); the 0.4 mm gap between the EPS edge and the panel back is intended clearance.
+- **J1**: Mill-Max 810-22-010-40-005191, a 10-position horizontal SMT pogo strip on the back. The pistons point at Zm and press on the EPS top face at z = +15.825 mm (EPS bay centred as in the dev kits, board underside at +14.225 mm), at mid-stroke (1.14 mm of 2.29 mm). The contact axis sits 0.915 mm above the panel, so with the intended 0.4 mm gap the pistons land 0.515 mm in from the EPS edge on the side panel pads. The board is marked Zp/Zm; the B.Fab layer shows both EPS faces.
+
+  | J1 pin | EPS pin | Net | On this panel |
+  |---|---|---|---|
+  | 1 | 2 | 3V3 | Not connected |
+  | 2 | 3 | GND | GND |
+  | 3 | 4 | VPV | `VPV` |
+  | 4 | 5 | PANEL_SDA | Not connected |
+  | 5 | 6 | PANEL_SCL | Not connected |
+  | 6 | 7 | VPV | `VPV` |
+  | 7 | 8 | GND | GND |
+  | 8 | 9 | RBF | `RBF`, to TP4 to TP15 |
+  | 9 | 10 | DEPLOY_SW_1 | `DSW`, to TP3 |
+  | 10 | 11 | DEPLOY_SW_2 | `DSW`, merged with pin 9 as on the EPS v2r4 |
+
+- **TP3 (`DSW`)**: THT pad between the bench pads, for a deployment switch or a bench jumper to GND (TP2).
+- **TP4 to TP15**: six RBF/GND pad pairs on the front, two per bolt row: the RBF pad next to the bolt, the GND pad 2.54 mm towards the middle. Shorting a pair holds RBF low and keeps the EPS LDO off (EPS README 7.).
 
 ## Known Limitations & Design Decisions
 
@@ -52,12 +70,14 @@ Eight Anysolar SM141K10TF cells form four strings of two cells in series (2s4p).
 - **Bare substrate**: the front has a 43 × 19 mm solder mask opening without copper under each cell, so a thin layer of epoxy can bond the cell to the laminate.
 - **Blocking**: LM73100 per string, Iq 426 µA typ at 12 V and 16.4 mV forward regulation at 10 mA (SNOSDC0A p. 6) – about 1 % of a 55 mA string, against roughly 3 % for a Schottky.
 - **UVLO/OVLO**: 330k/68k/24k3 set EN at about 5.5 V and OVLO at about 20.9 V (1.2 V thresholds, SNOSDC0A p. 6; divider p. 18). EN stays at 3.6 V at a cold string Voc of 16.3 V, under the 5 V maximum (p. 5). PGTH sits on the OVLO node (below 1.2 V), PG and dVdt are unused (dVdt open: p. 3).
-- **Back side**: all parts sit inside the magnetorquer aperture outline (46.2 × 185.4 mm) and are at most SOT-23 height. The solder joints at X ±32 mm are outside the aperture and sit on the magnetorquer – they are soldered flat, no relief holes for now.
-- **End notches**: the panel keeps the 3.13 mm end notches of the magnetorquer outline; the end cells overhang them by 0.23 mm.
+- **Back side**: all parts sit inside the magnetorquer aperture outline (46.2 × 185.4 mm); J1 is the tallest at 2.44 mm, the rest is at most SOT-23 height. The solder joints at X ±32 mm are outside the aperture and sit on the magnetorquer – they are soldered flat, no relief holes for now.
+- **Orientation**: the board stands on the sheet with Zp up (A3 landscape), turned by 90° against the magnetorquer placeholder.
+- **Mating along Z**: at mid-stroke the pistons reach 1.14 mm past the EPS top face plane. The EPS has to come into place moving towards Zp (or the panel towards Zm); a panel screwed on radially with the EPS already in place pushes the pistons sideways.
+- **J1 pads**: 1.78 × 6.09 mm as suggested by Mill-Max. The drawing does not dimension their position along the piston; they are centred on the contact body. Check against a sample before ordering.
 - **EPS input**: a cold string can exceed the TPS2121 OV2 threshold of the EPS main board v2r4 (about 14.9 V); the BQ25306 holds VPV well below Vmpp (charger #136).
 
 ## Version History
 
 | Version | Date | Change |
 |---|---|---|
-| v1r1 | 2026-12-06 | First sketch: outline, cells on the modular spots, 2s4p with LM73100 per string, BAS116 bypass, bench pads, EPS contact placeholder at the EPS height; TF holes for soldering, TFS pads for conductive epoxy |
+| v1r1 | 2026-12-06 | First sketch: outline, 2s4p with LM73100 per string, BAS116 bypass, bench pads; TF holes for soldering, TFS pads for conductive epoxy; end notches removed; Zp up on the sheet; Mill-Max 810 pogo strip to the EPS at its top face; DSW test pad and RBF/GND pad pairs |
