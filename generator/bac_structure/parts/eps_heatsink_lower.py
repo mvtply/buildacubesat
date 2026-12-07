@@ -38,8 +38,8 @@ P = {
     "plate_t": 3.0,
     "margin": 0.5,  # pad face beyond the component on each side
     "pad_r": 1.0,
-    # pads: x0, x1, y0, y1, face z. The SoC pad runs up to the RAM pad, which starts 0.5 short of the RAM, so the
-    # step clears the SoC lid's edge by 0.55.
+    # pads: x0, x1, y0, y1, face z. SoC and RAM pads share one outline in plan, the width step blended with an R0.5
+    # and an R0.7 each side; a step between the faces, which clears the SoC lid's edge by 0.55.
     "pads": {
         "cm5": [
             (SOC["box"][0] - 0.5, SOC["box"][1] + 0.5, SOC["box"][2] - 0.5, RAM["box"][2] - 0.5, SOC["top"] + GAP),
@@ -58,9 +58,15 @@ def z_range(p=P):
 def lower(variant, p=P):
     z0, z1 = z_range(p)
     r = p["pad_r"]
-    pads = [
-        geom.chain_prism([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], [r] * 4, zf, z0 + 0.5)
-        for x0, x1, y0, y1, zf in p["pads"][variant]
+    soc, ram, *rest = p["pads"][variant]
+    # SoC and RAM: one rounded outline down to the SoC face, the RAM part on down to its face
+    x0, x1, y0, _y, zs = soc
+    u0, u1, ym, y1, zr = ram
+    outline = [(x0, y0), (x1, y0), (x1, ym), (u1, ym), (u1, y1), (u0, y1), (u0, ym), (x0, ym)]
+    pads = [geom.chain_prism(outline, [r, r, 0.5, 0.7, r, r, 0.7, 0.5], zs, z0 + 0.5)]
+    pads.append(geom.chain_prism([(u0, ym), (u1, ym), (u1, y1), (u0, y1)], [r] * 4, zr, zs + 0.5))
+    pads += [
+        geom.chain_prism([(a0, b0), (a1, b0), (a1, b1), (a0, b1)], [r] * 4, zf, z0 + 0.5) for a0, a1, b0, b1, zf in rest
     ]
     return up.outline(z0, z1).fuse(pads).removeSplitter()
 
