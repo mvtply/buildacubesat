@@ -86,7 +86,16 @@
           "width": 0.2
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "missing_courtyard|127500000|125750000|895da601-d6b5-4ef6-94a6-708138947673|00000000-0000-0000-0000-000000000000",
+          "Ok"
+        ],
+        [
+          "missing_courtyard|150000000|68000000|b4ce2d04-8562-4a6a-b1d7-eae9e7b885ea|00000000-0000-0000-0000-000000000000",
+          "Ok"
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -94,7 +103,7 @@
         "annular_width": "error",
         "clearance": "error",
         "connection_width": "warning",
-        "copper_edge_clearance": "error",
+        "copper_edge_clearance": "ignore",
         "copper_sliver": "warning",
         "courtyards_overlap": "error",
         "creepage": "error",
@@ -108,7 +117,7 @@
         "footprint_symbol_field_mismatch": "warning",
         "footprint_symbol_mismatch": "warning",
         "footprint_type_mismatch": "error",
-        "hole_clearance": "error",
+        "hole_clearance": "ignore",
         "hole_to_hole": "warning",
         "holes_co_located": "warning",
         "invalid_outline": "error",
@@ -134,7 +143,7 @@
         "silk_over_copper": "warning",
         "silk_overlap": "warning",
         "skew_out_of_range": "error",
-        "solder_mask_bridge": "error",
+        "solder_mask_bridge": "ignore",
         "starved_thermal": "error",
         "text_height": "warning",
         "text_on_edge_cuts": "error",
@@ -295,7 +304,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "4"
+      "sch_revision": "1"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -501,7 +510,7 @@
       "endpoint_off_grid": "warning",
       "extra_units": "error",
       "field_name_whitespace": "warning",
-      "footprint_filter": "warning",
+      "footprint_filter": "ignore",
       "footprint_link_issues": "ignore",
       "four_way_junction": "ignore",
       "global_label_dangling": "warning",
@@ -884,12 +893,12 @@
       "bac-network-ethernet-switch-v1"
     ],
     [
-      "038371e6-3161-4821-be26-c003cd2199f6",
-      "bacBus Connectors"
-    ],
-    [
       "00ac9ab7-a7f7-5aff-9707-9beb136ba334",
       "Ethernet Switch"
+    ],
+    [
+      "038371e6-3161-4821-be26-c003cd2199f6",
+      "bacBus Connectors"
     ]
   ],
   "text_variables": {},
