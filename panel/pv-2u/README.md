@@ -58,7 +58,7 @@ Eight Anysolar SM141K10TF cells form four strings of two cells in series (2s4p).
   | 7 | 8 | GND | GND |
   | 8 | 9 | RBF | `RBF`, to the RBF pads |
   | 9 | 10 | DEPLOY_SW_1 | `DSW`, to TP3, TP6, TP9 |
-  | 10 | 11 | DEPLOY_SW_2 | `DSW`, merged with pin 9 as on the EPS v2r4 |
+  | 10 | 11 | DEPLOY_SW_2 | Not connected (both deployment switch lines for v2) |
 
 - **RBF pads**: shorting an RBF pad to the GND pad next to it holds RBF low and keeps the EPS LDO off (EPS README 7.).
 - **GND**: poured on both layers, solid pad connections; only the cell TF solder pads have thermal reliefs. The TFS epoxy pads stay off the pour (1.1 mm clearance) and keep their bare ring.
