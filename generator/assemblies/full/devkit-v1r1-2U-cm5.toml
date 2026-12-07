@@ -1,0 +1,36 @@
+# Dev Kit v1r1, 2U, with the CM5 carrier and the split heatsink: devkit-v1r1-2U plus [eps_bay] heatsink and boards
+size = "2U"
+stage = "dev"
+
+[rails]
+edge = "chamfer"
+
+[eps_bay]
+offset = 0
+cells = "dummy"
+heatsink = "cm5"
+
+[ends]
+zm = "plate"
+zp = "frame"
+
+[[pcb_holders]]  # Zp: up against the end frame (Manuel 2026-12-06)
+size = "50mm"
+top = "end zp"
+
+[[pcb_holders]]  # Zm: up against the heatsink plates (one pitch lower than without the heatsink)
+size = "50mm"
+top = "eps bay"
+
+[[boards]]  # top groove of the Zm holders (z -30): board centre on the axis, 1.52 board centred in the groove
+name = "cm5 carrier"
+step = "bac-sbc-cm5-carrier-board-v2r1-model.step"
+at = [-150.0, 100.0, -30.76]
+
+[[boards]]  # on the carrier's 48 x 33 holes, solder mask tops 2.54 apart (Manuel 2026-12-06)
+name = "cm5"
+step = "CM5R5-3dsteps.step"
+at = [-27.5, -20.0, -27.81]
+
+[colours]
+"cell dummy" = "material.pla-white"  # printed from white PLA left over (Manuel 2026-12-06)

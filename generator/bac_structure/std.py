@@ -15,11 +15,23 @@ RAIL_LENGTH_TOL = 0.1
 RAIL_EDGE_R_MIN = 1.0  # CDS 14.1: rail edges rounded to R >= 1 mm (the fillet variant meets it)
 RAIL_CONTACT_MIN = 8.5  # CDS 14.1: minimum rail width in contact with the deployer
 ENVELOPE_XY = 100.0  # CDS 14.1: 100.0 +-0.1 across the rails
+# CDS 14.1 mass limit (kg) and centre of gravity: within 2 cm of the geometric centre in x and y, and within
+# this many cm in z. 4U is not covered by CDS 14.1. To be checked against the PDF.
+MASS_MAX = {"1U": 2.00, "1.5U": 3.00, "2U": 4.00, "3U": 6.00}
+COG_XY = 2.0
+COG_Z = {"1U": 2.0, "1.5U": 3.0, "2U": 4.5, "3U": 7.0}
 
 # ---------------- fasteners and pins ----------------
 M3_CLEARANCE = 3.5  # through hole for M3 (ISO 273 medium is 3.4; BAC uses 3.5)
 M3_TAP_DRILL = 2.5  # ISO 261 coarse thread, 0.5 pitch
 DOWEL_2_5 = 2.515  # ISO 2338 h8 dia 2.5 pin: finished hole for a light press fit
+M3_LENGTHS = (4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 25, 30, 35, 40)  # stock lengths, ISO 4762 / ISO 7380
+M3_ENGAGE_MIN = 4.5  # thread engagement in aluminium, 1.5 d (provisional rule)
+M3_NUT_H = 2.4  # ISO 4032
+M3_PITCH = 0.5
+TIP_CLEAR = 0.5  # screw tip to the end of a thread or a face behind it
+NUT_TIP_OUT = 2.0  # EPS bay standoff bolts (30 mm): the tip may stand this far below the bay (Manuel 2026-12-05)
+HEATSINK_TIP_OUT = 4.0  # standoff bolts through the split heatsink: M3 x 40, 3.15 past the nut (Manuel 2026-12-06)
 
 # ---------------- drawings ----------------
 # Title block values; the field rule follows the Project & Tooling Guide (company = legal entity).
@@ -37,8 +49,17 @@ TOLERANCES = {"dev": "ISO 2768-m", "flight": "ISO 2768-f"}
 # ISO 1190-1 / EN 1652 copper alloys, ISO 1043-1 plastics.
 AL = "EN AW-6061-T6 (AlMg1SiCu)"
 CUSN8 = "CuSn8 (CW453K)"
+CU_OF = "Cu-OF (CW008A)"
 PEEK = "PEEK, unfilled (dev: PLA, FDM)"
 PLA = "PLA, FDM"
+# g/cm³ for the mass report; printed parts as solid PLA (an upper bound)
+DENSITY = {
+    AL: 2.70,
+    CUSN8: 8.8,
+    CU_OF: 8.94,
+    "PEEK, unfilled": 1.30,
+    PLA: 1.24,
+}
 # Anodise (MIL-A-8625): coating in µm and the drawing note. Dev parts are all Type II clear; flight rails are
 # Type III black, flight end plates Type II black, every other flight part Type II clear (Manuel 2026-12-02).
 ANODISE = {
@@ -85,6 +106,9 @@ def material(family, variant, stage=None):
 
 def stages(family, variant):
     """build stages with their own drawing: printed-only parts have a dev drawing only"""
+    fn = getattr(family, "stages", None)
+    if callable(fn):
+        return fn(variant)
     return ["dev"] if material(family, variant) == PLA else ["dev", "flight"]
 
 
@@ -116,6 +140,8 @@ def notes(family, variant, stage):
 
 def finish_text(family, variant, stage):
     """title block finish: the anodize, and whether the sizes include it"""
+    if hasattr(family, "finish_text"):
+        return family.finish_text(variant, stage)
     key = anodise(family, variant, stage)
     if not key:
         return "None"

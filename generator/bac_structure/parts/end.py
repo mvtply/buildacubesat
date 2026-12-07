@@ -5,6 +5,7 @@
     cap            frame with the top closed
     plate          bottom plate with a 10 mm grid of M3 holes
     frame-antenna  bottom flange with bosses for a deployable antenna
+    antenna-volume reference body: the space for the antenna module in the antenna frame
 
 Frame: the CubeSat frame at the +z end of a 1U (z = 0 at the cube center, rail ends at z = 56.75); other sizes
 shift by half the length difference. The piece sits between the rail ends, 0.5 below them, and is held by four
@@ -30,14 +31,25 @@ from . import rail
 NAME = "end"
 TITLE = "End"
 # repo tags frame v1r1, cap v1r1, plate v1r1, frame-antenna v1r2; every redone part gets a new revision
-VERSIONS = {"frame": "v1r2", "cap": "v1r2", "plate": "v2r1", "frame-antenna": "v1r3"}
+VERSIONS = {"frame": "v1r2", "cap": "v1r2", "plate": "v2r1", "frame-antenna": "v1r3", "antenna-volume": "v1r1"}
 VERSION = "v1r1"  # family default, see VERSIONS
-VARIANTS = ["frame", "cap", "plate", "frame-antenna"]
+VARIANTS = ["frame", "cap", "plate", "frame-antenna", "antenna-volume"]
+VOLUME = "antenna-volume"
 
 
 def anodise(variant, stage):
     """flight end plates black, everything else clear (Manuel 2026-12-02)"""
+    if variant == VOLUME:
+        return None
     return "II-black" if stage == "flight" and variant == "plate" else "II-clear"
+
+
+def material(variant):
+    return "Reference volume, not made" if variant == VOLUME else std.AL
+
+
+def drawing(variant):
+    return None if variant == VOLUME else "standard"
 
 
 SQ2 = math.sqrt(2)
@@ -108,6 +120,22 @@ P = {
     "cable_x": (-12.81, 12.81),  # cable notch at -y (v1r2: -12.81 to 12.51)
     "cable_y": 40.45,
     "cable_r": (1.0, 2.0),  # bottom, mouth corners
+    # antenna-volume (Fusion "Antenna Volume", in the antenna frame file)
+    "av": {
+        "gap": 0.6,  # upper body inside the ring's inner outline
+        "top_gap": 0.25,  # below the frame top
+        "opening_gap": 0.4,  # lower body inside the flange opening
+        "depth": 6.0,  # lower body below the flange top, 4 mm below the frame
+        "head_half": 3.45,  # rail screw head notch, half width ...
+        "head_depth": 5.4,  # ... floor this far inside the frame's inner corner face
+        "head_r": 1.5,  # floor corners (original 1.5 / 1.7)
+        "head_mouth_r": 1.5,  # mouth (original 1.3 / 1.5)
+        "head_recess": (6.5, 0.5),  # M3 head at each boss: dia, depth from the top
+        "slit_at": 23.8,  # bottom slit: where its axis leaves the side, turned like the bosses ...
+        "slit_len": 3.1,  # ... to the center of its round end, along the corner diagonal
+        "slit_w": 1.0,
+        "slit_h": 0.5,
+    },
 }
 
 
@@ -360,18 +388,19 @@ def plate_cuts(z0, z1, p=P):
     return cuts + vents(z0, z1, p)
 
 
-def antenna_flange(z0, z1, p=P, g=0.0):
-    """bottom flange of the antenna frame: the ring's outline (the ring's inner one is the I1 outline), minus the
-    opening with bosses and the cable notch. g: anodise growth"""
-    a = p["ring_out"] - p["ring_t"] - p["flange_w"]
-    k = (t_inner(p) - p["flange_w"]) * SQ2
+def antenna_opening(z0, z1, p=P, g=0.0):
+    """opening of the antenna frame's bottom flange, with the bosses and the cable notch, z0..z1, its outline
+    moved g inwards -> (prism, boss centers)"""
+    a = p["ring_out"] - p["ring_t"] - p["flange_w"] - g
+    k = (t_inner(p) - p["flange_w"]) * SQ2 - g * SQ2
     side = [(a, -(k - a)), (a, k - a)]
     pts = [q for j in range(4) for q in rot(side, j * math.pi / 2)]
-    hole = geom.chain_prism(pts, [p["flange_r"]] * 8, z0 - 1, z1 + 1)
+    hole = geom.chain_prism(pts, [p["flange_r"] - g] * 8, z0, z1)
     centers = [rot([p["boss_at"]], j * math.pi / 2)[0] for j in range(4)]
-    bosses = [Part.makeCylinder(p["boss_r"], z1 - z0 + 4, V(cx, cy, z0 - 2)) for cx, cy in centers]
+    bosses = [Part.makeCylinder(p["boss_r"] + g, z1 - z0 + 2, V(cx, cy, z0 - 1)) for cx, cy in centers]
     (xa, xb), yb, (rb, rm) = p["cable_x"], p["cable_y"], p["cable_r"]
-    hole = hole.cut(bosses).fuse(Part.makeBox(xb - xa, yb - a + 1, z1 - z0 + 2, V(xa, -yb, z0 - 1)))
+    xa, xb, yb, rb, rm = xa + g, xb - g, yb - g, rb - g, rm + g
+    hole = hole.cut(bosses).fuse(Part.makeBox(xb - xa, yb - a + 1, z1 - z0, V(xa, -yb, z0)))
 
     def vertical_at(test):
         """vertical line edges of the opening whose (x, y) passes test"""
@@ -385,10 +414,18 @@ def antenna_flange(z0, z1, p=P, g=0.0):
     def near(pts):
         return lambda x, y: any(abs(x - px) < 1e-6 and abs(y - py) < 1e-6 for px, py in pts)
 
-    on_boss = vertical_at(lambda x, y: any(abs(math.hypot(x - cx, y - cy) - p["boss_r"]) < 1e-6 for cx, cy in centers))
-    hole = geom.fillet(hole, p["flange_r"], on_boss, "antenna flange bosses")
+    rc = p["boss_r"] + g
+    on_boss = vertical_at(lambda x, y: any(abs(math.hypot(x - cx, y - cy) - rc) < 1e-6 for cx, cy in centers))
+    hole = geom.fillet(hole, p["flange_r"] - g, on_boss, "antenna flange bosses")
     hole = geom.fillet(hole, rb, vertical_at(near([(xa, -yb), (xb, -yb)])), "antenna cable notch")
     hole = geom.fillet(hole, rm, vertical_at(near([(xa, -a), (xb, -a)])), "antenna cable notch mouth")
+    return hole, centers
+
+
+def antenna_flange(z0, z1, p=P, g=0.0):
+    """bottom flange of the antenna frame: the ring's outline (the ring's inner one is the I1 outline), minus the
+    opening. g: anodise growth"""
+    hole, centers = antenna_opening(z0 - 1, z1 + 1, p)
     o_pts, o_rad = outer_ring(p)
     flange = offset(prism(o_pts, o_rad, z0, z1), -g).cut(offset(hole, g))
     cuts = vents(z0, z1, p)
@@ -396,6 +433,47 @@ def antenna_flange(z0, z1, p=P, g=0.0):
         cuts.append(Part.makeCylinder(p["boss_hole_d"] / 2, z1 - z0 + 2, V(cx, cy, z0 - 1)))
         cuts.append(socket(cx, cy, j * math.pi / 2 + math.pi / 2, z0 - 1, z0 + p["socket_d"], p))
     return flange.cut([offset(c, g) for c in cuts])
+
+
+def slab(shape, z0, z1):
+    return shape.common(Part.makeBox(2 * HALF, 2 * HALF, z1 - z0, V(-HALF, -HALF, z0)))
+
+
+def antenna_volume(p=P):
+    """space for the antenna module: a body on the flange inside the ring, and one through the flange opening that
+    reaches below the frame. The upper body leaves out the rail screw heads at the corners and the M3 screws at
+    the bosses; the lower one has a short slit at the bottom on each side (as in the original)"""
+    v = p["av"]
+    z0, _zg, _zf, z1 = levels(p)
+    zt = z0 + p["base_t"]  # flange top
+    top, bot = z1 - v["top_gap"], zt - v["depth"]
+    i_pts, i_rad = inner_ring(p["ring_t"], p["ring_r"], p)
+    upper = slab(offset(prism(i_pts, i_rad, zt - 1, top + 1), -v["gap"]), zt, top)
+    lower, centers = antenna_opening(bot, zt + 0.5, p, v["opening_gap"])  # overlaps the upper body
+    # rail screw head at each corner (screws at z = Z_END - end_tap_z), out to the frame's inner corner face
+    w, f, rf, rm = v["head_half"], t_inner(p) - v["head_depth"], v["head_r"], v["head_mouth_r"]
+    tf = t_inner(p) - v["gap"]
+    ext = rm + 0.5
+    head = [(f, -w), (tf, -w), (tf, -w - ext), (tf + 5, -w - ext), (tf + 5, w + ext), (tf, w + ext), (tf, w), (f, w)]
+    one = geom.chain_prism(head, [rf, rm, 0, 0, 0, 0, rm, rf], zt - 1, top + 1)
+    cuts = [diag_place(one, k) for k in range(4)]
+    dh, (dc, hc) = p["boss_hole_d"], v["head_recess"]
+    for cx, cy in centers:
+        cuts.append(Part.makeCylinder(dh / 2, top - zt + 2, V(cx, cy, zt - 1)))
+        cuts.append(Part.makeCylinder(dc / 2, hc + 1, V(cx, cy, top - hc)))
+    # slit: along the corner diagonal, from the side at x = slit_at (+y side) inwards, round end
+    sw, sl, sh = v["slit_w"], v["slit_len"], v["slit_h"]
+    a = p["ring_out"] - p["ring_t"] - p["flange_w"] - v["opening_gap"]
+    sx = v["slit_at"]
+    d = V(-1, -1, 0) / SQ2
+    n = V(1, -1, 0) / SQ2
+    q0, q1 = V(sx, a, 0) - d * 2, V(sx, a, 0) + d * sl
+    slit = Part.Face(
+        geom.poly([(q.x, q.y) for q in (q0 + n * sw / 2, q1 + n * sw / 2, q1 - n * sw / 2, q0 - n * sw / 2)], bot - 1)
+    ).extrude(V(0, 0, sh + 1))
+    slit = slit.fuse(Part.makeCylinder(sw / 2, sh + 1, V(q1.x, q1.y, bot - 1)))
+    cuts += [turned(slit, k) for k in range(4)]
+    return upper.fuse(lower).cut(cuts).removeSplitter()
 
 
 def frame(top_inset, p=P, g=0.0):
@@ -454,6 +532,8 @@ def build(variant, finish: Finish = Finish.NONE, p=P):
         base = offset(prism(o_pts, o_rad, z0, z0 + p["base_t"]), -g)
         base = base.cut([offset(c, g) for c in plate_cuts(z0, z0 + p["base_t"], p)])
         shape = frame(p["ring_t"], p, g).fuse(base)
+    elif variant == VOLUME:
+        return geom.solid(antenna_volume(p), f"{NAME}-{variant}")
     else:  # frame-antenna
         shape = frame(p["ring_t"], p, g).fuse(antenna_flange(z0, z0 + p["base_t"], p, g))
     return geom.solid(shape.cut(cuts).removeSplitter(), f"{NAME}-{variant}")
@@ -464,6 +544,10 @@ def check(shape, variant, p=P):
     z0, _zg, _zf, z1 = levels(p)
     bb = shape.optimalBoundingBox(False, False)
     out = []
+    if variant == VOLUME:
+        if shape.common(build("frame-antenna", p=p)).Volume > 1e-6:
+            out.append("antenna volume overlaps the antenna frame")
+        z0, z1 = z0 + p["base_t"] - p["av"]["depth"], z1 - p["av"]["top_gap"]
     if abs(bb.ZMin - z0) > 1e-6 or abs(bb.ZMax - z1) > 1e-6:
         out.append(f"z {bb.ZMin:.4f}..{bb.ZMax:.4f}, expected {z0:g}..{z1:g}")
     if bb.XMax > HALF or bb.YMax > HALF:

@@ -13,6 +13,10 @@ FAMILIES = [
     "pcb-holder-fdm",
     "eps-bay",
     "eps-bay-insert",
+    "eps-bay-insert-standoff",
+    "cell-dummy",
+    "eps-heatsink-upper",
+    "eps-heatsink-lower",
     "handling-fixture",
 ]
 

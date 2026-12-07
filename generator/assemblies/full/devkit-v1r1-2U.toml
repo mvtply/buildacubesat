@@ -1,0 +1,25 @@
+# Dev Kit v1r1, 2U, full assembly: the structure of devkit-v1r1-2U plus PCB holders and boards (boards to follow)
+size = "2U"
+stage = "dev"
+
+[rails]
+edge = "chamfer"
+
+[eps_bay]
+offset = 0
+cells = "dummy"
+
+[ends]
+zm = "plate"
+zp = "frame"
+
+[[pcb_holders]]  # Zp: up against the end frame (Manuel 2026-12-06)
+size = "50mm"
+top = "end zp"
+
+[[pcb_holders]]  # Zm: up against the EPS bay
+size = "50mm"
+top = "eps bay"
+
+[colours]
+"cell dummy" = "material.pla-white"  # printed from white PLA left over (Manuel 2026-12-06)

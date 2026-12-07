@@ -5,12 +5,16 @@ Run from the repository root with FreeCAD's command-line interpreter; settings c
 
     PART=rail VARIANT=3U-chamfer freecadcmd generator/build.py
     PART=rail VARIANT=all FINISH=dev FORMATS=step,stl freecadcmd generator/build.py
+    PART=assembly CONFIG=devkit-v1r1-3U freecadcmd generator/build.py
 
-PART      part family (rail)
+PART      part family (rail), or assembly
+CONFIG    assembly configs in generator/assemblies, by name (full/<name> for full assemblies) or "all" (default);
+          see bac_structure/assembly.py
 VARIANT   one variant, a comma-separated list, or "all" (default)
 FINISH    none (finished sizes, default) | dev | flight (anodise per part, see std.ANODISE) | a coating in µm
 GROWTH    share of the coating that grows outward, 0..1 (default 0.5)
-FORMATS   step, stl, 3mf, fcstd (default step; fcstd holds the solid only, no parameters)
+FORMATS   step, stl, 3mf, fcstd (default step; fcstd holds the solid only, no parameters; assemblies: step,fcstd,
+          coloured by material, which starts the FreeCAD GUI offscreen; FREECAD_GUI if it isn't next to freecadcmd)
           files are named bac-<part>-<variant>-<vNrM>[-<finish>]-model.<ext>
 OUT       output folder (default ./fabrication)
 CHECK     run the part checks on the finished geometry (default yes)
@@ -32,8 +36,38 @@ from bac_cad.run import guarded, say  # noqa: E402
 from bac_structure import parts, std  # noqa: E402
 
 
+def assemblies(out, formats):
+    from bac_structure import assembly
+
+    folder = os.path.join(_here, "assemblies")
+    wanted = settings.env_list("CONFIG", ["all"])
+    if wanted == ["all"]:
+        full = os.path.join(folder, "full")
+        wanted = sorted(f[:-5] for f in os.listdir(folder) if f.endswith(".toml"))
+        wanted += (
+            sorted(f"full/{f[:-5]}" for f in os.listdir(full) if f.endswith(".toml")) if os.path.isdir(full) else []
+        )
+    names = wanted
+    failed, jobs = [], []
+    for n in names:
+        problems, job = assembly.write(os.path.join(folder, f"{n}.toml"), out, formats, say)
+        failed += [f"{n}: {m}" for m in problems]
+        jobs += [job] if job else []
+    assembly.paint(jobs, say)
+    if failed:
+        raise BuildError(f"{len(failed)} assembly check(s) failed")
+    return len(names)
+
+
 def main():
     t0 = time.time()
+    if settings.env_str("PART", "rail") == "assembly":
+        formats = settings.env_list("FORMATS", ["step", "fcstd"])
+        out = settings.env_str("OUT", os.path.normpath(os.path.join(_here, "..", "fabrication")))
+        os.makedirs(out, exist_ok=True)
+        n = assemblies(out, formats)
+        say(f"DONE {n} assembly config(s) in {time.time() - t0:.0f} s")
+        return
     family = parts.get(settings.env_str("PART", "rail"))
     wanted = settings.env_list("VARIANT", ["all"])
     variants = family.VARIANTS if wanted == ["all"] else wanted
