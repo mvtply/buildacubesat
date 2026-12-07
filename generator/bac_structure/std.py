@@ -154,6 +154,25 @@ def version(family, variant):
     return vs[variant] if vs and variant in vs else family.VERSION
 
 
+def release(family, variant):
+    """release tag of a variant: the name of its docs page, which variants released together share"""
+    if hasattr(family, "docs_url"):
+        return family.docs_url(variant).rsplit("/", 1)[1]
+    return f"{family.NAME}-{variant}-{version(family, variant)}"
+
+
+def is_reference(family, variant):
+    """a reference body for CAD (keep-out volume), never made"""
+    return hasattr(family, "drawing") and family.drawing(variant) is None
+
+
+def process(family, variant, stage):
+    """how the part is made at a stage: print | cnc | none (reference body)"""
+    if is_reference(family, variant):
+        return "none"
+    return "print" if material(family, variant, stage) == PLA else "cnc"
+
+
 def stem(family, variant, fin=None):
     """file name stem like the hardware releases: bac-<part>-<variant>-<vNrM>[-<finish>]"""
     tag = "" if fin is None or fin.is_nominal else f"-{fin.tag()}"

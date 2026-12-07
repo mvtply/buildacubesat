@@ -572,10 +572,10 @@ TOKENS = {
     "material.peek": ("#C6B48E", 0.0),
     "material.pla": ("#DA291C", 0.0),
     "material.steel": ("#A6A5A0", 0.0),
-    "material.copper": ("#B87333", 0.0),  # provisional, Manuel 2026-12-07 (was steel for the nickel plating)
+    "material.copper": ("#B87333", 0.0),  # Identity Guide 1.8 §4.6 (design 2026-12-07)
     "material.bronze": ("#B08D57", 0.0),
     "material.reference-volume": ("#8A8A8A", 0.7),
-    "material.pla-white": ("#F2F2F0", 0.0),  # provisional, asked design for the token (2026-12-06)
+    "material.pla-white": ("#F2F2F0", 0.0),  # local placeholder, v1r1 one-off, no design token
 }
 
 

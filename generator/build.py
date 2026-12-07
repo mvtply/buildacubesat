@@ -17,7 +17,8 @@ FORMATS   step, stl, 3mf, fcstd (default step; fcstd holds the solid only, no pa
           coloured by material, which starts the FreeCAD GUI offscreen; FREECAD_GUI if it isn't next to freecadcmd)
           files are named bac-<part>-<variant>-<vNrM>[-<finish>]-model.<ext>
 OUT       output folder (default ./fabrication)
-CHECK     run the part checks on the finished geometry (default yes)
+CHECK     run the part checks on the finished geometry (default yes); a variant that is released (see
+          release.py) must also match its fingerprint in generator/fingerprints
 """
 
 import os
@@ -33,7 +34,7 @@ from bac_cad import export, settings  # noqa: E402
 from bac_cad.geom import BuildError  # noqa: E402
 from bac_cad.run import guarded, say  # noqa: E402
 
-from bac_structure import parts, std  # noqa: E402
+from bac_structure import parts, released, std  # noqa: E402
 
 
 def assemblies(out, formats):
@@ -78,6 +79,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     say(f"BUILD {family.NAME}  finish {stage}  -> {out}")
     failed = []
+    prints = released.load(family)
     for v in variants:
         t = time.time()
         finish = std.finish(family, v, stage, growth)
@@ -98,7 +100,7 @@ def main():
         problems = []
         if settings.env_bool("CHECK", True):
             ref = shape if finish.is_nominal else family.build(v, std.Finish.NONE)
-            problems = family.check(ref, v)
+            problems = family.check(ref, v) + released.changes(prints, std.stem(family, v, finish), shape)
         say(f"PART {stem:48s} vol {shape.Volume:10.2f}  faces {len(shape.Faces):4d}  {time.time() - t:5.1f} s")
         for msg in problems:
             say(f"  CHECK FAILED {msg}")

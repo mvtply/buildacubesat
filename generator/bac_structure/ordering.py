@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: CERN-OHL-S-2.0
+"""ORDERING.md and DFM.md of a release: what to upload and what to pick on PCBWay's CNC order form, generated
+from the same values as the drawings (std.material, std.anodise, std.notes)."""
+
+from . import std
+
+# PCBWay CNC form wording per material; anything else goes in as "Other" with the name from the drawing
+PCBWAY_MATERIAL = {
+    std.AL: "Aluminum 6061 (T6)",
+    std.CU_OF: "Copper C102 (oxygen-free; C110 accepted)",
+    std.CUSN8: "Bronze: Other, CuSn8 (CW453K)",
+    "PEEK, unfilled": "PEEK (natural, unfilled)",
+}
+PCBWAY_FINISH = {
+    "II-clear": "Anodizing, Type II, clear (natural)",
+    "II-black": "Anodizing, Type II, black",
+    "III-black": "Hard anodizing, Type III, black",
+}
+STAGE = {"dev": "Development", "flight": "Flight"}
+
+
+def _table(rows):
+    head, *body = rows
+    lines = ["| " + " | ".join(head) + " |", "| " + " | ".join("---" for _ in head) + " |"]
+    return lines + ["| " + " | ".join(str(c) for c in r) + " |" for r in body]
+
+
+def _finish(family, variant, stage, growth):
+    """(form choice, sentence on the sizes)"""
+    key = std.anodise(family, variant, stage)
+    if not key:
+        text = std.finish_text(family, variant, stage)
+        return ("As machined, no bead blasting" if text == "None" else text), "The STEP has the finished sizes."
+    um = std.ANODISE[key][0]
+    if getattr(family, "COMPENSATE", True):
+        g = growth * um
+        sizes = (
+            f"The STEP has machining sizes for a {um:g} µm coating that grows {g:g} µm outward per face; "
+            "anodized, the part comes out at the sizes of the drawing. Tell the shop if its coating differs."
+        )
+    else:
+        sizes = f"The STEP has machining sizes; the {um:g} µm coating is not compensated (no fit depends on it)."
+    return f"{PCBWAY_FINISH[key]}, {um:g} µm", sizes
+
+
+def cnc(family, variant, stage, model, drawing, growth):
+    material = std.material(family, variant, stage)
+    choice, sizes = _finish(family, variant, stage, growth)
+    notes = std.notes(family, variant, stage)[1:]
+    threads = [n for n in notes if "M3-6H" in n or "tap M3" in n]
+    out = [f"### {std.title(family)} {variant}, {STAGE[stage].lower()}", ""]
+    out += _table(
+        [
+            ["Field", "Value"],
+            ["3D file", f"`{model}`"],
+            ["Drawing", f"`{drawing}`" if drawing else "none"],
+            ["Material", PCBWAY_MATERIAL.get(material, f"Other: {material}")],
+            ["Surface finish", choice],
+            ["Tolerance", std.TOLERANCES[stage]],
+            ["Threads and tapped holes", "Yes, see the notes" if threads else "No"],
+        ]
+    )
+    out += ["", sizes, "", "Notes to paste into the order:", ""]
+    out += [f"> {n}" for n in notes]
+    return out + [""]
+
+
+def printed(family, variant, files):
+    out = [f"### {std.title(family)} {variant}, printed", ""]
+    out += [f"Print in PLA (FDM) from {' or '.join(f'`{f}`' for f in files)}."]
+    out += ["The clearances for printing are in the model: print at 100 %, no scaling or hole compensation.", ""]
+    return out
+
+
+def ordering(tag, family, items, files, date, growth=0.5):
+    """ORDERING.md text. items: (variant, stage, process, model file, drawing file or None, print files)"""
+    out = [f"# Ordering: {tag}", ""]
+    out += [f"Release `{tag}` of [bac-structure](https://codeberg.org/buildacubesat-project/bac-structure), "]
+    out[-1] += f"generated {date}. All sizes in mm. The drawings show finished sizes."
+    out += ["", "## Files", ""] + _table([["File", "What"]] + [[f"`{n}`", what] for n, what in files]) + [""]
+    made = [i for i in items if i[2] == "cnc"]
+    if made:
+        out += ["## CNC machining (PCBWay)", ""]
+        out += ["One order line per part: upload the STEP, attach the drawing, and fill the form as below."]
+        out += ["Development parts take the `-dev` files, flight parts the `-flight` files, where both exist.", ""]
+        for v, stage, _p, model, drawing, _f in made:
+            out += cnc(family, v, stage, model, drawing, growth)
+    prints = [i for i in items if i[2] == "print"]
+    if prints:
+        out += ["## 3D printing", ""]
+        for v, _stage, _p, _model, _drawing, pf in prints:
+            out += printed(family, v, pf)
+    if any(i[2] == "none" for i in items):
+        out += ["## Reference bodies", "", "Keep-out volumes for CAD. They are not made.", ""]
+    return "\n".join(out).rstrip() + "\n"
+
+
+def dfm_report(tag, rows, date):
+    """DFM.md text. rows: (part name, findings, accepted {finding: reason})"""
+    out = [f"# DFM report: {tag}", "", f"Generated {date}. Rules: cutters of Ø1 mm or more (inside corners "]
+    out[-1] += "R ≥ 0.5), no sharp inside edges a cutter can't reach, holes of Ø1 mm or more and at most 10 × Ø deep."
+    out += [""]
+    for name, found, accepted in rows:
+        out += [f"## {name}", ""]
+        if not found:
+            out += ["Within the rules.", ""]
+            continue
+        for f in found:
+            why = next((r for k, r in accepted.items() if k in f), None)
+            out.append(f"- {'Accepted' if why else '**Open**'}: {f}" + (f" ({why})" if why else ""))
+        out.append("")
+    return "\n".join(out).rstrip() + "\n"
