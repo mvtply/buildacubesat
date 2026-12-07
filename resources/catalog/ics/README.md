@@ -459,6 +459,7 @@ Numbers are plain and unformatted.
 
 | Version | Date | Change |
 | --- | --- | --- |
+| v0.11.1 | 2026-12-05 | `ideal-diode-vqfn10`: footprint `TI-LM73100RPWR` (renamed from `#unused-TI-LM73100RPWR`, courtyard added) on the LM73100 and both TPS259474 rows; `used_on` names the PV side panel 2U v1 (in development); LM73100 Iq and forward regulation from SNOSDC0A p. 6 in the notes; sections 3 and 4 not regenerated – run `bac-kicad-maintain apply . --catalog` |
 | v0.11.0 | 2026-12-03 | New slot `eth-switch-5p-qfn48` for the Ethernet switch v1r1 (in development): IC Plus `IP175G`, commercial 0 to 70 °C, accepted for v1r1 only; row unverified, no flight candidate; sections 3 and 4 not regenerated |
 | v0.10.1 | 2026-12-04 | `mcu-u5-lqfp64`: the board is named MicroMod processor STM32U5A5 v1r1 (`used_on` follows); DigiKey codes for `STM32U585RIT6` and `STM32U575RGT6` |
 | v0.10.0 | 2026-12-02 | Four slots for the MicroMod function LR2021 v1r1 (in development): `logic-buf8-tssop20` (SN74LVC244APWR, flight SN74LVC244AQPWRQ1), `logic-buf-3s-sot23-5` (SN74LVC1G125DBVR, flight SN74LVC1G125QDBVRQ1), `eeprom-i2c-tssop8` (M24C02-RDW6TP, no flight row) and `rf-lora-module-26x16` (Ebyte E80-400M2212S on the new `Ebyte-E80-xxxM2212S` footprint); all unverified; sections 3 and 4 not regenerated – run `bac-kicad-maintain apply . --catalog` |
