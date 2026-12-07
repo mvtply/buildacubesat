@@ -65,62 +65,6 @@
 			(type solid)
 		)
 		(fill yes)
-		(layer "F.Cu")
-		(uuid "b5f2132f-d01e-4812-a38e-95267a80d48d")
-	)
-	(fp_poly
-		(pts
-			(xy -0.850001 0.850001) (xy -0.849998 1.15) (xy -0.799998 1.2) (xy -0.650001 1.2) (xy -0.599999 1.15)
-			(xy -0.600001 0.600001) (xy -0.650001 0.549999) (xy -1.15 0.550001) (xy -1.2 0.599999) (xy -1.2 0.800001)
-			(xy -1.15 0.850001)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(fill yes)
-		(layer "F.Cu")
-		(uuid "07665aef-2305-492e-aeb8-4ec280fa3b4e")
-	)
-	(fp_poly
-		(pts
-			(xy 0.850001 -0.850001) (xy 0.849998 -1.15) (xy 0.799998 -1.2) (xy 0.650001 -1.2) (xy 0.599999 -1.15)
-			(xy 0.599999 -0.599999) (xy 0.650001 -0.549999) (xy 1.15 -0.550001) (xy 1.2 -0.599999) (xy 1.2 -0.800001)
-			(xy 1.15 -0.850001)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(fill yes)
-		(layer "F.Cu")
-		(uuid "13a5408d-35a4-44f7-8e84-dab349c5e7d5")
-	)
-	(fp_poly
-		(pts
-			(xy 0.850001 0.850001) (xy 0.849998 1.15) (xy 0.799998 1.2) (xy 0.650001 1.2) (xy 0.599999 1.15)
-			(xy 0.599999 0.599999) (xy 0.650001 0.549999) (xy 1.15 0.550001) (xy 1.2 0.599999) (xy 1.2 0.800001)
-			(xy 1.15 0.850001)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(fill yes)
-		(layer "F.Cu")
-		(uuid "aee3d71d-ed13-4727-a53b-5341ff92f094")
-	)
-	(fp_poly
-		(pts
-			(xy -0.850001 -0.850001) (xy -0.850001 -1.15) (xy -0.800001 -1.2) (xy -0.650001 -1.2) (xy -0.599999 -1.15)
-			(xy -0.599999 -0.599999) (xy -0.650001 -0.549999) (xy -1.15 -0.550001) (xy -1.2 -0.599999) (xy -1.2 -0.800001)
-			(xy -1.15 -0.850001)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(fill yes)
 		(layer "F.Mask")
 		(uuid "de809809-86d0-4c69-8040-fe4171a0e7a2")
 	)
@@ -364,10 +308,23 @@
 		(layer "F.CrtYd")
 		(uuid "3a11c5da-946a-4917-aab4-b1275c6de4e4")
 	)
-	(pad "1" smd circle
+	(pad "1" smd custom
 		(at -0.750001 -0.700001)
 		(size 0.269997 0.269997)
 		(layers "F.Cu" "F.Mask")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.1 -0.15) (xy -0.1 -0.449999) (xy -0.05 -0.499999) (xy 0.1 -0.499999) (xy 0.150002 -0.449999) (xy 0.150002 0.100002) (xy 0.1 0.150002) (xy -0.399999 0.15) (xy -0.449999 0.100002) (xy -0.449999 -0.1) (xy -0.399999 -0.15)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
 		(uuid "9e79f819-ae0c-44f6-84b9-bef64ce2a880")
 	)
 	(pad "2" smd roundrect
@@ -384,10 +341,23 @@
 		(roundrect_rratio 0.15)
 		(uuid "a601f988-4b99-4b75-bf6e-4246cca4e189")
 	)
-	(pad "4" smd circle
+	(pad "4" smd custom
 		(at -0.749998 0.749998)
 		(size 0.254559 0.254559)
 		(layers "F.Cu" "F.Mask")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.100003 0.100003) (xy -0.1 0.400002) (xy -0.05 0.450002) (xy 0.099997 0.450002) (xy 0.149999 0.400002) (xy 0.149997 -0.149997) (xy 0.099997 -0.199999) (xy -0.400002 -0.199997) (xy -0.450002 -0.149999) (xy -0.450002 0.050003) (xy -0.400002 0.100003)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
 		(uuid "939fb0a3-127b-479d-8fdf-9034bf760774")
 	)
 	(pad "5" smd roundrect
@@ -404,10 +374,23 @@
 		(roundrect_rratio 0.15)
 		(uuid "99c59800-3fe6-4e65-9c5f-b8460cff0859")
 	)
-	(pad "7" smd circle
+	(pad "7" smd custom
 		(at 0.749998 0.749998)
 		(size 0.254559 0.254559)
 		(layers "F.Cu" "F.Mask")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy 0.100003 0.100003) (xy 0.1 0.400002) (xy 0.05 0.450002) (xy -0.099997 0.450002) (xy -0.149999 0.400002) (xy -0.149999 -0.149999) (xy -0.099997 -0.199999) (xy 0.400002 -0.199997) (xy 0.450002 -0.149999) (xy 0.450002 0.050003) (xy 0.400002 0.100003)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
 		(uuid "2e5e5419-43cc-4762-892f-ebd0436afd47")
 	)
 	(pad "8" smd roundrect
@@ -424,10 +407,23 @@
 		(roundrect_rratio 0.15)
 		(uuid "3700b645-7807-44fa-a268-401d58bc4c98")
 	)
-	(pad "10" smd circle
+	(pad "10" smd custom
 		(at 0.749998 -0.700001)
 		(size 0.269997 0.269997)
 		(layers "F.Cu" "F.Mask")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy 0.100003 -0.15) (xy 0.1 -0.449999) (xy 0.05 -0.499999) (xy -0.099997 -0.499999) (xy -0.149999 -0.449999) (xy -0.149999 0.100002) (xy -0.099997 0.150002) (xy 0.400002 0.15) (xy 0.450002 0.100002) (xy 0.450002 -0.1) (xy 0.400002 -0.15)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
 		(uuid "cec79197-f00c-4072-baf4-427447fb4baf")
 	)
 	(embedded_fonts no)
