@@ -16,7 +16,7 @@ The designs are licensed under [CERN OHL-S 2.0](LICENSE) – see [Licensing](#li
 * **bacBus** – Custom M.2-based interconnect standard (M.2 Key-M form factor)
 * **Inhibits** – Deployment switch PCB
 * **RF** – S-band cross patch antenna that the camera looks through
-* **Network** – Passive 5-port Ethernet switch PCB for payload nodes (in development)
+* **Network** – Passive 5-port Ethernet switch PCB for payload nodes
 * **Utilities** – Breadboard PCB, Z-end breadboard PCB and SWD breakout for development and testing
 
 ## Status Labels
@@ -109,7 +109,7 @@ Manufacturing files (Gerbers, BOMs, ordering instructions for PCBWay) are provid
 
 | Render | Board Name | Status | Latest Release | Version | Date | Schematic | BOM | Ordering Info |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| – | [Ethernet Switch](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/network/ethernet-switch) | `DEVELOPMENT` | – | v1r1 | Unreleased | – | – | – |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/network-ethernet-switch-v1r1/bac-network-ethernet-switch-v1r1-render.webp) | [Ethernet Switch](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/network/ethernet-switch) | `TESTING` | [network-ethernet-switch-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/network-ethernet-switch-v1r1) | v1r1 | 2026-12-05 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/network-ethernet-switch-v1r1/bac-network-ethernet-switch-v1r1-schematic.pdf) | Yes | Yes (PCBWay) |
 
 ### Utilities
 
