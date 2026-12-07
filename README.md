@@ -11,7 +11,7 @@ The designs are licensed under [CERN OHL-S 2.0](LICENSE) – see [Licensing](#li
 * **EPS** – Main board, charger module, voltage regulator module, and battery contact PCB
 * **MCU** – Microcontroller carrier boards using the SparkFun MicroMod form factor, used for the small and medium nodes of the Rocinante software stack (firmware lives in [bac-software](https://codeberg.org/buildacubesat-project/bac-software))
 * **SBC** – Carrier board for the Raspberry Pi CM5 module, used for the large nodes of the Rocinante software stack (software lives in [bac-software](https://codeberg.org/buildacubesat-project/bac-software))
-* **Panels** – Hatch panel with connector access and PV (solar) panel; redesign due in 2Q27
+* **Panels** – Hatch panel with connector access and PV (solar) panels: a fixed 2U PV panel as the sketch of the modular 0.5U panels; redesign due in 2Q27
 * **ADCS** – Placeholder PCBs for XY plane magnetorquers (1U, 1.5U, 2U, 3U); update due in 2Q27
 * **bacBus** – Custom M.2-based interconnect standard (M.2 Key-M form factor)
 * **Inhibits** – Deployment switch PCB
@@ -67,6 +67,7 @@ Manufacturing files (Gerbers, BOMs, ordering instructions for PCBWay) are provid
 
 | Render | Board Name | Status | Latest Release | Version | Date | Schematic | BOM | Ordering Info |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/panel-pv-2u-v1r1/bac-panel-pv-2u-v1r1-render.webp) | [Panel PV 2U](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/panel/pv-2u) | `TESTING` | [panel-pv-2u-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/panel-pv-2u-v1r1) | v1r1 | 2026-12-07 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/panel-pv-2u-v1r1/bac-panel-pv-2u-v1r1-schematic.pdf) | Yes | Yes (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-hardware/raw/branch/main/panel/hatch/graphics/bac-panel-hatch-v1r1.webp) | [Panel Hatch](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/panel/hatch) | `DO NOT USE` | – | v1r2 | – | – | – | – |
 | ![render](https://codeberg.org/buildacubesat-project/bac-hardware/raw/branch/main/panel/pv/graphics/bac-panel-pv-v1r1.webp) | [Panel PV](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/panel/pv) | `DO NOT USE` | – | v1r2 | – | – | – | – |
 
