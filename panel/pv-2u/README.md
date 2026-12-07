@@ -38,14 +38,13 @@ Eight Anysolar SM141K10TF cells form four strings of two cells in series (2s4p).
 | R1 to R12 | 330k, 68k, 24k3 | UVLO/OVLO ladder per string |
 | C1 to C8 | 0.1u (IN), 1u (OUT) | LM73100 input and output capacitors |
 | J1 | Mill-Max 810-22-010-40-005191 | Pogo strip onto the EPS side panel pads |
-| TP1, TP2 | THT pads | Bench wires, `VPV` and GND |
-| TP3 | THT pad | Deployment switch line |
-| TP4 to TP15 | SMD pads | RBF and GND pad pairs on the front |
+| TP1 to TP9 | THT pads | `VPV`, GND and `DSW` in every bolt row |
+| TP10 to TP21 | SMD pads | RBF and GND pad pairs on the front |
 | H1 to H6 | M3 | Mounting holes, GND |
 
 ## Connectors and Interfaces
 
-- **TP1 (`VPV`), TP2 (GND)**: THT pads in the free column at the first screw hole, for bench wires to the EPS VPV input.
+- **Pad row in every bolt row** (between the two bolts at the same Z): RBF / GND / VPV / GND / DSW / GND / RBF. The THT pads (TP1 to TP9: `VPV`, GND, `DSW`) are 5.08 mm apart, the inner GND pads 5.08 mm further out and the RBF pads 2.54 mm beyond them (TP10 to TP21, SMD on the front). `VPV` takes bench wires to the EPS VPV input; `DSW` takes a deployment switch or a bench jumper to the GND pad next to it.
 - **J1**: Mill-Max 810-22-010-40-005191, a 10-position horizontal SMT pogo strip on the back. The pistons point at Zm and press on the EPS top face at z = +15.825 mm (EPS bay centred as in the dev kits, board underside at +14.225 mm), at mid-stroke (1.14 mm of 2.29 mm). The contact axis sits 0.915 mm above the panel, so with the intended 0.4 mm gap the pistons land 0.515 mm in from the EPS edge on the side panel pads. The board is marked Zp/Zm; the B.Fab layer shows both EPS faces.
 
   | J1 pin | EPS pin | Net | On this panel |
@@ -57,16 +56,16 @@ Eight Anysolar SM141K10TF cells form four strings of two cells in series (2s4p).
   | 5 | 6 | PANEL_SCL | Not connected |
   | 6 | 7 | VPV | `VPV` |
   | 7 | 8 | GND | GND |
-  | 8 | 9 | RBF | `RBF`, to TP4 to TP15 |
-  | 9 | 10 | DEPLOY_SW_1 | `DSW`, to TP3 |
+  | 8 | 9 | RBF | `RBF`, to the RBF pads |
+  | 9 | 10 | DEPLOY_SW_1 | `DSW`, to TP3, TP6, TP9 |
   | 10 | 11 | DEPLOY_SW_2 | `DSW`, merged with pin 9 as on the EPS v2r4 |
 
-- **TP3 (`DSW`)**: THT pad between the bench pads, for a deployment switch or a bench jumper to GND (TP2).
-- **TP4 to TP15**: six RBF/GND pad pairs on the front, two per bolt row: the RBF pad next to the bolt, the GND pad 2.54 mm towards the middle. Shorting a pair holds RBF low and keeps the EPS LDO off (EPS README 7.).
+- **RBF pads**: shorting an RBF pad to the GND pad next to it holds RBF low and keeps the EPS LDO off (EPS README 7.).
+- **GND**: poured on both layers, solid pad connections; only the cell TF solder pads have thermal reliefs. The TFS epoxy pads stay off the pour (1.1 mm clearance) and keep their bare ring.
 
 ## Known Limitations & Design Decisions
 
-- **Cell mounting**: TF spacing (±32 mm) has 3.0 mm plated holes for soldering from the back, as on the modular panel – hand soldering 2 s below 260 °C, no high-temperature reflow for the film-laminated cell (data sheet p. 3). TFS spacing (±25 mm) has 3.0 mm SMD pads for conductive epoxy, with a 1 mm bare FR4 ring around each pad for adhesion; a short trace to the TF hole crosses the ring.
+- **Cell mounting**: TF spacing (±32 mm) has 3.0 mm plated holes for soldering from the back, as on the modular panel – hand soldering 2 s below 260 °C, no high-temperature reflow for the film-laminated cell (data sheet p. 3). TFS spacing (±25 mm) has 3.0 mm SMD pads for conductive epoxy, with a 1 mm bare FR4 ring around each pad for adhesion; a short trace to the TF hole crosses the ring. The bare window under each cell has 1 mm corner radii.
 - **Bare substrate**: the front has a 43 × 19 mm solder mask opening without copper under each cell, so a thin layer of epoxy can bond the cell to the laminate.
 - **Blocking**: LM73100 per string, Iq 426 µA typ at 12 V and 16.4 mV forward regulation at 10 mA (SNOSDC0A p. 6) – about 1 % of a 55 mA string, against roughly 3 % for a Schottky.
 - **UVLO/OVLO**: 330k/68k/24k3 set EN at about 5.5 V and OVLO at about 20.9 V (1.2 V thresholds, SNOSDC0A p. 6; divider p. 18). EN stays at 3.6 V at a cold string Voc of 16.3 V, under the 5 V maximum (p. 5). PGTH sits on the OVLO node (below 1.2 V), PG and dVdt are unused (dVdt open: p. 3).
@@ -80,4 +79,4 @@ Eight Anysolar SM141K10TF cells form four strings of two cells in series (2s4p).
 
 | Version | Date | Change |
 |---|---|---|
-| v1r1 | 2026-12-06 | First sketch: outline, 2s4p with LM73100 per string, BAS116 bypass, bench pads; TF holes for soldering, TFS pads for conductive epoxy; end notches removed; Zp up on the sheet; Mill-Max 810 pogo strip to the EPS at its top face; DSW test pad and RBF/GND pad pairs |
+| v1r1 | 2026-12-06 | First sketch: outline, 2s4p with LM73100 per string, BAS116 bypass, bench pads; TF holes for soldering, TFS pads for conductive epoxy; end notches removed; Zp up on the sheet; Mill-Max 810 pogo strip to the EPS at its top face; pad rows RBF/GND/VPV/GND/DSW/GND/RBF in every bolt row; GND pours; filleted cell windows |
