@@ -96,7 +96,7 @@ struct bac_ina219_reading {
  * @param out   Pointer to a `bac_ina219_reading` that receives the sample.
  *              Valid only when the function returns 0.
  * @return 0 on success, negative errno on failure (EINVAL for bad arguments,
- *         ENODEV if the underlying device is not ready, or the errno
+ *         ENODEV if the device is not ready, EBUSY after 50 ms behind another read, or the errno
  *         returned by the Zephyr sensor API on fetch/get failure).
  */
 int bac_ina219_read(enum bac_ina219_rail rail, struct bac_ina219_reading *out);

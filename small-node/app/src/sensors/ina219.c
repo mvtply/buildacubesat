@@ -7,6 +7,7 @@
 
 #include <zephyr/device.h>
 #include <zephyr/drivers/sensor.h>
+#include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 
 LOG_MODULE_REGISTER(ina219, CONFIG_LOG_DEFAULT_LEVEL);
@@ -57,6 +58,20 @@ static const struct rail_range rail_range[BAC_INA219_RAIL_COUNT] = {
 	[BAC_INA219_RAIL_5V] = RAIL_RANGE(ina219_5v, "5V"),
 };
 
+/* The driver polls CNVR after triggering a conversion, and a POWER read clears CNVR. */
+K_MUTEX_DEFINE(ina219_3v3_lock);
+K_MUTEX_DEFINE(ina219_chg_lock);
+K_MUTEX_DEFINE(ina219_5v_lock);
+
+static struct k_mutex *const rail_lock[BAC_INA219_RAIL_COUNT] = {
+	[BAC_INA219_RAIL_3V3] = &ina219_3v3_lock,
+	[BAC_INA219_RAIL_CHG] = &ina219_chg_lock,
+	[BAC_INA219_RAIL_5V] = &ina219_5v_lock,
+};
+
+/* How long a read waits for the lock before giving up with -EBUSY. */
+#define INA219_LOCK_TIMEOUT_MS 50
+
 void bac_ina219_log_ranges(void)
 {
 	for (size_t i = 0; i < ARRAY_SIZE(rail_range); i++) {
@@ -64,6 +79,34 @@ void bac_ina219_log_ranges(void)
 			(unsigned int)rail_range[i].shunt_mohm, (int)rail_range[i].range_ma,
 			(unsigned int)rail_range[i].lsb_ua);
 	}
+}
+
+static int fetch_rail(const struct device *dev, enum bac_ina219_rail rail,
+		      struct sensor_value *v_bus, struct sensor_value *v_cur,
+		      struct sensor_value *v_pwr)
+{
+	int ret = sensor_sample_fetch(dev);
+
+	if (ret != 0) {
+		LOG_WRN("rail %d: sensor_sample_fetch failed: %d", rail, ret);
+		return ret;
+	}
+
+	ret = sensor_channel_get(dev, SENSOR_CHAN_VOLTAGE, v_bus);
+	if (ret != 0) {
+		LOG_WRN("rail %d: voltage channel_get failed: %d", rail, ret);
+		return ret;
+	}
+	ret = sensor_channel_get(dev, SENSOR_CHAN_CURRENT, v_cur);
+	if (ret != 0) {
+		LOG_WRN("rail %d: current channel_get failed: %d", rail, ret);
+		return ret;
+	}
+	ret = sensor_channel_get(dev, SENSOR_CHAN_POWER, v_pwr);
+	if (ret != 0) {
+		LOG_WRN("rail %d: power channel_get failed: %d", rail, ret);
+	}
+	return ret;
 }
 
 int bac_ina219_read(enum bac_ina219_rail rail, struct bac_ina219_reading *out)
@@ -85,25 +128,13 @@ int bac_ina219_read(enum bac_ina219_rail rail, struct bac_ina219_reading *out)
 		return -ENODEV;
 	}
 
-	ret = sensor_sample_fetch(dev);
-	if (ret != 0) {
-		LOG_WRN("rail %d: sensor_sample_fetch failed: %d", rail, ret);
-		return ret;
+	if (k_mutex_lock(rail_lock[rail], K_MSEC(INA219_LOCK_TIMEOUT_MS)) != 0) {
+		LOG_WRN("rail %d: busy, read skipped", rail);
+		return -EBUSY;
 	}
-
-	ret = sensor_channel_get(dev, SENSOR_CHAN_VOLTAGE, &v_bus);
+	ret = fetch_rail(dev, rail, &v_bus, &v_cur, &v_pwr);
+	k_mutex_unlock(rail_lock[rail]);
 	if (ret != 0) {
-		LOG_WRN("rail %d: voltage channel_get failed: %d", rail, ret);
-		return ret;
-	}
-	ret = sensor_channel_get(dev, SENSOR_CHAN_CURRENT, &v_cur);
-	if (ret != 0) {
-		LOG_WRN("rail %d: current channel_get failed: %d", rail, ret);
-		return ret;
-	}
-	ret = sensor_channel_get(dev, SENSOR_CHAN_POWER, &v_pwr);
-	if (ret != 0) {
-		LOG_WRN("rail %d: power channel_get failed: %d", rail, ret);
 		return ret;
 	}
 
