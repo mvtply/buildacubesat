@@ -143,4 +143,5 @@ def check(shape, variant, p=P):
 
 
 def docs_url(variant):
-    return f"https://bac.page/{NAME}-{variant}-{VERSION}"
+    """one release and docs page for all variants: a change to one is made to all"""
+    return f"https://bac.page/{NAME}-{VERSION}"

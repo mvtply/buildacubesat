@@ -277,9 +277,8 @@ def check(shape, variant, p=P):
 
 
 def docs_url(variant):
-    """the part's docs page; one page per size and version lists its variants"""
-    size, _edge = parse(variant)
-    return f"https://bac.page/{NAME}-{size}-{VERSION}"
+    """one release and docs page for all sizes and edges: a change to one is made to all"""
+    return f"https://bac.page/{NAME}-{VERSION}"
 
 
 def drawing(variant):
