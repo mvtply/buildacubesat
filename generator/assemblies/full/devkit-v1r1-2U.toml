@@ -67,19 +67,25 @@ name = "utility breadboard zm"
 step = "bac-utilities-breadboard-v2r2-model.step"
 at = [-150, 100, -50.74]
 
+# tab roots touch the insert tab slots by 0.25 in CAD, fits in practice: bac-structure #11
 [[boards]]  # battery contact v2r2 panel, Ym half (J3-J6): in the -y inserts' PCB slot, back on the slot wall (y -34.43),
-# body edge on the slot floor (z -5.2), tabs down through the tab slots, domes toward the cells. Halves split from the
-# panel STEP at the snap line; the 4 Mill-Max pins across the snap line left out (half unknown)
+# body edge on the top insert's slot floor (z 5.2), tabs up through its tab slots towards the EPS main board, domes
+# toward the cells. Halves split from the panel STEP at the snap line
 name = "battery contact ym"
 step = "bac-eps-battery-contact-18650-2s2p-v2r2-ym-half-model.step"
-at = [-150, -34.43, -113.8]
-tilt = -90
+at = [-150, 34.43, 113.8]
+rotate = 180
+tilt = 90
 
-[[boards]]  # battery contact v2r2 panel, Yp half (J7-J10): the same at the +y inserts; R on its back in the wall notch
+# tab roots touch the insert tab slots by 0.25 in CAD, fits in practice: bac-structure #11
+[[boards]]  # battery contact v2r2 panel, Yp half (J7-J10): the same at the +y inserts; R on its back in the wall notch.
+# 2s2p dev kit pack: the Yp half carries the 4 Mill-Max pins, plugged into the EPS main board's receptacles at
+# (+-27.95, +-30.45; 33.63); on the Ym half they are unpopulated (Manuel 2026-12-08)
 name = "battery contact yp"
 step = "bac-eps-battery-contact-18650-2s2p-v2r2-yp-half-model.step"
-at = [-150, 34.43, 86.2]
-tilt = 90
+at = [-150, -34.43, -86.2]
+rotate = 180
+tilt = -90
 
 [[boards]]  # 20 mm, breadboard zp to node 1: on edge between the facing bacBus sockets at (0, -38), card bbox centred on them in x, midway between the socket mouths in z
 name = "interconnect 1"
