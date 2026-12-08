@@ -239,7 +239,7 @@ def holders(t, b):
             zb = next((p.shape.BoundBox.ZMin for p in b.parts if p.name == "eps bay"), None)
             if zb is None:
                 raise ConfigError(f"set {i + 1}: top = 'eps bay' but there is no [eps_bay]")
-            zb = min(zb, *(p.plate_bottom for p in b.parts if p.plate_bottom is not None))
+            zb = min([zb, *(p.plate_bottom for p in b.parts if p.plate_bottom is not None)])
             top = max(z for z in slots if z <= zb - gap / 2 + 1e-6)  # below the bay or its heatsink plates
         if not any(abs(top - z) < 1e-6 for z in slots):
             raise ConfigError(f"set {i + 1}: top {top:g} is not a rail slot station")

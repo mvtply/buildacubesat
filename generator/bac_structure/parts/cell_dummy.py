@@ -18,11 +18,11 @@ from . import eps_bay_insert as ins
 
 NAME = "cell-dummy"
 TITLE = "Cell Dummy"
-VERSION = "v1r1"
+VERSION = "v1r2"
 VARIANTS = ["18650"]
 MATERIAL = std.PLA
 
-P = {"18650": {"d": 18.0, "length": 65.0, "chamfer": 1.0}}
+P = {"18650": {"d": 18.3, "length": 65.0, "chamfer": 1.0}}  # middle of the MJ1 range 18.1-18.4, Manuel 2026-12-08
 
 
 def dummy(variant, p=P):
