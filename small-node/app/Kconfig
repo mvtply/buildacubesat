@@ -588,6 +588,20 @@ config ROCI_CSP_BROADCAST_RX_DEPTH
 	default 16
 	range 4 64
 
+config ROCI_CSP_CAN_TX_TIMEOUT_MS
+	int "Longest wait for a CSP frame on CAN to go out (ms)"
+	depends on LIBCSP
+	default 100
+	range 10 1000
+	help
+	  A CSP send on CAN waits for each frame until the controller reports
+	  it sent, and gives up after this long with an error, so on a bus
+	  that acknowledges nothing a sender loses this long per packet
+	  instead of hanging. The frame stays in its mailbox and goes out once
+	  the bus acknowledges again. The wait for a free mailbox counts
+	  toward it. The default is the libcsp driver's own wait for a free
+	  mailbox. A frame takes about 0.3 ms at 500 kbit/s.
+
 config BAC_WATCHDOG_EXT
 	bool "External hardware watchdog (TPS3813K33) on WDI_EXT"
 	depends on GPIO
@@ -615,8 +629,9 @@ config BAC_FDIR
 	  CSP port 17 (BAC_PORT_FDIR).
 
 	  Never waits: alerts go into a queue that a sender thread of its own
-	  drains, so a bus nobody acknowledges holds that thread only. A full
-	  queue or a failed send drops the alert, counts it and never retries.
+	  drains, so a bus nobody acknowledges holds that thread only, for
+	  ROCI_CSP_CAN_TX_TIMEOUT_MS per alert. A full queue or a failed send
+	  drops the alert, counts it and never retries.
 	  The power alerts of BAC_PWR_ALERT share the queue and the sender.
 
 	  Default `n` so test/PoC builds without CSP are unaffected; EPS

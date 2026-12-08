@@ -1,8 +1,8 @@
 # CSP over CAN Proof-of-Concept Test Procedure
 
 **Document ID:** BAC-FSW-TP-001
-**Version:** 0.1.2 (Draft)
-**Date:** 2026-11-10
+**Version:** 0.1.3 (Draft)
+**Date:** 2026-12-07
 **Status:** Draft
 **License:** CC BY-SA 4.0
 
@@ -193,7 +193,7 @@ The PoC application (`app/`) uses a Kconfig choice to select exactly one test mo
 
 > **Note:** Node A and Node B take the addresses of MCU-1 and MCU-2. The allocation is defined in `shared/include/bac/node_ids.h`: 1 = EPS, 8 = MCU-1, 9 = MCU-2, 24 = SBC.
 
-| CAN interface | `csp_can_open_and_add_interface()` (Zephyr driver) |
+| CAN interface | `roci_csp_can_open()`, which calls `csp_can_open_and_add_interface()` (Zephyr driver) and bounds the wait for each frame |
 | Router | Dedicated thread (priority 5, 1024-byte stack) |
 | CSP port 8 | Heartbeat service |
 | CSP port 11 | Housekeeping service |
@@ -330,7 +330,7 @@ The PoC application (`app/`) uses a Kconfig choice to select exactly one test mo
 | A node on CAN2 that acknowledges frames | A CAN adapter in normal mode; the SBC opens one CAN interface only |
 | USB console of the EPS | 115200 baud |
 
-A blocking CAN send in Zephyr waits for the frame to complete without a time limit. Without a node acknowledging on CAN2, no frame there completes, every CSP sender of the EPS, the FDIR alerts of the health monitor among them, waits on CAN2 from the switch on, and T6 reports that no packet was acknowledged on CAN2. Without a node on CAN1, T6 stops before the fault and reports that no packet was acknowledged on CAN1.
+A CSP send waits at most `CONFIG_ROCI_CSP_CAN_TX_TIMEOUT_MS` (100 ms) for each CAN frame to complete. Without a node acknowledging on CAN2, no frame there completes, every packet the EPS sends after the switch, the FDIR alerts of the health monitor among them, fails after that wait and counts as a transmit error, and T6 reports that no packet was acknowledged on CAN2. Without a node on CAN1, T6 stops before the fault and reports that no packet was acknowledged on CAN1.
 
 **Procedure:**
 
@@ -479,6 +479,7 @@ T6 is an option on top of the EPS node app (`BAC_NODE_EPS`), not a runtime mode.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 0.1.3 | 2026-12-07 | Gui (community) | Sections 5.2 and 6.6: a CSP send waits at most `CONFIG_ROCI_CSP_CAN_TX_TIMEOUT_MS` for each CAN frame, so without a node acknowledging on CAN2 the EPS senders fail instead of waiting forever. |
 | 0.1.2 | 2026-11-10 | Gui (community) | Section 2.3: keep JP803 open for the PoC images on the EPS main board, which never pulse WDI_EXT. |
 | 0.1.1 | 2026-11-09 | Gui (community) | T6 procedure in section 6.6: the fault it covers, the nodes each bus needs, the timeline the EPS node logs and how to read it. T6 options in Appendix B. |
 | 0.1.0 | 2026-02-28 | BAC Contributors | Initial draft – PoC test procedures, hardware setup, build instructions |

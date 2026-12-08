@@ -111,7 +111,7 @@ static void send_alert(const struct queued_alert *item)
 	(void)memcpy(pkt->data, fdir ? (const void *)&item->fdir : (const void *)&item->pwr,
 		     length);
 	pkt->length = (uint16_t)length;
-	/* Takes the packet; a bus that acknowledges nothing holds this thread only. */
+	/* Takes the packet; on a silent bus it returns after the CAN frame timeout. */
 	roci_csp_send(conn, pkt);
 	csp_close(conn);
 	LOG_DBG("Alert sent on port %u", item->port);

@@ -78,7 +78,9 @@ Covered by the suites: the rail to GPIO mapping and the state bitfield in
 `power.c`, with the bits the switched rails take from `roci_pwr_rail_en_bit`,
 and the raw to millivolt conversions in `ads1115.c` (`power/`); the CSP bring-up
 in `csp_setup.c` over the `native_sim` CAN loopback, and `roci_csp_send`, which
-passes a unicast to the bus and refuses a broadcast (`csp/`).
+passes a unicast to the bus and refuses a broadcast (`csp/`); and the bounded
+frame send of `roci_csp_can.c`, against a fake CAN controller that completes a
+frame only when the test completes it (`csp_can/`).
 
 Testable but not covered yet, each worth its own suite: the parameter table
 lookup in `param.c`, `clamp_status` and the target-node guard in `command.c`,
@@ -100,6 +102,7 @@ watchdog kick.
 small-node/tests/
   common/eps_emul.overlay   the EPS board's node labels, on native_sim
   csp/                      CSP send path, over the native_sim CAN loopback
+  csp_can/                  bounded CAN frame send, against zephyr,fake-can
   power/                    power service and ADS1115 conversion
 ```
 

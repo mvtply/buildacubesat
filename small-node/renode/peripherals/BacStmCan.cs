@@ -17,6 +17,16 @@
 // callback, so regenerate RDTR after matching. The rest of STMCAN (registers,
 // filters, FIFOs and IRQs) remains unchanged.
 //
+// The upstream model completes every transmit request at once, as if another
+// node always acknowledged. With Acknowledge set to false a transmit request
+// stays pending in its mailbox instead, with its TME bit clear and no
+// completion interrupt, as on a bus where nothing acknowledges. Setting it back
+// to true sends the held frames one at a time, each at a register access of the
+// CPU once the completion of the one before has been cleared, as on a bus where
+// frames go out one after another. Zephyr's bxCAN interrupt clears RQCP0 with
+// TSR |= RQCP0, which also clears RQCP1 and RQCP2 when they are set, so frames
+// completing together lose their callbacks.
+//
 // STMCAN's interface methods are not virtual, so this subclass must hide them
 // and explicitly reimplement IDoubleWordPeripheral and ICAN. Keep both CAN
 // instances typed as BacStmCan; calls through a concrete STMCAN reference would
@@ -36,8 +46,28 @@ namespace Antmicro.Renode.Peripherals.CAN
         {
         }
 
+        public bool Acknowledge { get; set; } = true;
+
         public new void WriteDoubleWord(long offset, uint value)
         {
+            SendHeldFrame();
+            var mailbox = MailboxOf(offset);
+            if(mailbox >= 0 && !Acknowledge && (value & TransmitRequest) != 0)
+            {
+                heldRequests[mailbox] = value;
+                return;
+            }
+            if(offset == TransmitStatusRegisterOffset)
+            {
+                for(var i = 0; i < MailboxCount; i++)
+                {
+                    if((value & (AbortRequest0 << (8 * i))) != 0)
+                    {
+                        heldRequests[i] = null;
+                    }
+                }
+            }
+
             if(offset == MasterControlRegisterOffset && (value & InitializationRequest) != 0)
             {
                 value &= ~SleepRequest;
@@ -91,7 +121,25 @@ namespace Antmicro.Renode.Peripherals.CAN
 
         uint IDoubleWordPeripheral.ReadDoubleWord(long offset)
         {
-            return base.ReadDoubleWord(offset);
+            SendHeldFrame();
+            var value = base.ReadDoubleWord(offset);
+            if(offset == TransmitStatusRegisterOffset)
+            {
+                for(var i = 0; i < MailboxCount; i++)
+                {
+                    if(heldRequests[i].HasValue)
+                    {
+                        value &= ~(TransmitMailboxEmpty0 << i);
+                    }
+                }
+            }
+            return value;
+        }
+
+        void IPeripheral.Reset()
+        {
+            Array.Clear(heldRequests, 0, MailboxCount);
+            Reset();
         }
 
         void IDoubleWordPeripheral.WriteDoubleWord(long offset, uint value)
@@ -110,6 +158,36 @@ namespace Antmicro.Renode.Peripherals.CAN
             OnFrameReceived(message);
         }
 
+        private static int MailboxOf(long offset)
+        {
+            for(var i = 0; i < MailboxCount; i++)
+            {
+                if(offset == MailboxIdentifierOffset + MailboxStride * i)
+                {
+                    return i;
+                }
+            }
+            return -1;
+        }
+
+        private void SendHeldFrame()
+        {
+            if(!Acknowledge || (base.ReadDoubleWord(TransmitStatusRegisterOffset) & RequestCompleted) != 0)
+            {
+                return;
+            }
+            for(var i = 0; i < MailboxCount; i++)
+            {
+                if(heldRequests[i].HasValue)
+                {
+                    var request = heldRequests[i].Value;
+                    heldRequests[i] = null;
+                    base.WriteDoubleWord(MailboxIdentifierOffset + MailboxStride * i, request);
+                    return;
+                }
+            }
+        }
+
         private void RaiseFrameReceived(CANMessageFrame message)
         {
             // C# only allows an event to be raised by its declaring type.
@@ -121,6 +199,14 @@ namespace Antmicro.Renode.Peripherals.CAN
 
         private const long MasterControlRegisterOffset = 0x0;
         private const long BitTimingRegisterOffset = 0x1C;
+        private const long TransmitStatusRegisterOffset = 0x08;
+        private const long MailboxIdentifierOffset = 0x180;
+        private const long MailboxStride = 0x10;
+        private const int MailboxCount = 3;
+        private const uint TransmitRequest = 1u << 0;
+        private const uint AbortRequest0 = 1u << 7;
+        private const uint RequestCompleted = (1u << 0) | (1u << 8) | (1u << 16);
+        private const uint TransmitMailboxEmpty0 = 1u << 26;
         private const uint InitializationRequest = 1u << 0;
         private const uint SleepRequest = 1u << 1;
         private const uint AutoWakeUpMode = 1u << 5;
@@ -132,5 +218,6 @@ namespace Antmicro.Renode.Peripherals.CAN
         private bool sleepRequest = true;
         private bool autoWakeUp;
         private bool loopbackMode;
+        private readonly uint?[] heldRequests = new uint?[MailboxCount];
     }
 }

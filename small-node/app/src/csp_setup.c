@@ -10,7 +10,6 @@
 #include <zephyr/sys/atomic.h>
 
 #include <csp/csp.h>
-#include <csp/drivers/can_zephyr.h>
 #include <csp/interfaces/csp_if_can.h>
 #if defined(CONFIG_BAC_CSP_UART)
 #include <csp/drivers/usart.h>
@@ -18,6 +17,8 @@
 
 #include <bac/csp_ports.h>
 #include <bac/node_ids.h>
+
+#include "roci_csp_can.h"
 
 LOG_MODULE_REGISTER(csp_setup, CONFIG_LOG_DEFAULT_LEVEL);
 
@@ -144,9 +145,8 @@ int bac_csp_init(void)
 	/* Open CAN interface via Zephyr CAN driver.
 	 * Filter: accept packets addressed to this node only.
 	 */
-	ret = csp_can_open_and_add_interface(can_dev, CSP_IF_CAN_DEFAULT_NAME,
-					     CONFIG_BAC_NODE_ADDRESS, 500000,
-					     CONFIG_BAC_NODE_ADDRESS, 0x3FFF, &can_iface);
+	ret = roci_csp_can_open(can_dev, CSP_IF_CAN_DEFAULT_NAME, CONFIG_BAC_NODE_ADDRESS, 500000,
+				CONFIG_BAC_NODE_ADDRESS, 0x3FFF, &can_iface);
 	if (ret != CSP_ERR_NONE) {
 		LOG_ERR("Failed to open CAN interface: %d", ret);
 		return -EIO;
@@ -168,9 +168,8 @@ int bac_csp_init(void)
 	if (device_is_ready(can2_dev)) {
 		csp_iface_t *iface2 = NULL;
 
-		ret = csp_can_open_and_add_interface(can2_dev, "CAN2", CONFIG_BAC_NODE_ADDRESS,
-						     500000, CONFIG_BAC_NODE_ADDRESS, 0x3FFF,
-						     &iface2);
+		ret = roci_csp_can_open(can2_dev, "CAN2", CONFIG_BAC_NODE_ADDRESS, 500000,
+					CONFIG_BAC_NODE_ADDRESS, 0x3FFF, &iface2);
 		if (ret == CSP_ERR_NONE) {
 			g_can2_iface = iface2;
 			LOG_INF("Redundant CAN interface ready (standby)");

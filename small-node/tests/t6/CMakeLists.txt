@@ -35,5 +35,6 @@ target_include_directories(app PRIVATE
 target_sources(app PRIVATE
     src/main.c
     "${BAC_APP_DIR}/src/csp_setup.c"
+    "${BAC_APP_DIR}/src/roci_csp_can.c"
     "${BAC_APP_DIR}/src/roci_t6.c"
 )
