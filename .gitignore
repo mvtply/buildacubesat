@@ -43,8 +43,10 @@ resources/devkits/
 !**/releases/*.md
 
 # Retired library files: the #unused- prefix marks 3D models and footprints no longer
-# in use. They stay on the local disk but are not tracked (escaped: a leading # is a comment).
+# in use, the "#unused " prefix the symbols in the split symbol library. They stay on the
+# local disk but are not tracked (escaped: a leading # is a comment).
 \#unused-*
+resources/kicad-libraries/symbols/*.kicad_symdir/\#unused *
 
 # Large binaries
 **/*.zip
