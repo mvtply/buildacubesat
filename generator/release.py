@@ -1,34 +1,46 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""Build the files of a release: models, drawings, ORDERING.md, DFM.md and checksums, one folder per tag.
+"""Build the files of a release, one folder per tag: models, drawings, ordering instructions and a render to
+upload, plus RELEASE-SUMMARY.md (draft of releases/<tag>.md), DFM-REPORT.md and SHA256SUMS, which stay here.
 
 Run from the repository root with FreeCAD's command-line interpreter:
 
     PART=rail VARIANT=2U-chamfer freecadcmd generator/release.py
-    PART=eps-bay RECORD=yes freecadcmd generator/release.py
+    PART=eps-bay RECORD=only freecadcmd generator/release.py
 
 PART      part family
 VARIANT   variants, or "all" (default); the variants that share a release tag are always built together
 OUT       output folder (default ./fabrication/release); files go to OUT/<tag>/
-RECORD    yes: store the geometry fingerprints in generator/fingerprints/<part>.json; do this when you tag.
+RECORD    no (default) | yes | only: store the geometry fingerprints in generator/fingerprints/<part>.json; do
+          this when you tag, one tag per run. "only" writes no files: it checks that the models already in
+          OUT/<tag> have this geometry and records it, so the files you checked are the ones you upload.
           A recorded variant whose geometry differs fails the build: bump its version instead
 DRAWINGS  yes (default) | no; drawings start the FreeCAD GUI offscreen (FREECAD_GUI if it isn't next to freecadcmd)
+RENDERS   auto (default: if bac-cad-preview is on the PATH) | yes | no; one render per tag, of its first variant
+          or the family's RENDER_VARIANT; printed parts from the 3MF
 GROWTH    share of the anodise coating that grows outward (default 0.5)
 
-A part with open DFM findings still builds; DFM.md lists them, and the run ends with their count.
+Tags: a family whose variants always change together has one tag for all of them (docs_url without the
+variant); see the release checklist in bac-design. A part with open DFM findings still builds; DFM-REPORT.md
+lists them, and the run ends with their count.
 """
 
 import hashlib
 import os
+import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
+import zipfile
 
 _here = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
 for _p in (_here, os.path.join(_here, "vendor")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from bac_cad import export, settings  # noqa: E402
+import Part  # noqa: E402
+from bac_cad import export, fingerprint, settings  # noqa: E402
 from bac_cad.geom import BuildError  # noqa: E402
 from bac_cad.run import guarded, say  # noqa: E402
 
@@ -48,13 +60,107 @@ def drawings(family, variants, out):
         raise BuildError(f"drawings failed (exit {run.returncode}):\n{run.stdout[-1500:]}\n{run.stderr[-1500:]}")
 
 
+def render(step, path):
+    """WebP render of a STEP with bac-cad-preview (bac-utils); False if the tool is missing"""
+    mode = settings.env_choice("RENDERS", ["auto", "yes", "no"], "auto")
+    tool = shutil.which("bac-cad-preview")
+    if mode == "no" or (mode == "auto" and not tool):
+        return False
+    if not tool:
+        raise BuildError("RENDERS=yes, but bac-cad-preview is not on the PATH (bac-utils tools/bac-cad-preview)")
+    tmp = tempfile.mkdtemp()
+    try:
+        run = subprocess.run([tool, step, "--out-dir", tmp], capture_output=True, text=True, errors="replace")
+        made = [f for f in os.listdir(tmp) if f.endswith(".webp")]
+        if run.returncode or not made:
+            raise BuildError(f"bac-cad-preview failed on {os.path.basename(step)}:\n{run.stderr[-1500:]}")
+        shutil.move(os.path.join(tmp, made[0]), path)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return True
+
+
+def step_header(path, stem):
+    """author and organization in the STEP header (Project & Tooling Guide §2.3); FreeCAD writes 'Author'"""
+    with open(path, encoding="latin-1") as f:
+        text = f.read()
+    who, org = std.DRAWING["designer"], std.DRAWING["company"]
+    text, n = re.subn(
+        r"FILE_NAME\('[^']*','([^']*)',\(.*?\),\(.*?\),",
+        lambda m: f"FILE_NAME('{stem}','{m.group(1)}',('{who}'),('{org}'),",
+        text,
+        count=1,
+        flags=re.S,
+    )
+    if not n:
+        raise BuildError(f"{path}: no FILE_NAME in the STEP header")
+    with open(path, "w", encoding="latin-1") as f:
+        f.write(text)
+
+
+def threemf_meta(path, stem):
+    """title, designer, copyright and licence in the 3MF model (Project & Tooling Guide §2.3)"""
+    meta = {
+        "Title": stem,
+        "Designer": std.DRAWING["designer"],
+        "Copyright": std.DRAWING["company"],
+        "LicenseTerms": std.DRAWING["license"],
+    }
+    tags = "".join(f'\n <metadata name="{k}">{v}</metadata>' for k, v in meta.items())
+    with zipfile.ZipFile(path) as z:
+        entries = [(i, z.read(i.filename)) for i in z.infolist()]
+    with zipfile.ZipFile(path + ".tmp", "w", zipfile.ZIP_DEFLATED) as z:
+        for info, data in entries:
+            if info.filename.endswith(".model"):
+                text = data.decode("utf-8")
+                text = re.sub(r'\s*<metadata name="(Title|Designer|Copyright|LicenseTerms)">.*?</metadata>', "", text)
+                data = re.sub(r"(<model[^>]*>)", lambda m: m.group(1) + tags, text, count=1).encode("utf-8")
+            z.writestr(info, data)
+    os.replace(path + ".tmp", path)
+
+
 def write(fmt, shape, path, stem):
     if fmt == "step":
         export.step(shape, path, stem)
+        step_header(path, stem)
     elif fmt == "3mf":
         export.threemf(shape, path)
+        threemf_meta(path, stem)
     else:
         export.stl(shape, path)
+
+
+def models(family, variants, growth):
+    """(file stem, shape) of every STEP a release holds, as release() names them"""
+    out = {}
+    for v in variants:
+        for stage in std.stages(family, v):
+            how = std.process(family, v, stage)
+            fin = std.finish(family, v, stage, growth) if how == "cnc" else std.Finish.NONE
+            stem = std.stem(family, v, fin)
+            if stem not in out:
+                out[stem] = (v, fin)
+    return [(stem, family.build(v, fin)) for stem, (v, fin) in out.items()]
+
+
+def record_only(family, variants, out, growth, prints):
+    """fingerprints of the models already in ``out``, after checking that they have the current geometry"""
+    problems = []
+    for v in variants:
+        problems += [f"{v}: {m}" for m in family.check(family.build(v, std.Finish.NONE), v)]
+    for stem, shape in models(family, variants, growth):
+        path = os.path.join(out, f"{stem}-model.step")
+        if not os.path.isfile(path):
+            problems.append(f"{stem}: {path} is missing, run release.py without RECORD first")
+            continue
+        new = released.measure(shape, stem)
+        diff = fingerprint.compare(released.measure(Part.read(path), stem), new)
+        if diff:
+            problems.append(f"{stem}: the STEP in {out} is not the current geometry, rebuild it ({'; '.join(diff)})")
+        problems += released.changes(prints, stem, shape)
+        prints.setdefault(stem, new)
+        say(f"PART {stem:56s} vol {shape.Volume:10.2f}  recorded")
+    return problems
 
 
 def release(family, tag, variants, out, growth, prints, record):
@@ -102,15 +208,30 @@ def release(family, tag, variants, out, growth, prints, record):
         drawings(family, list(dict.fromkeys(drawn)), out)
         missing = [n for n, _w in files if n.endswith(".pdf") and not os.path.isfile(os.path.join(out, n))]
         problems += [f"drawing {n} was not written" for n in missing]
+    first = getattr(family, "RENDER_VARIANT", variants[0])
+    first = first if first in variants else variants[0]
+    pic = f"bac-{tag}-render.webp"
+    it = next(i for i in items if i[0] == first)
+    src = it[5][0] if it[2] == "print" else it[3]  # print file renders in the printed-part red
+    if render(os.path.join(out, src), os.path.join(out, pic)):
+        files.append((pic, f"{std.title(family)} {first}: render"))
+    else:
+        say(f"  no render for {tag} (bac-cad-preview not on the PATH)")
     date = time.strftime("%Y-%m-%d")
-    docs = {"ORDERING.md": ordering.ordering(tag, family, items, files, date, growth)}
+    hows = {i[2] for i in items}
+    docs = {}
+    if hows - {"none"}:
+        name = f"bac-{tag}-{'pcbway-ordering' if 'cnc' in hows else 'printing'}.md"
+        files.append((name, "Ordering instructions" if "cnc" in hows else "Printing instructions"))
+        docs[name] = ordering.ordering(tag, family, items, files, date, growth)
     if dfm_rows:
-        docs["DFM.md"] = ordering.dfm_report(tag, dfm_rows, date)
+        docs["DFM-REPORT.md"] = ordering.dfm_report(tag, dfm_rows, date)
+    docs["RELEASE-SUMMARY.md"] = ordering.summary(tag, family, variants, items, files, date)
     for name, text in docs.items():
         with open(os.path.join(out, name), "w", encoding="utf-8") as f:
             f.write(text)
     sums = []
-    for name in sorted([n for n, _w in files] + list(docs)):
+    for name in sorted(n for n, _w in files):
         path = os.path.join(out, name)
         if os.path.isfile(path):
             with open(path, "rb") as f:
@@ -126,7 +247,7 @@ def main():
     family = parts.get(settings.env_str("PART", "rail"))
     wanted = settings.env_list("VARIANT", ["all"])
     root = settings.env_str("OUT", os.path.normpath(os.path.join(_here, "..", "fabrication", "release")))
-    record = settings.env_bool("RECORD", False)
+    record = settings.env_choice("RECORD", ["no", "yes", "only"], "no")
     growth = settings.env_float("GROWTH", 0.5)
     prints = released.load(family)
     tags = {}
@@ -136,10 +257,16 @@ def main():
     unknown = set(wanted) - set(family.VARIANTS) - {"all"}
     if unknown:
         raise BuildError(f"unknown variant(s) {', '.join(sorted(unknown))}")
+    if record != "no" and len(picked) > 1:
+        which = "; ".join(f"{t}: {','.join(tags[t])}" for t in picked)
+        raise BuildError(f"RECORD takes one tag per run, set VARIANT to the variants of one tag ({which})")
     failed, opened = [], 0
     for tag in picked:
         say(f"RELEASE {tag}  -> {os.path.join(root, tag)}")
-        problems, found = release(family, tag, tags[tag], os.path.join(root, tag), growth, prints, record)
+        if record == "only":
+            problems, found = record_only(family, tags[tag], os.path.join(root, tag), growth, prints), []
+        else:
+            problems, found = release(family, tag, tags[tag], os.path.join(root, tag), growth, prints, record == "yes")
         for msg in problems:
             say(f"  CHECK FAILED {msg}")
         for msg in found:
@@ -148,7 +275,7 @@ def main():
         opened += len(found)
     if failed:
         raise BuildError(f"{len(failed)} check(s) failed")
-    if record:
+    if record != "no":
         released.save(family, prints)
         say(f"FINGERPRINTS {released.path(family)}")
     say(f"DONE {len(picked)} release(s), {opened} open DFM finding(s), in {time.time() - t0:.0f} s")

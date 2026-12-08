@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""ORDERING.md and DFM.md of a release: what to upload and what to pick on PCBWay's CNC order form, generated
-from the same values as the drawings (std.material, std.anodise, std.notes)."""
+"""Text files of a release: the ordering instructions (what to upload and pick on PCBWay's CNC form, from the
+same values as the drawings: std.material, std.anodise, std.notes), the DFM report and a draft release summary
+after the bac-docs release summary template."""
 
 from . import std
 
@@ -77,7 +78,8 @@ def ordering(tag, family, items, files, date, growth=0.5):
     out = [f"# Ordering: {tag}", ""]
     out += [f"Release `{tag}` of [bac-structure](https://codeberg.org/buildacubesat-project/bac-structure), "]
     out[-1] += f"generated {date}. All sizes in mm. The drawings show finished sizes."
-    out += ["", "## Files", ""] + _table([["File", "What"]] + [[f"`{n}`", what] for n, what in files]) + [""]
+    listed = [(n, w) for n, w in files if not n.endswith(".md")]
+    out += ["", "## Files", ""] + _table([["File", "What"]] + [[f"`{n}`", what] for n, what in listed]) + [""]
     made = [i for i in items if i[2] == "cnc"]
     if made:
         out += ["## CNC machining (PCBWay)", ""]
@@ -110,3 +112,84 @@ def dfm_report(tag, rows, date):
             out.append(f"- {'Accepted' if why else '**Open**'}: {f}" + (f" ({why})" if why else ""))
         out.append("")
     return "\n".join(out).rstrip() + "\n"
+
+
+REPO = "https://codeberg.org/buildacubesat-project/bac-structure"
+
+
+def summary(tag, family, variants, items, files, date):
+    """draft of releases/<tag>.md: everything the build knows filled in, the rest in [brackets]"""
+    ver = std.version(family, variants[0])
+    names = [n for n, _w in files]
+    hows = {i[2] for i in items}
+
+    def has(ext, what):
+        return f"Included ({what})" if any(n.endswith(ext) for n in names) else "Not Included"
+
+    sized = any(n.endswith(("-dev-model.step", "-flight-model.step")) for n in names)
+    step = "STEP" + (", -dev and -flight machining sizes" if sized else "")
+    order = "Included (PCBWay: MD)" if "cnc" in hows else ("Included (MD)" if "print" in hows else "Not Included")
+    out = [
+        f"![3D Render]({REPO}/releases/download/{tag}/bac-{tag}-render.webp)",
+        "",
+        f"## {ver} – {date}",
+        "",
+        "**Subsystem**: Structure  ",
+        "**Status**: `TESTING`  ",
+        f"**Docs**: [bac.page/{tag}](https://bac.page/{tag})",
+        "",
+        "### Overview",
+        "",
+        f"* [What the {std.title(family)} does. 1–3 sentences.]",
+        f"* Variants: {', '.join(variants)}.",
+        "",
+        f"### Changes in {ver}",
+        "",
+        "* [First release from the scripted FreeCAD generator; list the changes from the previous release.]",
+        "",
+        "### Manufacturing / Assembly",
+        "",
+        f"* Version: {ver}",
+        "* Tested: No",
+        "* Notes:",
+    ]
+    for v, stage, how, _m, _d, _f in items:
+        if how == "cnc":
+            out.append(f"    * {v}, {stage}: {std.material(family, v, stage)}; {std.finish_text(family, v, stage)}")
+        elif how == "print":
+            out.append(f"    * {v}: {std.material(family, v, stage)}")
+    out += [
+        "",
+        "### Compatibility",
+        "",
+        "* [Compatible parts, e.g. Rail v3r1 (1.5 mm shim slots).]",
+        "",
+        "### Files in This Release",
+        "",
+        f"* 3D Model: {has('.step', step)}",
+        f"* Drawings: {has('.pdf', 'PDF')}",
+        f"* Print files: {has('.3mf', '3MF, STL')}",
+        f"* Ordering instructions: {order}",
+        f"* 3D Render: {has('.webp', 'WebP')}",
+        "",
+        "### Version Control",
+        "",
+        f"* [Repo]({REPO})",
+        f"* [Commit `hash`]({REPO}/commit/hash)",
+        f"* [Design files at this tag]({REPO}/src/tag/{tag})",
+        "",
+        "### Testing Progress, Bugs and Future Enhancements",
+        "",
+        f"### {ver} Test Report",
+        "",
+        "**Deferred**",
+        "",
+        "* [Open tests, each with its issue.]",
+        "",
+        "### Revision History",
+        "",
+        "| Version | Date | Summary |",
+        "|---|---|---|",
+        f"| {ver} | {date} | [Summary] |",
+    ]
+    return "\n".join(out) + "\n"
