@@ -25,10 +25,10 @@ def save(family, prints):
 
 
 def measure(shape, key):
-    """fingerprint of the part's one solid (bac-cad 0.1.0 can't measure the compound around it)"""
+    """fingerprint of the part's one solid"""
     if len(shape.Solids) != 1:
         raise BuildError(f"{key}: {len(shape.Solids)} solids, a released part is one solid")
-    return fingerprint.measure(shape.Solids[0])
+    return fingerprint.measure(shape)
 
 
 def changes(prints, key, shape):
