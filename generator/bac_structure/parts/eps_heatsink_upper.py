@@ -5,7 +5,8 @@ sheet between the two to set the height (Manuel 2026-12-06).
 
 Both parts hang on the bay's four M3 x 40 standoff bolts: plain holes, the nuts under the lower part. The plate
 follows the bay outline at the panel grooves with chamfered corners; a half slot in each corner keeps the bay's
-nut slots open.
+nut slots open. Two through slots at y = +-38 let the bacBus interconnect pass from the EPS main board to the board
+below (v1r3, 2026-12-08); the pair keeps the plate symmetric, so it can't go in the wrong way round.
 
 The cradles carry 1.5 mm gap pad strips (Bergquist TGP 3500ULM) for cells Ø18.1–18.4; the pad lifts each cell
 against the top halves of the insert bores (Manuel 2026-12-08, v1r2; v1r1 had R9.35 cradles for grease).
@@ -28,8 +29,8 @@ from . import eps_bay_insert as ins
 
 NAME = "eps-heatsink-upper"
 TITLE = "EPS Heatsink Upper"
-VERSION = "v1r2"  # v1r2: cradles for gap pads (Manuel 2026-12-08); v1r1 replaced the one-piece EPS Heatsink cm5
-# v1r1 (Fusion v9), never released
+VERSION = "v1r3"  # v1r3: bacBus card slots; v1r2: cradles for gap pads (Manuel 2026-12-08); v1r1 replaced the
+# one-piece EPS Heatsink cm5 v1r1 (Fusion v9), never released
 VARIANTS = ["18650"]
 MATERIAL = std.CU_OF
 SQ2 = math.sqrt(2)
@@ -43,6 +44,9 @@ P = {
     "hole_d": 3.4,  # M3 clearance, on the bay's standoff bolts
     "slot_gap": 0.2,  # around the bay's corner nut slots
     "slot_edge_r": 1.0,  # where the half slot meets the chamfer
+    # bacBus interconnect slots (v1r3): the card (22 x 0.71) stands at y = -38 under the boards' bacBus sockets
+    # (0, -38); obround through slots at both y = +-38, 1.0 / 0.9 round the card
+    "card_slot": (24.0, 2.5, 38.0),  # length along x, width, |y| of the centre line
     # island: the cradle block of the one-piece heatsink
     "x_half": eps_bay.P["flange_in"] - 0.4,  # 0.4 to the bay flange (Manuel 2026-12-06)
     "y_half": ins.P["y_in"] - 0.1,  # 0.1 from the inserts' inner faces
@@ -102,7 +106,20 @@ def outline(z0, z1, p=P):
         pts += [(x * cs - y * sn, x * sn + y * cs) for x, y in quarter]
         rr += radii
     plate = geom.chain_prism(pts, rr, z0, z1)
-    return plate.cut([Part.makeCylinder(p["hole_d"] / 2, z1 - z0 + 2, V(x, y, z0 - 1)) for x, y in bolts()])
+    cuts = [Part.makeCylinder(p["hole_d"] / 2, z1 - z0 + 2, V(x, y, z0 - 1)) for x, y in bolts()]
+    return plate.cut(cuts + card_slots(z0, z1, p)).removeSplitter()
+
+
+def card_slots(z0, z1, p=P):
+    """obround through slots for the bacBus interconnect at y = +-card_slot[2]"""
+    ln, w, ys = p["card_slot"]
+    a, r = ln / 2, w / 2
+    return [
+        geom.chain_prism(
+            [(-a, sy * ys - r), (a, sy * ys - r), (a, sy * ys + r), (-a, sy * ys + r)], [r - 1e-3] * 4, z0 - 1, z1 + 1
+        )
+        for sy in (1, -1)
+    ]
 
 
 def island(z_bot, p=P):
@@ -189,7 +206,8 @@ def notes(variant, stage):
     return [
         "NOTES",
         "1. All sizes are finished sizes, after plating.",
-        f"2. {len(bolts())} × Ø{P['hole_d']:g} through for M3.",
+        f"2. {len(bolts())} × Ø{P['hole_d']:g} through for M3; "
+        f"2 × {P['card_slot'][0]:g} × {P['card_slot'][1]:g} slots through.",
         f"3. Cradles carry {P['pad_t']:g} mm gap pad strips (Bergquist TGP 3500ULM) "
         f"for cells Ø{P['cells'][0]:g}–{P['cells'][1]:g}; top face in contact; bottom face lapped flat. "
         "Break sharp edges 0.1–0.3.",

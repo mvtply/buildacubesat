@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
 """EPS Heatsink Lower: payload-specific aluminium plate under the copper EPS Heatsink Upper, on the same four
-M3 x 40 bolts (nuts on its bottom face). Copper shim sheet between the two sets the height to the payload (Manuel
-2026-12-06). Aluminium, not copper: a short path close to the source, a third of the mass; anodized, so no galvanic
-couple with the upper part (Manuel 2026-12-07).
+M3 x 40 bolts (nuts on its bottom face), with the upper part's outline and bacBus card slots. Copper shim sheet
+between the two sets the height to the payload (Manuel 2026-12-06). Aluminium, not copper: a short path close to
+the source, a third of the mass; anodized, so no galvanic couple with the upper part (Manuel 2026-12-07).
 
 cm5: three pads, one each on the BCM2712 (SoC), the LPDDR4X (RAM) and the PMIC of the CM5 on the SBC CM5 Carrier
 Board v2r1, with 0.5 mm low-outgassing gap pads (Bergquist TGP 3500ULM) between, compressed to 0.4 (Manuel
@@ -23,7 +23,7 @@ from . import eps_heatsink_upper as up
 
 NAME = "eps-heatsink-lower"
 TITLE = "EPS Heatsink Lower"
-VERSION = "v1r1"
+VERSION = "v1r2"  # v1r2: the upper part's bacBus card slots (2026-12-08)
 VARIANTS = ["cm5"]
 MATERIAL = std.AL
 ANODISE = std.ALL_TYPE_II
@@ -90,7 +90,8 @@ def notes(variant, stage):
     return [
         "NOTES",
         "1. Machine to the sizes of the STEP; the anodize layer is not compensated.",
-        f"2. {len(up.bolts())} × Ø{up.P['hole_d']:g} through for M3.",
+        f"2. {len(up.bolts())} × Ø{up.P['hole_d']:g} through for M3; "
+        f"2 × {up.P['card_slot'][0]:g} × {up.P['card_slot'][1]:g} slots through.",
         "3. Top face and pad faces flat within 0.05. Break sharp edges 0.1–0.3.",
         f"4. {std.ANODISE[ANODISE[stage]][1].split(';')[0]} after machining.",
         f"5. Pads take 0.5 mm gap pads (Bergquist TGP 3500ULM), compressed to {GAP:g}.",
