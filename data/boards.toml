@@ -59,6 +59,16 @@ folder = "rf/micromod-function-lr2021"
 tag = "rf-micromod-function-lr2021"
 
 [[boards]]
+page = "rf-s-band-cross-patch"
+name = "RF S-Band Cross Patch Antenna"
+folder = "rf/antenna/s-band-cross-patch"
+# No release yet: status, revision and render come from here until releases/v1r1.md is in the folder
+status = "DEVELOPMENT"
+revision = "v1r1"
+subsystem = "RF"
+render = "https://codeberg.org/buildacubesat-project/bac-hardware/raw/branch/main/rf/antenna/s-band-cross-patch/docs/renders/assembly.webp"
+
+[[boards]]
 page = "sbc-cm5-carrier"
 name = "SBC CM5 Carrier Board"
 folder = "sbc/cm5-carrier-board"
@@ -75,6 +85,23 @@ page = "panel-pv-2u"
 name = "Panel PV 2U"
 folder = "panel/pv-2u"
 tag = "panel-pv-2u"
+
+[[boards]]
+page = "inhibit-deployment-switch"
+name = "Inhibit Deployment Switch PCB"
+folder = "inhibit/deployment-switch"
+# No release summary in bac-hardware yet; the v1r1 pre-release is in bac-structure
+status = "TESTING"
+revision = "v1r1"
+subsystem = "Inhibits"
+render = "https://codeberg.org/buildacubesat-project/bac-structure/releases/download/deployment-switch-v1r1/bac-Deployment-Switch-v1r1-render.webp"
+release_url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/deployment-switch-v1r1"
+
+[[boards]]
+page = "utils-breadboard"
+name = "Utility Breadboard PCB"
+folder = "utilities/breadboard"
+tag = "utils-breadboard"
 
 [[boards]]
 page = "utils-z-end-breadboard"

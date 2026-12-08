@@ -10,7 +10,8 @@ or linked at ext/bac-hardware. This module finds each board's newest summary, re
 for the top of the page and writes the rest to ext/boards/, where the page's snippet line picks it
 up. The copy differs from the file in one way: nested list items are indented by four spaces, which
 this site's Markdown needs and Codeberg's does not. Anything that does not fit – no summary, an
-unknown status label, a relative link – stops the build with a message.
+unknown status label, a relative link – stops the build with a message. A board that has no release yet
+needs its status (and revision) in data/boards.toml instead; its page says so until the first summary is there.
 
 The Hardware Index takes the board index of the bac-hardware README the same way: a copy in ext/, with
 each status cell drawn as a chip.
@@ -83,7 +84,12 @@ def _read_board(entry: dict, labels: list[str], repo: str) -> dict:
     folder = HARDWARE / entry["folder"] / "releases"
     found = sorted((key, path) for path in folder.glob("v*.md") if (key := _revision_key(path.stem)))
     if not found:
-        raise ValueError(f"{entry['name']}: no release summary (releases/vXrX.md) in {folder}")
+        if "status" not in entry:
+            raise ValueError(
+                f"{entry['name']}: no release summary (releases/vXrX.md) in {folder}, and no status in "
+                "data/boards.toml for a board that has no release yet"
+            )
+        return _read_unreleased(entry, labels, repo)
     path = found[-1][1]
     where = f"{entry['folder']}/releases/{path.name}"
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -114,6 +120,32 @@ def _read_board(entry: dict, labels: list[str], repo: str) -> dict:
         "files_url": files,
         "release_url": f"{repo}/releases/tag/{entry['tag']}-{path.stem}",
         "earlier": [(p.stem, f"{files}/releases/{p.name}") for _, p in reversed(found[:-1])],
+    }
+
+
+def _read_unreleased(entry: dict, labels: list[str], repo: str) -> dict:
+    """A board of data/boards.toml without a release summary yet: status, revision and the rest come from its
+    entry there. Once a releases/vXrX.md is in its folder, the summary is used and these keys are ignored."""
+    if entry["status"] not in labels:
+        raise ValueError(f"data/boards.toml: {entry['name']} has the status {entry['status']!r}, not a status label")
+    files = f"{repo}/src/branch/main/{entry['folder']}"
+    text = (
+        "This board has no release summary yet. Its design files and README are in "
+        f"[its folder in bac-hardware]({files}); the summary of its first release will show here."
+    )
+    _write_if_changed(PULLED / f"{entry['page']}.md", text + "\n")
+    return {
+        **entry,
+        "release": "",
+        "heading": f"{entry.get('revision', 'not released')}, no release summary yet",
+        "subsystem": entry.get("subsystem", ""),
+        "superseded_by": "",
+        "successor": "",
+        "image": f"![3D Render]({entry['render']})" if "render" in entry else "",
+        "summary_url": "",
+        "files_url": files,
+        "release_url": entry.get("release_url", ""),
+        "earlier": [],
     }
 
 
@@ -227,23 +259,28 @@ def define_env(env) -> None:
             rows.append(f"- **Superseded by**: {board['superseded_by']}")
         if board["successor"]:
             rows.append(f"- **Successor**: {board['successor']}")
-        rows.append(
-            f"- **Files**: [release {board['release']} with all files]({board['release_url']}) · "
-            f"[design files and README]({board['files_url']})"
-        )
+        if board["release"]:
+            files = f"[release {board['release']} with all files]({board['release_url']}) · "
+        elif board["release_url"]:
+            files = f"[pre-release with all files]({board['release_url']}) · "
+        else:
+            files = ""
+        rows.append(f"- **Files**: {files}[design files and README]({board['files_url']})")
         if board["earlier"]:
             links = ", ".join(f"[{name}]({url})" for name, url in board["earlier"])
             rows.append(f"- **Earlier revisions**: {links}")
         note = (
             f"The summary below is [`releases/{board['release']}.md`]({board['summary_url']}) from the board's "
             "folder in bac-hardware, pulled in when this site is built. To change it, change that file."
+            if board["release"]
+            else ""
         )
         return "\n\n".join(part for part in (board["image"], "\n".join(rows), note) if part)
 
     @env.macro
     def board_table() -> str:
         rows = [
-            [f"[{b['name']}]({b['page']}.md)", f"`{b['release']}`", status(b["status"]), b["subsystem"]]
+            [f"[{b['name']}]({b['page']}.md)", f"`{b['release'] or b.get('revision', '')}`", status(b["status"]), b["subsystem"]]
             for b in boards.values()
         ]
         return _table(["Board", "Revision", "Status", "Subsystem"], rows)
