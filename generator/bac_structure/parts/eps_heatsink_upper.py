@@ -7,6 +7,9 @@ Both parts hang on the bay's four M3 x 40 standoff bolts: plain holes, the nuts 
 follows the bay outline at the panel grooves with chamfered corners; a half slot in each corner keeps the bay's
 nut slots open.
 
+The cradles carry 1.5 mm gap pad strips (Bergquist TGP 3500ULM) for cells Ø18.1–18.4; the pad lifts each cell
+against the top halves of the insert bores (Manuel 2026-12-08, v1r2; v1r1 had R9.35 cradles for grease).
+
 Frame: the bay (eps_bay.py): z = 0 at the cell axes, cells along y at x = +-10, +-30; plate top on the bay bottom.
 """
 
@@ -25,7 +28,8 @@ from . import eps_bay_insert as ins
 
 NAME = "eps-heatsink-upper"
 TITLE = "EPS Heatsink Upper"
-VERSION = "v1r1"  # replaces the one-piece EPS Heatsink cm5 v1r1 (Fusion v9), never released
+VERSION = "v1r2"  # v1r2: cradles for gap pads (Manuel 2026-12-08); v1r1 replaced the one-piece EPS Heatsink cm5
+# v1r1 (Fusion v9), never released
 VARIANTS = ["18650"]
 MATERIAL = std.CU_OF
 SQ2 = math.sqrt(2)
@@ -42,10 +46,31 @@ P = {
     # island: the cradle block of the one-piece heatsink
     "x_half": eps_bay.P["flange_in"] - 0.4,  # 0.4 to the bay flange (Manuel 2026-12-06)
     "y_half": ins.P["y_in"] - 0.1,  # 0.1 from the inserts' inner faces
-    "cradle_r": 9.35,  # 18.6 cell + 0.05 radial
+    # cradles carry gap pad strips (Manuel 2026-12-08). The insert bores locate the cell; the pad lifts it against
+    # their top halves, so the cell centre sits insert cradle_r - cell radius above the cradle axis.
+    "cradle_r": 9.95,  # 1.5 mm gap pad for cells 18.1-18.4 (v1r1: 9.35, 18.6 cell + 0.05 radial, grease)
+    "cells": (18.1, 18.4),  # LG MJ1: measured 18.2 (Manuel 2026-12-08), datasheet maximum 18.4
+    "pad_t": 1.5,
+    "pad_c_range": (0.10, 0.45),  # checked along the cradle arc up to the ridge tangent points
     "ridge_r": 1.5,  # between the cradles and at the sides
     "end_r": 2.0,  # cradle edges at both ends and the vertical corners
 }
+
+
+def ridge_angle(p=P):
+    """angle from the cradle bottom to the tangent point of the ridge round between two cradles"""
+    pitch = ins.P["cell_x"][1] - ins.P["cell_x"][0]
+    return math.asin(pitch / 2 / (p["cradle_r"] + p["ridge_r"]))
+
+
+def pad_compression(d, p=P, steps=60):
+    """(min, max) pad compression along the cradle arc, bottom to the ridge tangent point, for a cell of diameter
+    d lifted against the insert bores' top halves"""
+    r, rc = d / 2, p["cradle_r"]
+    e = ins.P["cradle_r"] - r  # cell centre above the cradle axis
+    phis = [ridge_angle(p) * k / steps for k in range(steps + 1)]
+    cs = [1 - (math.hypot(rc * math.sin(f), rc * math.cos(f) + e) - r) / p["pad_t"] for f in phis]
+    return min(cs), max(cs)
 
 
 def z_range(p=P):
@@ -152,6 +177,11 @@ def check(shape, variant, p=P):
     out = [f"overlaps a {n}" for n, others in neighbours() if any(shape.common(o).Volume > 1e-3 for o in others)]
     if not slots_clear(shape):
         out.append("covers a corner nut slot of the bay")
+    lo, hi = p["pad_c_range"]
+    for d in p["cells"]:
+        cmin, cmax = pad_compression(d, p)
+        if cmin < lo or cmax > hi:
+            out.append(f"gap pad compression {cmin:.0%}-{cmax:.0%} at cell Ø{d:g}, outside {lo:.0%}-{hi:.0%}")
     return out
 
 
@@ -160,7 +190,9 @@ def notes(variant, stage):
         "NOTES",
         "1. All sizes are finished sizes, after plating.",
         f"2. {len(bolts())} × Ø{P['hole_d']:g} through for M3.",
-        "3. Top face and cradles in contact; bottom face lapped flat. Break sharp edges 0.1–0.3.",
+        f"3. Cradles carry {P['pad_t']:g} mm gap pad strips (Bergquist TGP 3500ULM) "
+        f"for cells Ø{P['cells'][0]:g}–{P['cells'][1]:g}; top face in contact; bottom face lapped flat. "
+        "Break sharp edges 0.1–0.3.",
         "4. Electroless nickel 5 µm after machining; gold flash optional.",
     ]
 
