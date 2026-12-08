@@ -27,6 +27,11 @@ SIZES = list(std.RAIL_LENGTH)
 EDGES = ["chamfer", "fillet"]
 VARIANTS = [f"{s}-{e}" for s in SIZES for e in EDGES]
 ANODISE = {"dev": "II-clear", "flight": "III-black"}  # CDS 14.1 2.2.13: hard anodise against the deployer
+# release.py DFM findings accepted: {text fragment: reason}
+DFM_ACCEPTED = {
+    "8 sharp inside edge(s)": "switch pocket side walls into the end walls; 102 rails made with this pocket, no "
+    "issues (Manuel 2026-12-08)",
+}
 
 SQ2 = math.sqrt(2)
 
