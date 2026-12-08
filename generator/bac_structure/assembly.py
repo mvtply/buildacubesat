@@ -21,6 +21,7 @@
     step = "bac-sbc-cm5-carrier-board-v2r1-model.step"  # in boards/ next to generator/, or in $BOARDS
     at = [-150.0, 100.0, -30.76]   # moves the STEP's origin; then turned by rotate degrees about z
     rotate = 0
+    tilt = 0                       # optional: degrees about x, about the STEP's origin, before at (cards on edge)
     [colours]                      # optional: part name prefix = colour token (TOKENS), instead of the material's
     "cell dummy" = "material.pla-white"
 
@@ -70,7 +71,7 @@ class Placed:
     material: str | None = None  # None: from the family at the stage
     ref: bool = False  # reference body: checked for overlaps, not built or weighed
     plate_bottom: float | None = None  # heatsink plates: reach the rails' inner corners down to here
-    board: dict | None = None  # boards: {"step": path, "at": [x, y, z], "rotate": degrees}
+    board: dict | None = None  # boards: {"step": path, "at": [x, y, z], "rotate": degrees, "tilt": degrees}
 
 
 @dataclass
@@ -258,8 +259,10 @@ BOARDS = os.environ.get("BOARDS") or os.path.join(os.path.dirname(os.path.dirnam
 _board_cache = {}
 
 
-def board_placement(at, rot):
-    return App.Placement(V(), App.Rotation(V(0, 0, 1), rot)).multiply(App.Placement(V(*at), App.Rotation()))
+def board_placement(at, rot, tilt=0):
+    """turned by tilt about x, moved by at, then turned by rot about z"""
+    p = App.Placement(V(), App.Rotation(V(0, 0, 1), rot)).multiply(App.Placement(V(*at), App.Rotation()))
+    return p.multiply(App.Placement(V(), App.Rotation(V(1, 0, 0), tilt)))
 
 
 def boards(t, b):
@@ -267,7 +270,7 @@ def boards(t, b):
     if not isinstance(t, list):
         raise ConfigError("use [[boards]], one table per board")
     for i, h in enumerate(t):
-        no_extra(h, ["name", "step", "at", "rotate"])
+        no_extra(h, ["name", "step", "at", "rotate", "tilt"])
         name = take(h, "name", lambda x: isinstance(x, str) and x, hint="a name")
         step = take(h, "step", lambda x: isinstance(x, str) and x.lower().endswith((".step", ".stp")), hint="a .step")
         at = take(
@@ -277,13 +280,14 @@ def boards(t, b):
             hint="[x, y, z]",
         )
         rot = take(h, "rotate", lambda x: isinstance(x, int | float), 0, hint="degrees about z")
+        tilt = take(h, "tilt", lambda x: isinstance(x, int | float), 0, hint="degrees about x")
         path = os.path.join(BOARDS, os.path.expanduser(step))
         if not os.path.isfile(path):
             raise ConfigError(f"board {i + 1} ({name}): {path} not found (export it from KiCad, set BOARDS)")
         if path not in _board_cache:
             _board_cache[path] = Part.read(path)
         sh = _board_cache[path].copy()
-        sh.transformShape(board_placement(at, rot).toMatrix(), True)  # baked in, not a location
+        sh.transformShape(board_placement(at, rot, tilt).toMatrix(), True)  # baked in, not a location
         b.parts.append(
             Placed(
                 f"board {name}",
@@ -291,7 +295,7 @@ def boards(t, b):
                 os.path.basename(step),
                 sh,
                 material="board",
-                board={"step": path, "at": at, "rotate": rot},
+                board={"step": path, "at": at, "rotate": rot, "tilt": tilt},
             )
         )
 
@@ -525,7 +529,8 @@ def report(cfg_name, b, failures, screws, rows, total, cog, full=False):
         L += ["", "| Board | STEP | Placement |", "| :-- | :-- | :-- |"]
         for p in brd:
             at = ", ".join(f"{v:g}" for v in p.board["at"])
-            L.append(f"| {p.name[6:]} | {p.variant} | at ({at}), rotate {p.board['rotate']:g} |")
+            tilt = f", tilt {p.board['tilt']:g}" if p.board.get("tilt") else ""
+            L.append(f"| {p.name[6:]} | {p.variant} | at ({at}), rotate {p.board['rotate']:g}{tilt} |")
         L += ["", "Boards are not weighed and not checked against each other."]
     refs = sorted({std.stem(p.family, p.variant) for p in b.parts if p.ref})
     if refs:

@@ -5,7 +5,7 @@ takes them from there. build.py starts it after the assemblies are built:
     PAINT_JOBS=jobs.json QT_QPA_PLATFORM=offscreen freecad generator/tools/paint.py
 
 jobs.json: [{"fcstd": path, "step": path or null, "colours": {label: [r, g, b, transparency]}, "skip": [label],
-"boards": {label: {"step": path, "at": [x, y, z], "rotate": degrees}}}]
+"boards": {label: {"step": path, "at": [x, y, z], "rotate": degrees, "tilt": degrees}}}]
 Saves each FCStd with the colours and writes the STEP from it, without the "skip" objects (reference bodies). A board
 is read again from its STEP with the GUI importer, which keeps the KiCad colours, and replaces its plain solid.
 """
@@ -77,8 +77,11 @@ def board(doc, o, b):
     for n in roots:
         part.addObject(n)
     rot = FreeCAD.Rotation(FreeCAD.Vector(0, 0, 1), b["rotate"])
-    part.Placement = FreeCAD.Placement(FreeCAD.Vector(), rot).multiply(
-        FreeCAD.Placement(FreeCAD.Vector(*b["at"]), FreeCAD.Rotation())
+    tilt = FreeCAD.Rotation(FreeCAD.Vector(1, 0, 0), b.get("tilt", 0))  # about x, before at (cards on edge)
+    part.Placement = (
+        FreeCAD.Placement(FreeCAD.Vector(), rot)
+        .multiply(FreeCAD.Placement(FreeCAD.Vector(*b["at"]), FreeCAD.Rotation()))
+        .multiply(FreeCAD.Placement(FreeCAD.Vector(), tilt))
     )
     if group:
         group.addObject(part)

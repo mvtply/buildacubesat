@@ -1,4 +1,5 @@
-# Dev Kit v1r1, 2U, with the CM5 carrier and the split heatsink: devkit-v1r1-2U plus [eps_bay] heatsink and boards
+# Dev Kit v1r1, 2U, with the split heatsink: devkit-v1r1-2U plus [eps_bay] heatsink, the Zm holders one pitch
+# lower, and the board stack (Dev Kits 2026-12-08) with the CM5 carrier v2r2; no CM5 module
 size = "2U"
 stage = "dev"
 
@@ -22,12 +23,89 @@ top = "end zp"
 size = "50mm"
 top = "eps bay"
 
-[[boards]]  # top groove of the Zm holders (z -30): board centre on the axis, 1.52 board centred in the groove
-name = "cm5 carrier"
-step = "bac-sbc-cm5-carrier-board-v2r1-model.step"
-at = [-150.0, 100.0, -30.76]
+# Board stack (Dev Kits notes 1796712676, 1796712909): F.Cu toward Zp, KiCad right edge toward Xp (rotate 0).
+# No MicroMod modules and no CM5 module.
 
-[[boards]]  # on the carrier's 48 x 33 holes, solder mask tops 2.54 apart (Manuel 2026-12-06)
-name = "cm5"
-step = "CM5R5-3dsteps.step"
-at = [-27.5, -20.0, -27.81]
+[[boards]]  # Zp holders groove 1 (z 80): 1.48 PCB centred in the groove
+name = "utility breadboard zp"
+step = "bac-utilities-breadboard-v2r2-model.step"
+at = [-150, 100, 79.26]
+
+[[boards]]  # Zp holders groove 5 (z 60): 1.39 PCB
+name = "mcu carrier node 1"
+step = "bac-mcu-micromod-carrier-board-single-v1r1-model.step"
+at = [-150, 100, 59.305]
+
+[[boards]]  # Zp holders groove 9 (z 40): 1.39 PCB
+name = "mcu carrier node 2"
+step = "bac-mcu-micromod-carrier-board-single-v1r1-model.step"
+at = [-150, 100, 39.305]
+
+[[boards]]  # on the bay top and the standoffs (z 14.225): its 3.2 holes on the M3 axes x +-20, y +-36.95
+name = "eps main board"
+step = "bac-eps-main-board-v2r4-model.step"
+at = [-150, 100, 14.225]
+
+[[boards]]  # J601 at (-15, -15): on the 8.5 sockets, 2.5 header body
+name = "buck module"
+step = "bac-eps-tpsm5d1806-buck-module-v2r3-model.step"
+at = [-165, 85, 26.785]
+
+[[boards]]  # J401 at (15, -15): on the 8.5 sockets, 2.5 header body
+name = "charger module"
+step = "bac-eps-bq25306-charger-module-v1r4-model.step"
+at = [-135, 85, 26.785]
+
+[[boards]]  # Zm holders groove 1 (z -30): 1.44 PCB
+name = "cm5 carrier"
+step = "bac-sbc-cm5-carrier-board-v2r2-model.step"
+at = [-150, 100, -30.72]
+
+[[boards]]  # Zm holders groove 5 (z -50): 1.48 PCB
+name = "utility breadboard zm"
+step = "bac-utilities-breadboard-v2r2-model.step"
+at = [-150, 100, -50.74]
+
+[[boards]]  # battery contact v2r2 panel, Ym half (J3-J6): in the -y inserts' PCB slot, back on the slot wall (y -34.43),
+# body edge on the slot floor (z -5.2), tabs down through the tab slots, domes toward the cells. Halves split from the
+# panel STEP at the snap line; the 4 Mill-Max pins across the snap line left out (half unknown)
+name = "battery contact ym"
+step = "bac-eps-battery-contact-18650-2s2p-v2r2-ym-half-model.step"
+at = [-150, -34.43, -113.8]
+tilt = -90
+
+[[boards]]  # battery contact v2r2 panel, Yp half (J7-J10): the same at the +y inserts; R on its back in the wall notch
+name = "battery contact yp"
+step = "bac-eps-battery-contact-18650-2s2p-v2r2-yp-half-model.step"
+at = [-150, 34.43, 86.2]
+tilt = 90
+
+[[boards]]  # 20 mm, breadboard zp to node 1: on edge between the facing bacBus sockets at (0, -38), card bbox centred on them in x, midway between the socket mouths in z
+name = "interconnect 1"
+step = "bac-bacbus-interconnect-20mm-v2r3-model.step"
+at = [-150.29, -37.645, 168.847]
+tilt = 90
+
+[[boards]]  # 20 mm, node 1 to node 2
+name = "interconnect 2"
+step = "bac-bacbus-interconnect-20mm-v2r3-model.step"
+at = [-150.29, -37.645, 148.87]
+tilt = 90
+
+[[boards]]  # 25 mm, node 2 to the EPS main board
+name = "interconnect 3"
+step = "bac-bacbus-interconnect-25mm-v2r3-model.step"
+at = [-150.29, -37.645, 126.365]
+tilt = 90
+
+[[boards]]  # 45 mm, EPS main board to the CM5 carrier, through the bay's centre slots
+name = "interconnect 4"
+step = "bac-bacbus-interconnect-45mm-v2r3-model.step"
+at = [-150.29, -37.645, 91.3375]
+tilt = 90
+
+[[boards]]  # 20 mm, CM5 carrier to breadboard zm
+name = "interconnect 5"
+step = "bac-bacbus-interconnect-20mm-v2r3-model.step"
+at = [-150.29, -37.645, 58.885]
+tilt = 90
