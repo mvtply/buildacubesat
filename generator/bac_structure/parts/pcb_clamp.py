@@ -1,15 +1,17 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""PCB Clamp 30mm: a Fixed Jaw and a Moving Jaw that hold the board corners in a rail's inner corner.
+"""PCB Clamp 30mm and 20mm: a Fixed Jaw and a Moving Jaw that hold the board corners in a rail's inner corner.
 
 The Fixed Jaw sits against the rail, held by the rail bolts and dowels. Its two arms carry PCB grooves every half
 pitch; between them, a window at each bolt station takes a cone on the back of the Moving Jaw. The bolt runs
 through both into a nut in the Moving Jaw. The Moving Jaw's grooves sit a little lower, so tightening the nut
 pulls it in along the corner diagonal and the cones push it down onto the boards.
 
-Frame: as the rail (Xm/Yp corner), z = 0 on a bolt station at the middle of the clamp. Everything is written in
-the rail's diagonal coordinates: s from the rail's outer corner along the diagonal, u across it (rail.py), and
-built in a local frame (x = s, y = u, z) that ``place`` turns into the CubeSat frame.
+20mm (Manuel 2026-12-08, for the TVAC 1U): the same section, grooves, bolts, dowels and nuts, two pitches tall instead
+of three, so one bolt station less: bolt stations at z = -10 and 0, a dowel station at -5, grooves at -10, -5 and 0.
 
+Frame: as the rail (Xm/Yp corner), z = 0 on a bolt station: the middle one of the 30mm, the upper one of the 20mm.
+Everything is written in the rail's diagonal coordinates: s from the rail's outer corner along the diagonal, u
+across it (rail.py), and built in a local frame (x = s, y = u, z) that ``place`` turns into the CubeSat frame.
 pcb_holder_fdm.py builds the one-piece printed holder from the same outline.
 """
 
@@ -29,7 +31,8 @@ from . import rail
 NAME = "pcb-clamp"
 TITLE = "PCB Clamp"
 VERSION = "v2r1"  # v1r6: 1.05 mm joints (the Fusion file has Fixed Jaw v1r7, Moving Jaw v1r6)
-VARIANTS = ["fixed-jaw", "moving-jaw"]
+VARIANTS = ["fixed-jaw", "moving-jaw", "fixed-jaw-20mm", "moving-jaw-20mm"]
+MODULES = {"": 3, "20mm": 2}  # height in pitches per size suffix
 ANODISE = std.ALL_TYPE_II
 COMPENSATE = False  # sets no outside dimension: machined to finished sizes (Manuel 2026-12-02)
 
@@ -261,12 +264,18 @@ def moving_jaw(p=P):
     return geom.solid(body, name)
 
 
+def modules(variant):
+    """height in pitches: 3 for the 30mm (no suffix), 2 for -20mm"""
+    return MODULES[variant.split("-jaw")[1].lstrip("-")]
+
+
 def build(variant, finish: Finish = Finish.NONE, p=P):
     if variant not in VARIANTS:
         raise ValueError(f"{NAME} variant {variant!r}: choose one of {', '.join(VARIANTS)}")
     if not finish.is_nominal:
         raise geom.BuildError(f"{NAME} {variant}: machined to finished sizes, no anodise compensation")
-    shape = fixed_jaw(p) if variant == "fixed-jaw" else moving_jaw(p)
+    p = dict(p, modules=modules(variant))
+    shape = fixed_jaw(p) if variant.startswith("fixed-jaw") else moving_jaw(p)
     return geom.solid(place(shape), f"{NAME}-{variant}")
 
 

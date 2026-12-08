@@ -16,6 +16,10 @@
     [[pcb_holders]]                # optional, any number: a set of four printed holders, one per rail corner
     size = "50mm"                  # pcb_holder_fdm.VARIANTS
     top = "end zp"                 # top joint: "end zp" (below the Zp end piece), "eps bay" (below the bay), or a z
+    [[pcb_clamps]]                 # optional, any number: a set of PCB Clamps (fixed + moving jaw), one per corner
+    z = 30                         # a rail bolt station: the 30mm's centre (grooves z - 10 .. z + 10), the 20mm's top
+    size = "30mm"                  # 30mm | 20mm (grooves z - 10 to z)
+    flip = false                   # optional: turned over about the corner diagonal (20mm: grooves z .. z + 10)
     [[boards]]                     # optional, any number: a board as exported by KiCad (STEP), with its colours
     name = "cm5 carrier"
     step = "bac-sbc-cm5-carrier-board-v2r1-model.step"  # in boards/ next to generator/, or in $BOARDS
@@ -50,7 +54,7 @@ from bac_cad.geom import BuildError
 from FreeCAD import Vector as V
 
 from . import std
-from .parts import cell_dummy, end, eps_bay, pcb_holder_fdm, rail
+from .parts import cell_dummy, end, eps_bay, pcb_clamp, pcb_holder_fdm, rail
 from .parts import eps_bay_insert as ins
 from .parts import eps_bay_insert_standoff as standoff
 from .parts import eps_heatsink_lower as hs_lower
@@ -255,6 +259,35 @@ def holders(t, b):
                 s.kind = "nut"
 
 
+def clamps(t, b):
+    """sets of four PCB Clamps 30mm, each a fixed and a moving jaw, centred on a rail bolt station"""
+    if not isinstance(t, list):
+        raise ConfigError("use [[pcb_clamps]], one table per set")
+    bolts, _slots = rail.stations(b.length)
+    for i, h in enumerate(t):
+        no_extra(h, ["z", "size", "flip"])
+        flip = take(h, "flip", [True, False], False)
+        size = take(h, "size", ["30mm", "20mm"], "30mm")
+        vs = [v for v in pcb_clamp.VARIANTS if v.endswith("-20mm") == (size == "20mm")]
+        z = take(
+            h,
+            "z",
+            lambda x: isinstance(x, int | float) and any(abs(x - s) < 1e-6 for s in bolts),
+            hint=f"a rail bolt station: {', '.join(f'{s:g}' for s in bolts)}",
+        )
+        for v in vs:
+            sh = pcb_clamp.build(v)
+            if flip:  # the same part upside down: a turn about the diagonal through the rail's corner (Xm/Yp)
+                sh.rotate(rail.pt(0, 0, 0), rail.DIAG, 180)
+            sh.translate(V(0, 0, z))
+            for k, c in enumerate(CORNERS):
+                b.parts.append(Placed(f"pcb clamp {i + 1} {v} {c}", pcb_clamp, v, turned(sh, k)))
+        z0, z1 = sh.BoundBox.ZMin, sh.BoundBox.ZMax
+        for s in b.screws:  # rail bolts at the clamp's bolt stations: through both jaws into the moving jaw's nut
+            if s.name.startswith("rail ") and z0 < s.start.z < z1:
+                s.kind = "nut"
+
+
 BOARDS = os.environ.get("BOARDS") or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "boards")
 _board_cache = {}
 
@@ -300,7 +333,7 @@ def boards(t, b):
         )
 
 
-SLOTS = {"rails": rails, "ends": ends, "eps_bay": bay, "pcb_holders": holders, "boards": boards}
+SLOTS = {"rails": rails, "ends": ends, "eps_bay": bay, "pcb_holders": holders, "pcb_clamps": clamps, "boards": boards}
 TOP = ["size", "stage", "colours"]
 
 
@@ -630,6 +663,7 @@ GROUPS = [
     ("end", "Ends"),
     ("antenna volume", "Reference"),
     ("pcb holder", "PCB holders"),
+    ("pcb clamp", "PCB clamps"),
     ("board", "Boards"),
     ("", "EPS bay"),
 ]
