@@ -219,7 +219,9 @@ def release(family, tag, variants, out, growth, prints, record):
     if it[2] != "print":  # printed parts render from the 3MF in the printed-part red
         from bac_structure.assembly import TOKENS, material_token
 
-        colour = TOKENS[material_token(family, first, it[1])][0]
+        stages = [i[1] for i in items if i[0] == first]
+        stage = "flight" if "flight" in stages else stages[0]  # flight colours (black rails), Manuel 2026-12-08
+        colour = TOKENS[material_token(family, first, stage)][0]
     if render(os.path.join(out, src), os.path.join(out, pic), colour):
         files.append((pic, f"{std.title(family)} {first}: render"))
     else:
