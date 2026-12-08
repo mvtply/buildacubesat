@@ -1,0 +1,596 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAC 2U Simulation</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Widgets/widgets.css">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface-1: #fcfcfb; --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,0.10); --band: rgba(137,135,129,0.16); --pass: rgba(42,120,214,0.10);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300;
+  --good: #0ca30c; --warning: #fab219; --critical: #d03b3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface-1: #1a1a19; --text-primary: #f0efec; --text-secondary: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10); --band: rgba(137,135,129,0.22); --pass: rgba(57,135,229,0.16);
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #0ca30c;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface-1: #1a1a19; --text-primary: #f0efec; --text-secondary: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10); --band: rgba(137,135,129,0.22); --pass: rgba(57,135,229,0.16);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #0ca30c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text-primary); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 16px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+header h1 { font-size: 20px; margin: 0 24px 0 0; font-weight: 600; }
+label.ctl { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-secondary); }
+select, button { font: inherit; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--ring); border-radius: 6px; padding: 6px 10px; }
+button[aria-pressed="true"] { border-color: var(--s1); }
+main { padding: 0 16px 32px; display: grid; gap: 16px; }
+.card { background: var(--surface-1); border: 1px solid var(--ring); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.card h2 { font-size: 16px; margin: 0 0 4px; font-weight: 600; }
+.card h3 { font-size: 14px; margin: 0; font-weight: 600; }
+.sub { color: var(--text-secondary); font-size: 12px; margin: 2px 0 8px; }
+.views { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; }
+#globe { height: 460px; border-radius: 8px; overflow: hidden; }
+#body3d { height: 460px; border-radius: 8px; overflow: hidden; position: relative; background: #05070d; }
+#hud { position: absolute; z-index: 3; left: 10px; top: 10px; color: #f0efec; font-size: 12px; background: rgba(13,13,13,0.62); padding: 8px 10px; border-radius: 6px; line-height: 1.5; pointer-events: none; font-variant-numeric: tabular-nums; }
+.lbl3d { color: #f0efec; font-size: 12px; background: rgba(13,13,13,0.55); padding: 1px 5px; border-radius: 4px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tile .label { font-size: 12px; color: var(--text-secondary); }
+.tile .value { font-size: 24px; font-weight: 600; margin-top: 2px; }
+.tile .note { font-size: 12px; color: var(--muted); }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.chart .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--text-secondary); margin: 4px 0 6px; }
+.chart .legend span { display: inline-flex; align-items: center; gap: 6px; }
+.key-line { width: 14px; height: 2px; display: inline-block; border-radius: 1px; }
+.key-rect { width: 10px; height: 10px; display: inline-block; border-radius: 2px; }
+.plot { position: relative; width: 100%; }
+.plot canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--ring); border-radius: 6px; padding: 6px 8px; font-size: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.12); display: none; z-index: 5; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tip .row { display: flex; align-items: center; gap: 6px; }
+.tip strong { font-weight: 600; }
+.tip .t { color: var(--text-secondary); margin-bottom: 2px; }
+.wide { grid-column: 1 / -1; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child, th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3) { text-align: left; }
+th { color: var(--text-secondary); font-weight: 600; position: sticky; top: 0; background: var(--surface-1); }
+.scroll { overflow: auto; max-height: 420px; }
+.facets { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.facet h4 { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+.notes li { margin: 4px 0; color: var(--text-secondary); }
+@media (max-width: 900px) { .views, .charts { grid-template-columns: 1fr; } #globe, #body3d { height: 360px; } }
+</style>
+<script>window.CESIUM_BASE_URL = "https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/";</script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Cesium.js"></script>
+<script src="data/summary.js"></script>
+<script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+  <h1>BAC 2U Simulation</h1>
+  <label class="ctl">Scenario<select id="run"></select></label>
+  <label class="ctl">Chart window<select id="win"><option value="21600">6 hours</option><option value="86400" selected>24 hours</option><option value="0">Whole simulation</option></select></label>
+  <button id="follow" aria-pressed="false">Follow the 2U on the globe</button>
+  <button id="theme" aria-pressed="false">Dark theme</button>
+  <button id="tableBtn" aria-pressed="false">Show charts as a table</button>
+</header>
+<main>
+  <section class="views">
+    <div class="card"><h2>Orbit, passes and lighting</h2><p class="sub">Globe with day and night at the simulated time. The 2U dot is yellow in sunlight and gray in eclipse. The line to Bern shows while the satellite is above 10°. Use the timeline and the speed control below the globe.</p><div id="globe"></div></div>
+    <div class="card"><h2>2U attitude</h2><p class="sub">Inertial frame. The Sun is almost fixed, the Earth below turns once per orbit and the 2U tumbles at 5°/s. Panels on the four long faces, S band patch and camera on the −Z face. Drag to rotate.</p><div id="body3d"><div id="hud"></div></div></div>
+  </section>
+  <section class="tiles" id="tiles"></section>
+  <section class="charts" id="charts"></section>
+  <section class="card wide" id="fswCard" hidden><h2>EPS firmware in the loop (Renode)</h2><p class="sub" id="fswSub"></p><div class="charts" id="fswCharts"></div><h3 style="margin-top:12px">Alerts the firmware sent on CAN</h3><div class="scroll" id="fswTable"></div></section>
+  <section class="card wide" id="tableCard" hidden><h2>Chart data as a table</h2><p class="sub">Hourly means over the current window.</p><div class="scroll" id="dataTable"></div></section>
+  <section class="card wide"><h2>Scenario comparison</h2><p class="sub">Each orbit runs with both panel sets, the v1 panel also with the battery heater, and all five energy policies for 7 days from June 1, 2027. The table below also has nine seasons of 60 days and the studies of the finishes, the pack coupling, plan A with payload duty cycles and the hot side.</p><div class="legend" id="cmpLegend"></div><div id="cmp"></div></section>
+  <section class="card wide"><h2>All scenarios</h2><div class="scroll" id="sumTable"></div></section>
+  <section class="card wide notes"><h2>Assumptions and limits</h2><ul id="notes"></ul></section>
+</main>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
+
+const S = window.BAC.summary.all;
+const CFG = S.config;
+const EPOCH_ISO = new Date(Date.UTC(CFG.epoch_utc[0], CFG.epoch_utc[1] - 1, CFG.epoch_utc[2], CFG.epoch_utc[3], CFG.epoch_utc[4], CFG.epoch_utc[5])).toISOString();
+const POLICY = { current_fw: "Today's firmware (CM5 always on)", mcus_only: "MCUs only (CM5 never on)", cm5_passes: "CM5 only during passes", low_power: "Passes with LOW_POWER", sleep: "LOW_POWER with sleeping MCUs" };
+const POLICY_ORDER = ["current_fw", "mcus_only", "cm5_passes", "low_power", "sleep"];
+const ORBIT = { sso450: "SSO 450", iss: "ISS", iss_hot: "ISS, hot case" };
+const ORBIT_LONG = { sso450: "SSO 450 km", iss: "ISS 410 km", iss_hot: "ISS 410 km, hot case" };
+const nf = (d) => new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const loaded = new Set();
+function loadScript(src) {
+  if (loaded.has(src)) return Promise.resolve();
+  return new Promise((ok, bad) => { const s = document.createElement("script"); s.src = src; s.onload = () => { loaded.add(src); ok(); }; s.onerror = () => bad(new Error(src)); document.head.appendChild(s); });
+}
+function bs(a, x) { let lo = 0, hi = a.length - 1; if (x <= a[0]) return 0; if (x >= a[hi]) return hi; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (a[m] <= x) lo = m; else hi = m; } return lo; }
+function at(t, ts, ys) { const i = bs(ts, t); if (i >= ts.length - 1) return ys[i]; const a = ys[i], b = ys[i + 1]; if (a == null || b == null) return a; const f = Math.min(Math.max((t - ts[i]) / (ts[i + 1] - ts[i]), 0), 1); return a + (b - a) * f; }
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function fmtTime(t) { const d = new Date(Date.parse(EPOCH_ISO) + t * 1000); const p = (n) => String(n).padStart(2, "0"); return `${MONTHS[d.getUTCMonth()]} ${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())} UTC`; }
+function el(tag, attrs = {}, text) { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; return e; }
+
+// ---------- state ----------
+let cur = { run: null, orbit: null, att: null, info: null, t: 0, win: 86400 };
+
+// ---------- run selector ----------
+const runSel = document.getElementById("run");
+const sortKey = (s) => [s.variant ? 1 : 0, s.orbit, s.panels, POLICY_ORDER.indexOf(s.policy), s.days, s.variant || ""].join("|");
+const runs = S.runs.slice().sort((a, b) => sortKey(a.summary).localeCompare(sortKey(b.summary)));
+for (const r of runs) {
+  const s = r.summary;
+  runSel.appendChild(el("option", { value: r.tag }, `${ORBIT[s.orbit]} · ${s.panels === "v1" ? "panel v1" : "full panel"} · ${POLICY[s.policy]}${s.heater ? " · battery heater" : ""} · ${s.days} days${s.variant ? " · " + s.variant : ""}`));
+}
+const defaultRun = runs.find((r) => r.tag === "sso450-v1-low_power-7d") || runs[0];
+runSel.value = defaultRun.tag;
+
+// ---------- Cesium ----------
+Cesium.Camera.DEFAULT_VIEW_RECTANGLE = Cesium.Rectangle.fromDegrees(-45, -15, 60, 75);
+Cesium.Camera.DEFAULT_VIEW_FACTOR = 0.6;
+const viewer = new Cesium.Viewer("globe", {
+  baseLayer: Cesium.ImageryLayer.fromProviderAsync(Cesium.TileMapServiceImageryProvider.fromUrl(Cesium.buildModuleUrl("Assets/Textures/NaturalEarthII"))),
+  baseLayerPicker: false, geocoder: false, homeButton: true, sceneModePicker: true, navigationHelpButton: false,
+  animation: true, timeline: true, fullscreenButton: false, infoBox: false, selectionIndicator: false, shouldAnimate: false,
+});
+viewer.scene.globe.enableLighting = true;
+viewer.scene.globe.lightingFadeOutDistance = 6.0e8;
+viewer.scene.globe.lightingFadeInDistance = 9.0e8;
+const epochJD = Cesium.JulianDate.fromIso8601(EPOCH_ISO);
+const st = CFG.station;
+const stationPos = Cesium.Cartesian3.fromDegrees(st.lon_deg, st.lat_deg, st.alt_m);
+let satEntity = null, linkEntity = null;
+viewer.entities.add({ position: stationPos, point: { pixelSize: 9, color: Cesium.Color.fromCssColorString("#1baf7a"), outlineColor: Cesium.Color.WHITE, outlineWidth: 2 }, label: { text: "Bern", font: "13px system-ui", pixelOffset: new Cesium.Cartesian2(0, -16), fillColor: Cesium.Color.WHITE, showBackground: true, backgroundColor: Cesium.Color.fromCssColorString("rgba(13,13,13,0.6)") } });
+
+function buildGlobe() {
+  const o = cur.orbit;
+  if (satEntity) viewer.entities.remove(satEntity);
+  if (linkEntity) viewer.entities.remove(linkEntity);
+  const pos = new Cesium.SampledPositionProperty(Cesium.ReferenceFrame.FIXED);
+  pos.setInterpolationOptions({ interpolationDegree: 5, interpolationAlgorithm: Cesium.LagrangePolynomialApproximation });
+  const times = [], vals = [];
+  for (let i = 0; i < o.t_s.length; i++) { times.push(Cesium.JulianDate.addSeconds(epochJD, o.t_s[i], new Cesium.JulianDate())); vals.push(new Cesium.Cartesian3(o.x_km[i] * 1000, o.y_km[i] * 1000, o.z_km[i] * 1000)); }
+  pos.addSamples(times, vals);
+  const sunCol = Cesium.Color.fromCssColorString("#eda100"), eclCol = Cesium.Color.fromCssColorString("#898781");
+  satEntity = viewer.entities.add({
+    name: "BAC 2U", position: pos,
+    point: { pixelSize: 11, color: new Cesium.CallbackProperty((time) => (at(Cesium.JulianDate.secondsDifference(time, epochJD), o.t_s, o.shadow) > 0.5 ? sunCol : eclCol), false), outlineColor: Cesium.Color.WHITE, outlineWidth: 2 },
+    label: { text: "BAC 2U", font: "13px system-ui", pixelOffset: new Cesium.Cartesian2(0, -18), fillColor: Cesium.Color.WHITE, showBackground: true, backgroundColor: Cesium.Color.fromCssColorString("rgba(13,13,13,0.6)") },
+    path: { leadTime: 0, trailTime: 5700, width: 2, resolution: 60, material: Cesium.Color.fromCssColorString("#86b6ef") },
+  });
+  linkEntity = viewer.entities.add({
+    polyline: {
+      positions: new Cesium.CallbackProperty((time) => { const p = pos.getValue(time); return p ? [stationPos, p] : [stationPos, stationPos]; }, false),
+      width: 2, material: Cesium.Color.fromCssColorString("#1baf7a"),
+      show: new Cesium.CallbackProperty((time) => at(Cesium.JulianDate.secondsDifference(time, epochJD), o.t_s, o.el) >= CFG.radio.uhf_min_elev_deg, false),
+    },
+  });
+  const stop = Cesium.JulianDate.addSeconds(epochJD, o.t_s[o.t_s.length - 1], new Cesium.JulianDate());
+  viewer.clock.startTime = epochJD.clone();
+  viewer.clock.stopTime = stop;
+  viewer.clock.currentTime = epochJD.clone();
+  viewer.clock.clockRange = Cesium.ClockRange.CLAMPED;
+  viewer.clock.multiplier = 60;
+  viewer.timeline.zoomTo(epochJD, stop);
+  if (followBtn.getAttribute("aria-pressed") === "true") viewer.trackedEntity = satEntity;
+}
+const followBtn = document.getElementById("follow");
+followBtn.addEventListener("click", () => { const on = followBtn.getAttribute("aria-pressed") !== "true"; followBtn.setAttribute("aria-pressed", String(on)); viewer.trackedEntity = on ? satEntity : undefined; });
+
+// ---------- Three.js body view ----------
+const host3d = document.getElementById("body3d");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+host3d.appendChild(renderer.domElement);
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.domElement.style.position = "absolute"; labelRenderer.domElement.style.top = "0"; labelRenderer.domElement.style.pointerEvents = "none";
+host3d.appendChild(labelRenderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#05070d");
+const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 400);
+camera.up.set(0, 0, 1);
+camera.position.set(0.62, -0.52, 0.34);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0, 0);
+const sunLight = new THREE.DirectionalLight(0xffffff, 2.6);
+scene.add(sunLight); scene.add(sunLight.target);
+scene.add(new THREE.AmbientLight(0xffffff, 0.16));
+const sat = new THREE.Group(); scene.add(sat);
+const alu = new THREE.MeshStandardMaterial({ color: 0xb9bcc2, metalness: 0.75, roughness: 0.38 });
+sat.add(new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.227), alu));
+const cellMat = new THREE.MeshStandardMaterial({ color: 0x15244a, metalness: 0.35, roughness: 0.28 });
+const pcbMat = new THREE.MeshStandardMaterial({ color: 0x1d3b2a, metalness: 0.1, roughness: 0.7 });
+const goldMat = new THREE.MeshStandardMaterial({ color: 0xc9a227, metalness: 1.0, roughness: 0.3 });
+const panelGroup = new THREE.Group(); sat.add(panelGroup);
+function buildPanels(kind) {
+  panelGroup.clear();
+  const faces = [["+X", new THREE.Vector3(1, 0, 0)], ["-X", new THREE.Vector3(-1, 0, 0)], ["+Y", new THREE.Vector3(0, 1, 0)], ["-Y", new THREE.Vector3(0, -1, 0)]];
+  for (const [, n] of faces) {
+    const rects = kind === "v1" ? [[0.023, 0.070, -0.045], [0.023, 0.070, 0.045]] : [[0.088, 0.205, 0]];
+    const yAx = new THREE.Vector3(0, 0, 1), xAx = new THREE.Vector3().crossVectors(yAx, n);
+    for (const [w, h, zc] of rects) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), cellMat);
+      m.setRotationFromMatrix(new THREE.Matrix4().makeBasis(xAx, yAx, n));
+      m.position.copy(n.clone().multiplyScalar(0.0505)); m.position.z = zc;
+      panelGroup.add(m);
+    }
+  }
+}
+const board = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.002), pcbMat); board.position.z = -0.1145; sat.add(board);
+const arm1 = new THREE.Mesh(new THREE.BoxGeometry(0.0607, 0.012, 0.001), goldMat); arm1.position.z = -0.1162; sat.add(arm1);
+const arm2 = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.0607, 0.001), goldMat); arm2.position.z = -0.1162; sat.add(arm2);
+const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.002, 24), new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.2 })); lens.rotation.x = Math.PI / 2; lens.position.z = -0.1172; sat.add(lens);
+function axisLabel(text, pos) { const d = el("div", { class: "lbl3d" }, text); const o = new CSS2DObject(d); o.position.copy(pos); return o; }
+sat.add(axisLabel("−Z camera and patch", new THREE.Vector3(0, 0, -0.16)));
+const arrows = {};
+function mkArrow(key, color, label) { const a = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 0), 0.32, color, 0.04, 0.022); const l = axisLabel(label, new THREE.Vector3(0, 0.36, 0)); a.add(l); scene.add(a); arrows[key] = { a, l }; }
+mkArrow("sun", 0xeda100, "Sun"); mkArrow("nad", 0x3987e5, "Earth"); mkArrow("los", 0x1baf7a, "Bern");
+const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.MeshStandardMaterial({ color: 0x1d4f91, roughness: 0.9, metalness: 0 }));
+scene.add(earth);
+function resize3d() { const w = host3d.clientWidth, h = host3d.clientHeight; renderer.setSize(w, h); labelRenderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize3d).observe(host3d);
+const hud = document.getElementById("hud");
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+function update3d(t) {
+  const A = cur.att, o = cur.orbit, r = cur.run;
+  if (!A) return;
+  const tt = Math.min(t, A.t_s[A.t_s.length - 1]);
+  const i = bs(A.t_s, tt), j = Math.min(i + 1, A.t_s.length - 1);
+  const f = j > i ? (tt - A.t_s[i]) / (A.t_s[j] - A.t_s[i]) : 0;
+  const qa = new THREE.Quaternion(A.q1[i], A.q2[i], A.q3[i], A.q0[i]);
+  const qb = new THREE.Quaternion(A.q1[j], A.q2[j], A.q3[j], A.q0[j]);
+  const q = qa.clone().slerp(qb, f);
+  sat.quaternion.copy(q);
+  const vec = (k) => v3(A[k + "_x"][i] * (1 - f) + A[k + "_x"][j] * f, A[k + "_y"][i] * (1 - f) + A[k + "_y"][j] * f, A[k + "_z"][i] * (1 - f) + A[k + "_z"][j] * f).normalize().applyQuaternion(q);
+  const sunN = vec("sun"), nadN = vec("nad"), losN = vec("los");
+  const shadow = at(t, o.t_s, o.shadow);
+  sunLight.position.copy(sunN.clone().multiplyScalar(5)); sunLight.intensity = 2.6 * shadow;
+  arrows.sun.a.setDirection(sunN); arrows.nad.a.setDirection(nadN); arrows.los.a.setDirection(losN);
+  const elv = at(t, o.t_s, o.el);
+  arrows.los.a.visible = elv > 0;
+  arrows.sun.l.element.textContent = shadow > 0.5 ? "Sun" : "Sun (eclipse)";
+  const rho = Math.asin(6378.137 / (6378.137 + 450)), D = 40;
+  earth.position.copy(nadN.clone().multiplyScalar(D)); earth.scale.setScalar(D * Math.sin(rho));
+  const pk = CFG.panels[cur.info.summary.panels], pn = (k) => 1361 * pk.area_m2[k] * pk.efficiency * CFG.panels.charger_efficiency * shadow;
+  const sb = v3(A.sun_x[i] * (1 - f) + A.sun_x[j] * f, A.sun_y[i] * (1 - f) + A.sun_y[j] * f, A.sun_z[i] * (1 - f) + A.sun_z[j] * f).normalize();
+  const w = (x, k) => nf(2).format(Math.max(0, x) * pn(k));
+  hud.textContent = "";
+  const susp = r && r.chg_susp ? r.chg_susp[bs(r.t_s, t)] === 1 : false;
+  const lines = [fmtTime(t) + (t > A.t_s[A.t_s.length - 1] ? "  (attitude recorded for the first 24 h only)" : ""), (shadow > 0.5 ? "Sunlit" : "Eclipse") + (susp ? ", charging suspended by the pack temperature" : ""),
+    `Panels now +X ${w(sb.x, "+X")}  −X ${w(-sb.x, "-X")}  +Y ${w(sb.y, "+Y")}  −Y ${w(-sb.y, "-Y")} W`,
+    `Bern elevation ${nf(1).format(elv)}°`, `Patch gain toward Bern ${nf(1).format(at(t, o.t_s, o.sband_gain))} dBic`];
+  for (const s of lines) hud.appendChild(el("div", {}, s));
+}
+function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); labelRenderer.render(scene, camera); }
+loop();
+
+// ---------- charts ----------
+const COLORS = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6"];
+class TChart {
+  constructor(host, cfg) {
+    this.cfg = cfg;
+    const card = el("div", { class: "card chart" + (cfg.wide ? " wide" : "") });
+    card.appendChild(el("h3", {}, cfg.title));
+    if (cfg.sub) card.appendChild(el("p", { class: "sub" }, cfg.sub));
+    if (cfg.series.length > 1 || cfg.lanes) {
+      const lg = el("div", { class: "legend" });
+      for (const s of cfg.series) { const sp = el("span"); const k = el("span", { class: cfg.kind === "stack" || cfg.lanes ? "key-rect" : "key-line" }); k.style.background = `var(${s.color})`; sp.appendChild(k); sp.appendChild(document.createTextNode(s.label)); lg.appendChild(sp); }
+      card.appendChild(lg);
+    }
+    this.plot = el("div", { class: "plot" }); this.plot.style.height = (cfg.height || 170) + "px";
+    this.base = el("canvas"); this.over = el("canvas"); this.tip = el("div", { class: "tip" });
+    this.plot.append(this.base, this.over, this.tip); card.appendChild(this.plot); host.appendChild(card);
+    this.over.addEventListener("pointermove", (e) => this.hover(e)); this.over.addEventListener("pointerleave", () => { this.hoverT = null; this.tip.style.display = "none"; this.drawOverlay(); });
+    new ResizeObserver(() => this.render()).observe(this.plot);
+    this.pad = { l: cfg.lanes ? 156 : 46, r: 12, t: 8, b: 22 };
+  }
+  dims() { const r = this.plot.getBoundingClientRect(); return { w: r.width, h: r.height, dpr: Math.min(devicePixelRatio, 2) }; }
+  setup(cv) { const { w, h, dpr } = this.dims(); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }
+  x(t) { const { w } = this.dims(); return this.pad.l + (t - this.w0) / (this.w1 - this.w0) * (w - this.pad.l - this.pad.r); }
+  tAt(px) { const { w } = this.dims(); return this.w0 + (px - this.pad.l) / (w - this.pad.l - this.pad.r) * (this.w1 - this.w0); }
+  render() {
+    if (this.w0 == null || (!this.cfg.fixed && !cur.run)) return;
+    const { g, w, h } = this.setup(this.base);
+    const P = this.pad, c = this.cfg, r = cur.run, o = c.orbitData || cur.orbit;
+    const i0 = r ? Math.max(bs(r.t_s, this.w0) - 1, 0) : 0, i1 = r ? Math.min(bs(r.t_s, this.w1) + 1, r.t_s.length - 1) : 0;
+    const ih = h - P.t - P.b;
+    g.font = "11px system-ui"; g.textBaseline = "middle";
+    if (c.lanes) return this.renderLanes(g, w, h, i0, i1);
+    let lo = Infinity, hi = -Infinity;
+    const src = (s) => s.data || (s.src === "orbit" ? o : r);
+    const stackTop = [];
+    if (c.kind === "stack") { for (let i = i0; i <= i1; i++) { let acc = 0; for (const s of c.series) acc += r[s.key][i] || 0; stackTop.push(acc); hi = Math.max(hi, acc); } lo = 0; }
+    else for (const s of c.series) { const d = src(s); const a = bs(d.t_s, this.w0), b = bs(d.t_s, this.w1); for (let i = a; i <= b; i++) { const v = d[s.key][i]; if (v == null) continue; const y = (s.scale || 1) * v; if (y < lo) lo = y; if (y > hi) hi = y; } }
+    if (c.y) { lo = c.y[0]; hi = c.y[1]; } else if (c.yAtLeast) { lo = Math.min(lo, c.yAtLeast[0]); hi = Math.max(hi, c.yAtLeast[1]); }
+    if (!(hi > lo)) { lo = (isFinite(lo) ? lo : 0) - 1; hi = lo + 2; }
+    const ticks = niceTicks(lo, hi, 4); lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]);
+    const Y = (v) => P.t + ih - (v - lo) / (hi - lo) * ih;
+    this.Y = Y;
+    g.fillStyle = css("--band");
+    let e0 = null; const a0 = bs(o.t_s, this.w0), b0 = bs(o.t_s, this.w1);
+    for (let i = a0; !c.noBands && i <= b0 + 1 && i < o.t_s.length; i++) { const ecl = o.shadow[i] < 0.5; if (ecl && e0 == null) e0 = o.t_s[i]; if ((!ecl || i === b0 + 1 || i === o.t_s.length - 1) && e0 != null) { g.fillRect(this.x(e0), P.t, Math.max(1, this.x(o.t_s[i]) - this.x(e0)), ih); e0 = null; } }
+    g.strokeStyle = css("--grid"); g.lineWidth = 1; g.fillStyle = css("--muted"); g.textAlign = "right";
+    for (const tk of ticks) { const y = Math.round(Y(tk)) + 0.5; g.beginPath(); g.moveTo(P.l, y); g.lineTo(w - P.r, y); g.stroke(); g.fillText((c.fmt || nf(1)).format(tk), P.l - 6, y); }
+    this.xTicks(g, w, h);
+    this.thLabels = [];
+    for (const th of c.thresholds || []) { const y = Math.round(Y(th.y)) + 0.5; if (y < P.t || y > P.t + ih) continue; g.strokeStyle = css(th.tone); g.lineWidth = 1; g.beginPath(); g.moveTo(P.l, y); g.lineTo(w - P.r, y); g.stroke(); this.thLabels.push([th, y]); }
+    g.save(); g.beginPath(); g.rect(P.l, P.t - 1, w - P.l - P.r, ih + 2); g.clip();
+    if (c.kind === "stack") {
+      const base = new Array(i1 - i0 + 1).fill(0);
+      c.series.forEach((s, k) => {
+        const top = base.map((b, n) => b + (r[s.key][i0 + n] || 0));
+        g.beginPath(); for (let n = 0; n < top.length; n++) { const X = this.x(r.t_s[i0 + n]); if (n === 0) g.moveTo(X, Y(top[n])); else g.lineTo(X, Y(top[n])); }
+        for (let n = top.length - 1; n >= 0; n--) g.lineTo(this.x(r.t_s[i0 + n]), Y(base[n]));
+        g.closePath(); g.fillStyle = css(s.color); g.fill();
+        g.strokeStyle = css("--surface-1"); g.lineWidth = 1; g.beginPath(); for (let n = 0; n < top.length; n++) { const X = this.x(r.t_s[i0 + n]); if (n === 0) g.moveTo(X, Y(top[n])); else g.lineTo(X, Y(top[n])); } g.stroke();
+        for (let n = 0; n < top.length; n++) base[n] = top[n];
+      });
+    } else {
+      for (const s of c.series) {
+        const d = src(s); const a = Math.max(bs(d.t_s, this.w0) - 1, 0), b = Math.min(bs(d.t_s, this.w1) + 1, d.t_s.length - 1);
+        g.strokeStyle = css(s.color); g.lineWidth = 2; g.lineJoin = "round"; g.lineCap = "round"; g.beginPath(); let pen = false;
+        for (let i = a; i <= b; i++) { const v = d[s.key][i]; if (v == null || (s.when && !s.when(i))) { pen = false; continue; } const X = this.x(d.t_s[i]), Yv = Y((s.scale || 1) * v); if (!pen) { g.moveTo(X, Yv); pen = true; } else g.lineTo(X, Yv); }
+        g.stroke();
+        if (s.dots) { g.fillStyle = css(s.color); for (let i = a; i <= b; i++) { const v = d[s.key][i]; if (v == null) continue; g.beginPath(); g.arc(this.x(d.t_s[i]), Y((s.scale || 1) * v), 2, 0, 2 * Math.PI); g.fill(); } }
+      }
+    }
+    for (const mk of c.markers || []) { if (mk.t < this.w0 || mk.t > this.w1) continue; const X = Math.round(this.x(mk.t)) + 0.5; g.strokeStyle = css(mk.tone); g.lineWidth = 2; g.beginPath(); g.moveTo(X, P.t); g.lineTo(X, P.t + ih); g.stroke(); g.lineWidth = 1; }
+    g.restore();
+    g.strokeStyle = css("--axis"); g.beginPath(); g.moveTo(P.l, P.t + ih + 0.5); g.lineTo(w - P.r, P.t + ih + 0.5); g.stroke();
+    g.textAlign = "right";
+    for (const [th, y] of this.thLabels) {
+      const ty = th.below ? y + 9 : y - 8, tw = g.measureText(th.label).width;
+      g.fillStyle = css("--surface-1"); g.globalAlpha = 0.85; g.fillRect(w - P.r - tw - 8, ty - 7, tw + 6, 14); g.globalAlpha = 1;
+      g.fillStyle = css("--text-secondary"); g.fillText(th.label, w - P.r - 5, ty);
+    }
+    this.drawOverlay();
+  }
+  renderLanes(g, w, h, i0, i1) {
+    const P = this.pad, r = cur.run, o = cur.orbit, lanes = this.cfg.series, lh = (h - P.t - P.b) / lanes.length;
+    this.xTicks(g, w, h);
+    lanes.forEach((ln, k) => {
+      const y = P.t + k * lh;
+      g.fillStyle = css("--text-secondary"); g.textAlign = "right"; g.fillText(ln.label, P.l - 8, y + lh / 2);
+      g.fillStyle = css("--grid"); g.fillRect(P.l, y + lh / 2, w - P.l - P.r, 1);
+      const d = ln.src === "orbit" ? o : r; const a = Math.max(bs(d.t_s, this.w0) - 1, 0), b = Math.min(bs(d.t_s, this.w1) + 1, d.t_s.length - 1);
+      g.fillStyle = css(ln.color); let s0 = null;
+      for (let i = a; i <= b; i++) { const on = ln.on(d, i); if (on && s0 == null) s0 = d.t_s[i]; if ((!on || i === b) && s0 != null) { const x0 = Math.max(this.x(s0), P.l), x1 = Math.min(this.x(d.t_s[i]), w - P.r); if (x1 > x0) { roundRect(g, x0, y + lh * 0.2, Math.max(1.5, x1 - x0), lh * 0.6, 3); g.fill(); } s0 = null; } }
+    });
+    this.drawOverlay();
+  }
+  xTicks(g, w, h) {
+    const span = this.w1 - this.w0, P = this.pad;
+    const step = [900, 1800, 3600, 3 * 3600, 6 * 3600, 12 * 3600, 86400, 2 * 86400].find((s) => span / s <= 8) || 4 * 86400;
+    g.fillStyle = css("--muted"); g.textAlign = "center";
+    for (let tk = Math.ceil(this.w0 / step) * step; tk <= this.w1; tk += step) { const X = this.x(tk); g.fillText(fmtTime(tk).replace(" UTC", ""), X, h - 9); g.fillStyle = css("--grid"); g.fillRect(Math.round(X), P.t, 1, h - P.t - P.b); g.fillStyle = css("--muted"); }
+  }
+  drawOverlay() {
+    const { g, w, h } = this.setup(this.over), P = this.pad;
+    const line = (t, col, wd) => { if (t == null || t < this.w0 || t > this.w1) return; const X = Math.round(this.x(t)) + 0.5; g.strokeStyle = col; g.lineWidth = wd; g.beginPath(); g.moveTo(X, P.t); g.lineTo(X, h - P.b); g.stroke(); };
+    if (!this.cfg.fixed) line(cur.t, css("--text-primary"), 1.5);
+    line(this.hoverT, css("--muted"), 1);
+  }
+  hover(e) {
+    if (!cur.run && !this.cfg.fixed) return;
+    const rect = this.over.getBoundingClientRect(); const px = e.clientX - rect.left;
+    const t = this.tAt(px); if (t < this.w0 || t > this.w1) return;
+    this.hoverT = t; this.drawOverlay();
+    const tip = this.tip; tip.textContent = ""; tip.appendChild(el("div", { class: "t" }, fmtTime(t)));
+    for (const s of this.cfg.series) {
+      const d = s.data || (s.src === "orbit" ? (this.cfg.orbitData || cur.orbit) : cur.run); let v;
+      if (this.cfg.lanes) { const i = bs(d.t_s, t); v = s.on(d, i) ? "yes" : "no"; } else { const raw = at(t, d.t_s, d[s.key]); v = raw == null ? "no data" : (this.cfg.fmtTip || this.cfg.fmt || nf(2)).format((s.scale || 1) * raw) + (this.cfg.unit ? " " + this.cfg.unit : ""); }
+      const row = el("div", { class: "row" }); const k = el("span", { class: "key-line" }); k.style.background = `var(${s.color})`;
+      row.append(k, el("strong", {}, v), el("span", {}, s.label)); tip.appendChild(row);
+    }
+    tip.style.display = "block";
+    const tw = tip.offsetWidth; tip.style.left = Math.min(Math.max(px + 12, 0), rect.width - tw - 4) + "px"; tip.style.top = "6px";
+  }
+}
+function roundRect(g, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function niceTicks(lo, hi, n) { const span = hi - lo, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => span / s <= n) || 10 * mag; const out = []; for (let v = Math.floor(lo / st) * st; v <= hi + st * 0.5; v += st) out.push(+v.toFixed(10)); return out; }
+
+const host = document.getElementById("charts");
+const charts = [
+  new TChart(host, { title: "States over time", lanes: true, wide: true, height: 200, series: [
+    { label: "Eclipse", color: "--muted", src: "orbit", on: (d, i) => d.shadow[i] < 0.5 },
+    { label: "Pass above 10°", color: "--s3", src: "orbit", on: (d, i) => d.el[i] >= 10 },
+    { label: "CM5 on", color: "--s4", on: (d, i) => d.cm5[i] === 1 },
+    { label: "LOW_POWER", color: "--warning", on: (d, i) => d.lowpower[i] === 1 },
+    { label: "Charging suspended", color: "--s2", on: (d, i) => d.chg_susp[i] === 1 },
+    { label: "Battery heater on", color: "--s5", on: (d, i) => d.heater[i] === 1 },
+    { label: "UVLO (everything off)", color: "--critical", on: (d, i) => d.uvlo[i] === 1 } ] }),
+  new TChart(host, { title: "Battery voltage", sub: "Terminal voltage of the 2S2P pack, in volts. Gray bands are eclipses.", unit: "V", fmt: nf(2), y: [6.8, 8.5], series: [{ key: "vt", label: "Voltage", color: "--s1" }],
+    thresholds: [{ y: 7.77, label: "UVLO release 7.77 V", tone: "--muted" }, { y: 7.2, label: "Firmware alert 7.20 V", tone: "--warning" }, { y: 7.06, label: "UVLO cutoff 7.06 V", tone: "--critical", below: true }] }),
+  new TChart(host, { title: "Battery charge", sub: "State of charge, in %. The battery holds about 51 Wh.", unit: "%", fmt: nf(0), y: [0, 100], series: [{ key: "soc", label: "Charge", color: "--s1", scale: 100 }] }),
+  new TChart(host, { title: "Generation and consumption", sub: "Panel power after the charger (5 min mean), what the panels could give while the charger is suspended, and total load power, in W.", unit: "W", fmt: nf(1), fmtTip: nf(2), series: [{ key: "pv_avail", label: "Available from the panels", color: "--s3" }, { key: "p_solar", label: "Generation", color: "--s1" }, { key: "p_load", label: "Consumption", color: "--s2" }] }),
+  new TChart(host, { title: "Consumption per node", sub: "Stacked loads, in W. These are assumptions until the bench measurements exist.", unit: "W", kind: "stack", fmt: nf(1), fmtTip: nf(3), series: [
+    { key: "ld_eps_base", label: "EPS", color: "--s1" }, { key: "ld_mcu1", label: "MCU1 radio in RX", color: "--s2" }, { key: "ld_mcu2", label: "MCU2", color: "--s3" },
+    { key: "ld_cm5", label: "CM5", color: "--s4" }, { key: "ld_uhf_tx", label: "UHF TX", color: "--s5" }, { key: "ld_sband_tx", label: "S band TX", color: "--s6" },
+    { key: "ld_heater", label: "Battery heater", color: "--muted" }] }),
+  new TChart(host, { title: "Generation per face", sub: "5 min mean for each long face, in W. The tumble changes the lit face every few seconds. The 3D view shows the instantaneous value.", unit: "W", fmt: nf(2), fmtTip: nf(3), series: [
+    { key: "pv+X", label: "+X", color: "--s1" }, { key: "pv-X", label: "−X", color: "--s2" }, { key: "pv+Y", label: "+Y", color: "--s3" }, { key: "pv-Y", label: "−Y", color: "--s4" }] }),
+  new TChart(host, { title: "Temperature", sub: "Thermal model, in °C. The structure holds the TMP1075 of the EPS and the battery pack the NTC of the charger. With plan A the CM5 and its heatsink are a node of their own.", unit: "°C", fmt: nf(0), fmtTip: nf(1), yAtLeast: [-30, 30], series: [{ key: "temp_C", label: "Structure", color: "--s1" }, { key: "temp_bat_C", label: "Battery pack", color: "--s2" }, { key: "temp_cm5_C", label: "CM5, plan A runs", color: "--s4" }],
+    thresholds: [{ y: CFG.charger.cold_suspend_C, label: `Charging stops below ${nf(1).format(CFG.charger.cold_suspend_C)} °C and resumes above ${nf(1).format(CFG.charger.cold_resume_C)} °C`, tone: "--warning", below: true },
+      { y: CFG.charger.hot_suspend_C, label: `Charging stops above ${nf(1).format(CFG.charger.hot_suspend_C)} °C and resumes below ${nf(1).format(CFG.charger.hot_resume_C)} °C`, tone: "--warning" }] }),
+  new TChart(host, { title: "UHF link margin to Bern", sub: "Margin above 0 dB, fitted to TN-002 (+4.7 dB at 10° with the X-Quad). Shown only while the station is above −5°.", unit: "dB", fmt: nf(0), fmtTip: nf(1), series: [{ key: "uhf_margin", label: "UHF margin", color: "--s5", src: "orbit" }] }),
+  new TChart(host, { title: "S band patch gain toward Bern", sub: "RHCP gain of the patch simulated in openEMS, with the 2U tumbling, in dBic. Shown only while the station is above −5°.", unit: "dBic", fmt: nf(0), fmtTip: nf(1), y: [-25, 12], series: [{ key: "sband_gain", label: "Gain", color: "--s6", src: "orbit", when: (i) => cur.orbit.el[i] > -5 }],
+    thresholds: [{ y: CFG.radio.sband_min_gain_dBic, label: "Assumed minimum gain 3 dBic", tone: "--muted" }] }),
+  new TChart(host, { title: "Data downlinked", sub: "Cumulative over the period, in kB.", unit: "kB", fmt: nf(0), series: [{ key: "uhf_kB", label: "UHF", color: "--s5" }, { key: "sband_kB", label: "S band", color: "--s6" }] }),
+];
+
+function setWindow(force) {
+  const r = cur.run; if (!r) return;
+  const tEnd = r.t_s[r.t_s.length - 1];
+  let w0, w1;
+  if (!cur.win || cur.win >= tEnd) { w0 = 0; w1 = tEnd; }
+  else {
+    const w = cur.win; const c = charts[0];
+    if (!force && c.w0 != null && cur.t >= c.w0 + 0.1 * w && cur.t <= c.w1 - 0.1 * w && c.w1 - c.w0 === w) return;
+    w0 = Math.min(Math.max(cur.t - 0.3 * w, 0), Math.max(tEnd - w, 0)); w1 = w0 + w;
+  }
+  for (const c of charts) { if (c.cfg.fixed) continue; c.w0 = w0; c.w1 = w1; c.render(); }
+  if (!document.getElementById("tableCard").hidden) buildDataTable();
+}
+let lastDraw = 0;
+viewer.clock.onTick.addEventListener((clock) => {
+  const t = Cesium.JulianDate.secondsDifference(clock.currentTime, epochJD);
+  cur.t = t; update3d(t);
+  const now = performance.now();
+  if (now - lastDraw > 120) { lastDraw = now; setWindow(false); for (const c of charts) c.drawOverlay(); }
+});
+document.getElementById("win").addEventListener("change", (e) => { cur.win = +e.target.value; setWindow(true); });
+
+// ---------- tiles ----------
+function tiles(s) {
+  const host = document.getElementById("tiles"); host.textContent = "";
+  const items = [["Minimum charge", nf(0).format(s.soc_min * 100) + "%", "end of period " + nf(0).format(s.soc_end * 100) + "%"],
+    ["Time in UVLO", nf(1).format(s.hours_uvlo) + " h", s.uvlo_trips + " trips in " + s.days + " days"],
+    ["Below 7.20 V", nf(1).format(s.hours_below_fw_uv) + " h", "firmware alert active"],
+    ["CM5 on", nf(1).format(s.cm5_hours / s.days) + " h/day", nf(0).format(100 * s.cm5_hours / (24 * s.days)) + "% of the time"],
+    ["Mean generation", nf(2).format(s.solar_mean_W) + " W", "mean consumption " + nf(2).format(s.load_mean_W) + " W"],
+    ["Charging suspended", nf(0).format(100 * s.hours_charge_suspended / (24 * s.days)) + "%", "of the time, the panels could give " + nf(2).format(s.solar_avail_mean_W) + " W"],
+    ["Battery heater", s.heater ? nf(2).format(s.heater_mean_W) + " W" : "none", s.heater ? "mean, " + nf(0).format(CFG.thermal.heater.power_W) + " W when on" : "the EPS v2r4 has none"],
+    ["Data per day", nf(0).format(s.uhf_kB_per_day + s.sband_kB_per_day) + " kB", "UHF " + nf(0).format(s.uhf_kB_per_day) + ", S band " + nf(0).format(s.sband_kB_per_day)],
+    ["Passes above 10°", nf(1).format(s.passes_10deg_per_day) + " per day", nf(1).format(s.contact_10deg_min_per_day) + " min of contact"],
+    ["Longest eclipse", nf(1).format(s.eclipse_max_min) + " min", s.eclipses + " eclipses"],
+    ["Battery pack", nf(1).format(s.temp_bat_mean_C) + " °C", "mean, " + nf(0).format(s.temp_bat_min_C) + " to " + nf(0).format(s.temp_bat_max_C) + " °C, structure " + nf(0).format(s.temp_min_C) + " to " + nf(0).format(s.temp_max_C) + " °C"]];
+  for (const [l, v, n] of items) { const c = el("div", { class: "card tile" }); c.append(el("div", { class: "label" }, l), el("div", { class: "value" }, v), el("div", { class: "note" }, n)); host.appendChild(c); }
+}
+
+// ---------- data table (relief for low-contrast hues) ----------
+function buildDataTable() {
+  const r = cur.run, o = cur.orbit, c = charts[1]; const host = document.getElementById("dataTable"); host.textContent = "";
+  const t0 = Math.floor(c.w0 / 3600) * 3600, t1 = c.w1;
+  const tb = el("table"); const hr = el("tr");
+  for (const h of ["Time (UTC)", "Eclipse", "Pass", "Voltage V", "Charge %", "Generation W", "Consumption W", "CM5", "UVLO", "Structure °C", "Pack °C"]) hr.appendChild(el("th", {}, h));
+  tb.appendChild(hr);
+  for (let t = t0; t < t1; t += 3600) {
+    const a = bs(r.t_s, t), b = bs(r.t_s, t + 3600); if (b <= a) continue;
+    const avg = (d, k, i0, i1) => { let s = 0, n = 0; for (let i = i0; i < i1; i++) if (d[k][i] != null) { s += d[k][i]; n++; } return n ? s / n : 0; };
+    const oa = bs(o.t_s, t), ob = bs(o.t_s, t + 3600);
+    const tr = el("tr");
+    for (const v of [fmtTime(t), nf(0).format(100 * (1 - avg(o, "shadow", oa, ob))) + "%", nf(0).format(100 * avg({ x: o.el.map((e) => (e >= 10 ? 1 : 0)) }, "x", oa, ob)) + "%",
+      nf(2).format(avg(r, "vt", a, b)), nf(0).format(100 * avg(r, "soc", a, b)), nf(2).format(avg(r, "p_solar", a, b)), nf(2).format(avg(r, "p_load", a, b)),
+      nf(0).format(100 * avg(r, "cm5", a, b)) + "%", nf(0).format(100 * avg(r, "uvlo", a, b)) + "%", nf(1).format(avg(r, "temp_C", a, b)), nf(1).format(avg(r, "temp_bat_C", a, b))]) tr.appendChild(el("td", {}, v));
+    tb.appendChild(tr);
+  }
+  host.appendChild(tb);
+}
+document.getElementById("tableBtn").addEventListener("click", (e) => { const on = e.target.getAttribute("aria-pressed") !== "true"; e.target.setAttribute("aria-pressed", String(on)); document.getElementById("tableCard").hidden = !on; if (on) buildDataTable(); });
+document.getElementById("theme").addEventListener("click", (e) => { const dark = e.target.getAttribute("aria-pressed") !== "true"; e.target.setAttribute("aria-pressed", String(dark)); document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); for (const c of charts) c.render(); for (const c of fswCharts) c.render(); buildCompare(); });
+
+// ---------- comparison ----------
+function buildCompare() {
+  const lg = document.getElementById("cmpLegend"); lg.textContent = ""; lg.className = "legend";
+  POLICY_ORDER.forEach((p, k) => { const sp = el("span"); const key = el("span", { class: "key-rect" }); key.style.background = `var(${COLORS[k]})`; sp.append(key, document.createTextNode(POLICY[p])); lg.appendChild(sp); });
+  const host = document.getElementById("cmp"); host.textContent = "";
+  const metrics = [["Minimum battery charge (%)", (s) => 100 * s.soc_min, 0, 100], ["Hours in UVLO over 7 days", (s) => s.hours_uvlo, 0, 168], ["CM5 on (hours per day)", (s) => s.cm5_hours / s.days, 0, 24], ["Data per day (kB, UHF and S band)", (s) => s.uhf_kB_per_day + s.sband_kB_per_day, 0, null]];
+  const week = S.runs.filter((r) => r.summary.days === 7 && !r.summary.variant);
+  const maxData = Math.max(...week.map((r) => r.summary.uhf_kB_per_day + r.summary.sband_kB_per_day), 1);
+  for (const [title, f, mn, mx] of metrics) {
+    const card = el("div"); card.appendChild(el("h3", {}, title)); const facets = el("div", { class: "facets" });
+    for (const o of ["sso450", "iss"]) for (const [p, h] of [["v1", false], ["v1", true], ["full", false]]) {
+      const fc = el("div", { class: "facet" }); fc.appendChild(el("h4", {}, `${o === "iss" ? "ISS" : "SSO 450"} · ${p === "v1" ? "panel v1" : "full panel"}${h ? " · battery heater" : ""}`));
+      const svgNS = "http://www.w3.org/2000/svg", W = 280, bh = 16, gap = 8, H = POLICY_ORDER.length * (bh + gap);
+      const svg = document.createElementNS(svgNS, "svg"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", "100%"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", `${title}, ${o}, ${p}`);
+      POLICY_ORDER.forEach((pol, k) => {
+        const run = week.find((r) => r.summary.orbit === o && r.summary.panels === p && !!r.summary.heater === h && r.summary.policy === pol); if (!run) return;
+        const v = f(run.summary), top = mx == null ? maxData : mx, len = Math.max(0, v / top) * (W - 70);
+        const y = k * (bh + gap);
+        const path = document.createElementNS(svgNS, "path"); const rr = Math.min(4, len / 2);
+        path.setAttribute("d", `M0 ${y} H${len - rr} Q${len} ${y} ${len} ${y + rr} V${y + bh - rr} Q${len} ${y + bh} ${len - rr} ${y + bh} H0 Z`);
+        path.setAttribute("fill", `var(${COLORS[k]})`); const ttl = document.createElementNS(svgNS, "title"); ttl.textContent = `${POLICY[pol]}: ${nf(1).format(v)}`; path.appendChild(ttl); svg.appendChild(path);
+        const tx = document.createElementNS(svgNS, "text"); tx.setAttribute("x", len + 6); tx.setAttribute("y", y + bh / 2 + 4); tx.setAttribute("font-size", "11"); tx.setAttribute("fill", "var(--text-secondary)"); tx.textContent = nf(v >= 100 ? 0 : 1).format(v); svg.appendChild(tx);
+      });
+      fc.appendChild(svg); facets.appendChild(fc);
+    }
+    card.appendChild(facets); card.style.marginBottom = "14px"; host.appendChild(card);
+  }
+  const sh = document.getElementById("sumTable"); sh.textContent = "";
+  const tb = el("table"); const hr = el("tr");
+  for (const h of ["Orbit", "Panel", "Policy", "Heater", "Days", "Study", "Min. charge", "End charge", "h < 7.20 V", "UVLO", "h in UVLO", "LOW_POWER", "CM5 h/day", "Generation W", "Consumption W", "Passes/day", "Contact min/day", "UHF kB/day", "S band kB/day", "Structure °C", "Pack °C", "h charging suspended", "Heater W"]) hr.appendChild(el("th", {}, h));
+  tb.appendChild(hr);
+  for (const r of runs) { const s = r.summary; const tr = el("tr");
+    for (const v of [ORBIT_LONG[s.orbit], s.panels === "v1" ? "v1" : "full", POLICY[s.policy], s.heater ? "yes" : "no", s.days, s.variant || "", nf(0).format(100 * s.soc_min) + "%", nf(0).format(100 * s.soc_end) + "%", nf(1).format(s.hours_below_fw_uv), s.uvlo_trips, nf(1).format(s.hours_uvlo), s.lowpower_entries, nf(1).format(s.cm5_hours / s.days), nf(2).format(s.solar_mean_W), nf(2).format(s.load_mean_W), nf(1).format(s.passes_10deg_per_day), nf(1).format(s.contact_10deg_min_per_day), nf(0).format(s.uhf_kB_per_day), nf(0).format(s.sband_kB_per_day), nf(0).format(s.temp_min_C) + " to " + nf(0).format(s.temp_max_C), nf(0).format(s.temp_bat_min_C) + " to " + nf(0).format(s.temp_bat_max_C), nf(1).format(s.hours_charge_suspended), s.heater ? nf(2).format(s.heater_mean_W) : "none"]) tr.appendChild(el("td", {}, String(v)));
+    tb.appendChild(tr); }
+  sh.appendChild(tb);
+}
+
+// ---------- notes ----------
+const notes = [
+  "Node loads are assumptions (bac2u.json). EPS 0.20 W, MCU1 with the radio in RX 0.18 W, MCU2 0.15 W, CM5 2.8 W, UHF TX 4 W while active, S band TX 3 W. Under the sleep policy the EPS takes 0.06 W, MCU1 0.05 W and MCU2 0.01 W. They are to be replaced with the currents measured on the bench.",
+  "Panel v1 has 8 × SM141K10TF per long face, four boards of two cells in series (2s4p), and 6 on Xm (−X), where a hatch is assumed to be conservative (2s3p). It has 15% efficiency in the space spectrum when hot and 90% for the charger. The full panel is an assumption of 4.5 W per face facing the Sun, like the generic EPS of NOS3, and only an upper bound.",
+  "The battery is a 2S2P LG MJ1 pack of 50.9 Wh. Its voltage curve and internal resistance (45 mΩ) are approximated from the literature. Basilisk tracks the energy and our model gives the voltage.",
+  "UVLO cuts off below 7.06 V and only releases at 7.77 V, as in the EPS README. After the release, RF stays inhibited for 45 min as in the firmware.",
+  "Today's firmware does not shed load. The EPS only raises the undervoltage alert. The pass, LOW_POWER and sleep policies are proposals for study and do not exist in the code yet.",
+  "The attitude is a free tumble at 5°/s after separation, with no actuator and no damping. The 3D attitude is recorded for the first 24 h of each orbit only.",
+  "The UHF link is fitted to TN-002 at Bern (+1.7 dB over the 3 dB target at 10°) and scaled with the range. The useful rate of 23.7 kbit/s reproduces the 3221 kB per day of TN-002. The S band uses the openEMS patch pattern and assumes the link closes with 3 dBic at 10°.",
+  "The BQ25306 of the charger module stops charging while its NTC on the pack reads below 0 °C or above 45 °C, and resumes above 4.8 °C or below 43.5 °C (data sheet thresholds with the divider of the module v1r4). The EPS has no power path, so no panel power reaches the loads meanwhile. The EPS v2r4 has no battery heater. The heater runs are an assumption of 2 W with a thermostat between 5 and 8 °C, switched by the EPS.",
+  "The thermal model has two nodes, the structure with everything but the battery and the 2S2P pack, coupled by 0.05 W/K. It gives the order of magnitude only. Each face absorbs and radiates through its finish, by default the cells on white solder mask between black anodized rails and black anodized Z plates, with values from the literature in bac2u.json. Earth albedo and infrared are averages. The plan A runs add the CM5 and a copper heatsink to the pack as a third node.",
+  "Basilisk propagates the orbit with J2 gravity, SPICE DE430 ephemerides and a conical eclipse with penumbra. Skyfield predicts the passes with SGP4, as a TLE would in operations.",
+];
+const ul = document.getElementById("notes"); for (const n of notes) ul.appendChild(el("li", {}, n));
+
+// ---------- EPS firmware in the loop ----------
+const fswCharts = [];
+async function buildFsw() {
+  try { await loadScript("data/fsw_eps.js"); } catch (e) { return; }
+  const F = (window.BAC.fsw || {}).eps; if (!F) return;
+  await loadScript(`data/orbit_${F.orbit_key}.js`);
+  const orbitData = window.BAC.orbit[F.orbit_key];
+  document.getElementById("fswCard").hidden = false;
+  document.getElementById("fswSub").textContent = F.sub;
+  const hostF = document.getElementById("fswCharts");
+  const mk = F.alerts.filter((a) => a.kind === "pwr" || a.kind === "fdir_err").map((a) => ({ t: a.t, tone: a.kind === "fdir_err" ? "--critical" : "--warning" }));
+  const stale = (F.hk.stale || []).filter((x) => x & 2).length;
+  const add = (cfg) => { const ch = new TChart(hostF, { fixed: true, orbitData, ...cfg }); ch.w0 = F.t0; ch.w1 = F.t1; ch.render(); fswCharts.push(ch); };
+  add({ title: "Battery voltage, input and firmware reading", sub: `The line is the voltage Basilisk put on the ADS1115. The dots are what the EPS sent in housekeeping, the last packet of each 10 s step. The yellow marks are firmware undervoltage alerts. ${stale} of these points repeat the last good reading after a failed read, flagged in sensor_stale.`, unit: "V", fmt: nf(2), fmtTip: nf(3), y: [7.15, 7.30],
+    series: [{ key: "v", label: "Basilisk input", color: "--s1", data: F.model }, { key: "v", label: "EPS housekeeping", color: "--s2", data: F.hk, dots: true }],
+    thresholds: [{ y: 7.2, label: "Firmware alert 7.20 V", tone: "--warning" }], markers: mk });
+  add({ title: "Charger current, input and firmware reading", sub: "Current the panels deliver into the battery, at the charger INA219, in A.", unit: "A", fmt: nf(2), fmtTip: nf(3),
+    series: [{ key: "ichg", label: "Basilisk input", color: "--s1", data: F.model }, { key: "ichg", label: "EPS housekeeping", color: "--s2", data: F.hk, dots: true }] });
+  add({ title: "Temperature, input and firmware reading", sub: "Value put on the TMP1075 and what housekeeping reported, in °C.", unit: "°C", fmt: nf(0), fmtTip: nf(2),
+    series: [{ key: "temp", label: "Basilisk input", color: "--s1", data: F.model }, { key: "temp", label: "EPS housekeeping", color: "--s2", data: F.hk, dots: true }] });
+  add({ title: "Load on the 5 V rail", sub: "Current of the CM5 and the transmitters at the 5 V INA219, in A. It is not in housekeeping. The firmware only uses it for alerts.", unit: "A", fmt: nf(2), fmtTip: nf(3),
+    series: [{ key: "i5", label: "Basilisk input", color: "--s1", data: F.model }] });
+  const tb = el("table"); const hr = el("tr");
+  for (const h of ["Mission time (UTC)", "Type", "Measured", "Threshold", "Input voltage"]) hr.appendChild(el("th", {}, h));
+  tb.appendChild(hr);
+  for (const a of F.alerts.filter((x) => x.kind !== "sensor")) { const tr = el("tr"); for (const v of [fmtTime(a.t), a.text, a.measured, a.threshold, nf(3).format(at(a.t, F.model.t_s, F.model.v)) + " V"]) tr.appendChild(el("td", {}, String(v))); tb.appendChild(tr); }
+  const counts = {}; for (const a of F.alerts) if (a.kind === "sensor") counts[a.text] = (counts[a.text] || 0) + 1;
+  for (const [txt, n] of Object.entries(counts).sort((p, q) => q[1] - p[1])) { const tr = el("tr"); for (const v of ["over the window", `${txt}, ${n} times`, "", "", ""]) tr.appendChild(el("td", {}, v)); tb.appendChild(tr); }
+  document.getElementById("fswTable").appendChild(tb);
+}
+
+// ---------- run switching ----------
+async function selectRun(tag) {
+  const info = S.runs.find((r) => r.tag === tag); cur.info = info;
+  await loadScript(`data/orbit_${info.orbit_key}.js`);
+  if (info.att) await loadScript(`data/att_${info.summary.orbit}.js`);
+  await loadScript(`data/run_${tag}.js`);
+  cur.orbit = window.BAC.orbit[info.orbit_key]; cur.att = (window.BAC.att || {})[info.summary.orbit] || null; cur.run = window.BAC.run[tag];
+  buildPanels(info.summary.panels); tiles(info.summary); buildGlobe();
+  cur.t = 0; setWindow(true); update3d(0);
+}
+runSel.addEventListener("change", () => selectRun(runSel.value));
+window.__viewer = viewer;
+window.__goto = (sec) => { viewer.clock.currentTime = Cesium.JulianDate.addSeconds(epochJD, sec, new Cesium.JulianDate()); };
+window.__firstPass = (minEl) => { const o = cur.orbit; for (let i = 0; i < o.t_s.length; i++) if (o.el[i] >= minEl) return o.t_s[i]; return 0; };
+cur.win = 86400;
+buildCompare();
+selectRun(defaultRun.tag).then(buildFsw);
+</script>
+</body>
+</html>

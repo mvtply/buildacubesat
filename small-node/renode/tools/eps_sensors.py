@@ -4,6 +4,8 @@
 
 Needs Renode, can-utils and the right to create vcan0, as in the e2e container with NET_ADMIN:
     eps_sensors.py verify --out DIR [--elf ELF] [--renode RENODE] [--skew VOLTS]
+    eps_sensors.py play SCHEDULE.jsonl --out DIR [--elf ELF] [--renode RENODE] [--quantum SECONDS]
+A schedule has one JSON object per line: set (Eps.apply values), gpio (pin label to level) and run (seconds).
 """
 
 import argparse
@@ -165,8 +167,9 @@ def elapsed(text):
 class Eps:
     """One Renode with the EPS and its sensor models bridged to vcan, and candump on the same interface."""
 
-    def __init__(self, out, elf, renode="renode", vcan="vcan0", port=3456):
+    def __init__(self, out, elf, renode="renode", vcan="vcan0", port=3456, quantum="0.000005"):
         self.out, self.elf, self.renode, self.vcan, self.port = Path(out), Path(elf).resolve(), renode, vcan, port
+        self.quantum = quantum
         self.steps, self.candump, self.renode_proc, self.monitor = [], None, None, None
 
     def __enter__(self):
@@ -183,6 +186,7 @@ class Eps:
             self.monitor = Monitor(self.port)
             self.cmd(f"set bin @{self.elf}")
             self.cmd(f'set vcan "{self.vcan}"')
+            self.cmd(f'set quantum "{self.quantum}"')
             self.cmd("include @renode/scripts/eps-sensors.resc", timeout=600.0)
         except BaseException:
             self.__exit__()
@@ -346,17 +350,35 @@ def verify(args):
     return 1 if failed else 0
 
 
+def play(args):
+    out = Path(args.out)
+    entries = [json.loads(line) for line in Path(args.schedule).read_text().splitlines() if line.strip()]
+    host_start = time.time()
+    with Eps(out, args.elf, args.renode, quantum=args.quantum) as eps:
+        for entry in entries:
+            vt = eps.step(entry.get("set"), entry.get("gpio"), entry.get("run", 1.0), entry.get("label"))
+            print(f"{entry.get('label') or ''} vt={vt:.3f} host={time.time() - host_start:.1f}", flush=True)
+        steps = eps.steps
+    (out / "decoded.json").write_text(json.dumps(decode(out / "candump.txt", steps)))
+    print(f"EPS schedule: {len(steps)} steps, logs in {out}")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("mode", choices=("verify",))
+    ap.add_argument("mode", choices=("verify", "play"))
+    ap.add_argument("schedule", nargs="?", help="JSON lines schedule, for play")
     ap.add_argument("--out", required=True)
     ap.add_argument("--elf", default=str(SMALL_NODE / "app/build_eps_node/zephyr/zephyr.elf"))
     ap.add_argument("--renode", default="renode")
+    ap.add_argument("--quantum", default="0.000005", help="global quantum in seconds, for play")
     ap.add_argument("--skew", type=float, default=0.0, help="volts added to the nominal battery; the checks must fail")
     args = ap.parse_args()
     if not Path(args.elf).is_file():
         ap.error(f"missing {args.elf}; build eps_stm32f405 with eps_node.conf first")
-    return verify(args)
+    if args.mode == "play" and not args.schedule:
+        ap.error("play needs a schedule")
+    return play(args) if args.mode == "play" else verify(args)
 
 
 if __name__ == "__main__":

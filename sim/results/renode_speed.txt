@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# tools/renode_speed.sh with Renode 1.16.1 (bac-e2e:local) on the lab server, Dec 1, 2026, in two runs.
+# EPS image eps_stm32f405 at 72 MIPS, radio image micromod_stm32f405 at 168 MIPS.
+# The host time includes about 9 s of Renode startup (base1, base2).
+RT base1 nodes=1 quantum=0.000005 advance=0 virtual=0.001s host=8.9s rc=0 errlines=0 uartlines=0
+RT eps-q5u nodes=1 quantum=0.000005 advance=0 virtual=10s host=37.4s rc=0 errlines=0 uartlines=0
+RT eps-q100u nodes=1 quantum=0.0001 advance=0 virtual=10s host=18.8s rc=0 errlines=0 uartlines=0
+RT eps-q100u-ai nodes=1 quantum=0.0001 advance=1 virtual=10s host=10.9s rc=0 errlines=0 uartlines=0
+RT eps-q1m-ai nodes=1 quantum=0.001 advance=1 virtual=10s host=9.6s rc=0 errlines=0 uartlines=0
+RT base2 nodes=2 quantum=0.000005 advance=0 virtual=0.001s host=9.8s rc=0 errlines=0 uartlines=8
+RT two-q5u nodes=2 quantum=0.000005 advance=0 virtual=10s host=64.7s rc=0 errlines=0 uartlines=15
+RT two-q100u-ai nodes=2 quantum=0.0001 advance=1 virtual=10s host=13.3s rc=0 errlines=0 uartlines=15
+RT two-q1m-ai nodes=2 quantum=0.001 advance=1 virtual=10s host=10.3s rc=0 errlines=0 uartlines=15
+RT eps-q100u-ai-300 nodes=1 quantum=0.0001 advance=1 virtual=300s host=59.4s rc=0 errlines=0 uartlines=0
+RT two-q100u-ai-300 nodes=2 quantum=0.0001 advance=1 virtual=300s host=107.0s rc=0 errlines=0 uartlines=15
+RT two-q1m-ai-300 nodes=2 quantum=0.001 advance=1 virtual=300s host=32.3s rc=0 errlines=0 uartlines=15
+RT two-q5u-ai-60 nodes=2 quantum=0.000005 advance=1 virtual=60s host=383.8s rc=0 errlines=0 uartlines=15
+RT END

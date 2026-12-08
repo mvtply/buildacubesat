@@ -1,0 +1,135 @@
+{
+  "_doc": "BAC 2U data sheet for the simulation. 'source' says where each value comes from; 'assumption' marks what still needs a measurement or a decision.",
+  "epoch_utc": [2027, 6, 1, 0, 0, 0],
+  "body": {
+    "dims_m": [0.100, 0.100, 0.227],
+    "mass_kg": 2.4,
+    "source": "small node SDD 2.1 (227 x 100 x 100 mm, up to 2.66 kg); the 2.4 kg mass and the uniform box inertia are assumptions until the CAD exists",
+    "camera_face_normal_B": [0, 0, -1],
+    "patch_x_B": [0, 1, 0],
+    "patch_y_B": [1, 0, 0],
+    "faces_assumption": "Z is the long axis; the camera and the S band patch are on the -Z face; the panels are on the four long faces"
+  },
+  "tumble": {"rate_deg_s": 5.0, "seed": 7, "source": "assumption: free tumble after separation, no actuator"},
+  "panels": {
+    "v1": {
+      "area_m2": {"+X": 0.01288, "-X": 0.00966, "+Y": 0.01288, "-Y": 0.01288},
+      "efficiency": 0.15,
+      "source": "PV panel v1: a 0.5U board with 2 x Anysolar SM141K10TF in series (307 mW, 70 x 23 mm, terrestrial conditions), two boards in parallel per U, so 8 cells (2s4p) on a long face of the 2U; reference configuration of the demo mission (bac-hardware #129): v1 panels on all X and Y faces, with one hatch assumed on Xm (-X) to be conservative, which takes 0.5U and leaves that face 6 cells (2s3p); 0.15 = silicon cell in the AM0 spectrum when hot (assumption)"
+    },
+    "full": {
+      "area_m2": {"+X": 0.016, "-X": 0.016, "+Y": 0.016, "-Y": 0.016},
+      "efficiency": 0.2067,
+      "source": "upper bound only: assumption of a flight panel covering each long face, about 4.5 W facing the Sun, like the generic EPS of NOS3"
+    },
+    "faces_B": {"+X": [1, 0, 0], "-X": [-1, 0, 0], "+Y": [0, 1, 0], "-Y": [0, -1, 0]},
+    "charger_efficiency": 0.90
+  },
+  "charger": {
+    "cold_suspend_C": -0.1,
+    "cold_resume_C": 4.8,
+    "hot_suspend_C": 45.0,
+    "hot_resume_C": 43.5,
+    "source": "BQ25306 of the charger module v1r4: charging suspends while TS is above 73.5% of REGN (cold, resumes below 71.5%) or below 47.25% (hot, resumes above 48.25%), data sheet SLUSDC7A p. 10; TS divider R1 4k53 and R2 23k2 with the 10k NTC TH1 on the pack (TEWA TT6-10KC8-9-50, the 103AT-2 curve of p. 17), module README Settings and schematic; the typical temperatures, the data sheet limits move them by about 2 degC; there is no power path, so while charging is suspended no solar power reaches VBAT (EPS main board README 3)"
+  },
+  "battery": {
+    "capacity_Wh": 50.9,
+    "initial_soc": 0.70,
+    "r_pack_ohm": 0.045,
+    "ocv_soc": [0.0, 0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 1.00],
+    "ocv_cell_V": [3.00, 3.30, 3.42, 3.53, 3.60, 3.66, 3.73, 3.82, 3.91, 4.00, 4.08, 4.18],
+    "source": "2S2P LG MJ1 (3.5 Ah and 3.635 V per cell, LG datasheet); voltage curve and resistance approximated from the literature (assumption)"
+  },
+  "thresholds": {
+    "fw_bat_uv_mV": 7200,
+    "uvlo_off_V": 7.06,
+    "uvlo_on_V": 7.77,
+    "rf_inhibit_s": 2700,
+    "source": "small-node/app/Kconfig (BAC_PWR_BAT_UV_MV, BAC_RF_INHIBIT_S); EPS README 11.4 (UVLO)"
+  },
+  "loads_W": {
+    "eps_base": 0.20,
+    "mcu1_radio_rx": 0.18,
+    "mcu2": 0.15,
+    "cm5_on": 2.8,
+    "uhf_tx_active": 4.0,
+    "sband_tx_active": 3.0,
+    "quiescent_uvlo": 0.002,
+    "source": "all assumptions, to be replaced with the currents measured on the bench (request open); cm5_on includes the carrier and the loss of the 5 V buck; the hot case of run_all.sh sets cm5_on to 6.7 W, the 6.66 W of a passively cooled CM5 after five minutes of stress in the Tom's Hardware review of the CM5 (2.65 W idle)"
+  },
+  "loads_sleep_W": {
+    "eps_base": 0.06,
+    "mcu1_radio_rx": 0.05,
+    "mcu2": 0.01,
+    "source": "assumption for the sleep policy: EPS and MCUs in STOP between tasks, radio in duty cycled RX; today's firmware does not sleep"
+  },
+  "radio": {
+    "beacon_period_s": 30,
+    "beacon_lowpower_period_s": 120,
+    "beacon_airtime_s": 0.06,
+    "uhf_downlink_duty": 0.5,
+    "uhf_margin_at_10deg_dB": 4.7,
+    "uhf_effective_kbps": 23.7,
+    "uhf_min_elev_deg": 10.0,
+    "sband_raw_kbps": 100.0,
+    "sband_effective_kbps": 50.0,
+    "sband_min_gain_dBic": 3.0,
+    "source": "TN-002 4.3: +1.7 dB over the 3 dB target at 10 degrees with the Bern X-Quad, 50 kbit/s, 3221 kB/day at the target (the 23.7 kbit/s effective rate comes from that figure); TN-003: S band at 100 kbit/s; half rate for coding and the minimum patch gain are assumptions"
+  },
+  "station": {"name": "Bern", "lat_deg": 46.948, "lon_deg": 7.447, "alt_m": 540.0, "source": "TN-002 (Bern, X-Quad with rotator)"},
+  "thermal": {
+    "heat_capacity_J_K": 2160.0,
+    "battery_heat_capacity_J_K": 250.0,
+    "battery_coupling_W_K": 0.05,
+    "earth_ir_W_m2": 237.0,
+    "albedo": 0.30,
+    "view_factor_earth": 0.30,
+    "initial_C": 15.0,
+    "finish": "as_built",
+    "surfaces": {
+      "cells": {"alpha": 0.87, "epsilon": 0.93, "source": "two cell samples without cover glass measured at 0.834 and 0.902, emissivity 0.93 +- 0.07 (D. Patadia, Reduced Thermal Modeling and Material Property Database for CubeSat Thermal Analysis, MSc thesis, TU Delft, 2026); arrays with cover glass 0.75 to 0.94 and 0.79 to 0.91 (L. Kauder, Spacecraft Thermal Control Coatings References, NASA/TP-2005-212792, table 4.7); the SM141K10TF itself is not measured (assumption)"},
+      "white_mask": {"alpha": 0.33, "epsilon": 0.86, "source": "white solar panel board 0.30 to 0.33 in three tests and a PCB emissivity of 0.86 +- 0.06 (Patadia 2026), against an absorptivity of 0.21 in V. N. Gorev et al., IOP Conf. Ser. Mater. Sci. Eng. 734 012027 (2020)"},
+      "black_mask": {"alpha": 0.87, "epsilon": 0.92, "source": "black solar panel board 0.64 to 0.87 (0.867 in the best test) and 0.92 +- 0.03 (Patadia 2026), 0.94 in Gorev 2020"},
+      "enig": {"alpha": 0.30, "epsilon": 0.04, "source": "assumption between electroplated gold (0.23 and 0.03) and electroless nickel (0.39 and 0.07) of Kauder table 4.5, since ENIG is 0.05 to 0.1 um of gold on electroless nickel; not measured"},
+      "anodize_black_iii": {"alpha": 0.90, "epsilon": 0.86, "source": "hard anodize on 6061-T6, Kauder table 4.4 (7075-T6 0.83 and 0.87, 2024-T6 0.76 and 0.90)"},
+      "anodize_black_ii": {"alpha": 0.72, "epsilon": 0.85, "source": "black anodize with sealer 0.70 to 0.73 and 0.84 to 0.86, Kauder table 4.4; its other black anodize rows give 0.65 to 0.94 and 0.82 to 0.89"},
+      "alodine": {"alpha": 0.44, "epsilon": 0.14, "source": "Alodine on 6061, Kauder table 4.5 (0.42 and 0.10 on 2024); only for the finish that asks what bare Z plates would give"},
+      "uniform": {"alpha": 0.70, "epsilon": 0.80, "source": "the single surface assumed until December 3, kept to compare"}
+    },
+    "finishes": {
+      "as_built": {
+        "faces": {
+          "+X": {"cells": 0.01288, "white_mask": 0.005961, "anodize_black_iii": 0.003859},
+          "-X": {"cells": 0.00966, "white_mask": 0.009181, "anodize_black_iii": 0.003859},
+          "+Y": {"cells": 0.01288, "white_mask": 0.005961, "anodize_black_iii": 0.003859},
+          "-Y": {"cells": 0.01288, "white_mask": 0.005961, "anodize_black_iii": 0.003859},
+          "+Z": {"anodize_black_ii": 0.009711, "anodize_black_iii": 0.000289},
+          "-Z": {"anodize_black_ii": 0.009711, "anodize_black_iii": 0.000289}
+        },
+        "source": "areas in m2. Long faces: the cells of the panel set v1 (8 SM141K10TF of 70 x 23 mm, 6 on Xm with the hatch) on 1.6 mm FR4 with white solder mask between the two black Type III rails, 8.5 mm wide (CubeSat Design Specification), with mask wherever the face between the rails has no cell (assumption until the panels of 2Q27). Z faces: the deployable antenna plates in black Type II and the four rail ends. Finishes from the review of #295 (bac-hardware #144)"
+      },
+      "black_mask": {"from": "as_built", "swap": {"white_mask": "black_mask"}},
+      "enig": {"from": "as_built", "swap": {"white_mask": "enig"}},
+      "enig_alodine_z": {"from": "as_built", "swap": {"white_mask": "enig", "anodize_black_ii": "alodine"}},
+      "uniform": {"all": "uniform"}
+    },
+    "cm5_path": {
+      "to_pack_W_K": 0.0,
+      "to_structure_W_K": 0.1,
+      "heat_capacity_J_K": 60.0,
+      "source": "plan A of the review of #295, a copper heatsink between the CM5 and the pack; 0 W/K means no heatsink, and the runs sweep the conductance to the pack. The 0.1 W/K to the structure (carrier board and radiation) and the 60 J/K (the CM5 and about 100 g of copper at 0.385 J/(g K)) are assumptions until the cross section of the heatsink"
+    },
+    "heater": {
+      "power_W": 2.0,
+      "on_C": 5.0,
+      "off_C": 8.0,
+      "source": "assumption: no battery heater exists on the EPS v2r4 or the battery boards; a thermostat on the pack, switched by the EPS and so off in UVLO, keeps the pack above the 4.8 degC where the charger resumes"
+    },
+    "source": "two nodes, order of magnitude (assumption): the structure, which radiates to space through the finish of each face and holds everything but the pack, and the 2S2P pack (four 18650 cells of about 50 g at about 1 J/(g K), with the contact boards) coupled to it by radiation and conduction through the contact boards and the PEEK mount; with plan A the CM5 is a third node; heat inside is what the loads release minus what the battery stores"
+  },
+  "orbits": {
+    "iss": {"alt_km": 410.0, "inc_deg": 51.6, "raan_deg": 0.0, "source": "orbit like the ISS one (study)"},
+    "iss_hot": {"alt_km": 410.0, "inc_deg": 51.6, "raan_deg": 180.0, "source": "the ISS like orbit with the node placed so that the angle between the orbit plane and the Sun peaks near 74 degrees about 3.5 days after the epoch, where the orbit sees no eclipse: the hot case"},
+    "sso450": {"alt_km": 450.0, "sso": true, "ltan_h": 10.5, "source": "TN-002 and TN-003: 450 km sun synchronous; the 10:30 local time is an assumption"}
+  }
+}

@@ -171,6 +171,24 @@ repos:
 
   - repo: local
     hooks:
+      - id: sim-model-test
+        name: 2U mission simulation model
+        entry: python3 sim/model-test.py
+        language: system
+        pass_filenames: false
+        files: ^sim/(model(-test)?\.py|bac2u\.json)$
+
+  - repo: local
+    hooks:
+      - id: sim-runner-test
+        name: 2U mission simulation runners stop on a failure
+        entry: python3 sim/runner-test.py
+        language: system
+        pass_filenames: false
+        files: ^sim/(run_all\.sh|runner-test\.py|fsw/.*)$
+
+  - repo: local
+    hooks:
       - id: check-lr20xx-vendor
         name: pinned Semtech checksums
         entry: python3 scripts/check-lr20xx-vendor.py

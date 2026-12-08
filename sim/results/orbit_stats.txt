@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# orbit_stats.py on the lab server (python:3.11-slim, skyfield 1.55, de421), Dec 1, 2026.
+# Synthetic circular orbits, epoch 2027-06-01, 60 days, example station at 47N 8E.
+== ISS like, 410 km, 51.6 deg: period 92.8 min, 931 orbits in 60 days
+   eclipse per orbit: min 3.0, median 34.8, max 36.2 min; orbits with eclipse 856 of 931; sunlit share 0.677
+   beta angle over the window: -29.1 to 74.2 deg
+   passes above 5 deg at 47N 8E: 5.8 per day, length median 8.1 max 8.4 min, contact 44 min per day, longest gap 16.6 h
+   passes above 10 deg at 47N 8E: 5.3 per day, length median 6.3 max 6.6 min, contact 31 min per day, longest gap 18.2 h
+== SSO 525 km, 97.50 deg, LTAN 10:30: period 95.1 min, 908 orbits in 60 days
+   eclipse per orbit: min 34.2, median 34.3, max 34.5 min; orbits with eclipse 907 of 908; sunlit share 0.639
+   beta angle over the window: -26.2 to -24.0 deg
+   passes above 5 deg at 47N 8E: 4.8 per day, length median 8.1 max 9.5 min, contact 35 min per day, longest gap 11.4 h
+   passes above 10 deg at 47N 8E: 3.8 per day, length median 6.6 max 7.7 min, contact 23 min per day, longest gap 12.9 h
+== SSO 525 km, 97.50 deg, LTAN 06:00: period 95.1 min, 908 orbits in 60 days
+   no eclipse in the window
+   beta angle over the window: -78.4 to -74.0 deg
+   passes above 5 deg at 47N 8E: 4.7 per day, length median 8.2 max 9.5 min, contact 35 min per day, longest gap 11.4 h
+   passes above 10 deg at 47N 8E: 3.8 per day, length median 6.7 max 7.7 min, contact 23 min per day, longest gap 12.9 h

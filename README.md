@@ -46,6 +46,7 @@ bac-software/
 │   └── gds/             Container setup for the GDS
 │
 ├── scripts/             Development tools (hooks, linters)
+├── sim/                 Mission simulation of the 2U: orbit, energy and links in Basilisk, the EPS firmware in the loop
 ├── tests/
 │   └── e2e/             End-to-end protocol tests: EPS firmware against the F Prime deployment on virtual CAN
 └── CONTRIBUTING.md      Contribution workflow and branch policy
@@ -109,6 +110,11 @@ lands in one commit and the nodes cannot drift apart.
 The ground segment as it stands: `fprime-gds` for the `BacSbc` deployment, over
 TCP on the lab network. The flight link is tracked in
 [BAC-SBC-TN-002](large-node/docs/BAC-SBC-TN-002.md).
+
+### [sim/](sim/)
+The 2U in Basilisk with Skyfield for the passes: orbit, free tumble, body panels, battery and UVLO, the
+loads of each node under an energy policy, the UHF and S band links to Bern and a thermal estimate, with a
+local viewer, and the EPS firmware in Renode driven by the simulated orbit. See [sim/README.md](sim/README.md).
 
 ### [CONTRIBUTING.md](CONTRIBUTING.md)
 Contribution workflow and branch policy.

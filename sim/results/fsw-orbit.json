@@ -1,0 +1,47 @@
+{
+ "renode": "1.17.1",
+ "scenario": "sso450-v1-current_fw-7d",
+ "start_h": 9.1,
+ "hours": 1.2,
+ "steps": 432,
+ "virtual_s": 4320.0,
+ "host_s": 4504.8,
+ "hk_complete": 4032,
+ "hk_seq_missing": 0,
+ "hk_vbus_zero": 0,
+ "hk_temp_zero": 77,
+ "hk_stale": {
+  "temperature": 7,
+  "battery": 50,
+  "charger": 65
+ },
+ "states": [
+  "NOMINAL"
+ ],
+ "alerts": [
+  {
+   "t": 32760.337305964847,
+   "kind": "fdir_warn",
+   "text": "BOR level 0 in the option bytes (Renode artifact)",
+   "measured": "",
+   "threshold": "",
+   "t_h": 9.1
+  },
+  {
+   "t": 34390.473937003466,
+   "kind": "pwr",
+   "text": "undervoltage on VBAT",
+   "measured": "7198 mV",
+   "threshold": "7200 mV",
+   "t_h": 9.553
+  }
+ ],
+ "sensor_failures": {
+  "3V3 INA219 read failed (errno -5)": 117,
+  "charger INA219 read failed (errno -5)": 64,
+  "5V INA219 read failed (errno -5)": 59,
+  "ADS1115 read failed (errno -5)": 47,
+  "TMP1075 read failed (errno -5)": 7,
+  "ADS1115 read failed (errno -16)": 1
+ }
+}
