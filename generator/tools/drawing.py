@@ -48,10 +48,45 @@ GAP = 22.0  # between views, room for a dimension
 SCALES = (10, 5, 4, 3, 2, 1.5, 1, 0.75, 0.5, 0.4, 0.25, 0.2)
 ISO = V(1, -1, 1)
 FIT = {  # field: font size, width mm, char width / size
-    "title": (5.0, 120.0, 0.5),
+    "title": (5.0, 120.0, 0.56),  # 0.5 let "Deployment Switch actuator v1r2" run into the border
     "drawing_number": (3.2, 67.0, 0.47),
-    "docs": (2.6, 52.0, 0.42),
+    "docs": (2.6, 52.0, 0.5),  # 0.42 let the pocket nut insert link run out of its cell
 }
+
+
+# notes block below the views, left of the title block (page mm, origin bottom left); measured in the PDFs at
+# text size 3: 6.95 mm line pitch, up to 1.93 mm per character (Nunito Sans)
+NOTES_BOX = (14.0, 13.0, 226.0, 60.0)  # x0, y0, x1, y1
+NOTES_SIZE = (3.0, 2.0)  # largest, smallest text size
+PITCH, CHAR = 6.95 / 3.0, 1.93 / 3.0  # per unit text size
+
+
+def wrap(line, width):
+    """break a note at spaces to ``width`` characters, continuation lines indented under the text"""
+    indent = " " * (len(line.split(" ", 1)[0]) + 1) if line[:1].isdigit() else ""
+    out, cur = [], ""
+    for word in line.split(" "):
+        if cur and len(cur) + 1 + len(word) > width:
+            out.append(cur)
+            cur = indent + word
+        else:
+            cur = f"{cur} {word}" if cur else word
+    return out + [cur]
+
+
+def notes_layout(lines):
+    """(wrapped lines, text size, centre x, centre y) so that the block stays inside NOTES_BOX"""
+    x0, y0, x1, y1 = NOTES_BOX
+    size = NOTES_SIZE[0]
+    while True:
+        width = int((x1 - x0) / (CHAR * size))
+        text = [w for line in lines for w in wrap(line, width)]
+        h = len(text) * PITCH * size
+        if h <= y1 - y0 or size <= NOTES_SIZE[1]:
+            break
+        size = round(size - 0.1, 2)
+    w = max(len(s) for s in text) * CHAR * size
+    return text, size, x0 + w / 2, y1 - h / 2
 
 
 def template(texts, folder):
@@ -213,12 +248,13 @@ def draw(family, variant, stage, out):
 
     note = doc.addObject("TechDraw::DrawViewAnnotation", "Notes")
     page.addView(note)
-    note.Text = std.notes(family, variant, stage)
-    note.TextSize = 3.0
+    text, size, nx, ny = notes_layout(std.notes(family, variant, stage))
+    note.Text = text
+    note.TextSize = size
     note.Font = "Nunito Sans"
     note.TextStyle = "Normal"
     note.LineSpace = 120
-    note.X, note.Y = 112.0, 34.0  # center of the text block, left of the title block
+    note.X, note.Y = nx, ny  # centre of the text block: its top left corner at NOTES_BOX's
     values = dict(std.DRAWING)
     values.update(
         {
