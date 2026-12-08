@@ -77,6 +77,7 @@ P = {
     "pcb_back": 34.43,
     "pcb_x": 34.75,  # slot end (centre of its R1)
     "pcb_r": 1.0,
+    "pcb_end_r": 0.8,  # slot end back into the cell end face, inside the cradle floor (R1 left a 0.09 sliver)
     "pcb_notch": (2.5, 1.5),  # v4r1: notch in the back wall at the centre, half width to its R1 centres, depth
     "recess_z": -5.2,
     # contact tab slots, through from below
@@ -237,7 +238,7 @@ def recess(p):
     cn = (nx, yb - nd + r)
     cn2, tn, mn = s_curve(cn, r, yb, r, -1)
     ce = (p["pcb_x"], yb + r)
-    ce2, te, me = s_curve(ce, r, ye, r, -1)
+    ce2, te, me = s_curve(ce, r, ye, p["pcb_end_r"], -1)
     ops = [
         ("L", (0, yb - nd)),
         ("L", (nx, yb - nd)),

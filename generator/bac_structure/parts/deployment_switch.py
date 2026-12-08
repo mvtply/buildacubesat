@@ -61,8 +61,8 @@ P = {
     # actuator cavity: the actuator outline + clearance, from the window in the floor to the back recess
     "cav_gap": 0.1,
     "cav_z": (39.0, 47.5),
-    "cav_r": 0.5,  # vertical corner, and the rounds along the 45 deg walls at floor and ceiling
-    "cav_side_r": 0.79,  # rounds along the sides and the window
+    "cav_r": 0.5,  # vertical corner between the 45 deg wall and the side
+    "cav_side_r": 0.79,  # rounds at floor and ceiling (walls and sides), and the window
     "spring_d": 2.2,  # spring seat under the actuator
     "spring_seat": 1.0,
     # back recess for the cover clamp tongue, slots through bottom and top behind it
@@ -255,8 +255,8 @@ def housing_outline(p=P):
 
 
 def cavity(p=P):
-    """actuator outline + cav_gap: R0.79 window through the floor, R0.5 rounds along the 45 deg walls and the
-    vertical corners, R0.79 along the sides (step where they meet, Fusion blends it)"""
+    """actuator outline + cav_gap: R0.79 window through the floor, R0.5 vertical corners, R0.79 rounds along
+    the 45 deg walls and the sides at floor and ceiling (Fusion: R0.5 along the walls, blended into the sides)"""
     g = p["cav_gap"]
     z0, z1 = p["cav_z"]
     ns, nu = p["nose"]
@@ -269,7 +269,7 @@ def cavity(p=P):
     sides = uz_prism(rect, [rs] * 4, sc, p["recess_s"] + 0.5)
     front = geom.chain_prism([(kc, 0), (kc + h, -h), (sc + 1, -h), (sc + 1, h), (kc + h, h)], [0, r, 0, 0, r], z0, z1)
     rounds = edges_at(front, lambda e: (horizontal(e, z0) or horizontal(e, z1)) and e.BoundBox.XMin < sc + 1 - 1e-3)
-    front = geom.fillet(front, r, rounds, "switch housing cavity rounds")
+    front = geom.fillet(front, rs, rounds, "switch housing cavity rounds")
     front = front.common(Part.makeBox(sc - kc + 1, 2 * h + 2, z1 - z0 + 2, V(kc - 1, -h - 1, z0 - 1)))
     return window.fuse([front, sides]).removeSplitter()
 
