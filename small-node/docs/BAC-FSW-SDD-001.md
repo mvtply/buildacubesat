@@ -1,8 +1,8 @@
 # Build a CubeSat – Flight Software Architecture
 
 **Document ID:** BAC-FSW-SDD-001
-**Version:** 0.4.7 (Draft)
-**Date:** 2026-11-27
+**Version:** 0.4.8 (Draft)
+**Date:** 2026-12-07
 **Status:** Draft – Community Review
 **License:** CC BY-SA 4.0
 
@@ -1439,14 +1439,16 @@ A node reports housekeeping as one fixed 64-byte packet on port 11 (the SBC deco
 |-------|--------|
 | Timing (8 B) | `uptime_s` (u32), `rtc_epoch` (u32) |
 | Power (6 B) | `vbus_mV` (u16), `ibus_mA` (i16, signed for charge/reverse current), `power_mW` (u16) |
-| Temperature (4 B) | `mcu_temp_mC` (i16), `imu_temp_mC` (i16, reserved) |
+| Temperature (4 B) | `mcu_temp_dC` (i16, 0.1 °C), `imu_temp_dC` (i16, 0.1 °C, reserved) |
 | GNSS (12 B) | `gnss_lat_udeg` / `gnss_lon_udeg` / `gnss_alt_mm` (i32, microdegrees / mm) |
 | IMU (8 B) | `imu_quat_w/x/y/z` (i16, BNO086 Q14 fixed point) |
 | CAN stats (10 B) | `can_tx_count` (u32), `can_rx_count` (u32), `can_err_count` (u16) |
 | Subsystem (8 B) | `error_count` (u16), `fram_usage` (u16), `node_state` (u8), `gnss_fix` (u8), `seq` (u16) |
-| EPS rail, inhibit and status + pad (8 B) | `pwr_rail_state` (u8), `inhibit_state` (u8), `rf_inhibit_left_s` (u16), `hdrm_inhibit_left_s` (u16), `eps_status` (u8), `_reserved[1]` |
+| EPS rail, inhibit, status and sensor state (8 B) | `pwr_rail_state` (u8), `inhibit_state` (u8), `rf_inhibit_left_s` (u16), `hdrm_inhibit_left_s` (u16), `eps_status` (u8), `sensor_stale` (u8) |
 
 `pwr_rail_state` is a bitfield (`BAC_PWR_ST_*`): VREG1_EN/PGOOD, VREG2_EN/PGOOD, BKP_EN, CHG_EN, CHARGING (0 on non-EPS nodes).
+
+`sensor_stale` is a bitfield (`BAC_HK_STALE_*`): a bit is set when the read of that sensor failed for this packet and its field repeats the last good reading (0 before the first one). TEMP covers `mcu_temp_dC`, VBUS covers `vbus_mV` and CHARGER covers `ibus_mA` and `power_mW`.
 
 `inhibit_state` is a bitfield (`BAC_INHIBIT_ST_*`): RF_EN high, RF_EN forced low by command, HDRM_EN high, HDRM_EN forced low by command. `rf_inhibit_left_s` is the uptime left before RF_EN may rise, 0 once the 45 minutes are over, and `hdrm_inhibit_left_s` the same for HDRM_EN, whose delay is `CONFIG_ROCI_HDRM_INHIBIT_S` (30 minutes by default, the CubeSat Design Specification minimum for deployables). All three are 0 on non-EPS nodes.
 
@@ -1528,6 +1530,7 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | 0.4.5 | 2026-11-12 | G. Ito | R11: the SBC fails over the same way as the EPS, one way on a CAN 1 bus off. §5.5 and R11: an open CAN 1 raises no bus off, so neither node fails over on it; the heartbeat-driven switchover is for that case. |
 | 0.4.6 | 2026-11-16 | G. Ito | §9 Tier 1: the power threshold alerts take the same queue and sender, so neither alert port holds the health loop and its watchdog pulses. |
 | 0.4.7 | 2026-11-27 | Tiago Cabrita | §3 MCU-1: optional radio-app stream forwarding, provisional CSP port and queue/delivery semantics; selectable-node radio/GDS simulation in SUM-002. |
+| 0.4.8 | 2026-12-07 | G. Ito | Appendix A housekeeping packet: the board temperature in 0.1 °C (`mcu_temp_dC` and `imu_temp_dC`, #297), and `sensor_stale` in its last reserved byte, set when a sensor read fails and its field repeats the last good reading (#303). |
 
 ---
 

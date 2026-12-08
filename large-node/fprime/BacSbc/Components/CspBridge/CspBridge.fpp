@@ -13,7 +13,7 @@ module BacSbc {
         @ Bus power
         power: U16 format "{} mW"
         @ Board temperature
-        mcuTemp: I16 format "{} mC"
+        mcuTemp: I16 format "{} dC"
         @ EPS rail enable + PGOOD bitfield (BAC_PWR_ST_*)
         railState: U8 format "0x{x}"
         @ Operating state (enum bac_node_state: 0 boot, 1 nominal, 2 safe, 3 error)
@@ -40,6 +40,8 @@ module BacSbc {
         hdrmInhibitLeft: U16 format "{} s"
         @ EPS input, RTC and BOR state (BAC_EPS_ST_*)
         epsStatus: U8 format "0x{x}"
+        @ Fields repeating their last good reading after a failed read (BAC_HK_STALE_*)
+        sensorStale: U8 format "0x{x}"
     }
 
     @ MCU telecommand identifiers carried in bac_cmd_msg.cmd_id. Values are

@@ -101,7 +101,7 @@ static void t4_client(void)
 		 * so it's intentionally excluded from the match. */
 		bac_hk_fill(&expected, 0);
 
-		bool match = (received.mcu_temp_mC == expected.mcu_temp_mC) &&
+		bool match = (received.mcu_temp_dC == expected.mcu_temp_dC) &&
 			     (received.node_state == expected.node_state) &&
 			     (received.gnss_fix == expected.gnss_fix) &&
 			     (received.vbus_mV == expected.vbus_mV) &&
@@ -117,8 +117,8 @@ static void t4_client(void)
 		}
 
 		if ((round % 5) == 0) {
-			LOG_INF("T4: round=%u ok=%u fail=%u temp_mC=%d vbus_mV=%u", round, success,
-				fail, received.mcu_temp_mC, received.vbus_mV);
+			LOG_INF("T4: round=%u ok=%u fail=%u temp_dC=%d vbus_mV=%u", round, success,
+				fail, received.mcu_temp_dC, received.vbus_mV);
 		}
 
 	update:

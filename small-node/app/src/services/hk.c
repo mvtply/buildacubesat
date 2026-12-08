@@ -59,6 +59,11 @@ LOG_MODULE_REGISTER(hk, CONFIG_LOG_DEFAULT_LEVEL);
 #define BAC_FDIR_ERR_INA219_5V_READ  0x0004
 #define BAC_FDIR_ERR_ADS1115_READ    0x0005
 
+static atomic_t last_temp_dC;
+static atomic_t last_vbus_mV;
+static atomic_t last_ibus_mA;
+static atomic_t last_power_mW;
+
 static atomic_t tmp1075_last_ok = ATOMIC_INIT(1);
 static atomic_t ads1115_last_ok = ATOMIC_INIT(1);
 static atomic_t ina219_chg_last_ok = ATOMIC_INIT(1);
@@ -135,21 +140,17 @@ static void hk_read_temperature(struct bac_mcu_hk_pkt *pkt)
 	int ret = bac_tmp1075_read_mC(&temp_mC);
 
 	if (ret == 0) {
-		if (temp_mC > INT16_MAX) {
-			temp_mC = INT16_MAX;
-		} else if (temp_mC < INT16_MIN) {
-			temp_mC = INT16_MIN;
-		}
-		pkt->mcu_temp_mC = (int16_t)temp_mC;
+		pkt->mcu_temp_dC = (int16_t)CLAMP(temp_mC / 100, INT16_MIN, INT16_MAX);
+		atomic_set(&last_temp_dC, pkt->mcu_temp_dC);
 		sensor_mark_recovery(&tmp1075_last_ok, "TMP1075");
 	} else if (ret == -ENODEV) {
 		/* Disabled stub (or device not ready): placeholder so the field is
 		 * visibly synthetic rather than zero. */
-		pkt->mcu_temp_mC = 12340; /* 12.34 C: obviously synthetic placeholder */
+		pkt->mcu_temp_dC = 123; /* 12.3 C: obviously synthetic placeholder */
 	} else {
-		LOG_WRN("TMP1075 read failed (ret=%d); mcu_temp_mC stale "
-			"(in-band stale flag pending #27)",
-			ret);
+		LOG_WRN("TMP1075 read failed (ret=%d); mcu_temp_dC stale", ret);
+		pkt->mcu_temp_dC = (int16_t)atomic_get(&last_temp_dC);
+		pkt->sensor_stale |= BAC_HK_STALE_TEMP;
 		sensor_mark(&tmp1075_last_ok, false, BAC_FDIR_ERR_TMP1075_READ, ret);
 	}
 }
@@ -167,13 +168,14 @@ static void hk_read_battery(struct bac_mcu_hk_pkt *pkt)
 			bat_mV = UINT16_MAX;
 		}
 		pkt->vbus_mV = (uint16_t)bat_mV;
+		atomic_set(&last_vbus_mV, pkt->vbus_mV);
 		sensor_mark_recovery(&ads1115_last_ok, "ADS1115");
 	} else if (ret == -ENODEV) {
 		pkt->vbus_mV = 7400; /* 2s2p nominal placeholder */
 	} else {
-		LOG_WRN("ADS1115 battery read failed (ret=%d); vbus_mV stale "
-			"(in-band stale flag pending #27)",
-			ret);
+		LOG_WRN("ADS1115 battery read failed (ret=%d); vbus_mV stale", ret);
+		pkt->vbus_mV = (uint16_t)atomic_get(&last_vbus_mV);
+		pkt->sensor_stale |= BAC_HK_STALE_VBUS;
 		sensor_mark(&ads1115_last_ok, false, BAC_FDIR_ERR_ADS1115_READ, ret);
 	}
 }
@@ -191,14 +193,17 @@ static void hk_read_charger(struct bac_mcu_hk_pkt *pkt)
 	if (ret == 0) {
 		pkt->ibus_mA = r.current_mA;
 		pkt->power_mW = r.power_mW;
+		atomic_set(&last_ibus_mA, pkt->ibus_mA);
+		atomic_set(&last_power_mW, pkt->power_mW);
 		sensor_mark_recovery(&ina219_chg_last_ok, "INA219_CHG");
 	} else if (ret == -ENODEV) {
 		pkt->ibus_mA = 0; /* idle charger placeholder */
 		pkt->power_mW = 0;
 	} else {
-		LOG_WRN("INA219 charger read failed (ret=%d); ibus/power stale "
-			"(in-band stale flag pending #27)",
-			ret);
+		LOG_WRN("INA219 charger read failed (ret=%d); ibus/power stale", ret);
+		pkt->ibus_mA = (int16_t)atomic_get(&last_ibus_mA);
+		pkt->power_mW = (uint16_t)atomic_get(&last_power_mW);
+		pkt->sensor_stale |= BAC_HK_STALE_CHARGER;
 		sensor_mark(&ina219_chg_last_ok, false, BAC_FDIR_ERR_INA219_CHG_READ, ret);
 	}
 }

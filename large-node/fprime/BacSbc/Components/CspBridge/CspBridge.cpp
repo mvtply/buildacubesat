@@ -307,10 +307,10 @@ void CspBridge ::handleHkPacket(U8 srcNode, const U8* data, U32 size) {
 
     const auto* hk = reinterpret_cast<const struct bac_mcu_hk_pkt*>(data);
 
-    const NodeHk tlm(hk->vbus_mV, hk->ibus_mA, hk->power_mW, hk->mcu_temp_mC, hk->pwr_rail_state,
+    const NodeHk tlm(hk->vbus_mV, hk->ibus_mA, hk->power_mW, hk->mcu_temp_dC, hk->pwr_rail_state,
                      hk->node_state, hk->uptime_s, hk->rtc_epoch, hk->can_tx_count,
                      hk->can_rx_count, hk->can_err_count, hk->seq, hk->error_count, hk->inhibit_state,
-                     hk->rf_inhibit_left_s, hk->hdrm_inhibit_left_s, hk->eps_status);
+                     hk->rf_inhibit_left_s, hk->hdrm_inhibit_left_s, hk->eps_status, hk->sensor_stale);
 
     switch (srcNode) {
         case BAC_NODE_MCU1:

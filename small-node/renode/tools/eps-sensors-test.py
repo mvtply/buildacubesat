@@ -16,7 +16,7 @@ import eps_sensors as es  # noqa: E402
 REPL = (HERE.parent / "platforms/bac_eps_sensors.repl").read_text("utf-8")
 RESC = (HERE.parent / "scripts/eps-sensors.resc").read_text("utf-8")
 POWER_C = (es.SMALL_NODE / "app/src/services/power.c").read_text("utf-8")
-NOMINAL_HK = {"vbus_mV": 7599, "ibus_mA": 349, "power_mW": 2658, "mcu_temp_mC": 25000, "node_state": 1}
+NOMINAL_HK = {"vbus_mV": 7599, "ibus_mA": 349, "power_mW": 2658, "mcu_temp_dC": 250, "node_state": 1}
 
 
 def candump(sender, port, payload, ts):
@@ -79,6 +79,8 @@ class Expectations(unittest.TestCase):
         self.assertEqual(es.expect_ina("ina5v", 5.05, 4.5)["current_mA"], 3999)
         self.assertEqual(es.expect_temp_mc(25.0), 25000)
         self.assertEqual(es.expect_temp_mc(-11.94), -11937)
+        self.assertEqual(es.expect_temp_dc(25.0), 250)
+        self.assertEqual(es.expect_temp_dc(-11.94), -119)
 
     def test_script_defaults_are_the_nominal_inputs(self):
         ain = int(es.dts_node("zephyr,user")["bat-vsns-ain"])

@@ -106,6 +106,10 @@ def expect_temp_mc(celsius):
     return int(micro / 1000000) * 1000 + int(math.fmod(micro, 1000000) / 1000)
 
 
+def expect_temp_dc(celsius):
+    return int(expect_temp_mc(celsius) / 100)
+
+
 class RenodeError(RuntimeError):
     pass
 
@@ -286,7 +290,7 @@ def checks(decoded, steps, outputs):
     nominal = [r for r in hk if label.get(r["step"]) == "nominal"]
     charger = expect_ina("inaChg", NOMINAL["inaChg.BusVoltage"], NOMINAL["inaChg.Current"])
     want = {"vbus_mV": expect_battery_mv(NOMINAL["battery"]), "ibus_mA": charger["current_mA"],
-            "power_mW": charger["power_mW"], "mcu_temp_mC": expect_temp_mc(NOMINAL["temperature"]),
+            "power_mW": charger["power_mW"], "mcu_temp_dC": expect_temp_dc(NOMINAL["temperature"]),
             "node_state": ENUM["BAC_STATE_NOMINAL"]}
     got = {k: sorted({r[k] for r in nominal}) for k in want}
     yield "housekeeping", len(nominal) >= 3 and all(got[k] == [v] for k, v in want.items()), f"{got} against {want}"
@@ -309,7 +313,7 @@ def checks(decoded, steps, outputs):
         yield name, seen == [(stimulus, measured)], f"{seen} against [({stimulus!r}, {measured})]"
     hot = [(label.get(r["step"]), r["measured"]) for r in decoded["pwr_alert"]
            if r.get("alert_type") == ENUM["BAC_PWR_OVER_TEMP"]]
-    yield "over temperature", hot == [("75 C", expect_temp_mc(75.0) // 100)], f"{hot} in 0.1 C"
+    yield "over temperature", hot == [("75 C", expect_temp_dc(75.0))], f"{hot} in 0.1 C"
     errors = [label.get(r["step"]) for r in decoded["fdir"] if r.get("severity", 0) >= ENUM["BAC_FDIR_ERROR"]]
     safe = [label.get(r["step"]) for r in decoded["heartbeat"] if r.get("node_state") == ENUM["BAC_STATE_SAFE"]]
     yield "5V PGOOD loss", errors == ["5V PGOOD low"] and bool(safe) and set(safe) == {"5V PGOOD low"} \

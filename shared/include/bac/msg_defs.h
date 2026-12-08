@@ -120,8 +120,8 @@ struct __attribute__((packed)) bac_mcu_hk_pkt {
 	uint16_t power_mW;      /**< Bus power in milliwatts                  */
 
 	/* Temperature (4 bytes) */
-	int16_t  mcu_temp_mC;   /**< MCU temperature in milli-Celsius         */
-	int16_t  imu_temp_mC;   /**< IMU temperature in milli-Celsius         */
+	int16_t  mcu_temp_dC;   /**< MCU temperature in deci-Celsius (0.1 C)  */
+	int16_t  imu_temp_dC;   /**< IMU temperature in deci-Celsius (0.1 C)  */
 
 	/* GNSS (12 bytes) */
 	int32_t  gnss_lat_udeg; /**< Latitude in microdegrees                 */
@@ -146,13 +146,13 @@ struct __attribute__((packed)) bac_mcu_hk_pkt {
 	uint8_t  gnss_fix;      /**< GNSS fix status (enum bac_gnss_fix)      */
 	uint16_t seq;           /**< Monotonic sequence number                */
 
-	/* EPS power-rail and inhibit state + padding (8 bytes) */
+	/* EPS power-rail, inhibit and sensor state (8 bytes) */
 	uint8_t  pwr_rail_state; /**< EPS rail enable+PGOOD bitfield (see BAC_PWR_ST_* below); 0 on non-EPS nodes */
 	uint8_t  inhibit_state;  /**< EPS inhibit lines (BAC_INHIBIT_ST_* below); 0 on non-EPS nodes */
 	uint16_t rf_inhibit_left_s; /**< Uptime left before RF_EN may rise (s); 0 once over */
 	uint16_t hdrm_inhibit_left_s; /**< Uptime left before HDRM_EN may rise (s); 0 once over */
 	uint8_t  eps_status;     /**< EPS input, RTC and BOR state (BAC_EPS_ST_* below); 0 on non-EPS nodes */
-	uint8_t  _reserved[1];  /**< Reserved for future use — pad to 64      */
+	uint8_t  sensor_stale;   /**< Fields repeating their last good reading (BAC_HK_STALE_* below) */
 };
 
 static_assert(sizeof(struct bac_mcu_hk_pkt) == 64, "bac_mcu_hk_pkt must be exactly 64 bytes (forces CSP fragmentation over CAN)");
@@ -184,6 +184,11 @@ static_assert(sizeof(struct bac_mcu_hk_pkt) == 64, "bac_mcu_hk_pkt must be exact
 #define BAC_EPS_ST_RTC_KEPT      (1U << 3) /* RTC time survived the last reset          */
 #define BAC_EPS_ST_BOR_SHIFT     4U        /* 2 bits: BOR level, 0 off, 1 to 3          */
 #define BAC_EPS_ST_BOR_MASK      (3U << BAC_EPS_ST_BOR_SHIFT)
+
+/* Stale bitfield carried in bac_mcu_hk_pkt.sensor_stale: the read failed, the field repeats. */
+#define BAC_HK_STALE_TEMP    (1U << 0) /* mcu_temp_dC, TMP1075              */
+#define BAC_HK_STALE_VBUS    (1U << 1) /* vbus_mV, ADS1115                  */
+#define BAC_HK_STALE_CHARGER (1U << 2) /* ibus_mA and power_mW, charger INA219 */
 
 /* ------------------------------------------------------------------ */
 /*  FDIR alert (BAC_PORT_FDIR — 12 bytes)                             */

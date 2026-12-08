@@ -13,27 +13,22 @@
  *
  * The on-the-wire HK packet is `struct bac_mcu_hk_pkt` defined in
  * `shared/include/bac/msg_defs.h`. That struct uses integer fixed-point
- * (mV / mA / mC / udeg / mm / Q14) so it has a single byte-exact layout
+ * (mV / mA / mW / 0.1 C / udeg / mm / Q14) so it has a single byte-exact layout
  * shared between the MCU firmware and the SBC F Prime bridge.
  *
- * Sensor read failures are not signalled in the HK packet itself; they
- * are reported via `bac_fdir_alert` on `BAC_PORT_FDIR`. A per-field
- * trustworthiness block (stale + out-of-range bits) is tracked
- * separately in #27 / status block proposal.
+ * A failed read sets its `sensor_stale` bit, and the first one of a run also sends an FDIR alert.
  */
 
 /**
  * Fill an HK packet with sensor data.
  *
  * Reads real sensors where the corresponding Kconfig is enabled (e.g.
- * `CONFIG_BAC_SENSOR_TMP1075` for `mcu_temp_mC`, `CONFIG_BAC_SENSOR_INA219`
+ * `CONFIG_BAC_SENSOR_TMP1075` for `mcu_temp_dC`, `CONFIG_BAC_SENSOR_INA219`
  * for the 3.3 V rail). Fields without a driver yet (GNSS, IMU, etc.) are
  * populated with deterministic placeholder values until the corresponding
  * driver lands.
  *
- * Sensor read failures keep the previous in-packet value (zero on the first
- * fill) and emit a LOG_WRN. The status-block bits proposed in #27 will give
- * an in-band stale/OOR signal once that lands.
+ * A failed sensor read repeats the last good value and sets its BAC_HK_STALE_* bit.
  *
  * @param pkt Pointer to HK packet to fill.
  * @param seq Sequence number stamped into the packet.

@@ -174,7 +174,7 @@ void CspBridgeTester ::test_hk_decode() {
     hk.vbus_mV = 7400;
     hk.ibus_mA = -150;
     hk.power_mW = 1110;
-    hk.mcu_temp_mC = 25500;
+    hk.mcu_temp_dC = 750;
     hk.can_tx_count = 42;
     hk.can_rx_count = 43;
     hk.can_err_count = 2;
@@ -187,9 +187,11 @@ void CspBridgeTester ::test_hk_decode() {
     hk.hdrm_inhibit_left_s = 567;
     hk.eps_status = BAC_EPS_ST_VIN_USB | (1U << BAC_EPS_ST_RTC_SRC_SHIFT) | BAC_EPS_ST_RTC_KEPT |
                     (3U << BAC_EPS_ST_BOR_SHIFT);
+    hk.sensor_stale = BAC_HK_STALE_VBUS;
 
-    const NodeHk expected(7400, -150, 1110, 25500, hk.pwr_rail_state, BAC_STATE_NOMINAL, 3600, 1800000123U, 42, 43, 2,
-                          4321, 7, BAC_INHIBIT_ST_RF_FORCED_LOW | BAC_INHIBIT_ST_HDRM_EN, 1234, 567, 0x3B);
+    const NodeHk expected(7400, -150, 1110, 750, hk.pwr_rail_state, BAC_STATE_NOMINAL, 3600, 1800000123U, 42, 43, 2,
+                          4321, 7, BAC_INHIBIT_ST_RF_FORCED_LOW | BAC_INHIBIT_ST_HDRM_EN, 1234, 567, 0x3B,
+                          BAC_HK_STALE_VBUS);
 
     // EPS node routes to the epsHk channel
     this->injectPacket(BAC_NODE_EPS, BAC_PORT_HK, reinterpret_cast<const U8*>(&hk), static_cast<U32>(sizeof(hk)));
