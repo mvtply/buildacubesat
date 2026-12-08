@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
 """Text files of a release: the ordering instructions (what to upload and pick on PCBWay's CNC form, from the
 same values as the drawings: std.material, std.anodise, std.notes), the DFM report and a draft release summary
-after the bac-docs release summary template."""
+after the release summary template in bac-design templates/hardware/ (moved from bac-docs, Design 2026-12-07)."""
+
+import re
 
 from . import std
 
@@ -120,6 +122,8 @@ REPO = "https://codeberg.org/buildacubesat-project/bac-structure"
 def summary(tag, family, variants, items, files, date):
     """draft of releases/<tag>.md: everything the build knows filled in, the rest in [brackets]"""
     ver = std.version(family, variants[0])
+    m = re.fullmatch(r"v(\d+)r(\d+)", ver)  # the template's [vXrX.X] and [vXrX+1]
+    patch, nxt = (f"{ver}.1", f"v{m[1]}r{int(m[2]) + 1}") if m else ("[vXrX.X]", "[vXrX+1]")
     names = [n for n, _w in files]
     hows = {i[2] for i in items}
 
@@ -178,6 +182,10 @@ def summary(tag, family, variants, items, files, date):
         f"* [Commit `hash`]({REPO}/commit/hash)",
         f"* [Design files at this tag]({REPO}/src/tag/{tag})",
         "",
+        "### Notes",
+        "",
+        "* [Anything a builder should know that fits nowhere else, or delete the bullet.]",
+        "",
         "### Testing Progress, Bugs and Future Enhancements",
         "",
         f"### {ver} Test Report",
@@ -185,6 +193,20 @@ def summary(tag, family, variants, items, files, date):
         "**Deferred**",
         "",
         "* [Open tests, each with its issue.]",
+        "",
+        f"### {patch} Hardware Patch",
+        "",
+        "* [Rework on built parts, or None.]",
+        "",
+        f"### {nxt} To-Do",
+        "",
+        "**Bug Fixes**",
+        "",
+        "* [Each with its issue.]",
+        "",
+        "**Enhancements**",
+        "",
+        "* [Each with its issue.]",
         "",
         "### Revision History",
         "",
