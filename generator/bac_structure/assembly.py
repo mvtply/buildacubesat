@@ -584,20 +584,28 @@ TOKENS = {
 }
 
 
+def material_token(family, variant, stage, m=None):
+    """colour token of a part family's variant at the stage, from its material and anodise (also the release
+    renders' colour)"""
+    m = m or std.material(family, variant, stage)
+    if m.startswith("Reference volume"):
+        return "material.reference-volume"
+    if m == std.AL:
+        black = "black" in (std.anodise(family, variant, stage) or "")
+        return "material.aluminum-black" if black else "material.aluminum-clear"
+    for prefix, t in (("PEEK", "peek"), (std.PLA, "pla"), (std.CU_OF, "copper"), (std.CUSN8, "bronze")):
+        if m.startswith(prefix):
+            return f"material.{t}"
+    raise BuildError(f"{family.NAME} {variant}: no colour for material {m!r}")
+
+
 def token(p, stage):
     """colour token of a placed part at the stage"""
     if p.ref:
         return "material.reference-volume"
     if p.board:
         return None  # keeps the colours of its STEP
-    m = material(p, stage)
-    if m == std.AL:
-        black = "black" in (std.anodise(p.family, p.variant, stage) or "")
-        return "material.aluminum-black" if black else "material.aluminum-clear"
-    for prefix, t in (("PEEK", "peek"), (std.PLA, "pla"), (std.CU_OF, "copper"), (std.CUSN8, "bronze")):
-        if m.startswith(prefix):
-            return f"material.{t}"
-    raise BuildError(f"{p.name}: no colour for material {m!r}")
+    return material_token(p.family, p.variant, stage, material(p, stage))
 
 
 def colour(p, b):

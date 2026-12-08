@@ -60,8 +60,9 @@ def drawings(family, variants, out):
         raise BuildError(f"drawings failed (exit {run.returncode}):\n{run.stdout[-1500:]}\n{run.stderr[-1500:]}")
 
 
-def render(step, path):
-    """WebP render of a STEP with bac-cad-preview (bac-utils); False if the tool is missing"""
+def render(step, path, colour=None):
+    """WebP render of a STEP with bac-cad-preview (bac-utils); False if the tool is missing. STEP files from
+    export.step carry no colours, so ``colour`` (hex) paints the part in its material's colour"""
     mode = settings.env_choice("RENDERS", ["auto", "yes", "no"], "auto")
     tool = shutil.which("bac-cad-preview")
     if mode == "no" or (mode == "auto" and not tool):
@@ -70,7 +71,8 @@ def render(step, path):
         raise BuildError("RENDERS=yes, but bac-cad-preview is not on the PATH (bac-utils tools/bac-cad-preview)")
     tmp = tempfile.mkdtemp()
     try:
-        run = subprocess.run([tool, step, "--out-dir", tmp], capture_output=True, text=True, errors="replace")
+        cmd = [tool, step, "--out-dir", tmp] + (["--color", colour] if colour else [])
+        run = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
         made = [f for f in os.listdir(tmp) if f.endswith(".webp")]
         if run.returncode or not made:
             raise BuildError(f"bac-cad-preview failed on {os.path.basename(step)}:\n{run.stderr[-1500:]}")
@@ -213,7 +215,12 @@ def release(family, tag, variants, out, growth, prints, record):
     pic = f"bac-{tag}-render.webp"
     it = next(i for i in items if i[0] == first)
     src = it[5][0] if it[2] == "print" else it[3]  # print file renders in the printed-part red
-    if render(os.path.join(out, src), os.path.join(out, pic)):
+    colour = None
+    if it[2] != "print":  # printed parts render from the 3MF in the printed-part red
+        from bac_structure.assembly import TOKENS, material_token
+
+        colour = TOKENS[material_token(family, first, it[1])][0]
+    if render(os.path.join(out, src), os.path.join(out, pic), colour):
         files.append((pic, f"{std.title(family)} {first}: render"))
     else:
         say(f"  no render for {tag} (bac-cad-preview not on the PATH)")
