@@ -1,3 +1,0 @@
-This is the prototype quality control spreadsheet for structural parts discussed in [s02e12]().
-
-Unfortunately, Google Sheets does not provide an easy way to export sheets including their associated scripts. So after importing the .xlsx to Google Sheets, you will have to go to Extensions > App Scripts and paste in the contents of Code.gs. After that, click the three-dot-menu on the "Save" button, assign script and input "saveQC" (without quotation marks). This should re-link the script to the button. Google Sheets will ask for your permission before running the script for the first time.

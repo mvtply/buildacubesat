@@ -1,6 +1,6 @@
 # Build a CubeSat – Documentation
 
-Documentation for the Build a CubeSat (BAC) project: the source of the docs site, [docs.buildacubesat.space](https://docs.buildacubesat.space), and the document templates the other repositories use.
+Documentation for the Build a CubeSat (BAC) project: the source of the docs site, [docs.buildacubesat.space](https://docs.buildacubesat.space).
 
 The site is being filled ahead of the Dev Kit v1 release. A page that is not written yet says so.
 
@@ -18,11 +18,7 @@ Subscribe to the [YouTube channel](https://www.youtube.com/@buildacubesat) for p
 | `mkdocs.yml` | The configuration of the site and its navigation |
 | `overrides/` | The BAC symbol, as the icon in the site header; three theme partials (eyebrow above the title, Lucide date icons, one-line footer) |
 | `ext/` | Not in git: the checkout of bac-hardware that pages pull text from, and `ext/boards/`, the release summaries as the build prepares them |
-| `templates/` | Templates for board READMEs, release summaries, and fabrication and assembly instructions |
 | `content/` | Working files of the video episodes |
-| `production/` | Quality control material |
-| `store/` | The Dev Kit v1 product sheet |
-| `archive/` | Superseded documents |
 
 ## Building the Site
 

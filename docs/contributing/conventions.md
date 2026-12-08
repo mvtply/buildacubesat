@@ -18,4 +18,4 @@ The conventions are written down once, in the guides in [bac-design]({{ links.gu
 
 ## Templates
 
-The templates for board READMEs, release summaries, and fabrication and assembly instructions are in the [templates folder of bac-docs]({{ links.templates }}).
+The templates for board READMEs, release summaries, and fabrication and assembly instructions are in bac-design, in [`templates/hardware/`]({{ links.templates }}).
