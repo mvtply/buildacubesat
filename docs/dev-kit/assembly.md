@@ -14,8 +14,8 @@ Before you start, read [Safety](safety.md), and fit the processor boards and the
 | Zp end | End Frame | – |
 | Zp end | Utility Breadboard | Interconnect 20 mm |
 | Zp end | [{{ boards["mcu-micromod-carrier"].name }}](../reference/boards/mcu-micromod-carrier.md), small node 1 | Interconnect 20 mm |
-| Zp end | [{{ boards["mcu-micromod-carrier"].name }}](../reference/boards/mcu-micromod-carrier.md), small node 2 | Interconnect 20 mm |
-| Center | [{{ boards["eps-main-board"].name }}](../reference/boards/eps-main-board.md), with the [buck](../reference/boards/eps-buck-module.md) and [charger](../reference/boards/eps-charger-module.md) modules on it | Interconnect 40 mm, through the EPS bay |
+| Zp end | [{{ boards["mcu-micromod-carrier"].name }}](../reference/boards/mcu-micromod-carrier.md), small node 2 | Interconnect 25 mm |
+| Center | [{{ boards["eps-main-board"].name }}](../reference/boards/eps-main-board.md), with the [buck](../reference/boards/eps-buck-module.md) and [charger](../reference/boards/eps-charger-module.md) modules on it | Interconnect 45 mm, through the EPS bay |
 | Center | EPS Bay with its inserts and standoffs, the [battery contact PCBs](../reference/boards/eps-battery-contact.md) and the cells (or the 18650 dummies) | – |
 | Zm end | [{{ boards["sbc-cm5-carrier"].name }}](../reference/boards/sbc-cm5-carrier.md), the large node | Interconnect 20 mm |
 | Zm end | Utility Breadboard | – |
