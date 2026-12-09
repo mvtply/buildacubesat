@@ -1,6 +1,21 @@
 nohup.out
-*.step
-*.pdf
-fabrication/
 __pycache__/
+.ruff_cache/
+
+# Generated outputs that don't go into git
+fabrication/
+boards/
+*.step
+*.stl
+*.3mf
+*.pdf
+*.FCBak
+
+# freecad26/: part and assembly FreeCAD files, report.md and release summaries are tracked;
+# release artifacts, local reports and deviation notes are not
+freecad26/*/deviation.md
+freecad26/*/releases/*/
+!freecad26/*/releases/*.md
+
+# Old single deviation file, split into freecad26/<part>/deviation.md
 DEVIATION.md

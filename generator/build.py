@@ -13,10 +13,14 @@ CONFIG    assembly configs in generator/assemblies, by name (full/<name> for ful
 VARIANT   one variant, a comma-separated list, or "all" (default)
 FINISH    none (finished sizes, default) | dev | flight (anodise per part, see std.ANODISE) | a coating in µm
 GROWTH    share of the coating that grows outward, 0..1 (default 0.5)
-FORMATS   step, stl, 3mf, fcstd (default step; fcstd holds the solid only, no parameters; assemblies: step,fcstd,
-          coloured by material, which starts the FreeCAD GUI offscreen; FREECAD_GUI if it isn't next to freecadcmd)
-          files are named bac-<part>-<variant>-<vNrM>[-<finish>]-model.<ext>
-OUT       output folder (default ./fabrication)
+FORMATS   step, stl, 3mf, fcstd (default step,fcstd). fcstd: the part file freecad26/<part>/<stem>.FCStd (finished
+          sizes, the solid only, no parameters, coloured by material; written only if its geometry changed); the
+          others go to OUT as bac-<part>-<variant>-<vNrM>[-<finish>]-model.<ext>. Assemblies: step,fcstd into
+          freecad26/assembly-<config>/: a FreeCAD file of links to the part files and boards/ (tracked), report.md,
+          the STEP (gitignored). Colours and STEP of assemblies start the FreeCAD GUI offscreen (FREECAD_GUI if it
+          isn't next to freecadcmd); PAINT=no skips that, REPAINT=yes colours unchanged part files too
+OUT       output folder for step/stl/3mf (default ./fabrication); assemblies: the folder above assembly-<config>/
+          (default ./freecad26)
 CHECK     run the part checks on the finished geometry (default yes); a variant that is released (see
           release.py) must also match its fingerprint in generator/fingerprints
 """
@@ -34,7 +38,7 @@ from bac_cad import export, settings  # noqa: E402
 from bac_cad.geom import BuildError  # noqa: E402
 from bac_cad.run import guarded, say  # noqa: E402
 
-from bac_structure import parts, released, std  # noqa: E402
+from bac_structure import files, parts, released, std  # noqa: E402
 
 
 def assemblies(out, formats):
@@ -51,10 +55,12 @@ def assemblies(out, formats):
     names = wanted
     failed, jobs = [], []
     for n in names:
-        problems, job = assembly.write(os.path.join(folder, f"{n}.toml"), out, formats, say)
+        problems, js = assembly.write(os.path.join(folder, f"{n}.toml"), out, formats, say)
         failed += [f"{n}: {m}" for m in problems]
-        jobs += [job] if job else []
-    assembly.paint(jobs, say)
+        jobs += js
+    jobs = sorted(jobs, key=lambda j: "export_root" in j)  # part files first: the assemblies show their colours
+    if settings.env_bool("PAINT", True):
+        assembly.paint(jobs, say)
     if failed:
         raise BuildError(f"{len(failed)} assembly check(s) failed")
     return len(names)
@@ -64,7 +70,7 @@ def main():
     t0 = time.time()
     if settings.env_str("PART", "rail") == "assembly":
         formats = settings.env_list("FORMATS", ["step", "fcstd"])
-        out = settings.env_str("OUT", os.path.normpath(os.path.join(_here, "..", "fabrication")))
+        out = settings.env_str("OUT", files.FREECAD)
         os.makedirs(out, exist_ok=True)
         n = assemblies(out, formats)
         say(f"DONE {n} assembly config(s) in {time.time() - t0:.0f} s")
@@ -74,11 +80,11 @@ def main():
     variants = family.VARIANTS if wanted == ["all"] else wanted
     stage = settings.env_str("FINISH", "none").strip().lower()
     growth = settings.env_float("GROWTH", 0.5)
-    formats = settings.env_list("FORMATS", ["step"])
+    formats = settings.env_list("FORMATS", ["step", "fcstd"])
     out = settings.env_str("OUT", os.path.normpath(os.path.join(_here, "..", "fabrication")))
     os.makedirs(out, exist_ok=True)
     say(f"BUILD {family.NAME}  finish {stage}  -> {out}")
-    failed = []
+    failed, jobs = [], []
     prints = released.load(family)
     for v in variants:
         t = time.time()
@@ -94,7 +100,14 @@ def main():
             elif fmt == "3mf":
                 export.threemf(shape, path)
             elif fmt == "fcstd":
-                export.document(path, [(stem, shape)])
+                if not finish.is_nominal:
+                    continue  # the part file holds the finished sizes only
+                fpath, written = files.write_part(family, v, shape)
+                say(f"  {os.path.relpath(fpath, files.ROOT)} {'written' if written else 'unchanged'}")
+                if written or settings.env_bool("REPAINT", False):
+                    from bac_structure import assembly
+
+                    jobs.append(assembly.part_job(fpath, family, v))
             else:
                 raise BuildError(f"unknown format {fmt!r}")
         problems = []
@@ -105,6 +118,10 @@ def main():
         for msg in problems:
             say(f"  CHECK FAILED {msg}")
         failed += [f"{v}: {m}" for m in problems]
+    if jobs and settings.env_bool("PAINT", True):
+        from bac_structure import assembly
+
+        assembly.paint(jobs, say)
     if failed:
         raise BuildError(f"{len(failed)} check(s) failed")
     say(f"DONE {len(variants)} variant(s) in {time.time() - t0:.0f} s")

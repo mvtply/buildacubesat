@@ -350,4 +350,4 @@ def check(shape, variant, p=P):
 
 
 def docs_url(variant):
-    return f"https://bac.page/{NAME}-{variant}-{VERSION}"
+    return f"https://bac.page/eps-bay-insert-{VERSION}"  # short tag (bac.page 24 characters)

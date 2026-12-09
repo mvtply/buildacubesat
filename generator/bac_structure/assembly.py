@@ -695,9 +695,170 @@ def document(path, stem, b):
         App.closeDocument(doc.Name)
 
 
+# ---------------- linked FreeCAD file ----------------
+_ROTS = []  # the 24 axis-aligned rotations, for finding where a part file's shape sits in the assembly
+
+
+def _rotations():
+    import itertools
+
+    from FreeCAD import Matrix
+
+    if not _ROTS:
+        for perm in itertools.permutations(range(3)):
+            for signs in itertools.product((1, -1), repeat=3):
+                rows = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+                for i in range(3):
+                    rows[i][perm[i]] = signs[i]
+                m = Matrix()
+                m.A11, m.A12, m.A13 = rows[0]
+                m.A21, m.A22, m.A23 = rows[1]
+                m.A31, m.A32, m.A33 = rows[2]
+                if abs(m.determinant() - 1) < 1e-9:
+                    _ROTS.append(m)
+    return _ROTS
+
+
+def link_placement(canon, inst, tol=1e-3):
+    """placement that moves the part file's shape onto the placed instance (axis-aligned turns and a move: all the
+    slot handlers place parts that way), checked on the instance's vertices; None if there is none"""
+    from FreeCAD import Matrix, Placement
+
+    bi = inst.BoundBox
+    pts = [v.Point for v in inst.Vertexes]
+    for m in _rotations():
+        t = canon.copy()
+        t.transformShape(m, True)
+        tb = t.BoundBox
+        if max(abs(tb.XLength - bi.XLength), abs(tb.YLength - bi.YLength), abs(tb.ZLength - bi.ZLength)) > tol:
+            continue
+        d = V(bi.XMin - tb.XMin, bi.YMin - tb.YMin, bi.ZMin - tb.ZMin)
+        t.translate(d)
+        tv = [v.Point for v in t.Vertexes]
+        if all(min((p - q).Length for q in tv) < tol for p in pts[:: max(1, len(pts) // 80)]):
+            mm = Matrix(m)
+            mm.move(d)
+            return Placement(mm)
+    return None
+
+
+def _feature_name(path):
+    """internal name of the part file's Part::Feature (export.document names it after the file)"""
+    doc = App.openDocument(path, True)
+    try:
+        return next(o.Name for o in doc.Objects if o.TypeId == "Part::Feature")
+    finally:
+        App.closeDocument(doc.Name)
+
+
+def _manifest(entries):
+    import json
+
+    return json.dumps(entries, separators=(",", ":"), sort_keys=True)
+
+
+def linked(path, stem, b, say):
+    """the assembly as a FreeCAD file of App::Links to the part files (freecad26/<part>/) and the board files (boards/),
+    relative paths; a part with a [colours] override goes in as its own copy (colours live in the GUI view providers,
+    so a link can't carry one headless). Written only when the links change. Returns (written, new part files)."""
+    from . import files
+
+    canon, entries, new_parts = {}, [], []
+    for p in b.parts:
+        if p.board:
+            target = files.board_file(p.board["step"])
+            if not os.path.isfile(target):
+                raise BuildError(f"{p.name}: {target} missing: run generator/tools/fetch_boards.py")
+            pl = board_placement(p.board["at"], p.board["rotate"], p.board.get("tilt", 0))
+            entries.append({"label": label(p, b), "file": target, "object": "Board", "placement": _pl(pl)})
+            continue
+        if any(p.name.startswith(k) for k in b.colours):
+            entries.append({"label": label(p, b), "copy": True, "volume": round(p.shape.Volume, 4)})
+            continue
+        key = (p.family.NAME, p.variant)
+        if key not in canon:
+            fpath, written = files.write_part(p.family, p.variant)
+            if written or os.environ.get("REPAINT", "").lower() in ("1", "yes", "true"):
+                new_parts.append((fpath, p.family, p.variant))
+            canon[key] = (fpath, p.family.build(p.variant), _feature_name(fpath))
+        fpath, shape, _name = canon[key]
+        pl = link_placement(shape, p.shape)
+        if pl is None:
+            raise BuildError(f"{p.name}: no axis-aligned placement maps its part file onto it")
+        entries.append(
+            {"label": label(p, b), "file": fpath, "object": canon[key][2], "placement": _pl(pl), "ref": bool(p.ref)}
+        )
+    rel = [dict(e, file=os.path.relpath(e["file"], os.path.dirname(path))) if "file" in e else e for e in entries]
+    manifest = _manifest(rel)
+    if os.path.isfile(path):
+        doc = App.openDocument(path, True)
+        try:
+            top = doc.getObject("Assembly")
+            same = top is not None and getattr(top, "Manifest", None) == manifest
+        finally:
+            App.closeDocument(doc.Name)
+        if same:
+            return False, new_parts
+        os.remove(path)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    doc = App.newDocument(stem.replace("-", "_").replace(".", "_"))
+    try:
+        doc.saveAs(path)  # links to other files need a saved owner, for the relative paths
+        top = doc.addObject("App::Part", "Assembly")
+        top.Label = stem
+        top.addProperty("App::PropertyString", "Manifest", "bac", "links of this file, to skip unchanged rewrites")
+        top.Manifest = manifest
+        refs = doc.addObject("App::Part", "Reference")
+        refs.Label = "Reference bodies (not made)"
+        docs = {}
+        for e, p in zip(entries, [q for q in b.parts], strict=True):
+            if e.get("copy"):
+                o = doc.addObject("Part::Feature", "P")
+                o.Label = e["label"]
+                o.Shape = p.shape
+                top.addObject(o)
+                continue
+            if e["file"] not in docs:
+                docs[e["file"]] = App.openDocument(e["file"], True)
+            o = doc.addObject("App::Link", "L")
+            o.Label = e["label"]
+            target = docs[e["file"]].getObject(e["object"])
+            if target is None:
+                raise BuildError(f"{e['label']}: no object {e['object']} in {e['file']}")
+            o.LinkedObject = target
+            o.Placement = _placement(e["placement"])
+            (refs if e.get("ref") else top).addObject(o)
+        doc.recompute()
+        doc.save()
+    finally:
+        App.closeDocument(doc.Name)
+        for d in list(App.listDocuments().values()):
+            App.closeDocument(d.Name)
+    return True, new_parts
+
+
+def _pl(pl):
+    return [round(v, 6) for v in pl.toMatrix().A]
+
+
+def _placement(a):
+    from FreeCAD import Matrix, Placement
+
+    return Placement(Matrix(*a))
+
+
+def part_job(path, family, variant):
+    """paint job for a part file: its material colour (the flight colour, as the release renders)"""
+    st = "flight" if "flight" in std.stages(family, variant) else std.stages(family, variant)[0]
+    hexa, t = TOKENS[material_token(family, variant, st)]
+    rgb = [int(hexa[i : i + 2], 16) / 255 for i in (1, 3, 5)] + [t]
+    return {"fcstd": path, "keep": True, "step": None, "colours": {std.stem(family, variant): rgb}, "skip": []}
+
+
 def write(cfg_path, out, formats, say):
-    """build, check and report one config; returns (failures, paint job or None). The files are coloured by
-    paint(), which needs the FreeCAD GUI."""
+    """build, check and report one config into freecad26/assembly-<config>/ (or OUT/assembly-<config>/): the linked
+    FreeCAD file and report.md (tracked), the STEP (gitignored). Returns (failures, paint jobs): the colours and the
+    STEP need the FreeCAD GUI (paint())."""
     name = os.path.splitext(os.path.basename(cfg_path))[0]
     with open(cfg_path, "rb") as f:
         cfg = tomllib.load(f)
@@ -710,21 +871,29 @@ def write(cfg_path, out, formats, say):
     rows, total, cog = mass(b)
     full = os.path.basename(os.path.dirname(os.path.abspath(cfg_path))) == "full"
     stem = f"bac-{name}-assembly" if full else f"bac-{name}-structure-assembly"
+    folder = os.path.join(out, f"assembly-{name}" if full else f"assembly-{name}-structure")  # same config names
+    os.makedirs(folder, exist_ok=True)
     real = [p for p in b.parts if not p.ref]
-    job = None
-    if "step" in formats or "fcstd" in formats:
-        keep = "fcstd" in formats
-        path = os.path.join(out, f"{stem}.fcstd") if keep else os.path.join(out, f".{stem}-paint.fcstd")
-        document(path, stem, b)
-        job = {
-            "fcstd": path,
-            "keep": keep,
-            "step": os.path.join(out, f"{stem}.step") if "step" in formats else None,
-            "colours": {label(p, b): rgbt(p, b) for p in b.parts},
-            "skip": [label(p, b) for p in b.parts if p.ref],
-            "boards": {label(p, b): p.board for p in b.parts if p.board},
-        }
-    with open(os.path.join(out, f"{stem}-report.md"), "w", encoding="utf-8") as f:
+    jobs = []
+    if "fcstd" in formats or "step" in formats:
+        path = os.path.join(folder, f"{stem}.FCStd")
+        written, new_parts = linked(path, stem, b, say)
+        jobs += [part_job(*np) for np in new_parts]
+        overrides = {label(p, b): rgbt(p, b) for p in b.parts if any(p.name.startswith(k) for k in b.colours)}
+        step = os.path.join(folder, f"{stem}.step") if "step" in formats else None
+        if written or step:
+            jobs.append(
+                {
+                    "fcstd": path,
+                    "keep": True,
+                    "save": written and bool(overrides),
+                    "step": step,
+                    "colours": overrides,
+                    "skip": [],
+                    "export_root": "Assembly",
+                }
+            )
+    with open(os.path.join(folder, "report.md"), "w", encoding="utf-8") as f:
         f.write(report(name, b, failures, screws, rows, total, cog, full))
     warn = [r for r in screws if "error" in r or "warning" in r]
     say(
@@ -735,7 +904,7 @@ def write(cfg_path, out, formats, say):
         say(f"  CHECK FAILED {msg}")
     for r in warn:
         say(f"  SCREW {r['name']}: {r.get('error') or r['warning']}")
-    return failures, job
+    return failures, jobs
 
 
 def gui_binary():
@@ -767,7 +936,7 @@ def paint(jobs, say):
         say(line)
     os.remove(path)
     for job in jobs:
-        if not job["keep"]:
+        if not job.get("keep", True):
             os.remove(job["fcstd"])
     if run.returncode:
         raise BuildError(f"colouring failed (exit {run.returncode}):\n{run.stderr[-2000:]}")

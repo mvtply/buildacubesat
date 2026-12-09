@@ -5,7 +5,8 @@ takes them from there. build.py starts it after the assemblies are built:
     PAINT_JOBS=jobs.json QT_QPA_PLATFORM=offscreen freecad generator/tools/paint.py
 
 jobs.json: [{"fcstd": path, "step": path or null, "colours": {label: [r, g, b, transparency]}, "skip": [label],
-"boards": {label: {"step": path, "at": [x, y, z], "rotate": degrees, "tilt": degrees}}}]
+"boards": {label: {"step": path, "at": [x, y, z], "rotate": degrees, "tilt": degrees}}, "save": true,
+"export_root": object name (a linked assembly: export its App::Part)}, or {"convert": board STEP, "fcstd": path}]
 Saves each FCStd with the colours and writes the STEP from it, without the "skip" objects (reference bodies). A board
 is read again from its STEP with the GUI importer, which keeps the KiCad colours, and replaces its plain solid.
 """
@@ -88,8 +89,31 @@ def board(doc, o, b):
     return part
 
 
+def convert(job):
+    """board STEP -> FreeCAD file with the KiCad colours (GUI importer), its parts in one App::Part "Board" """
+    doc = FreeCAD.newDocument("board")
+    try:
+        ImportGui.insert(job["convert"], doc.Name)
+        roots = [o for o in doc.Objects if not o.InList]
+        part = doc.addObject("App::Part", "Board")
+        part.Label = os.path.splitext(os.path.basename(job["convert"]))[0]
+        for o in roots:
+            part.addObject(o)
+        doc.recompute()
+        tmp = os.path.join(tempfile.mkdtemp(), os.path.basename(job["fcstd"]))
+        doc.saveAs(tmp)
+    finally:
+        FreeCAD.closeDocument(doc.Name)
+    shutil.move(tmp, job["fcstd"])
+    os.rmdir(os.path.dirname(tmp))
+    say(f"CONVERT {os.path.basename(job['fcstd'])}")
+
+
 def paint(job):
+    if "convert" in job:
+        return convert(job)
     doc = FreeCAD.openDocument(job["fcstd"])
+    tmp = None
     try:
         objs, boards = [], []
         for o in list(doc.Objects):
@@ -105,17 +129,22 @@ def paint(job):
                 objs.append(o)
         objs += [board(doc, o, job["boards"][o.Label]) for o in boards]
         doc.recompute()
+        if job.get("export_root"):  # a linked assembly: its App::Part with the links (reference bodies sit outside it)
+            objs = [doc.getObject(job["export_root"])]
         if job["step"]:
             ImportGui.export(objs, job["step"])
             edge_colours(job["step"])
-        # save() over the file would leave an .FCBak backup: save under the same name in a temporary folder
-        tmp = os.path.join(tempfile.mkdtemp(), os.path.basename(job["fcstd"]))
-        doc.saveAs(tmp)
+        if job.get("save", True):
+            # save() over the file would leave an .FCBak backup: save under the same name in a temporary folder
+            tmp = os.path.join(tempfile.mkdtemp(), os.path.basename(job["fcstd"]))
+            doc.saveAs(tmp)
     finally:
-        FreeCAD.closeDocument(doc.Name)
-    shutil.move(tmp, job["fcstd"])
-    os.rmdir(os.path.dirname(tmp))
-    say(f"PAINT {os.path.basename(job['fcstd'])}")
+        for d in list(FreeCAD.listDocuments().values()):
+            FreeCAD.closeDocument(d.Name)
+    if tmp:
+        shutil.move(tmp, job["fcstd"])
+        os.rmdir(os.path.dirname(tmp))
+    say(f"PAINT {os.path.basename(job['fcstd'])}" + (f" -> {os.path.basename(job['step'])}" if job["step"] else ""))
 
 
 def main():

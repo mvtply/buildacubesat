@@ -5,6 +5,8 @@ CDS = CubeSat Design Specification Rev. 14.1 (2022-02-09). Section numbers are g
 from the text; page references still to be checked against the PDF.
 """
 
+import re
+
 from bac_cad.finish import Finish
 
 # ---------------- CDS 14.1 ----------------
@@ -152,6 +154,22 @@ def finish_text(family, variant, stage):
 def version(family, variant):
     vs = getattr(family, "VERSIONS", None)
     return vs[variant] if vs and variant in vs else family.VERSION
+
+
+FREECAD_MAJOR = 26  # the FreeCAD version the files are written with: folder freecad26/ (FreeCAD 26.3)
+
+
+def folder(family, variant):
+    """the part's folder under freecad26/: its release tag without the version"""
+    return re.sub(r"-v\d+r\d+$", "", release(family, variant))
+
+
+def tag_version(tag):
+    """vNrM at the end of a release tag"""
+    m = re.search(r"-(v\d+r\d+)$", tag)
+    if not m:
+        raise ValueError(f"release tag {tag!r} ends in no vNrM")
+    return m[1]
 
 
 def release(family, variant):

@@ -89,4 +89,4 @@ def check(shape, variant, p=P):
 
 def docs_url(variant):
     """one release and docs page for all variants: a change to one is made to all"""
-    return f"https://bac.page/{NAME}-{VERSION}"
+    return f"https://bac.page/eps-bay-standoff-{VERSION}"  # short tag (bac.page 24 characters)

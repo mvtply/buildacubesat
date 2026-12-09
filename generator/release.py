@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
 """Build the files of a release, one folder per tag: models, drawings, ordering instructions and a render to
-upload, plus RELEASE-SUMMARY.md (draft of releases/<tag>.md), DFM-REPORT.md and SHA256SUMS, which stay here.
+upload (artifacts/), plus the draft of releases/<vNrM>.md, and dfm-report.md and sha256sums, which stay local.
 
 Run from the repository root with FreeCAD's command-line interpreter:
 
@@ -9,10 +9,12 @@ Run from the repository root with FreeCAD's command-line interpreter:
 
 PART      part family
 VARIANT   variants, or "all" (default); the variants that share a release tag are always built together
-OUT       output folder (default ./fabrication/release); files go to OUT/<tag>/
+OUT       output folder (default ./freecad26); files go to OUT/<part>/releases/<vNrM>/: the release files in
+          artifacts/ (attach exactly these to the Codeberg release), dfm-report.md and sha256sums next to it, and the
+          summary draft as OUT/<part>/releases/<vNrM>.md (kept if it exists: then releases/<vNrM>/summary-draft.md)
 RECORD    no (default) | yes | only: store the geometry fingerprints in generator/fingerprints/<part>.json; do
           this when you tag, one tag per run. "only" writes no files: it checks that the models already in
-          OUT/<tag> have this geometry and records it, so the files you checked are the ones you upload.
+          the release's artifacts/ have this geometry and records it, so the files you checked are the ones you upload.
           A recorded variant whose geometry differs fails the build: bump its version instead
 DRAWINGS  yes (default) | no; drawings start the FreeCAD GUI offscreen (FREECAD_GUI if it isn't next to freecadcmd)
 RENDERS   auto (default: if bac-cad-preview is on the PATH) | yes | no; one render per tag, of its first variant
@@ -20,7 +22,7 @@ RENDERS   auto (default: if bac-cad-preview is on the PATH) | yes | no; one rend
 GROWTH    share of the anodise coating that grows outward (default 0.5)
 
 Tags: a family whose variants always change together has one tag for all of them (docs_url without the
-variant); see the release checklist in bac-design. A part with open DFM findings still builds; DFM-REPORT.md
+variant); see the release checklist in bac-design. A part with open DFM findings still builds; dfm-report.md
 lists them, and the run ends with their count.
 """
 
@@ -44,7 +46,9 @@ from bac_cad import export, fingerprint, settings  # noqa: E402
 from bac_cad.geom import BuildError  # noqa: E402
 from bac_cad.run import guarded, say  # noqa: E402
 
-from bac_structure import dfm, ordering, parts, released, std  # noqa: E402
+from bac_structure import dfm, files, ordering, parts, released, std  # noqa: E402
+
+_root = files.ROOT
 
 WHAT = {"step": "3D model", "3mf": "print file", "stl": "print file (mesh)"}
 
@@ -151,7 +155,7 @@ def record_only(family, variants, out, growth, prints):
     for v in variants:
         problems += [f"{v}: {m}" for m in family.check(family.build(v, std.Finish.NONE), v)]
     for stem, shape in models(family, variants, growth):
-        path = os.path.join(out, f"{stem}-model.step")
+        path = os.path.join(out, "artifacts", f"{stem}-model.step")
         if not os.path.isfile(path):
             problems.append(f"{stem}: {path} is missing, run release.py without RECORD first")
             continue
@@ -166,8 +170,9 @@ def record_only(family, variants, out, growth, prints):
 
 
 def release(family, tag, variants, out, growth, prints, record):
-    """build one tag into ``out``; returns (problems, open DFM findings)"""
-    os.makedirs(out, exist_ok=True)
+    """build one tag into ``out`` (freecad26/<part>/releases/<vNrM>/); returns (problems, open DFM findings)"""
+    art = os.path.join(out, "artifacts")
+    os.makedirs(art, exist_ok=True)
     problems, items, files, dfm_rows, drawn = [], [], [], [], []
     accepted = getattr(family, "DFM_ACCEPTED", {})
     for v in variants:
@@ -187,7 +192,7 @@ def release(family, tag, variants, out, growth, prints, record):
                 if name in done:
                     continue
                 done.add(name)
-                write(fmt, shape, os.path.join(out, name), stem)
+                write(fmt, shape, os.path.join(art, name), stem)
                 note = {"dev": ", for Type II", "flight": ", for flight"}.get(fin.tag(), "") if fmt == "step" else ""
                 files.append((name, f"{title}: {WHAT[fmt]}{note}"))
                 if fmt == "step":
@@ -207,8 +212,8 @@ def release(family, tag, variants, out, growth, prints, record):
         if any(i[0] == v and i[2] == "cnc" for i in items):
             dfm_rows.append((title, dfm.findings(nominal), accepted))
     if drawn and settings.env_bool("DRAWINGS", True):
-        drawings(family, list(dict.fromkeys(drawn)), out)
-        missing = [n for n, _w in files if n.endswith(".pdf") and not os.path.isfile(os.path.join(out, n))]
+        drawings(family, list(dict.fromkeys(drawn)), art)
+        missing = [n for n, _w in files if n.endswith(".pdf") and not os.path.isfile(os.path.join(art, n))]
         problems += [f"drawing {n} was not written" for n in missing]
     first = getattr(family, "RENDER_VARIANT", variants[0])
     first = first if first in variants else variants[0]
@@ -222,30 +227,34 @@ def release(family, tag, variants, out, growth, prints, record):
         stages = [i[1] for i in items if i[0] == first]
         stage = "flight" if "flight" in stages else stages[0]  # flight colours (black rails), Manuel 2026-12-08
         colour = TOKENS[material_token(family, first, stage)][0]
-    if render(os.path.join(out, src), os.path.join(out, pic), colour):
+    if render(os.path.join(art, src), os.path.join(art, pic), colour):
         files.append((pic, f"{std.title(family)} {first}: render"))
     else:
         say(f"  no render for {tag} (bac-cad-preview not on the PATH)")
     date = time.strftime("%Y-%m-%d")
     hows = {i[2] for i in items}
-    docs = {}
+    docs = {}  # path -> text
     if hows - {"none"}:
         name = f"bac-{tag}-{'pcbway-ordering' if 'cnc' in hows else 'printing'}.md"
         files.append((name, "Ordering instructions" if "cnc" in hows else "Printing instructions"))
-        docs[name] = ordering.ordering(tag, family, items, files, date, growth)
+        docs[os.path.join(art, name)] = ordering.ordering(tag, family, items, files, date, growth)
     if dfm_rows:
-        docs["DFM-REPORT.md"] = ordering.dfm_report(tag, dfm_rows, date)
-    docs["RELEASE-SUMMARY.md"] = ordering.summary(tag, family, variants, items, files, date)
-    for name, text in docs.items():
-        with open(os.path.join(out, name), "w", encoding="utf-8") as f:
+        docs[os.path.join(out, "dfm-report.md")] = ordering.dfm_report(tag, dfm_rows, date)
+    summary = out + ".md"  # releases/<vNrM>.md, tracked: never overwrite a summary that is being filled in
+    if os.path.isfile(summary):
+        summary = os.path.join(out, "summary-draft.md")
+        say(f"  {os.path.relpath(out + '.md', _root)} exists: draft in {os.path.relpath(summary, _root)}")
+    docs[summary] = ordering.summary(tag, family, variants, items, files, date)
+    for path, text in docs.items():
+        with open(path, "w", encoding="utf-8") as f:
             f.write(text)
     sums = []
     for name in sorted(n for n, _w in files):
-        path = os.path.join(out, name)
+        path = os.path.join(art, name)
         if os.path.isfile(path):
             with open(path, "rb") as f:
                 sums.append(f"{hashlib.sha256(f.read()).hexdigest()}  {name}")
-    with open(os.path.join(out, "SHA256SUMS"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out, "sha256sums"), "w", encoding="utf-8") as f:
         f.write("\n".join(sums) + "\n")
     opened = [f"{n}: {f}" for n, found, acc in dfm_rows for f in found if not any(k in f for k in acc)]
     return problems, opened
@@ -255,7 +264,7 @@ def main():
     t0 = time.time()
     family = parts.get(settings.env_str("PART", "rail"))
     wanted = settings.env_list("VARIANT", ["all"])
-    root = settings.env_str("OUT", os.path.normpath(os.path.join(_here, "..", "fabrication", "release")))
+    root = settings.env_str("OUT", files.FREECAD)
     record = settings.env_choice("RECORD", ["no", "yes", "only"], "no")
     growth = settings.env_float("GROWTH", 0.5)
     prints = released.load(family)
@@ -271,11 +280,13 @@ def main():
         raise BuildError(f"RECORD takes one tag per run, set VARIANT to the variants of one tag ({which})")
     failed, opened = [], 0
     for tag in picked:
-        say(f"RELEASE {tag}  -> {os.path.join(root, tag)}")
+        v0 = tags[tag][0]
+        out = os.path.join(root, std.folder(family, v0), "releases", std.tag_version(tag))
+        say(f"RELEASE {tag}  -> {os.path.relpath(out, _root) if out.startswith(_root) else out}")
         if record == "only":
-            problems, found = record_only(family, tags[tag], os.path.join(root, tag), growth, prints), []
+            problems, found = record_only(family, tags[tag], out, growth, prints), []
         else:
-            problems, found = release(family, tag, tags[tag], os.path.join(root, tag), growth, prints, record == "yes")
+            problems, found = release(family, tag, tags[tag], out, growth, prints, record == "yes")
         for msg in problems:
             say(f"  CHECK FAILED {msg}")
         for msg in found:
