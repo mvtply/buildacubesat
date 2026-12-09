@@ -27,7 +27,7 @@ Development hardware will be available as part of Dev Kit v1 in December 2026: [
 * **PCB Mounting** – Mezzanine PCB outlines, board edge cuts (side panels, deployment switch PCB, MicroMod boards, 85 mm carrier), PCB clamps, and 3D-printed PCB holders
 * **Side Panels** – Edge cuts for 1U, 1.5U, 2U, 3U and 4U panels; the panel boards themselves release from bac-hardware
 * **Inhibits** – Self-contained deployment switch (aluminum housing, PEEK actuator, bronze plunger) that fits the switch pockets at the rail ends
-* **Prototyping Tools** – Module volumes and deployment switch volume
+* **Prototyping Tools** – Module volumes, the deployment switch and antenna volumes, the switch pocket nut insert and the 2U handling fixture
 
 ## Structure Goals
 
@@ -73,6 +73,7 @@ Manufacturing files are attached to each part's release. The parts dated 2026-12
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/eps-bay-18650-v5r5/bac-eps-bay-18650-v5r5-render.webp) | EPS Bay | `TESTING` | [eps-bay-18650-v5r5](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-18650-v5r5) (pre-release) | v5r5 | 2026-12-09 | STEP (-dev, -flight), PDF, ordering (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/eps-bay-insert-v4r2/bac-eps-bay-insert-v4r2-render.webp) | EPS Bay Insert | `TESTING` | [eps-bay-insert-v4r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-insert-v4r2) (pre-release) | v4r2 | 2026-12-09 | STEP, PDF, 3MF and STL (FDM), ordering (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/eps-bay-standoff-v3r2/bac-eps-bay-standoff-v3r2-render.webp) | EPS Bay Insert Standoff | `TESTING` | [eps-bay-standoff-v3r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-standoff-v3r2) (pre-release) | v3r2 | 2026-12-09 | STEP (PEEK, FDM), PDF, 3MF and STL (FDM), ordering (PCBWay) |
+| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/cell-dummy-18650-v1r2/bac-cell-dummy-18650-v1r2-render.webp) | Cell Dummy 18650 | `TESTING` | [cell-dummy-18650-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/cell-dummy-18650-v1r2) (pre-release) | v1r2 | 2026-12-09 | STEP, PDF, 3MF and STL (FDM), printing notes |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/eps-hs-upper-18650-v1r3/bac-eps-hs-upper-18650-v1r3-render.webp) | EPS Heatsink Upper 18650 | `TESTING` | [eps-hs-upper-18650-v1r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-hs-upper-18650-v1r3) (pre-release) | v1r3 | 2026-12-09 | STEP, PDF, ordering (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/eps-hs-lower-cm5-v1r2/bac-eps-hs-lower-cm5-v1r2-render.webp) | EPS Heatsink Lower CM5 | `TESTING` | [eps-hs-lower-cm5-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-hs-lower-cm5-v1r2) (pre-release) | v1r2 | 2026-12-09 | STEP, PDF, ordering (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-battery-contact-18650-2s2p-v2r2/bac-eps-battery-contact-18650-2s2p-v2r2-render.webp) | EPS Battery Contact PCB 18650 2S2P | `TESTING` | [eps-battery-contact-18650-2s2p-v2r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-battery-contact-18650-2s2p-v2r2) (bac-hardware) | v2r2 | 2026-11-06 | STEP, DXF and manufacturing files in bac-hardware |
@@ -104,14 +105,17 @@ Manufacturing files are attached to each part's release. The parts dated 2026-12
 
 | Render | Part | Status | Release | Version | Date | Files |
 | --- | --- | --- | --- | --- | --- | --- |
-| – | Deployment Switch | `DEVELOPMENT` | – | v1r2 | – | – |
+| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/deployment-switch-v1r2/bac-deployment-switch-v1r2-render.webp) | Deployment Switch | `TESTING` | [deployment-switch-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/deployment-switch-v1r2) (pre-release) | v1r2 | 2026-12-09 | STEP and PDF per part, 3MF and STL (actuator, FDM), volume STEP, ordering (PCBWay) |
 
 ### Prototyping Tools
 
 | Render | Part | Status | Release | Version | Date | Files |
 | --- | --- | --- | --- | --- | --- | --- |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/module-volume-v2r1/bac-module-volume-v2r1-render.webp) | Module Volumes | `TESTING` | [module-volume-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/module-volume-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP, 10 to 100 mm |
+| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/end-antenna-volume-v1r1/bac-end-antenna-volume-v1r1-render.webp) | End Antenna Volume | `TESTING` | [end-antenna-volume-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-antenna-volume-v1r1) (pre-release) | v1r1 | 2026-12-09 | STEP |
 | – | Deployment Switch Volume | `RELEASED` | [deployment-switch-volume-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/deployment-switch-volume-v1r1) | v1r1 | 2026-08-05 | STEP |
+| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/pocket-nut-insert-v1r2/bac-pocket-nut-insert-v1r2-render.webp) | Switch Pocket Nut Insert M3 FDM | `TESTING` | [pocket-nut-insert-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pocket-nut-insert-v1r2) (pre-release) | v1r2 | 2026-12-09 | STEP, PDF, 3MF and STL, printing notes |
+| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/handling-fixture-v2r1/bac-handling-fixture-v2r1-render.webp) | Handling Fixture 2U (6F case) | `TESTING` | [handling-fixture-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/handling-fixture-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP, PDF, 3MF and STL, printing notes |
 
 <!--
 ## Masses
@@ -183,7 +187,7 @@ The parts of a 2U structure with the EPS bay and the split heatsink (Dev Kit v1r
 
 ## Switch to FreeCAD
 
-The parts are made by a scripted FreeCAD model in `generator/` (FreeCAD 26.3), with the FreeCAD files in `freecad26/`. The deployment switch volume and the mezzanine PCB outlines are not in the generator yet: their latest releases are the Fusion 360 ones with `.STEP` files only, in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section. The deployment switch v1r2 comes from the generator and is not released yet.
+The parts are made by a scripted FreeCAD model in `generator/` (FreeCAD 26.3), with the FreeCAD files in `freecad26/`. The mezzanine PCB outlines and the deployment switch volume v1r1 are not in the generator: their latest releases are the Fusion 360 ones with `.STEP` files only, in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section. The deployment switch v1r2 release carries the generator's switch volume.
 
 The generator runs headless with FreeCAD's command-line interpreter, from the repository root:
 
