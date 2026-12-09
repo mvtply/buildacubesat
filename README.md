@@ -23,10 +23,10 @@ Development hardware will be available as part of Dev Kit v1 in December 2026: [
 
 * **Rails** – 1U, 1.5U, 2U, 3U and 4U
 * **End Pieces** – End cap, end frame, end frame for antenna, and end plate
-* **EPS Bay** – Bay, inserts, insert standoffs and a heatsink (WIP) for a pack of four 18650 cells; the battery contact PCBs release from bac-hardware
+* **EPS Bay** – Bay, inserts, insert standoffs and a split heatsink (in development) for a pack of four 18650 cells; the battery contact PCBs release from bac-hardware
 * **PCB Mounting** – PCB and mezzanine PCB outlines, PCB clamps, and 3D-printed PCB holders
 * **Side Panels** – Solar panels (in development) and magnetorquer PCB placeholders (1U, 1.5U, 2U and 3U; the PCBs release from bac-hardware)
-* **Inhibits** – Self-contained aluminum deployment switch that fits the switch pockets at the rail ends
+* **Inhibits** – Self-contained deployment switch (aluminum housing, PEEK actuator, bronze plunger) that fits the switch pockets at the rail ends
 * **Prototyping Tools** – Module volumes and deployment switch volume
 
 ## Structure Goals
@@ -40,7 +40,7 @@ Development hardware will be available as part of Dev Kit v1 in December 2026: [
 * No thread inserts (Helicoils, etc.)
 * No dead weight
 * Budget-friendly
-* Made of aluminum 6061-T6 with A2/304 stainless steel fasteners
+* Made mainly of aluminum 6061-T6 with A2/304 stainless steel fasteners
 
 ## Status Labels
 
@@ -62,67 +62,67 @@ Manufacturing files are attached to each part's release. The design files of all
 
 ### Rails
 
-| Part | Status | Release | Version | Date | Files |
-| --- | --- | --- | --- | --- | --- |
-| Rail 1U | `RELEASED` | [rail-1U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-1U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
-| Rail 1.5U | `RELEASED` | [rail-1.5U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-1.5U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
-| Rail 2U | `RELEASED` | [rail-2U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-2U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
-| Rail 3U | `RELEASED` | [rail-3U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-3U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
-| Rail 4U | `RELEASED` | [rail-4U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-4U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
+| Render | Part | Status | Release | Version | Date | Files |
+| --- | --- | --- | --- | --- | --- | --- |
+| – | Rail 1U | `RELEASED` | [rail-1U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-1U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
+| – | Rail 1.5U | `RELEASED` | [rail-1.5U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-1.5U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
+| – | Rail 2U | `RELEASED` | [rail-2U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-2U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
+| – | Rail 3U | `RELEASED` | [rail-3U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-3U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
+| – | Rail 4U | `RELEASED` | [rail-4U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-4U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
 
 ### EPS Bay
 
-| Part | Status | Release | Version | Date | Files |
-| --- | --- | --- | --- | --- | --- |
-| EPS Bay | `RELEASED` | [eps-bay-v4r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-v4r3) | v4r3 | 2025-09-11 | STEP, PDF, ordering (PCBWay) |
-| EPS Bay Insert | `RELEASED` | [eps-bay-insert-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-insert-v3r1) | v3r1 | 2026-06-26 | STEP, PDF, STL (FDM), ordering (PCBWay) |
-| EPS Bay Insert Standoff | `RELEASED` | [eps-bay-insert-standoff-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-insert-standoff-v3r1) | v3r1 | 2025-09-11 | STEP, PDF, STL (FDM), ordering (PCBWay) |
-| EPS Heatsink (WIP) | `TESTING` | [eps-heatsink-v1r0](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-heatsink-v1r0) (pre-release) | v1r0 | 2025-03-15 | STEP |
-| EPS Battery Contact PCB 18650 2S2P | `TESTING` | [eps-battery-contact-18650-2s2p-v2r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-battery-contact-18650-2s2p-v2r2) (bac-hardware) | v2r2 | 2026-11-06 | STEP, DXF and manufacturing files in bac-hardware |
+| Render | Part | Status | Release | Version | Date | Files |
+| --- | --- | --- | --- | --- | --- | --- |
+| – | EPS Bay | `RELEASED` | [eps-bay-v4r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-v4r3) | v4r3 | 2025-09-11 | STEP, PDF, ordering (PCBWay) |
+| – | EPS Bay Insert | `RELEASED` | [eps-bay-insert-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-insert-v3r1) | v3r1 | 2026-06-26 | STEP, PDF, STL (FDM), ordering (PCBWay) |
+| – | EPS Bay Insert Standoff | `RELEASED` | [eps-bay-insert-standoff-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-insert-standoff-v3r1) | v3r1 | 2025-09-11 | STEP, PDF, STL (FDM), ordering (PCBWay) |
+| – | EPS Heatsink (WIP) | `TESTING` | [eps-heatsink-v1r0](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-heatsink-v1r0) (pre-release) | v1r0 | 2025-03-15 | STEP |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/eps-battery-contact-18650-2s2p-v2r2/bac-eps-battery-contact-18650-2s2p-v2r2-render.webp) | EPS Battery Contact PCB 18650 2S2P | `TESTING` | [eps-battery-contact-18650-2s2p-v2r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/eps-battery-contact-18650-2s2p-v2r2) (bac-hardware) | v2r2 | 2026-11-06 | STEP, DXF and manufacturing files in bac-hardware |
 
 ### End Pieces
 
-| Part | Status | Release | Version | Date | Files |
-| --- | --- | --- | --- | --- | --- |
-| End Cap | `RELEASED` | [end-cap-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-cap-v1r1) | v1r1 | 2025-09-11 | STEP, PDF |
-| End Frame | `RELEASED` | [end-frame-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-v1r1) | v1r1 | 2025-09-11 | STEP, PDF |
-| End Frame for Antenna | `TESTING` | [end-frame-antenna-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-antenna-v1r2) (pre-release) | v1r2 | 2026-08-11 | STEP (no, single and dual bacBus), volume STEP |
-| End Plate | `RELEASED` | [end-plate-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-plate-v1r1) | v1r1 | 2025-09-11 | STEP, PDF |
+| Render | Part | Status | Release | Version | Date | Files |
+| --- | --- | --- | --- | --- | --- | --- |
+| – | End Cap | `RELEASED` | [end-cap-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-cap-v1r1) | v1r1 | 2025-09-11 | STEP, PDF |
+| – | End Frame | `RELEASED` | [end-frame-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-v1r1) | v1r1 | 2025-09-11 | STEP, PDF |
+| – | End Frame for Antenna | `TESTING` | [end-frame-antenna-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-antenna-v1r2) (pre-release) | v1r2 | 2026-08-11 | STEP (no, single and dual bacBus), volume STEP |
+| – | End Plate | `RELEASED` | [end-plate-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-plate-v1r1) | v1r1 | 2025-09-11 | STEP, PDF |
 
 ### PCB Edge Cuts and Mounting
 
-| Part | Status | Release | Version | Date | Files |
-| --- | --- | --- | --- | --- | --- |
-| PCB | `RELEASED` | [pcb-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-v3r1) | v3r1 | 2026-01-22 | STEP, DXF, PDF |
-| PCB Mezzanine with Standoff Mount | `TESTING` | [pcb-daughter-standoff-mount-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-daughter-standoff-mount-v3r1) (pre-release) | v3r1 | 2026-01-22 | STEP, DXF, PDF |
-| PCB Mezzanine with Rail Mount | `TESTING` | [pcb-daughter-rail-mount-v3r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-daughter-rail-mount-v3r2) (pre-release) | v3r2 | 2026-01-22 | STEP, DXF, PDF |
-| PCB Clamp | `RELEASED` | [pcb-clamp-v1r6](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-clamp-v1r6) | v1r6 | 2026-01-22 | STEP (fixed and moving jaw) |
-| PCB Holder FDM | `RELEASED` | [pcb-holder-fdm-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-fdm-v1r1) | v1r1 | 2026-01-22 | STL, 10 to 100 mm |
+| Render | Part | Status | Release | Version | Date | Files |
+| --- | --- | --- | --- | --- | --- | --- |
+| – | PCB | `RELEASED` | [pcb-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-v3r1) | v3r1 | 2026-01-22 | STEP, DXF, PDF |
+| – | PCB Mezzanine with Standoff Mount | `TESTING` | [pcb-daughter-standoff-mount-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-daughter-standoff-mount-v3r1) (pre-release) | v3r1 | 2026-01-22 | STEP, DXF, PDF |
+| – | PCB Mezzanine with Rail Mount | `TESTING` | [pcb-daughter-rail-mount-v3r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-daughter-rail-mount-v3r2) (pre-release) | v3r2 | 2026-01-22 | STEP, DXF, PDF |
+| – | PCB Clamp | `RELEASED` | [pcb-clamp-v1r6](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-clamp-v1r6) | v1r6 | 2026-01-22 | STEP (fixed and moving jaw) |
+| – | PCB Holder FDM | `RELEASED` | [pcb-holder-fdm-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-fdm-v1r1) | v1r1 | 2026-01-22 | STL, 10 to 100 mm |
 
 ### Side Panels
 
-| Part | Status | Release | Version | Date | Files |
-| --- | --- | --- | --- | --- | --- |
-| Solar Panel | `DEVELOPMENT` | – | – | – | – |
-| Panel PCB PV | `DO NOT USE` | [panel-pcb-pv-v1r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/panel-pcb-pv-v1r3) (pre-release) | v1r3 | 2026-01-22 | STEP, DXF; redesign pending |
-| Panel PCB Hatch | `DO NOT USE` | [panel-pcb-hatch-v1r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/panel-pcb-hatch-v1r3) (pre-release) | v1r3 | 2026-01-22 | STEP, DXF; redesign pending |
-| Magnetorquer PCB Placeholder XY 1U | `RELEASED` | [adcs-magnetorquer-placeholder-xy-1U-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/adcs-magnetorquer-placeholder-xy-1U-v1r2) (bac-hardware) | v1r2 | 2025-04-03 | Manufacturing files in bac-hardware |
-| Magnetorquer PCB Placeholder XY 1.5U | `RELEASED` | [adcs-magnetorquer-placeholder-xy-1.5U-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/adcs-magnetorquer-placeholder-xy-1.5U-v1r2) (bac-hardware) | v1r2 | 2025-04-03 | Manufacturing files in bac-hardware |
-| Magnetorquer PCB Placeholder XY 2U | `RELEASED` | [adcs-magnetorquer-placeholder-xy-2U-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/adcs-magnetorquer-placeholder-xy-2U-v1r2) (bac-hardware) | v1r2 | 2025-04-03 | Manufacturing files in bac-hardware |
-| Magnetorquer PCB Placeholder XY 3U | `RELEASED` | [adcs-magnetorquer-placeholder-xy-3U-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/adcs-magnetorquer-placeholder-xy-3U-v1r2) (bac-hardware) | v1r2 | 2025-04-03 | Manufacturing files in bac-hardware |
+| Render | Part | Status | Release | Version | Date | Files |
+| --- | --- | --- | --- | --- | --- | --- |
+| – | Solar Panel | `DEVELOPMENT` | – | – | – | – |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/raw/branch/main/panel/pv/graphics/bac-panel-pv-v1r1.webp) | Panel PCB PV | `DO NOT USE` | [panel-pcb-pv-v1r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/panel-pcb-pv-v1r3) (pre-release) | v1r3 | 2026-01-22 | STEP, DXF; redesign pending |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/raw/branch/main/panel/hatch/graphics/bac-panel-hatch-v1r1.webp) | Panel PCB Hatch | `DO NOT USE` | [panel-pcb-hatch-v1r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/panel-pcb-hatch-v1r3) (pre-release) | v1r3 | 2026-01-22 | STEP, DXF; redesign pending |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/adcs-magnetorquer-placeholder-xy-1U-v1r2/bac-magnetorquer-placeholder-xy-1U-v1r2.webp) | Magnetorquer PCB Placeholder XY 1U | `RELEASED` | [adcs-magnetorquer-placeholder-xy-1U-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/adcs-magnetorquer-placeholder-xy-1U-v1r2) (bac-hardware) | v1r2 | 2025-04-03 | Manufacturing files in bac-hardware |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/adcs-magnetorquer-placeholder-xy-1.5U-v1r2/bac-magnetorquer-placeholder-xy-1.5U-v1r2.webp) | Magnetorquer PCB Placeholder XY 1.5U | `RELEASED` | [adcs-magnetorquer-placeholder-xy-1.5U-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/adcs-magnetorquer-placeholder-xy-1.5U-v1r2) (bac-hardware) | v1r2 | 2025-04-03 | Manufacturing files in bac-hardware |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/adcs-magnetorquer-placeholder-xy-2U-v1r2/bac-magnetorquer-placeholder-xy-2U-v1r2.webp) | Magnetorquer PCB Placeholder XY 2U | `RELEASED` | [adcs-magnetorquer-placeholder-xy-2U-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/adcs-magnetorquer-placeholder-xy-2U-v1r2) (bac-hardware) | v1r2 | 2025-04-03 | Manufacturing files in bac-hardware |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/adcs-magnetorquer-placeholder-xy-3U-v1r2/bac-magnetorquer-placeholder-xy-3U-v1r2.webp) | Magnetorquer PCB Placeholder XY 3U | `RELEASED` | [adcs-magnetorquer-placeholder-xy-3U-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/adcs-magnetorquer-placeholder-xy-3U-v1r2) (bac-hardware) | v1r2 | 2025-04-03 | Manufacturing files in bac-hardware |
 
 ### Inhibits
 
-| Part | Status | Release | Version | Date | Files |
-| --- | --- | --- | --- | --- | --- |
-| Deployment Switch | `TESTING` | [deployment-switch-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/deployment-switch-v1r1) (pre-release) | v1r1 | 2026-09-25 | STEP per part, PCB DXF and STEP, render |
+| Render | Part | Status | Release | Version | Date | Files |
+| --- | --- | --- | --- | --- | --- | --- |
+| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/deployment-switch-v1r1/bac-Deployment-Switch-v1r1-render.webp) | Deployment Switch | `TESTING` | [deployment-switch-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/deployment-switch-v1r1) (pre-release) | v1r1 | 2026-09-25 | STEP per part, PCB DXF and STEP, render |
 
 ### Prototyping Tools
 
-| Part | Status | Release | Version | Date | Files |
-| --- | --- | --- | --- | --- | --- |
-| Module Volumes | `RELEASED` | [module-volume-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/module-volume-v1r1) | v1r1 | 2026-01-22 | STEP, 10 to 100 mm |
-| Deployment Switch Volume | `RELEASED` | [deployment-switch-volume-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/deployment-switch-volume-v1r1) | v1r1 | 2026-08-05 | STEP |
+| Render | Part | Status | Release | Version | Date | Files |
+| --- | --- | --- | --- | --- | --- | --- |
+| – | Module Volumes | `RELEASED` | [module-volume-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/module-volume-v1r1) | v1r1 | 2026-01-22 | STEP, 10 to 100 mm |
+| – | Deployment Switch Volume | `RELEASED` | [deployment-switch-volume-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/deployment-switch-volume-v1r1) | v1r1 | 2026-08-05 | STEP |
 
 <!--
 ## Masses
@@ -146,7 +146,9 @@ The structure uses the CDS 14.1 coordinate system (2.2.1), with the origin at th
 
 ### Material and Finish
 
-All aluminum parts are made of 6061-T6. Development hardware is Type II anodized (MIL-A-8625) with a 15–20 µm coating. Flight hardware is hard anodized (Type III) with a 25–30 µm coating, as CDS 14.1 requires for aluminum surfaces in contact with the dispenser rails to prevent cold welding (2.2.13). Properly anodized rails typically also meet the recommended surface roughness of less than 1.6 µm (2.2.6).
+All aluminum parts are made of 6061-T6 and anodized to MIL-A-8625. Development hardware is Type II, clear, 15 µm. For flight, the rails are hard anodized (Type III, black, 25 µm), as CDS 14.1 requires for aluminum surfaces in contact with the dispenser rails to prevent cold welding (2.2.13); the end plates are Type II black and all other parts Type II clear, 15 µm. Properly anodized rails typically also meet the recommended surface roughness of less than 1.6 µm (2.2.6).
+
+The generator's STEP files for machined parts are machining sizes: the anodize layer is compensated, with half of it growing outward. `-dev` files are compensated for the development finish, `-flight` files for the flight finish of that part, so order a `-dev` file with the development anodize and a `-flight` file with the flight anodize. The FreeCAD files and the drawings give the finished sizes. A few parts are machined to finished sizes and say so on their drawing.
 
 ### Rails
 
@@ -192,7 +194,17 @@ The parts of a 2U structure with the EPS bay and the split heatsink (Dev Kit v1r
 
 ## Switch to FreeCAD
 
-All designs in this repo will be redone in FreeCAD in 2027. The switch was originally planned for 3Q26 and has been pushed back to prioritize the Dev Kit release. Until then, the structure is designed in Fusion 360 and only `.STEP` files are provided. These can be found in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section.
+The parts are being redone as a scripted FreeCAD model in `generator/` (FreeCAD 26.3), with the FreeCAD files in `freecad26/`. The first releases from the generator are in preparation. Until a part has been released from the generator, its latest release is the Fusion 360 one with `.STEP` files only, in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section.
+
+The generator runs headless with FreeCAD's command-line interpreter, from the repository root:
+
+```bash
+PART=rail VARIANT=2U-chamfer FINISH=dev freecadcmd generator/build.py
+PART=assembly CONFIG=devkit-v1r2-2U freecadcmd generator/build.py
+freecadcmd generator/tools/fetch_boards.py
+```
+
+The first writes a rail's development STEP into `fabrication/` (with `FINISH=none`, the default, it also updates the rail's FreeCAD file if its geometry changed), the second an assembly into `freecad26/assembly-<config>-structure/`; the full assemblies with boards need the board models, which the third fetches from the bac-hardware releases into `boards/` once. Released files are named `bac-<part>-<variant>-<vNrM>-<dev|flight>-model.step`, with drawings `bac-<part>-<variant>-<vNrM>-<dev|flight>-drawing.pdf`.
 
 ## Assembly
 
@@ -265,7 +277,7 @@ Starting values for the flight bolts listed above, with lubricated threads. Thes
 
 ## PCB Module Fasteners
 
-M.2 modules and Raspberry Pi Compute Modules commonly use M2.5 fasteners. Keeping everything at M3 would be simpler, but at present there is no reasonable way around it – boring out the CM5 holes from 2.7 mm to 3.2 mm seems like an unnecessary risk. M.2 modules are mounted with M2.5 × 4 mm bolts, and the CM5 is mounted through its carrier to a heat sink with M2.5 × 8 mm bolts.
+M.2 modules and Raspberry Pi Compute Modules commonly use M2.5 fasteners. Keeping everything at M3 would be simpler, but at present there is no reasonable way around it – boring out the CM5 holes from 2.7 mm to 3.2 mm seems like an unnecessary risk. M.2 modules are mounted with M2.5 × 4 mm bolts.
 
 ## Recommended Threadlockers
 
@@ -304,12 +316,12 @@ CDS 14.1 defines low-outgassing materials as having a total mass loss (TML) of a
 
 ## Usage
 
-* `.STEP` files and ordering instructions are provided with each part's release in the [Codeberg release section](https://codeberg.org/buildacubesat-project/bac-structure/releases). Native design files will follow with the [switch to FreeCAD](#switch-to-freecad).
-* Parts follow a versioning scheme: `v<version>r<revision>[.<patch>]` (e.g. `v1r2` or `v3r4.1`).
+* `.STEP` files and ordering instructions are provided with each part's release in the [Codeberg release section](https://codeberg.org/buildacubesat-project/bac-structure/releases). The FreeCAD files are in `freecad26/` (see [Switch to FreeCAD](#switch-to-freecad)).
+* Parts follow a versioning scheme: `v<version>r<revision>[.<patch>][-<variant>]` (e.g. `v1r2`, `v3r4.1` or `v2r2.1-flight`).
 
 ## Licensing
 
-The designs in this repository and the documents that belong to them are licensed under [CERN OHL-S 2.0](LICENSE). All earlier releases, first published under CC BY-SA 4.0, were relicensed to CERN OHL-S 2.0 on 2026-10-24; copies downloaded before then stay usable under CC BY-SA 4.0. While only `.STEP` files are released, they are the Source in the sense of CERN OHL-S 2.0; the FreeCAD files follow with the [switch to FreeCAD](#switch-to-freecad). Forks may carry their own licenses.
+The designs in this repository and the documents that belong to them are licensed under [CERN OHL-S 2.0](LICENSE). All earlier releases, first published under CC BY-SA 4.0, were relicensed to CERN OHL-S 2.0 on 2026-10-24; copies downloaded before then stay usable under CC BY-SA 4.0. The generator scripts in `generator/` and the FreeCAD files in `freecad26/` are the Source in the sense of CERN OHL-S 2.0; for releases made before the generator, the `.STEP` files are. Forks may carry their own licenses.
 
 Copyright (c) 2025–2026 nihil.space GmbH and Build a CubeSat contributors.
 
