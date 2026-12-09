@@ -86,6 +86,8 @@ class Screw:
     kind: str = "tap"  # tap: into a thread in a part | nut: into a nut pocket | through: nut on the last part
     tip_out: float = -std.TIP_CLEAR  # how far the tip may pass the far face of a nut pocket
     short_thread_ok: str = ""  # why a thread shorter than M3_ENGAGE_MIN is fine
+    prefer: int | None = None  # stock length to use where it fits (else the shortest that fits)
+    thread: float | None = None  # tap: usable thread from where it starts, if shorter than the drilled hole
 
 
 @dataclass
@@ -174,7 +176,8 @@ def ends(t, b):
             d = turned(Part.Vertex(V(-1, 1, 0) / SQ2), k).Point
             p0 = place(Part.Vertex(d * (end.t_inner() - 3) + V(0, 0, zs))).Point
             d = place(Part.Vertex(d)).Point - place(Part.Vertex(V())).Point
-            b.screws.append(Screw(f"end {side} {corner(d)}", p0, d))
+            thread = rail.P["end_thread_depth"]
+            b.screws.append(Screw(f"end {side} {corner(d)}", p0, d, prefer=std.END_PIECE_BOLT, thread=thread))
 
 
 def bay(t, b):
@@ -492,6 +495,8 @@ def screw(s, b, length=60.0):
         if taps and not (blocks and blocks[0][0] < taps[0][0]):
             t0, t1, into = taps[0]
             stop = next((t for t, _n in blocks if t > t1), t1 + 20.0)
+            if s.thread is not None and t0 + s.thread < t1:  # drilled deeper than tapped: the thread end stops the tip
+                t1 = stop = t0 + s.thread
             room = t1 - t0
             lmin = t0 - head + min(std.M3_ENGAGE_MIN, room)
             if room < std.M3_ENGAGE_MIN:
@@ -525,7 +530,8 @@ def screw(s, b, length=60.0):
         lmax = stop - head + s.tip_out
     fits = [n for n in std.M3_LENGTHS if lmin - 1e-6 <= n <= lmax + 1e-6]
     res |= {"clamped": clamped(hits, head, t0), "thread_in": into, "grip": t0 - head, "room": room}
-    res |= {"lmin": lmin, "lmax": lmax, "length": fits[0] if fits else None}
+    pick = s.prefer if s.prefer in fits else (fits[0] if fits else None)
+    res |= {"lmin": lmin, "lmax": lmax, "length": pick}
     if not fits:
         res.setdefault("warning", "no stock length fits")
     return res

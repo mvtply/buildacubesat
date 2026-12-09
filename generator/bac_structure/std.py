@@ -34,6 +34,7 @@ M3_PITCH = 0.5
 TIP_CLEAR = 0.5  # screw tip to the end of a thread or a face behind it
 NUT_TIP_OUT = 2.0  # EPS bay standoff bolts (30 mm): the tip may stand this far below the bay (Manuel 2026-12-05)
 HEATSINK_TIP_OUT = 4.0  # standoff bolts through the split heatsink: M3 x 40, 3.15 past the nut (Manuel 2026-12-06)
+END_PIECE_BOLT = 14  # rail to end frame / cap / plate, as in the README: proven on 102 v2r1 rails (Manuel 2026-12-09)
 
 # ---------------- drawings ----------------
 # Title block values; the field rule follows the Project & Tooling Guide (company = legal entity).

@@ -22,7 +22,7 @@ from .. import std
 
 NAME = "rail"
 TITLE = "Rail"
-VERSION = "v3r1"  # next release after v2r1 (slot 1.5 mm, 9 mm dowel holes, M3 end holes)
+VERSION = "v3r1"  # next release after v2r1 (slot 1.5 mm, 9 mm dowel holes, end tap drill 2.5 at a set depth)
 SIZES = list(std.RAIL_LENGTH)
 EDGES = ["chamfer", "fillet"]
 VARIANTS = [f"{s}-{e}" for s in SIZES for e in EDGES]
@@ -64,9 +64,11 @@ P = {
     "pocket_tool_r": 1.0,  # corner radius of the pocket ends
     "plunger_d": 3.4,  # deployment switch plunger bore, end face into the pocket
     "plunger_at": 4.25,  # a = b of its axis
-    "end_tap_z": 3.5,  # M3 tapped hole on the diagonal, this far from each end face
+    "end_tap_z": 3.5,  # M3 tapped hole on the diagonal, this far from each end face (tapped in v2r1 too: Ø2.529 tap
+    # drill into the plunger bore, thread not modelled; Manuel 2026-12-09)
     "end_tap_d": std.M3_TAP_DRILL,
     "end_tap_depth": 8.0,  # from the inner face; breaks into the plunger bore
+    "end_thread_depth": 7.0,  # from the inner face, 1 short of the plunger bore as on v2r1 (Manuel 2026-12-09)
     # marks and edges
     "center_mark_w": 1.5,  # groove across the inner face at z = 0
     "center_mark_d": 0.2,
@@ -311,7 +313,7 @@ def notes(variant, finish_name, p=P):
         f"2. Rail length {std.RAIL_LENGTH[size]:g} ±{std.RAIL_LENGTH_TOL:g} (CDS 14.1).",
         f"3. Shim slots {p['slot_w']:g} +0.05/0 wide.",
         f"4. Dowel holes Ø{p['dowel_d']:g} ±0.005, {p['dowel_depth']:g} deep: ISO 2338 Ø2.5 dowels, light press fit.",
-        f"5. End holes M3-6H, thread depth {p['end_tap_depth'] - 2:g} from the inner face.",
+        f"5. End holes M3-6H, thread depth {p['end_thread_depth']:g} from the inner face, short of the plunger bore.",
         "6. Rail faces in contact with the deployer: Ra ≤ 1.6 µm (CDS 14.1); other faces Ra ≤ 3.2 µm.",
         f"7. {surface} after machining. Break sharp edges 0.1–0.3.",
     ]

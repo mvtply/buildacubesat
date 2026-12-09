@@ -103,14 +103,14 @@ Reference bodies in the overlap check: bac-end-antenna-volume-v1r1.
 | rail Xp-Yp z +60 | rail Xp-Yp, pcb holder 1 Xp-Yp | nut in pcb holder 1 Xp-Yp | 9.63 | 8.25 | 13.0–17.4 | 14 |
 | rail Xp-Yp z +70 | rail Xp-Yp, pcb holder 1 Xp-Yp | nut in pcb holder 1 Xp-Yp | 9.63 | 8.25 | 13.0–17.4 | 14 |
 | rail Xp-Yp z +80 | rail Xp-Yp, pcb holder 1 Xp-Yp | nut in pcb holder 1 Xp-Yp | 9.63 | 8.25 | 13.0–17.4 | 14 |
-| end zm Xp-Yp | end zm | rail Xp-Yp | 7.50 | 7.64 | 12.0–17.9 | 12 |
-| end zm Xp-Ym | end zm | rail Xp-Ym | 7.50 | 7.64 | 12.0–17.9 | 12 |
-| end zm Xm-Ym | end zm | rail Xm-Ym | 7.50 | 7.64 | 12.0–17.9 | 12 |
-| end zm Xm-Yp | end zm | rail Xm-Yp | 7.50 | 7.64 | 12.0–17.9 | 12 |
-| end zp Xm-Yp | end zp | rail Xm-Yp | 7.50 | 7.64 | 12.0–17.9 | 12 |
-| end zp Xm-Ym | end zp | rail Xm-Ym | 7.50 | 7.64 | 12.0–17.9 | 12 |
-| end zp Xp-Ym | end zp | rail Xp-Ym | 7.50 | 7.64 | 12.0–17.9 | 12 |
-| end zp Xp-Yp | end zp | rail Xp-Yp | 7.50 | 7.64 | 12.0–17.9 | 12 |
+| end zm Xp-Yp | end zm | rail Xp-Yp | 7.50 | 7.00 | 12.0–14.0 | 14 |
+| end zm Xp-Ym | end zm | rail Xp-Ym | 7.50 | 7.00 | 12.0–14.0 | 14 |
+| end zm Xm-Ym | end zm | rail Xm-Ym | 7.50 | 7.00 | 12.0–14.0 | 14 |
+| end zm Xm-Yp | end zm | rail Xm-Yp | 7.50 | 7.00 | 12.0–14.0 | 14 |
+| end zp Xm-Yp | end zp | rail Xm-Yp | 7.50 | 7.00 | 12.0–14.0 | 14 |
+| end zp Xm-Ym | end zp | rail Xm-Ym | 7.50 | 7.00 | 12.0–14.0 | 14 |
+| end zp Xp-Ym | end zp | rail Xp-Ym | 7.50 | 7.00 | 12.0–14.0 | 14 |
+| end zp Xp-Yp | end zp | rail Xp-Yp | 7.50 | 7.00 | 12.0–14.0 | 14 |
 | eps bay standoff 1 | eps bay, eps bay insert +y bottom, eps bay insert +y top, eps bay standoff 1, eps heatsink upper, eps heatsink lower | nut under eps heatsink lower | 34.45 | 6.40 | 37.9–40.9 | 40 |
 | eps bay standoff 2 | eps bay, eps bay insert -y bottom, eps bay insert -y top, eps bay standoff 2, eps heatsink upper, eps heatsink lower | nut under eps heatsink lower | 34.45 | 6.40 | 37.9–40.9 | 40 |
 | eps bay standoff 3 | eps bay, eps bay insert +y bottom, eps bay insert +y top, eps bay standoff 3, eps heatsink upper, eps heatsink lower | nut under eps heatsink lower | 34.45 | 6.40 | 37.9–40.9 | 40 |
