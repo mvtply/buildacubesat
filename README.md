@@ -129,6 +129,7 @@ Manufacturing files are attached to each part's release. The `TESTING` rows date
 | Render | Part | Status | Release | Version | Date | Files |
 | --- | --- | --- | --- | --- | --- | --- |
 | – | Module Volumes | `RELEASED` | [module-volume-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/module-volume-v1r1) | v1r1 | 2026-01-22 | STEP, 10 to 100 mm |
+| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/module-volume-v2r1/bac-module-volume-v2r1-render.webp) | Module Volumes | `TESTING` | [module-volume-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/module-volume-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP, 10 to 100 mm |
 | – | Deployment Switch Volume | `RELEASED` | [deployment-switch-volume-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/deployment-switch-volume-v1r1) | v1r1 | 2026-08-05 | STEP |
 
 <!--
