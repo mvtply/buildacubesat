@@ -76,6 +76,7 @@ Manufacturing files are attached to each part's release. The `TESTING` rows date
 | Render | Part | Status | Release | Version | Date | Files |
 | --- | --- | --- | --- | --- | --- | --- |
 | – | EPS Bay | `RELEASED` | [eps-bay-v4r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-v4r3) | v4r3 | 2025-09-11 | STEP, PDF, ordering (PCBWay) |
+| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/eps-bay-18650-v5r5/bac-eps-bay-18650-v5r5-render.webp) | EPS Bay | `TESTING` | [eps-bay-18650-v5r5](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-18650-v5r5) (pre-release) | v5r5 | 2026-12-09 | STEP (-dev, -flight), PDF, ordering (PCBWay) |
 | – | EPS Bay Insert | `RELEASED` | [eps-bay-insert-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-insert-v3r1) | v3r1 | 2026-06-26 | STEP, PDF, STL (FDM), ordering (PCBWay) |
 | – | EPS Bay Insert Standoff | `RELEASED` | [eps-bay-insert-standoff-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-insert-standoff-v3r1) | v3r1 | 2025-09-11 | STEP, PDF, STL (FDM), ordering (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/eps-hs-upper-18650-v1r3/bac-eps-hs-upper-18650-v1r3-render.webp) | EPS Heatsink Upper 18650 | `TESTING` | [eps-hs-upper-18650-v1r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-hs-upper-18650-v1r3) (pre-release) | v1r3 | 2026-12-09 | STEP, PDF, ordering (PCBWay) |
