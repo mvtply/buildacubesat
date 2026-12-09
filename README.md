@@ -24,7 +24,7 @@ Development hardware will be available as part of Dev Kit v1 in December 2026: [
 * **Rails** – 1U, 1.5U, 2U, 3U and 4U
 * **End Pieces** – End cap, end frame, end frame for antenna, and end plate
 * **EPS Bay** – Bay, inserts, insert standoffs and a split heatsink (in development) for a pack of four 18650 cells; the battery contact PCBs release from bac-hardware
-* **PCB Mounting** – PCB and mezzanine PCB outlines, board edge cuts (side panels, deployment switch PCB, MicroMod boards, 85 mm carrier), PCB clamps, and 3D-printed PCB holders
+* **PCB Mounting** – Mezzanine PCB outlines, board edge cuts (side panels, deployment switch PCB, MicroMod boards, 85 mm carrier), PCB clamps, and 3D-printed PCB holders
 * **Side Panels** – Edge cuts for 1U, 1.5U, 2U, 3U and 4U panels; the panel boards themselves release from bac-hardware
 * **Inhibits** – Self-contained deployment switch (aluminum housing, PEEK actuator, bronze plunger) that fits the switch pockets at the rail ends
 * **Prototyping Tools** – Module volumes and deployment switch volume
@@ -58,28 +58,20 @@ Each part carries one status label (BAC Project & Tooling Guide §2.11):
 
 ## Parts Overview
 
-Manufacturing files are attached to each part's release. The `TESTING` rows dated 2026-12-09 are the first releases from the FreeCAD generator: they take the 1.5 mm shims of Rail v3r1 and go together. The `RELEASED` rows next to them are the parts Dev Kit v1 ships with (Rail v2r1, 1 mm shims). The design files of all PCBs are in bac-hardware. The battery contact PCBs and the magnetorquer placeholders also release from there; the deployment switch PCB releases here with the rest of the deployment switch, and the panel PCB pre-releases here carry their STEP and DXF files. The older PCB tags in this repository (`eps-battery-contact-pcb-v1r2`, `magnetorquer-*-v1r*`) are superseded.
+Manufacturing files are attached to each part's release. The parts dated 2026-12-09 are released from the FreeCAD generator and take the 1.5 mm shims of Rail v3r1; the Fusion 360 releases they replace are marked `DEPRECATED` and stay in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section. The design files of all PCBs are in bac-hardware. The battery contact PCBs and the magnetorquer placeholders also release from there; the deployment switch PCB releases here with the rest of the deployment switch, and the panel PCB pre-releases here carry their STEP and DXF files.
 
 ### Rails
 
 | Render | Part | Status | Release | Version | Date | Files |
 | --- | --- | --- | --- | --- | --- | --- |
-| – | Rail 1U | `RELEASED` | [rail-1U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-1U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
-| – | Rail 1.5U | `RELEASED` | [rail-1.5U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-1.5U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
-| – | Rail 2U | `RELEASED` | [rail-2U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-2U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
-| – | Rail 3U | `RELEASED` | [rail-3U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-3U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
-| – | Rail 4U | `RELEASED` | [rail-4U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-4U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/rail-v3r1/bac-rail-v3r1-render.webp) | Rail 1U, 1.5U, 2U, 3U, 4U (chamfer, fillet) | `TESTING` | [rail-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-v3r1) (pre-release) | v3r1 | 2026-12-09 | STEP (-dev, -flight), PDF, ordering (PCBWay); 1.5 mm shims |
 
 ### EPS Bay
 
 | Render | Part | Status | Release | Version | Date | Files |
 | --- | --- | --- | --- | --- | --- | --- |
-| – | EPS Bay | `RELEASED` | [eps-bay-v4r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-v4r3) | v4r3 | 2025-09-11 | STEP, PDF, ordering (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/eps-bay-18650-v5r5/bac-eps-bay-18650-v5r5-render.webp) | EPS Bay | `TESTING` | [eps-bay-18650-v5r5](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-18650-v5r5) (pre-release) | v5r5 | 2026-12-09 | STEP (-dev, -flight), PDF, ordering (PCBWay) |
-| – | EPS Bay Insert | `RELEASED` | [eps-bay-insert-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-insert-v3r1) | v3r1 | 2026-06-26 | STEP, PDF, STL (FDM), ordering (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/eps-bay-insert-v4r2/bac-eps-bay-insert-v4r2-render.webp) | EPS Bay Insert | `TESTING` | [eps-bay-insert-v4r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-insert-v4r2) (pre-release) | v4r2 | 2026-12-09 | STEP, PDF, 3MF and STL (FDM), ordering (PCBWay) |
-| – | EPS Bay Insert Standoff | `RELEASED` | [eps-bay-insert-standoff-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-insert-standoff-v3r1) | v3r1 | 2025-09-11 | STEP, PDF, STL (FDM), ordering (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/eps-bay-standoff-v3r2/bac-eps-bay-standoff-v3r2-render.webp) | EPS Bay Insert Standoff | `TESTING` | [eps-bay-standoff-v3r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-bay-standoff-v3r2) (pre-release) | v3r2 | 2026-12-09 | STEP (PEEK, FDM), PDF, 3MF and STL (FDM), ordering (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/eps-hs-upper-18650-v1r3/bac-eps-hs-upper-18650-v1r3-render.webp) | EPS Heatsink Upper 18650 | `TESTING` | [eps-hs-upper-18650-v1r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-hs-upper-18650-v1r3) (pre-release) | v1r3 | 2026-12-09 | STEP, PDF, ordering (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/eps-hs-lower-cm5-v1r2/bac-eps-hs-lower-cm5-v1r2-render.webp) | EPS Heatsink Lower CM5 | `TESTING` | [eps-hs-lower-cm5-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps-hs-lower-cm5-v1r2) (pre-release) | v1r2 | 2026-12-09 | STEP, PDF, ordering (PCBWay) |
@@ -89,20 +81,15 @@ Manufacturing files are attached to each part's release. The `TESTING` rows date
 
 | Render | Part | Status | Release | Version | Date | Files |
 | --- | --- | --- | --- | --- | --- | --- |
-| – | End Cap | `RELEASED` | [end-cap-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-cap-v1r1) | v1r1 | 2025-09-11 | STEP, PDF |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/end-cap-v1r2/bac-end-cap-v1r2-render.webp) | End Cap | `TESTING` | [end-cap-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-cap-v1r2) (pre-release) | v1r2 | 2026-12-09 | STEP (-dev, -flight), PDF, ordering (PCBWay) |
-| – | End Frame | `RELEASED` | [end-frame-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-v1r1) | v1r1 | 2025-09-11 | STEP, PDF |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/end-frame-v1r2/bac-end-frame-v1r2-render.webp) | End Frame | `TESTING` | [end-frame-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-v1r2) (pre-release) | v1r2 | 2026-12-09 | STEP (-dev, -flight), PDF, ordering (PCBWay) |
-| – | End Frame for Antenna | `TESTING` | [end-frame-antenna-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-antenna-v1r2) (pre-release) | v1r2 | 2026-08-11 | STEP (no, single and dual bacBus), volume STEP |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/end-frame-antenna-v1r3/bac-end-frame-antenna-v1r3-render.webp) | End Frame for Antenna | `TESTING` | [end-frame-antenna-v1r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-antenna-v1r3) (pre-release) | v1r3 | 2026-12-09 | STEP (no, single and dual bacBus; -dev, -flight), PDF, ordering (PCBWay) |
-| – | End Plate | `RELEASED` | [end-plate-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-plate-v1r1) | v1r1 | 2025-09-11 | STEP, PDF |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/end-plate-v2r1/bac-end-plate-v2r1-render.webp) | End Plate | `TESTING` | [end-plate-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-plate-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP (-dev, -flight), PDF, ordering (PCBWay) |
 
 ### PCB Edge Cuts and Mounting
 
 | Render | Part | Status | Release | Version | Date | Files |
 | --- | --- | --- | --- | --- | --- | --- |
-| – | PCB | `RELEASED` | [pcb-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-v3r1) | v3r1 | 2026-01-22 | STEP, DXF, PDF |
 | – | PCB Mezzanine with Standoff Mount | `TESTING` | [pcb-daughter-standoff-mount-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-daughter-standoff-mount-v3r1) (pre-release) | v3r1 | 2026-01-22 | STEP, DXF, PDF |
 | – | PCB Mezzanine with Rail Mount | `TESTING` | [pcb-daughter-rail-mount-v3r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-daughter-rail-mount-v3r2) (pre-release) | v3r2 | 2026-01-22 | STEP, DXF, PDF |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/panel-edge-cut-v1r1/bac-panel-edge-cut-v1r1-render.webp) | Side Panel Edge Cuts 1U, 1.5U, 2U, 3U, 4U | `TESTING` | [panel-edge-cut-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/panel-edge-cut-v1r1) (pre-release) | v1r1 | 2026-12-09 | STEP, DXF (outline and M3 holes) |
@@ -110,22 +97,19 @@ Manufacturing files are attached to each part's release. The `TESTING` rows date
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/mm-proc-edge-cut-v1r1/bac-mm-proc-edge-cut-v1r1-render.webp) | MicroMod Processor Edge Cut (22 × 22) | `TESTING` | [mm-proc-edge-cut-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/mm-proc-edge-cut-v1r1) (pre-release) | v1r1 | 2026-12-09 | STEP, DXF |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/mm-func-edge-cut-v1r1/bac-mm-func-edge-cut-v1r1-render.webp) | MicroMod Function Edge Cut (38 × 65) | `TESTING` | [mm-func-edge-cut-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/mm-func-edge-cut-v1r1) (pre-release) | v1r1 | 2026-12-09 | STEP, DXF |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/carrier-edge-cut-v1r1/bac-carrier-edge-cut-v1r1-render.webp) | Carrier Edge Cut (85 × 85) | `TESTING` | [carrier-edge-cut-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/carrier-edge-cut-v1r1) (pre-release) | v1r1 | 2026-12-09 | STEP, DXF |
-| – | PCB Clamp | `RELEASED` | [pcb-clamp-v1r6](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-clamp-v1r6) | v1r6 | 2026-01-22 | STEP (fixed and moving jaw) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/pcb-clamp-v2r1/bac-pcb-clamp-v2r1-render.webp) | PCB Clamp | `TESTING` | [pcb-clamp-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-clamp-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP and PDF per jaw (30mm and 20mm), ordering (PCBWay); for Rail v3r1 |
-| – | PCB Holder FDM | `RELEASED` | [pcb-holder-fdm-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-fdm-v1r1) | v1r1 | 2026-01-22 | STL, 10 to 100 mm |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/pcb-holder-fdm-v2r1/bac-pcb-holder-fdm-v2r1-render.webp) | PCB Holder FDM | `TESTING` | [pcb-holder-fdm-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-fdm-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP, PDF, 3MF and STL, 10 to 100 mm |
 
 ### Inhibits
 
 | Render | Part | Status | Release | Version | Date | Files |
 | --- | --- | --- | --- | --- | --- | --- |
-| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/deployment-switch-v1r1/bac-Deployment-Switch-v1r1-render.webp) | Deployment Switch | `TESTING` | [deployment-switch-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/deployment-switch-v1r1) (pre-release) | v1r1 | 2026-09-25 | STEP per part, PCB DXF and STEP, render |
+| – | Deployment Switch | `DEVELOPMENT` | – | v1r2 | – | – |
 
 ### Prototyping Tools
 
 | Render | Part | Status | Release | Version | Date | Files |
 | --- | --- | --- | --- | --- | --- | --- |
-| – | Module Volumes | `RELEASED` | [module-volume-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/module-volume-v1r1) | v1r1 | 2026-01-22 | STEP, 10 to 100 mm |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/module-volume-v2r1/bac-module-volume-v2r1-render.webp) | Module Volumes | `TESTING` | [module-volume-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/module-volume-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP, 10 to 100 mm |
 | – | Deployment Switch Volume | `RELEASED` | [deployment-switch-volume-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/deployment-switch-volume-v1r1) | v1r1 | 2026-08-05 | STEP |
 
@@ -157,7 +141,7 @@ The generator's STEP files for machined parts are machining sizes: the anodize l
 
 ### Rails
 
-The rails come in 1U, 1.5U, 2U, 3U and 4U lengths. A PCB clamp or holder can be attached every 10 mm with bolts and nuts. Between two bolt holes, every 10 mm, the rails have an alignment slot. Alignment shims fit into these slots and into matching slots on the part being aligned, such as the EPS bay – this is the primary alignment mechanism. Each slot also coincides with a drilled alignment hole that takes an alignment pin, for modules designed to use pins; from Rail v3r1 on, the dowel holes are 9 mm deep from the slot floor and the slots take 1.5 mm shims.
+The rails come in 1U, 1.5U, 2U, 3U and 4U lengths. A PCB clamp or holder can be attached every 10 mm with bolts and nuts. Between two bolt holes, every 10 mm, the rails have an alignment slot. Alignment shims fit into these slots and into matching slots on the part being aligned, such as the EPS bay – this is the primary alignment mechanism. Each slot also coincides with a drilled alignment hole that takes an alignment pin, for modules designed to use pins; the dowel holes are 9 mm deep from the slot floor and the slots take 1.5 mm shims.
 
 Each rail has two deployment switch pockets, one at each end, and each pocket can be fitted with a deployment switch. The Zm and Zp end faces have holes for the switch plunger that keep the minimum rail end contact area required by CDS 14.1 (2.2.8).
 
@@ -199,7 +183,7 @@ The parts of a 2U structure with the EPS bay and the split heatsink (Dev Kit v1r
 
 ## Switch to FreeCAD
 
-The parts are being redone as a scripted FreeCAD model in `generator/` (FreeCAD 26.3), with the FreeCAD files in `freecad26/`. The first releases from the generator are in preparation. Until a part has been released from the generator, its latest release is the Fusion 360 one with `.STEP` files only, in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section.
+The parts are made by a scripted FreeCAD model in `generator/` (FreeCAD 26.3), with the FreeCAD files in `freecad26/`. The deployment switch volume and the mezzanine PCB outlines are not in the generator yet: their latest releases are the Fusion 360 ones with `.STEP` files only, in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section. The deployment switch v1r2 comes from the generator and is not released yet.
 
 The generator runs headless with FreeCAD's command-line interpreter, from the repository root:
 
@@ -247,9 +231,8 @@ The idea is to use as few tapped threads in aluminum as possible and rely on nut
 
 ### Alignment Shims
 
-* Development: 1 mm × 3 mm brass flat stock, cut to approximately 20 mm length
-* Flight: 1±0.05 mm × 3±0.5 mm × 20±1 mm precision steel gauge strip
-* Rail v3r1 and the parts made for it take 1.5 mm shims: 1.5 mm × 3 mm brass flat stock for development, 1.5±0.05 mm × 3±0.5 mm × 20±1 mm precision steel gauge strip for flight
+* Development: 1.5 mm × 3 mm brass flat stock, cut to approximately 20 mm length
+* Flight: 1.5±0.05 mm × 3±0.5 mm × 20±1 mm precision steel gauge strip
 
 ### Thread Lubricant
 
@@ -258,9 +241,7 @@ The idea is to use as few tapped threads in aluminum as possible and rely on nut
 
 ## Fastener Lengths
 
-* Rail to PCB Clamp:
-  * Development: 14 mm
-  * Flight: 16 mm
+* Rail to PCB Clamp: 16 mm
 * Rail to PCB Holder (FDM): 14 mm
 * Rail to EPS Bay (nut): 14 mm
 * Rail to EPS Bay (threaded): 10 mm
