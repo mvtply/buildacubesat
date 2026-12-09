@@ -73,3 +73,15 @@ def write_part(family, variant, shape=None):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     export.document(path, [(std.stem(family, variant), shape)])
     return path, True
+
+
+def check_step(path):
+    """a part STEP must read back as exactly one solid: the STEP writer drops faces it cannot write (C0 surfaces)
+    and leaves an open shell that still looks fine in a viewer (End Frame for Antenna v1r3, 2026-12-09)"""
+    import Part
+    from bac_cad.geom import BuildError
+
+    shape = Part.read(path)
+    if len(shape.Solids) != 1 or shape.Shells and len(shape.Shells) != len(shape.Solids):
+        kind = f"{len(shape.Solids)} solid(s), {len(shape.Shells)} shell(s), {len(shape.Faces)} faces"
+        raise BuildError(f"{os.path.basename(path)} reads back as {kind}, not one solid")

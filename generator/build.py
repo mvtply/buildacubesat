@@ -95,6 +95,7 @@ def main():
             path = os.path.join(out, f"{stem}.{fmt}")
             if fmt == "step":
                 export.step(shape, path, stem)
+                files.check_step(path)
             elif fmt == "stl":
                 export.stl(shape, path)
             elif fmt == "3mf":

@@ -129,6 +129,7 @@ def write(fmt, shape, path, stem):
     if fmt == "step":
         export.step(shape, path, stem)
         step_header(path, stem)
+        files.check_step(path)
     elif fmt == "3mf":
         export.threemf(shape, path)
         threemf_meta(path, stem)

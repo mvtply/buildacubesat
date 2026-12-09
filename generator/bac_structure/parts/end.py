@@ -390,7 +390,7 @@ def plate_cuts(z0, z1, p=P):
 
 def antenna_opening(z0, z1, p=P, g=0.0):
     """opening of the antenna frame's bottom flange, with the bosses and the cable notch, z0..z1, its outline
-    moved g inwards -> (prism, boss centers)"""
+    moved g inwards (g < 0 grows it, for the anodise compensation) -> (prism, boss centers)"""
     a = p["ring_out"] - p["ring_t"] - p["flange_w"] - g
     k = (t_inner(p) - p["flange_w"]) * SQ2 - g * SQ2
     side = [(a, -(k - a)), (a, k - a)]
@@ -425,9 +425,11 @@ def antenna_opening(z0, z1, p=P, g=0.0):
 def antenna_flange(z0, z1, p=P, g=0.0):
     """bottom flange of the antenna frame: the ring's outline (the ring's inner one is the I1 outline), minus the
     opening. g: anodise growth"""
-    hole, centers = antenna_opening(z0 - 1, z1 + 1, p)
+    # the opening grown by g from its own outline: compensation.offset() turns its fillets into extrusions of
+    # offset curves, whose C0 faces the STEP writer drops (open shell, 2026-12-09); the result is the same solid
+    hole, centers = antenna_opening(z0 - 1, z1 + 1, p, -g)
     o_pts, o_rad = outer_ring(p)
-    flange = offset(prism(o_pts, o_rad, z0, z1), -g).cut(offset(hole, g))
+    flange = offset(prism(o_pts, o_rad, z0, z1), -g).cut(hole)
     cuts = vents(z0, z1, p)
     for j, (cx, cy) in enumerate(centers):
         cuts.append(Part.makeCylinder(p["boss_hole_d"] / 2, z1 - z0 + 2, V(cx, cy, z0 - 1)))
