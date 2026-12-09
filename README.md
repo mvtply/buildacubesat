@@ -117,19 +117,48 @@ Manufacturing files are attached to each part's release. The parts dated 2026-12
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/pocket-nut-insert-v1r2/bac-pocket-nut-insert-v1r2-render.webp) | Switch Pocket Nut Insert M3 FDM | `TESTING` | [pocket-nut-insert-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pocket-nut-insert-v1r2) (pre-release) | v1r2 | 2026-12-09 | STEP, PDF, 3MF and STL, printing notes |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/handling-fixture-v2r1/bac-handling-fixture-v2r1-render.webp) | Handling Fixture 2U (6F case) | `TESTING` | [handling-fixture-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/handling-fixture-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP, PDF, 3MF and STL, printing notes |
 
-<!--
 ## Masses
 
-Structure mass per configuration, [what is included], against the typical maximum CubeSat mass in CDS 14.1 (2.2.10, Table 1).
+Computed from the CAD (volume × density: 6061-T6 2.70, Cu-OF 8.94, CuSn8 8.8, PEEK 1.30 and PLA 1.24 g/cm³; printed parts as solid PLA, so an upper bound), not weighed; the weighed values replace them once the first Dev Kit batch has shipped. Fasteners are not included yet.
+
+Structure mass per configuration, Dev Kit v1r2: four Rails v3r1 (chamfer), two End Frames for Antenna v1r3, and the EPS Bay 18650 v5r5 with four inserts and four FDM standoffs; without cells, boards, heatsink and fasteners. Against the typical maximum CubeSat mass in CDS 14.1 (2.2.10, Table 1).
 
 | Configuration | Structure Mass | CDS 14.1 Typical Maximum |
 | --- | --- | --- |
-| 1U | [X] g | 2.00 kg |
-| 1.5U | [X] g | 3.00 kg |
-| 2U | [X] g | 4.00 kg |
-| 3U | [X] g | 6.00 kg |
-| 4U | [X] g | 8.00 kg (interpolated between 3U and 6U; not in CDS 14.1) |
--->
+| 1U | 274 g | 2.00 kg |
+| 1.5U | 328 g | 3.00 kg |
+| 2U | 382 g | 4.00 kg |
+| 3U | 496 g | 6.00 kg |
+| 4U | 604 g | 8.00 kg (interpolated between 3U and 6U; not in CDS 14.1) |
+
+Per part:
+
+| Part | Version | Material | Mass (g) |
+| --- | --- | --- | --: |
+| Rail 1U, chamfer / fillet | v3r1 | 6061-T6 | 25.6 / 25.8 |
+| Rail 1.5U, chamfer / fillet | v3r1 | 6061-T6 | 39.1 / 39.3 |
+| Rail 2U, chamfer / fillet | v3r1 | 6061-T6 | 52.7 / 52.9 |
+| Rail 3U, chamfer / fillet | v3r1 | 6061-T6 | 81.1 / 81.4 |
+| Rail 4U, chamfer / fillet | v3r1 | 6061-T6 | 108.2 / 108.5 |
+| End Frame | v1r2 | 6061-T6 | 32.9 |
+| End Cap | v1r2 | 6061-T6 | 59.1 |
+| End Plate | v2r1 | 6061-T6 | 58.2 |
+| End Frame for Antenna, no / single / dual bacBus | v1r3 | 6061-T6 | 34.5 / 34.0 / 33.5 |
+| EPS Bay 18650 | v5r5 | 6061-T6 | 67.4 |
+| EPS Bay Insert 18650 | v4r2 | PLA | 8.74 |
+| EPS Bay Insert Standoff, PEEK / FDM | v3r2 | PEEK / PLA | 0.32 / 0.29 |
+| EPS Heatsink Upper 18650 | v1r3 | Cu-OF | 386.6 |
+| EPS Heatsink Lower CM5 | v1r2 | 6061-T6 | 62.0 |
+| PCB Clamp 30mm, fixed / moving jaw | v2r1 | 6061-T6 | 4.61 / 3.06 |
+| PCB Clamp 20mm, fixed / moving jaw | v2r1 | 6061-T6 | 2.98 / 2.04 |
+| PCB Holder FDM, 10 to 100 mm | v2r1 | PLA | 1.08 to 12.3 |
+| Deployment Switch Housing / Cover Clamp | v1r2 | 6061-T6 | 0.74 / 0.97 |
+| Deployment Switch Actuator | v1r2 | PLA (dev), PEEK (flight) | 0.12 |
+| Deployment Switch Plunger | v1r2 | CuSn8 | 0.24 |
+| Deployment Switch PEEK Bushing | v1r2 | PEEK | 0.05 |
+| Switch Pocket Nut Insert M3 FDM | v1r2 | PLA | 0.51 |
+| Cell Dummy 18650 | v1r2 | PLA | 21.1 |
+| Handling Fixture 2U (6F case) | v2r1 | PLA | 95.8 |
 
 ## Design Notes
 
@@ -201,11 +230,7 @@ The first writes a rail's development STEP into `fabrication/` (with `FINISH=non
 
 ## Assembly
 
-An assembly guide will be published in [bac-docs](https://codeberg.org/buildacubesat-project/bac-docs).
-
-<!--
-Direct link once published: [Assembly Guide](URL)
--->
+The assembly guide is in the Dev Kit docs: [Assembly](https://docs.buildacubesat.space/dev-kit/assembly/) (the order of the stack, every joint with its fasteners, the EPS bay steps; step-by-step pictures follow).
 
 ## Fasteners
 
