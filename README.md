@@ -98,6 +98,7 @@ Manufacturing files are attached to each part's release. The design files of all
 | – | PCB Mezzanine with Standoff Mount | `TESTING` | [pcb-daughter-standoff-mount-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-daughter-standoff-mount-v3r1) (pre-release) | v3r1 | 2026-01-22 | STEP, DXF, PDF |
 | – | PCB Mezzanine with Rail Mount | `TESTING` | [pcb-daughter-rail-mount-v3r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-daughter-rail-mount-v3r2) (pre-release) | v3r2 | 2026-01-22 | STEP, DXF, PDF |
 | – | PCB Clamp | `RELEASED` | [pcb-clamp-v1r6](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-clamp-v1r6) | v1r6 | 2026-01-22 | STEP (fixed and moving jaw) |
+| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/pcb-clamp-v2r1/bac-pcb-clamp-v2r1-render.webp) | PCB Clamp | `TESTING` | [pcb-clamp-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-clamp-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP and PDF per jaw (30mm and 20mm), ordering (PCBWay); for Rail v3r1 |
 | – | PCB Holder FDM | `RELEASED` | [pcb-holder-fdm-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-fdm-v1r1) | v1r1 | 2026-01-22 | STL, 10 to 100 mm |
 
 ### Side Panels
