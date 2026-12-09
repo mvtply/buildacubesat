@@ -19,7 +19,7 @@ from . import pcb_clamp as pc
 NAME = "pcb-holder-fdm"
 TITLE = "PCB Holder FDM"
 VERSION = "v2r1"  # v1r1: 1.05 mm joints, 10 mm size 5 mm off the bolt stations
-SIZES = [10, 30, 50, 70, 90, 100]
+SIZES = list(range(10, 101, 10))  # all ten as in v1r1 (Manuel 2026-12-09)
 VARIANTS = [f"{n}mm" for n in SIZES]
 MATERIAL = std.PLA
 

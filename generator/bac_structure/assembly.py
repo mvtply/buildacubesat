@@ -12,7 +12,7 @@
     [ends]
     zm = "plate"                   # end.VARIANTS
     zp = "frame-antenna"
-    zp_bacbus = "none"             # none | single | dual, antenna frame only (not modelled yet)
+    zp_bacbus = "single"           # none | single | dual: the antenna frame's bacBus cutouts (end.ANTENNA)
     [[pcb_holders]]                # optional, any number: a set of four printed holders, one per rail corner
     size = "50mm"                  # pcb_holder_fdm.VARIANTS
     top = "end zp"                 # top joint: "end zp" (below the Zp end piece), "eps bay" (below the bay), or a z
@@ -151,16 +151,16 @@ def rails(t, b):
 def ends(t, b):
     keys = ["zm", "zp", "zm_bacbus", "zp_bacbus"]
     no_extra(t, keys)
-    variants = [v for v in end.VARIANTS if v != end.VOLUME]
+    variants = [v for v in end.VARIANTS if v not in (end.VOLUME, *end.ANTENNA)] + ["frame-antenna"]
     shift = (b.length - std.RAIL_LENGTH["1U"]) / 2
     zs = end.Z_END - rail.P["end_tap_z"]
     for side in ("zm", "zp"):
         v = take(t, side, variants)
-        bus = take(t, f"{side}_bacbus", ["none", "single", "dual"], "none")
-        if bus != "none":
+        if f"{side}_bacbus" in t:
             if v != "frame-antenna":
                 raise ConfigError(f"{side}_bacbus is for the antenna frame, not {v!r}")
-            b.notes.append(f"{side} bacBus {bus}: not modelled yet")
+            bus = take(t, f"{side}_bacbus", ["none", "single", "dual"])
+            v = {"none": "frame-antenna-no-bacbus", "single": "frame-antenna", "dual": "frame-antenna-dual-bacbus"}[bus]
 
         def place(sh, side=side):
             sh = sh.copy()
@@ -170,7 +170,7 @@ def ends(t, b):
             return sh
 
         b.parts.append(Placed(f"end {side}", end, v, place(end.build(v))))
-        if v == "frame-antenna":
+        if v in end.ANTENNA:
             b.parts.append(Placed(f"antenna volume {side}", end, end.VOLUME, place(end.build(end.VOLUME)), ref=True))
         for k in range(4):
             d = turned(Part.Vertex(V(-1, 1, 0) / SQ2), k).Point

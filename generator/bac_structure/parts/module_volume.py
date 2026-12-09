@@ -26,7 +26,7 @@ from . import rail
 NAME = "module-volume"
 TITLE = "Module Volume"
 VERSION = "v2r1"  # v1: 1.05 mm shim joints (rail v2r1)
-SIZES = [10, 50, 100]
+SIZES = list(range(10, 101, 10))  # all ten as in v1r1 (Manuel 2026-12-09)
 VARIANTS = [f"{n}mm" for n in SIZES]
 MATERIAL = "Reference volume, not made"
 
