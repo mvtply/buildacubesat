@@ -119,6 +119,9 @@ def dfm_report(tag, rows, date):
 REPO = "https://codeberg.org/buildacubesat-project/bac-structure"
 
 
+LICENSE = "Licensed under CERN OHL-S 2.0. Source Location: https://codeberg.org/buildacubesat-project/bac-structure"  # last line of every release text (#9)
+
+
 def summary(tag, family, variants, items, files, date):
     """draft of releases/<tag>.md: everything the build knows filled in, the rest in [brackets]"""
     ver = std.version(family, variants[0])
@@ -215,5 +218,7 @@ def summary(tag, family, variants, items, files, date):
         "| Version | Date | Summary |",
         "|---|---|---|",
         f"| {ver} | {date} | [Summary] |",
+        "",
+        LICENSE,
     ]
     return "\n".join(out) + "\n"
