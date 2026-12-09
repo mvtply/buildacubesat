@@ -212,6 +212,12 @@ def release(family, tag, variants, out, growth, prints, record):
             items.append((v, stage, how, made[0], pdf, made[1:] or made))
         if any(i[0] == v and i[2] == "cnc" for i in items):
             dfm_rows.append((title, dfm.findings(nominal), accepted))
+        if hasattr(family, "dxf_shapes"):  # board outlines: the outline and holes as a DXF next to the STEP
+            import Import
+
+            name = f"{std.stem(family, v)}-edge-cuts.dxf"
+            Import.writeDXFShape(family.dxf_shapes(v), os.path.join(art, name))
+            files.append((name, f"{title}: outline and holes, DXF"))
     if drawn and settings.env_bool("DRAWINGS", True):
         drawings(family, list(dict.fromkeys(drawn)), art)
         missing = [n for n, _w in files if n.endswith(".pdf") and not os.path.isfile(os.path.join(art, n))]

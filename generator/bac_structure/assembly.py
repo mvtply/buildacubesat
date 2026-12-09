@@ -642,6 +642,7 @@ TOKENS = {
     "material.bronze": ("#B08D57", 0.0),
     "material.reference-volume": ("#8A8A8A", 0.7),
     "material.pla-white": ("#F2F2F0", 0.0),  # local placeholder, v1r1 one-off, no design token
+    "material.board-mask-green": ("#1F5C3A", 0.0),  # Identity Guide §4.6 --material-board-mask-green
 }
 
 
@@ -651,6 +652,8 @@ def material_token(family, variant, stage, m=None):
     m = m or std.material(family, variant, stage)
     if m.startswith("Reference volume"):
         return "material.reference-volume"
+    if m.startswith("FR-4"):
+        return "material.board-mask-green"
     if m == std.AL:
         black = "black" in (std.anodise(family, variant, stage) or "")
         return "material.aluminum-black" if black else "material.aluminum-clear"
