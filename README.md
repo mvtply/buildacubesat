@@ -113,7 +113,6 @@ Manufacturing files are attached to each part's release. The parts dated 2026-12
 | --- | --- | --- | --- | --- | --- | --- |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/module-volume-v2r1/bac-module-volume-v2r1-render.webp) | Module Volumes | `TESTING` | [module-volume-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/module-volume-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP, 10 to 100 mm |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/end-antenna-volume-v1r1/bac-end-antenna-volume-v1r1-render.webp) | End Antenna Volume | `TESTING` | [end-antenna-volume-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-antenna-volume-v1r1) (pre-release) | v1r1 | 2026-12-09 | STEP |
-| – | Deployment Switch Volume | `RELEASED` | [deployment-switch-volume-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/deployment-switch-volume-v1r1) | v1r1 | 2026-08-05 | STEP |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/pocket-nut-insert-v1r2/bac-pocket-nut-insert-v1r2-render.webp) | Switch Pocket Nut Insert M3 FDM | `TESTING` | [pocket-nut-insert-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pocket-nut-insert-v1r2) (pre-release) | v1r2 | 2026-12-09 | STEP, PDF, 3MF and STL, printing notes |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/handling-fixture-v2r1/bac-handling-fixture-v2r1-render.webp) | Handling Fixture 2U (6F case) | `TESTING` | [handling-fixture-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/handling-fixture-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP, PDF, 3MF and STL, printing notes |
 
@@ -216,7 +215,7 @@ The parts of a 2U structure with the EPS bay and the split heatsink (Dev Kit v1r
 
 ## Switch to FreeCAD
 
-The parts are made by a scripted FreeCAD model in `generator/` (FreeCAD 26.3), with the FreeCAD files in `freecad26/`. The mezzanine PCB outlines and the deployment switch volume v1r1 are not in the generator: their latest releases are the Fusion 360 ones with `.STEP` files only, in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section. The deployment switch v1r2 release carries the generator's switch volume.
+The parts are made by a scripted FreeCAD model in `generator/` (FreeCAD 26.3), with the FreeCAD files in `freecad26/`. The mezzanine PCB outlines are not in the generator: their latest releases are the Fusion 360 ones with `.STEP` files only, in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section. The deployment switch volume is part of the deployment switch v1r2 release.
 
 The generator runs headless with FreeCAD's command-line interpreter, from the repository root:
 
