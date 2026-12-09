@@ -4,7 +4,8 @@
     frame          open frame with an inner rim at the top
     cap            frame with the top closed
     plate          bottom plate with a 10 mm grid of M3 holes
-    frame-antenna  bottom flange with bosses for a deployable antenna
+    frame-antenna  bottom flange with bosses for a deployable antenna, one bacBus cutout (the cable notch at -y)
+    frame-antenna-no-bacbus, frame-antenna-dual-bacbus: the same without the cutout, or with a second one at +y
     antenna-volume reference body: the space for the antenna module in the antenna frame
 
 Frame: the CubeSat frame at the +z end of a 1U (z = 0 at the cube center, rail ends at z = 56.75); other sizes
@@ -31,9 +32,11 @@ from . import rail
 NAME = "end"
 TITLE = "End"
 # repo tags frame v1r1, cap v1r1, plate v1r1, frame-antenna v1r2; every redone part gets a new revision
-VERSIONS = {"frame": "v1r2", "cap": "v1r2", "plate": "v2r1", "frame-antenna": "v1r3", "antenna-volume": "v1r1"}
+ANTENNA = {"frame-antenna": (-1,), "frame-antenna-no-bacbus": (), "frame-antenna-dual-bacbus": (-1, 1)}  # notch sides
+# the three bacBus variants as in end-frame-antenna-v1r2 (Manuel 2026-12-09), released together under one tag
+VERSIONS = {"frame": "v1r2", "cap": "v1r2", "plate": "v2r1", "antenna-volume": "v1r1"} | {a: "v1r3" for a in ANTENNA}
 VERSION = "v1r1"  # family default, see VERSIONS
-VARIANTS = ["frame", "cap", "plate", "frame-antenna", "antenna-volume"]
+VARIANTS = ["frame", "cap", "plate", *ANTENNA, "antenna-volume"]
 VOLUME = "antenna-volume"
 
 
@@ -388,9 +391,10 @@ def plate_cuts(z0, z1, p=P):
     return cuts + vents(z0, z1, p)
 
 
-def antenna_opening(z0, z1, p=P, g=0.0):
+def antenna_opening(z0, z1, p=P, g=0.0, notches=(-1,)):
     """opening of the antenna frame's bottom flange, with the bosses and the cable notch, z0..z1, its outline
-    moved g inwards (g < 0 grows it, for the anodise compensation) -> (prism, boss centers)"""
+    moved g inwards (g < 0 grows it, for the anodise compensation); a bacBus cable notch on each side in notches
+    (-1: -y, 1: +y) -> (prism, boss centers)"""
     a = p["ring_out"] - p["ring_t"] - p["flange_w"] - g
     k = (t_inner(p) - p["flange_w"]) * SQ2 - g * SQ2
     side = [(a, -(k - a)), (a, k - a)]
@@ -400,7 +404,11 @@ def antenna_opening(z0, z1, p=P, g=0.0):
     bosses = [Part.makeCylinder(p["boss_r"] + g, z1 - z0 + 2, V(cx, cy, z0 - 1)) for cx, cy in centers]
     (xa, xb), yb, (rb, rm) = p["cable_x"], p["cable_y"], p["cable_r"]
     xa, xb, yb, rb, rm = xa + g, xb - g, yb - g, rb - g, rm + g
-    hole = hole.cut(bosses).fuse(Part.makeBox(xb - xa, yb - a + 1, z1 - z0, V(xa, -yb, z0)))
+    hole = hole.cut(bosses)
+    for sy in notches:
+        y0 = -yb if sy < 0 else a - 1
+        hole = hole.fuse(Part.makeBox(xb - xa, yb - a + 1, z1 - z0, V(xa, y0, z0)))
+    hole = hole.removeSplitter()
 
     def vertical_at(test):
         """vertical line edges of the opening whose (x, y) passes test"""
@@ -417,17 +425,20 @@ def antenna_opening(z0, z1, p=P, g=0.0):
     rc = p["boss_r"] + g
     on_boss = vertical_at(lambda x, y: any(abs(math.hypot(x - cx, y - cy) - rc) < 1e-6 for cx, cy in centers))
     hole = geom.fillet(hole, p["flange_r"] - g, on_boss, "antenna flange bosses")
-    hole = geom.fillet(hole, rb, vertical_at(near([(xa, -yb), (xb, -yb)])), "antenna cable notch")
-    hole = geom.fillet(hole, rm, vertical_at(near([(xa, -a), (xb, -a)])), "antenna cable notch mouth")
+    if notches:
+        bottoms = [(x, sy * yb) for sy in notches for x in (xa, xb)]
+        mouths = [(x, sy * a) for sy in notches for x in (xa, xb)]
+        hole = geom.fillet(hole, rb, vertical_at(near(bottoms)), "antenna cable notch")
+        hole = geom.fillet(hole, rm, vertical_at(near(mouths)), "antenna cable notch mouth")
     return hole, centers
 
 
-def antenna_flange(z0, z1, p=P, g=0.0):
+def antenna_flange(z0, z1, p=P, g=0.0, notches=(-1,)):
     """bottom flange of the antenna frame: the ring's outline (the ring's inner one is the I1 outline), minus the
     opening. g: anodise growth"""
     # the opening grown by g from its own outline: compensation.offset() turns its fillets into extrusions of
     # offset curves, whose C0 faces the STEP writer drops (open shell, 2026-12-09); the result is the same solid
-    hole, centers = antenna_opening(z0 - 1, z1 + 1, p, -g)
+    hole, centers = antenna_opening(z0 - 1, z1 + 1, p, -g, notches)
     o_pts, o_rad = outer_ring(p)
     flange = offset(prism(o_pts, o_rad, z0, z1), -g).cut(hole)
     cuts = vents(z0, z1, p)
@@ -536,8 +547,9 @@ def build(variant, finish: Finish = Finish.NONE, p=P):
         shape = frame(p["ring_t"], p, g).fuse(base)
     elif variant == VOLUME:
         return geom.solid(antenna_volume(p), f"{NAME}-{variant}")
-    else:  # frame-antenna
-        shape = frame(p["ring_t"], p, g).fuse(antenna_flange(z0, z0 + p["base_t"], p, g))
+    else:  # the antenna frames
+        flange = antenna_flange(z0, z0 + p["base_t"], p, g, ANTENNA[variant])
+        shape = frame(p["ring_t"], p, g).fuse(flange)
     return geom.solid(shape.cut(cuts).removeSplitter(), f"{NAME}-{variant}")
 
 
@@ -558,10 +570,11 @@ def check(shape, variant, p=P):
 
 
 def extra_notes(variant):
-    if variant != "frame-antenna":
+    if variant not in ANTENNA:
         return []
     return ["Hex sockets for M3 standoffs from the bottom face, corners relieved."]
 
 
 def docs_url(variant):
-    return f"https://bac.page/{NAME}-{variant}-{VERSIONS[parse(variant)]}"
+    tag = "frame-antenna" if parse(variant) in ANTENNA else variant  # one tag for the three bacBus variants
+    return f"https://bac.page/{NAME}-{tag}-{VERSIONS[variant]}"
