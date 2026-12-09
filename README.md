@@ -95,6 +95,7 @@ Manufacturing files are attached to each part's release. The `TESTING` rows date
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/end-frame-v1r2/bac-end-frame-v1r2-render.webp) | End Frame | `TESTING` | [end-frame-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-v1r2) (pre-release) | v1r2 | 2026-12-09 | STEP (-dev, -flight), PDF, ordering (PCBWay) |
 | – | End Frame for Antenna | `TESTING` | [end-frame-antenna-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-frame-antenna-v1r2) (pre-release) | v1r2 | 2026-08-11 | STEP (no, single and dual bacBus), volume STEP |
 | – | End Plate | `RELEASED` | [end-plate-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-plate-v1r1) | v1r1 | 2025-09-11 | STEP, PDF |
+| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/end-plate-v2r1/bac-end-plate-v2r1-render.webp) | End Plate | `TESTING` | [end-plate-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-plate-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP (-dev, -flight), PDF, ordering (PCBWay) |
 
 ### PCB Edge Cuts and Mounting
 
