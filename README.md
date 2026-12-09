@@ -24,8 +24,8 @@ Development hardware will be available as part of Dev Kit v1 in December 2026: [
 * **Rails** – 1U, 1.5U, 2U, 3U and 4U
 * **End Pieces** – End cap, end frame, end frame for antenna, and end plate
 * **EPS Bay** – Bay, inserts, insert standoffs and a split heatsink (in development) for a pack of four 18650 cells; the battery contact PCBs release from bac-hardware
-* **PCB Mounting** – PCB and mezzanine PCB outlines, PCB clamps, and 3D-printed PCB holders
-* **Side Panels** – Solar panels (in development) and magnetorquer PCB placeholders (1U, 1.5U, 2U and 3U; the PCBs release from bac-hardware)
+* **PCB Mounting** – PCB and mezzanine PCB outlines, board edge cuts (side panels, deployment switch PCB, MicroMod boards, 85 mm carrier), PCB clamps, and 3D-printed PCB holders
+* **Side Panels** – Edge cuts for 1U, 1.5U, 2U, 3U and 4U panels; the panel boards themselves release from bac-hardware
 * **Inhibits** – Self-contained deployment switch (aluminum housing, PEEK actuator, bronze plunger) that fits the switch pockets at the rail ends
 * **Prototyping Tools** – Module volumes and deployment switch volume
 
@@ -105,22 +105,11 @@ Manufacturing files are attached to each part's release. The `TESTING` rows date
 | – | PCB | `RELEASED` | [pcb-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-v3r1) | v3r1 | 2026-01-22 | STEP, DXF, PDF |
 | – | PCB Mezzanine with Standoff Mount | `TESTING` | [pcb-daughter-standoff-mount-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-daughter-standoff-mount-v3r1) (pre-release) | v3r1 | 2026-01-22 | STEP, DXF, PDF |
 | – | PCB Mezzanine with Rail Mount | `TESTING` | [pcb-daughter-rail-mount-v3r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-daughter-rail-mount-v3r2) (pre-release) | v3r2 | 2026-01-22 | STEP, DXF, PDF |
+| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/panel-edge-cut-v1r1/bac-panel-edge-cut-v1r1-render.webp) | Side Panel Edge Cuts 1U, 1.5U, 2U, 3U, 4U | `TESTING` | [panel-edge-cut-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/panel-edge-cut-v1r1) (pre-release) | v1r1 | 2026-12-09 | STEP, DXF (outline and M3 holes) |
 | – | PCB Clamp | `RELEASED` | [pcb-clamp-v1r6](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-clamp-v1r6) | v1r6 | 2026-01-22 | STEP (fixed and moving jaw) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/pcb-clamp-v2r1/bac-pcb-clamp-v2r1-render.webp) | PCB Clamp | `TESTING` | [pcb-clamp-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-clamp-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP and PDF per jaw (30mm and 20mm), ordering (PCBWay); for Rail v3r1 |
 | – | PCB Holder FDM | `RELEASED` | [pcb-holder-fdm-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-fdm-v1r1) | v1r1 | 2026-01-22 | STL, 10 to 100 mm |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/pcb-holder-fdm-v2r1/bac-pcb-holder-fdm-v2r1-render.webp) | PCB Holder FDM | `TESTING` | [pcb-holder-fdm-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-fdm-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP, PDF, 3MF and STL, 10 to 100 mm |
-
-### Side Panels
-
-| Render | Part | Status | Release | Version | Date | Files |
-| --- | --- | --- | --- | --- | --- | --- |
-| – | Solar Panel | `DEVELOPMENT` | – | – | – | – |
-| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/raw/branch/main/panel/pv/graphics/bac-panel-pv-v1r1.webp) | Panel PCB PV | `DO NOT USE` | [panel-pcb-pv-v1r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/panel-pcb-pv-v1r3) (pre-release) | v1r3 | 2026-01-22 | STEP, DXF; redesign pending |
-| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/raw/branch/main/panel/hatch/graphics/bac-panel-hatch-v1r1.webp) | Panel PCB Hatch | `DO NOT USE` | [panel-pcb-hatch-v1r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/panel-pcb-hatch-v1r3) (pre-release) | v1r3 | 2026-01-22 | STEP, DXF; redesign pending |
-| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/adcs-magnetorquer-placeholder-xy-1U-v1r2/bac-magnetorquer-placeholder-xy-1U-v1r2.webp) | Magnetorquer PCB Placeholder XY 1U | `RELEASED` | [adcs-magnetorquer-placeholder-xy-1U-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/adcs-magnetorquer-placeholder-xy-1U-v1r2) (bac-hardware) | v1r2 | 2025-04-03 | Manufacturing files in bac-hardware |
-| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/adcs-magnetorquer-placeholder-xy-1.5U-v1r2/bac-magnetorquer-placeholder-xy-1.5U-v1r2.webp) | Magnetorquer PCB Placeholder XY 1.5U | `RELEASED` | [adcs-magnetorquer-placeholder-xy-1.5U-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/adcs-magnetorquer-placeholder-xy-1.5U-v1r2) (bac-hardware) | v1r2 | 2025-04-03 | Manufacturing files in bac-hardware |
-| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/adcs-magnetorquer-placeholder-xy-2U-v1r2/bac-magnetorquer-placeholder-xy-2U-v1r2.webp) | Magnetorquer PCB Placeholder XY 2U | `RELEASED` | [adcs-magnetorquer-placeholder-xy-2U-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/adcs-magnetorquer-placeholder-xy-2U-v1r2) (bac-hardware) | v1r2 | 2025-04-03 | Manufacturing files in bac-hardware |
-| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/adcs-magnetorquer-placeholder-xy-3U-v1r2/bac-magnetorquer-placeholder-xy-3U-v1r2.webp) | Magnetorquer PCB Placeholder XY 3U | `RELEASED` | [adcs-magnetorquer-placeholder-xy-3U-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/adcs-magnetorquer-placeholder-xy-3U-v1r2) (bac-hardware) | v1r2 | 2025-04-03 | Manufacturing files in bac-hardware |
 
 ### Inhibits
 
@@ -186,7 +175,7 @@ PCB clamps are two-part assemblies that clamp down on the PCBs inserted into the
 
 ### Side Panels
 
-The current method of attaching the side panels has proven to be a major pain point during assembly. The electrical interface to the EPS board has been settled and will use pogo pins. The interface between side panel modules is still to be determined. As a first step, fixed-size, non-modular side panels in 1U, 1.5U, 2U, 3U and 4U are planned for release in 2Q27; the modular version will follow later.
+The current method of attaching the side panels has proven to be a major pain point during assembly. The electrical interface to the EPS board has been settled and will use pogo pins. The interface between side panel modules is still to be determined. As a first step, fixed-size, non-modular side panels in 1U, 1.5U, 2U, 3U and 4U are planned for release in 2Q27; their edge cuts are in the PCB Edge Cuts and Mounting table. The modular side panels are on hold.
 
 ### Separation Mechanism
 
