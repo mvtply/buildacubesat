@@ -159,7 +159,9 @@ def summary(tag, family, variants, items, files, date):
     ]
     for v, stage, how, _m, _d, _f in items:
         if how == "cnc":
-            out.append(f"    * {v}, {stage}: {std.material(family, v, stage)}; {std.finish_text(family, v, stage)}")
+            fin = std.finish_text(family, v, stage)
+            fin = "" if fin == "None" else f"; {fin}"  # no finish (bronze, PEEK): the material only
+            out.append(f"    * {v}, {stage}: {std.material(family, v, stage)}{fin}")
         elif how == "print":
             out.append(f"    * {v}: {std.material(family, v, stage)}")
     out += [

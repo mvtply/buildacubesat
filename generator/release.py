@@ -18,7 +18,8 @@ RECORD    no (default) | yes | only: store the geometry fingerprints in generato
           A recorded variant whose geometry differs fails the build: bump its version instead
 DRAWINGS  yes (default) | no; drawings start the FreeCAD GUI offscreen (FREECAD_GUI if it isn't next to freecadcmd)
 RENDERS   auto (default: if bac-cad-preview is on the PATH) | yes | no; one render per tag, of its first variant
-          or the family's RENDER_VARIANT; printed parts from the 3MF
+          or the family's RENDER_VARIANT; printed parts from the 3MF; a tag with
+          assemblies/illustrations/<tag>-render.toml gets that exploded render instead (bac_structure.illustration)
 GROWTH    share of the anodise coating that grows outward (default 0.5)
 
 Tags: a family whose variants always change together has one tag for all of them (docs_url without the
@@ -234,7 +235,14 @@ def release(family, tag, variants, out, growth, prints, record):
         stages = [i[1] for i in items if i[0] == first]
         stage = "flight" if "flight" in stages else stages[0]  # flight colours (black rails), Manuel 2026-12-08
         colour = TOKENS[material_token(family, first, stage)][0]
-    if render(os.path.join(art, src), os.path.join(art, pic), colour):
+    from bac_structure import illustration
+
+    if os.path.isfile(illustration.config_path(tag)):  # an exploded render of the parts, with its board
+        if settings.env_choice("RENDERS", ["auto", "yes", "no"], "auto") != "no" and illustration.render(tag, os.path.join(art, pic), say):
+            files.append((pic, f"{std.title(family)}: exploded render"))
+        else:
+            say(f"  no render for {tag} (bac-cad-preview's Python not found)")
+    elif render(os.path.join(art, src), os.path.join(art, pic), colour):
         files.append((pic, f"{std.title(family)} {first}: render"))
     else:
         say(f"  no render for {tag} (bac-cad-preview not on the PATH)")
