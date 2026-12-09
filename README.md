@@ -58,7 +58,7 @@ Each part carries one status label (BAC Project & Tooling Guide §2.11):
 
 ## Parts Overview
 
-Manufacturing files are attached to each part's release. The design files of all PCBs are in bac-hardware. The battery contact PCBs and the magnetorquer placeholders also release from there; the deployment switch PCB releases here with the rest of the deployment switch, and the panel PCB pre-releases here carry their STEP and DXF files. The older PCB tags in this repository (`eps-battery-contact-pcb-v1r2`, `magnetorquer-*-v1r*`) are superseded.
+Manufacturing files are attached to each part's release. The `TESTING` rows dated 2026-12-09 are the first releases from the FreeCAD generator: they take the 1.5 mm shims of Rail v3r1 and go together. The `RELEASED` rows next to them are the parts Dev Kit v1 ships with (Rail v2r1, 1 mm shims). The design files of all PCBs are in bac-hardware. The battery contact PCBs and the magnetorquer placeholders also release from there; the deployment switch PCB releases here with the rest of the deployment switch, and the panel PCB pre-releases here carry their STEP and DXF files. The older PCB tags in this repository (`eps-battery-contact-pcb-v1r2`, `magnetorquer-*-v1r*`) are superseded.
 
 ### Rails
 
@@ -69,6 +69,7 @@ Manufacturing files are attached to each part's release. The design files of all
 | – | Rail 2U | `RELEASED` | [rail-2U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-2U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
 | – | Rail 3U | `RELEASED` | [rail-3U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-3U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
 | – | Rail 4U | `RELEASED` | [rail-4U-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-4U-v2r1) | v2r1 | 2026-06-26 | STEP, PDF, 3MF (FDM), ordering (PCBWay) |
+| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/rail-v3r1/bac-rail-v3r1-render.webp) | Rail 1U, 1.5U, 2U, 3U, 4U (chamfer, fillet) | `TESTING` | [rail-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/rail-v3r1) (pre-release) | v3r1 | 2026-12-09 | STEP (-dev, -flight), PDF, ordering (PCBWay); 1.5 mm shims |
 
 ### EPS Bay
 
@@ -154,7 +155,7 @@ The generator's STEP files for machined parts are machining sizes: the anodize l
 
 ### Rails
 
-The rails come in 1U, 1.5U, 2U, 3U and 4U lengths. A PCB clamp or holder can be attached every 10 mm with bolts and nuts. Between two bolt holes, every 10 mm, the rails have an alignment slot. Alignment shims fit into these slots and into matching slots on the part being aligned, such as the EPS bay – this is the primary alignment mechanism. Each slot also coincides with a drilled alignment hole that takes an alignment pin, for modules designed to use pins.
+The rails come in 1U, 1.5U, 2U, 3U and 4U lengths. A PCB clamp or holder can be attached every 10 mm with bolts and nuts. Between two bolt holes, every 10 mm, the rails have an alignment slot. Alignment shims fit into these slots and into matching slots on the part being aligned, such as the EPS bay – this is the primary alignment mechanism. Each slot also coincides with a drilled alignment hole that takes an alignment pin, for modules designed to use pins; from Rail v3r1 on, the dowel holes are 9 mm deep from the slot floor and the slots take 1.5 mm shims.
 
 Each rail has two deployment switch pockets, one at each end, and each pocket can be fitted with a deployment switch. The Zm and Zp end faces have holes for the switch plunger that keep the minimum rail end contact area required by CDS 14.1 (2.2.8).
 
@@ -246,6 +247,7 @@ The idea is to use as few tapped threads in aluminum as possible and rely on nut
 
 * Development: 1 mm × 3 mm brass flat stock, cut to approximately 20 mm length
 * Flight: 1±0.05 mm × 3±0.5 mm × 20±1 mm precision steel gauge strip
+* Rail v3r1 and the parts made for it take 1.5 mm shims: 1.5 mm × 3 mm brass flat stock for development, 1.5±0.05 mm × 3±0.5 mm × 20±1 mm precision steel gauge strip for flight
 
 ### Thread Lubricant
 
