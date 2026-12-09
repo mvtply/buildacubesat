@@ -19,7 +19,7 @@ The pack holds four 18650 Li-ion cells, about 50 Wh. Treat it like any loose lit
 
 ## The Inhibits
 
-The EPS main board ships with two jumpers fitted, RBF (JP101) and DSW (JP102). They do on the bench what the remove-before-flight pin and the deployment switches do on a satellite: with them fitted, the EPS cannot start and the pack stays disconnected from the stack. Leave them in until the stack is assembled and you are ready to power it, and put them back before you open it again.
+The EPS main board ships with two jumpers fitted, RBF (JP101) and DEPLOY (JP102), as the silkscreen names them. Both sit on the Xm side of the board; DEPLOY is the lower one, toward Ym. They do on the bench what the remove-before-flight pin and the deployment switches do on a satellite: with them fitted, the EPS cannot start and the pack stays disconnected from the stack. Leave them in until the stack is assembled and you are ready to power it, and put them back before you open it again.
 
 {{ placeholder("The RBF and DEPLOY jumpers on the EPS main board, fitted", kind="Photo", ratio="16:9") }}
 
