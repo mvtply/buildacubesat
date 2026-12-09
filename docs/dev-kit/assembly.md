@@ -31,7 +31,7 @@ If you take a breadboard out, the board that becomes the end of the stack has to
 
 ## Board Orientation
 
-Every board faces its top side (F.Cu, the top copper layer in KiCad) toward Zp wherever it can, whether or not it has bacBus connectors. On the boards that have them, the connectors then line up from board to board, and the interconnects fit.
+Every board in the stack faces its top side (F.Cu, the top copper layer in KiCad) toward Zp wherever it can, whether or not it has bacBus connectors; the side panels and the bacBus interconnects are not part of this rule. On the boards that have bacBus connectors, the connectors then line up from board to board, and the interconnects fit.
 
 {{ placeholder("One board seen from Zp, with its top side and the bacBus A and B edges marked", ratio="16:9") }}
 
