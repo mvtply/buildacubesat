@@ -334,7 +334,7 @@ def boards(t, b):
 
 
 SLOTS = {"rails": rails, "ends": ends, "eps_bay": bay, "pcb_holders": holders, "pcb_clamps": clamps, "boards": boards}
-TOP = ["size", "stage", "colours"]
+TOP = ["size", "stage", "colours", "explode", "view"]  # view: illustrations only (tools/callouts.py)
 
 
 def assemble(cfg):
@@ -355,7 +355,29 @@ def assemble(cfg):
         if not any(p.name.startswith(prefix) for p in b.parts):
             raise ConfigError(f"[colours] {prefix!r} matches no part")
         b.colours[prefix] = tok
+    explode(cfg.get("explode", {}), b)
     return b
+
+
+def explode(t, b):
+    """[explode]: illustrations only. Part name prefix = [dx, dy, dz] moves those parts, or = {radial = r, z = dz}
+    moves them r outwards from the z axis (along their own centre's direction in plan) and dz along z. Screws stay."""
+    for prefix, move in t.items():
+        ps = [p for p in b.parts if p.name.startswith(prefix)]
+        if not ps:
+            raise ConfigError(f"[explode] {prefix!r} matches no part")
+        for p in ps:
+            if isinstance(move, list) and len(move) == 3:
+                d = V(*move)
+            elif isinstance(move, dict) and set(move) <= {"radial", "z"}:
+                c = p.shape.BoundBox.Center
+                plan = V(c.x, c.y, 0)
+                out = plan.normalize() * move.get("radial", 0) if plan.Length > 1e-6 else V()
+                d = out + V(0, 0, move.get("z", 0))
+            else:
+                raise ConfigError(f"[explode] {prefix!r}: [dx, dy, dz] or {{radial = r, z = dz}}")
+            p.shape = p.shape.copy()
+            p.shape.transformShape(App.Placement(d, App.Rotation()).toMatrix(), True)  # baked in, not a location
 
 
 # ---------------- checks ----------------

@@ -118,6 +118,24 @@ def title(family):
     return getattr(family, "TITLE", family.NAME.replace("-", " ").title())
 
 
+ACRONYMS = {"cm5", "eps", "fdm", "mcu", "pcb", "peek", "sbc"}
+DISPLAY = {  # family NAME, variant -> name; as in the README's parts tables
+    ("end", "frame"): "End Frame",
+    ("end", "cap"): "End Cap",
+    ("end", "plate"): "End Plate",
+    ("end", "frame-antenna"): "End Frame for Antenna",
+}
+
+
+def display_name(family, variant):
+    """part name for people (legends, tables): the title and the variant in words, acronyms in capitals, e.g.
+    Rail 2U Chamfer, EPS Bay Insert Standoff FDM, EPS Heatsink Lower CM5; no version"""
+    if (family.NAME, variant) in DISPLAY:
+        return DISPLAY[family.NAME, variant]
+    words = [w.upper() if w in ACRONYMS else w[:1].upper() + w[1:] for w in variant.split("-")]
+    return " ".join([title(family), *words])
+
+
 def notes(family, variant, stage):
     """drawing notes: the family's notes(variant, stage), or general ones with its extra_notes(variant)"""
     if hasattr(family, "notes"):

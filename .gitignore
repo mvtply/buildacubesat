@@ -19,3 +19,10 @@ freecad26/*/releases/*/
 
 # Old single deviation file, split into freecad26/<part>/deviation.md
 DEVIATION.md
+
+# Illustrations (freecad26/assembly-<config>/ from tools/illustrate.py and tools/callouts.py): the callouts WebP,
+# legend.md and legend.json are tracked; the part STEPs, the plain render and the SVG are not
+freecad26/assembly-*/parts/
+freecad26/assembly-*/*.svg
+freecad26/assembly-*/*.webp
+!freecad26/assembly-*/*-callouts.webp
