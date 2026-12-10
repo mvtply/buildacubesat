@@ -10,6 +10,7 @@ A schedule has one JSON object per line: set (Eps.apply values), gpio (pin label
 
 import argparse
 import bisect
+import contextlib
 import json
 import math
 import os
@@ -164,13 +165,25 @@ def elapsed(text):
     return found["Virtual"], found["Host"]
 
 
+def stop_group(proc, sig, timeout=None):
+    """Signal the process group of proc, which may be gone already, and reap proc, with SIGKILL past the timeout."""
+    with contextlib.suppress(ProcessLookupError):
+        os.killpg(proc.pid, sig)
+    try:
+        proc.wait(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        with contextlib.suppress(ProcessLookupError):
+            os.killpg(proc.pid, signal.SIGKILL)
+        proc.wait()
+
+
 class Eps:
     """One Renode with the EPS and its sensor models bridged to vcan, and candump on the same interface."""
 
     def __init__(self, out, elf, renode="renode", vcan="vcan0", port=3456, quantum="0.000005"):
         self.out, self.elf, self.renode, self.vcan, self.port = Path(out), Path(elf).resolve(), renode, vcan, port
         self.quantum = quantum
-        self.steps, self.candump, self.renode_proc, self.monitor = [], None, None, None
+        self.steps, self.candump, self.renode_proc, self.monitor, self.logs = [], None, None, None, []
 
     def __enter__(self):
         try:
@@ -178,10 +191,11 @@ class Eps:
             if subprocess.run(["ip", "link", "show", self.vcan], capture_output=True).returncode:
                 subprocess.run(["ip", "link", "add", "dev", self.vcan, "type", "vcan"], check=True)
             subprocess.run(["ip", "link", "set", "up", self.vcan], check=True)
-            self.candump = subprocess.Popen(["candump", "-ta", self.vcan], stdout=open(self.out / "candump.txt", "w"),
+            self.logs = [open(self.out / "candump.txt", "w"), open(self.out / "renode.log", "w")]
+            self.candump = subprocess.Popen(["candump", "-ta", self.vcan], stdout=self.logs[0],
                                             stderr=subprocess.STDOUT, start_new_session=True)
             self.renode_proc = subprocess.Popen([self.renode, "--disable-xwt", "--plain", "--port", str(self.port)],
-                                                cwd=SMALL_NODE, stdout=open(self.out / "renode.log", "w"),
+                                                cwd=SMALL_NODE, stdout=self.logs[1],
                                                 stderr=subprocess.STDOUT, start_new_session=True)
             self.monitor = Monitor(self.port)
             self.cmd(f"set bin @{self.elf}")
@@ -194,21 +208,23 @@ class Eps:
         return self
 
     def __exit__(self, *exc):
-        if self.renode_proc is not None:
-            try:
-                self.monitor.sock.sendall(b"quit\n")
-                self.renode_proc.wait(timeout=30)
-            except (AttributeError, OSError, subprocess.TimeoutExpired):
-                os.killpg(self.renode_proc.pid, signal.SIGKILL)
-                self.renode_proc.wait()
-        if self.monitor is not None:
-            self.monitor.sock.close()
-        if self.candump is not None:
-            time.sleep(0.5)
-            os.killpg(self.candump.pid, signal.SIGINT)
-            self.candump.wait(timeout=10)
-        with open(self.out / "steps.jsonl", "w") as fh:
-            fh.writelines(json.dumps(s) + "\n" for s in self.steps)
+        try:
+            if self.renode_proc is not None:
+                try:
+                    self.monitor.sock.sendall(b"quit\n")
+                    self.renode_proc.wait(timeout=30)
+                except (AttributeError, OSError, subprocess.TimeoutExpired):
+                    stop_group(self.renode_proc, signal.SIGKILL)
+        finally:
+            if self.monitor is not None:
+                self.monitor.sock.close()
+            if self.candump is not None:
+                time.sleep(0.5)
+                stop_group(self.candump, signal.SIGINT, timeout=10)
+            for log in self.logs:
+                log.close()
+            with open(self.out / "steps.jsonl", "w") as fh:
+                fh.writelines(json.dumps(s) + "\n" for s in self.steps)
 
     def cmd(self, line, timeout=60.0):
         if self.renode_proc.poll() is not None:

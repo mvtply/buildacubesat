@@ -2,10 +2,13 @@
 # SPDX-License-Identifier: Apache-2.0
 """Tests of eps_sensors.py and the EPS sensor platform against the EPS devicetree, power.c and msg_defs.h."""
 
+import os
 import re
 import struct
+import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 
@@ -161,6 +164,42 @@ class Checks(unittest.TestCase):
         decoded, steps, outputs = ideal_run()
         del decoded["hk"][5]
         self.assertEqual(failed(decoded, steps, outputs), ["housekeeping sequence"])
+
+
+class ClosedSocket:
+    def sendall(self, data):
+        raise BrokenPipeError
+
+    def close(self):
+        pass
+
+
+def gone():
+    proc = subprocess.Popen(["true"], start_new_session=True)
+    proc.wait()
+    return proc
+
+
+@unittest.skipUnless(hasattr(os, "killpg"), "process groups are POSIX")
+class Cleanup(unittest.TestCase):
+    def exit_with(self, renode, candump):
+        with tempfile.TemporaryDirectory() as tmp:
+            eps = es.Eps(tmp, __file__)
+            eps.renode_proc, eps.candump = renode, candump
+            eps.monitor = types.SimpleNamespace(sock=ClosedSocket())
+            eps.logs = [open(Path(tmp) / "renode.log", "w")]
+            eps.steps = [{"step": 1}]
+            eps.__exit__(None, None, None)
+            self.assertTrue(eps.logs[0].closed)
+            self.assertEqual((Path(tmp) / "steps.jsonl").read_text(), '{"step": 1}\n')
+
+    def test_renode_gone_still_stops_candump(self):
+        candump = subprocess.Popen(["sleep", "60"], start_new_session=True)
+        self.exit_with(gone(), candump)
+        self.assertIsNotNone(candump.returncode)
+
+    def test_both_gone(self):
+        self.exit_with(gone(), gone())
 
 
 if __name__ == "__main__":
