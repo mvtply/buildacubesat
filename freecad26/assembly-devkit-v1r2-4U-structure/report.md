@@ -17,7 +17,7 @@ Size 4U, stage dev, rails 454 mm.
 | bac-eps-bay-insert-standoff-fdm-v3r2 | 4 | PLA, FDM | 0.29 |
 | bac-cell-dummy-18650-v1r2 | 4 | PLA, FDM | 21.13 |
 
-Reference bodies in the overlap check: bac-end-antenna-volume-v1r1.
+Reference bodies in the overlap check: bac-end-antenna-volume-v1r2.
 
 ## Screws (M3)
 

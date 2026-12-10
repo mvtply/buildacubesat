@@ -43,7 +43,7 @@ Size 2U, stage dev, rails 227 mm.
 
 Boards are not weighed and not checked against each other.
 
-Reference bodies in the overlap check: bac-end-antenna-volume-v1r1.
+Reference bodies in the overlap check: bac-end-antenna-volume-v1r2.
 
 ## Screws (M3)
 
