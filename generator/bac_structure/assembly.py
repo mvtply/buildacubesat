@@ -879,8 +879,9 @@ def _placement(a):
 
 
 def part_job(path, family, variant):
-    """paint job for a part file: its material colour (the flight colour, as the release renders)"""
-    st = "flight" if "flight" in std.stages(family, variant) else std.stages(family, variant)[0]
+    """paint job for a part file: its material colour in the development finish (clear anodized), as the release
+    renders and the demo assemblies (Manuel 2026-12-10); an assembly sets other colours in [colours]"""
+    st = "dev" if "dev" in std.stages(family, variant) else std.stages(family, variant)[0]
     hexa, t = TOKENS[material_token(family, variant, st)]
     rgb = [int(hexa[i : i + 2], 16) / 255 for i in (1, 3, 5)] + [t]
     return {"fcstd": path, "keep": True, "step": None, "colours": {std.stem(family, variant): rgb}, "skip": []}
