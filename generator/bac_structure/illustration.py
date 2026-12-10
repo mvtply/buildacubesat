@@ -1,15 +1,17 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""Exploded release renders of one part family: generator/assemblies/illustrations/<tag>-render.toml.
+"""Release renders of several parts of one family, exploded or assembled: assemblies/illustrations/<tag>-render.toml.
 
 release.py uses the config of a tag, if there is one, instead of rendering a single variant:
 
     family = "deployment-switch"
-    view = [25, 30, 0]            # kicad-cli --rotate angles, face ym (as tools/callouts.py)
-    background = "2A2A2A"         # hex; a soft drop shadow under the parts
-    size = 1600                   # px
+    view = [25, 30, 0]            # kicad-cli --rotate angles (as tools/callouts.py)
+    face = "ym"                   # axis toward the viewer before the rotation (default ym)
+    background = "none"           # transparent with the scale gizmo, like the release renders; or a hex colour
+    size = 720                    # px, as the release renders
     [[part]]
     variant = "actuator"
     move = [6.22, -6.22, 0]       # mm, baked into the geometry
+    stage = "dev"                 # optional: the colours of this stage (default flight if the part has one)
     [board]                       # optional: a board from its KiCad file in bac-hardware, in its own colours
     kicad = "inhibit/deployment-switch/kicad10/bac-deployment-switch-v1.kicad_pcb"
     rotate = [[0, 1, 0, 90], [0, 0, 1, -45]]   # axis and angle (deg), in order, about the board's centre
@@ -17,7 +19,7 @@ release.py uses the config of a tag, if there is one, instead of rendering a sin
     offset = [19.52, -19.52, 0]   # ... plus this
 
 The parts are written to OUT/parts/<nn>.step with OUT/legend.json (the format of tools/illustrate.py), then
-tools/render_dark.py renders them in bac-cad-preview's Python. The board needs kicad-cli and a bac-hardware
+tools/render_parts.py renders them in bac-cad-preview's Python. The board needs kicad-cli and a bac-hardware
 checkout (BAC_HARDWARE, default ../bac-hardware next to this repository).
 """
 
@@ -102,7 +104,7 @@ def render(tag, out_path, say=print):
             placed[v] = sh
             step = os.path.join("parts", f"{k:02d}.step")
             _export(sh, os.path.join(tmp, step))
-            stage = "flight" if "flight" in std.stages(family, v) else "dev"
+            stage = p.get("stage") or ("flight" if "flight" in std.stages(family, v) else "dev")
             items.append({"step": step, "name": std.display_name(family, v),
                           "colour": TOKENS[material_token(family, v, stage)][0]})
         if "board" in cfg:
@@ -112,13 +114,13 @@ def render(tag, out_path, say=print):
             items.append({"step": step, "name": "board", "colour": "#1F5C3A", "own_colours": True})
         with open(os.path.join(tmp, "legend.json"), "w", encoding="utf-8") as f:
             json.dump({"config": f"{tag}-render", "view": cfg.get("view"), "items": items}, f, indent=1)
-        env = dict(os.environ, SIZE=str(cfg.get("size", 1600)), BACKGROUND=cfg.get("background", "2A2A2A"),
-                   OUT_FILE=out_path)
-        tool = os.path.join(HERE, "tools", "render_dark.py")
+        env = dict(os.environ, SIZE=str(cfg.get("size", 720)), BACKGROUND=cfg.get("background", "none"),
+                   FACE=cfg.get("face", "ym"), OUT_FILE=out_path)
+        tool = os.path.join(HERE, "tools", "render_parts.py")
         run = subprocess.run([PREVIEW_PY, tool, tmp], env=env, capture_output=True, text=True, errors="replace")
         if run.returncode or not os.path.isfile(out_path):
-            raise BuildError(f"render_dark.py failed:\n{run.stdout[-800:]}\n{run.stderr[-1500:]}")
-        say(f"  exploded render from {os.path.relpath(config_path(tag), files.ROOT)}")
+            raise BuildError(f"render_parts.py failed:\n{run.stdout[-800:]}\n{run.stderr[-1500:]}")
+        say(f"  render from {os.path.relpath(config_path(tag), files.ROOT)}")
         return True
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

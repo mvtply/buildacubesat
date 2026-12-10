@@ -9,6 +9,8 @@
     micromod-processor      MicroMod processor board, 22 x 22 (0.8 mm)
     micromod-function       MicroMod function board, 38 x 65 (0.8 mm)
     carrier                 85 x 85 carrier, the outline of bac-hardware's blank KiCad template
+    battery-contact         EPS battery contact PCB 18650: one board, the +y half of the 2S2P panel (68.7 x 18.2)
+    z-end-breadboard        Utility Z-End Breadboard, 81.1 x 81.1, with its M3 holes
 
 The outlines come from bac-hardware's KiCad files through tools/import_edge_cuts.py (data/edge_cuts/*.json: the
 source file and commit are in each file), so they match the boards. Frame: board centred on the origin, bottom face
@@ -32,6 +34,8 @@ RENDER_VARIANT = "panel-2U"
 PANELS = {"1U": 108.4, "1.5U": 163.4, "2U": 218.4, "3U": 328.4, "4U": 438.4}  # length; the 4U by the rule (Manuel)
 ROWS = {"1U": 1, "1.5U": 2, "2U": 3, "3U": 5, "4U": 7}  # rows of M3 holes, 55 apart
 VARIANTS = [f"panel-{s}" for s in PANELS] + ["switch", "micromod-processor", "micromod-function", "carrier"]
+VARIANTS += ["battery-contact", "z-end-breadboard"]  # Manuel 2026-12-10
+HALF = {"battery-contact": "battery-contact-panel"}  # variant: panel it is the +y half of (snap line at y = 0)
 MATERIAL = "FR-4, board (not made here)"
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "edge_cuts")
 P = {"hole_pitch": 55.0, "hole_cols": 59.2, "hole_d": 3.2}
@@ -42,6 +46,8 @@ TAGS = {
     "micromod-processor": "mm-proc-edge-cut",
     "micromod-function": "mm-func-edge-cut",
     "carrier": "carrier-edge-cut",
+    "battery-contact": "battery-edge-cut",
+    "z-end-breadboard": "z-end-edge-cut",
 }
 
 
@@ -63,7 +69,7 @@ def outline_data(variant, p=P):
     (R2 corners and the small half-hole notches at both short ends kept, Manuel 2026-12-09), the M3 holes of the
     magnetorquer placeholders"""
     if not variant.startswith("panel-"):
-        d = load(variant)
+        d = load(HALF.get(variant, variant))
         # the carrier template's stackup adds up to 1.515; the boards are ordered 1.6 thick (Manuel 2026-12-09)
         return d["prims"], d["holes"], 1.6 if variant == "carrier" else d["thickness"]
     d = load("panel-pv-2u")
@@ -101,7 +107,8 @@ def edges(prims):
     for q in snap(prims):
         pts = [V(x, y, 0) for x, y in q["pts"]]
         if q["kind"] == "line":
-            out.append(Part.LineSegment(pts[0], pts[1]).toShape())
+            if (pts[1] - pts[0]).Length > 1e-6:  # KiCad files can hold zero-length lines
+                out.append(Part.LineSegment(pts[0], pts[1]).toShape())
         elif q["kind"] == "arc":
             out.append(Part.Arc(pts[0], pts[1], pts[2]).toShape())
         elif q["kind"] == "circle":
@@ -128,20 +135,28 @@ def thickness(variant, p=P):
     return outline_data(variant, p)[2]
 
 
+def face(variant, p=P):
+    """the board outline with its holes as a face in the plane z = 0"""
+    outer, inner = wires(variant, p)
+    f = Part.Face(outer)
+    for w in inner:
+        f = f.cut(Part.Face(w))
+    if variant in HALF:  # one board of a panel: its +y half, cut at the snap line
+        bb = f.BoundBox
+        f = f.common(Part.makePlane(bb.XLength + 2, bb.YMax + 1, V(bb.XMin - 1, 0, 0)))
+        f = Part.Face(f.Faces[0]) if len(f.Faces) == 1 else f
+    return f
+
+
 def build(variant, finish: Finish = Finish.NONE, p=P):
     if variant not in VARIANTS:
         raise ValueError(f"{NAME} variant {variant!r}: choose one of {', '.join(VARIANTS)}")
-    outer, inner = wires(variant, p)
-    face = Part.Face(outer)
-    for w in inner:
-        face = face.cut(Part.Face(w))
-    return geom.solid(face.extrude(V(0, 0, thickness(variant, p))), f"{NAME}-{variant}")
+    return geom.solid(face(variant, p).extrude(V(0, 0, thickness(variant, p))), f"{NAME}-{variant}")
 
 
 def dxf_shapes(variant, p=P):
     """the outline and the holes for the DXF, board plane z = 0"""
-    outer, inner = wires(variant, p)
-    return [outer, *inner]
+    return list(face(variant, p).Wires)
 
 
 def check(shape, variant, p=P):
@@ -151,6 +166,9 @@ def check(shape, variant, p=P):
     bb = shape.BoundBox
     if variant.startswith("panel-"):
         want = (79.2, PANELS[panel_size(variant)])
+    elif variant in HALF:
+        w, h = load(HALF[variant])["size"]
+        want = (w, h / 2)
     else:
         want = tuple(load(variant)["size"])
     if abs(bb.XLength - want[0]) > 1e-3 or abs(bb.YLength - want[1]) > 1e-3:

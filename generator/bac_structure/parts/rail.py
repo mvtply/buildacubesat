@@ -23,6 +23,7 @@ from .. import std
 NAME = "rail"
 TITLE = "Rail"
 VERSION = "v3r1"  # next release after v2r1 (slot 1.5 mm, 9 mm dowel holes, end tap drill 2.5 at a set depth)
+RENDER_VARIANT, RENDER_STAGE = "2U-chamfer", "dev"  # release render: 2U, clear anodized (Manuel 2026-12-10)
 SIZES = list(std.RAIL_LENGTH)
 EDGES = ["chamfer", "fillet"]
 VARIANTS = [f"{s}-{e}" for s in SIZES for e in EDGES]

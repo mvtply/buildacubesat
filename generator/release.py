@@ -17,9 +17,11 @@ RECORD    no (default) | yes | only: store the geometry fingerprints in generato
           the release's artifacts/ have this geometry and records it, so the files you checked are the ones you upload.
           A recorded variant whose geometry differs fails the build: bump its version instead
 DRAWINGS  yes (default) | no; drawings start the FreeCAD GUI offscreen (FREECAD_GUI if it isn't next to freecadcmd)
-RENDERS   auto (default: if bac-cad-preview is on the PATH) | yes | no; one render per tag, of its first variant
-          or the family's RENDER_VARIANT; printed parts from the 3MF; a tag with
-          assemblies/illustrations/<tag>-render.toml gets that exploded render instead (bac_structure.illustration)
+RENDERS   auto (default: if bac-cad-preview is on the PATH) | yes | no | only; one render per tag, of its first
+          variant or the family's RENDER_VARIANT (in RENDER_STAGE's colours, else flight; render_face(variant): the
+          side to the front); printed parts from the 3MF; a tag with assemblies/illustrations/<tag>-render.toml gets
+          that render of several parts instead (bac_structure.illustration). "only": just the render of an existing
+          release, and its line in sha256sums (models, drawings and summary untouched)
 GROWTH    share of the anodise coating that grows outward (default 0.5)
 
 Tags: a family whose variants always change together has one tag for all of them (docs_url without the
@@ -65,10 +67,11 @@ def drawings(family, variants, out):
         raise BuildError(f"drawings failed (exit {run.returncode}):\n{run.stdout[-1500:]}\n{run.stderr[-1500:]}")
 
 
-def render(step, path, colour=None):
+def render(step, path, colour=None, face=None):
     """WebP render of a STEP with bac-cad-preview (bac-utils); False if the tool is missing. STEP files from
-    export.step carry no colours, so ``colour`` (hex) paints the part in its material's colour"""
-    mode = settings.env_choice("RENDERS", ["auto", "yes", "no"], "auto")
+    export.step carry no colours, so ``colour`` (hex) paints the part in its material's colour; ``face``: the axis
+    toward the viewer (bac-cad-preview --face)"""
+    mode = settings.env_choice("RENDERS", ["auto", "yes", "no", "only"], "auto")
     tool = shutil.which("bac-cad-preview")
     if mode == "no" or (mode == "auto" and not tool):
         return False
@@ -76,7 +79,7 @@ def render(step, path, colour=None):
         raise BuildError("RENDERS=yes, but bac-cad-preview is not on the PATH (bac-utils tools/bac-cad-preview)")
     tmp = tempfile.mkdtemp()
     try:
-        cmd = [tool, step, "--out-dir", tmp] + (["--color", colour] if colour else [])
+        cmd = [tool, step, "--out-dir", tmp] + (["--color", colour] if colour else []) + (["--face", face] if face else [])
         run = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
         made = [f for f in os.listdir(tmp) if f.endswith(".webp")]
         if run.returncode or not made:
@@ -171,6 +174,74 @@ def record_only(family, variants, out, growth, prints):
     return problems
 
 
+def make_render(family, tag, variants, art, items):
+    """the release render into ``art``: an illustration config of the tag (several parts), else one variant (the
+    family's RENDER_VARIANT, RENDER_STAGE, render_face); printed parts from the 3MF; -> [(file, description)]"""
+    from bac_structure import illustration
+    from bac_structure.assembly import TOKENS, material_token
+
+    pic = f"bac-{tag}-render.webp"
+    if os.path.isfile(illustration.config_path(tag)):
+        if settings.env_choice("RENDERS", ["auto", "yes", "no", "only"], "auto") != "no" and illustration.render(
+            tag, os.path.join(art, pic), say
+        ):
+            return [(pic, f"{std.title(family)}: render")]
+        say(f"  no render for {tag} (bac-cad-preview's Python not found, or RENDERS=no)")
+        return []
+    first = getattr(family, "RENDER_VARIANT", variants[0])
+    first = first if first in variants else variants[0]
+    it = next(i for i in items if i[0] == first)
+    src = it[5][0] if it[2] == "print" else it[3]  # print file renders in the printed-part red
+    colour = None
+    if it[2] != "print":
+        stages = [i[1] for i in items if i[0] == first]
+        stage = getattr(family, "RENDER_STAGE", None)  # default: flight colours (black rails), Manuel 2026-12-08
+        stage = stage if stage in stages else ("flight" if "flight" in stages else stages[0])
+        it = next(i for i in items if i[0] == first and i[1] == stage)
+        src = it[3]
+        colour = TOKENS[material_token(family, first, stage)][0]
+    face = family.render_face(first) if hasattr(family, "render_face") else None
+    if render(os.path.join(art, src), os.path.join(art, pic), colour, face):
+        return [(pic, f"{std.title(family)} {first}: render")]
+    say(f"  no render for {tag} (bac-cad-preview not on the PATH)")
+    return []
+
+
+def render_items(family, variants, growth):
+    """the items release() lists, by name only (no build): (variant, stage, how, model, drawing, print files)"""
+    items = []
+    for v in variants:
+        for stage in std.stages(family, v):
+            how = std.process(family, v, stage)
+            fin = std.finish(family, v, stage, growth) if how == "cnc" else std.Finish.NONE
+            stem = std.stem(family, v, fin) + "-model"
+            made = [f"{stem}.{fmt}" for fmt in ["step"] + (["3mf", "stl"] if how == "print" else [])]
+            items.append((v, stage, how, made[0], None, made[1:] or made))
+    return items
+
+
+def render_only(family, tag, variants, out, growth):
+    """RENDERS=only: a new render into the release's artifacts/ (models unchanged), and its line in sha256sums"""
+    art = os.path.join(out, "artifacts")
+    sums = os.path.join(out, "sha256sums")
+    if not os.path.isfile(sums):
+        return [f"{out} has no release files yet: build it without RENDERS=only first"]
+    made = make_render(family, tag, variants, art, render_items(family, variants, growth))
+    if not made:
+        return [f"no render written for {tag}"]
+    pic = made[0][0]
+    with open(os.path.join(art, pic), "rb") as f:
+        digest = hashlib.sha256(f.read()).hexdigest()
+    with open(sums, encoding="utf-8") as f:
+        lines = f.read().splitlines()
+    new = f"{digest}  {pic}"
+    lines = [new if ln.endswith(f"  {pic}") else ln for ln in lines] + ([] if any(ln.endswith(f"  {pic}") for ln in lines) else [new])
+    with open(sums, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    say(f"  render {pic} and its sha256sums line")
+    return []
+
+
 def release(family, tag, variants, out, growth, prints, record):
     """build one tag into ``out`` (freecad26/<part>/releases/<vNrM>/); returns (problems, open DFM findings)"""
     art = os.path.join(out, "artifacts")
@@ -223,29 +294,7 @@ def release(family, tag, variants, out, growth, prints, record):
         drawings(family, list(dict.fromkeys(drawn)), art)
         missing = [n for n, _w in files if n.endswith(".pdf") and not os.path.isfile(os.path.join(art, n))]
         problems += [f"drawing {n} was not written" for n in missing]
-    first = getattr(family, "RENDER_VARIANT", variants[0])
-    first = first if first in variants else variants[0]
-    pic = f"bac-{tag}-render.webp"
-    it = next(i for i in items if i[0] == first)
-    src = it[5][0] if it[2] == "print" else it[3]  # print file renders in the printed-part red
-    colour = None
-    if it[2] != "print":  # printed parts render from the 3MF in the printed-part red
-        from bac_structure.assembly import TOKENS, material_token
-
-        stages = [i[1] for i in items if i[0] == first]
-        stage = "flight" if "flight" in stages else stages[0]  # flight colours (black rails), Manuel 2026-12-08
-        colour = TOKENS[material_token(family, first, stage)][0]
-    from bac_structure import illustration
-
-    if os.path.isfile(illustration.config_path(tag)):  # an exploded render of the parts, with its board
-        if settings.env_choice("RENDERS", ["auto", "yes", "no"], "auto") != "no" and illustration.render(tag, os.path.join(art, pic), say):
-            files.append((pic, f"{std.title(family)}: exploded render"))
-        else:
-            say(f"  no render for {tag} (bac-cad-preview's Python not found)")
-    elif render(os.path.join(art, src), os.path.join(art, pic), colour):
-        files.append((pic, f"{std.title(family)} {first}: render"))
-    else:
-        say(f"  no render for {tag} (bac-cad-preview not on the PATH)")
+    files += make_render(family, tag, variants, art, items)
     date = time.strftime("%Y-%m-%d")
     hows = {i[2] for i in items}
     docs = {}  # path -> text
@@ -300,6 +349,8 @@ def main():
         say(f"RELEASE {tag}  -> {os.path.relpath(out, _root) if out.startswith(_root) else out}")
         if record == "only":
             problems, found = record_only(family, tags[tag], out, growth, prints), []
+        elif settings.env_choice("RENDERS", ["auto", "yes", "no", "only"], "auto") == "only":
+            problems, found = render_only(family, tag, tags[tag], out, growth), []
         else:
             problems, found = release(family, tag, tags[tag], out, growth, prints, record == "yes")
         for msg in problems:

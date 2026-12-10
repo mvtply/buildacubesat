@@ -34,8 +34,17 @@ TITLE = "End"
 # repo tags frame v1r1, cap v1r1, plate v1r1, frame-antenna v1r2; every redone part gets a new revision
 ANTENNA = {"frame-antenna": (-1,), "frame-antenna-no-bacbus": (), "frame-antenna-dual-bacbus": (-1, 1)}  # notch sides
 # the three bacBus variants as in end-frame-antenna-v1r2 (Manuel 2026-12-09), released together under one tag
-VERSIONS = {"frame": "v1r2", "cap": "v1r2", "plate": "v2r1", "antenna-volume": "v1r1"} | {a: "v1r3" for a in ANTENNA}
+VERSIONS = {"frame": "v1r2", "cap": "v1r2", "plate": "v2r1", "antenna-volume": "v1r2"} | {a: "v1r3" for a in ANTENNA}
 VERSION = "v1r1"  # family default, see VERSIONS
+# antenna-volume v1r2: the rail screw head notches cut through the lower body too (v1r1 stuck out up to 1 mm), Manuel
+# 2026-12-10
+
+
+def render_face(variant):
+    """release render: the Zm side of the antenna volume to the front (Manuel 2026-12-10)"""
+    return "zm" if variant == VOLUME else None
+
+
 VARIANTS = ["frame", "cap", "plate", *ANTENNA, "antenna-volume"]
 VOLUME = "antenna-volume"
 
@@ -468,7 +477,8 @@ def antenna_volume(p=P):
     tf = t_inner(p) - v["gap"]
     ext = rm + 0.5
     head = [(f, -w), (tf, -w), (tf, -w - ext), (tf + 5, -w - ext), (tf + 5, w + ext), (tf, w + ext), (tf, w), (f, w)]
-    one = geom.chain_prism(head, [rf, rm, 0, 0, 0, 0, rm, rf], zt - 1, top + 1)
+    # through both bodies: seen from above, the lower body stays inside the upper one (v1r2, Manuel 2026-12-10)
+    one = geom.chain_prism(head, [rf, rm, 0, 0, 0, 0, rm, rf], bot - 1, top + 1)
     cuts = [diag_place(one, k) for k in range(4)]
     dh, (dc, hc) = p["boss_hole_d"], v["head_recess"]
     for cx, cy in centers:

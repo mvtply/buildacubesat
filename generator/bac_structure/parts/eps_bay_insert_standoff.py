@@ -23,6 +23,7 @@ from . import eps_bay_insert as ins
 NAME = "eps-bay-insert-standoff"
 TITLE = "EPS Bay Insert Standoff"
 VERSION = "v3r2"  # v3r1: bottom 0.05 into the v4r1 insert's pocket ceiling
+RENDER_VARIANT = "fdm"  # release render: the printed one, red like the insert (Manuel 2026-12-10)
 VARIANTS = ["peek", "fdm"]
 
 BAY_TOP = eps_bay.z_range()[1]  # 14.225: joint at z = 15 less half the shim gap

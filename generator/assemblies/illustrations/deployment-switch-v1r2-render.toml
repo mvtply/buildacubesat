@@ -1,10 +1,8 @@
 # Release render of deployment-switch-v1r2 (bac_structure.illustration, used by release.py): the switch parts as
-# they sit in the rail pocket, pulled apart towards the inside of the CubeSat, with the switch PCB from bac-hardware
-# (Manuel 2026-12-09: "like the v1r1 graphic, with the new parts"; "bring them closer together").
+# they sit in the rail pocket, pulled apart towards the inside of the CubeSat (Manuel 2026-12-09: "like the v1r1
+# graphic, with the new parts", "bring them closer together"; 2026-12-10: transparent, 720 px, without the PCB).
 family = "deployment-switch"
 view = [25, 30, 0]
-background = "2A2A2A"
-size = 1600
 
 [[part]]
 variant = "housing"
@@ -24,9 +22,3 @@ move = [0, 0, 22]
 [[part]]
 variant = "peek-bushing"
 move = [0, 0, 11]
-
-[board]  # the deployment switch PCB, standing on edge, 10 mm further in than the cover clamp
-kicad = "inhibit/deployment-switch/kicad10/bac-deployment-switch-v1.kicad_pcb"
-rotate = [[0, 1, 0, 90], [0, 0, 1, -45]]
-next_to = "cover-clamp"
-offset = [7.0711, -7.0711, 0]

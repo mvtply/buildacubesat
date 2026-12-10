@@ -2,6 +2,7 @@
 """Copy board outlines from bac-hardware into generator/bac_structure/data/edge_cuts/ (plain Python, no FreeCAD):
 
     python3 generator/tools/import_edge_cuts.py [path to the bac-hardware checkout, default ../bac-hardware]
+    ONLY=name,name python3 generator/tools/import_edge_cuts.py   (only these entries of SOURCES)
 
 Reads the Edge.Cuts lines, arcs, circles, rectangles and polygons of each board in SOURCES, its board thickness
 and its mounting hole footprints, and writes <name>.json: the primitives in mm, y up (KiCad's y points down), the
@@ -23,6 +24,10 @@ SOURCES = {  # name: board file in bac-hardware (current boards only)
     "micromod-function": "rf/micromod-function-lr2021/kicad10/bac-rf-micromod-function-lr2021-v1.kicad_pcb",
     "carrier": "resources/kicad-templates/blank/bac-kicad-template-blank-v2.kicad_pcb",
     "panel-pv-2u": "panel/pv-2u/kicad10/bac-panel-pv-2u-v1.kicad_pcb",  # the reference for the side panels
+    # the 2S2P panel of two battery contact boards, snap line at its middle; pcb_edge_cut keeps one half
+    "battery-contact-panel": "eps/battery-contact/battery-contact-pcb-18650-2s2p/kicad10/"
+    "bac-eps-battery-contact-18650-2s2p-v2.kicad_pcb",
+    "z-end-breadboard": "utilities/z-end-breadboard/kicad10/bac-utilities-z-end-breadboard-v1.kicad_pcb",
 }
 
 
@@ -100,7 +105,10 @@ def main(argv):
     hw = os.path.abspath(argv[0] if argv else os.path.join(HERE, "..", "..", "bac-hardware"))
     commit = subprocess.run(["git", "-C", hw, "rev-parse", "--short=10", "HEAD"], capture_output=True, text=True)
     os.makedirs(OUT, exist_ok=True)
+    only = [n for n in os.environ.get("ONLY", "").split(",") if n]
     for name, rel in SOURCES.items():
+        if only and name not in only:
+            continue
         data = read(os.path.join(hw, rel))
         data = {"source": f"bac-hardware/{rel}", "commit": commit.stdout.strip()} | data
         with open(os.path.join(OUT, f"{name}.json"), "w", encoding="utf-8") as f:
