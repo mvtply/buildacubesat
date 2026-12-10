@@ -56,6 +56,7 @@ Each part carries one status label (BAC Project & Tooling Guide §2.11):
 | `ARCHIVED` | Moved out of the repository; its releases remain |
 | `EXTERNAL` | Third-party item; no design files in BAC |
 
+<!-- --8<-- [start:parts-index] -->
 ## Parts Overview
 
 Manufacturing files are attached to each part's release. The parts dated 2026-12-09 are released from the FreeCAD generator and take the 1.5 mm shims of Rail v3r1; the Fusion 360 releases they replace are marked `DEPRECATED` and stay in the [Releases](https://codeberg.org/buildacubesat-project/bac-structure/releases) section. The design files of all PCBs are in bac-hardware. The battery contact PCBs and the magnetorquer placeholders also release from there; the deployment switch PCB releases here with the rest of the deployment switch, and the panel PCB pre-releases here carry their STEP and DXF files.
@@ -116,6 +117,8 @@ Manufacturing files are attached to each part's release. The parts dated 2026-12
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/end-antenna-volume-v1r2/bac-end-antenna-volume-v1r2-render.webp) | End Antenna Volume | `TESTING` | [end-antenna-volume-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-antenna-volume-v1r2) (pre-release) | v1r2 | 2026-12-10 | STEP |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/pocket-nut-insert-v1r2/bac-pocket-nut-insert-v1r2-render.webp) | Switch Pocket Nut Insert M3 FDM | `TESTING` | [pocket-nut-insert-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pocket-nut-insert-v1r2) (pre-release) | v1r2 | 2026-12-09 | STEP, PDF, 3MF and STL, printing notes |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/handling-fixture-v2r1/bac-handling-fixture-v2r1-render.webp) | Handling Fixture 2U (6F case) | `TESTING` | [handling-fixture-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/handling-fixture-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP, PDF, 3MF and STL, printing notes |
+
+<!-- --8<-- [end:parts-index] -->
 
 ## Masses
 
