@@ -9,7 +9,8 @@
     micromod-processor      MicroMod processor board, 22 x 22 (0.8 mm)
     micromod-function       MicroMod function board, 38 x 65 (0.8 mm)
     carrier                 85 x 85 carrier, the outline of bac-hardware's blank KiCad template
-    battery-contact         EPS battery contact PCB 18650: one board, the +y half of the 2S2P panel (68.7 x 18.2)
+    battery-contact         EPS battery contact PCB 18650: one board, the +y half of the 2S2P panel (68.7 x 18.2),
+                            turned 180 deg about z so the prongs point to +y (v1r2)
     z-end-breadboard        Utility Z-End Breadboard, 81.1 x 81.1, with its M3 holes
 
 The outlines come from bac-hardware's KiCad files through tools/import_edge_cuts.py (data/edge_cuts/*.json: the
@@ -30,6 +31,7 @@ from FreeCAD import Vector as V
 NAME = "pcb-edge-cut"
 TITLE = "PCB Edge Cut"
 VERSION = "v1r1"
+VERSIONS = {"battery-contact": "v1r2"}  # v1r2: turned 180 deg, prongs up (Manuel 2026-12-10)
 RENDER_VARIANT = "panel-2U"
 PANELS = {"1U": 108.4, "1.5U": 163.4, "2U": 218.4, "3U": 328.4, "4U": 438.4}  # length; the 4U by the rule (Manuel)
 ROWS = {"1U": 1, "1.5U": 2, "2U": 3, "3U": 5, "4U": 7}  # rows of M3 holes, 55 apart
@@ -54,12 +56,6 @@ TAGS = {
 def load(name):
     with open(os.path.join(DATA, f"{name}.json"), encoding="utf-8") as f:
         return json.load(f)
-
-
-def render_rotate(variant):
-    """release render: the battery contact board with its prongs up, the model stays in the KiCad orientation
-    (Manuel 2026-12-10)"""
-    return "22.5,-22.5,180" if variant == "battery-contact" else None
 
 
 def drawing(variant):
@@ -151,6 +147,9 @@ def face(variant, p=P):
         bb = f.BoundBox
         f = f.common(Part.makePlane(bb.XLength + 2, bb.YMax + 1, V(bb.XMin - 1, 0, 0)))
         f = Part.Face(f.Faces[0]) if len(f.Faces) == 1 else f
+        bb = f.BoundBox  # centred on the origin, turned so the prongs point up (+y), Manuel 2026-12-10
+        f = f.translated(V(-(bb.XMin + bb.XMax) / 2, -(bb.YMin + bb.YMax) / 2, 0))
+        f.rotate(V(0, 0, 0), V(0, 0, 1), 180)
     return f
 
 
@@ -188,4 +187,4 @@ def extra_notes(variant):
 
 def docs_url(variant):
     key = "panel" if variant.startswith("panel-") else variant
-    return f"https://bac.page/{TAGS[key]}-{VERSION}"
+    return f"https://bac.page/{TAGS[key]}-{VERSIONS.get(variant, VERSION)}"
