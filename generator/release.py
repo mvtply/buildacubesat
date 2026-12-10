@@ -19,7 +19,7 @@ RECORD    no (default) | yes | only: store the geometry fingerprints in generato
 DRAWINGS  yes (default) | no; drawings start the FreeCAD GUI offscreen (FREECAD_GUI if it isn't next to freecadcmd)
 RENDERS   auto (default: if bac-cad-preview is on the PATH) | yes | no | only; one render per tag, of its first
           variant or the family's RENDER_VARIANT (in RENDER_STAGE's colours, else flight; render_face(variant): the
-          side to the front); printed parts from the 3MF; a tag with assemblies/illustrations/<tag>-render.toml gets
+          side to the front; render_rotate(variant): bac-cad-preview --rotate); printed parts from the 3MF; a tag with assemblies/illustrations/<tag>-render.toml gets
           that render of several parts instead (bac_structure.illustration). "only": just the render of an existing
           release, and its line in sha256sums (models, drawings and summary untouched)
 GROWTH    share of the anodise coating that grows outward (default 0.5)
@@ -67,10 +67,10 @@ def drawings(family, variants, out):
         raise BuildError(f"drawings failed (exit {run.returncode}):\n{run.stdout[-1500:]}\n{run.stderr[-1500:]}")
 
 
-def render(step, path, colour=None, face=None):
+def render(step, path, colour=None, face=None, rotate=None):
     """WebP render of a STEP with bac-cad-preview (bac-utils); False if the tool is missing. STEP files from
     export.step carry no colours, so ``colour`` (hex) paints the part in its material's colour; ``face``: the axis
-    toward the viewer (bac-cad-preview --face)"""
+    toward the viewer (bac-cad-preview --face); ``rotate``: "x,y,z" (--rotate, default 22.5,-22.5,0)"""
     mode = settings.env_choice("RENDERS", ["auto", "yes", "no", "only"], "auto")
     tool = shutil.which("bac-cad-preview")
     if mode == "no" or (mode == "auto" and not tool):
@@ -80,6 +80,7 @@ def render(step, path, colour=None, face=None):
     tmp = tempfile.mkdtemp()
     try:
         cmd = [tool, step, "--out-dir", tmp] + (["--color", colour] if colour else []) + (["--face", face] if face else [])
+        cmd += [f"--rotate={rotate}"] if rotate else []
         run = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
         made = [f for f in os.listdir(tmp) if f.endswith(".webp")]
         if run.returncode or not made:
@@ -201,7 +202,8 @@ def make_render(family, tag, variants, art, items):
         src = it[3]
         colour = TOKENS[material_token(family, first, stage)][0]
     face = family.render_face(first) if hasattr(family, "render_face") else None
-    if render(os.path.join(art, src), os.path.join(art, pic), colour, face):
+    rotate = family.render_rotate(first) if hasattr(family, "render_rotate") else None
+    if render(os.path.join(art, src), os.path.join(art, pic), colour, face, rotate):
         return [(pic, f"{std.title(family)} {first}: render")]
     say(f"  no render for {tag} (bac-cad-preview not on the PATH)")
     return []

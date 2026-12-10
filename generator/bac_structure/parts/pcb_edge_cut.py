@@ -56,6 +56,12 @@ def load(name):
         return json.load(f)
 
 
+def render_rotate(variant):
+    """release render: the battery contact board with its prongs up, the model stays in the KiCad orientation
+    (Manuel 2026-12-10)"""
+    return "22.5,-22.5,180" if variant == "battery-contact" else None
+
+
 def drawing(variant):
     return None  # an outline, no drawing and no ordering: the release holds the STEP and the DXF
 
