@@ -18,7 +18,7 @@ RECORD    no (default) | yes | only: store the geometry fingerprints in generato
           A recorded variant whose geometry differs fails the build: bump its version instead
 DRAWINGS  yes (default) | no; drawings start the FreeCAD GUI offscreen (FREECAD_GUI if it isn't next to freecadcmd)
 RENDERS   auto (default: if bac-cad-preview is on the PATH) | yes | no | only; one render per tag, of its first
-          variant or the family's RENDER_VARIANT (in RENDER_STAGE's colours, else flight; render_face(variant): the
+          variant or the family's RENDER_VARIANT (in RENDER_STAGE's colours, default dev; render_face(variant): the
           side to the front; render_rotate(variant): bac-cad-preview --rotate); printed parts from the 3MF; a tag with assemblies/illustrations/<tag>-render.toml gets
           that render of several parts instead (bac_structure.illustration). "only": just the render of an existing
           release, and its line in sha256sums (models, drawings and summary untouched)
@@ -196,8 +196,9 @@ def make_render(family, tag, variants, art, items):
     colour = None
     if it[2] != "print":
         stages = [i[1] for i in items if i[0] == first]
-        stage = getattr(family, "RENDER_STAGE", None)  # default: flight colours (black rails), Manuel 2026-12-08
-        stage = stage if stage in stages else ("flight" if "flight" in stages else stages[0])
+        # default: the development colours, clear anodized (Manuel 2026-12-10: no black rails or end plates)
+        stage = getattr(family, "RENDER_STAGE", "dev")
+        stage = stage if stage in stages else stages[0]
         it = next(i for i in items if i[0] == first and i[1] == stage)
         src = it[3]
         colour = TOKENS[material_token(family, first, stage)][0]
