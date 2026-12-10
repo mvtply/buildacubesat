@@ -165,7 +165,7 @@ Per part:
 
 ## Demo Assemblies
 
-These are example builds, not the only way to put the parts together: the stack is configured per mission. Each one is a short TOML file in `generator/assemblies/` (rail length and edge, EPS bay position and contents, end pieces, PCB clamps or holders, boards) and is rebuilt with one command, `PART=assembly CONFIG=<name> freecadcmd generator/build.py`. Copy one and change it to build your own stack; every build checks fits and overlaps, picks the screw lengths and reports the masses.
+These are example builds; the stack can be configured as missions demand. Each one is a short TOML file in `generator/assemblies/` (rail length and edge, EPS bay position and contents, end pieces, PCB clamps or holders, boards) and is rebuilt with one command, `PART=assembly CONFIG=<name> freecadcmd generator/build.py`. Copy one and change it to build your own stack; every build checks fits and overlaps, picks the screw lengths and reports the masses.
 
 The STEP files, zipped with their report, are attached to the [demo-assemblies-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/demo-assemblies-v1r1) release. The FreeCAD files in `freecad26/assembly-<config>/` link to the part files; the ones with boards need the board models once: `freecadcmd generator/tools/fetch_boards.py`. Masses are of the parts from this repository (printed parts as solid PLA), without boards and fasteners.
 
