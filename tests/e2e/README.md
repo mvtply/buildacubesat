@@ -286,6 +286,15 @@ emitted after opening SocketCAN and starting its workers, before recording the
 start checkpoint. It fails if readiness is not reported within 60 host seconds
 or the SBC exits first. It records independent host and Renode virtual times
 at that point and at the end. SBC startup is outside the observation period.
+Renode writes `Machine paused.` and `Machine resumed.` from its logging thread,
+after the monitor command returns, and such a line once split the end
+checkpoint. So after `pause` and `start` the runner waits, at most 10 seconds,
+until every machine that has to change state has logged the new one past the
+point the log had reached when the command went out, and only then asks for a
+checkpoint. A machine already paused, an aborted one included, is not waited
+for. A checkpoint counts only on a line of its own: one split by another log
+line fails as a missing window instead of giving a wrong one. The carriage
+returns the monitor puts around its output lines do not count as line breaks.
 CAN capture uses `candump -ta` (absolute host timestamps). `--seconds` remains
 the host observation duration, with 20 seconds as the default.
 
@@ -423,10 +432,12 @@ These cover healthy traffic at different simulator speeds, Renode exceptions,
 an early burst followed by silence, duration-scaled counts, incomplete packets,
 startup/end exclusion from timed checks, malformed boot frames through the CLI,
 delayed SBC readiness, long runs with 1.5-second HK cycles, timing boundaries,
-custom intervals, invalid checkpoints, the failover checks and the checker's command-line exit status.
+custom intervals, invalid and split checkpoints, the carriage returns of the
+monitor, the failover checks and the checker's command-line exit status.
 On Linux, lightweight process
 doubles also exercise the real runner's SIGINT/SIGTERM cleanup and early
-deployment-exit handling, including child processes and the monitor FIFO.
+deployment-exit handling, including child processes and the monitor FIFO, a
+pause that Renode reports late, only once or not at all, and a late resume.
 
 ## Scope of the Current Suite
 

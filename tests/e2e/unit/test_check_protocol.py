@@ -233,6 +233,29 @@ class RunHealthTests(unittest.TestCase):
                 self.assertEqual([r[1] for r in health(frames, invalid).failed()],
                                  ["independent observation window recorded"])
 
+    def test_checkpoint_split_by_another_line_records_no_window(self):
+        frames, _, _ = fixture()
+        for split in ('E2E_CHECKPOINT start 1000 0\npause\nPausing emulation...\n(eps) e2e_checkpoint "end"\n'
+                      'E2E_CHECKPOINT end 1020 1004:52:34.4123 [INFO] eps: Machine paused.\n.000000000\n',
+                      'E2E_CHECKPOINT start 1000 0\n04:52:34.4123 [INFO] eps: E2E_CHECKPOINT end 1020 10\n'):
+            with self.subTest(log=split):
+                with self.assertRaisesRegex(ValueError, 'split'):
+                    checker.observation_window(split)
+                self.assertEqual([r[1] for r in health(frames, split).failed()],
+                                 ["independent observation window recorded"])
+
+    def test_carriage_returns_of_the_monitor_do_not_end_a_line(self):
+        frames, sbc, _ = fixture()
+        wrapped = "\rE2E_CHECKPOINT start 1000 0\r\r\n\rE2E_CHECKPOINT end 1020.0 10\r\r\n"
+        self.assertEqual(health(frames, wrapped).failed(), [])
+        cut = ("\rE2E_CHECKPOINT start 1000 0\r\r\n"
+               "\rE2E_CHECKPOINT end 1020 10\r04:52:34.4123 [INFO] eps: Machine paused.\n.304120000\r\r\n")
+        with self.assertRaisesRegex(ValueError, "split"):
+            checker.observation_window(cut)
+        result = run_checker(frames, sbc, cut)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("split", result.stdout)
+
     def test_too_short_virtual_run_fails(self):
         frames, _, log = fixture(virtual_seconds=2)
         self.assertIn("observation covers at least three publication periods",

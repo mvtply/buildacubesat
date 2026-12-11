@@ -346,7 +346,7 @@ def _reassemble_timed(frames, dport):
     return [(ts, data) for ts, data, _ in _complete_packets(frames, dport)]
 
 
-CHECKPOINT_RE = re.compile(r"E2E_CHECKPOINT (start|end) ([0-9.]+) ([0-9.]+)")
+CHECKPOINT_RE = re.compile(r"^E2E_CHECKPOINT (start|end) ([0-9.]+) ([0-9.]+)$", re.M)
 EXCEPTION_RE = re.compile(r"\b(?:\w+\.)*\w*Exception\b", re.I)
 
 
@@ -360,6 +360,12 @@ def observation_window(renode_log):
     A stopped node must not shorten its own observation period. Virtual time
     determines expected counts; host time locates packets within the capture.
     """
+    # The Renode monitor wraps its output lines in carriage returns, which do not end a line.
+    renode_log = renode_log.replace("\r", "")
+    broken = [line for line in renode_log.splitlines()
+              if "E2E_CHECKPOINT" in line and not CHECKPOINT_RE.fullmatch(line)]
+    if broken:
+        raise ValueError(f"checkpoint line split or malformed: {broken[0][:120]!r}")
     points = {label: [] for label in ("start", "end")}
     for label, host, virtual in CHECKPOINT_RE.findall(renode_log):
         points[label].append((float(host), float(virtual)))
@@ -682,16 +688,15 @@ def main():
     with open(args.sbc_log, "r", encoding="utf-8", errors="replace") as fh:
         log = fh.read()
 
+    renode_log = Path(args.renode_log).read_bytes().decode("utf-8", errors="replace")
     if args.scenario_json:
         config = json.loads(Path(args.scenario_json).read_text())
-        return check_scenario(config, frames, log,
-                              Path(args.renode_log).read_text(encoding="utf-8", errors="replace"))
+        return check_scenario(config, frames, log, renode_log)
 
     # Deprecated EPS-only checker entry point. Remove with run.sh's legacy
     # CLI after dual-CAN failover/callers migrate to the scenario path.
     rep = Report()
     rep.begin("Run health, from independent timing and the Renode log:")
-    renode_log = Path(args.renode_log).read_text(encoding="utf-8", errors="replace")
     observed = check_run_health(rep, frames, renode_log, args.heartbeat_ms, args.hk_ms)
     rep.begin("Wire, from the candump capture:")
     check_bus(rep, frames)

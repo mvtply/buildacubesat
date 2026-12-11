@@ -5,6 +5,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import signal
 import subprocess
 import sys
@@ -53,7 +54,7 @@ def main():
     # Render using the same registry, validation and shared CAN hub as #265.
     sys.path.insert(0, str(ROOT / 'tests/e2e'))
     from harness.scenario import render, ready
-    from harness.log_watch import LogErrorWatcher
+    from harness.log_watch import LogErrorWatcher, wait_for_state
     commands = render(config, args.vcan, out)
     scenario = out / 'scenario.resc'
     scenario.write_text(commands)
@@ -102,18 +103,29 @@ def main():
     launch('bac-sbc', [config['sbc'], '-c', args.vcan,
                    '-a', '127.0.0.1', '-p', '50010', '-i', str(out / 'images')], cwd=out)
     print('FORWARD_LAB_STARTED: GDS <-> ground UART <-> LR2021 pair <-> CSP/CAN <-> SBC adapter <-> SBC', flush=True)
+    def watch():
+        if stopping:
+            raise SystemExit(128 + stop_signal)
+        healthy()
+
     def checkpoint(label):
         renode.stdin.write(f'mach set "{radio["slot"]}"\ne2e_checkpoint "{label}"\n'.encode())
         renode.stdin.flush()
+        line = re.compile(f'^E2E_CHECKPOINT {label} [0-9.]+ [0-9.]+$', re.M)
         limit = time.monotonic() + 10
         while time.monotonic() < limit:
-            if stopping:
-                raise SystemExit(128 + stop_signal)
-            healthy()
-            if f'E2E_CHECKPOINT {label} ' in (out / 'renode.txt').read_text(errors='replace'):
+            watch()
+            # The Renode monitor wraps its output lines in carriage returns, which do not end a line.
+            if line.search((out / 'renode.txt').read_bytes().replace(b'\r', b'').decode(errors='replace')):
                 return
             time.sleep(0.05)
         raise RuntimeError('Missing Renode checkpoint ' + label)
+
+    def pause():
+        offset = (out / 'renode.txt').stat().st_size
+        renode.stdin.write(b'pause\n')
+        renode.stdin.flush()
+        wait_for_state(out / 'renode.txt', offset, 'paused', check=watch)
 
     # Require native CSP startup before the measured observation window.
     deadline = time.monotonic() + 120
@@ -142,8 +154,7 @@ def main():
             print(f'FORWARD_FAULT drop endpoint={endpoint}', flush=True)
         time.sleep(0.1)
     if not stopping and deadline is not None:
-        renode.stdin.write(b'pause\n')
-        renode.stdin.flush()
+        pause()
         checkpoint('end')
         cleanup()
         subprocess.run([sys.executable, str(ROOT / 'tests/e2e/harness/check_protocol.py'),

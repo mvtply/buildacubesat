@@ -52,11 +52,28 @@ elif name == 'BacSbc':
         time.sleep(0.3)
         stop(None, None)
 if name == 'renode':
+    import re, threading
+    script = next((x.split('include ', 1)[1].strip('"') for x in sys.argv if x.startswith('include "')), None)
+    machines = re.findall(r'mach create "([^"]+)"', Path(script).read_text()) if script else ['eps']
     if os.environ.get('E2E_MOCK_RADIO'):
-        import re
-        script = next(x.split('include ', 1)[1].strip('"') for x in sys.argv if x.startswith('include "'))
         for logfile in re.findall(r'CreateFileBackend "([^"\n]+)"', Path(script).read_text()):
             Path(logfile).write_text('FORWARD_READY endpoint=2\n')
+    def state(what, names):
+        return ''.join(f'\r00:00:00.0000 [INFO] {m}: Machine {what}.\n' for m in names)
+    print(state('started', machines), end='', flush=True)
+    acks = int(os.environ.get('E2E_MOCK_PAUSE_ACKS', '-1'))
+    late, lock = [], threading.Lock()
+    def flush_late():
+        with lock:
+            if late:
+                print(late.pop(0), end='', flush=True)
+    def report(what, delay):
+        with lock:
+            print(state(what, machines[:-1]), end='', flush=True)
+            late.append(state(what, machines[-1:]))
+        timer = threading.Timer(delay, flush_late)
+        timer.daemon = True
+        timer.start()
     began = time.monotonic()
     for line in sys.stdin:
         with (root / 'renode.commands').open('a') as fh:
@@ -64,9 +81,18 @@ if name == 'renode':
         if line.strip() == 'pause' and os.environ.get('E2E_MOCK_RENODE_CRASH'):
             print('System.ArgumentOutOfRangeException: mock RTC failure', flush=True)
             stop(None, None)
+        if line.strip() == 'pause' and acks != 0:
+            acks -= 1
+            report('paused', float(os.environ.get('E2E_MOCK_ACK_DELAY', '0')))
+        if line.strip() == 'start':
+            report('resumed', float(os.environ.get('E2E_MOCK_RESUME_DELAY', '0')))
         if line.startswith('e2e_checkpoint'):
             label = line.split()[1].strip('"')
-            print(f'E2E_CHECKPOINT {label} {time.time()} {time.monotonic()-began}', flush=True)
+            text = f'\rE2E_CHECKPOINT {label} {time.time()} {time.monotonic()-began}\r\r\n'
+            with lock:
+                if late:
+                    text = text[:-7] + late.pop(0) + text[-7:]
+            print(text, end='', flush=True)
             if os.environ.get('E2E_MOCK_INTERACTIVE_EXCEPTION'):
                 print(os.environ['E2E_MOCK_INTERACTIVE_EXCEPTION'], flush=True)
 else:
@@ -85,7 +111,8 @@ def running(pid):
 
 @unittest.skipUnless(os.name == 'posix' and Path('/proc').exists(), 'Linux runner lifecycle checks')
 class RunnerTests(unittest.TestCase):
-    def exercise(self, sig=None, early_exit=False, renode_crash=False, startup_delay=0, dual=False, scenario=False, interactive=False, post_exit=False, interactive_exception=False, radio=False):
+    def exercise(self, sig=None, early_exit=False, renode_crash=False, startup_delay=0, dual=False, scenario=False, interactive=False, post_exit=False, interactive_exception=False, radio=False,
+                 ack_delay=0, pause_acks=None, resume_delay=0):
         with tempfile.TemporaryDirectory(prefix='bac-e2e-runner-') as tmp:
             root = Path(tmp)
             for name in ('ip', 'candump', 'renode', 'BacSbc', 'cansend'):
@@ -138,8 +165,13 @@ while True: time.sleep(1)
             if post_exit:
                 env['E2E_MOCK_POST_EXIT'] = '1'
             env['E2E_MOCK_STARTUP_DELAY'] = str(startup_delay)
-            mode_args = ['--interactive'] if interactive else [
-                '--seconds', '1' if early_exit or renode_crash or startup_delay or dual else '120']
+            env['E2E_MOCK_ACK_DELAY'] = str(ack_delay)
+            env['E2E_MOCK_RESUME_DELAY'] = str(resume_delay)
+            if pause_acks is not None:
+                env['E2E_MOCK_PAUSE_ACKS'] = str(pause_acks)
+            timed = early_exit or renode_crash or startup_delay or dual or ack_delay or pause_acks is not None
+            mode_args = ['--interactive'] if interactive else ['--seconds', '1' if timed else '120']
+            renode_txt = root / 'logs' / ('latest/renode.txt' if radio else 'renode.txt')
             with (root / 'output').open('w+') as output:
                 proc = subprocess.Popen(
                     ['bash', str(RUNNER), *artifact_args,
@@ -163,9 +195,23 @@ while True: time.sleep(1)
                         self.assertEqual(proc.wait(timeout=10), 128 + sig)
                         self.assertLess(time.monotonic() - began, 10)
                     else:
-                        self.assertNotEqual(proc.wait(timeout=15), 0)
+                        self.assertNotEqual(proc.wait(timeout=15 if pause_acks is None else 30), 0)
                         output.seek(0)
                         text = output.read()
+                        lines = renode_txt.read_bytes().replace(b'\r', b'').decode().split('\n')
+                        for label, state, delay in (('end', 'paused', ack_delay), ('start', 'resumed', resume_delay)):
+                            if delay:
+                                found = [i for i, line in enumerate(lines) if f'E2E_CHECKPOINT {label}' in line]
+                                logged = [i for i, line in enumerate(lines) if line.endswith(f'Machine {state}.')]
+                                self.assertEqual(len(found), 1, lines)
+                                self.assertRegex(lines[found[0]], rf'^E2E_CHECKPOINT {label} [0-9.]+ [0-9.]+$')
+                                self.assertLess(max(logged), found[0])
+                        if pause_acks is not None:
+                            self.assertIn('did not report every machine paused', text)
+                            self.assertNotIn('e2e_checkpoint "end"', (root / 'renode.commands').read_text())
+                            self.assertNotIn('E2E_CHECKPOINT end', renode_txt.read_text())
+                            if not radio:
+                                self.assertIn('expected exactly one start and end monitor checkpoint', text)
                         if interactive_exception:
                             self.assertIn('Simulator/firmware error' if radio else 'Renode reported an error during the interactive session', text)
                         if post_exit:
@@ -288,6 +334,27 @@ while True: time.sleep(1)
 
     def test_dual_bus_injects_bus_off_before_observation(self):
         self.exercise(dual=True)
+
+    def test_end_checkpoint_waits_for_a_late_pause(self):
+        self.exercise(ack_delay=1.5)
+
+    def test_scenario_end_checkpoint_waits_for_every_machine_paused(self):
+        self.exercise(scenario=True, ack_delay=1.5)
+
+    def test_radio_end_checkpoint_waits_for_a_late_pause(self):
+        self.exercise(scenario=True, radio=True, ack_delay=1.5)
+
+    def test_missing_pause_leaves_no_end_checkpoint(self):
+        self.exercise(scenario=True, pause_acks=0)
+
+    def test_radio_missing_pause_leaves_no_end_checkpoint(self):
+        self.exercise(scenario=True, radio=True, pause_acks=0)
+
+    def test_failover_end_needs_a_pause_after_the_first_one(self):
+        self.exercise(dual=True, pause_acks=1)
+
+    def test_failover_start_checkpoint_waits_for_a_late_resume(self):
+        self.exercise(dual=True, resume_delay=1.5)
 
 
 if __name__ == '__main__':

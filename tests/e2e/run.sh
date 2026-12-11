@@ -100,10 +100,10 @@ mkfifo "$MONITOR_FIFO"
 # Opening both ends avoids EOF and lets us ask for checkpoints while running.
 exec {MONITOR_FD}<>"$MONITOR_FIFO"
 cleanup() {
-    if [ -n "${TIMER_PID:-}" ]; then
-        kill "$TIMER_PID" 2>/dev/null || true
-        wait "$TIMER_PID" 2>/dev/null || true
-    fi
+    for p in ${TIMER_PID:-} ${WATCH_PID:-}; do
+        kill "$p" 2>/dev/null || true
+        wait "$p" 2>/dev/null || true
+    done
     # Every job has its own session. Kill the complete process group, including
     # Renode's launcher/Mono children, and bound the wait on a stuck process.
     for p in "${PIDS[@]}"; do kill -- -"$p" 2>/dev/null || true; done
@@ -125,14 +125,31 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
+# The Renode monitor writes a checkpoint line with a carriage return before it and two after it.
+CR=$'\r'
 checkpoint() {
     printf 'e2e_checkpoint "%s"\n' "$1" >&"$MONITOR_FD"
     for _ in $(seq 1 100); do
-        grep -Eq "E2E_CHECKPOINT $1 [0-9.]+ [0-9.]+" "$RENODE_LOG" && return 0
+        grep -Eq "^$CR*E2E_CHECKPOINT $1 [0-9.]+ [0-9.]+$CR*\$" "$RENODE_LOG" && return 0
         kill -0 "$RENODE_PID" 2>/dev/null || break
         sleep 0.1
     done
     echo "Renode did not record the $1 checkpoint" >&2
+    tail -n 30 "$RENODE_LOG" >&2
+    return 1
+}
+
+# Renode writes "Machine paused." and "Machine resumed." from its logging thread, after the command returns.
+renode_state() {
+    local offset rc=0
+    offset=$(wc -c < "$RENODE_LOG")
+    printf '%s\n' "$1" >&"$MONITOR_FD"
+    python3 "$REPO_ROOT/tests/e2e/harness/log_watch.py" "$RENODE_LOG" --offset "$offset" \
+        --state "$2" --pid "$RENODE_PID" &
+    WATCH_PID=$!
+    wait "$WATCH_PID" || rc=$?
+    WATCH_PID=""
+    [ "$rc" -eq 0 ] && return 0
     tail -n 30 "$RENODE_LOG" >&2
     return 1
 }
@@ -208,7 +225,7 @@ echo "== 4. F Prime deployment =="
 SBC_ARGS=(-c "$VCAN")
 if [ -n "$VCAN2" ]; then
     # The EPS stays silent until the bus off is in, so whatever the SBC sends goes out after the failover.
-    printf 'pause\n' >&"$MONITOR_FD"
+    renode_state pause paused
     SBC_ARGS+=(-r "$VCAN2")
 fi
 echo "   $SBC_BIN ${SBC_ARGS[*]}"
@@ -255,7 +272,7 @@ if [ -n "$VCAN2" ]; then
         tail -n 30 "$SBC_LOG" >&2
         exit 1
     fi
-    printf 'start\n' >&"$MONITOR_FD"
+    renode_state start resumed
 fi
 checkpoint start
 
@@ -300,8 +317,7 @@ for p in "${PIDS[@]}"; do
         process_rc=1
     fi
 done
-printf 'pause\n' >&"$MONITOR_FD"
-if ! checkpoint end; then
+if ! renode_state pause paused || ! checkpoint end; then
     # A simulator crash may prevent a final checkpoint. Preserve that failure
     # and still run the checker, so its exception/missing-window diagnostics
     # appear alongside the retained logs rather than aborting at set -e.

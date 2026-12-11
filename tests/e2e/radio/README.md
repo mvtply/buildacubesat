@@ -243,6 +243,8 @@ Choose a sufficiently long host duration for three simulated publication periods
 and the GDS smoke test; 900 seconds is a starting point, not a runtime guarantee.
 Timed runs record independent Renode observation checkpoints and invoke the same
 per-node CAN/SBC checker as the satellite runner; a short or failed run fails.
+As in the satellite runner, the end checkpoint waits until every running machine has
+logged `Machine paused.` after the `pause`, for at most 10 seconds.
 
 `tests/e2e/scenarios/radio-gds.toml` selects MCU1. Add EPS or MCU2 tables from
 the seven CAN-only presets, each with a distinct ELF. `radio-gds-all.toml`
