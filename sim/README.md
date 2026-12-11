@@ -1,6 +1,6 @@
 # Mission simulation of the 2U
 
-Orbit, attitude, energy, links and thermal behavior of the BAC 2U in [Basilisk](https://avslab.github.io/basilisk/), passes from [Skyfield](https://rhodesmill.org/skyfield/), and the EPS firmware in Renode driven by the simulated orbit. The plan is in [PLAN.md](PLAN.md) and the first round of results in [RESULTS.md](RESULTS.md).
+Orbit, attitude, energy, links and thermal behavior of the BAC 2U in [Basilisk](https://avslab.github.io/basilisk/), passes from [Skyfield](https://rhodesmill.org/skyfield/), and the EPS firmware in Renode driven by the simulated orbit. The plan is in [PLAN.md](PLAN.md) and the first round of results in [RESULTS.md](RESULTS.md). The 1U article of the February 2027 TVAC and its prediction are in [TVAC.md](TVAC.md).
 
 | File | What it does |
 |---|---|
@@ -16,6 +16,10 @@ Orbit, attitude, energy, links and thermal behavior of the BAC 2U in [Basilisk](
 | `results/` | Summary of every scenario, the cross-checks and the firmware run |
 | `model-test.py` | Tests of the model, run as a pre-commit hook |
 | `runner-test.py` | Tests of `run_all.sh` and `fsw/fsw_orbit.sh` with a fake docker, run as a pre-commit hook |
+| `network.py` | Lumped thermal network of nodes, boundaries and links, standard library only |
+| `tvac.json` | The 1U TVAC article as such a network, with the source of every value and the assumptions marked |
+| `tvac.py` | The chamber runs of C1 and C2 and the prediction with its ranges, in `results/tvac-prediction.json` |
+| `tvac-test.py` | Tests of the network and of the chamber scenario, run as a pre-commit hook |
 
 ## Run
 

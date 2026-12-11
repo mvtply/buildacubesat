@@ -1,0 +1,334 @@
+{
+  "_doc": "The 1U article of the February 2027 TVAC (BAC-TVAC-TN01 Issue 0.7, 2026-12-08) as a lumped network for tvac.py. 'source' gives where each value comes from or how it is derived, and 'assumption' marks what is not measured and not in the CAD values of #313 yet. A value given as low and high is an unknown interface: the prediction samples it log uniformly, and the nominal run takes the geometric mean. A factor scales every link it lists, with one draw for all of them. z positions are in the frame of the EPS bay, z = 0 on the cell axes, Zp up.",
+  "boundaries": {
+    "plate": {
+      "C": 20.0,
+      "sensor": "TC02",
+      "source": "adapter plate on the coldplate at the 20 degC setpoint of all four runs (Tables 7-2 and 8-2). Held at the setpoint (assumption): the spacers between the adapter plate and the coldplate are left out, so with TC02 above 20 degC the rises above TC02 are what compares. The fit after the campaign takes the measured TC02"
+    },
+    "shroud": {
+      "C": 20.0,
+      "sensor": "TC01",
+      "source": "mini shroud on the same control loop and setpoint as the coldplate (Table 7-2); the fit takes the measured TC01"
+    }
+  },
+  "nodes": {
+    "frame_zm": {
+      "capacity_J_K": 69.4,
+      "source": "lower third of the 1U frame, z -50 to -12 mm (rail ends at z -50 and +63.5 for the 113.5 mm rail around the CM5 carrier at z -30, assumption), with the Zm end plate and the clamps of the CM5 carrier. The structure with the dummies weighs 521.4 g in the CAD (Table 3-1); less the dummies (184.8 g), the bay (67.4 g) and the four PEEK inserts (36.8 g) it leaves 232.4 g of 6061, 208.2 J/K at 0.896 J/(g K), split in equal thirds (assumption)"
+    },
+    "frame_mid": {
+      "capacity_J_K": 69.4,
+      "sensor": "TC12",
+      "source": "middle third of the frame, z -12 to +26 mm, where the bay is bolted to the rails and the EPS is clamped; TC12 sits on a rail at mid height if fitted (Table 7-5)"
+    },
+    "frame_zp": {
+      "capacity_J_K": 69.4,
+      "source": "upper third of the frame, z +26 to +63.5 mm, with the Zp end frame and the clamps of the MCU carrier"
+    },
+    "bay": {
+      "capacity_J_K": 84.7,
+      "source": "EPS bay, clear Type II anodised 6061, 67.4 g (60.4 J/K), and half of the four PEEK inserts of 9.2 g at 1.32 J/(g K) (24.3 J/K), whose temperature lies between the dummies and the bay (comments on #313 of December 8; the split is an assumption)"
+    },
+    "dummies": {
+      "capacity_J_K": 189.9,
+      "sensor": "TC07",
+      "source": "four 6061 dummies of 46.2 g, 184.8 g and 165.6 J/K (Table 3-2 gives about 166 J/K), with the other half of the PEEK inserts (24.3 J/K). Solid 6061 is nearly isothermal, so the four make one node"
+    },
+    "eps": {
+      "capacity_J_K": 40.5,
+      "source": "EPS v2r4 at z +16 mm with the buck and charger modules on top, 45 g at 0.9 J/(g K) for a populated FR4 board (assumption until weighed in Test 2)"
+    },
+    "mcu": {
+      "capacity_J_K": 22.5,
+      "sensor": "TC08",
+      "source": "MCU carrier v1r2 with one LR2021 at z +41 mm, 25 mm above the EPS, 25 g at 0.9 J/(g K) (assumption until weighed)"
+    },
+    "cm5_board": {
+      "capacity_J_K": 45.0,
+      "sensor": "TC03",
+      "source": "CM5 carrier v2r2 at z -30 mm (3.5), 50 g at 0.9 J/(g K) (assumption until weighed); TC03 sits on the board beside the edge of the module (Table 7-5)"
+    },
+    "cm5_module": {
+      "capacity_J_K": 12.0,
+      "sensor": "TC04",
+      "source": "Compute Module 5, 15 g at 0.8 J/(g K) (assumption); TC04 sits near its SDRAM (Table 7-5), and the SoC is not a node of its own"
+    },
+    "hs_lower": {
+      "capacity_J_K": 55.6,
+      "sensor": "TC05",
+      "configs": ["C2"],
+      "source": "heat sink lower part, 6061 clear Type II anodised, 62.0 g (Table 3-9)"
+    },
+    "hs_upper": {
+      "capacity_J_K": 148.8,
+      "sensor": "TC06",
+      "configs": ["C2"],
+      "source": "heat sink upper plate, Cu-OF as milled, 386.6 g at 0.385 J/(g K) (Table 3-9, which gives about 205 J/K for the two parts)"
+    }
+  },
+  "conductive": {
+    "rail_ends": {
+      "between": ["frame_zm", "plate"],
+      "W_K": {"low": 0.29, "high": 1.5},
+      "source": "the four Zm rail end faces bare on the adapter plate, 347.2 mm2 under four M3 x 12 at 1.0 N m dry (7.3), about 13 to 19 MPa on the faces: a bare bolted aluminium joint in vacuum at 1,000 to 10,000 W/(m2 K) gives 0.35 to 3.5 W/K (assumption, plate flatness unknown until the fit check), in series with the 7.175 mm rail end blocks (4 x 167 x 86.8 mm2 / 7.175 mm, 8.1 W/K) and the 11.8 mm of the four rails between the node at z -31 and the blocks (2.3 to 4.0 W/K for 40 to 70 mm2 of 6061 per rail, assumption until the rail drawing)"
+    },
+    "rails_zm_mid": {
+      "between": ["frame_zm", "frame_mid"],
+      "W_K": {"low": 0.7, "high": 1.23},
+      "source": "four 6061 rails over the 38 mm between the two node centres, 40 to 70 mm2 of section each (assumption)"
+    },
+    "rails_mid_zp": {
+      "between": ["frame_mid", "frame_zp"],
+      "W_K": {"low": 0.71, "high": 1.24},
+      "source": "four 6061 rails over the 37.75 mm between the two node centres, 40 to 70 mm2 of section each (assumption)"
+    },
+    "bay_bolts": {
+      "between": ["bay", "frame_mid"],
+      "W_K": {"low": 0.6, "high": 3.6},
+      "source": "the 12 rail to bay bolts, M3 x 14 at +-10 mm and M3 x 10 at the centre (Table 3-9), anodised faces on both sides; 0.05 to 0.3 W/K per bolt in vacuum (assumption)"
+    },
+    "dummies_bay_c1": {
+      "between": ["dummies", "bay"],
+      "W_K": {"low": 0.003, "high": 0.03},
+      "configs": ["C1"],
+      "source": "C1: the dummies rest by gravity in the lower half of the PEEK insert bores at both ends. A dummy weighs 0.45 N, about 0.23 N on each bore, and the 18.3 mm dummy in an R9.45 bore touches along a strip about 0.1 mm wide over some 10 mm (Hertz contact on PEEK at about 3.6 GPa). PEEK at about 0.25 W/(m K) spreading from such a strip passes about 1.5 mW/K, about 0.01 W/K for the eight (assumption, taken as 0.003 to 0.03). RD-20 has 0.05 W/K for the pack (Table 3-8). The contact domes stop short of the dummies (3.1)"
+    },
+    "dummies_bay_c2": {
+      "between": ["dummies", "bay"],
+      "W_K": {"low": 0.015, "high": 0.08},
+      "configs": ["C2"],
+      "source": "C2: the cradle pads press the dummies up against the top insert bores (Table 3-9). PEEK at about 0.25 W/(m K) over about 3 mm and 1.2 cm2 a zone gives about 0.01 W/K a zone, 0.08 W/K for the eight at best, less the contact resistance (assumption)"
+    },
+    "eps_clamps": {
+      "between": ["eps", "frame_mid"],
+      "W_K": {"low": 0.05, "high": 0.4},
+      "source": "the EPS corners in four 20 mm PCB clamps, 6061 clear Type II, on M3 x 16 (Table 3-1), with the spreading in the board to its corners (assumption)"
+    },
+    "mcu_clamps": {
+      "between": ["mcu", "frame_zp"],
+      "W_K": {"low": 0.05, "high": 0.4},
+      "source": "the MCU carrier corners in four 20 mm PCB clamps on M3 x 16 (Table 3-1), with the spreading in the board (assumption)"
+    },
+    "cm5_clamps": {
+      "between": ["cm5_board", "frame_zm"],
+      "W_K": {"low": 0.05, "high": 0.4},
+      "source": "the CM5 carrier corners in four 20 mm PCB clamps on M3 x 16 (Table 3-1), with the spreading in the board (assumption); RD-20 has 0.1 W/K from the CM5 to the structure (Table 3-8), which Test 6 measures"
+    },
+    "cm5_mount": {
+      "between": ["cm5_module", "cm5_board"],
+      "W_K": {"low": 0.2, "high": 1.0},
+      "source": "the module on its carrier through its two 100 pin board to board connectors and four screws (assumption)"
+    },
+    "card_eps_cm5": {
+      "between": ["eps", "cm5_board"],
+      "W_K": {"low": 0.005, "high": 0.03},
+      "source": "the 45 mm bacBus interconnect card between the EPS and the CM5 carrier, mostly the copper of its power traces (assumption)"
+    },
+    "card_mcu_eps": {
+      "between": ["mcu", "eps"],
+      "W_K": {"low": 0.008, "high": 0.05},
+      "source": "the 25 mm card between the MCU carrier and the EPS (assumption)"
+    },
+    "eps_bay": {
+      "between": ["eps", "bay"],
+      "W_K": {"low": 0.005, "high": 0.05},
+      "source": "the EPS above the bay, through the battery contact boards (assumption)"
+    },
+    "cm5_pads": {
+      "between": ["cm5_module", "hs_lower"],
+      "W_K": {"low": 1.5, "high": 4.76},
+      "configs": ["C2"],
+      "source": "TGP 3500ULM pads, 0.5 mm compressed to 0.4 mm, 3.5 W/(m K), on the SoC (18 x 18 mm), the RAM (15.5 x 11 mm) and the PMIC (7 x 7 mm), 543.5 mm2: 4.76 W/K through the pad alone (Table 3-9), less its two contact faces and the clear anodising of the lower part (assumption)"
+    },
+    "al_cu_joint": {
+      "between": ["hs_lower", "hs_upper"],
+      "W_K": {"low": 2.5, "high": 15.5},
+      "configs": ["C2"],
+      "source": "Al to Cu joint with thin Apiezon H, 6,873 mm2 (section drawing on #313): 2,000 to 10,000 W/(m2 K) gives 14 to 69 W/K, in series with the spreading in the lower part from the CM5 pads and in the copper out to the TC06 edge, about 3 to 20 W/K (assumption), 2.5 to 15.5 W/K in series. This is the conductance between the TC05 and TC06 positions that the bench calibrates (open item 30)"
+    },
+    "cradle_pads": {
+      "between": ["hs_upper", "dummies"],
+      "W_K": {"low": 2.0, "high": 12.0},
+      "configs": ["C2"],
+      "source": "1.5 mm TGP 3500ULM strips in the four cradles, 864.5 mm2 each (section drawing), compressed 13 to 42 % (Table 3-9): 2.3 to 3.5 W/K a cradle through the pad alone, 9.3 to 13.9 W/K for four, less partial contact on the cylinder and the two contact faces (assumption)"
+    },
+    "cu_bay": {
+      "between": ["hs_upper", "bay"],
+      "W_K": {"low": 0.3, "high": 3.0},
+      "configs": ["C2"],
+      "source": "bare Cu as milled on the clear anodised bay underside, 1,504 mm2 (section drawing), 4 x M3 x 40 at provisional torque (Table 3-9): 200 to 2,000 W/(m2 K) for a bare joint in vacuum (assumption). Apiezon H or a thin insulator at this joint are model variants (3.4), set with --set: 0.25 mm of polyimide at about 0.12 W/(m K) over the same area gives 0.7 W/K through the film, about 0.3 W/K with its two contacts, the low end of the bare joint, so a film that thin does not isolate the copper and only a thicker spacer would (assumption)"
+    }
+  },
+  "radiative": {
+    "frame_zm_shroud": {
+      "between": ["frame_zm", "shroud"],
+      "m2": 0.0022,
+      "source": "black Type III rails, emissivity 0.86 (bac2u.json anodize_black_iii), two outer faces of 8.5 mm on each of the four rails over a third of the 113.5 mm length, 2,584 mm2"
+    },
+    "frame_mid_shroud": {
+      "between": ["frame_mid", "shroud"],
+      "m2": 0.0022,
+      "source": "as frame_zm_shroud"
+    },
+    "frame_zp_shroud": {
+      "between": ["frame_zp", "shroud"],
+      "m2": 0.0052,
+      "source": "as frame_zm_shroud, plus about 35 cm2 of the Zp end frame at 0.86 (assumption)"
+    },
+    "end_plate": {
+      "between": ["frame_zm", "plate"],
+      "m2": 0.004,
+      "source": "the Zm end plate facing the adapter plate a few mm away, 86 x 86 mm at an exchange factor of about 0.55 (assumption)"
+    },
+    "cm5_board_end_plate": {
+      "between": ["cm5_board", "frame_zm"],
+      "m2": {"low": 0.003, "high": 0.006},
+      "source": "the underside of the CM5 carrier facing the Zm end plate, 86 x 86 mm, solder mask at 0.9 and anodising at 0.86, less the openings of the plate (assumption)"
+    },
+    "cm5_board_shroud": {
+      "between": ["cm5_board", "shroud"],
+      "m2": {"low": 0.0003, "high": 0.0008},
+      "source": "the edges of the CM5 carrier, about 550 mm2 of board edge at 0.9 with the parts that stand out, seen between the rails (assumption). Its faces go to the dummies, the bay and the end plate, and what the underside sees out past the end plate is left out, worth well under 1 degC on TC03"
+    },
+    "eps_shroud": {
+      "between": ["eps", "shroud"],
+      "m2": {"low": 0.0003, "high": 0.0008},
+      "source": "the edges of the EPS and the sides of its modules seen between the rails (assumption). Its faces go to the MCU carrier, the dummies and the bay, and what the top sees out between the rails beside the MCU carrier is left out, about 0.1 W in S2"
+    },
+    "mcu_shroud": {
+      "between": ["mcu", "shroud"],
+      "m2": {"low": 0.002, "high": 0.006},
+      "source": "the MCU carrier sees the shroud through the open Zp end frame as well as between the rails (assumption)"
+    },
+    "eps_mcu": {
+      "between": ["eps", "mcu"],
+      "m2": 0.0036,
+      "source": "two boards of 86 x 86 mm facing each other 25 mm apart, solder mask at 0.9, view factor about 0.6 (assumption)"
+    },
+    "eps_dummies": {
+      "between": ["eps", "dummies"],
+      "m2": 0.00045,
+      "source": "the bay has no floor or lid over the cells: the EPS underside, 86 x 86 mm, sees the tops of the bare dummies over about 70 % of its area, exchange factor 0.088 for 0.9 and 0.09 (assumption for the view)"
+    },
+    "eps_bay_faces": {
+      "between": ["eps", "bay"],
+      "m2": 0.0016,
+      "source": "the rest of the EPS underside over the inserts and the bay walls, exchange factor about 0.7 (assumption)"
+    },
+    "dummies_bay_faces": {
+      "between": ["dummies", "bay"],
+      "m2": 0.0003,
+      "source": "the bare dummies, emissivity 0.09 (Table 3-2), 149 cm2 in all: what their tops (to the EPS) and, in C1, their undersides (to the CM5) leave for the inserts and the bay walls, about a fifth, at the exchange factor of 0.088 (assumption for the view)"
+    },
+    "cm5_board_hs": {
+      "between": ["cm5_board", "hs_lower"],
+      "m2": 0.0036,
+      "configs": ["C2"],
+      "source": "in C2 the top of the CM5 carrier around the module facing the lower part about 4 mm above its parts (Table 7-5), at about 0.7 (assumption)"
+    },
+    "cm5_module_dummies": {
+      "between": ["cm5_module", "dummies"],
+      "m2": 0.00013,
+      "configs": ["C1"],
+      "source": "in C1 the top of the module, 55 x 40 mm, looks up at the undersides of the bare dummies, the bay having no floor: view about 0.7, exchange factor 0.088 for 0.8 and 0.09 (assumption)"
+    },
+    "cm5_module_bay": {
+      "between": ["cm5_module", "bay"],
+      "m2": 0.0005,
+      "configs": ["C1"],
+      "source": "in C1 the rest of the view of the module top, the inserts and the bay walls, at about 0.7 (assumption)"
+    },
+    "cm5_board_dummies": {
+      "between": ["cm5_board", "dummies"],
+      "m2": 0.00027,
+      "configs": ["C1"],
+      "source": "in C1 the top of the CM5 carrier around the module, 52 cm2, sees the bare dummies at a view of about 0.6 (assumption)"
+    },
+    "cm5_board_bay": {
+      "between": ["cm5_board", "bay"],
+      "m2": 0.0015,
+      "configs": ["C1"],
+      "source": "in C1 the rest of the view of the carrier top, the inserts and the bay walls, at about 0.7 (assumption)"
+    },
+    "cm5_module_hs": {
+      "between": ["cm5_module", "hs_lower"],
+      "m2": 0.0012,
+      "configs": ["C2"],
+      "source": "in C2 the top of the module outside the 543.5 mm2 under the pads facing the lower part, at about 0.7 (assumption)"
+    },
+    "bay_shroud": {
+      "between": ["bay", "shroud"],
+      "m2": {"low": 0.004, "high": 0.007},
+      "source": "the outer walls of the bay seen between the rails through the open sides, about 4 x 80 x 26 mm, clear Type II anodising at an emissivity of 0.5 to 0.8 (assumption)"
+    },
+    "hs_lower_shroud": {
+      "between": ["hs_lower", "shroud"],
+      "m2": {"low": 0.0008, "high": 0.0013},
+      "configs": ["C2"],
+      "source": "the sides of the clear anodised lower part seen between the rails, about 16 cm2 at 0.5 to 0.8 (assumption)"
+    }
+  },
+  "loads_W": {
+    "S1": {"cm5_module": 2.22, "cm5_board": 0.3, "eps": 0.48, "mcu": 0.18},
+    "S2": {"cm5_module": 5.73, "cm5_board": 0.3, "eps": 0.87, "mcu": 0.18},
+    "burst": {"state": "S2", "node": "mcu", "W": 0.35, "start_s": 1800, "duration_s": 480},
+    "source": "the loads of RD-20 for the first prediction (bac2u.json loads_W): cm5_on 2.8 W idle and 6.7 W under stress (its hot case), each with the carrier and the loss of the 5 V buck, split here as a 10 % buck loss in the EPS, 0.30 W on the carrier and the rest in the module (assumption); eps_base 0.2 W and mcu1_radio_rx 0.18 W. In S2 one 8 min LR2021 burst 30 min after stress-ng starts (8.5): 0.19 W of chip heating and 0.16 W of RF into a dummy load at the carrier (Table 7-8; its placement is open item 14). The final prediction takes the loads of Test 3"
+  },
+  "profile": {
+    "step_s": 10,
+    "min_soak_s": 2700,
+    "S1_max_s": 14400,
+    "S2_s": 7200,
+    "recovery_s": 3600,
+    "average_s": 600,
+    "source": "Table 8-3: from 20 degC, S1 soaked to stabilisation (45 to 90 min expected; the model looks up to 240 min), S2 fixed at 120 min, S1 recovery nominal 60 min. Each state is averaged over its last 10 min (3.4 and 8.4), and the telemetry runs at 10 s or less (7.4.3)"
+  },
+  "stabilisation": {
+    "window_s": 600,
+    "limit_C": 0.5,
+    "hottest": ["cm5_board", "cm5_module"],
+    "bay": "dummies",
+    "source": "Table 8-1: the hottest of TC03 and the CM5, here TC04, and TC07 each move less than 0.5 degC over 10 min, after at least 45 min"
+  },
+  "thresholds": {
+    "X/TC03_drop_C": {
+      "at_least": 10.0,
+      "source": "X, the CM5 improvement C1 to C2 under max load, placeholder (Table 9-1)"
+    },
+    "Y/TC07_C2_S2_C": {
+      "at_most": 45.0,
+      "source": "Y, the bay ceiling in C2 under max load (Table 9-1)"
+    },
+    "C1/S2/TC03": {
+      "at_most": 75.0,
+      "source": "the governing CM5 abort on TC03 (Tables 6-2 and 7-5)"
+    },
+    "C1/S2/TC04": {
+      "at_most": 85.0,
+      "source": "the CM5 module and SDRAM rating near TC04 (Table 6-2)"
+    },
+    "C1/S2/stable_after_min": {
+      "at_most": 110.0,
+      "source": "both criteria met by 110 min, so the last 10 min of S2 come after them (8.4)"
+    },
+    "C2/S2/stable_after_min": {
+      "at_most": 110.0,
+      "source": "as for C1"
+    }
+  },
+  "prediction": {
+    "samples": 300,
+    "seed": 20270215,
+    "dummy_capacity_J_K": 166.0,
+    "fit_min_s": 1800,
+    "source": "the range of each predicted value is the 5th to 95th percentile of the runs with every unknown interface and factor drawn log uniformly. The bay time constant is fitted to TC07 as a + b exp(-t / tau) from its peak in the S1 recovery on, when at least 30 min of the recovery remain and only when tau comes out no longer than that window, and the conductance the test would infer is 166 J/K over tau, the weighed dummies of Table 3-8. In C1 the same conductance also comes from fitting 166 dTC07/dt = G (TC12 - TC07) over S2 and the recovery"
+  },
+  "factors": {
+    "shroud_finish": {
+      "scale": {"low": 0.25, "high": 1.0},
+      "links": ["frame_zm_shroud", "frame_mid_shroud", "frame_zp_shroud", "cm5_board_shroud", "eps_shroud", "mcu_shroud", "bay_shroud", "hs_lower_shroud"],
+      "source": "the links to the shroud are written for a black shroud, whose exchange factor is the emissivity of the article. The plan gives an aluminium mini shroud without its finish: bare inside at about 0.1, with the article at about a third of the area of the enclosure, the exchange factor drops to about a quarter (assumption until the finish is known)"
+    }
+  }
+}

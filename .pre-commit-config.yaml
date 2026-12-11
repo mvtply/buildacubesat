@@ -189,6 +189,15 @@ repos:
 
   - repo: local
     hooks:
+      - id: sim-tvac-test
+        name: TVAC chamber scenario and thermal network
+        entry: python3 sim/tvac-test.py
+        language: system
+        pass_filenames: false
+        files: ^sim/(network\.py|tvac(-test)?\.py|tvac\.json)$
+
+  - repo: local
+    hooks:
       - id: check-lr20xx-vendor
         name: pinned Semtech checksums
         entry: python3 scripts/check-lr20xx-vendor.py
