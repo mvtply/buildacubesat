@@ -1,8 +1,8 @@
 # Build a CubeSat – Flight Software Architecture
 
 **Document ID:** BAC-FSW-SDD-001
-**Version:** 0.4.8 (Draft)
-**Date:** 2026-12-07
+**Version:** 0.4.9 (Draft)
+**Date:** 2026-12-08
 **Status:** Draft – Community Review
 **License:** CC BY-SA 4.0
 
@@ -814,6 +814,8 @@ graph TD
 
 **What a bus off misses:** today the EPS and the SBC each fail over when their own CAN_1 controller goes bus off (R11). A bus off takes the controller's own transmit errors, as from a short between CAN_H and CAN_L or a bus stuck dominant. An open or cut CAN_1, where no other node acknowledges, only takes the controller to error passive: under ISO 11898-1 an acknowledgement error while error passive raises the transmit error count no further, so it never goes bus off and neither node fails over. That case, and a CAN_1 lost by one node alone, are for the heartbeat-driven switchover above.
 
+**A send on a bus that acknowledges nothing:** on the Zephyr nodes each CAN frame of a CSP send waits at most `CONFIG_ROCI_CSP_CAN_TX_TIMEOUT_MS` (100 ms) to complete (`small-node/app/src/roci_csp_can.c`, #253). Past that the packet is dropped and the sender goes on instead of waiting for good. A frame given up on stays in its bxCAN mailbox and goes out once a node acknowledges again, up to three of them, one per mailbox. When that frame was the last one of its packet, the packet arrives late but complete, which under CFP2 is always the case for a packet of up to four bytes, such as a telecommand response, since it fits in one frame. Heartbeats, housekeeping and telecommand responses carry a sequence number that tells such a late packet apart. A packet whose CAN send fails counts twice in `can_err_count`, once in the CAN interface of libcsp (`csp_if_can.c`) and once when `csp_send_direct_iface` drops it (`csp_io.c`).
+
 **Bus Access Architecture:**
 - **Selective Access:** Single CAN controller with multiplexer between CAN_1 and CAN_2 transceivers (one pair active at a time)
 - **Parallel Access (planned):** Two CAN controllers + two transceivers per node, allowing simultaneous monitoring of CAN_1 and CAN_2 (recommended for EPS as the system watchdog)
@@ -1284,7 +1286,7 @@ graph TD
     style TIER3 fill:#5bc0de,stroke:#31b0d5,color:#000
 ```
 
-> **Status:** The active EPS controller now exists, so Tier 1 is partially realized. The EPS rail-health monitor pulses its own external hardware watchdog (TPS3813K33, U802) every 2.5 s as the last step of each loop, inside the 0.49 s to 6.3 s worst-case window, with the first pulse before the RTC bring-up and, for a commanded REBOOT, one more edge out of the lower window and a 0.5 s hold before the reset, so a hang of that loop resets the MCU once JP803 is closed and performs autonomous protection locally: on a power-rail PGOOD loss it re-enables the rail up to a configured number of retries and then drops itself to SAFE (shedding the 5V rail), and it raises FDIR alerts on CAN bus faults, all without the SBC in the loop. Those alerts, and the power threshold alerts of port 16, go through a queue that a sender thread of its own drains, so a bus that acknowledges nothing holds that thread and never the loop or its watchdog pulses (#234). What remains [PLANNED] is the EPS power-cycling or isolating other nodes on the SBC's request (no inter-node power switching is wired yet). Tier 2 (SBC) and Tier 3 (per-node hardware watchdog) are as described.
+> **Status:** The active EPS controller now exists, so Tier 1 is partially realized. The EPS rail-health monitor pulses its own external hardware watchdog (TPS3813K33, U802) every 2.5 s as the last step of each loop, inside the 0.49 s to 6.3 s worst-case window, with the first pulse before the RTC bring-up and, for a commanded REBOOT, one more edge out of the lower window and a 0.5 s hold before the reset, so a hang of that loop resets the MCU once JP803 is closed and performs autonomous protection locally: on a power-rail PGOOD loss it re-enables the rail up to a configured number of retries and then drops itself to SAFE (shedding the 5V rail), and it raises FDIR alerts on CAN bus faults, all without the SBC in the loop. Those alerts, and the power threshold alerts of port 16, go through a queue that a sender thread of its own drains, so a bus that acknowledges nothing delays that thread, by at most the CAN frame timeout of section 5.5 for each frame, and never the loop or its watchdog pulses (#234, #253). What remains [PLANNED] is the EPS power-cycling or isolating other nodes on the SBC's request (no inter-node power switching is wired yet). Tier 2 (SBC) and Tier 3 (per-node hardware watchdog) are as described.
 
 ---
 
@@ -1448,6 +1450,8 @@ A node reports housekeeping as one fixed 64-byte packet on port 11 (the SBC deco
 
 `pwr_rail_state` is a bitfield (`BAC_PWR_ST_*`): VREG1_EN/PGOOD, VREG2_EN/PGOOD, BKP_EN, CHG_EN, CHARGING (0 on non-EPS nodes).
 
+`can_tx_count`, `can_rx_count` and `can_err_count` come from the active CSP CAN interface, CAN_1 or CAN_2 after a failover. `can_err_count` is its transmit plus receive errors, and a packet whose CAN send fails counts twice there (section 5.5).
+
 `sensor_stale` is a bitfield (`BAC_HK_STALE_*`): a bit is set when the read of that sensor failed for this packet and its field repeats the last good reading (0 before the first one). TEMP covers `mcu_temp_dC`, VBUS covers `vbus_mV` and CHARGER covers `ibus_mA` and `power_mW`.
 
 `inhibit_state` is a bitfield (`BAC_INHIBIT_ST_*`): RF_EN high, RF_EN forced low by command, HDRM_EN high, HDRM_EN forced low by command. `rf_inhibit_left_s` is the uptime left before RF_EN may rise, 0 once the 45 minutes are over, and `hdrm_inhibit_left_s` the same for HDRM_EN, whose delay is `CONFIG_ROCI_HDRM_INHIBIT_S` (30 minutes by default, the CubeSat Design Specification minimum for deployables). All three are 0 on non-EPS nodes.
@@ -1531,6 +1535,7 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | 0.4.6 | 2026-11-16 | G. Ito | §9 Tier 1: the power threshold alerts take the same queue and sender, so neither alert port holds the health loop and its watchdog pulses. |
 | 0.4.7 | 2026-11-27 | Tiago Cabrita | §3 MCU-1: optional radio-app stream forwarding, provisional CSP port and queue/delivery semantics; selectable-node radio/GDS simulation in SUM-002. |
 | 0.4.8 | 2026-12-07 | G. Ito | Appendix A housekeeping packet: the board temperature in 0.1 °C (`mcu_temp_dC` and `imu_temp_dC`, #297), and `sensor_stale` in its last reserved byte, set when a sensor read fails and its field repeats the last good reading (#303). |
+| 0.4.9 | 2026-12-08 | G. Ito | Section 5.5: on a bus that acknowledges nothing each CAN frame of a CSP send waits at most `CONFIG_ROCI_CSP_CAN_TX_TIMEOUT_MS` (#253), a frame given up on goes out once the bus acknowledges again, and a failed send counts twice in `can_err_count`. Section 9.4: that bound on the sender thread of the FDIR and power alerts. Appendix A: the interface the CAN counters come from. |
 
 ---
 

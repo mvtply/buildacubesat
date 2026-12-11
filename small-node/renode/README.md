@@ -136,7 +136,8 @@ renode-test renode/tests/eps_dual_can_init.robot
 renode-test renode/tests/eps_silent_bus.robot
 
 # Or run all suites in one Renode test process.
-renode-test renode/tests/t[1-5]*.robot renode/tests/eps_dual_can_init.robot \n    renode/tests/eps_silent_bus.robot
+renode-test renode/tests/t[1-5]*.robot renode/tests/eps_dual_can_init.robot \
+    renode/tests/eps_silent_bus.robot
 ```
 
 ## Directory Layout
