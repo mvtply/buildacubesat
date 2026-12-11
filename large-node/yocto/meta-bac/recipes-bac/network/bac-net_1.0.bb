@@ -37,7 +37,8 @@ SRC_URI = " \
     file://bac-net-data.conf \
 "
 
-RDEPENDS:${PN} = "wpa-supplicant"
+# Without regulatory.db the kernel ignores the country that wpa_supplicant sets and stays in the world domain.
+RDEPENDS:${PN} = "wpa-supplicant wireless-regdb-static"
 
 SYSTEMD_SERVICE:${PN} = "bac-net-data.service"
 

@@ -9,7 +9,8 @@
 # `wpa_passphrase <ssid>` is preferable to a plaintext password.
 ctrl_interface=/run/wpa_supplicant
 update_config=1
-country=BR
+# 00 is the world regulatory domain, a placeholder for the ISO 3166 alpha-2 code of the board's country.
+country=00
 
 network={
 	ssid="YOUR_WIFI_SSID"

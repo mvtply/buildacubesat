@@ -213,15 +213,18 @@ gadget, which shows the eMMC to the host as a USB disk. A write replaces everyth
    sudo bmaptool copy core-image-minimal-bac-cm5-carrier.rootfs.wic.bz2 /dev/sdX
    ```
 
-4. Optionally, before the first boot, put your Wi-Fi network and an SSH key for root on the data
-   partition, the seventh, which the board mounts as `/data` (step 7). The first boot keeps a
-   `wpa_supplicant-wlan0.conf` that is already there instead of copying in the placeholder. The
-   placeholder has `country=BR`, so set `country=` to the code of your country.
+4. Before the first boot, put an SSH key for root on the data partition, the seventh, which the
+   board mounts as `/data` (step 7), and your Wi-Fi network if the board is to use one. A locked
+   image (`BAC_DEV_IMAGE = "0"`, step 3), as the release image is, lets root in only over SSH with a
+   key in `/data/ssh/authorized_keys`, so without one there nobody can log in to it, not even on the
+   serial console. A development image lets root in without it. The first boot keeps a
+   `wpa_supplicant-wlan0.conf` that is already there instead of copying in the placeholder, whose
+   `country=00` is the world regulatory domain: set `country=` to the code of your country.
 
    ```bash
    sudo partprobe /dev/sdX
    sudo mount /dev/sdX7 /mnt
-   sudo install -m 0600 wpa_supplicant-wlan0.conf /mnt/wpa_supplicant-wlan0.conf
+   sudo install -m 0600 wpa_supplicant-wlan0.conf /mnt/wpa_supplicant-wlan0.conf   # Wi-Fi only
    sudo install -d -m 0700 /mnt/ssh
    sudo install -m 0600 ~/.ssh/id_ed25519.pub /mnt/ssh/authorized_keys
    sudo umount /mnt
@@ -265,8 +268,9 @@ file system check, reboots after 10 minutes. At the serial console the emergency
 ## 6. Write a board again
 
 Step 4 also brings back a board whose two slots no longer boot. It erases `/data`, so first copy what
-you want to keep from it (`scp -r root@<cm5-ip>:/data .`). A new image for a board that runs goes in
-over RAUC (step 9), which writes the slot that is not running and keeps `/data`.
+you want to keep from it (`scp -r root@<cm5-ip>:/data .`), and on a locked image put the key back
+with item 4 before it boots. A new image for a board that runs goes in over RAUC (step 9), which
+writes the slot that is not running and keeps `/data`.
 
 ---
 
