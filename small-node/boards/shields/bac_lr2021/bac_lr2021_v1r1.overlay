@@ -1,0 +1,33 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* #307: physical wiring only. Radio/expander stay disabled, PWR_EN stays low.
+ * No module-specific PA/RF-switch values are guessed. Enabling this radio
+ * requires those settings and the power/deferred-init lifecycle follow-up.
+ */
+/ {
+	aliases {
+		lora0 = &lr2021;
+	};
+	zephyr,user {
+		rf-en-gpios = <&carrier_io 4 GPIO_ACTIVE_HIGH>;
+		radio-dio7-gpios = <&gpiod 2 GPIO_ACTIVE_HIGH>;
+		radio-dio9-gpios = <&gpioc 8 GPIO_ACTIVE_HIGH>;
+		io-channels = <&adc1 15>;
+		/* PC5 = A0 = VRF / 2. ADC remains disabled. */
+	};
+};
+&spi1 {
+	/* Shared bus stays off until carrier chip-selects and power are managed. */
+	status = "disabled";
+	cs-gpios = <&gpioc 4 GPIO_ACTIVE_LOW>;
+	lr2021: radio@0 {
+		compatible = "bac,lr2021";
+		reg = <0>;
+		spi-max-frequency = <1000000>;
+		/* Start below the board's 8 MHz ceiling. */
+		reset-gpios = <&gpioc 9 GPIO_ACTIVE_LOW>;
+		busy-gpios = <&gpioc 0 GPIO_ACTIVE_HIGH>;
+		irq-gpios = <&gpioc 6 GPIO_ACTIVE_HIGH>;
+		irq-dio = <8>;
+		status = "disabled";
+	};
+};

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+config SHIELD_BAC_LR2021_V1R1
+	depends on BOARD_BAC_MICROMOD_STM32F405
+	def_bool $(shields_list_contains,bac_lr2021_v1r1)

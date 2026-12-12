@@ -1,0 +1,120 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* BAC processor v1r1 on the single MCU MicroMod Carrier, not SparkFun's card.
+ * GPIO pinout and clock: bac-hardware/mcu/micromod-processor-stm32f405.
+ * Carrier peripheral lifecycle/interrupt handling remains a separate change.
+ */
+/dts-v1/;
+#include <st/f4/stm32f405Xg.dtsi>
+#include <st/f4/stm32f405rgtx-pinctrl.dtsi>
+/ {
+	model = "BAC MicroMod Processor STM32F405 v1r1";
+	compatible = "bac,micromod-stm32f405";
+	chosen {
+		zephyr,console = &usart1;
+		zephyr,shell-uart = &usart1;
+		zephyr,sram = &sram0;
+		zephyr,flash = &flash0;
+		zephyr,ccm = &ccm0;
+	};
+	leds {
+		compatible = "gpio-leds";
+		status_led: led-0 {
+			gpios = <&gpioa 15 GPIO_ACTIVE_HIGH>;
+		};
+	};
+	aliases {
+		led0 = &status_led;
+	};
+	zephyr,user {
+		/* Metadata only; no power-up or expander reset is performed here. */
+		radio-power-gpios = <&gpioc 1 GPIO_ACTIVE_HIGH>;
+		carrier-io-reset-gpios = <&gpiob 0 GPIO_ACTIVE_LOW>;
+		carrier-can-mux-gpios = <&gpioc 13 GPIO_ACTIVE_HIGH>;
+	};
+};
+&clk_hse {
+	clock-frequency = <DT_FREQ_M(20)>;
+	status = "okay";
+};
+&pll {
+	div-m = <10>;
+	mul-n = <168>;
+	div-p = <2>;
+	div-q = <7>;
+	clocks = <&clk_hse>;
+	status = "okay";
+};
+&rcc {
+	clocks = <&pll>;
+	clock-frequency = <DT_FREQ_M(168)>;
+	ahb-prescaler = <1>;
+	apb1-prescaler = <4>;
+	apb2-prescaler = <2>;
+};
+&usart1 {
+	pinctrl-0 = <&usart1_tx_pa9 &usart1_rx_pa10>;
+	pinctrl-names = "default";
+	current-speed = <115200>;
+	status = "okay";
+};
+/* Hold both transceivers in standby until carrier CAN routing is implemented.
+ * GPIO hogs are static boot levels, not the future CAN or RF power driver.
+ */
+&gpioa {
+	can_b_standby: can-b-standby {
+		gpio-hog;
+		gpios = <1 GPIO_ACTIVE_HIGH>;
+		output-high;
+		line-name = "CAN B standby";
+	};
+};
+&gpioc {
+	radio_power_off: radio-power-off {
+		gpio-hog;
+		gpios = <1 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "Function board power off";
+	};
+	can_a_standby: can-a-standby {
+		gpio-hog;
+		gpios = <2 GPIO_ACTIVE_HIGH>;
+		output-high;
+		line-name = "CAN A standby";
+	};
+};
+&can1 {
+	pinctrl-0 = <&can1_rx_pb8 &can1_tx_pb9>;
+	pinctrl-names = "default";
+	bitrate = <500000>;
+	sample-point = <875>;
+	status = "disabled";
+};
+&spi1 {
+	pinctrl-0 = <&spi1_sck_pa5 &spi1_miso_pa6 &spi1_mosi_pa7>;
+	pinctrl-names = "default";
+	status = "disabled";
+};
+/* I2C1 (PB6/PB7) is the carrier bus. I2C2 (PB10/PB11) serves the function board. */
+&i2c1 {
+	pinctrl-0 = <&i2c1_scl_pb6 &i2c1_sda_pb7>;
+	pinctrl-names = "default";
+	clock-frequency = <I2C_BITRATE_STANDARD>;
+	status = "disabled";
+	carrier_io: gpio@70 {
+		/* Basic register-compatible binding in Zephyr 3.7.1, kept disabled.
+		 * #193 owns the upgraded binding, pulls and carrier bring-up. */
+		compatible = "ti,tca9538";
+		reg = <0x70>;
+		gpio-controller;
+		#gpio-cells = <2>;
+		ngpios = <8>;
+		nint-gpios = <&gpiob 1 GPIO_ACTIVE_LOW>;
+		status = "disabled";
+	};
+};
+&i2c2 {
+	pinctrl-0 = <&i2c2_scl_pb10 &i2c2_sda_pb11>;
+	pinctrl-names = "default";
+	clock-frequency = <I2C_BITRATE_STANDARD>;
+	status = "disabled";
+};
