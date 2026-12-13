@@ -2,27 +2,34 @@
 
 **Subsystem**: Inhibits<br>
 **Status**: `TESTING`<br>
-**Docs**: [bac.page/dsw-v1](https://bac.page/dsw-v1)
+**Docs**: [bac.page/dsw-v1r2](https://bac.page/dsw-v1r2)
 
 **Design Files**:
-- **Version**: v1r1
+- **Version**: v1r2
 - **KiCad**: [`kicad10/`](kicad10/)
 
 **Manufacturing Files**:
-- **Version**: v1r1
+- **Version**: v1r2
 - **KiCad**: v10
-- **Date**: 2026-09-25
-- **Release**: [deployment-switch-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/deployment-switch-v1r1) (bac-structure, pre-release)
+- **Date**: 2026-12-13
+- **Release**: [inhibit-deployment-switch-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/inhibit-deployment-switch-v1r2)
 - **Artifacts**:
+    - **Schematics**: Included (PDF)
+    - **Gerbers, Drill and Centroid**: Included (ZIP)
+    - **BOM**: Included (CSV)
+    - **Instructions**:
+        - **Ordering**: Included (PCBWay: MD)
+        - **Sourcing**: Not Included
+        - **Assembly**: Not Included (hand assembly – see Notes)
     - **PCB Outline**: Included (DXF)
-    - **3D Model**: Included (STEP, the PCB and every part of the switch)
+    - **3D Model**: Included (STEP, PCB only)
     - **3D Render**: Included (WebP)
 
-    ![3D Render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/deployment-switch-v1r1/bac-Deployment-Switch-v1r1-render.webp)
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/inhibit-deployment-switch-v1r2/bac-inhibit-deployment-switch-v1r2-render.webp)
 
 ## Overview
 
-The deployment switch PCB is the electrical part of the BAC deployment switch, a self-contained aluminum assembly that fits the switch pockets at the rail ends. The PCB carries the switch itself and two wire pads for the leads to the EPS. The mechanical parts are designed in [bac-structure](https://codeberg.org/buildacubesat-project/bac-structure), and the whole assembly, PCB included, releases from there; this folder holds the PCB design files.
+The deployment switch PCB is the electrical part of the BAC deployment switch, a self-contained aluminum assembly that fits the switch pockets at the rail ends. The PCB carries the switch itself and two wire pads for the leads to the EPS. The mechanical parts are designed in [bac-structure](https://codeberg.org/buildacubesat-project/bac-structure) and release from there – the current mechanism is [deployment-switch-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/deployment-switch-v1r2). The PCB releases from this repository, so a PCB revision no longer needs a structure release. The board outline matches the bac-structure `switch-edge-cut-v1r1` sketch.
 
 While the CubeSat sits in the deployer, the plunger keeps the switch pressed: SW1 closes and pulls the deployment switch line to GND, which keeps the EPS load switch off and the battery pack disconnected. After deployment the switch opens, the line goes high and the load switch connects the pack (see the [EPS main board README](../../eps/main-board/README.md), section 7). On the bacBus, the deployment switch groups are DEPLOY_SW_1 and DEPLOY_SW_2.
 
@@ -46,17 +53,17 @@ While the CubeSat sits in the deployer, the plunger keeps the switch pressed: SW
 
 The datasheet link in the schematic points to the [Omron D3SH datasheet](https://omronfs.omron.com/en_US/ecb/products/pdf/en-d3sh.pdf).
 
-## Known Limitations & Design Decisions
-
-- **Schematic standard**: not yet a thin schematic; the deployment switch moves over with its next revision.
-
 ## Revision History
 
 | Version | Date | Summary |
 |---|---|---|
-| v1r1 | 2026-09-25 | Initial release, in testing; released from bac-structure with the switch housing |
+| v1r2 | 2026-12-13 | First release from bac-hardware; thin schematic (SW1 resolved from the component catalog); docs link bac.page/dsw-v1r2 in the title blocks; leftover stackup note removed from the layout. Copper unchanged from v1r1 |
+| v1r1 | 2026-09-25 | Initial release, in testing; released from bac-structure with the switch housing (that release is deprecated) |
 
 ## Notes
+
+- Hand assembly: solder SW1 (reflow or hot air), then solder the two leads to the EPS onto J1. The wire pads are not in the BOM.
+- The full switch assembly – housing, plunger and PCB – is described in the bac-structure release [deployment-switch-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/deployment-switch-v1r2).
 
 This board is not flight-qualified and is intended for development and integration use only.
 

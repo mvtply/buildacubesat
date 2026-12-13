@@ -9,13 +9,13 @@
 	(paper "A4")
 	(title_block
 		(title "Build a CubeSat Deployment Switch Aratas D3SH-A1R1 v1")
-		(date "2026-09-28")
-		(rev "1")
+		(date "2026-12-13")
+		(rev "2")
 		(company "nihil.space GmbH")
 		(comment 1 "Manuel Imboden")
-		(comment 2 "CERN-OHL-S 2.0")
+		(comment 2 "CERN OHL-S 2.0")
 		(comment 3 "https://buildacubesat.space")
-		(comment 4 "https://bac.page/dsw-v1")
+		(comment 4 "https://bac.page/dsw-v1r2")
 	)
 	(layers
 		(0 "F.Cu" signal "F.Cu MIX")
@@ -192,7 +192,7 @@
 				)
 			)
 		)
-		(property "Description" "For 2x AWG32 / 0.2mm wires"
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -205,11 +205,30 @@
 				)
 			)
 		)
+		(property "Manufacturer PN" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "367ae0a8-e17c-446d-9289-0f4599db0b4e")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.1)
+				)
+			)
+		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/39bafb95-169e-4d9e-867e-4dfca1594fbb")
 		(sheetname "/")
 		(sheetfile "bac-deployment-switch-v1.kicad_sch")
-		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
+		(attr board_only exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
 			(pts
@@ -341,9 +360,28 @@
 				)
 			)
 		)
+		(property "Manufacturer PN" "D3SH-A1R1"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "49da938e-a528-4811-8775-85e7e2903bf5")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.1)
+				)
+			)
+		)
 		(path "/ff5d7d6d-4b19-4fd6-9cfa-220ee84f5ba2")
 		(sheetname "/")
 		(sheetfile "bac-deployment-switch-v1.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center -0.65 1.3)
@@ -786,18 +824,6 @@
 				(thickness 0.5)
 			)
 			(justify left top)
-		)
-	)
-	(gr_text "PCBWay 6 Layer Stackup, 2 oz outer, 1 oz inner, 70% residual\n\n1. SIG\n2. GND\n3. PWR\n4. GND\n5. SIG\n6. MIX\n"
-		(at 17.5 190.7 0)
-		(layer "Cmts.User")
-		(uuid "333949a7-3b42-4bb5-975c-90182e3de7c6")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.1)
-				(bold yes)
-			)
 		)
 	)
 	(segment

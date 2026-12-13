@@ -97,7 +97,7 @@ Manufacturing files (Gerbers, BOMs, ordering instructions for PCBWay) are provid
 
 | Render | Board Name | Status | Latest Release | Version | Date | Schematic | BOM | Ordering Info |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/deployment-switch-v1r1/bac-Deployment-Switch-v1r1-render.webp) | [Deployment Switch PCB](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/inhibit/deployment-switch) | `TESTING` | [deployment-switch-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/deployment-switch-v1r1) (bac-structure, pre-release) | v1r1 | 2026-09-25 | No | No | No |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/inhibit-deployment-switch-v1r2/bac-inhibit-deployment-switch-v1r2-render.webp) | [Deployment Switch PCB](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/inhibit/deployment-switch) | `TESTING` | [inhibit-deployment-switch-v1r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/inhibit-deployment-switch-v1r2) | v1r2 | 2026-12-13 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/inhibit-deployment-switch-v1r2/bac-inhibit-deployment-switch-v1r2-schematic.pdf) | Yes | Yes (PCBWay) |
 
 ### RF
 
@@ -147,7 +147,7 @@ Each board folder is structured like this; a few boards sit one level deeper, e.
 
 ## Schematics and BOMs
 
-BAC schematics are kept thin on purpose: a symbol carries what identifies the part, and the part numbers for a build are looked up in the [component catalogs](resources/) when the BOM is generated. Opening a schematic, you will find far fewer fields than in most KiCad projects – nothing is missing. The EPS main board v2r4 was the first board done this way; the EPS modules, the battery contact PCB, the bacBus interconnects and both breadboards followed. The MCU and CM5 carrier boards, the deployment switch and the RF boards move over with their next revision.
+BAC schematics are kept thin on purpose: a symbol carries what identifies the part, and the part numbers for a build are looked up in the [component catalogs](resources/) when the BOM is generated. Opening a schematic, you will find far fewer fields than in most KiCad projects – nothing is missing. The EPS main board v2r4 was the first board done this way; the EPS modules, the battery contact PCB, the bacBus interconnects, both breadboards and the deployment switch followed. The MCU and CM5 carrier boards and the RF boards move over with their next revision.
 
 Every part symbol carries these six fields: Reference, Value, Footprint, Datasheet, Description and `Manufacturer PN`.
 
