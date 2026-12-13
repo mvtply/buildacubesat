@@ -17,11 +17,12 @@
     - **Schematics**: Included (PDF)
     - **Gerbers, Drill and Centroid**: Included (ZIP)
     - **BOM**: Included (CSV)
+    - **Frozen Project**: Included (dev build, ZIP)
     - **Instructions**:
-        - **Ordering**: Included (PCBWay: MD)
+        - **Ordering**: Not Included
         - **Sourcing**: Not Included
         - **Assembly**: Not Included (hand assembly – see Notes)
-    - **PCB Outline**: Included (DXF)
+    - **PCB Outline**: In the repo ([`graphics/`](graphics/))
     - **3D Model**: Included (STEP, PCB only)
     - **3D Render**: Included (WebP)
 
