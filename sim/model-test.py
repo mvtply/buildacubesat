@@ -265,6 +265,87 @@ class Thermal(unittest.TestCase):
         self.assertLess(coarse[2] - coarse[1], 0.1)
 
 
+def split(**heatsink):
+    th = copy.deepcopy(CFG["thermal"])
+    th["heatsink"].update(enabled=True, **heatsink)
+    return th
+
+
+def settle(th, p, steps=20000):
+    th["heat_capacity_J_K"] = 1e12
+    temps, dark = (260.0,) * 5, SplitHeatsink.DARK
+    for _ in range(steps):
+        temps, t_x, flows = m.split_heatsink_step(temps, 0.0, p, 0.0, dark, th, 10.0, p)
+    return temps, t_x, flows
+
+
+class SplitHeatsink(unittest.TestCase):
+    DARK = {face: (a, al, 0.0) for face, (a, al, _) in
+            m.face_optics(CFG["thermal"], "uniform", CFG["body"]["dims_m"]).items()}
+
+    def test_it_stays_off_unless_a_run_turns_it_on(self):
+        self.assertIs(CFG["thermal"]["heatsink"]["enabled"], False)
+
+    def test_the_step_keeps_the_energy_of_the_five_nodes(self):
+        th = split()
+        hs, c_b = th["heatsink"], th["battery_heat_capacity_J_K"]
+        caps = (th["heat_capacity_J_K"] - c_b - hs["cm5_J_K"] - hs["heatsink_J_K"] - hs["bay_J_K"], c_b, hs["cm5_J_K"],
+                hs["heatsink_J_K"], hs["bay_J_K"])
+        before = (260.0, 275.0, 300.0, 290.0, 270.0)
+        after, _, _ = m.split_heatsink_step(before, 25.0, 3.0, 2.0, self.DARK, th, 10.0, 2.8)
+        stored = sum(c * (b - a) for c, a, b in zip(caps, before, after))
+        self.assertAlmostEqual(stored, (25.0 + 3.0) * 10.0, places=9)
+
+    def test_the_steady_state_sends_the_cm5_heat_along_its_paths(self):
+        th, p = split(joint_W_K=0.5), 2.8
+        hs = th["heatsink"]
+        (t_s, t_b, t_c, t_h, t_y), t_x, (into_b, into_y, to_s) = settle(th, p)
+        self.assertAlmostEqual(into_b, th["battery_coupling_W_K"] * (t_b - t_y), places=6)
+        self.assertAlmostEqual(into_b + into_y + to_s, p, places=6)
+        self.assertAlmostEqual(to_s, hs["cm5_to_structure_W_K"] * (t_c - t_s), places=6)
+        self.assertAlmostEqual(hs["bay_bolts_W_K"] * (t_y - t_s), into_b + into_y, places=6)
+        self.assertAlmostEqual(hs["soc_pad_W_K"] * (t_x - t_h) + hs["soc_package_W_K"] * (t_x - t_c),
+                               hs["soc_share"] * p, places=6)
+        self.assertGreater(t_x, t_h)
+
+    def test_a_stiffer_joint_takes_the_cm5_heat_into_the_bay(self):
+        (low, x_low, f_low), (high, x_high, f_high) = (settle(split(joint_W_K=g), 2.8) for g in (0.05, 5.0))
+        self.assertGreater(low[1], high[1])
+        self.assertGreater(x_low, x_high)
+        self.assertLess(f_low[1], f_high[1])
+        self.assertGreater(f_low[0], f_high[0])
+
+    def test_the_flows_are_the_means_over_the_substeps(self):
+        th = split(joint_W_K=50.0)
+        hs = th["heatsink"]
+        before = (260.0, 275.0, 300.0, 290.0, 270.0)
+        after, _, (into_b, into_y, to_s) = m.split_heatsink_step(before, 0.0, 0.0, 0.0, self.DARK, th, 10.0, 2.8)
+        stored = hs["cm5_J_K"] * (after[2] - before[2]) + hs["heatsink_J_K"] * (after[3] - before[3])
+        self.assertAlmostEqual(stored, (2.8 - into_b - into_y - to_s) * 10.0, places=9)
+
+    def test_the_structure_radiates_from_its_own_temperature(self):
+        th = split(joint_W_K=1.0)
+        uniform = m.face_optics(CFG["thermal"], "uniform", CFG["body"]["dims_m"])
+        hs, c_b = th["heatsink"], th["battery_heat_capacity_J_K"]
+        caps = (th["heat_capacity_J_K"] - c_b - hs["cm5_J_K"] - hs["heatsink_J_K"] - hs["bay_J_K"], c_b, hs["cm5_J_K"],
+                hs["heatsink_J_K"], hs["bay_J_K"])
+        before = (260.0, 275.0, 300.0, 290.0, 270.0)
+        after, _, _ = m.split_heatsink_step(before, 25.0, 3.0, 2.0, uniform, th, 10.0, 2.8)
+        stored = sum(c * (b - a) for c, a, b in zip(caps, before, after))
+        radiated = m.SIGMA * sum(a * e for a, _, e in uniform.values()) * 260.0 ** 4
+        self.assertAlmostEqual(stored, (25.0 + 3.0 - radiated) * 10.0, places=6)
+
+    def test_a_stiff_joint_stays_stable_in_10_s_steps(self):
+        th = split(joint_W_K=50.0)
+        coarse = fine = (260.0, 270.0, 300.0, 290.0, 265.0)
+        for _ in range(100):
+            coarse = m.split_heatsink_step(coarse, 0.0, 0.0, 0.0, self.DARK, th, 10.0)[0]
+        for _ in range(2000):
+            fine = m.split_heatsink_step(fine, 0.0, 0.0, 0.0, self.DARK, th, 0.5)[0]
+        for a, b in zip(coarse, fine):
+            self.assertAlmostEqual(a, b, delta=0.05)
+
+
 class Finishes(unittest.TestCase):
     TH = CFG["thermal"]
     DIMS = CFG["body"]["dims_m"]

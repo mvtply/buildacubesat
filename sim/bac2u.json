@@ -119,6 +119,21 @@
       "heat_capacity_J_K": 60.0,
       "source": "plan A of the review of #295, a copper heatsink between the CM5 and the pack; 0 W/K means no heatsink, and the runs sweep the conductance to the pack. The 0.1 W/K to the structure (carrier board and radiation) and the 60 J/K (the CM5 and about 100 g of copper at 0.385 J/(g K)) are assumptions until the cross section of the heatsink"
     },
+    "heatsink": {
+      "enabled": false,
+      "cm5_J_K": 57.0,
+      "heatsink_J_K": 204.4,
+      "bay_J_K": 84.7,
+      "cm5_to_structure_W_K": 0.1,
+      "cm5_pads_W_K": 1.08,
+      "soc_share": 0.7,
+      "soc_pad_W_K": 1.59,
+      "soc_package_W_K": 0.2,
+      "cradle_W_K": 4.9,
+      "bay_bolts_W_K": 1.47,
+      "joint_W_K": 1.0,
+      "source": "the split heat sink of the Dev Kit v1r2 2U (bac2u-structure-heatsink.json on #313, December 9) with the values of the TVAC model of the same parts (tvac.json of #318), for the sweep of the joint between its upper part and the EPS bay that #313 asks for; it replaces plan A. The CM5 with its carrier (57 J/K), the heat sink (386.6 g of copper and 62.0 g of 6061, 204.4 J/K) and the bay with half of its PEEK inserts (84.7 J/K) each become a node, and the structure keeps the rest of heat_capacity_J_K. The pack meets the bay through battery_coupling_W_K and the heat sink through the four cradles of 1.5 mm TGP 3500ULM (4.9 W/K, the geometric mean of 2 to 12 in tvac.json); the bay meets the structure through its 12 rail bolts (1.47 W/K, of 0.6 to 3.6); the CM5 meets the heat sink through the 0.5 mm pads on its RAM and PMIC (1.08 W/K, their 219.5 mm2 of the 1.5 to 4.76 W/K for 543.5 mm2) and the structure through its carrier (0.1 W/K, as cm5_path). The SoC takes soc_share of the CM5 power (assumption) and is a node without heat capacity between the pad over its 324 mm2 (1.59 W/K) and the module board, through its package at about 5 K/W (assumption). The CM5 node holds the module and its carrier together, the two parts of the heat sink are one node, as if the Apiezon H joint between them were perfect, and all of cm5_on heats the CM5 with the loss of the 5 V buck, which moves the CM5 and the SoC by a few K at most. joint_W_K is the knob: about 3 to 15 W/K with Apiezon H over the 1503.8 mm2 of the joint, 0.3 to 3 W/K bare at 200 to 2,000 W/(m2 K), and 0.03 to 0.08 W/K with insulating washers at the bolts and a gap elsewhere, in parallel with the four A2 bolts at 0.05 to 0.1 W/K, about half that with titanium"
+    },
     "heater": {
       "power_W": 2.0,
       "on_C": 5.0,

@@ -207,6 +207,39 @@ def thermal_step(temps_k, q_abs, q_inside, q_heater, optics, th, dt, q_cm5=0.0):
     return t_s, t_b, t_c
 
 
+def split_heatsink_step(temps_k, q_abs, q_inside, q_heater, optics, th, dt, q_cm5=0.0):
+    """Structure, pack, CM5, heat sink and EPS bay temperatures in K after dt seconds with the split heat sink of
+    thermal.heatsink, then the SoC temperature in K, and the mean flows over the step in W into the pack through the
+    cradles, into the bay through the joint of the upper part and from the CM5 straight into the structure."""
+    hs = th["heatsink"]
+    t_s, t_b, t_c, t_h, t_y = temps_k
+    c_b, c_c, c_h, c_y = th["battery_heat_capacity_J_K"], hs["cm5_J_K"], hs["heatsink_J_K"], hs["bay_J_K"]
+    c_s = th["heat_capacity_J_K"] - c_b - c_c - c_h - c_y
+    g_by, g_ys, g_cs = th["battery_coupling_W_K"], hs["bay_bolts_W_K"], hs["cm5_to_structure_W_K"]
+    g_ch, g_xh, g_xc = hs["cm5_pads_W_K"], hs["soc_pad_W_K"], hs["soc_package_W_K"]
+    g_hb, g_hy = hs["cradle_W_K"], hs["joint_W_K"]
+    q_x = hs["soc_share"] * q_cm5
+    radiates = SIGMA * sum(a * eps for a, _, eps in optics.values())
+    n = math.ceil(dt / (0.5 * min(c_b / (g_hb + g_by), c_c / (g_cs + g_ch + g_xc), c_h / (g_ch + g_xh + g_hb + g_hy),
+                                  c_y / (g_by + g_ys + g_hy))))
+    h = dt / n
+    into_b = into_y = to_s = 0.0
+    for _ in range(n):
+        t_x = (q_x + g_xc * t_c + g_xh * t_h) / (g_xc + g_xh)
+        q_hb, q_hy, q_cs = g_hb * (t_h - t_b), g_hy * (t_h - t_y), g_cs * (t_c - t_s)
+        q_by, q_ys, q_ch = g_by * (t_b - t_y), g_ys * (t_y - t_s), g_ch * (t_c - t_h)
+        q_xc, q_xh = g_xc * (t_x - t_c), g_xh * (t_x - t_h)
+        t_s, t_b, t_c, t_h, t_y = (
+            t_s + (q_abs + q_inside - q_heater - q_cm5 + q_cs + q_ys - radiates * t_s ** 4) / c_s * h,
+            t_b + (q_heater + q_hb - q_by) / c_b * h,
+            t_c + (q_cm5 - q_x + q_xc - q_ch - q_cs) / c_c * h,
+            t_h + (q_ch + q_xh - q_hb - q_hy) / c_h * h,
+            t_y + (q_hy + q_by - q_ys) / c_y * h)
+        into_b, into_y, to_s = into_b + q_hb * h / dt, into_y + q_hy * h / dt, to_s + q_cs * h / dt
+    t_x = (q_x + g_xc * t_c + g_xh * t_h) / (g_xc + g_xh)
+    return (t_s, t_b, t_c, t_h, t_y), t_x, (into_b, into_y, to_s)
+
+
 class Charger:
     """Charge suspension of the BQ25306 while the pack temperature on its TS pin is out of the window."""
 

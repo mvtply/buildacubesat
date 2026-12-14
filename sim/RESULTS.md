@@ -1,6 +1,6 @@
 # 2U simulation: first round of results
 
-December 1, 2026, on the lab server, updated on December 3 with the reference configuration of the demo mission, the charge window of the charger and a thermal model with the battery pack, and on December 7 with the finish of each face, plan A (the CM5 warming the pack through a heatsink), payload duty cycles, the hot side and the EPS firmware of `main` with #306. The plan is in [`PLAN.md`](PLAN.md), and [`README.md`](README.md) says how to run everything again.
+December 1, 2026, on the lab server, updated on December 3 with the reference configuration of the demo mission, the charge window of the charger and a thermal model with the battery pack, and on December 7 with the finish of each face, plan A (the CM5 warming the pack through a heatsink), payload duty cycles, the hot side and the EPS firmware of `main` with #306, and on December 10 with the sweep of the joint between the split heat sink and the EPS bay that #313 asks for. The plan is in [`PLAN.md`](PLAN.md), and [`README.md`](README.md) says how to run everything again.
 
 ## How to view
 
@@ -11,7 +11,7 @@ December 1, 2026, on the lab server, updated on December 3 with the reference co
     - a globe with the orbit, the shadow of the Earth at the simulated time and the line to Bern during passes
     - the 2U in 3D, tumbling, with arrows to the Sun, the Earth and Bern and the power of each face
     - the charts, synchronized with the clock
-    - the comparison of the 39 scenarios and a table with them and the 31 study runs, which the run list names
+    - the comparison of the 39 scenarios and a table with them and the 59 study runs, which the run list names
   - Pick the scenario at the top. The timeline of the globe drives everything else.
 - **Vizard.** `build/out/vizard-sso450/bac2u_sso450.bin` holds 6 h of the sun synchronous orbit. Vizard is the 3D viewer of Basilisk, under the ISC license, and can be downloaded from the AVS Lab site.
 
@@ -58,7 +58,7 @@ December 1, 2026, on the lab server, updated on December 3 with the reference co
 - Passes with LOW_POWER (`low_power`), which enters at 7.30 V and leaves at 7.55 V.
 - Sleep (`sleep`), the previous one with the MCUs sleeping between tasks.
 
-Each policy also runs with the battery heater on the v1 panel. That makes 30 scenarios of 7 days and 9 seasons of 60 days, all with the finish as built, and 31 study runs of 7 days for the finishes, the coupling of the pack, plan A and the hot side. [`run_all.sh`](run_all.sh) runs all of them, and their summaries are in [`results/`](results/).
+Each policy also runs with the battery heater on the v1 panel. That makes 30 scenarios of 7 days and 9 seasons of 60 days, all with the finish as built, and 59 study runs of 7 days for the finishes, the coupling of the pack, plan A, the hot side and the joint of the split heat sink. [`run_all.sh`](run_all.sh) runs all of them, and their summaries are in [`results/`](results/).
 
 ## Fidelity
 
@@ -165,6 +165,44 @@ The same with the battery heater:
 | plan A 1.0 W/K | 38 | 23 °C | 49.0 °C | 52 °C | 0.9 h | 0 | 41% | 5.0 h |
 | plan A 1.0 W/K, pack and CM5 insulated | 38 | 25 °C | 79.1 °C | 83 °C | 58.4 h | 0 | 40% | 2.9 h |
 
+**The split heat sink and its joint to the EPS bay**, the sweep #313 asks for. With `thermal.heatsink` the CM5 with its carrier (57 J/K), the heat sink (204.4 J/K, copper upper part and anodised lower part as one node) and the EPS bay (84.7 J/K) are nodes of their own, and the SoC is a node without heat capacity under its pad. The values are those of the TVAC model of the same parts (`tvac.json` of #318): 4.9 W/K through the four cradles into the pack, 1.59 W/K from the SoC and 1.08 W/K from the RAM and PMIC into the lower part, 1.47 W/K from the bay into the rails, and 0.1 W/K from the CM5 carrier into the structure as RD-20 has it, or 0.02 W/K for a carrier insulated from the structure. The SoC takes 70% of the CM5 power, an assumption. The joint between the upper part and the bay goes from 0.05 to 5 W/K. Apiezon H over its 1503.8 mm² would put it at about 3 W/K and above, and a bare joint at 0.3 to 3 W/K. Insulating washers at the four bolts with a gap elsewhere give 0.03 to 0.08 W/K, and the bolts carry 0.05 to 0.1 W/K in A2 steel in parallel, so an insulated joint sits at 0.08 to 0.18 W/K with A2 bolts and at about 0.055 to 0.13 W/K with titanium; the 0.05 W/K point needs titanium bolts and insulating bushings. Each week runs with the heater and a CM5 task of 25% of each orbit, the cold side on the sun synchronous orbit as built (α/ε 0.81), the hot side on `iss_hot` with bare ENIG (α/ε 1.03) and the CM5 at 6.7 W. The values below are taken while the EPS is on, from the third hour on, since UVLO turns off the heater, the CM5 and charging; the pack gives the minimum, mean and maximum of its coldest or hottest whole orbit.
+
+| Cold side, SSO, as built, heater, CM5 task 25%, 7 days | CM5 carrier to structure | Charging stops | UVLO after | Heater while on | Pack, coldest orbit while on | CM5 heat while on | Into the cells | Into the bay | CM5 carrier into the structure |
+|---|---|---|---|---|---|---|---|---|---|
+| joint 0.05 W/K | 0.1 W/K | 4.5 h | 16.6 h | 1.74 W (87%) | −0.3 / 2.8 / 5.9 °C | 0.35 W | −1.20 W | 0.51 W | 1.02 W |
+| joint 0.1 W/K | 0.1 W/K | 2.9 h | 13.0 h | 1.76 W (88%) | −1.4 / 3.3 / 8.3 °C | 0.39 W | −1.30 W | 0.81 W | 0.84 W |
+| joint 0.2 W/K | 0.1 W/K | 2.7 h | 11.7 h | 1.79 W (90%) | −3.6 / 0.9 / 5.7 °C | 0.38 W | −1.43 W | 1.12 W | 0.62 W |
+| joint 0.5 W/K | 0.1 W/K | 1.3 h | 10.6 h | 2.00 W (100%) | −7.3 / −1.3 / 4.9 °C | 0.31 W | −1.82 W | 1.70 W | 0.44 W |
+| joint 1 W/K | 0.1 W/K | 1.2 h | 10.4 h | 2.00 W (100%) | −9.5 / −2.5 / 4.5 °C | 0.30 W | −1.86 W | 1.83 W | 0.30 W |
+| joint 2 W/K | 0.1 W/K | 1.1 h | 10.3 h | 2.00 W (100%) | −10.8 / −3.2 / 4.2 °C | 0.30 W | −1.89 W | 1.92 W | 0.22 W |
+| joint 5 W/K | 0.1 W/K | 1.1 h | 10.2 h | 2.00 W (100%) | −11.6 / −3.7 / 4.0 °C | 0.30 W | −1.90 W | 1.98 W | 0.17 W |
+| joint 0.05 W/K | 0.02 W/K | 29.1 h, after UVLO | 28.4 h | 1.36 W (68%) | 3.3 / 5.1 / 8.0 °C | 0.35 W | −0.65 W | 0.70 W | 0.30 W |
+| joint 0.1 W/K | 0.02 W/K | 21.5 h, after UVLO | 21.2 h | 1.65 W (82%) | 1.1 / 4.7 / 8.8 °C | 0.37 W | −1.05 W | 1.15 W | 0.25 W |
+| joint 0.2 W/K | 0.02 W/K | 2.8 h | 12.9 h | 1.76 W (88%) | −1.6 / 3.2 / 8.2 °C | 0.39 W | −1.33 W | 1.52 W | 0.18 W |
+| joint 0.5 W/K | 0.02 W/K | 2.6 h | 11.0 h | 1.95 W (98%) | −6.1 / −0.7 / 5.0 °C | 0.38 W | −1.73 W | 1.99 W | 0.11 W |
+| joint 1 W/K | 0.02 W/K | 1.2 h | 10.5 h | 2.00 W (100%) | −8.9 / −2.2 / 4.5 °C | 0.29 W | −1.86 W | 2.07 W | 0.07 W |
+| joint 2 W/K | 0.02 W/K | 1.1 h | 10.3 h | 2.00 W (100%) | −10.4 / −3.1 / 4.2 °C | 0.30 W | −1.89 W | 2.10 W | 0.05 W |
+| joint 5 W/K | 0.02 W/K | 1.1 h | 10.2 h | 2.00 W (100%) | −11.4 / −3.6 / 4.0 °C | 0.30 W | −1.91 W | 2.12 W | 0.04 W |
+
+| Hot side, ISS at high beta, ENIG, CM5 at 6.7 W, task 25%, 7 days | CM5 carrier to structure | Pack, hottest orbit | Charging stopped hot | CM5 node max (module and carrier) | SoC max | CM5 heat | Into the cells | Into the bay | CM5 carrier into the structure |
+|---|---|---|---|---|---|---|---|---|---|
+| joint 0.05 W/K | 0.1 W/K | 24.3 / 32.9 / 40.8 °C | 0.0 h | 41 °C | 44 °C | 1.38 W | 0.33 W (24%) | 0.34 W (25%) | 0.71 W (51%) |
+| joint 0.1 W/K | 0.1 W/K | 23.2 / 31.1 / 38.8 °C | 0.0 h | 40 °C | 42 °C | 1.38 W | 0.26 W (19%) | 0.53 W (39%) | 0.58 W (42%) |
+| joint 0.2 W/K | 0.1 W/K | 22.2 / 29.0 / 36.3 °C | 0.0 h | 37 °C | 39 °C | 1.38 W | 0.18 W (13%) | 0.75 W (55%) | 0.45 W (32%) |
+| joint 0.5 W/K | 0.1 W/K | 21.3 / 26.5 / 32.7 °C | 0.0 h | 34 °C | 36 °C | 1.37 W | 0.09 W (7%) | 0.99 W (72%) | 0.29 W (21%) |
+| joint 1 W/K | 0.1 W/K | 21.0 / 25.3 / 30.4 °C | 0.0 h | 32 °C | 33 °C | 1.37 W | 0.05 W (3%) | 1.11 W (81%) | 0.21 W (16%) |
+| joint 2 W/K | 0.1 W/K | 20.9 / 24.5 / 28.9 °C | 0.0 h | 30 °C | 32 °C | 1.36 W | 0.02 W (1%) | 1.18 W (86%) | 0.17 W (12%) |
+| joint 5 W/K | 0.1 W/K | 20.8 / 24.0 / 27.9 °C | 0.0 h | 29 °C | 31 °C | 1.36 W | 0.00 W (0%) | 1.23 W (90%) | 0.14 W (10%) |
+| joint 0.05 W/K | 0.02 W/K | 30.4 / 39.7 / 47.1 °C | 0.9 h | 49 °C | 50 °C | 1.37 W | 0.56 W (41%) | 0.57 W (41%) | 0.25 W (18%) |
+| joint 0.1 W/K | 0.02 W/K | 27.4 / 35.6 / 42.9 °C | 0.0 h | 45 °C | 46 °C | 1.38 W | 0.39 W (29%) | 0.80 W (58%) | 0.18 W (13%) |
+| joint 0.2 W/K | 0.02 W/K | 23.2 / 31.1 / 38.9 °C | 0.0 h | 41 °C | 42 °C | 1.38 W | 0.25 W (18%) | 1.01 W (73%) | 0.12 W (9%) |
+| joint 0.5 W/K | 0.02 W/K | 21.5 / 27.4 / 34.0 °C | 0.0 h | 36 °C | 37 °C | 1.38 W | 0.12 W (8%) | 1.19 W (87%) | 0.07 W (5%) |
+| joint 1 W/K | 0.02 W/K | 21.1 / 25.7 / 31.2 °C | 0.0 h | 33 °C | 34 °C | 1.37 W | 0.06 W (4%) | 1.27 W (92%) | 0.05 W (4%) |
+| joint 2 W/K | 0.02 W/K | 20.9 / 24.7 / 29.4 °C | 0.0 h | 31 °C | 32 °C | 1.37 W | 0.02 W (2%) | 1.31 W (96%) | 0.04 W (3%) |
+| joint 5 W/K | 0.02 W/K | 20.8 / 24.1 / 28.2 °C | 0.0 h | 30 °C | 31 °C | 1.36 W | 0.00 W (0%) | 1.33 W (98%) | 0.03 W (2%) |
+
+The CM5 heat is what the CM5 drew on average while the EPS was on, and the three flows next to it are where heat went on average, into the cells through the cradles, into the bay through the joint, and from the CM5 carrier straight into the structure. On the cold side the flow into the cells is negative: the pack gives the heater's heat to the copper. LOW_POWER shed part of the task on both sides: on the hot side, as in the other hot runs, the CM5 ran 21% of the week, and on the cold side LOW_POWER came once and never left, so while the EPS was on the CM5 drew about half of its task. Charging that stops after UVLO stops because UVLO turned the heater off. The CM5 node holds the module and its carrier, and its maximum and that of the SoC come from the hours the EPS was on.
+
 **What this tells the team.** The loads and the thermal values are still assumptions, so the order of magnitude matters more than the exact number.
 1. **As built, the 2U runs colder than the first round assumed.** The cells cover 57% of each long face and radiate at 0.93, so the whole outer surface comes out at an α/ε of 0.81 instead of 0.875. After the first day the structure averages −11.7 °C on the sun synchronous orbit, against −7.6 °C before. Charging stops 2.6 to 3.0 h after the start in every week without a heater, and every one of them ends in UVLO, today's firmware after 8.5 h, the CM5 during passes after 34.5 h, LOW_POWER after 50.3 h, the MCUs alone after 52.8 h and sleep after 6.0 days. The full panel does not change this.
 2. **The 2 W heater the EPS switches no longer carries every policy.** While the EPS is on it keeps the pack between 5 and 8 °C, at 0.83 to 0.93 W on average, against the 1.24 W the panels give. Over a week LOW_POWER and sleep close, with a minimum charge of 29% and 64%, but the CM5 during passes reaches UVLO after 70.8 h and the MCUs alone after 144.6 h. Over 60 days only sleep closes, at 45% at the end on the sun synchronous orbit and 54% on the ISS like one, and LOW_POWER reaches UVLO after 9.8 days on the sun synchronous orbit and 8.2 days on the ISS like one.
@@ -177,7 +215,11 @@ The same with the battery heater:
    - Plan A only works with the pack and the CM5 insulated from the structure. At 0.02 W/K each and 1.0 W/K between them, a CM5 task of 25% kept the pack near 8 °C for four days without a heater. Then the battery ran low, LOW_POWER shed the CM5, the pack cooled, charging stopped on day 4.5 and UVLO followed on day 5.8. So the payload heat also needs the energy to run the payload, and a policy that keeps the CM5 tasks while the pack is cold.
 7. **The hot side limits plan A.** With the Sun 74° from the orbit plane, bare ENIG and the CM5 at 6.7 W for a quarter of each orbit, the structure peaks at 25 °C and the pack at 22.1 °C without plan A. At 0.1 W/K the pack reaches 39.6 °C with the CM5 node at 63 °C, at 0.3 W/K 45.8 °C and at 1.0 W/K 49.0 °C, where the charger stops for 0.2 h and 0.9 h of the week. With the pack and the CM5 insulated, the pack reaches 79.1 °C and the CM5 node 83 °C, and the charger stops for 58.4 h of the week. The insulation that plan A needs in the cold overheats the pack in the heat, so plan A needs a limit, a thermal switch or a payload task that follows the pack temperature.
 8. **Today's firmware drains the satellite fastest.** With the CM5 always on, charging stops after 3.0 h and the first UVLO comes after 8.5 h, and the 2U stays in UVLO for the rest of the week.
-9. **S band.** With the 2U tumbling, the patch only goes above 3 dBic toward Bern for part of each pass. With the heater and sleep, the 2U brings down 4.6 MB a day on the sun synchronous orbit. Pointing the −Z face, once there is a magnetorquer, raises this volume a lot.
+9. **The split heat sink wants an insulated joint, and the cold side needs more than the joint.**
+   - On the hot side the pack stays inside the charge window at every joint with the carrier as RD-20 has it, its hottest orbit peaking at 40.8 °C at 0.05 W/K and 27.9 °C at 5 W/K. With the carrier insulated it does from 0.1 W/K up, at 42.9 °C there, 2.1 K under the 45 °C where the charger stops, a margin about equal to the ±2 °C spread of the data sheet, so nothing to spare, while 0.05 W/K takes it to 47.1 °C and stops the charger for 0.9 h. The SoC peaks at 50 °C at most, far below its throttling near 80 °C. Of the 1.4 W the CM5 gives, the cells take 24% at 0.05 W/K (41% with the carrier insulated), 7% at 0.5 W/K and 3% at 1 W/K, the bay takes 25% at 0.05 W/K and up to 90% at 5 W/K (98% with the carrier insulated), and the carrier the rest.
+   - On the cold side every one of the 14 weeks ends in UVLO, after 10 to 28 h, where the same week without the heat sink closes with the heater at 0.89 W. The cradles tie the pack to the heat sink, so the heater warms the copper, the bay and the structure too: while the EPS is on the pack gives 0.65 to 1.91 W to the copper and the heater runs 68% to 100% of the time. From 0.2 W/K up, or with the carrier as RD-20 has it, the heater cannot hold the pack and charging stops within 1.1 to 4.5 h. At 0.05 and 0.1 W/K with the carrier insulated it holds the pack inside the charge window, its coldest orbit at 3.3 to 8.0 °C and 1.1 to 8.8 °C, but at 1.36 W and 1.65 W the heater takes more than the 1.24 W the panels give, so the battery runs down and UVLO comes after 28.4 h and 21.2 h. A heater that also works in UVLO would not change that balance.
+   - So the sweep points at an insulated joint, washers with a gap, around 0.1 W/K: it keeps the hot pack in the window with either carrier and loses the least on the cold side, with the carrier insulated as well. With the carrier insulated the hot side wants the joint at about 0.1 W/K or above, which washers with A2 bolts give over most of their 0.08 to 0.18 W/K and titanium bolts over less than half of their 0.055 to 0.13 W/K, so titanium fits only with the carrier as RD-20 has it. A bare joint or Apiezon H gains nothing on the hot side and loses the cold side faster. No joint closes the cold week, which needs less coupling between the pack and the heat sink or a warmer finish. The cradle and carrier conductances are still assumptions until the TVAC fits them.
+10. **S band.** With the 2U tumbling, the patch only goes above 3 dBic toward Bern for part of each pass. With the heater and sleep, the 2U brings down 4.6 MB a day on the sun synchronous orbit. Pointing the −Z face, once there is a magnetorquer, raises this volume a lot.
 
 ## EPS firmware in the loop (Renode)
 

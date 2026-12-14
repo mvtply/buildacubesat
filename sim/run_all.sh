@@ -52,7 +52,7 @@ scenarios() {  # one line per run: tag orbit panels policy days att_hours [bac2u
     done; done
     studies
 }
-studies() {  # finishes, pack coupling, plan A with payload duty cycles and the hot side, on the v1 panel
+studies() {  # finishes, pack coupling, plan A with duty cycles, the hot side and the split heat sink
     local f g d h pol
     for f in "uniform:uniform surface of the first round" "black_mask:black solder mask" "enig:bare ENIG for the mask"; do
         for h in "" heater; do
@@ -85,6 +85,18 @@ studies() {  # finishes, pack coupling, plan A with payload duty cycles and the 
     echo "iss_hot-v1-low_power-island-a10-7d iss_hot v1 low_power 7 0 --finish enig --cm5-duty 0.25 $island" \
         "--set loads_W.cm5_on=6.7 --set thermal.cm5_path.to_pack_W_K=1.0" \
         "--label \"hot side, pack and CM5 insulated, plan A 1.0 W/K\""
+    for g in 0.05 0.1 0.2 0.5 1 2 5; do for c in 0.1 0.02; do
+        local mount="" name="" note=""
+        if [ "$c" = 0.02 ]; then
+            mount=" --set thermal.heatsink.cm5_to_structure_W_K=0.02" name="-c002" note=", CM5 carrier insulated"
+        fi
+        echo "sso450-v1-low_power-heater-d025-hs${g/./}$name-7d sso450 v1 low_power 7 0 --heater --cm5-duty 0.25" \
+            "--set thermal.heatsink.enabled=true --set thermal.heatsink.joint_W_K=$g$mount" \
+            "--label \"heater, split heat sink, joint $g W/K$note, $(task 0.25)\""
+        echo "iss_hot-v1-low_power-heater-hs${g/./}$name-7d iss_hot v1 low_power 7 0 --finish enig --heater --cm5-duty 0.25" \
+            "--set loads_W.cm5_on=6.7 --set thermal.heatsink.enabled=true --set thermal.heatsink.joint_W_K=$g$mount" \
+            "--label \"hot side, heater, split heat sink, joint $g W/K$note\""
+    done; done
 }
 plan_a() {
     if [ "$1" = 0 ]; then echo "no plan A"; else echo "plan A $1 W/K"; fi

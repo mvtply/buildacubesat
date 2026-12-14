@@ -11,8 +11,8 @@ powers the CM5; cm5_passes powers it around passes only; low_power adds a LOW_PO
 low_power with the EPS and the MCUs sleeping between tasks. The charger stops delivering the panel power while the
 pack temperature is out of its TS window, and --heater adds a battery heater with a thermostat. --finish picks the
 surfaces of each face from bac2u.json, --cm5-duty adds a payload task of that fraction of every orbit to the passes,
---set changes a value of bac2u.json for this run, like thermal.cm5_path.to_pack_W_K=0.3 for plan A, and --label
-names a study run in the viewer.
+--set changes a value of bac2u.json for this run, like thermal.cm5_path.to_pack_W_K=0.3 for plan A or
+thermal.heatsink.enabled=true for the split heat sink, and --label names a study run in the viewer.
 """
 
 import argparse
@@ -37,6 +37,7 @@ import model as m
 HERE = Path(__file__).resolve().parent
 PATCH = HERE.parent.parent / "bac-hardware/rf/antenna/s-band-cross-patch/generated/charts/2200/data/farfield_sphere.csv"
 CTRL_S = 10.0
+SETTLE_S = 3 * 3600.0
 ATT_S = 2.0
 
 
@@ -209,7 +210,9 @@ def run(args):
     power = m.Power(cfg, args.policy)
     charger = m.Charger(cfg)
     heater = m.Heater(cfg, args.heater)
-    temps = (th["initial_C"] + 273.15,) * 3
+    split = th.get("heatsink", {}).get("enabled", False)
+    assert not (split and th["cm5_path"]["to_pack_W_K"]), "plan A and the split heat sink exclude each other"
+    temps = (th["initial_C"] + 273.15,) * (5 if split else 3)
     e_prev = cap * bat["initial_soc"]
     pv_err = 0.0
     rows, events = [], []
@@ -260,7 +263,11 @@ def run(args):
 
         cos_zen = float(np.dot(unit(r_n), unit(sun_n)))
         q_abs = m.absorbed_W(sun_b, shadow, cos_zen, optics, th)
-        temps = m.thermal_step(temps, q_abs, (e_prev - e_now) / CTRL_S, heater_w, optics, th, CTRL_S, cm5_w)
+        if split:
+            temps, t_soc, flows = m.split_heatsink_step(temps, q_abs, (e_prev - e_now) / CTRL_S, heater_w, optics, th,
+                                                        CTRL_S, cm5_w)
+        else:
+            temps = m.thermal_step(temps, q_abs, (e_prev - e_now) / CTRL_S, heater_w, optics, th, CTRL_S, cm5_w)
         e_prev = e_now
         t_pack = temps[1] - 273.15
         kind = charger.update(t_pack)
@@ -308,6 +315,8 @@ def run(args):
             "temp_C": temps[0] - 273.15, "temp_bat_C": t_pack, "temp_cm5_C": temps[2] - 273.15, "pv_avail": p_avail,
             "chg_susp": int(charger.suspended), "chg_hot": int(charger.suspended and charger.hot),
             "heater": int(heater_on),
+            **({"temp_hs_C": temps[3] - 273.15, "temp_bay_C": temps[4] - 273.15, "temp_soc_C": t_soc - 273.15,
+                "q_cradle_W": flows[0], "q_joint_W": flows[1], "q_cm5_struct_W": flows[2]} if split else {}),
             "uvlo": int(power.uvlo), "lowpower": int(power.lowpower), "cm5": int(on["cm5"]),
             "el": el, "range_km": rng_km, "uhf_margin": uhf_margin, "sband_gain": gain, "sband_margin": sband_margin,
             "uhf_kB": uhf_kB, "sband_kB": sband_kB,
@@ -384,6 +393,38 @@ def run(args):
         "heater_mean_W": float(np.mean([r["ld_heater"] for r in rows])), "pv_check_max_W": pv_err,
         "passes_predicted": len(passes),
     }
+    if split:
+        # The first hours still carry the 15 degC start, and UVLO turns the heater, the CM5 and charging off.
+        on = [r for r in rows if not r["uvlo"] and r["t_s"] > SETTLE_S]
+
+        def mean(key):
+            return float(np.mean([r[key] for r in on])) if on else None
+
+        def peak(key):
+            return float(max(r[key] for r in on)) if on else None
+
+        orbits = {}
+        for r in on:
+            orbits.setdefault(int(r["t_s"] // period_s), []).append(r["temp_bat_C"])
+        whole = [t for t in orbits.values() if len(t) * CTRL_S >= period_s - CTRL_S]
+
+        def envelope(temps):
+            return [float(min(temps)), float(np.mean(temps)), float(max(temps))] if temps else None
+
+        def first(kind):
+            return next((e["t_s"] / 3600.0 for e in events if e["kind"] == kind), None)
+        summary.update({
+            "joint_W_K": th["heatsink"]["joint_W_K"],
+            "uvlo_first_h": first("uvlo_off"), "charge_suspend_first_h": first("charge_suspend"),
+            "hours_on_after_3h": len(on) * CTRL_S / 3600.0, "orbits_on_after_3h": len(whole),
+            "pack_hottest_orbit_C": envelope(max(whole, key=max) if whole else []),
+            "pack_coldest_orbit_C": envelope(min(whole, key=min) if whole else []),
+            "heater_on_W": mean("ld_heater"), "heater_duty_on": mean("heater"),
+            "cm5_heat_on_W": mean("ld_cm5"), "into_pack_on_W": mean("q_cradle_W"),
+            "into_bay_on_W": mean("q_joint_W"), "cm5_to_structure_on_W": mean("q_cm5_struct_W"),
+            "temp_cm5_max_on_C": peak("temp_cm5_C"), "temp_soc_max_on_C": peak("temp_soc_C"),
+            "temp_hs_max_on_C": peak("temp_hs_C"),
+        })
     json.dump(summary, open(os.path.join(args.out, "summary.json"), "w"), indent=1)
     json.dump({"events": events, "passes_pred": passes}, open(os.path.join(args.out, "events.json"), "w"), indent=1)
     print("SIM END", json.dumps(summary), flush=True)
