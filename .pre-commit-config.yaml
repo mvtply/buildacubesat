@@ -92,7 +92,7 @@ repos:
         entry: python3 scripts/camera-stack-test.py
         language: system
         pass_filenames: false
-        files: ^(scripts/camera-stack-test\.py|large-node/docs/BAC-SBC-SDD-001\.md|large-node/yocto/meta-bac/(conf/machine/bac-cm5-carrier\.conf|recipes-kernel/linux/files/bac-camera\.cfg|recipes-bsp/bac-dtoverlays/.*|recipes-multimedia/.*))$
+        files: ^(scripts/camera-stack-test\.py|large-node/docs/BAC-SBC-SDD-001\.md|large-node/yocto/meta-bac/(conf/machine/bac-cm5-carrier\.conf|recipes-kernel/linux/files/bac-camera\.cfg|recipes-bsp/(bac-dtoverlays/.*|bootfiles/rpi-bootfiles\.bbappend)|recipes-bac/fprime/(bac-fprime_.*\.bb|files/99-bac-sbc\.rules)|recipes-multimedia/.*))$
 
   - repo: local
     hooks:

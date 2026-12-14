@@ -2,3 +2,5 @@
 SUBSYSTEM=="spidev", GROUP="spi", MODE="0660"
 # The RP1's gpiochip alone, by its driver: A_3V3_BKP_EN, HDRM_EN and RF_EN on the TCAL9538 are the EPS's.
 SUBSYSTEM=="gpio", KERNEL=="gpiochip*", DRIVERS=="pinctrl-rp1", GROUP="gpio", MODE="0660"
+# rpicam-still allocates its frame buffers from the DMA heaps.
+SUBSYSTEM=="dma_heap", GROUP="video", MODE="0660"

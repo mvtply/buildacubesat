@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Test of the CM5 camera path in meta-bac (#169): the RP1 CSI-2 receiver and the PiSP back end instead of the CM4's
-unicam, the overlays that name the cameras and power J302, and libcamera with the rpi/pisp pipeline under rpicam-apps."""
+unicam, the overlays that name the cameras and power J302, libcamera from Raspberry Pi's fork with the rpi/pisp pipeline
+under rpicam-apps, 320 MiB of CMA for the ISP, and the DMA heaps open to the video group of bac-sbc."""
 
 import glob
 import os
@@ -52,12 +53,19 @@ cameras = value(machine, "BAC_RPI_CAMERA_OVERLAYS").split("\\n")
 for line in ("camera_auto_detect=0", "dtoverlay=imx708,cam0", "dtoverlay=imx708", "dtoverlay=bac-csi2-power"):
     if line not in cameras:
         wrong.append(f"config.txt must have {line}, since the firmware detects no camera on the carrier")
+if value(machine, "BAC_RPI_CMA") != "dtoverlay=cma,cma-320" or \
+        "${BAC_RPI_CMA}" not in value(machine, "RPI_EXTRA_CONFIG").split("\\n"):
+    wrong.append("config.txt must give the ISP 320 MiB of CMA with dtoverlay=cma,cma-320, or rpicam-still cannot allocate")
 if "${BAC_RPI_CAMERA_OVERLAYS}" not in value(machine, "RPI_EXTRA_CONFIG").split("\\n"):
     wrong.append("RPI_EXTRA_CONFIG must carry BAC_RPI_CAMERA_OVERLAYS")
 boot = " ".join(re.findall(r'^IMAGE_BOOT_FILES:append = "(.*)"$', machine, flags=re.M)).split()
-for overlay in ("bac-csi2-power", "ov5647"):
+for overlay in ("bac-csi2-power", "ov5647", "cma"):
     if f"{overlay}.dtbo;overlays/{overlay}.dtbo" not in boot:
         wrong.append(f"the boot partition must have overlays/{overlay}.dtbo")
+bootfiles = re.search(r"for overlay in ([^;]*);", read(os.path.join(LAYER, "recipes-bsp", "bootfiles", "rpi-bootfiles.bbappend")))
+for overlay in ("ov5647", "cma"):
+    if not bootfiles or overlay not in bootfiles.group(1).split():
+        wrong.append(f"rpi-bootfiles must deploy {overlay}.dtbo, which the kernel deploy lacks")
 recipe = read(os.path.join(OVERLAYS, "bac-dtoverlays.bb"))
 if "bac-csi2-power" not in value(recipe, "BAC_DTOVERLAYS").split() or "file://bac-csi2-power-overlay.dts" not in recipe:
     wrong.append("bac-dtoverlays must build bac-csi2-power")
@@ -67,6 +75,11 @@ if "gpio = <&rp1_gpio 22 0>;" not in read(os.path.join(OVERLAYS, "files", "bac-c
 libcamera = read(os.path.join(MEDIA, "libcamera", "libcamera_%.bbappend"))
 if version(libcamera) < (0, 5, 0):
     wrong.append(f"libcamera must be 0.5.0 or later, where rpi/pisp came in, not {value(libcamera, 'PV') or 'scarthgap 0.4.0'}")
+if value(libcamera, "SRC_URI") != "git://github.com/raspberrypi/libcamera.git;protocol=https;nobranch=1":
+    wrong.append("libcamera must come from Raspberry Pi's fork alone, since upstream finds no CFE on the 6.6 kernel")
+if (value(libcamera, "PV"), value(libcamera, "SRCREV")) != ("0.6.0+rpt20251202", "f0e40f1c50bd0afe65727d6e407d0dcb42666ada"):
+    wrong.append("libcamera must be the fork's v0.6.0+rpt20251202 at f0e40f1c50bd, the tag that captured on the CM5; "
+                 "a new tag changes this test with it")
 if value(libcamera, "LIBCAMERA_PIPELINES").split(",") != ["rpi/pisp"] or "-Dipas=rpi/pisp" not in libcamera:
     wrong.append("libcamera must build the rpi/pisp pipeline and IPA")
 if not re.search(r'^PACKAGECONFIG:remove = "raspberrypi"$', libcamera, flags=re.M):
@@ -79,6 +92,13 @@ if version(apps) < (1, 5, 2):
 for flag in re.findall(r'^PACKAGECONFIG\[\w+\] = "(.*)"$', apps, flags=re.M):
     if re.search(r"=(true|false)\b", flag):
         wrong.append(f"rpicam-apps takes enabled or disabled for its enable_* features: {flag}")
+
+rules = read(os.path.join(LAYER, "recipes-bac", "fprime", "files", "99-bac-sbc.rules")).splitlines()
+if 'SUBSYSTEM=="dma_heap", GROUP="video", MODE="0660"' not in rules:
+    wrong.append("the DMA heaps must be open to the video group, or CamCapture cannot allocate as bac-sbc")
+fprime = " ".join(read(path) for path in glob.glob(os.path.join(LAYER, "recipes-bac", "fprime", "bac-fprime_*.bb")))
+if not re.search(r"--groups \S*\bvideo\b", fprime):
+    wrong.append("bac-sbc must be in the video group, which has the cameras and the DMA heaps")
 
 row = re.search(r"^\| Camera \|.*$", read(SDD), flags=re.M)
 if not row or "unicam" in row.group(0) or "rpi/pisp" not in row.group(0):

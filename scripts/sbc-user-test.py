@@ -13,8 +13,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FPRIME = os.path.join(HERE, "..", "large-node", "yocto", "meta-bac", "recipes-bac", "fprime")
 FILES = os.path.join(FPRIME, "files")
 RULES = "99-bac-sbc.rules"
-# The devices BacSbc opens: the BNO086 on /dev/spidev1.0 and its lines on the RP1's gpiochip0.
-DEVICES = {'SUBSYSTEM=="spidev"': "spidev devices", 'DRIVERS=="pinctrl-rp1"': "RP1's gpiochip"}
+# The devices BacSbc opens: the BNO086's spidev and RP1 lines, and the DMA heaps of rpicam-still.
+DEVICES = {'SUBSYSTEM=="spidev"': "spidev devices", 'DRIVERS=="pinctrl-rp1"': "RP1's gpiochip",
+           'SUBSYSTEM=="dma_heap"': "DMA heaps"}
 
 
 def read(path):

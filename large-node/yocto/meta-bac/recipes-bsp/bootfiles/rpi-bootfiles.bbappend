@@ -11,9 +11,9 @@
 # (initial flash) and bac-bootfs (RAUC OTA) consume IMAGE_BOOT_FILES, so this
 # single source keeps them in sync.
 
-# ov5647 is missing from the kernel deploy too.
+# ov5647 and cma are missing from the kernel deploy too.
 do_deploy:append() {
-    for overlay in mcp251xfd spi1-2cs ov5647; do
+    for overlay in mcp251xfd spi1-2cs ov5647 cma; do
         install -m 0644 ${S}/overlays/$overlay.dtbo ${DEPLOYDIR}/$overlay.dtbo
     done
 }
