@@ -8,6 +8,7 @@ import math
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import network as nw  # noqa: E402
@@ -125,6 +126,50 @@ class ArticleTests(unittest.TestCase):
         frame = nodes["frame_zm"] + nodes["frame_mid"] + nodes["frame_zp"]
         self.assertAlmostEqual(frame, (521.4 - 4 * 46.2 - 67.4 - 36.8) * 0.896, delta=0.2)
 
+    def test_the_rails_conduct_through_their_profile(self):
+        for name in ("rails_zm_mid", "rails_mid_zp"):
+            with self.subTest(link=name):
+                self.assertAlmostEqual(CFG["conductive"][name]["W_K"], 4 * 167 * 123.5e-6 / 0.03783, delta=0.01)
+        factor = CFG["factors"]["rail_section"]
+        self.assertLess(factor["scale"]["low"], 86 / 123.5)
+        low, high = (tvac.network(CFG, "C1", {"rail_section": end}) for end in (0.0, 1.0))
+        for (a, b, g_low), (_, _, g_high) in zip(low.conductive, high.conductive):
+            listed = any(set(CFG["conductive"][n]["between"]) == {a, b} for n in factor["links"])
+            with self.subTest(link=(a, b)):
+                self.assertAlmostEqual(g_low / g_high, factor["scale"]["low"] if listed else 1.0)
+        self.assertEqual(low.radiative, high.radiative)
+
+    def test_the_runs_pass_their_configuration_to_the_criterion(self):
+        for config in tvac.CONFIGS:
+            seen = []
+
+            def spy(rows, i, cfg, asked, real=tvac.stable):
+                seen.append(asked)
+                return real(rows, i, cfg, asked)
+            with self.subTest(config=config), mock.patch.object(tvac, "stable", spy):
+                tvac.summary(CFG, config, *tvac.run(CFG, config, {}))
+                self.assertEqual(set(seen), {config})
+
+    def test_the_committed_prediction_belongs_to_this_tvac_json(self):
+        pred = json.loads((Path(__file__).resolve().parent / "results" / "tvac-prediction.json").read_text("utf-8"))
+        self.assertEqual(pred["tvac_json_sha256"], tvac.fingerprint(CFG))
+        self.assertEqual((pred["samples"], pred["seed"], pred["set"]),
+                         (CFG["prediction"]["samples"], CFG["prediction"]["seed"], []))
+        self.assertEqual(pred["unknowns"], tvac.unknowns(CFG))
+        nominal = tvac.evaluate(CFG, dict.fromkeys(tvac.unknowns(CFG), 0.5))
+        self.assertEqual(set(pred["values"]), set(nominal))
+        for key, value in nominal.items():
+            with self.subTest(key=key):
+                kept = pred["values"][key]["nominal"]
+                if kept is None:
+                    self.assertTrue(math.isnan(value))
+                else:
+                    self.assertAlmostEqual(kept, value, delta=1e-6 * max(1.0, abs(value)))
+
+    def test_the_eps_conducts_only_into_the_bay_and_its_two_cards(self):
+        links = {name for name, link in CFG["conductive"].items() if "eps" in link["between"]}
+        self.assertEqual(links, {"eps_bay", "card_eps_cm5", "card_mcu_eps"})
+
     def test_the_loads_add_up_to_those_of_rd20(self):
         loads = json.loads((Path(__file__).resolve().parent / "bac2u.json").read_text(encoding="utf-8"))["loads_W"]
         self.assertIn("sets cm5_on to 6.7 W", loads["source"])
@@ -173,10 +218,13 @@ class ArticleTests(unittest.TestCase):
         def rows(hot_per_min, bay_per_min=0.0):
             return [(10.0 * i, "S1", {"cm5_board": 40 + hot_per_min * i / 6, "cm5_module": 35.0,
                                       "dummies": 25.0 + bay_per_min * i / 6}) for i in range(70)]
-        self.assertFalse(tvac.stable(rows(0.06), 69, CFG))
-        self.assertTrue(tvac.stable(rows(0.04), 69, CFG))
-        self.assertFalse(tvac.stable(rows(0.0), 59, CFG))
-        self.assertFalse(tvac.stable(rows(0.0, 0.06), 69, CFG))
+        for config in tvac.CONFIGS:
+            with self.subTest(config=config):
+                self.assertFalse(tvac.stable(rows(0.06), 69, CFG, config))
+                self.assertTrue(tvac.stable(rows(0.04), 69, CFG, config))
+                self.assertFalse(tvac.stable(rows(0.0), 59, CFG, config))
+        self.assertTrue(tvac.stable(rows(0.0, 0.06), 69, CFG, "C1"))
+        self.assertFalse(tvac.stable(rows(0.0, 0.06), 69, CFG, "C2"))
 
     def test_set_fixes_a_link_or_a_factor_and_refuses_an_unknown_name(self):
         cfg = tvac.apply_set(CFG, ["cu_bay=0.3", "shroud_finish=1"])

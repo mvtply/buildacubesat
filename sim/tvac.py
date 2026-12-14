@@ -11,6 +11,7 @@ joint or shroud_finish=1 for a black shroud. --samples 0 gives the nominal run a
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import random
@@ -33,6 +34,11 @@ SENSITIVE = ("X/TC03_drop_C", "Y/TC07_C2_S2_C", "C1/S2/TC04", "C2/S2/TC05-TC06",
 def load(path=HERE / "tvac.json"):
     with open(path, encoding="utf-8") as stream:
         return json.load(stream)
+
+
+def fingerprint(cfg):
+    """sha256 of tvac.json as data, the same whatever its line endings and layout."""
+    return hashlib.sha256(json.dumps(cfg, sort_keys=True).encode("utf-8")).hexdigest()
 
 
 def applies(item, config):
@@ -89,15 +95,17 @@ def power(cfg, state, seconds):
     return loads
 
 
-def stable(rows, i, cfg):
-    """Whether the stabilisation criteria of tvac.json hold at row i."""
+def stable(rows, i, cfg, config):
+    """Whether the stabilisation criteria of tvac.json for `config` hold at row i."""
     stab = cfg["stabilisation"]
     back = round(stab["window_s"] / cfg["profile"]["step_s"])
     if i < back:
         return False
     now, then = rows[i][2], rows[i - back][2]
-    hot = abs(max(now[n] for n in stab["hottest"]) - max(then[n] for n in stab["hottest"]))
-    return hot < stab["limit_C"] and abs(now[stab["bay"]] - then[stab["bay"]]) < stab["limit_C"]
+    moved = [abs(max(now[n] for n in stab["hottest"]) - max(then[n] for n in stab["hottest"]))]
+    if config in stab["bay_configs"]:
+        moved.append(abs(now[stab["bay"]] - then[stab["bay"]]))
+    return max(moved) < stab["limit_C"]
 
 
 def run(cfg, config, draws):
@@ -114,7 +122,7 @@ def run(cfg, config, draws):
             seconds += step
             rows.append((rows[-1][0] + step, state, {n: t - ZERO_C for n, t in temps.items()}))
             if state == "S1":
-                if seconds >= prof["S1_max_s"] or seconds >= prof["min_soak_s"] and stable(rows, len(rows) - 1, cfg):
+                if seconds >= prof["S1_max_s"] or seconds >= prof["min_soak_s"] and stable(rows, len(rows) - 1, cfg, config):
                     break
             elif seconds >= prof["S2_s" if state == "S2" else "recovery_s"]:
                 break
@@ -170,8 +178,12 @@ def summary(cfg, config, net, rows):
     s2 = [i for i, r in enumerate(rows) if r[1] == "S2"]
     began = rows[s2[0] - 1][0]
     settle = next((rows[i][0] - began for i in s2
-                   if rows[i][0] - began >= prof["min_soak_s"] and stable(rows, i, cfg)), None)
+                   if rows[i][0] - began >= prof["min_soak_s"] and stable(rows, i, cfg, config)), None)
     out[f"{config}/S2/stable_after_min"] = settle / 60 if settle is not None else math.nan
+    stab = cfg["stabilisation"]
+    back, bay = round(stab["window_s"] / step), stab["bay"]
+    drift = rows[s2[-1]][2][bay] - rows[s2[-1] - back][2][bay]
+    out[f"{config}/S2/{cfg['nodes'][bay]['sensor']}_change_last_{stab['window_s'] // 60}_min_C"] = drift
     end_s2 = {n: t + ZERO_C for n, t in rows[s2[-1]][2].items()}
     end_s2.update(net.boundary)
     out[f"{config}/S2/to_plate_W"] = sum(net.flow(end_s2, n, "plate") for n in net.capacity)
@@ -292,7 +304,8 @@ def main():
     pred = cfg["prediction"]
     samples = pred["samples"] if args.samples is None else args.samples
     runs = predict(cfg, samples, pred["seed"])
-    result = {"tvac_json": "sim/tvac.json", "set": args.set, "samples": samples, "seed": pred["seed"],
+    result = {"tvac_json": "sim/tvac.json", "tvac_json_sha256": fingerprint(load()), "set": args.set,
+              "samples": samples, "seed": pred["seed"],
               "unknowns": unknowns(cfg), "values": table(runs), "thresholds": shares(cfg, runs)}
     if samples:
         result["sensitivity"] = sensitivity(cfg)

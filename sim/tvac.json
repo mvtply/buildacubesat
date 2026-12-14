@@ -1,5 +1,5 @@
 {
-  "_doc": "The 1U article of the February 2027 TVAC (BAC-TVAC-TN01 Issue 0.7, 2026-12-08) as a lumped network for tvac.py. 'source' gives where each value comes from or how it is derived, and 'assumption' marks what is not measured and not in the CAD values of #313 yet. A value given as low and high is an unknown interface: the prediction samples it log uniformly, and the nominal run takes the geometric mean. A factor scales every link it lists, with one draw for all of them. z positions are in the frame of the EPS bay, z = 0 on the cell axes, Zp up.",
+  "_doc": "The 1U article of the February 2027 TVAC (BAC-TVAC-TN01 Issue 0.8, as #318 describes it on 2026-12-09) as a lumped network for tvac.py. 'source' gives where each value comes from or how it is derived, and 'assumption' marks what is not measured and not in the CAD values of #313 yet. A value given as low and high is an unknown interface: the prediction samples it log uniformly, and the nominal run takes the geometric mean. A factor scales every link it lists, with one draw for all of them. z positions are in the frame of the EPS bay, z = 0 on the cell axes, Zp up.",
   "boundaries": {
     "plate": {
       "C": 20.0,
@@ -15,16 +15,16 @@
   "nodes": {
     "frame_zm": {
       "capacity_J_K": 69.4,
-      "source": "lower third of the 1U frame, z -50 to -12 mm (rail ends at z -50 and +63.5 for the 113.5 mm rail around the CM5 carrier at z -30, assumption), with the Zm end plate and the clamps of the CM5 carrier. The structure with the dummies weighs 521.4 g in the CAD (Table 3-1); less the dummies (184.8 g), the bay (67.4 g) and the four PEEK inserts (36.8 g) it leaves 232.4 g of 6061, 208.2 J/K at 0.896 J/(g K), split in equal thirds (assumption)"
+      "source": "lower third of the 1U frame, z -56.75 to -18.92 mm of the 113.5 mm rails, which run from z -56.75 to +56.75, with the Zm end plate at z -56.25 to -48.00 and the Zm set of PCB clamps at z -44.23 to -25.77, which holds the CM5 carrier (sections of the article on #313, December 9). The structure with the dummies weighs 521.4 g in the CAD (Table 3-1); less the dummies (184.8 g), the bay (67.4 g) and the four PEEK inserts (36.8 g) it leaves 232.4 g of 6061, 208.2 J/K at 0.896 J/(g K), split in equal thirds (assumption)"
     },
     "frame_mid": {
       "capacity_J_K": 69.4,
       "sensor": "TC12",
-      "source": "middle third of the frame, z -12 to +26 mm, where the bay is bolted to the rails and the EPS is clamped; TC12 sits on a rail at mid height if fitted (Table 7-5)"
+      "source": "middle third of the frame, z -18.92 to +18.92 mm, where the bay, z -14.22 to +14.23, is bolted to the rails at z 0 and +-10 mm; TC12 sits on a rail at mid height if fitted (Table 7-5)"
     },
     "frame_zp": {
       "capacity_J_K": 69.4,
-      "source": "upper third of the frame, z +26 to +63.5 mm, with the Zp end frame and the clamps of the MCU carrier"
+      "source": "upper third of the frame, z +18.92 to +56.75 mm, with the Zp set of PCB clamps at z +25.77 to +44.23, which holds the MCU carrier, and the Zp end frame at z +48.00 to +56.25"
     },
     "bay": {
       "capacity_J_K": 84.7,
@@ -37,17 +37,17 @@
     },
     "eps": {
       "capacity_J_K": 40.5,
-      "source": "EPS v2r4 at z +16 mm with the buck and charger modules on top, 45 g at 0.9 J/(g K) for a populated FR4 board (assumption until weighed in Test 2)"
+      "source": "EPS v2r4, its board at z +14.22 to +15.70 on the PEEK standoffs of the bay, with the buck and charger modules on top, 45 g at 0.9 J/(g K) for a populated FR4 board (assumption until weighed in Test 2)"
     },
     "mcu": {
       "capacity_J_K": 22.5,
       "sensor": "TC08",
-      "source": "MCU carrier v1r2 with one LR2021 at z +41 mm, 25 mm above the EPS, 25 g at 0.9 J/(g K) (assumption until weighed)"
+      "source": "MCU carrier v1r2 with one LR2021, its board at z +39.30 to +40.70, 25 mm above the EPS, 25 g at 0.9 J/(g K) (assumption until weighed)"
     },
     "cm5_board": {
       "capacity_J_K": 45.0,
       "sensor": "TC03",
-      "source": "CM5 carrier v2r2 at z -30 mm (3.5), 50 g at 0.9 J/(g K) (assumption until weighed); TC03 sits on the board beside the edge of the module (Table 7-5)"
+      "source": "CM5 carrier v2r2, its board at z -30.72 to -29.28 (3.5), 50 g at 0.9 J/(g K) (assumption until weighed); TC03 sits on the board beside the edge of the module (Table 7-5)"
     },
     "cm5_module": {
       "capacity_J_K": 12.0,
@@ -70,18 +70,18 @@
   "conductive": {
     "rail_ends": {
       "between": ["frame_zm", "plate"],
-      "W_K": {"low": 0.29, "high": 1.5},
-      "source": "the four Zm rail end faces bare on the adapter plate, 347.2 mm2 under four M3 x 12 at 1.0 N m dry (7.3), about 13 to 19 MPa on the faces: a bare bolted aluminium joint in vacuum at 1,000 to 10,000 W/(m2 K) gives 0.35 to 3.5 W/K (assumption, plate flatness unknown until the fit check), in series with the 7.175 mm rail end blocks (4 x 167 x 86.8 mm2 / 7.175 mm, 8.1 W/K) and the 11.8 mm of the four rails between the node at z -31 and the blocks (2.3 to 4.0 W/K for 40 to 70 mm2 of 6061 per rail, assumption until the rail drawing)"
+      "W_K": {"low": 0.26, "high": 1.43},
+      "source": "the four Zm rail end faces bare on the adapter plate, 347.2 mm2 under four M3 x 12 at 1.0 N m dry (7.3), about 13 to 19 MPa on the faces: a bare bolted aluminium joint in vacuum at 1,000 to 10,000 W/(m2 K) gives 0.35 to 3.5 W/K (assumption, plate flatness unknown until the fit check), in series with the 7.175 mm rail end blocks (4 x 167 x 86.8 mm2 / 7.175 mm, 8.1 W/K) and the four rails from the node at z -37.83 down to the blocks, which is the switch pocket of each rail end at z -36.95 to -49.39 (sections on #313, December 9; the bolt head sits on the pocket floor, 7.3): 1.2 to 3.5 W/K over its 11.56 mm for 20 to 60 mm2 of wall around the pocket (assumption until the CAD gives that section)"
     },
     "rails_zm_mid": {
       "between": ["frame_zm", "frame_mid"],
-      "W_K": {"low": 0.7, "high": 1.23},
-      "source": "four 6061 rails over the 38 mm between the two node centres, 40 to 70 mm2 of section each (assumption)"
+      "W_K": 2.18,
+      "source": "four 6061 rails at 167 W/(m K) over the 37.83 mm between the two node centres, with the 123.50 mm2 of the rail profile, scaled by rail_section"
     },
     "rails_mid_zp": {
       "between": ["frame_mid", "frame_zp"],
-      "W_K": {"low": 0.71, "high": 1.24},
-      "source": "four 6061 rails over the 37.75 mm between the two node centres, 40 to 70 mm2 of section each (assumption)"
+      "W_K": 2.18,
+      "source": "as rails_zm_mid, over the 37.83 mm between these two node centres"
     },
     "bay_bolts": {
       "between": ["bay", "frame_mid"],
@@ -100,20 +100,15 @@
       "configs": ["C2"],
       "source": "C2: the cradle pads press the dummies up against the top insert bores (Table 3-9). PEEK at about 0.25 W/(m K) over about 3 mm and 1.2 cm2 a zone gives about 0.01 W/K a zone, 0.08 W/K for the eight at best, less the contact resistance (assumption)"
     },
-    "eps_clamps": {
-      "between": ["eps", "frame_mid"],
-      "W_K": {"low": 0.05, "high": 0.4},
-      "source": "the EPS corners in four 20 mm PCB clamps, 6061 clear Type II, on M3 x 16 (Table 3-1), with the spreading in the board to its corners (assumption)"
-    },
     "mcu_clamps": {
       "between": ["mcu", "frame_zp"],
       "W_K": {"low": 0.05, "high": 0.4},
-      "source": "the MCU carrier corners in four 20 mm PCB clamps on M3 x 16 (Table 3-1), with the spreading in the board (assumption)"
+      "source": "the MCU carrier corners in the Zp set of four 20 mm PCB clamps, 6061 clear Type II, on M3 x 16 (Table 3-1 and the sections), with the spreading in the board (assumption)"
     },
     "cm5_clamps": {
       "between": ["cm5_board", "frame_zm"],
       "W_K": {"low": 0.05, "high": 0.4},
-      "source": "the CM5 carrier corners in four 20 mm PCB clamps on M3 x 16 (Table 3-1), with the spreading in the board (assumption); RD-20 has 0.1 W/K from the CM5 to the structure (Table 3-8), which Test 6 measures"
+      "source": "the CM5 carrier corners in the Zm set of four 20 mm PCB clamps on M3 x 16 (Table 3-1 and the sections), with the spreading in the board (assumption); RD-20 has 0.1 W/K from the CM5 to the structure (Table 3-8), which Test 6 measures"
     },
     "cm5_mount": {
       "between": ["cm5_module", "cm5_board"],
@@ -123,17 +118,17 @@
     "card_eps_cm5": {
       "between": ["eps", "cm5_board"],
       "W_K": {"low": 0.005, "high": 0.03},
-      "source": "the 45 mm bacBus interconnect card between the EPS and the CM5 carrier, mostly the copper of its power traces (assumption)"
+      "source": "the bacBus card of the 45 mm spacing between the EPS and the CM5 carrier, 22 x 0.71 mm and 37.5 mm long from z -26.28 to +11.22, mostly the copper of its power traces (assumption)"
     },
     "card_mcu_eps": {
       "between": ["mcu", "eps"],
       "W_K": {"low": 0.008, "high": 0.05},
-      "source": "the 25 mm card between the MCU carrier and the EPS (assumption)"
+      "source": "the bacBus card of the 25 mm spacing between the MCU carrier and the EPS, 17.5 mm long from z +18.74 to +36.24 (assumption)"
     },
     "eps_bay": {
       "between": ["eps", "bay"],
-      "W_K": {"low": 0.005, "high": 0.05},
-      "source": "the EPS above the bay, through the battery contact boards (assumption)"
+      "W_K": {"low": 0.005, "high": 0.04},
+      "source": "the EPS board rests on the four PEEK standoffs of the bay inserts, whose end faces, tubes of 7.3 mm with a 3.6 mm bore, are the 126.7 mm2 of the 2U CAD of December 9 (same bay and EPS): 4.3 mW/K through their 7.3 mm at about 0.25 W/(m K), with the four standoff bolts in parallel at a few mW/K each in A2 steel and the pins of the contact boards of the dummies, which plug into the EPS (assumption). The 20 mm PCB clamps hold only the MCU and CM5 carriers, and the walls of the bay end below the board (sections on #313), so these are the conducted paths of the EPS besides the two cards"
     },
     "cm5_pads": {
       "between": ["cm5_module", "hs_lower"],
@@ -163,28 +158,28 @@
   "radiative": {
     "frame_zm_shroud": {
       "between": ["frame_zm", "shroud"],
-      "m2": 0.0022,
-      "source": "black Type III rails, emissivity 0.86 (bac2u.json anodize_black_iii), two outer faces of 8.5 mm on each of the four rails over a third of the 113.5 mm length, 2,584 mm2"
+      "m2": 0.0034,
+      "source": "the rails of the TVAC article are clear Type II (#313, December 9): the two outer faces of the 13.94 mm rail profile (2U CAD of December 9) on each of the four rails over a third of the 113.5 mm length, 4,219 mm2, at an emissivity of 0.8 scaled by frame_finish"
     },
     "frame_mid_shroud": {
       "between": ["frame_mid", "shroud"],
-      "m2": 0.0022,
+      "m2": 0.0034,
       "source": "as frame_zm_shroud"
     },
     "frame_zp_shroud": {
       "between": ["frame_zp", "shroud"],
-      "m2": 0.0052,
-      "source": "as frame_zm_shroud, plus about 35 cm2 of the Zp end frame at 0.86 (assumption)"
+      "m2": 0.0062,
+      "source": "as frame_zm_shroud, plus about 35 cm2 of the Zp end frame, clear Type II as the end frames of the 2U CAD (assumption for this one)"
     },
     "end_plate": {
       "between": ["frame_zm", "plate"],
       "m2": 0.004,
-      "source": "the Zm end plate facing the adapter plate a few mm away, 86 x 86 mm at an exchange factor of about 0.55 (assumption)"
+      "source": "the Zm end plate facing the adapter plate a few mm away, 86 x 86 mm at an exchange factor of about 0.55 (assumption). The plate sits at the rail end blocks, below the switch pockets, but joins frame_zm above them, so it and what radiates to it are taken a few K warm in C1 S2, a few tenths of a degree on TC03 and TC04, left to the fit after the campaign"
     },
     "cm5_board_end_plate": {
       "between": ["cm5_board", "frame_zm"],
-      "m2": {"low": 0.003, "high": 0.006},
-      "source": "the underside of the CM5 carrier facing the Zm end plate, 86 x 86 mm, solder mask at 0.9 and anodising at 0.86, less the openings of the plate (assumption)"
+      "m2": {"low": 0.002, "high": 0.004},
+      "source": "the underside of the CM5 carrier facing the Zm end plate 17.3 mm below it, two squares of 86 x 86 mm at a view factor of 0.69, solder mask at 0.9 and the plate at 0.5 to 0.86, clear Type II like the end frames of the 2U CAD or black Type III: 0.0024 to 0.0040 m2, less the openings of the plate at the low end (assumption)"
     },
     "cm5_board_shroud": {
       "between": ["cm5_board", "shroud"],
@@ -225,7 +220,7 @@
       "between": ["cm5_board", "hs_lower"],
       "m2": 0.0036,
       "configs": ["C2"],
-      "source": "in C2 the top of the CM5 carrier around the module facing the lower part about 4 mm above its parts (Table 7-5), at about 0.7 (assumption)"
+      "source": "in C2 the top of the CM5 carrier around the module facing the lower part 3.8 mm above the board, z -29.28 to -25.49, its parts in between (Table 7-5 and the sections), at about 0.7 (assumption)"
     },
     "cm5_module_dummies": {
       "between": ["cm5_module", "dummies"],
@@ -289,7 +284,8 @@
     "limit_C": 0.5,
     "hottest": ["cm5_board", "cm5_module"],
     "bay": "dummies",
-    "source": "Table 8-1: the hottest of TC03 and the CM5, here TC04, and TC07 each move less than 0.5 degC over 10 min, after at least 45 min"
+    "bay_configs": ["C2"],
+    "source": "Table 8-1 of Issue 0.8: the hottest of TC03 and the CM5, here TC04, moves less than 0.5 degC over 10 min, after at least 45 min, and in C2 TC07 too. In C1 TC07 is recorded and not required (open item 4), and goes into the fit as a transient"
   },
   "thresholds": {
     "X/TC03_drop_C": {
@@ -310,7 +306,7 @@
     },
     "C1/S2/stable_after_min": {
       "at_most": 110.0,
-      "source": "both criteria met by 110 min, so the last 10 min of S2 come after them (8.4)"
+      "source": "the criteria of the configuration met by 110 min, so the last 10 min of S2 come after them (8.4)"
     },
     "C2/S2/stable_after_min": {
       "at_most": 110.0,
@@ -329,6 +325,16 @@
       "scale": {"low": 0.25, "high": 1.0},
       "links": ["frame_zm_shroud", "frame_mid_shroud", "frame_zp_shroud", "cm5_board_shroud", "eps_shroud", "mcu_shroud", "bay_shroud", "hs_lower_shroud"],
       "source": "the links to the shroud are written for a black shroud, whose exchange factor is the emissivity of the article. The plan gives an aluminium mini shroud without its finish: bare inside at about 0.1, with the article at about a third of the area of the enclosure, the exchange factor drops to about a quarter (assumption until the finish is known)"
+    },
+    "rail_section": {
+      "scale": {"low": 0.5, "high": 1.0},
+      "links": ["rails_zm_mid", "rails_mid_zp"],
+      "source": "the rail profile is 123.50 mm2 (rail v3r1 1U, chamfer edge, on #313 on December 9), which the two links take, less what its holes and pockets take away along the rail. The 2U rail of the same profile weighs 52.7 g over 227 mm, 86 mm2 on average, and conduction through pockets goes by the harmonic mean of the section, which is lower, so the factor takes 0.5 to 1 of the profile (assumption until the CAD gives the section along the 1U rail)"
+    },
+    "frame_finish": {
+      "scale": {"low": 0.625, "high": 1.0},
+      "links": ["frame_zm_shroud", "frame_mid_shroud", "frame_zp_shroud"],
+      "source": "the emissivity of clear Type II anodising, 0.5 to 0.8 as for the bay (assumption), on the rails and the Zp end frame, with one draw for the three links, which take 0.8"
     }
   }
 }
