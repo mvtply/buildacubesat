@@ -210,7 +210,7 @@ class MultiNodeChecks(unittest.TestCase):
     def check(self, config, frames, log, renode):
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
-            result = checker.check_scenario(config, frames, log, renode)
+            result = checker.check_scenario(config, frames, log, '', renode)
         return result, output.getvalue()
 
     def test_empty_manifest_cannot_pass(self):

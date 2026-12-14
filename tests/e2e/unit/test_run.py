@@ -4,12 +4,14 @@
 import os
 import signal
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
 from pathlib import Path
 
 RUNNER = Path(__file__).resolve().parents[1] / "run.sh"
+RADIO = Path(__file__).resolve().parents[1] / "radio" / "run.py"
 MOCK = r'''#!/usr/bin/env python3
 import os, signal, subprocess, sys, time
 from pathlib import Path
@@ -52,7 +54,7 @@ elif name == 'BacSbc':
         time.sleep(0.3)
         stop(None, None)
 if name == 'renode':
-    import re, threading
+    import re, shlex, threading
     script = next((x.split('include ', 1)[1].strip('"') for x in sys.argv if x.startswith('include "')), None)
     machines = re.findall(r'mach create "([^"]+)"', Path(script).read_text()) if script else ['eps']
     if os.environ.get('E2E_MOCK_RADIO'):
@@ -60,6 +62,7 @@ if name == 'renode':
             Path(logfile).write_text('FORWARD_READY endpoint=2\n')
     def state(what, names):
         return ''.join(f'\r00:00:00.0000 [INFO] {m}: Machine {what}.\n' for m in names)
+    print('(monitor) ' + '; '.join(v for k, v in zip(sys.argv, sys.argv[1:]) if k == '-e'), flush=True)
     print(state('started', machines), end='', flush=True)
     acks = int(os.environ.get('E2E_MOCK_PAUSE_ACKS', '-1'))
     late, lock = [], threading.Lock()
@@ -78,6 +81,7 @@ if name == 'renode':
     for line in sys.stdin:
         with (root / 'renode.commands').open('a') as fh:
             fh.write(line)
+        print(f'({machines[-1]}) {line}', end='', flush=True)
         if line.strip() == 'pause' and os.environ.get('E2E_MOCK_RENODE_CRASH'):
             print('System.ArgumentOutOfRangeException: mock RTC failure', flush=True)
             stop(None, None)
@@ -87,11 +91,16 @@ if name == 'renode':
         if line.strip() == 'start':
             report('resumed', float(os.environ.get('E2E_MOCK_RESUME_DELAY', '0')))
         if line.startswith('e2e_checkpoint'):
-            label = line.split()[1].strip('"')
-            text = f'\rE2E_CHECKPOINT {label} {time.time()} {time.monotonic()-began}\r\r\n'
+            label = shlex.split(line)[1]
+            text = f'E2E_CHECKPOINT {label} {time.time()} {time.monotonic()-began}'
+            with open(os.environ['E2E_CHECKPOINTS'], 'a') as fh:
+                fh.write(text + '\n')
+            text = f'\r{text}\r\r\n'
             with lock:
                 if late:
                     text = text[:-7] + late.pop(0) + text[-7:]
+            if os.environ.get('E2E_MOCK_SPLIT_LOG'):
+                text = text[:-7] + '\r00:00:00.0000 [INFO] eps: mock line.\n' + text[-7:]
             print(text, end='', flush=True)
             if os.environ.get('E2E_MOCK_INTERACTIVE_EXCEPTION'):
                 print(os.environ['E2E_MOCK_INTERACTIVE_EXCEPTION'], flush=True)
@@ -112,7 +121,7 @@ def running(pid):
 @unittest.skipUnless(os.name == 'posix' and Path('/proc').exists(), 'Linux runner lifecycle checks')
 class RunnerTests(unittest.TestCase):
     def exercise(self, sig=None, early_exit=False, renode_crash=False, startup_delay=0, dual=False, scenario=False, interactive=False, post_exit=False, interactive_exception=False, radio=False,
-                 ack_delay=0, pause_acks=None, resume_delay=0):
+                 ack_delay=0, pause_acks=None, resume_delay=0, split_log=False, out_name='logs'):
         with tempfile.TemporaryDirectory(prefix='bac-e2e-runner-') as tmp:
             root = Path(tmp)
             for name in ('ip', 'candump', 'renode', 'BacSbc', 'cansend'):
@@ -167,15 +176,21 @@ while True: time.sleep(1)
             env['E2E_MOCK_STARTUP_DELAY'] = str(startup_delay)
             env['E2E_MOCK_ACK_DELAY'] = str(ack_delay)
             env['E2E_MOCK_RESUME_DELAY'] = str(resume_delay)
+            env.pop('E2E_STATE_TIMEOUT', None)
             if pause_acks is not None:
                 env['E2E_MOCK_PAUSE_ACKS'] = str(pause_acks)
-            timed = early_exit or renode_crash or startup_delay or dual or ack_delay or pause_acks is not None
+                env['E2E_STATE_TIMEOUT'] = '1'
+            if split_log:
+                env['E2E_MOCK_SPLIT_LOG'] = '1'
+            timed = (early_exit or renode_crash or startup_delay or dual or ack_delay or pause_acks is not None
+                     or split_log or out_name != 'logs')
             mode_args = ['--interactive'] if interactive else ['--seconds', '1' if timed else '120']
-            renode_txt = root / 'logs' / ('latest/renode.txt' if radio else 'renode.txt')
+            renode_txt = root / out_name / ('latest/renode.txt' if radio else 'renode.txt')
+            checkpoints_txt = renode_txt.with_name('checkpoints.txt')
             with (root / 'output').open('w+') as output:
                 proc = subprocess.Popen(
                     ['bash', str(RUNNER), *artifact_args,
-                     '--out', str(root / 'logs'), *mode_args,
+                     '--out', str(root / out_name), *mode_args,
                      *(('--vcan2', 'vcan1') if dual else ())],
                     env=env, stdout=output, stderr=subprocess.STDOUT, start_new_session=True)
                 try:
@@ -195,7 +210,7 @@ while True: time.sleep(1)
                         self.assertEqual(proc.wait(timeout=10), 128 + sig)
                         self.assertLess(time.monotonic() - began, 10)
                     else:
-                        self.assertNotEqual(proc.wait(timeout=15 if pause_acks is None else 30), 0)
+                        self.assertNotEqual(proc.wait(timeout=15), 0)
                         output.seek(0)
                         text = output.read()
                         lines = renode_txt.read_bytes().replace(b'\r', b'').decode().split('\n')
@@ -207,11 +222,27 @@ while True: time.sleep(1)
                                 self.assertRegex(lines[found[0]], rf'^E2E_CHECKPOINT {label} [0-9.]+ [0-9.]+$')
                                 self.assertLess(max(logged), found[0])
                         if pause_acks is not None:
-                            self.assertIn('did not report every machine paused', text)
+                            self.assertIn('did not report every machine paused within 1s', text)
                             self.assertNotIn('e2e_checkpoint "end"', (root / 'renode.commands').read_text())
                             self.assertNotIn('E2E_CHECKPOINT end', renode_txt.read_text())
+                            self.assertNotIn('E2E_CHECKPOINT end', checkpoints_txt.read_text())
                             if not radio:
                                 self.assertIn('expected exactly one start and end monitor checkpoint', text)
+                        if out_name != 'logs':
+                            echoed = [line for line in renode_txt.read_bytes().decode(errors='replace').splitlines()
+                                      if 'e2e_checkpoint' in line]
+                            self.assertEqual(len(echoed), 2, echoed)
+                            self.assertEqual([line for line in echoed if out_name in line], [])
+                        if 'exception' in out_name:
+                            self.assertIn('PASS  Renode reported no exceptions', text)
+                            self.assertNotIn('FAIL  Renode reported no exceptions', text)
+                        if split_log:
+                            self.assertNotIn('independent observation window recorded', text)
+                            self.assertIn('observation covers at least three publication periods', text)
+                            for label in ('start', 'end'):
+                                self.assertRegex(checkpoints_txt.read_text(),
+                                                 rf'(?m)^E2E_CHECKPOINT {label} [0-9.]+ [0-9.]+$')
+                                self.assertEqual(checkpoints_txt.read_text().count(f'E2E_CHECKPOINT {label} '), 1)
                         if interactive_exception:
                             self.assertIn('Simulator/firmware error' if radio else 'Renode reported an error during the interactive session', text)
                         if post_exit:
@@ -220,14 +251,14 @@ while True: time.sleep(1)
                         if early_exit:
                             self.assertIn('SBC exited before opening its CAN interface', text)
                             self.assertNotIn('E2E_CHECKPOINT start',
-                                             (root / 'logs/renode.txt').read_text())
+                                             (root / out_name / 'renode.txt').read_text())
+                            self.assertEqual(checkpoints_txt.read_text(), '')
                         if renode_crash:
                             self.assertIn('== 6. checks ==', text)
                             self.assertRegex(text, r'FAIL  Renode reported no exceptions')
                             self.assertIn('expected exactly one start and end monitor checkpoint', text)
                         if startup_delay:
-                            renode_log = (root / 'logs/renode.txt').read_text()
-                            start_line = next(line for line in renode_log.splitlines()
+                            start_line = next(line for line in checkpoints_txt.read_text().splitlines()
                                               if line.startswith('E2E_CHECKPOINT start '))
                             start_host = float(start_line.split()[2])
                             self.assertGreaterEqual(start_host, float((root / 'sbc-ready').read_text()))
@@ -251,11 +282,11 @@ while True: time.sleep(1)
                     if interactive:
                         self.assertNotIn('== 6. checks ==', (root / 'output').read_text())
                     if scenario:
-                        script = (root / 'logs/scenario.resc').read_text()
+                        script = (root / out_name / 'scenario.resc').read_text()
                         self.assertIn('mach create "eps"', script)
                         self.assertIn('mach create "mcu1"', script)
                         self.assertEqual(script.count('CreateSocketCANBridge'), 1)
-                    self.assertEqual(list((root / 'logs').glob('monitor.*')), [])
+                    self.assertEqual(list((root / out_name).glob('monitor.*')), [])
                     for pid_file in root.glob('*.pids'):
                         for pid in map(int, pid_file.read_text().split()):
                             self.assertFalse(running(pid), f'left process {pid} running')
@@ -298,6 +329,17 @@ while True: time.sleep(1)
 
     def test_interactive_detects_sbc_exit_and_cleans_up(self):
         self.exercise(scenario=True, interactive=True, post_exit=True)
+
+    def test_invalid_state_timeout_fails_before_starting_processes(self):
+        for value in ('0', '-1', '1.5', 'x'):
+            with self.subTest(value=value):
+                env = dict(os.environ, E2E_STATE_TIMEOUT=value)
+                for command in (['bash', str(RUNNER), '--seconds', '1'],
+                                [sys.executable, str(RADIO), '--manifest', 'unused', '--out', 'unused']):
+                    result = subprocess.run(command, capture_output=True, text=True, env=env)
+                    self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertIn('E2E_STATE_TIMEOUT must be a positive integer', result.stderr)
+                    self.assertNotIn('== 1. virtual bus ==', result.stdout)
 
     def test_invalid_mode_and_unsupported_options_fail_before_starting_processes(self):
         # GDS flags are deferred to the forwarding integration.
@@ -355,6 +397,21 @@ while True: time.sleep(1)
 
     def test_failover_start_checkpoint_waits_for_a_late_resume(self):
         self.exercise(dual=True, resume_delay=1.5)
+
+    def test_checkpoints_split_in_the_renode_log_still_give_the_window(self):
+        self.exercise(scenario=True, split_log=True)
+
+    def test_radio_checkpoints_split_in_the_renode_log_still_give_the_window(self):
+        self.exercise(scenario=True, radio=True, split_log=True)
+
+    def test_the_monitor_lines_carry_no_output_path(self):
+        self.exercise(scenario=True, out_name='out-marker')
+
+    def test_radio_monitor_lines_carry_no_output_path(self):
+        self.exercise(scenario=True, radio=True, out_name='out-marker')
+
+    def test_a_legacy_run_in_a_folder_named_exception_passes_its_exception_check(self):
+        self.exercise(out_name='rtc-exception')
 
 
 if __name__ == '__main__':

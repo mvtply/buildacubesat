@@ -237,8 +237,9 @@ E2E_SCENARIO=tests/e2e/scenarios/mcu2.toml E2E_SECONDS=60 \
 |---|---|
 | `E2E_SCENARIO` | `tests/e2e/scenarios/all.toml`, path inside `/work` |
 | `E2E_SECONDS` | `180`, host observation seconds after readiness |
-| `E2E_OUT` | `build/runs/satellite`, path inside `/work`; use unique paths to retain runs |
+| `E2E_OUT` | `build/runs/satellite`, path inside `/work`; use unique paths to retain runs; like `--out`, must not contain the word exception in any letter case (Exception, EXCEPTION), which Renode echoes into `renode.txt` with the scenario include, where the error checks look for it |
 | `E2E_BASE_IMAGE` | `debian:bookworm-slim`, image build base; must match native SBC libc |
+| `E2E_STATE_TIMEOUT` | `10`, seconds the runner waits for every machine to report a pause or a resume; passed into the container |
 
 The four-node simulation runs slower than wall time. With the two-CPU limit,
 60 host seconds measured only 1.86 virtual seconds on the development machine;
@@ -286,15 +287,19 @@ emitted after opening SocketCAN and starting its workers, before recording the
 start checkpoint. It fails if readiness is not reported within 60 host seconds
 or the SBC exits first. It records independent host and Renode virtual times
 at that point and at the end. SBC startup is outside the observation period.
-Renode writes `Machine paused.` and `Machine resumed.` from its logging thread,
-after the monitor command returns, and such a line once split the end
-checkpoint. So after `pause` and `start` the runner waits, at most 10 seconds,
-until every machine that has to change state has logged the new one past the
-point the log had reached when the command went out, and only then asks for a
-checkpoint. A machine already paused, an aborted one included, is not waited
-for. A checkpoint counts only on a line of its own: one split by another log
-line fails as a missing window instead of giving a wrong one. The carriage
-returns the monitor puts around its output lines do not count as line breaks.
+`harness/monitor.py` writes each checkpoint to `checkpoints.txt` in the output
+directory, which the runner names in Renode's environment (`E2E_CHECKPOINTS`),
+waits on and passes to the checker. Renode's logging
+thread writes to the monitor output too, and such a line once split the end
+checkpoint there; the copy in `renode.txt` is only for reading. Renode writes
+`Machine paused.` and `Machine resumed.` from that thread, after the monitor
+command returns. So after `pause` and `start` the runner waits until every
+machine that has to change state has logged the new one past the point the
+log had reached when the command went out, and only then asks for a
+checkpoint, so the end checkpoint comes with every machine paused. The wait
+gives up after `E2E_STATE_TIMEOUT` seconds, 10 by default. A machine already
+paused, an aborted one included, is not waited for. A malformed checkpoint
+line fails as a missing window instead of giving a wrong one.
 CAN capture uses `candump -ta` (absolute host timestamps). `--seconds` remains
 the host observation duration, with 20 seconds as the default.
 
@@ -340,7 +345,8 @@ To check retained artifacts directly:
 ```sh
 python3 tests/e2e/harness/check_protocol.py \
     --candump e2e-out/candump.txt --sbc-log e2e-out/bac-sbc.txt \
-    --renode-log e2e-out/renode.txt --scenario-json e2e-out/scenario.json
+    --renode-log e2e-out/renode.txt --checkpoints e2e-out/checkpoints.txt \
+    --scenario-json e2e-out/scenario.json
 ```
 
 Pass the manifest from the same run so every selected node is checked. Without
@@ -349,6 +355,8 @@ only when deliberately rechecking an original EPS-only compatibility run.
 
 Older `candump -td` captures lack the absolute timeline and monitor checkpoints
 required for these checks; rerun the scenario to produce compatible artifacts.
+Runs from before `checkpoints.txt` existed can pass `--checkpoints renode.txt`,
+as long as no log line split a checkpoint there.
 
 This implements the checker-hardening part of #161. The Renode 1.16.1 RTC date
 bug remains separate: a run that encounters it must fail, rather than hide it.
@@ -401,7 +409,7 @@ unchanged by this layout.
 | `run.sh` | Process lifecycle, virtual CAN setup, capture, observation and cleanup |
 | `harness/scenario.py` | TOML validation, resolved manifest, Renode script and readiness |
 | `harness/profiles.py` | Firmware capabilities and simulation settings shared by generator and checker |
-| `harness/monitor.py` | Renode host/virtual-time checkpoints; not a traffic viewer |
+| `harness/monitor.py` | Renode host/virtual-time checkpoints, written to `checkpoints.txt`; not a traffic viewer |
 | `harness/check_protocol.py` | Automated assertions over CAN captures and SBC/Renode logs |
 | `unit/test_run.py` | Unit tests of runner lifecycle using mock processes |
 | `unit/test_scenario.py` | Unit tests of scenarios, presets and independent peer checks |
@@ -432,12 +440,15 @@ These cover healthy traffic at different simulator speeds, Renode exceptions,
 an early burst followed by silence, duration-scaled counts, incomplete packets,
 startup/end exclusion from timed checks, malformed boot frames through the CLI,
 delayed SBC readiness, long runs with 1.5-second HK cycles, timing boundaries,
-custom intervals, invalid and split checkpoints, the carriage returns of the
-monitor, the failover checks and the checker's command-line exit status.
-On Linux, lightweight process
+custom intervals, invalid and malformed checkpoints, a window taken from the
+checkpoint file and not the Renode log, the failover checks and the checker's
+command-line exit status. On Linux, lightweight process
 doubles also exercise the real runner's SIGINT/SIGTERM cleanup and early
 deployment-exit handling, including child processes and the monitor FIFO, a
-pause that Renode reports late, only once or not at all, and a late resume.
+pause that Renode reports late, only once or not at all, a late resume, a
+Renode log that splits every checkpoint it prints, and an invalid
+`E2E_STATE_TIMEOUT`. The tests that wait out a missing pause set
+`E2E_STATE_TIMEOUT=1`.
 
 ## Scope of the Current Suite
 

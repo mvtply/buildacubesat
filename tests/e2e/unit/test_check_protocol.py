@@ -40,29 +40,32 @@ def fixture(virtual_seconds=10, speed=0.5, hk_period=1):
     frames.extend(packet(1001, checker.NODE_SBC, checker.NODE_EPS, 10, bytes(10)))
     frames.sort(key=lambda f: f.ts)
     end = 1000 + virtual_seconds / speed
-    renode = f"E2E_CHECKPOINT start 1000 0\nE2E_CHECKPOINT end {end} {virtual_seconds}\n"
-    return frames, "\n".join(lines), renode
+    checkpoints = f"E2E_CHECKPOINT start 1000 0\nE2E_CHECKPOINT end {end} {virtual_seconds}\n"
+    return frames, "\n".join(lines), checkpoints
 
 
-def health(frames, log):
+def health(frames, checkpoints, renode_log=""):
     rep = checker.Report()
-    checker.check_run_health(rep, frames, log, 500, 1000)
+    checker.check_run_health(rep, frames, renode_log, checkpoints, 500, 1000)
     return rep
 
 
-def run_checker(frames, sbc, renode, extra=()):
+def run_checker(frames, sbc, checkpoints, extra=(), renode_log=""):
     """Exercise the CLI routing of full-capture and timed-window checks."""
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        can_path, sbc_path, renode_path = [root / name for name in ("can", "sbc", "renode")]
+        can_path, sbc_path, renode_path, checkpoint_path = [
+            root / name for name in ("can", "sbc", "renode", "checkpoints")]
         can_path.write_text("\n".join(
             f"({f.ts:.6f}) {f.iface} {f.can_id:08X} [{len(f.data)}] {f.data.hex(' ')}"
             for f in frames))
         sbc_path.write_text(sbc)
-        renode_path.write_text(renode)
+        renode_path.write_text(renode_log)
+        checkpoint_path.write_text(checkpoints)
         return subprocess.run(
             [sys.executable, checker.__file__, "--candump", str(can_path),
-             "--sbc-log", str(sbc_path), "--renode-log", str(renode_path), *extra],
+             "--sbc-log", str(sbc_path), "--renode-log", str(renode_path),
+             "--checkpoints", str(checkpoint_path), *extra],
             capture_output=True, text=True)
 
 
@@ -140,7 +143,7 @@ class RunHealthTests(unittest.TestCase):
         for exception in ("System.ArgumentOutOfRangeException: bad date",
                           "Unhandled exception", "RecoverableException: bad peripheral"):
             with self.subTest(exception=exception):
-                failures = health(frames, log + exception).failed()
+                failures = health(frames, log, exception).failed()
                 self.assertEqual([r[1] for r in failures], ["Renode reported no exceptions"])
 
     def test_early_burst_does_not_carry_dead_node(self):
@@ -201,7 +204,7 @@ class RunHealthTests(unittest.TestCase):
     def test_nondefault_firmware_intervals_change_thresholds(self):
         frames, _, log = fixture()
         rep = checker.Report()
-        checker.check_run_health(rep, frames, log, 100, 200)
+        checker.check_run_health(rep, frames, "", log, 100, 200)
         names = [r[1] for r in rep.failed()]
         self.assertIn("heartbeat count scales with observation", names)
         self.assertIn("housekeeping count scales with observation", names)
@@ -233,28 +236,29 @@ class RunHealthTests(unittest.TestCase):
                 self.assertEqual([r[1] for r in health(frames, invalid).failed()],
                                  ["independent observation window recorded"])
 
-    def test_checkpoint_split_by_another_line_records_no_window(self):
+    def test_malformed_checkpoint_line_records_no_window(self):
         frames, _, _ = fixture()
-        for split in ('E2E_CHECKPOINT start 1000 0\npause\nPausing emulation...\n(eps) e2e_checkpoint "end"\n'
-                      'E2E_CHECKPOINT end 1020 1004:52:34.4123 [INFO] eps: Machine paused.\n.000000000\n',
-                      'E2E_CHECKPOINT start 1000 0\n04:52:34.4123 [INFO] eps: E2E_CHECKPOINT end 1020 10\n'):
-            with self.subTest(log=split):
-                with self.assertRaisesRegex(ValueError, 'split'):
-                    checker.observation_window(split)
-                self.assertEqual([r[1] for r in health(frames, split).failed()],
+        for broken in ('E2E_CHECKPOINT start 1000 0\nE2E_CHECKPOINT end 1020 1004:52:34.4123 [INFO] eps: '
+                       'Machine paused.\n.000000000\n',
+                       'E2E_CHECKPOINT start 1000 0\n04:52:34.4123 [INFO] eps: E2E_CHECKPOINT end 1020 10\n'):
+            with self.subTest(checkpoints=broken):
+                with self.assertRaisesRegex(ValueError, 'malformed'):
+                    checker.observation_window(broken)
+                self.assertEqual([r[1] for r in health(frames, broken).failed()],
                                  ["independent observation window recorded"])
 
-    def test_carriage_returns_of_the_monitor_do_not_end_a_line(self):
-        frames, sbc, _ = fixture()
-        wrapped = "\rE2E_CHECKPOINT start 1000 0\r\r\n\rE2E_CHECKPOINT end 1020.0 10\r\r\n"
-        self.assertEqual(health(frames, wrapped).failed(), [])
-        cut = ("\rE2E_CHECKPOINT start 1000 0\r\r\n"
-               "\rE2E_CHECKPOINT end 1020 10\r04:52:34.4123 [INFO] eps: Machine paused.\n.304120000\r\r\n")
-        with self.assertRaisesRegex(ValueError, "split"):
-            checker.observation_window(cut)
-        result = run_checker(frames, sbc, cut)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("split", result.stdout)
+    def test_window_comes_from_the_checkpoint_file_and_not_the_renode_log(self):
+        frames, sbc, checkpoints = fixture()
+        split = ("\rE2E_CHECKPOINT start 1000 0\r\r\n"
+                 "\rE2E_CHECKPOINT end 1020 10\r04:52:34.4123 [INFO] eps: Machine paused.\n.304120000\r\r\n")
+        self.assertEqual(health(frames, checkpoints, split).failed(), [])
+        result = run_checker(frames, sbc, checkpoints, renode_log=split)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual([r[1] for r in health(frames, "", checkpoints).failed()],
+                         ["independent observation window recorded"])
+        result = run_checker(frames, sbc, "", renode_log=checkpoints)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("expected exactly one start and end monitor checkpoint", result.stdout)
 
     def test_too_short_virtual_run_fails(self):
         frames, _, log = fixture(virtual_seconds=2)
@@ -278,7 +282,8 @@ class RunHealthTests(unittest.TestCase):
                 with self.subTest(flag=flag, value=value):
                     result = subprocess.run(
                         [sys.executable, checker.__file__, '--candump', 'unused',
-                         '--sbc-log', 'unused', '--renode-log', 'unused', flag, value],
+                         '--sbc-log', 'unused', '--renode-log', 'unused', '--checkpoints', 'unused',
+                         flag, value],
                         capture_output=True, text=True)
                     self.assertEqual(result.returncode, 2)
                     self.assertIn('publication intervals must be positive', result.stderr)
@@ -314,7 +319,7 @@ class RunHealthTests(unittest.TestCase):
         frames, sbc, renode = fixture()
         healthy = run_checker(frames, sbc, renode)
         self.assertEqual(healthy.returncode, 0, healthy.stdout + healthy.stderr)
-        broken = run_checker(frames, sbc, renode + "System.ArgumentOutOfRangeException: bad date")
+        broken = run_checker(frames, sbc, renode, renode_log="System.ArgumentOutOfRangeException: bad date")
         self.assertEqual(broken.returncode, 1, broken.stdout + broken.stderr)
         self.assertIn("FAIL  Renode reported no exceptions", broken.stdout)
 

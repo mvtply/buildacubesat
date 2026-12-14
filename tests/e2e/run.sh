@@ -54,6 +54,8 @@ done
 for value in "$SECONDS_TO_RUN" "$HEARTBEAT_MS" "$HK_MS"; do
     [[ "$value" =~ ^[1-9][0-9]*$ ]] || { echo "duration and intervals must be positive integers" >&2; exit 2; }
 done
+STATE_TIMEOUT="${E2E_STATE_TIMEOUT:-10}"
+[[ "$STATE_TIMEOUT" =~ ^[1-9][0-9]*$ ]] || { echo "E2E_STATE_TIMEOUT must be a positive integer" >&2; exit 2; }
 
 [ "$INTERACTIVE" -eq 0 ] || [ "$SECONDS_OVERRIDE" -eq 0 ] || { echo "--interactive cannot be combined with --seconds" >&2; exit 2; }
 if [ -n "$SCENARIO" ]; then
@@ -89,9 +91,12 @@ OUT_DIR="$(realpath "$OUT_DIR")"
 CANDUMP_LOG="$OUT_DIR/candump.txt"
 SBC_LOG="$OUT_DIR/bac-sbc.txt"
 RENODE_LOG="$OUT_DIR/renode.txt"
+CHECKPOINT_LOG="$OUT_DIR/checkpoints.txt"
 # A reused output directory must not supply readiness markers from an old run.
 : > "$SBC_LOG"
 : > "$RENODE_LOG"
+: > "$CHECKPOINT_LOG"
+export E2E_CHECKPOINTS="$CHECKPOINT_LOG"
 
 PIDS=()
 MONITOR_DIR="$(mktemp -d "$OUT_DIR/monitor.XXXXXX")"
@@ -125,12 +130,18 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-# The Renode monitor writes a checkpoint line with a carriage return before it and two after it.
-CR=$'\r'
+# read skips a last line without its newline, which the monitor may still be writing.
+checkpoint_written() {
+    local line
+    while IFS= read -r line; do
+        [[ "$line" =~ ^E2E_CHECKPOINT\ $1\ [0-9.]+\ [0-9.]+$ ]] && return 0
+    done < "$CHECKPOINT_LOG"
+    return 1
+}
 checkpoint() {
     printf 'e2e_checkpoint "%s"\n' "$1" >&"$MONITOR_FD"
     for _ in $(seq 1 100); do
-        grep -Eq "^$CR*E2E_CHECKPOINT $1 [0-9.]+ [0-9.]+$CR*\$" "$RENODE_LOG" && return 0
+        checkpoint_written "$1" && return 0
         kill -0 "$RENODE_PID" 2>/dev/null || break
         sleep 0.1
     done
@@ -145,7 +156,7 @@ renode_state() {
     offset=$(wc -c < "$RENODE_LOG")
     printf '%s\n' "$1" >&"$MONITOR_FD"
     python3 "$REPO_ROOT/tests/e2e/harness/log_watch.py" "$RENODE_LOG" --offset "$offset" \
-        --state "$2" --pid "$RENODE_PID" &
+        --state "$2" --pid "$RENODE_PID" --timeout "$STATE_TIMEOUT" &
     WATCH_PID=$!
     wait "$WATCH_PID" || rc=$?
     WATCH_PID=""
@@ -331,7 +342,7 @@ echo
 echo "== 6. checks =="
 rc="$process_rc"
 python3 "$REPO_ROOT/tests/e2e/harness/check_protocol.py" \
-    --candump "$CANDUMP_LOG" --sbc-log "$SBC_LOG" --renode-log "$RENODE_LOG" \
+    --candump "$CANDUMP_LOG" --sbc-log "$SBC_LOG" --renode-log "$RENODE_LOG" --checkpoints "$CHECKPOINT_LOG" \
     --heartbeat-ms "$HEARTBEAT_MS" --hk-ms "$HK_MS" \
     --vcan "$VCAN" ${VCAN2:+--vcan2 "$VCAN2"} ${SCENARIO:+--scenario-json "$OUT_DIR/scenario.json"} || rc=$?
 

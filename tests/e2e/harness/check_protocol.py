@@ -354,20 +354,18 @@ def required_packets(virtual_seconds, period_ms):
     return max(2, math.floor(virtual_seconds * 1000 / period_ms) - 2)
 
 
-def observation_window(renode_log):
+def observation_window(checkpoints):
     """The monitor measures the window independently of CAN traffic.
 
     A stopped node must not shorten its own observation period. Virtual time
     determines expected counts; host time locates packets within the capture.
     """
-    # The Renode monitor wraps its output lines in carriage returns, which do not end a line.
-    renode_log = renode_log.replace("\r", "")
-    broken = [line for line in renode_log.splitlines()
+    broken = [line for line in checkpoints.splitlines()
               if "E2E_CHECKPOINT" in line and not CHECKPOINT_RE.fullmatch(line)]
     if broken:
-        raise ValueError(f"checkpoint line split or malformed: {broken[0][:120]!r}")
+        raise ValueError(f"malformed checkpoint line: {broken[0][:120]!r}")
     points = {label: [] for label in ("start", "end")}
-    for label, host, virtual in CHECKPOINT_RE.findall(renode_log):
+    for label, host, virtual in CHECKPOINT_RE.findall(checkpoints):
         points[label].append((float(host), float(virtual)))
     if any(len(p) != 1 for p in points.values()):
         raise ValueError("expected exactly one start and end monitor checkpoint")
@@ -379,7 +377,7 @@ def observation_window(renode_log):
     return start, end
 
 
-def check_run_health(rep, frames, renode_log, heartbeat_ms, hk_ms, node=NODE_EPS,
+def check_run_health(rep, frames, renode_log, checkpoints, heartbeat_ms, hk_ms, node=NODE_EPS,
                      checks=DEFAULT_CHECKS):
     """Reject simulator exceptions, sparse traffic and an early-dead EPS."""
     exceptions = [line.strip() for line in renode_log.splitlines() if EXCEPTION_RE.search(line)]
@@ -388,7 +386,7 @@ def check_run_health(rep, frames, renode_log, heartbeat_ms, hk_ms, node=NODE_EPS
     rep.check("Renode reported no exceptions", not exceptions,
               detail[:200])
     try:
-        start, end = observation_window(renode_log)
+        start, end = observation_window(checkpoints)
     except ValueError as exc:
         rep.check("independent observation window recorded", False, str(exc))
         return frames
@@ -612,7 +610,7 @@ def check_radio_bus(rep, config, frames):
     return node
 
 
-def check_scenario(config, frames, log, renode_log):
+def check_scenario(config, frames, log, renode_log, checkpoints):
     """Check each selected slot separately; a healthy peer cannot hide a dead one."""
     rep = Report()
     if not config.get("nodes"):
@@ -649,13 +647,13 @@ def check_scenario(config, frames, log, renode_log):
         peer = [f for f in frames
                 if (f.sender == node and not (node == radio_node and f.dst == RADIO_ADAPTER))
                 or (f.sender == NODE_SBC and f.dst == node)]
-        observed = check_run_health(rep, peer, renode_log,
+        observed = check_run_health(rep, peer, renode_log, checkpoints,
                                     selected["heartbeat_ms"], selected["hk_ms"], node=node,
                                     checks=profile.checks)
         check_bus(rep, peer, node=node, checks=profile.checks, shared_checks=False)
         minimum = 1
         try:
-            start, end = observation_window(renode_log)
+            start, end = observation_window(checkpoints)
             minimum = required_packets(end[1] - start[1], selected["heartbeat_ms"])
         except ValueError:
             pass
@@ -674,7 +672,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--candump", required=True, help="candump -ta capture of the run")
     ap.add_argument("--sbc-log", required=True, help="native BacSbc stdout")
-    ap.add_argument("--renode-log", required=True, help="Renode stdout with observation checkpoints")
+    ap.add_argument("--renode-log", required=True, help="Renode stdout, searched for exceptions")
+    ap.add_argument("--checkpoints", required=True, help="observation checkpoints that harness/monitor.py wrote")
     ap.add_argument("--heartbeat-ms", type=int, default=500, help="firmware heartbeat interval (default: 500)")
     ap.add_argument("--hk-ms", type=int, default=1000, help="firmware HK publication interval (default: 1000)")
     ap.add_argument("--scenario-json", help="validated scenario manifest emitted by the runner")
@@ -689,21 +688,22 @@ def main():
         log = fh.read()
 
     renode_log = Path(args.renode_log).read_bytes().decode("utf-8", errors="replace")
+    checkpoints = Path(args.checkpoints).read_text(encoding="utf-8", errors="replace")
     if args.scenario_json:
         config = json.loads(Path(args.scenario_json).read_text())
-        return check_scenario(config, frames, log, renode_log)
+        return check_scenario(config, frames, log, renode_log, checkpoints)
 
     # Deprecated EPS-only checker entry point. Remove with run.sh's legacy
     # CLI after dual-CAN failover/callers migrate to the scenario path.
     rep = Report()
     rep.begin("Run health, from independent timing and the Renode log:")
-    observed = check_run_health(rep, frames, renode_log, args.heartbeat_ms, args.hk_ms)
+    observed = check_run_health(rep, frames, renode_log, checkpoints, args.heartbeat_ms, args.hk_ms)
     rep.begin("Wire, from the candump capture:")
     check_bus(rep, frames)
     rep.begin("Decode, from the deployment log:")
     minimum_heartbeats = 1
     try:
-        start, end = observation_window(renode_log)
+        start, end = observation_window(checkpoints)
         minimum_heartbeats = required_packets(end[1] - start[1], args.heartbeat_ms)
     except ValueError:
         pass  # The independent-window check already reports the failure.

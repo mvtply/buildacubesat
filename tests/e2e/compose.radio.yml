@@ -46,6 +46,8 @@ services:
       - ${E2E_SECONDS:-180}
       - --out
       - ${E2E_OUT:-build/runs/radio}
+    environment:
+      - E2E_STATE_TIMEOUT
     depends_on:
       bac-gds:
         condition: service_healthy

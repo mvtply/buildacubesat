@@ -33,6 +33,9 @@ def main():
     args = parser.parse_args()
     if args.seconds is not None and args.seconds <= 0:
         parser.error('--seconds must be positive')
+    state_timeout = os.environ.get('E2E_STATE_TIMEOUT') or '10'
+    if not re.fullmatch('[1-9][0-9]*', state_timeout):
+        parser.error('E2E_STATE_TIMEOUT must be a positive integer')
     config = json.loads(args.manifest.read_text())
     radio = config['radio']
     args.gds_host = radio['gds_host']
@@ -79,10 +82,13 @@ def main():
     subprocess.run(['ip', 'link', 'add', 'dev', args.vcan, 'type', 'vcan'], check=True)
     subprocess.run(['ip', 'link', 'set', args.vcan, 'up'], check=True)
     launch('candump', ['candump', '-ta', args.vcan])
+    checkpoints = out / 'checkpoints.txt'
+    checkpoints.touch()
     renode = launch('renode', ['renode', '--console', '--disable-xwt', '--plain',
                              '-e', f'include "{scenario}"',
                              '-e', 'include @../tests/e2e/harness/monitor.py', '-e', 'start'],
-                    cwd=ROOT / 'small-node', stdin=subprocess.PIPE)
+                    cwd=ROOT / 'small-node', stdin=subprocess.PIPE,
+                    env=dict(os.environ, E2E_CHECKPOINTS=str(checkpoints)))
     deadline = time.monotonic() + 180
     while not all((out / f'{name}-uart.txt').exists() and
                   'FORWARD_READY' in (out / f'{name}-uart.txt').read_text(errors='replace')
@@ -111,12 +117,13 @@ def main():
     def checkpoint(label):
         renode.stdin.write(f'mach set "{radio["slot"]}"\ne2e_checkpoint "{label}"\n'.encode())
         renode.stdin.flush()
-        line = re.compile(f'^E2E_CHECKPOINT {label} [0-9.]+ [0-9.]+$', re.M)
+        line = re.compile(f'E2E_CHECKPOINT {label} [0-9.]+ [0-9.]+')
         limit = time.monotonic() + 10
         while time.monotonic() < limit:
             watch()
-            # The Renode monitor wraps its output lines in carriage returns, which do not end a line.
-            if line.search((out / 'renode.txt').read_bytes().replace(b'\r', b'').decode(errors='replace')):
+            # A last line without its newline may still be in the writing.
+            if any(text.endswith('\n') and line.fullmatch(text[:-1])
+                   for text in checkpoints.read_text().splitlines(keepends=True)):
                 return
             time.sleep(0.05)
         raise RuntimeError('Missing Renode checkpoint ' + label)
@@ -125,7 +132,7 @@ def main():
         offset = (out / 'renode.txt').stat().st_size
         renode.stdin.write(b'pause\n')
         renode.stdin.flush()
-        wait_for_state(out / 'renode.txt', offset, 'paused', check=watch)
+        wait_for_state(out / 'renode.txt', offset, 'paused', int(state_timeout), check=watch)
 
     # Require native CSP startup before the measured observation window.
     deadline = time.monotonic() + 120
@@ -159,7 +166,8 @@ def main():
         cleanup()
         subprocess.run([sys.executable, str(ROOT / 'tests/e2e/harness/check_protocol.py'),
                         '--candump', str(out / 'candump.txt'), '--sbc-log', str(out / 'bac-sbc.txt'),
-                        '--renode-log', str(out / 'renode.txt'), '--vcan', args.vcan,
+                        '--renode-log', str(out / 'renode.txt'), '--checkpoints', str(checkpoints),
+                        '--vcan', args.vcan,
                         '--scenario-json', str(args.manifest.resolve())], check=True)
 
 

@@ -244,7 +244,9 @@ and the GDS smoke test; 900 seconds is a starting point, not a runtime guarantee
 Timed runs record independent Renode observation checkpoints and invoke the same
 per-node CAN/SBC checker as the satellite runner; a short or failed run fails.
 As in the satellite runner, the end checkpoint waits until every running machine has
-logged `Machine paused.` after the `pause`, for at most 10 seconds.
+logged `Machine paused.` after the `pause`, for at most `E2E_STATE_TIMEOUT` seconds
+(10 by default), and the monitor writes the checkpoints to `checkpoints.txt` in the run
+directory.
 
 `tests/e2e/scenarios/radio-gds.toml` selects MCU1. Add EPS or MCU2 tables from
 the seven CAN-only presets, each with a distinct ELF. `radio-gds-all.toml`
@@ -263,6 +265,9 @@ docker compose -p bac-radio -f tests/e2e/compose.radio.yml run --rm satellite \
 ```
 
 Each run gets a fresh directory under `build/runs/radio`; `latest` points to it.
+The output path must not contain the word exception in any letter case
+(Exception, EXCEPTION): Renode echoes it into `renode.txt` with the scenario
+include, where the error watcher looks for it.
 Read `ground-uart.txt`, `mcu1-uart.txt` (or `mcu2-uart.txt`), `packets.txt`,
 `candump.txt`, `bac-sbc.txt` and the two adapter status/checkpoint files.
 GDS files/logs are under `build/runs/radio/gds`. SIGINT/SIGTERM terminates child

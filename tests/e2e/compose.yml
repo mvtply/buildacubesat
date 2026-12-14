@@ -16,6 +16,8 @@ services:
       - ${E2E_SECONDS:-180}
       - --out
       - ${E2E_OUT:-build/runs/satellite}
+    environment:
+      - E2E_STATE_TIMEOUT
     working_dir: /work
     volumes:
       - ../..:/work
