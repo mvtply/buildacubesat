@@ -97,6 +97,15 @@ studies() {  # finishes, pack coupling, plan A with duty cycles, the hot side an
             "--set loads_W.cm5_on=6.7 --set thermal.heatsink.enabled=true --set thermal.heatsink.joint_W_K=$g$mount" \
             "--label \"hot side, heater, split heat sink, joint $g W/K$note\""
     done; done
+    for r in 0 0.002 0.005 0.01 0.02 0.05 0.1 0.2 0.5 1 2; do
+        local cradle="--set thermal.heatsink.enabled=true --set thermal.heatsink.joint_W_K=0.1"
+        cradle+=" --set thermal.heatsink.cm5_to_structure_W_K=0.02 --set thermal.heatsink.cradle_W_K=$r"
+        echo "sso450-v1-low_power-heater-d025-hs01-c002-cr${r/./}-7d sso450 v1 low_power 7 0 --heater --cm5-duty 0.25" \
+            "$cradle --label \"heater, split heat sink, joint 0.1 W/K, CM5 carrier insulated, cradles $r W/K, $(task 0.25)\""
+        echo "iss_hot-v1-low_power-heater-hs01-c002-cr${r/./}-7d iss_hot v1 low_power 7 0 --finish enig --heater" \
+            "--cm5-duty 0.25 --set loads_W.cm5_on=6.7 $cradle" \
+            "--label \"hot side, heater, split heat sink, joint 0.1 W/K, CM5 carrier insulated, cradles $r W/K\""
+    done
 }
 plan_a() {
     if [ "$1" = 0 ]; then echo "no plan A"; else echo "plan A $1 W/K"; fi
