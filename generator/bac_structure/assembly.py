@@ -22,7 +22,7 @@
     flip = false                   # optional: turned over about the corner diagonal (20mm: grooves z .. z + 10)
     [[boards]]                     # optional, any number: a board as exported by KiCad (STEP), with its colours
     name = "cm5 carrier"
-    step = "bac-sbc-cm5-carrier-board-v2r1-model.step"  # in boards/ next to generator/, or in $BOARDS
+    step = "bac-sbc-cm5-carrier-board-v2r1-model.step"  # in freecad26/boards/, or in $BOARDS
     at = [-150.0, 100.0, -30.76]   # moves the STEP's origin; then turned by rotate degrees about z
     rotate = 0
     tilt = 0                       # optional: degrees about x, about the STEP's origin, before at (cards on edge)
@@ -53,7 +53,7 @@ import Part
 from bac_cad.geom import BuildError
 from FreeCAD import Vector as V
 
-from . import std
+from . import files, std
 from .parts import cell_dummy, end, eps_bay, pcb_clamp, pcb_holder_fdm, rail
 from .parts import eps_bay_insert as ins
 from .parts import eps_bay_insert_standoff as standoff
@@ -291,7 +291,7 @@ def clamps(t, b):
                 s.kind = "nut"
 
 
-BOARDS = os.environ.get("BOARDS") or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "boards")
+BOARDS = files.BOARDS
 _board_cache = {}
 
 
@@ -643,7 +643,42 @@ TOKENS = {
     "material.reference-volume": ("#8A8A8A", 0.7),
     "material.pla-white": ("#F2F2F0", 0.0),  # local placeholder, v1r1 one-off, no design token
     "material.board-mask-green": ("#1F5C3A", 0.0),  # Identity Guide §4.6 --material-board-mask-green
+    # the rest of §4.6, for vendor board models recoloured in boards.toml (tools/fetch_boards.py)
+    "material.board-silk-white": ("#F0F0EC", 0.0),
+    "material.board-substrate": ("#6D744B", 0.0),
+    "material.epoxy-black": ("#2B2B2B", 0.0),
+    "material.plastic-black": ("#161616", 0.0),
+    "material.plastic-gray": ("#787878", 0.0),
+    "material.white": ("#F4F3EE", 0.0),
+    "material.ceramic": ("#A68B6B", 0.0),
+    "material.ferrite": ("#4A4846", 0.0),
+    "material.glass": ("#CBDCDC", 0.0),
+    "material.tin": ("#C4C6C8", 0.0),
+    "material.gold": ("#C9A55A", 0.0),
 }
+
+BOARD_TOKENS = [  # what a recoloured board model may fall back to (nearest colour): §4.6 without the structure ones
+    "material.board-mask-green",
+    "material.board-silk-white",
+    "material.board-substrate",
+    "material.epoxy-black",
+    "material.plastic-black",
+    "material.plastic-gray",
+    "material.white",
+    "material.ceramic",
+    "material.ferrite",
+    "material.glass",
+    "material.tin",
+    "material.steel",
+    "material.gold",
+    "material.copper",
+]
+
+
+def token_rgb(tok):
+    """[r, g, b] 0..255 of a TOKENS key"""
+    hexa = TOKENS[tok][0]
+    return [int(hexa[i : i + 2], 16) for i in (1, 3, 5)]
 
 
 def material_token(family, variant, stage, m=None):
@@ -789,11 +824,10 @@ def _manifest(entries):
 
 
 def linked(path, stem, b, say):
-    """the assembly as a FreeCAD file of App::Links to the part files (freecad26/<part>/) and the board files (boards/),
-    relative paths; a part with a [colours] override goes in as its own copy (colours live in the GUI view providers,
-    so a link can't carry one headless). Written only when the links change. Returns (written, new part files)."""
-    from . import files
-
+    """the assembly as a FreeCAD file of App::Links to the part files (freecad26/<part>/) and the board files
+    (freecad26/boards/), relative paths; a part with a [colours] override goes in as its own copy (colours live in the
+    GUI view providers, so a link can't carry one headless). Written only when the links change. Returns (written, new
+    part files)."""
     canon, entries, new_parts = {}, [], []
     for p in b.parts:
         if p.board:

@@ -26,7 +26,7 @@ size = "50mm"
 top = "eps bay"
 
 # Board stack (Dev Kits notes 1796712676, 1796712909): F.Cu toward Zp, KiCad right edge toward Xp (rotate 0).
-# No MicroMod modules and no CM5 module.
+# No MicroMod modules; the CM5 module is in (Manuel 2026-12-16, for env-testing's ray trace).
 
 [[boards]]  # Zp holders groove 1 (z 80): 1.48 PCB centred in the groove
 name = "utility breadboard zp"
@@ -62,6 +62,13 @@ at = [-135, 85, 26.785]
 name = "cm5 carrier"
 step = "bac-sbc-cm5-carrier-board-v2r2-model.step"
 at = [-150, 100, -30.72]
+
+[[boards]]  # Raspberry Pi CM5 on the carrier's J201/J203 (Amphenol 10164227, CM5 centred, footprints at -90 in KiCad):
+# the STEP's corner origin to (-27.5, -20), unturned; module bottom 1.5 above the carrier top (z -29.28, BergStak
+# 1.5 mm stack). BCM2712 lid top z -24.27, LPDDR4X and PMIC -25.86: 0.37 below the heatsink lower pads (gap pads)
+name = "cm5"
+step = "CM5R5-3dsteps.step"
+at = [-27.5, -20, -27.78]
 
 [[boards]]  # Zm holders groove 5 (z -50): 1.48 PCB
 name = "utility breadboard zm"

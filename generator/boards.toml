@@ -1,6 +1,6 @@
-# Board models for the full assemblies: bac-hardware release STEPs, kept out of git in boards/.
+# Board models for the full assemblies: bac-hardware release STEPs, kept out of git in freecad26/boards/.
 # generator/tools/fetch_boards.py downloads each one from its release, checks the sha256, splits the panels and
-# converts every STEP into a FreeCAD file (boards/<stem>.FCStd), which the linked assemblies point at.
+# converts every STEP into a FreeCAD file (freecad26/boards/<stem>.FCStd), which the linked assemblies point at.
 # A new board revision: add or change its entry (file, release tag, sha256 of the release asset).
 
 source = "https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/{release}/{file}"
@@ -69,3 +69,62 @@ split = { from = "bac-eps-battery-contact-18650-2s2p-v2r2-model.step", half = "y
 [[board]]
 file = "bac-eps-battery-contact-18650-2s2p-v2r2-yp-half-model.step"
 split = { from = "bac-eps-battery-contact-18650-2s2p-v2r2-model.step", half = "yp", snap_y = -100.0, pins = "yp" }
+
+# Raspberry Pi Compute Module 5 (R5 model, from the Raspberry Pi product information portal, pip.raspberrypi.com
+# "Design files"): no download URL we can rely on, so it is copied into freecad26/boards/ by hand. Recoloured to the
+# BAC material palette (Identity Guide 4.6): a label rule colours a whole solid, else each vendor face colour maps to
+# a token, else the nearest board token (Manuel 2026-12-16).
+[[board]]
+file = "CM5R5-3dsteps.step"
+local = "Raspberry Pi CM5 R5 3D STEP, from Manuel"
+sha256 = "6adc64e5f69b2799b65d56c94b3543bad136fa4191cadaba0aa0e49fa345598f"
+
+[board.recolour.labels]
+'^2712 v2 STEP\.STEP$' = "material.steel"  # BCM2712 lid
+'^2712 v2 STEP\.STEP002$' = "material.board-substrate"  # BCM2712 package substrate
+'^2712 v2 STEP\.STEP001$' = "material.epoxy-black"  # BCM2712 underfill
+'^ProjectY' = "material.tin"  # wireless module shield can
+'^Fusion' = "material.steel"  # antenna U.FL connector
+
+[board.recolour.colours]
+"#FCFFD6" = "material.board-mask-green"  # PCB
+"#006C00" = "material.board-substrate"  # eMMC package substrate
+"#CAD1EE" = "material.epoxy-black"  # SOT883 mould bodies
+"#CCCCCC" = "material.plastic-black"  # 100-way board-to-board connectors, eMMC top
+"#CCCC00" = "material.gold"
+"#D6D930" = "material.gold"
+"#FFEB87" = "material.gold"
+"#FFCF80" = "material.gold"
+"#000000" = "material.epoxy-black"
+"#191919" = "material.epoxy-black"  # resistor top coat
+"#2F2B39" = "material.epoxy-black"
+"#323232" = "material.epoxy-black"
+"#333333" = "material.epoxy-black"
+"#404040" = "material.epoxy-black"
+"#4D4D4D" = "material.epoxy-black"
+"#49513F" = "material.epoxy-black"
+"#777777" = "material.epoxy-black"
+"#7F7F7F" = "material.epoxy-black"
+"#ADB5BD" = "material.epoxy-black"  # PMIC
+"#1A1AE5" = "material.epoxy-black"
+"#414141" = "material.ferrite"  # inductors
+"#A99072" = "material.ceramic"  # MLCC bodies
+"#B3AAA5" = "material.tin"  # MLCC terminations
+"#EEEEEE" = "material.steel"  # crystal lids
+"#DDDDDD" = "material.steel"
+"#8C4F38" = "material.copper"  # lead frames
+"#FFFFFF" = "material.white"
+"#FBFBFF" = "material.white"
+"#6D788A" = "material.tin"
+"#808080" = "material.tin"
+"#A0A0A0" = "material.tin"
+"#A59E96" = "material.tin"
+"#ACACAC" = "material.tin"  # BGA balls
+"#B9B9B9" = "material.tin"
+"#BBC5CB" = "material.tin"
+"#BDBCB0" = "material.tin"
+"#C0C0C0" = "material.tin"
+"#C4C4C4" = "material.tin"
+"#C7A6A8" = "material.tin"  # BGA balls
+"#D6785E" = "material.tin"
+"#E5EAED" = "material.tin"

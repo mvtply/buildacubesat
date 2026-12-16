@@ -6,7 +6,8 @@ takes them from there. build.py starts it after the assemblies are built:
 
 jobs.json: [{"fcstd": path, "step": path or null, "colours": {label: [r, g, b, transparency]}, "skip": [label],
 "boards": {label: {"step": path, "at": [x, y, z], "rotate": degrees, "tilt": degrees}}, "save": true,
-"export_root": object name (a linked assembly: export its App::Part)}, or {"convert": board STEP, "fcstd": path}]
+"export_root": object name (a linked assembly: export its App::Part)}, or {"convert": board STEP, "fcstd": path,
+"recolour": optional {"labels": [[regex, rgb]], "colours": {"#RRGGBB": rgb}, "palette": [rgb]}}]
 Saves each FCStd with the colours and writes the STEP from it, without the "skip" objects (reference bodies). A board
 is read again from its STEP with the GUI importer, which keeps the KiCad colours, and replaces its plain solid.
 """
@@ -89,11 +90,50 @@ def board(doc, o, b):
     return part
 
 
+def recolour(doc, rc):
+    """vendor model -> BAC material colours (Identity Guide 4.6: every face gets a material): a label rule colours the
+    whole solid, else each face's vendor colour is looked up in "colours", else it takes the nearest palette colour.
+    Returns the number of faces that fell back to the nearest colour."""
+    rules = [(re.compile(rx), rgb) for rx, rgb in rc.get("labels", [])]
+    table = {k.upper(): v for k, v in rc.get("colours", {}).items()}
+    fallback = 0
+
+    def nearest(c):
+        return min(rc["palette"], key=lambda p: sum((a - b) ** 2 for a, b in zip(p, c, strict=False)))
+
+    for o in doc.Objects:
+        if o.TypeId != "Part::Feature" or not o.Shape.Faces:
+            continue
+        rgb = next((v for rx, v in rules if rx.search(o.Label)), None)
+        old = o.ViewObject.ShapeAppearance
+        faces = []
+        for i in range(len(o.Shape.Faces)):
+            if rgb:
+                faces.append(rgb)
+                continue
+            c = old[i if len(old) > i else 0].DiffuseColor[:3]
+            key = "#" + "".join(f"{round(255 * v):02X}" for v in c)
+            if key not in table:
+                fallback += 1
+            faces.append(table.get(key) or nearest([round(255 * v) for v in c]))
+        mats = []
+        for f in faces:
+            m = FreeCAD.Material()
+            m.DiffuseColor = tuple(v / 255 for v in f)
+            mats.append(m)
+        o.ViewObject.ShapeAppearance = mats
+    return fallback
+
+
 def convert(job):
-    """board STEP -> FreeCAD file with the KiCad colours (GUI importer), its parts in one App::Part "Board" """
+    """board STEP -> FreeCAD file with the KiCad colours (GUI importer), its parts in one App::Part "Board"; a vendor
+    model (job "recolour") gets the BAC material colours instead"""
     doc = FreeCAD.newDocument("board")
     try:
         ImportGui.insert(job["convert"], doc.Name)
+        if job.get("recolour"):
+            n = recolour(doc, job["recolour"])
+            say(f"RECOLOUR {os.path.basename(job['convert'])}" + (f" ({n} face(s) by nearest colour)" if n else ""))
         roots = [o for o in doc.Objects if not o.InList]
         part = doc.addObject("App::Part", "Board")
         part.Label = os.path.splitext(os.path.basename(job["convert"]))[0]

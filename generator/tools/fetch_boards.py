@@ -1,16 +1,18 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""Fill boards/ (gitignored) for the full assemblies, from generator/boards.toml:
+"""Fill freecad26/boards/ (gitignored) for the full assemblies, from generator/boards.toml:
 
     freecadcmd generator/tools/fetch_boards.py
 
-1. Download each board STEP from its bac-hardware release (skipped if boards/ already holds it with the same
-   sha256), check the sha256.
+1. Download each board STEP from its bac-hardware release (skipped if freecad26/boards/ already holds it with the
+   same sha256), check the sha256. A vendor model with no download (``local``, e.g. the Raspberry Pi CM5) has to be
+   copied into the folder by hand; its sha256 is checked the same way.
 2. Split the panels into their halves (entries with ``split``).
-3. Convert every STEP into a FreeCAD file, boards/<stem>.FCStd, with the KiCad colours; the linked assemblies point
-   at these. The colours need the FreeCAD GUI importer, which this starts offscreen (FREECAD_GUI if it isn't next
-   to freecadcmd); CONVERT=no stops after step 2.
+3. Convert every STEP into a FreeCAD file, freecad26/boards/<stem>.FCStd, with the KiCad colours; the linked
+   assemblies point at these. The colours need the FreeCAD GUI importer, which this starts offscreen (FREECAD_GUI if
+   it isn't next to freecadcmd); CONVERT=no stops after step 2. A vendor model with ``recolour`` gets the BAC material
+   colours (assembly.TOKENS, Identity Guide 4.6) instead of its own; a change to boards.toml converts it again.
 
-BOARDS    folder (default ./boards)
+BOARDS    folder (default freecad26/boards)
 FORCE     yes: convert again even if the FreeCAD file is newer than its STEP
 """
 
@@ -46,6 +48,9 @@ def fetch(entry, url, folder):
     path = os.path.join(folder, entry["file"])
     if os.path.isfile(path) and sha256(path) == entry["sha256"]:
         return path, False
+    if "local" in entry:
+        state = "has another sha256" if os.path.isfile(path) else "is missing"
+        raise BuildError(f"{path} {state}: copy it there by hand ({entry['local']})")
     tmp = path + ".part"
     say(f"GET {url}")
     req = urllib.request.Request(url, headers={"User-Agent": "bac-structure fetch_boards"})
@@ -113,6 +118,19 @@ def split(entry, folder):
     return out, True
 
 
+def recolour(entry):
+    """the entry's recolour table with the tokens resolved to RGB, for tools/paint.py"""
+    rc = entry["recolour"]
+    for tok in [*rc.get("labels", {}).values(), *rc.get("colours", {}).values()]:
+        if tok not in assembly.TOKENS:
+            raise BuildError(f"{entry['file']}: recolour token {tok!r} is not in assembly.TOKENS")
+    return {
+        "labels": [[rx, assembly.token_rgb(t)] for rx, t in rc.get("labels", {}).items()],
+        "colours": {k: assembly.token_rgb(t) for k, t in rc.get("colours", {}).items()},
+        "palette": [assembly.token_rgb(t) for t in assembly.BOARD_TOKENS],
+    }
+
+
 def main():
     with open(MANIFEST, "rb") as f:
         man = tomllib.load(f)
@@ -122,7 +140,7 @@ def main():
     for e in man["board"]:
         if "split" in e:
             continue
-        path, new = fetch(e, man["source"].format(**e), folder)
+        path, new = fetch(e, None if "local" in e else man["source"].format(**e), folder)
         say(f"BOARD {e['file']:60s} {'downloaded' if new else 'ok'}")
         steps.append(path)
     for e in man["board"]:
@@ -131,11 +149,13 @@ def main():
             say(f"SPLIT {e['file']:60s} {'written' if new else 'ok'}")
             steps.append(path)
     force = settings.env_bool("FORCE", False)
+    recolours = {os.path.join(folder, e["file"]): recolour(e) for e in man["board"] if "recolour" in e}
     jobs = []
     for step in steps:
         out = files.board_file(step)
-        if force or not os.path.isfile(out) or os.path.getmtime(out) < os.path.getmtime(step):
-            jobs.append({"convert": step, "fcstd": out})
+        newer = max(os.path.getmtime(step), os.path.getmtime(MANIFEST) if step in recolours else 0)
+        if force or not os.path.isfile(out) or os.path.getmtime(out) < newer:
+            jobs.append({"convert": step, "fcstd": out, "recolour": recolours.get(step)})
     if jobs and settings.env_bool("CONVERT", True):
         assembly.paint(jobs, say)
     skipped = "" if settings.env_bool("CONVERT", True) else " (skipped)"

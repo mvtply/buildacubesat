@@ -32,6 +32,7 @@ Size 2U, stage dev, rails 227 mm.
 | buck module | bac-eps-tpsm5d1806-buck-module-v2r3-model.step | at (-165, 85, 26.785), rotate 0 |
 | charger module | bac-eps-bq25306-charger-module-v1r4-model.step | at (-135, 85, 26.785), rotate 0 |
 | cm5 carrier | bac-sbc-cm5-carrier-board-v2r2-model.step | at (-150, 100, -30.72), rotate 0 |
+| cm5 | CM5R5-3dsteps.step | at (-27.5, -20, -27.78), rotate 0 |
 | utility breadboard zm | bac-utilities-breadboard-v2r2-model.step | at (-150, 100, -50.74), rotate 0 |
 | battery contact ym | bac-eps-battery-contact-18650-2s2p-v2r2-ym-half-model.step | at (-150, 34.43, 113.8), rotate 180, tilt 90 |
 | battery contact yp | bac-eps-battery-contact-18650-2s2p-v2r2-yp-half-model.step | at (-150, -34.43, -86.2), rotate 180, tilt -90 |
