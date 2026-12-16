@@ -77,7 +77,7 @@ It uses bacBus pinout v4r2 and connects on the Ym side (connectors A1 on Zp and 
 
 v1 started as a respin of Pierluigi Colangeli's [CM5 MINIMA Rev2](https://github.com/piecol/CM5_MINIMA_REV2) for the _Build a CubeSat_ structure (see 15.).
 
-The 5V rail that powers the CM5 can be switched by the EPS through the bacBus line A_PAYLOAD_EN, so the CM5 can run as a payload that is off by default. Dev builds bias this control on (R726 fitted), so the board boots from USB alone.
+The 5V rail that powers the CM5 can be switched by the EPS through the bacBus line A_PAYLOAD_EN, so the CM5 can run as a payload that is off by default. Dev builds bias this control on (R726 fitted), so the carrier on its own boots from USB alone. In a stack with the EPS, the EPS has to drive A_PAYLOAD_EN high (see 6.1).
 
 **v2r1 boards**: this README describes v2r2, which ships with Dev Kit v1r1. The v2r1 sample-run boards of the [previous release](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/sbc-cm5-carrier-board-v2r1) predate the v2r2 changes listed in 13. In practice: the 5V eFuse enable is not driven directly by A_PAYLOAD_EN and has no bias resistor, the watchdog has no always-on supply, no open-drain PMIC_Enable driver and solder jumpers (J101, J202) instead of the BOOTLDR and WDT ARM switches, the M.2 slot has no 3V3 load switch, the USB host 5V is not switched or current-limited, SYNC_PULSE has no series resistor, A_3V3_BKP_EN, HDRM_EN and RF_EN have no pull-down footprints, and the RTC cell has no series resistor (see [6.9](#69-rtc-backup)).
 
@@ -208,6 +208,7 @@ The CM5 itself is not part of the BOM. Upgrade paths fit the existing footprint 
 
 - **5V enable**: U701's EN/UVLO is on bacBus A_PAYLOAD_EN, R704 (100k) pulls it low. In dev builds, R726 (100k from EN to +5V_MUX) sets EN to about 2.5 V, so the 5V rail comes up whenever a source is present.
 - With R726 fitted, the EPS can still switch the rail off by actively driving A_PAYLOAD_EN low. The 2.5 V bias also reaches the bus line. Flight builds leave R726 out, so the CM5 stays off until the EPS drives A_PAYLOAD_EN high.
+- **In a stack with the EPS**, R726 doesn't hold the rail on. The EPS's own pull-down on A_PAYLOAD_EN (R812, 10k, EPS main board README v2r4, 8.) parallels R704, and the undriven line sits at about 0.42 V – below even the 0.45 V that clears a latched eFuse fault. The CM5 runs only while the EPS drives A_PAYLOAD_EN high, and every EPS reset power-cycles it, since the EPS's bacBus lines drop until its firmware restores them (EPS main board README v2r4, 14.).
 - **eFuse U701**: latch-off. Current limit about 6.6 A (R703 1k, TPS25981 datasheet SLVSGG6D, Eq. 5, p. 22) as a short-circuit backstop well above the TPS2121 limit, slew rate about 0.7 V/ms (C703 4n7, Eq. 4, p. 22), overcurrent blanking about 3.5 ms (C702 4n7, Eq. 6, p. 22). R702 (33k) sits between ITIMER and C702 for noise immunity, as TI recommends for low-voltage use (30k, p. 23; 33k is the nearest catalog value). EN/OVLO is tied to GND, OVLO is not used. A latched fault clears when EN/UVLO goes below 0.45 V or the input is removed (p. 27). PG and ~FLT are on TP702 and TP701 only, without pull-ups; on the bench, bias them with 100k to +5V_MUX.
 - Pin-compatible variants of the TPS259814L: auto-retry (TPS259814A) and with an external FET driver (TPS259813x), see datasheet rev. C, p. 3.
 - **Source selection** (U702, U704) uses the TPS2121 comparator mode with fast switchover (5 µs typical, TPS2121 datasheet p. 7). The overvoltage lockout is about 6.0 V on both 5V inputs and about 4.05 V on both 3V3 inputs. Each bus input has 22 µF at the pins (C716, C717). The selected source is reported on PMUX1_ST and PMUX2_ST (expander P5 and P6): high for the USB/PoL input, low for the bus input (p. 18). The pull-ups are on +3V3, so the status reads only while the CM5 runs.
@@ -478,7 +479,7 @@ GPIO0/1 (ID_SD/ID_SC): no fixed devices. Camera module on J302 only.
 | C703 | 4n7 | dV/dt | about 0.7 V/ms |
 | R702/C702 | 33k / 4n7 | ITIMER, overcurrent blanking | about 3.5 ms (C702); R702 for noise immunity, TI recommends 30k for low-voltage use (p. 23) |
 | R704 | 100k | EN pull-down | rail off when A_PAYLOAD_EN is not driven and R726 is not fitted |
-| R726 | 100k, dev builds | EN bias to +5V_MUX | EN about 2.5 V, 5V on from USB alone; not fitted in flight builds |
+| R726 | 100k, dev builds | EN bias to +5V_MUX | EN about 2.5 V, 5V on from USB alone with the carrier on its own; in a stack the EPS pull-down overrides it (see 6.1); not fitted in flight builds |
 
 ### 10.3. 3V3 PoL (U703, FS1603)
 
@@ -631,7 +632,7 @@ The power test points sit in one row, labelled `5VBUS|G|5VUSB` on the silkscreen
 - **PCIe lane polarity**: see 6.5.
 - **eFuse status**: U701's PG and ~FLT only reach test points. A readout is planned for v3r1 ([#95](https://codeberg.org/buildacubesat-project/bac-hardware/issues/95)).
 - **Ethernet**: 10/100 only. No magnetics on the board – the link relies on the magnetics of the switch or PC port at the other end of the cable, so the carrier side has no galvanic isolation.
-- **Payload power**: without R726 (flight builds), the CM5 is off until the EPS drives A_PAYLOAD_EN high. A latched eFuse fault is cleared by driving A_PAYLOAD_EN low (below 0.45 V) or removing power.
+- **Payload power**: without R726 (flight builds), and in any stack with the EPS, the CM5 is off until the EPS drives A_PAYLOAD_EN high. An EPS reset power-cycles the CM5 (see 6.1). A latched eFuse fault is cleared by driving A_PAYLOAD_EN low (below 0.45 V) or removing power.
 - **Button temperature range**: SW101 and SW102 (Panasonic EVQPUC02K) are rated −20 to +70 °C (EVQPU datasheet p. 1), narrower than the rest of the board. v2r1 used the C&K KMS223GP LFG, which PCBWay can't source. A side-actuated switch rated −40 to +85 °C on the same footprint is still to be found.
 - **SYNC_PULSE** reaches GPIO14 through a series resistor, which limits the current into the RP1 while the CM5 is off and other nodes drive the line.
 
