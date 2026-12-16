@@ -14,7 +14,7 @@
     zp = "frame-antenna"
     zp_bacbus = "single"           # none | single | dual: the antenna frame's bacBus cutouts (end.ANTENNA)
     [[pcb_holders]]                # optional, any number: a set of four printed holders, one per rail corner
-    size = "50mm"                  # pcb_holder_fdm.VARIANTS
+    size = "50mm"                  # pcb_holder_fdm.VARIANTS; "50mm-selftap": the bolts tap the PLA, no nuts
     top = "end zp"                 # top joint: "end zp" (below the Zp end piece), "eps bay" (below the bay), or a z
     [[pcb_clamps]]                 # optional, any number: a set of PCB Clamps (fixed + moving jaw), one per corner
     z = 30                         # a rail bolt station: the 30mm's centre (grooves z - 10 .. z + 10), the 20mm's top
@@ -88,6 +88,7 @@ class Screw:
     short_thread_ok: str = ""  # why a thread shorter than M3_ENGAGE_MIN is fine
     prefer: int | None = None  # stock length to use where it fits (else the shortest that fits)
     thread: float | None = None  # tap: usable thread from where it starts, if shorter than the drilled hole
+    runout: float | None = None  # tap: the tip may run this far past the thread's end into open space (not further)
 
 
 @dataclass
@@ -257,9 +258,11 @@ def holders(t, b):
         for k, c in enumerate(CORNERS):
             b.parts.append(Placed(f"pcb holder {i + 1} {c}", pcb_holder_fdm, v, turned(sh, k)))
         z0, z1 = sh.BoundBox.ZMin, sh.BoundBox.ZMax
-        for s in b.screws:  # rail bolts at the holder's bolt stations: into a nut in its pocket
+        for s in b.screws:  # rail bolts at the holder's bolt stations: into a nut in its pocket, or self-tapping
             if s.name.startswith("rail ") and z0 < s.start.z < z1:
                 s.kind = "nut"
+                if pcb_holder_fdm.selftap(v):  # the tip may reach the PCB groove's floor, not into the groove
+                    s.kind, s.runout = "tap", 0.0
 
 
 def clamps(t, b):
@@ -495,6 +498,8 @@ def screw(s, b, length=60.0):
         if taps and not (blocks and blocks[0][0] < taps[0][0]):
             t0, t1, into = taps[0]
             stop = next((t for t, _n in blocks if t > t1), t1 + 20.0)
+            if s.runout is not None:
+                stop = min(stop, t1 + s.runout + std.TIP_CLEAR)
             if s.thread is not None and t0 + s.thread < t1:  # drilled deeper than tapped: the thread end stops the tip
                 t1 = stop = t0 + s.thread
             room = t1 - t0
