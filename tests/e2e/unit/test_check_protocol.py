@@ -260,6 +260,18 @@ class RunHealthTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("expected exactly one start and end monitor checkpoint", result.stdout)
 
+    def test_renode_log_of_an_older_run_as_the_checkpoint_file(self):
+        frames, sbc, _ = fixture()
+        start, log = "\rE2E_CHECKPOINT start 1000 0\r\r\n", "04:52:34.4123 [INFO] eps: Machine paused.\n"
+        for name, end, code in (("wrapped", "\rE2E_CHECKPOINT end 1020 10\r\r\n", 0),
+                                ("log line before", "\r" + log + "E2E_CHECKPOINT end 1020 10\r\r\n", 0),
+                                ("split inside", "\rE2E_CHECKPOINT end 1020 9" + log + ".304120000\r\r\n", 1),
+                                ("log line after", "\rE2E_CHECKPOINT end 1020 10\r" + log + "\r\n", 0)):
+            with self.subTest(shape=name):
+                result = run_checker(frames, sbc, start + end)
+                self.assertEqual(result.returncode, code, result.stdout + result.stderr)
+                self.assertIn("malformed checkpoint line" if code else "10.000s virtual / 20.000s host", result.stdout)
+
     def test_too_short_virtual_run_fails(self):
         frames, _, log = fixture(virtual_seconds=2)
         self.assertIn("observation covers at least three publication periods",

@@ -355,8 +355,9 @@ only when deliberately rechecking an original EPS-only compatibility run.
 
 Older `candump -td` captures lack the absolute timeline and monitor checkpoints
 required for these checks; rerun the scenario to produce compatible artifacts.
-Runs from before `checkpoints.txt` existed can pass `--checkpoints renode.txt`,
-as long as no log line split a checkpoint there.
+Runs from before `checkpoints.txt` existed can pass `--checkpoints renode.txt`.
+Renode's log lines carry no carriage return, so a log line that split a
+checkpoint there fails the check.
 
 This implements the checker-hardening part of #161. The Renode 1.16.1 RTC date
 bug remains separate: a run that encounters it must fail, rather than hide it.
@@ -441,8 +442,9 @@ an early burst followed by silence, duration-scaled counts, incomplete packets,
 startup/end exclusion from timed checks, malformed boot frames through the CLI,
 delayed SBC readiness, long runs with 1.5-second HK cycles, timing boundaries,
 custom intervals, invalid and malformed checkpoints, a window taken from the
-checkpoint file and not the Renode log, the failover checks and the checker's
-command-line exit status. On Linux, lightweight process
+checkpoint file and not the Renode log, the renode.txt of an older run as the
+checkpoint file, wrapped, with a log line before or after a checkpoint and split
+inside one, the failover checks and the checker's command-line exit status. On Linux, lightweight process
 doubles also exercise the real runner's SIGINT/SIGTERM cleanup and early
 deployment-exit handling, including child processes and the monitor FIFO, a
 pause that Renode reports late, only once or not at all, a late resume, a

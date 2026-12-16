@@ -688,6 +688,7 @@ def main():
         log = fh.read()
 
     renode_log = Path(args.renode_log).read_bytes().decode("utf-8", errors="replace")
+    # Text mode ends a line at each carriage return, which the Renode monitor wraps its lines in.
     checkpoints = Path(args.checkpoints).read_text(encoding="utf-8", errors="replace")
     if args.scenario_json:
         config = json.loads(Path(args.scenario_json).read_text())
