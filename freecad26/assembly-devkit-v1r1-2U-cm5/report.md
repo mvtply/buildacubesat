@@ -20,7 +20,7 @@ Size 2U, stage dev, rails 227 mm.
 | bac-eps-heatsink-upper-18650-v1r3 | 1 | Cu-OF (CW008A) | 386.60 |
 | bac-eps-heatsink-lower-cm5-v1r2 | 1 | EN AW-6061-T6 (AlMg1SiCu) | 61.99 |
 | bac-cell-dummy-18650-v1r2 | 4 | PLA, FDM | 21.13 |
-| bac-pcb-holder-fdm-50mm-v2r2 | 8 | PLA, FDM | 6.05 |
+| bac-pcb-holder-fdm-50mm-nut-v2r2 | 8 | PLA, FDM | 6.05 |
 
 | Board | STEP | Placement |
 | :-- | :-- | :-- |

@@ -24,11 +24,11 @@ from . import pcb_clamp as pc
 
 NAME = "pcb-holder-fdm"
 TITLE = "PCB Holder FDM"
-VERSION = "v2r2"  # v2r2: adds -selftap, nut variants unchanged; v1r1: 1.05 mm joints, 10 mm off the bolt stations
-RENDER_VARIANT = "30mm"  # release render, as the PCB Clamp 30mm (Manuel 2026-12-10)
+VERSION = "v2r2"  # v2r2: adds -selftap, nut sizes renamed -nut; v1r1: 1.05 mm joints, 10 mm off the bolt stations
+RENDER_VARIANT = "30mm-nut"  # release render, as the PCB Clamp 30mm (Manuel 2026-12-10)
 SIZES = list(range(10, 101, 10))  # all ten as in v1r1 (Manuel 2026-12-09)
-SELFTAP = "-selftap"  # variant suffix: the bolt taps its own thread, no nut
-VARIANTS = [f"{n}mm" for n in SIZES] + [f"{n}mm{SELFTAP}" for n in SIZES]
+NUT, SELFTAP = "-nut", "-selftap"  # variant suffixes (Manuel 2026-12-16): a nut in a pocket | the bolt taps the PLA
+VARIANTS = [f"{n}mm{NUT}" for n in SIZES] + [f"{n}mm{SELFTAP}" for n in SIZES]
 MATERIAL = std.PLA
 
 P = dict(
@@ -44,7 +44,9 @@ def selftap(variant):
 
 
 def parse(variant):
-    n = variant.removesuffix(SELFTAP).removesuffix("mm")
+    n = variant.removesuffix(NUT).removesuffix(SELFTAP).removesuffix("mm")
+    if not variant.endswith((NUT, SELFTAP)):
+        raise ValueError(f"{NAME} {variant!r}: ends in {NUT} or {SELFTAP}, e.g. 50mm{NUT}")
     if not n.isdigit() or int(n) % P["pitch"] or int(n) <= 0:
         raise ValueError(f"{NAME} {variant!r}: a multiple of {P['pitch']:g} mm, e.g. {', '.join(VARIANTS)}")
     return int(n) // int(P["pitch"])

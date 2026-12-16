@@ -14,7 +14,7 @@
     zp = "frame-antenna"
     zp_bacbus = "single"           # none | single | dual: the antenna frame's bacBus cutouts (end.ANTENNA)
     [[pcb_holders]]                # optional, any number: a set of four printed holders, one per rail corner
-    size = "50mm"                  # pcb_holder_fdm.VARIANTS; "50mm-selftap": the bolts tap the PLA, no nuts
+    size = "50mm-nut"              # pcb_holder_fdm.VARIANTS: "<n>mm-nut", or "<n>mm-selftap" (the bolts tap the PLA)
     top = "end zp"                 # top joint: "end zp" (below the Zp end piece), "eps bay" (below the bay), or a z
     [[pcb_clamps]]                 # optional, any number: a set of PCB Clamps (fixed + moving jaw), one per corner
     z = 30                         # a rail bolt station: the 30mm's centre (grooves z - 10 .. z + 10), the 20mm's top
