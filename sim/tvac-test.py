@@ -131,13 +131,49 @@ class ArticleTests(unittest.TestCase):
             with self.subTest(link=name):
                 self.assertAlmostEqual(CFG["conductive"][name]["W_K"], 4 * 167 * 123.5e-6 / 0.03783, delta=0.01)
         factor = CFG["factors"]["rail_section"]
-        self.assertLess(factor["scale"]["low"], 86 / 123.5)
+        stations, mean = (60.3, 81.3, 123.0), 91.0
+        shares = [(stations[2] - mean) / (stations[2] - a) for a in stations[:2]]
+        least, most = (1 / (s / a + (1 - s) / stations[2]) / 123.5 for s, a in zip(shares, stations[:2]))
+        self.assertTrue(stations[0] / 123.5 <= factor["scale"]["low"] <= least)
+        self.assertTrue(most <= factor["scale"]["high"] <= mean / 123.5)
         low, high = (tvac.network(CFG, "C1", {"rail_section": end}) for end in (0.0, 1.0))
         for (a, b, g_low), (_, _, g_high) in zip(low.conductive, high.conductive):
             listed = any(set(CFG["conductive"][n]["between"]) == {a, b} for n in factor["links"])
             with self.subTest(link=(a, b)):
-                self.assertAlmostEqual(g_low / g_high, factor["scale"]["low"] if listed else 1.0)
+                ratio = factor["scale"]["low"] / factor["scale"]["high"] if listed else 1.0
+                self.assertAlmostEqual(g_low / g_high, ratio)
         self.assertEqual(low.radiative, high.radiative)
+
+    def test_the_rail_ends_follow_the_sections_of_the_cad(self):
+        block, pocket = 4 * 167 * 107e-6 / 0.0071, 4 * 167 * 41.6e-6 / 0.01182
+        spec = CFG["conductive"]["rail_ends"]["W_K"]
+        for end, contact in (("low", 0.35), ("high", 3.5)):
+            with self.subTest(end=end):
+                self.assertAlmostEqual(spec[end], 1 / (1 / contact + 1 / block + 1 / pocket), delta=0.005)
+
+    def test_only_the_rails_take_the_black_finish(self):
+        factor = CFG["factors"]["rail_finish"]
+        self.assertEqual(set(factor["links"]), {"frame_zm_shroud", "frame_mid_shroud", "frame_zp_shroud"})
+        self.assertAlmostEqual(0.88 * factor["scale"]["low"], 0.78, delta=0.001)
+        self.assertEqual(factor["scale"]["high"], 1.0)
+        for name in factor["links"]:
+            with self.subTest(link=name):
+                self.assertAlmostEqual(CFG["radiative"][name]["m2"], 4219e-6 * 0.88, delta=0.00005)
+        names = [name for name, link in CFG["radiative"].items() if tvac.applies(link, "C1")]
+        low, high = (tvac.network(CFG, "C1", {"rail_finish": end}) for end in (0.0, 1.0))
+        for name, (_, _, f_low), (_, _, f_high) in zip(names, low.radiative, high.radiative):
+            with self.subTest(link=name):
+                self.assertAlmostEqual(f_low / f_high, factor["scale"]["low"] if name in factor["links"] else 1.0)
+        self.assertEqual(low.conductive, high.conductive)
+
+    def test_the_clear_parts_take_the_clear_range(self):
+        frame = CFG["radiative"]["zp_end_frame_shroud"]["m2"]
+        self.assertAlmostEqual(frame["low"], 35e-4 * 0.5, delta=0.00006)
+        self.assertAlmostEqual(frame["high"], 35e-4 * 0.8, delta=0.00006)
+        board = CFG["radiative"]["cm5_board_end_plate"]["m2"]
+        squares = 0.086 ** 2 * 0.69
+        self.assertAlmostEqual(board["high"], squares / (1 / 0.9 + 1 / 0.8 - 1), delta=0.0001)
+        self.assertLess(board["low"], squares / (1 / 0.9 + 1 / 0.5 - 1))
 
     def test_the_runs_pass_their_configuration_to_the_criterion(self):
         for config in tvac.CONFIGS:
