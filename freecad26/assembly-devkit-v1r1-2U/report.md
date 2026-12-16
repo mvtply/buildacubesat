@@ -18,7 +18,7 @@ Size 2U, stage dev, rails 227 mm.
 | bac-eps-bay-insert-18650-v4r2 | 4 | PLA, FDM | 8.74 |
 | bac-eps-bay-insert-standoff-fdm-v3r2 | 4 | PLA, FDM | 0.29 |
 | bac-cell-dummy-18650-v1r2 | 4 | PLA, FDM | 21.13 |
-| bac-pcb-holder-fdm-50mm-v2r1 | 8 | PLA, FDM | 6.05 |
+| bac-pcb-holder-fdm-50mm-v2r2 | 8 | PLA, FDM | 6.05 |
 
 | Board | STEP | Placement |
 | :-- | :-- | :-- |

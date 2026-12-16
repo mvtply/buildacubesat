@@ -16,9 +16,10 @@ GROWTH    share of the coating that grows outward, 0..1 (default 0.5)
 FORMATS   step, stl, 3mf, fcstd (default step,fcstd). fcstd: the part file freecad26/<part>/<stem>.FCStd (finished
           sizes, the solid only, no parameters, coloured by material; written only if its geometry changed); the
           others go to OUT as bac-<part>-<variant>-<vNrM>[-<finish>]-model.<ext>. Assemblies: step,fcstd into
-          freecad26/assembly-<config>/: a FreeCAD file of links to the part files and boards/ (tracked), report.md,
-          the STEP (gitignored). Colours and STEP of assemblies start the FreeCAD GUI offscreen (FREECAD_GUI if it
-          isn't next to freecadcmd); PAINT=no skips that, REPAINT=yes colours unchanged part files too
+          freecad26/assembly-<config>/: a FreeCAD file of links to the part files and freecad26/boards/ (tracked),
+          report.md, the STEP (gitignored). Colours and STEP of assemblies start the FreeCAD GUI offscreen
+          (FREECAD_GUI if it isn't next to freecadcmd); PAINT=no skips that, REPAINT=yes colours unchanged part
+          files too
 OUT       output folder for step/stl/3mf (default ./fabrication); assemblies: the folder above assembly-<config>/
           (default ./freecad26)
 CHECK     run the part checks on the finished geometry (default yes); a variant that is released (see

@@ -8,7 +8,7 @@
     freecad26/<part>/releases/<vNrM>/dfm-report.md    and sha256sums: local only (gitignored)
     freecad26/assembly-<config>/                      linked assembly FCStd and report.md (tracked), STEP (gitignored);
                                                       structure-only configs in assembly-<config>-structure/
-    boards/                                           board STEPs and FCStds from tools/fetch_boards.py (gitignored)
+    freecad26/boards/                                 board STEPs and FCStds from tools/fetch_boards.py (gitignored)
 
 <part> is the part's release tag without its version (std.folder).
 """
@@ -23,7 +23,7 @@ from . import std
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 FREECAD = os.path.join(ROOT, f"freecad{std.FREECAD_MAJOR}")
-BOARDS = os.environ.get("BOARDS") or os.path.join(ROOT, "boards")
+BOARDS = os.environ.get("BOARDS") or os.path.join(FREECAD, "boards")
 
 
 def part_dir(family, variant):

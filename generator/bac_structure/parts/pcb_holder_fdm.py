@@ -24,13 +24,11 @@ from . import pcb_clamp as pc
 
 NAME = "pcb-holder-fdm"
 TITLE = "PCB Holder FDM"
-VERSION = "v2r2"  # v2r2: adds the -selftap variants; v1r1: 1.05 mm joints, 10 mm size 5 mm off the bolt stations
+VERSION = "v2r2"  # v2r2: adds -selftap, nut variants unchanged; v1r1: 1.05 mm joints, 10 mm off the bolt stations
 RENDER_VARIANT = "30mm"  # release render, as the PCB Clamp 30mm (Manuel 2026-12-10)
 SIZES = list(range(10, 101, 10))  # all ten as in v1r1 (Manuel 2026-12-09)
 SELFTAP = "-selftap"  # variant suffix: the bolt taps its own thread, no nut
 VARIANTS = [f"{n}mm" for n in SIZES] + [f"{n}mm{SELFTAP}" for n in SIZES]
-# the nut variants are unchanged and stay released as v2r1 until they are re-released with the -selftap ones
-VERSIONS = {f"{n}mm": "v2r1" for n in SIZES}
 MATERIAL = std.PLA
 
 P = dict(
@@ -92,5 +90,5 @@ def extra_notes(variant):
 
 
 def docs_url(variant):
-    """one release and docs page for all variants of a version: a change to one is made to all"""
-    return f"https://bac.page/{NAME}-{VERSIONS.get(variant, VERSION)}"
+    """one release and docs page for all variants: a change to one is made to all"""
+    return f"https://bac.page/{NAME}-{VERSION}"
