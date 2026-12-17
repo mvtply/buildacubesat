@@ -13,7 +13,7 @@ name: Docs
 #   _git-pages-forge-allowlist.docs  TXT    https://codeberg.org/buildacubesat-project/bac-docs.git
 #
 # The whole history is fetched because the pages take their last-updated date from it. Images are
-# in Git LFS (.gitattributes): once a page under docs/ carries one, the checkouts need `lfs: true`.
+# in Git LFS (.gitattributes), and so are the PDFs in docs/sheets/, so both checkouts fetch LFS files.
 
 on:
   pull_request:
@@ -51,6 +51,7 @@ jobs:
         uses: https://code.forgejo.org/actions/checkout@v4
         with:
           fetch-depth: 0
+          lfs: true
       - name: Check out bac-hardware
         # A plain clone: the job's token cannot read another repository, which the checkout action
         # needs. Large files are left as pointers; the pages only pull text in.
@@ -76,6 +77,7 @@ jobs:
         uses: https://code.forgejo.org/actions/checkout@v4
         with:
           fetch-depth: 0
+          lfs: true
       - name: Check out bac-hardware
         # A plain clone: the job's token cannot read another repository, which the checkout action
         # needs. Large files are left as pointers; the pages only pull text in.
