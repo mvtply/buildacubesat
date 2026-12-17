@@ -2,7 +2,7 @@
 
 Dev Kit v1 is a 2U CubeSat stack for the bench. It has four nodes – the electrical power system (EPS), two more small nodes and a large node – joined by the bacBus and held in the aluminum structure. With it you can build and flash Rocinante, the flight software, run the nodes together over CAN, and add boards of your own to the bus.
 
-It is development hardware, not flight hardware. Its boards are in testing – they carry the {{ status("TESTING") }} label, and their open items are listed on each [board page](../reference/boards/index.md). The [product page]({{ links.devkit }}) has the price and availability.
+It is development hardware, not flight hardware. Its boards are in testing – they carry the {{ status("TESTING") }} label, and their open items are listed on each [board page](../reference/boards/index.md). The [product page]({{ links.devkit }}) has the price and availability. The [product sheet]({{ links.devkit_ps }}) sums up the kit for printing or sharing.
 
 {{ placeholder("The assembled Dev Kit v1r1 on the bench", kind="Photo", ratio="16:9") }}
 
