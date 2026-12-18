@@ -2,7 +2,7 @@
 """Cross-check of one Basilisk run against Skyfield (SGP4) from the same initial state: eclipse entry and exit and pass
 rise and set over Bern, matched event by event, with the difference per day.
 
-Usage: python xcheck.py build/out/sso450-v1-low_power-7d sso450
+Usage: python xcheck.py build/out/sso525-v1-low_power-7d sso525
 """
 
 import csv

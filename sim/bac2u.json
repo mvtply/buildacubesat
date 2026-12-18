@@ -145,6 +145,7 @@
   "orbits": {
     "iss": {"alt_km": 410.0, "inc_deg": 51.6, "raan_deg": 0.0, "source": "orbit like the ISS one (study)"},
     "iss_hot": {"alt_km": 410.0, "inc_deg": 51.6, "raan_deg": 180.0, "source": "the ISS like orbit with the node placed so that the angle between the orbit plane and the Sun peaks near 74 degrees about 3.5 days after the epoch, where the orbit sees no eclipse: the hot case"},
-    "sso450": {"alt_km": 450.0, "sso": true, "ltan_h": 10.5, "source": "TN-002 and TN-003: 450 km sun synchronous; the 10:30 local time is an assumption"}
+    "sso450": {"alt_km": 450.0, "sso": true, "ltan_h": 10.5, "source": "TN-002 and TN-003: 450 km sun synchronous, the low bound of the reference orbit since #336 (shortest life, longest eclipses of the sun synchronous cases), where the study runs of run_all.sh stay; the 10:30 local time is an assumption"},
+    "sso525": {"alt_km": 525.0, "sso": true, "ltan_h": 10.5, "source": "the reference orbit of all tools (#336): 525 km sun synchronous at 97.5 deg, the SSO case of results/orbit_stats.txt; the 10:30 local time of the ascending node is an assumption until there is a launcher"}
   }
 }

@@ -108,8 +108,8 @@ const CFG = S.config;
 const EPOCH_ISO = new Date(Date.UTC(CFG.epoch_utc[0], CFG.epoch_utc[1] - 1, CFG.epoch_utc[2], CFG.epoch_utc[3], CFG.epoch_utc[4], CFG.epoch_utc[5])).toISOString();
 const POLICY = { current_fw: "Today's firmware (CM5 always on)", mcus_only: "MCUs only (CM5 never on)", cm5_passes: "CM5 only during passes", low_power: "Passes with LOW_POWER", sleep: "LOW_POWER with sleeping MCUs" };
 const POLICY_ORDER = ["current_fw", "mcus_only", "cm5_passes", "low_power", "sleep"];
-const ORBIT = { sso450: "SSO 450", iss: "ISS", iss_hot: "ISS, hot case" };
-const ORBIT_LONG = { sso450: "SSO 450 km", iss: "ISS 410 km", iss_hot: "ISS 410 km, hot case" };
+const ORBIT = { sso525: "SSO 525", sso450: "SSO 450", iss: "ISS", iss_hot: "ISS, hot case" };
+const ORBIT_LONG = { sso525: "SSO 525 km", sso450: "SSO 450 km", iss: "ISS 410 km", iss_hot: "ISS 410 km, hot case" };
 const nf = (d) => new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const loaded = new Set();
@@ -134,7 +134,7 @@ for (const r of runs) {
   const s = r.summary;
   runSel.appendChild(el("option", { value: r.tag }, `${ORBIT[s.orbit]} · ${s.panels === "v1" ? "panel v1" : "full panel"} · ${POLICY[s.policy]}${s.heater ? " · battery heater" : ""} · ${s.days} days${s.variant ? " · " + s.variant : ""}`));
 }
-const defaultRun = runs.find((r) => r.tag === "sso450-v1-low_power-7d") || runs[0];
+const defaultRun = runs.find((r) => r.tag === "sso525-v1-low_power-7d") || runs[0];
 runSel.value = defaultRun.tag;
 
 // ---------- Cesium ----------
@@ -501,8 +501,8 @@ function buildCompare() {
   const maxData = Math.max(...week.map((r) => r.summary.uhf_kB_per_day + r.summary.sband_kB_per_day), 1);
   for (const [title, f, mn, mx] of metrics) {
     const card = el("div"); card.appendChild(el("h3", {}, title)); const facets = el("div", { class: "facets" });
-    for (const o of ["sso450", "iss"]) for (const [p, h] of [["v1", false], ["v1", true], ["full", false]]) {
-      const fc = el("div", { class: "facet" }); fc.appendChild(el("h4", {}, `${o === "iss" ? "ISS" : "SSO 450"} · ${p === "v1" ? "panel v1" : "full panel"}${h ? " · battery heater" : ""}`));
+    for (const o of ["sso525", "sso450", "iss"]) for (const [p, h] of [["v1", false], ["v1", true], ["full", false]]) {
+      const fc = el("div", { class: "facet" }); fc.appendChild(el("h4", {}, `${ORBIT[o]} · ${p === "v1" ? "panel v1" : "full panel"}${h ? " · battery heater" : ""}`));
       const svgNS = "http://www.w3.org/2000/svg", W = 280, bh = 16, gap = 8, H = POLICY_ORDER.length * (bh + gap);
       const svg = document.createElementNS(svgNS, "svg"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", "100%"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", `${title}, ${o}, ${p}`);
       POLICY_ORDER.forEach((pol, k) => {

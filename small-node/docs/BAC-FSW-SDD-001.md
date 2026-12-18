@@ -1,8 +1,8 @@
 # Build a CubeSat – Flight Software Architecture
 
 **Document ID:** BAC-FSW-SDD-001
-**Version:** 0.4.10 (Draft)
-**Date:** 2026-12-16
+**Version:** 0.4.11 (Draft)
+**Date:** 2026-12-19
 **Status:** Draft – Community Review
 **License:** CC BY-SA 4.0
 
@@ -139,7 +139,7 @@ The Build a CubeSat project develops a 2U CubeSat for Low Earth Orbit (LEO) depl
 | Form Factor | 2U (227 x 100 x 100 mm) |
 | Mass Budget | ≤ 2.66 kg (per CDS Rev. 14.1 for 2U) |
 | Target Orbit | LEO |
-| Launch Target | NET 2035 |
+| Launch Target | No later than 2035 |
 | Primary Payload | Dual camera imaging (Raspberry Pi cameras) |
 | Primary Comms | UHF LoRa (868 MHz, SF12, BW 125 kHz) |
 | Secondary Comms | LTE (Blues Wireless Notecard) |
@@ -1537,6 +1537,7 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | 0.4.8 | 2026-12-07 | G. Ito | Appendix A housekeeping packet: the board temperature in 0.1 °C (`mcu_temp_dC` and `imu_temp_dC`, #297), and `sensor_stale` in its last reserved byte, set when a sensor read fails and its field repeats the last good reading (#303). |
 | 0.4.9 | 2026-12-08 | G. Ito | Section 5.5: on a bus that acknowledges nothing each CAN frame of a CSP send waits at most `CONFIG_ROCI_CSP_CAN_TX_TIMEOUT_MS` (#253), a frame given up on goes out once the bus acknowledges again, and a failed send counts twice in `can_err_count`. Section 9.4: that bound on the sender thread of the FDIR and power alerts. Appendix A: the interface the CAN counters come from. |
 | 0.4.10 | 2026-12-16 | G. Ito | Section 3.2: HkCollector also reads the CM5's CPU temperature from thermal zone 0 into `cpuTemp`, in tenths of a degree (#334). |
+| 0.4.11 | 2026-12-19 | M. Imboden | Section 2: Launch Target "No later than 2035" in place of "NET 2035" (#336). |
 
 ---
 
