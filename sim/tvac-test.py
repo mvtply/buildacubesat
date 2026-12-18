@@ -126,23 +126,11 @@ class ArticleTests(unittest.TestCase):
         frame = nodes["frame_zm"] + nodes["frame_mid"] + nodes["frame_zp"]
         self.assertAlmostEqual(frame, (521.4 - 4 * 46.2 - 67.4 - 36.8) * 0.896, delta=0.2)
 
-    def test_the_rails_conduct_through_their_profile(self):
+    def test_the_rails_conduct_through_the_harmonic_mean_of_their_section(self):
         for name in ("rails_zm_mid", "rails_mid_zp"):
             with self.subTest(link=name):
-                self.assertAlmostEqual(CFG["conductive"][name]["W_K"], 4 * 167 * 123.5e-6 / 0.03783, delta=0.01)
-        factor = CFG["factors"]["rail_section"]
-        stations, mean = (60.3, 81.3, 123.0), 91.0
-        shares = [(stations[2] - mean) / (stations[2] - a) for a in stations[:2]]
-        least, most = (1 / (s / a + (1 - s) / stations[2]) / 123.5 for s, a in zip(shares, stations[:2]))
-        self.assertTrue(stations[0] / 123.5 <= factor["scale"]["low"] <= least)
-        self.assertTrue(most <= factor["scale"]["high"] <= mean / 123.5)
-        low, high = (tvac.network(CFG, "C1", {"rail_section": end}) for end in (0.0, 1.0))
-        for (a, b, g_low), (_, _, g_high) in zip(low.conductive, high.conductive):
-            listed = any(set(CFG["conductive"][n]["between"]) == {a, b} for n in factor["links"])
-            with self.subTest(link=(a, b)):
-                ratio = factor["scale"]["low"] / factor["scale"]["high"] if listed else 1.0
-                self.assertAlmostEqual(g_low / g_high, ratio)
-        self.assertEqual(low.radiative, high.radiative)
+                self.assertAlmostEqual(CFG["conductive"][name]["W_K"], 4 * 167 * 87.8e-6 / 0.03783, delta=0.005)
+                self.assertFalse(any(name in factor["links"] for factor in CFG["factors"].values()))
 
     def test_the_rail_ends_follow_the_sections_of_the_cad(self):
         block, pocket = 4 * 167 * 107e-6 / 0.0071, 4 * 167 * 41.6e-6 / 0.01182

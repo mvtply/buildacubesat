@@ -1,5 +1,5 @@
 {
-  "_doc": "The 1U article of the February 2027 TVAC (BAC-TVAC-TN01 Issue 0.8, as #318 describes it on 2026-12-09) as a lumped network for tvac.py. 'source' gives where each value comes from or how it is derived, and 'assumption' marks what is not measured and not in the CAD values of #313 and #321 yet. A value given as low and high is an unknown interface: the prediction samples it log uniformly, and the nominal run takes the geometric mean. A factor scales every link it lists, with one draw for all of them. z positions are in the frame of the EPS bay, z = 0 on the cell axes, Zp up.",
+  "_doc": "The 1U article of the February 2027 TVAC (BAC-TVAC-TN01 Issue 0.8, as #318 describes it on 2026-12-09) as a lumped network for tvac.py. 'source' gives where each value comes from or how it is derived, and 'assumption' marks what is not measured and not in the CAD values of #313, #321 and #331 yet. A value given as low and high is an unknown interface: the prediction samples it log uniformly, and the nominal run takes the geometric mean. A factor scales every link it lists, with one draw for all of them. z positions are in the frame of the EPS bay, z = 0 on the cell axes, Zp up.",
   "boundaries": {
     "plate": {
       "C": 20.0,
@@ -75,12 +75,12 @@
     },
     "rails_zm_mid": {
       "between": ["frame_zm", "frame_mid"],
-      "W_K": 2.18,
-      "source": "four 6061 rails at 167 W/(m K) over the 37.83 mm between the two node centres, with the 123.50 mm2 of the rail profile, scaled by rail_section"
+      "W_K": 1.55,
+      "source": "four 6061 rails at 167 W/(m K) over the 37.83 mm between the two node centres, with 87.8 mm2, the harmonic mean of the section of the finished 1U rail between the pockets, z -37 to +37, over 296 slices of 0.25 mm (Structure, on #331, December 14), 0.711 of the 123.50 mm2 profile (rail v3r1 1U, chamfer edge, on #313 on December 9). The arithmetic mean of the same slices is 93.2 mm2. The dev STEP (#321, December 13) gives 87.2 and 92.3 mm2 there, with 60.3 mm2 at the bolt holes, 81.3 mm2 at the shim slot and dowel stations and 123 mm2 between them. Slices taken as isothermal overestimate the conduction a little, and so does the pocket wall at each end, from z +-37.0 to the nodes at +-37.83, which the links take at the same mean (about 2 % in series)"
     },
     "rails_mid_zp": {
       "between": ["frame_mid", "frame_zp"],
-      "W_K": 2.18,
+      "W_K": 1.55,
       "source": "as rails_zm_mid, over the 37.83 mm between these two node centres"
     },
     "bay_bolts": {
@@ -330,11 +330,6 @@
       "scale": {"low": 0.25, "high": 1.0},
       "links": ["frame_zm_shroud", "frame_mid_shroud", "frame_zp_shroud", "zp_end_frame_shroud", "cm5_board_shroud", "eps_shroud", "mcu_shroud", "bay_shroud", "hs_lower_shroud"],
       "source": "the links to the shroud are written for a black shroud, whose exchange factor is the emissivity of the article. The plan gives an aluminium mini shroud without its finish: bare inside at about 0.1, with the article at about a third of the area of the enclosure, the exchange factor drops to about a quarter (assumption until the finish is known)"
-    },
-    "rail_section": {
-      "scale": {"low": 0.65, "high": 0.72},
-      "links": ["rails_zm_mid", "rails_mid_zp"],
-      "source": "the rail profile is 123.50 mm2 (rail v3r1 1U, chamfer edge, on #313 on December 9), which the two links take, less what its holes and pockets take away along the rail. In the CAD (the dev STEP of the 1U rail sliced every 0.25 mm, on #321, December 13; finished sections are about 0.4 % larger) the 1U rail weighs 25.64 g, 83.1 mm2 on average over its 113.5 mm (0.67), and between the pockets, z -37 to +37, where the two links run, 91.0 mm2 (0.74): 60.3 mm2 at the bolt holes, 81.3 mm2 at the shim slot and dowel stations and 123 mm2 between them. Conduction along the rail goes by the harmonic mean of the section, which for these three stations around the 91.0 mm2 mean lies between 0.651 and 0.715 of the profile whatever their lengths, and slices taken as isothermal overestimate it a little. So the factor takes 0.65 to 0.72, with the low end of the review, which gave 0.65 to 0.75, until the harmonic mean of the slices themselves replaces the range"
     },
     "rail_finish": {
       "scale": {"low": 0.886, "high": 1.0},
