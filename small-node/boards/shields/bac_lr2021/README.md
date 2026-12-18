@@ -24,6 +24,12 @@ or transmit with the LR2021. SPI1 also serves carrier devices whose chip-select
 and power lifecycle must be handled before the bus is activated. `lora0` names
 the disabled radio node so follow-up work can use the mapping.
 
+The current shield declares only the radio's `cs-gpios` entry on PC4. When
+bringing up the shared bus, define the full chip-select list in the base board:
+MCP2518FD on MicroMod G12 (PB3), function board on PC4, and FRAM on PB13.
+Update the radio's `reg` chip-select index to match that list, and have the
+shield add its device without replacing the base board's chip-select list.
+
 No guessed PA/RF-switch/TCXO profile is included. Enabling the radio node without
 its required module properties fails devicetree validation. Supplying those
 properties alone is insufficient: carrier bring-up and power/deferred-init

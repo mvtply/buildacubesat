@@ -24,11 +24,11 @@ release: `mcu-micromod-processor-stm32f405-v1r1`.
 | Function-board power | PC1 | GPIO hog holds PWR_EN low |
 | CAN A/B standby | PC2 / PA1 | GPIO hogs hold both high (standby) |
 | Native CAN1 | PB8 RX, PB9 TX | Disabled; no `zephyr,canbus` chosen node |
-| CAN mux | PC13 | Metadata only; not driven |
+| CAN mux | PC13 | Metadata only; R803 holds low until firmware drives it |
 | SPI1 | PA5 SCK, PA6 MISO, PA7 MOSI | Disabled; shared by carrier and function board |
-| Carrier I2C1 | PB6 SCL, PB7 SDA | Disabled |
-| Function-board I2C2 | PB10 SCL, PB11 SDA | Disabled |
-| Carrier expander | I2C1, address 0x70 | Disabled, basic `ti,tca9538` binding |
+| I2C1 (carrier bus I2C_2) | PB6 SCL, PB7 SDA | Disabled |
+| I2C2 (function-board bus I2C_1) | PB10 SCL, PB11 SDA | Disabled |
+| Carrier expander | I2C1 (carrier bus I2C_2), address 0x70 | Disabled, basic `ti,tca9538` binding |
 | Expander reset / shared interrupt | PB0 / PB1, active low | Reset metadata; interrupt not serviced |
 
 GPIO hogs apply static levels during Zephyr GPIO initialization. They are not a
@@ -69,6 +69,12 @@ The [LR2021 shield README](../../shields/bac_lr2021/README.md) lists its pin map
   policy in coordination with #226; this definition does not implement them.
 - Bring up carrier I2C, expander, shared interrupt, RTC/FRAM, CAN chip-selects,
   transceiver standby and mux routing before enabling the full application.
+  R803 pulls CAN_MUX low, routing the MCP2518FD to CAN A and native CAN to
+  CAN B. STM32 CAN bring-up must drive PC13 high to put native CAN on CAN A
+  and the MCP2518FD on CAN B before releasing transceiver standby.
+- Define the shared SPI1 chip-select list for the MCP2518FD (G12/PB3),
+  function board (PC4) and FRAM (PB13) during carrier bring-up. Keep the
+  radio's chip-select index consistent with that list; see the shield README.
 - Validate the external TPS3813 watchdog on PB2. Keep processor **JP1 WD-BYP
   open**, its shipped state, until a window-compliant feeder is verified.
 - Validate console/clock/pin levels on hardware. STM32U5 support remains separate.
