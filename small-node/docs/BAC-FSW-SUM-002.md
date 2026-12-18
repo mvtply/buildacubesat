@@ -1,8 +1,8 @@
 # BAC-FSW-SUM-002 – Radio Node Build and Simulation Guide
 
 **Document ID:** BAC-FSW-SUM-002
-**Version:** 0.5.1 (Draft)
-**Date:** 2026-12-12
+**Version:** 0.5.2 (Draft)
+**Date:** 2026-12-18
 **Status:** Draft – Ebyte devkit bench exchange demonstrated; BAC carrier validation pending
 **License:** CC BY-SA 4.0
 
@@ -379,7 +379,10 @@ execution. A backend that becomes unavailable terminates the forwarding worker
 and marks its session `-ENODEV`; it does not spin, acknowledge queued data as
 delivered, or automatically replay it after recovery. The CSP client and node
 services stay alive. Driver recovery alone does not restart this failed session;
-an explicit node/session restart is still required.
+an explicit node restart is required. `roci_forward_start()` retains its
+`started` state after the worker stops and returns `-EALREADY` on another start
+attempt. Session restart support remains a follow-up pending the recalibration
+and reconnection policy.
 `roci_forward_get_status()` exposes queue depth, delivery/retry/error
 counters locally; this does not extend the on-wire housekeeping packet.
 
@@ -396,7 +399,7 @@ anti-replay security. Eight unanswered HELLO attempts terminate the initial hand
 depends on TX opportunities). A late ground modem will require a node/bench
 restart. There is no automatic reconnection or replay; contact scheduling and
 backoff stay with #207. Session or sequence exhaustion requires an explicit
-restart; pending commands are not automatically replayed. Finite RX windows
+node restart; pending commands are not automatically replayed. Finite RX windows
 leave status readable and give each TX attempt a receive turn before retrying,
 even when transmission takes longer than the retry timer. The non-Renode window
 is configured by `ROCI_FORWARD_RX_WINDOW_MS` (default 1000 ms); match it to the
@@ -548,3 +551,4 @@ bench validation. Renode radio modeling is discussed separately in issue #173.
 | 0.4.3 | 2026-11-17 | #248 review: enforce latch bench/test gating, detect chip resets, bound bench cache age and disable reuse operationally pending thermal validation, distinguish RX transport errors, and strengthen independent sequence and Renode regression checks. |
 | 0.5.0 | 2026-11-27 | Opt-in radio-app forwarding, unreadable RF_EN regressions and selectable-node radio/GDS simulation. |
 | 0.5.1 | 2026-12-12 | Hardware response framing/reset fixes, retained local fatal diagnostics, forwarding stop on backend loss, and Ebyte bench findings/calibration limitations. |
+| 0.5.2 | 2026-12-18 | #326 review: clarify that forwarding recovery currently requires a node restart; session restart remains a follow-up. |

@@ -113,7 +113,11 @@ lr20xx_hal_status_t lr20xx_hal_write(const void *context, const uint8_t *command
 lr20xx_hal_status_t lr20xx_hal_read(const void *context, const uint8_t *command,
 				    uint16_t command_length, uint8_t *bytes, uint16_t length)
 {
-	/* Stat1 and Stat2 precede response payload (LR2021 SPI read protocol). */
+	/* The pinned lr20xx_hal.h describes one dummy byte, but LR2021 devkit reads
+	 * place Stat1 and Stat2 before the response payload. The pinned library's
+	 * lr20xx_system_get_status() also reads them at data[0] and data[1] through
+	 * lr20xx_hal_direct_read(). Discard both status bytes here.
+	 */
 	struct spi_buf tx_buffers[] = {{.buf = (void *)zeros, .len = 2},
 				       {.buf = (void *)zeros, .len = length}};
 	struct spi_buf rx_buffers[] = {{.buf = NULL, .len = 2}, {.buf = bytes, .len = length}};
