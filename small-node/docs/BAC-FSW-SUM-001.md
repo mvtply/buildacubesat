@@ -1,8 +1,8 @@
 # BAC-FSW-SUM-001 – EPS Build, Flash and Bring-up Guide
 
 **Document ID:** BAC-FSW-SUM-001
-**Version:** 0.3.11 (Draft)
-**Date:** 2026-11-24
+**Version:** 0.3.12 (Draft)
+**Date:** 2026-12-16
 **Status:** Draft – bring-up in progress on EPS Main Board v2r4
 **License:** CC BY-SA 4.0
 
@@ -641,7 +641,8 @@ receiving nothing, so this check is worth doing. If you see the stub line,
 **Expected harmless noise on a desktop**, all of it CM5 hardware that is not
 present:
 
-- `HkCollector ... SENSOR_READ_FAIL ... INA260 / BNO086`
+- `HkCollector ... SENSOR_READ_FAIL ... BNO086`, and the same for `CPU`, with
+  `err=3` where thermal zone 0 is not `cpu-thermal` or `err=1` where there is none
 - `CamCapture ... capture failed ... cameras not initialized`
 - A one-time note about insufficient permissions for realtime task priority.
   Cosmetic; `sudo setcap 'cap_sys_nice=eip' <binary>` silences it.
@@ -774,6 +775,7 @@ by someone actually trying this end to end.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 0.3.12 | 2026-12-16 | Gui (community) | Section 9: the `SENSOR_READ_FAIL` a desktop logs, for the BNO086 and for the CPU temperature (#334), without the INA260s the v2 carrier dropped. |
 | 0.3.11 | 2026-11-24 | Gui (community) | Section 6: flashing over USB DFU without a probe, with JP801, SW801 and JP803 open, not yet tried on a v2r4, and the two paths of the MCU carrier, SWD on J102 and DFU with SW102 and SW101. |
 | 0.3.10 | 2026-11-11 | Gui (community) | Header: the date of the last revision, and the status and target for v2r4, the default build, with the v2r3.1 sample boards on board revision 2.3.1. |
 | 0.3.9 | 2026-11-10 | Gui (community) | Section 7: over USB the boot log always reads `input USB`, so the VPV case is read from bit 0 of `eps_status` in housekeeping. |

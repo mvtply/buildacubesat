@@ -1,9 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 module BacSbc {
-    @ Housekeeping telemetry collector component.
-    @ Reads the carrier's BNO086 and consolidates with MCU data forwarded
-    @ by CspBridge.  Scheduled by a rate group at 1 Hz.
+    @ Housekeeping: the carrier's BNO086 and the CM5's CPU temperature, scheduled by a 1 Hz rate group.
     active component HkCollector {
 
         # ------------------------------------------------------------------
@@ -36,8 +34,12 @@ module BacSbc {
         telemetry imuTemp: I16 \
             format "{} dC"
 
-        @ Sensors that answered on the last cycle: bit 2 BNO086; bits 0 and 1 stay unused.
+        @ Sensors that answered on the last cycle: bit 2 BNO086, bit 3 CPU; bits 0 and 1 stay unused.
         telemetry sensorStatus: U8
+
+        @ CM5 CPU temperature in deci-Celsius, from thermal zone 0.
+        telemetry cpuTemp: I16 \
+            format "{} dC"
 
         # ------------------------------------------------------------------
         # Events
@@ -59,7 +61,7 @@ module BacSbc {
             format "HkCollector: BNO086 cycle, H_INTN {} at the tick, {} reads, {} rotation vectors: {}" \
             throttle 10 every {seconds = 60}
 
-        @ A sensor read failed; errCode is the Drv.SpiStatus of the step that failed.
+        @ A sensor read failed; errCode is the Drv.SpiStatus of the failed step, 1 to 3 for the CPU (SDD).
         event SENSOR_READ_FAIL(
             sensor: string size 32,
             errCode: I32

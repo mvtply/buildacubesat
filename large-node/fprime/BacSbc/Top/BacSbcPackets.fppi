@@ -134,6 +134,11 @@ telemetry packets BacSbcPackets {
     hkCollector.imuQuatZ
   }
 
+  # Ids 12 and 19 stay unused: other layouts had them.
+  packet CpuTemp id 24 group 1 {
+    hkCollector.cpuTemp
+  }
+
   packet Camera id 14 group 1 {
     camCapture.autoCapturePeriod
     camCapture.captureCount

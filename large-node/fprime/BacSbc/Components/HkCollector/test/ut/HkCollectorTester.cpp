@@ -7,6 +7,10 @@
 
 #include "HkCollectorTester.hpp"
 
+#include <unistd.h>
+
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
 
 namespace BacSbc {
@@ -47,9 +51,19 @@ HkCollectorTester ::HkCollectorTester()
     : HkCollectorGTestBase("Tester", HkCollectorTester::MAX_HISTORY_SIZE), component("HkCollector") {
     this->initComponents();
     this->connectPorts();
+    // Each test starts with a zone at 48.312 C, so bit 3 of sensorStatus is set unless it says otherwise.
+    (void)std::snprintf(m_zoneDir, sizeof m_zoneDir, "%s", "/tmp/hkcpu.XXXXXX");
+    FW_ASSERT(::mkdtemp(m_zoneDir) != nullptr);
+    this->writeZone("type", "cpu-thermal\n");
+    this->writeZone("temp", "48312\n");
+    (void)std::snprintf(this->component.m_cpuZoneDir, sizeof this->component.m_cpuZoneDir, "%s", m_zoneDir);
 }
 
-HkCollectorTester ::~HkCollectorTester() {}
+HkCollectorTester ::~HkCollectorTester() {
+    this->removeZone("type");
+    this->removeZone("temp");
+    (void)::rmdir(m_zoneDir);
+}
 
 // Out-of-line definitions: the gtest assertion macros bind these by const
 // reference (ODR-use), which C++14 in-class constexpr members do not satisfy.
@@ -203,6 +217,26 @@ void HkCollectorTester ::queueRotationVector(I16 x, I16 y, I16 z, I16 w) {
     this->queueRotationVectors(quat, 1);
 }
 
+void HkCollectorTester ::streamCycle() {
+    this->queueRotationVector(0, 0, 0, 16384);
+    this->cycle();
+}
+
+void HkCollectorTester ::writeZone(const char* name, const char* text) {
+    char path[HkCollector::CPU_ZONE_DIR_SIZE + 8];
+    (void)std::snprintf(path, sizeof path, "%s/%s", m_zoneDir, name);
+    std::FILE* const file = std::fopen(path, "w");
+    ASSERT_NE(file, nullptr);
+    ASSERT_GE(std::fputs(text, file), 0);
+    ASSERT_EQ(std::fclose(file), 0);
+}
+
+void HkCollectorTester ::removeZone(const char* name) {
+    char path[HkCollector::CPU_ZONE_DIR_SIZE + 8];
+    (void)std::snprintf(path, sizeof path, "%s/%s", m_zoneDir, name);
+    (void)std::remove(path);
+}
+
 // ----------------------------------------------------------------------
 // Tests
 // ----------------------------------------------------------------------
@@ -214,7 +248,7 @@ void HkCollectorTester ::test_boot_and_stream() {
     this->cycle();
     ASSERT_EQ(m_releases, 1U);
     ASSERT_EQ(m_packetCount, 3U);
-    ASSERT_TLM_sensorStatus(0, 0x0);
+    ASSERT_TLM_sensorStatus(0, 0x8);
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
     ASSERT_EVENTS_IMU_CYCLE_SIZE(0);
 
@@ -238,7 +272,7 @@ void HkCollectorTester ::test_boot_and_stream() {
     ASSERT_TLM_imuQuatY(0, -2000);
     ASSERT_TLM_imuQuatZ(0, 3000);
     ASSERT_TLM_imuQuatW(0, 16384);
-    ASSERT_TLM_sensorStatus(0, 0x4);
+    ASSERT_TLM_sensorStatus(0, 0xC);
     ASSERT_TLM_imuTemp_SIZE(0);
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
     ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
@@ -269,7 +303,7 @@ void HkCollectorTester ::test_newest_report_wins() {
     ASSERT_TLM_imuQuatY(0, -1234);
     ASSERT_TLM_imuQuatZ(0, 4321);
     ASSERT_TLM_imuQuatW(0, 16384);
-    ASSERT_TLM_sensorStatus(0, 0x4);
+    ASSERT_TLM_sensorStatus(0, 0xC);
     ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::LOW, 2, 3, "3/FB 3/FB");
     ASSERT_EQ(m_packetCount, 0U);
     this->clearHistory();
@@ -281,7 +315,7 @@ void HkCollectorTester ::test_newest_report_wins() {
     ASSERT_EQ(m_reads, reads + 1U);
     ASSERT_TLM_imuQuatX(0, 55);
     ASSERT_TLM_imuQuatW(0, 88);
-    ASSERT_TLM_sensorStatus(0, 0x4);
+    ASSERT_TLM_sensorStatus(0, 0xC);
     ASSERT_EVENTS_IMU_CYCLE_SIZE(0);
 }
 
@@ -306,7 +340,7 @@ void HkCollectorTester ::test_long_packet_fragment() {
     ASSERT_TLM_imuQuatY(0, 225);
     ASSERT_TLM_imuQuatZ(0, 325);
     ASSERT_TLM_imuQuatW(0, 425);
-    ASSERT_TLM_sensorStatus(0, 0x4);
+    ASSERT_TLM_sensorStatus(0, 0xC);
     ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::LOW, 2, 26, "3/FB?05 3/05");
     ASSERT_EQ(m_packetCount, 0U);
 }
@@ -317,7 +351,7 @@ void HkCollectorTester ::test_silent_part() {
     // No event while the part could still be leaving reset
     for (U32 i = 0; i < 3; ++i) {
         this->cycle();
-        ASSERT_TLM_sensorStatus(i, 0x0);
+        ASSERT_TLM_sensorStatus(i, 0x8);
     }
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
     ASSERT_EQ(m_releases, 1U);
@@ -343,7 +377,7 @@ void HkCollectorTester ::test_silent_part() {
     this->queueRotationVector(1, 2, 3, 4);
     this->cycle();
     ASSERT_TLM_imuQuatW(0, 4);
-    ASSERT_TLM_sensorStatus(0, 0x4);
+    ASSERT_TLM_sensorStatus(0, 0xC);
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
     ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
 }
@@ -352,7 +386,7 @@ void HkCollectorTester ::test_spi_error() {
     this->bootPart();
     this->queueRotationVector(1, 2, 3, 4);
     this->cycle();
-    ASSERT_TLM_sensorStatus(0, 0x4);
+    ASSERT_TLM_sensorStatus(0, 0xC);
     this->clearHistory();
 
     // A transfer fails: its status is the event's code
@@ -363,14 +397,14 @@ void HkCollectorTester ::test_spi_error() {
     ASSERT_EVENTS_SENSOR_READ_FAIL(0, "BNO086", static_cast<I32>(Drv::SpiStatus::SPI_WRITE_ERR));
     ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::LOW, 1, 0, "");
     ASSERT_TLM_imuQuatW_SIZE(0);
-    ASSERT_TLM_sensorStatus(0, 0x0);
+    ASSERT_TLM_sensorStatus(0, 0x8);
     this->clearHistory();
 
     // The bus recovers: the waiting report goes out, with no Set Feature for one failed cycle
     m_spiOk = true;
     this->cycle();
     ASSERT_TLM_imuQuatW(0, 8);
-    ASSERT_TLM_sensorStatus(0, 0x4);
+    ASSERT_TLM_sensorStatus(0, 0xC);
     ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
     ASSERT_EQ(m_setFeatures, 1U);
 }
@@ -424,7 +458,7 @@ void HkCollectorTester ::test_report_after_tick() {
     this->cycle();
     ASSERT_TLM_imuQuatX(0, 7);
     ASSERT_TLM_imuQuatW(0, 10);
-    ASSERT_TLM_sensorStatus(0, 0x4);
+    ASSERT_TLM_sensorStatus(0, 0xC);
     ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
     ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
     ASSERT_EVENTS_IMU_CYCLE_SIZE(0);
@@ -467,7 +501,7 @@ void HkCollectorTester ::test_restream_after_silence() {
     this->queueRotationVector(5, 6, 7, 8);
     this->cycle();
     ASSERT_TLM_imuQuatW(0, 8);
-    ASSERT_TLM_sensorStatus(0, 0x4);
+    ASSERT_TLM_sensorStatus(0, 0xC);
     ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
     ASSERT_EQ(m_setFeatures, 2U);
 }
@@ -546,7 +580,7 @@ void HkCollectorTester ::test_wrong_channel() {
     ASSERT_EVENTS_IMU_CYCLE(0, Fw::Logic::LOW, 3, 0, "2/FC 3/FB?01 -");
     ASSERT_TLM_imuQuatX_SIZE(0);
     ASSERT_TLM_imuQuatW_SIZE(0);
-    ASSERT_TLM_sensorStatus(0, 0x0);
+    ASSERT_TLM_sensorStatus(0, 0x8);
     ASSERT_EQ(m_packetCount, 0U);
 }
 
@@ -586,6 +620,136 @@ void HkCollectorTester ::test_cycle_throttle() {
     this->setTestTime(Fw::Time(TimeBase::TB_WORKSTATION_TIME, 0, 1061, 0));
     this->cycle();
     ASSERT_EVENTS_IMU_CYCLE_SIZE(1);
+}
+
+void HkCollectorTester ::test_cpu_temp() {
+    this->bootPart();
+    this->streamCycle();
+    ASSERT_TLM_cpuTemp_SIZE(1);
+    ASSERT_TLM_cpuTemp(0, 483);
+    ASSERT_TLM_sensorStatus(0, 0xC);
+    ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
+
+    // Halves away from zero, and the widest values that round into I16
+    const char* const texts[] = {"48350\n", "-5250\n", "-5249", "0\n", "3276749\n", "-3276849\n"};
+    const I16 tenths[] = {484, -53, -52, 0, 32767, -32768};
+    for (U32 i = 0; i < 6U; ++i) {
+        this->writeZone("temp", texts[i]);
+        this->clearHistory();
+        this->streamCycle();
+        ASSERT_TLM_cpuTemp_SIZE(1);
+        ASSERT_TLM_cpuTemp(0, tenths[i]);
+        ASSERT_TLM_sensorStatus(0, 0xC);
+        ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
+    }
+}
+
+void HkCollectorTester ::test_cpu_temp_missing() {
+    this->bootPart();
+    this->removeZone("temp");
+    this->streamCycle();
+    ASSERT_TLM_cpuTemp_SIZE(0);
+    ASSERT_TLM_sensorStatus(0, 0x4);
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(1);
+    ASSERT_EVENTS_SENSOR_READ_FAIL(0, "CPU", 1);
+    ASSERT_EVENTS_SENSOR_READ_OK_SIZE(0);
+
+    // Still missing: no second event
+    this->clearHistory();
+    this->streamCycle();
+    ASSERT_TLM_cpuTemp_SIZE(0);
+    ASSERT_TLM_sensorStatus(0, 0x4);
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
+
+    // Back: the reading resumes, and the next loss logs again
+    this->writeZone("temp", "51000\n");
+    this->clearHistory();
+    this->streamCycle();
+    ASSERT_TLM_cpuTemp(0, 510);
+    ASSERT_TLM_sensorStatus(0, 0xC);
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
+    ASSERT_EVENTS_SENSOR_READ_OK_SIZE(1);
+    this->removeZone("temp");
+    this->clearHistory();
+    this->streamCycle();
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(1);
+    ASSERT_EVENTS_SENSOR_READ_FAIL(0, "CPU", 1);
+}
+
+void HkCollectorTester ::test_cpu_temp_garbage() {
+    this->bootPart();
+    // The last is longer than the line buffer, and its first 31 characters would read as 48312
+    const char* const texts[] = {"abc\n",     "48312abc\n",  "48 312\n", "\n", "", "3276750\n", "-3276850\n",
+                                 "99999999999999999999\n", "                          483125\n"};
+    for (const char* text : texts) {
+        // A good read first, so each one starts a failure of its own
+        this->writeZone("temp", "48312\n");
+        this->streamCycle();
+        this->writeZone("temp", text);
+        this->clearHistory();
+        this->streamCycle();
+        ASSERT_TLM_cpuTemp_SIZE(0);
+        ASSERT_TLM_sensorStatus(0, 0x4);
+        ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(1);
+        ASSERT_EVENTS_SENSOR_READ_FAIL(0, "CPU", 2);
+    }
+}
+
+void HkCollectorTester ::test_cpu_zone_not_cpu() {
+    this->writeZone("type", "x86_pkg_temp\n");
+    this->cycle();
+    ASSERT_TLM_cpuTemp_SIZE(0);
+    ASSERT_TLM_sensorStatus(0, 0x0);
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(1);
+    ASSERT_EVENTS_SENSOR_READ_FAIL(0, "CPU", 3);
+
+    // The type was read: a zone that changes it later stays another zone
+    this->writeZone("type", "cpu-thermal\n");
+    this->clearHistory();
+    this->cycle();
+    ASSERT_TLM_cpuTemp_SIZE(0);
+    ASSERT_TLM_sensorStatus(0, 0x0);
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
+}
+
+void HkCollectorTester ::test_cpu_zone_late() {
+    this->removeZone("type");
+    this->removeZone("temp");
+    this->cycle();
+    ASSERT_TLM_cpuTemp_SIZE(0);
+    ASSERT_TLM_sensorStatus(0, 0x0);
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(1);
+    ASSERT_EVENTS_SENSOR_READ_FAIL(0, "CPU", 1);
+
+    // A type that reads empty is tried again, not taken for another zone
+    this->writeZone("type", "");
+    this->writeZone("temp", "40000\n");
+    this->clearHistory();
+    this->cycle();
+    ASSERT_TLM_cpuTemp_SIZE(0);
+    ASSERT_TLM_sensorStatus(0, 0x0);
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
+
+    this->writeZone("type", "cpu-thermal\n");
+    this->clearHistory();
+    this->cycle();
+    ASSERT_TLM_cpuTemp(0, 400);
+    ASSERT_TLM_sensorStatus(0, 0x8);
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(0);
+}
+
+void HkCollectorTester ::test_cpu_and_imu_fail() {
+    m_alive = false;
+    this->removeZone("type");
+    this->removeZone("temp");
+    for (U32 i = 0; i < 5U; ++i) {
+        this->cycle();
+        ASSERT_TLM_sensorStatus(i, 0x0);
+    }
+    ASSERT_EVENTS_SENSOR_READ_FAIL_SIZE(2);
+    ASSERT_EVENTS_SENSOR_READ_FAIL(0, "CPU", 1);
+    ASSERT_EVENTS_SENSOR_READ_FAIL(1, "BNO086", static_cast<I32>(Drv::SpiStatus::SPI_CONFIG_ERR));
 }
 
 }  // namespace BacSbc

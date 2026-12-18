@@ -1,9 +1,9 @@
 # BacSbc::HkCollector
 
 Housekeeping collector. Periodically reads the carrier's BNO086 IMU over SPI and
-publishes its rotation vector (quaternion) over SHTP / SH-2 as F Prime telemetry.
-The v2 carrier has no power monitor of its own, so the INA260 reads of v1r1 are
-gone.
+publishes its rotation vector (quaternion) over SHTP / SH-2 as F Prime telemetry,
+and the CM5's CPU temperature from the kernel's thermal zone 0. The v2 carrier
+has no power monitor of its own, so the INA260 reads of v1r1 are gone.
 
 ## Hardware notes
 
@@ -63,6 +63,21 @@ the unit tests and is validated on the carrier.
 The BNO086 SH-2 firmware exposes no ambient-temperature report alongside the
 rotation vector, so the `imuTemp` channel is left reserved and is never sent. See #86.
 
+### CM5 CPU temperature
+
+Each cycle reads `/sys/class/thermal/thermal_zone0/temp`, millidegrees Celsius,
+and sends it as `cpuTemp` in tenths of a degree, rounded, in a packet of its own
+(`CpuTemp`, id 24). Zone 0 is the CPU on the CM5 today; its `type` is read once, and a
+zone 0 that is not `cpu-thermal` is never sent as the CPU, which catches a kernel
+that numbers its zones another way. Until the `type` file opens and holds a line,
+it is tried again each cycle. SENSOR_READ_FAIL for `CPU` carries:
+
+| errCode | Meaning |
+|---|---|
+| 1 | a file of thermal zone 0 does not open, or its `type` reads empty |
+| 2 | `temp` holds no temperature, one I16 cannot hold in tenths, or a line of 31 characters or more |
+| 3 | zone 0 is not `cpu-thermal` |
+
 ## Port Descriptions
 | Name | Description |
 |---|---|
@@ -74,7 +89,8 @@ rotation vector, so the `imuTemp` channel is left reserved and is never sent. Se
 | Name | Description |
 |---|---|
 | imuQuatW / imuQuatX / imuQuatY / imuQuatZ | BNO086 rotation vector (Q14) |
-| sensorStatus | Sensors that answered on the last cycle: bit 2 BNO086; bits 0 and 1, the INA260s of v1r1, stay unused |
+| cpuTemp | CM5 CPU temperature in tenths of a degree Celsius, from thermal zone 0 |
+| sensorStatus | Sensors that answered on the last cycle: bit 2 BNO086, bit 3 CPU temperature; bits 0 and 1, the INA260s of v1r1, stay unused |
 
 A sensor that does not answer sends none of its channels, so the ground sees
 no value instead of a zero that reads like a measurement; `sensorStatus` says
@@ -90,3 +106,4 @@ stops answering.
 | 2026-11 | BNO086 over SPI1 with H_INTN, NRST and PS0/WAKE on GPIO; `schedIn` async; three settle cycles |
 | 2026-11 | From the bench on the v2r1 carrier: one transfer per packet, a wait for the stream's next report, the Set Feature again only after a reset complete or three empty cycles, IMU_CYCLE |
 | 2026-11 | IMU_CYCLE only for a cycle with no rotation vector or other than one read, ten a minute at most (#258) |
+| 2026-12 | CM5 CPU temperature from thermal zone 0 as `cpuTemp`, bit 3 of `sensorStatus`, its zone type read once (#334) |

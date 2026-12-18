@@ -10,15 +10,32 @@
 #include <Fw/Buffer/Buffer.hpp>
 #include <Fw/Types/Assert.hpp>
 #include <Fw/Types/String.hpp>
+#include <Os/File.hpp>
 #include <Os/Task.hpp>
+#include <cmath>
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
 namespace BacSbc {
 
 namespace {
 // Bits 0 and 1 were the INA260s of v1r1 and stay unused.
 constexpr U8 SENSOR_BNO086 = 0x4U;
-constexpr U8 SENSORS_ALL = SENSOR_BNO086;
+constexpr U8 SENSOR_CPU = 0x8U;
+constexpr U8 SENSORS_ALL = SENSOR_BNO086 | SENSOR_CPU;
+
+// The kernel gives the zone's temperature in millidegrees Celsius.
+constexpr char CPU_ZONE_DIR[] = "/sys/class/thermal/thermal_zone0";
+constexpr char CPU_ZONE_TYPE[] = "cpu-thermal";
+constexpr FwSizeType CPU_LINE_SIZE = 32;
+// The widest values that still round into I16 tenths.
+constexpr long CPU_MILLI_MIN = -3276849L;
+constexpr long CPU_MILLI_MAX = 3276749L;
+// errCode of SENSOR_READ_FAIL for the CPU.
+constexpr I32 CPU_NO_FILE = 1;
+constexpr I32 CPU_NO_VALUE = 2;
+constexpr I32 CPU_NOT_CPU = 3;
 
 // SHTP and SH-2 (CEVA SH-2 Reference Manual, BNO08X datasheet).
 constexpr U8 SHTP_CH_EXECUTABLE = 1;
@@ -82,7 +99,11 @@ HkCollector ::HkCollector(const char* compName)
       m_imuVectors(0),
       m_imuTrace{},
       m_imuTraceLen(0),
-      m_sensorStatus(SENSORS_ALL) {}
+      m_cpuZoneDir{},
+      m_cpuZone(CpuZone::UNREAD),
+      m_sensorStatus(SENSORS_ALL) {
+    (void)std::snprintf(m_cpuZoneDir, sizeof m_cpuZoneDir, "%s", CPU_ZONE_DIR);
+}
 
 // ------------------------------------------------------------------
 // Sensor reads
@@ -99,11 +120,16 @@ void HkCollector::readSensors() {
         this->tlmWrite_imuQuatZ(m_imuQuatZ);
         m_imuSettleCycles = 0;
     }
+    const I32 cpuCode = this->readCpuTemp();
 
-    const U8 status = (imuStatus == Drv::SpiStatus::SPI_OK) ? SENSOR_BNO086 : static_cast<U8>(0U);
+    const U8 status = static_cast<U8>(((imuStatus == Drv::SpiStatus::SPI_OK) ? SENSOR_BNO086 : 0U) |
+                                      ((cpuCode == 0) ? SENSOR_CPU : 0U));
     this->tlmWrite_sensorStatus(status);
+    this->reportFailure(cpuCode, status, SENSOR_CPU, "CPU");
     if (m_imuSettleCycles > 0) {
         --m_imuSettleCycles;
+        // A BNO086 still leaving reset has not failed yet.
+        m_sensorStatus = static_cast<U8>(status | SENSOR_BNO086);
         return;
     }
     this->reportFailure(static_cast<I32>(imuStatus.e), status, SENSOR_BNO086, "BNO086");
@@ -111,6 +137,50 @@ void HkCollector::readSensors() {
         this->log_DIAGNOSTIC_SENSOR_READ_OK();
     }
     m_sensorStatus = status;
+}
+
+I32 HkCollector::readCpuTemp() {
+    char line[CPU_LINE_SIZE];
+    if (m_cpuZone == CpuZone::UNREAD) {
+        // A type that read nothing is no sign of another zone.
+        if (!this->readZoneLine("type", line, sizeof line) || (line[0] == '\0')) {
+            return CPU_NO_FILE;
+        }
+        m_cpuZone = (std::strcmp(line, CPU_ZONE_TYPE) == 0) ? CpuZone::CPU : CpuZone::OTHER;
+    }
+    if (m_cpuZone == CpuZone::OTHER) {
+        return CPU_NOT_CPU;
+    }
+    if (!this->readZoneLine("temp", line, sizeof line)) {
+        return CPU_NO_FILE;
+    }
+    // Out of range also covers the LONG_MIN and LONG_MAX of an overflow.
+    char* end = nullptr;
+    const long milliC = std::strtol(line, &end, 10);
+    if ((end == line) || (*end != '\0') || (milliC < CPU_MILLI_MIN) || (milliC > CPU_MILLI_MAX)) {
+        return CPU_NO_VALUE;
+    }
+    this->tlmWrite_cpuTemp(static_cast<I16>(std::lround(static_cast<double>(milliC) / 100.0)));
+    return 0;
+}
+
+bool HkCollector::readZoneLine(const char* name, char* line, FwSizeType size) {
+    char path[CPU_ZONE_DIR_SIZE + 8];
+    const int length = std::snprintf(path, sizeof path, "%s/%s", m_cpuZoneDir, name);
+    FW_ASSERT((length > 0) && (static_cast<FwSizeType>(length) < sizeof path), length);
+    Os::File file;
+    if (file.open(path, Os::File::OPEN_READ) != Os::File::OP_OK) {
+        return false;
+    }
+    // readline fails on a line longer than the buffer, which then reads as empty.
+    FwSizeType got = size - 1;
+    if (file.readline(reinterpret_cast<U8*>(line), got, Os::File::WAIT) != Os::File::OP_OK) {
+        got = 0;
+    }
+    file.close();
+    line[got] = '\0';
+    line[std::strcspn(line, "\n")] = '\0';
+    return true;
 }
 
 void HkCollector::reportFailure(I32 code, U8 status, U8 bit, const char* sensor) {

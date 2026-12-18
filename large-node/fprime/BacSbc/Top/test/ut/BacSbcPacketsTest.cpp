@@ -51,11 +51,13 @@ struct Ids : BacSbc::CspBridgeComponentBase {
     }
 };
 
-// The ids of HkCollector's IMU channels, protected the same way.
-struct ImuIds : BacSbc::HkCollectorComponentBase {
+// The ids of HkCollector's channels, protected the same way.
+struct HkIds : BacSbc::HkCollectorComponentBase {
     static FwChanIdType quatW() { return base() + CHANNELID_IMUQUATW; }
 
     static FwChanIdType temp() { return base() + CHANNELID_IMUTEMP; }
+
+    static FwChanIdType cpuTemp() { return base() + CHANNELID_CPUTEMP; }
 
   private:
     static FwChanIdType base() { return static_cast<FwChanIdType>(BacSbc::BaseIds::BacSbc_hkCollector); }
@@ -217,9 +219,21 @@ TEST(Packets, HousekeepingAgainEveryMaxWithItsOwnTime) {
 }
 
 TEST(Packets, ImuTempInNoPacket) {
-    ASSERT_FALSE(packetsOf(ImuIds::quatW()).empty());
-    ASSERT_TRUE(packetsOf(ImuIds::temp()).empty());
-    ASSERT_TRUE(omitted(ImuIds::temp()));
+    ASSERT_FALSE(packetsOf(HkIds::quatW()).empty());
+    ASSERT_TRUE(packetsOf(HkIds::temp()).empty());
+    ASSERT_TRUE(omitted(HkIds::temp()));
+}
+
+TEST(Packets, CpuTempAlone) {
+    // A failed read writes nothing, so no other channel can send its zero.
+    const std::set<FwTlmPacketizeIdType> packets = packetsOf(HkIds::cpuTemp());
+    ASSERT_EQ(packets.size(), 1U);
+    const Svc::TlmPacketizerPacketList& set = BacSbc::BacSbc_BacSbcPacketsTlmPackets::packetList;
+    for (FwChanIdType p = 0; p < set.numEntries; p++) {
+        if (set.list[p]->id == *packets.begin()) {
+            ASSERT_EQ(set.list[p]->numEntries, 1U);
+        }
+    }
 }
 
 }  // namespace

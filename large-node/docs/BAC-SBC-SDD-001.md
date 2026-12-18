@@ -229,10 +229,17 @@ Collects housekeeping telemetry from:
 - The carrier's BNO086 (orientation), on SPI1 CE0. The v2 carrier has no power monitor of its own, so the
   INA260 reads of v1r1 are gone. The EPS measures the 3V3 and 5V rails, but its housekeeping carries only
   their enable and PGOOD bits; a reading out of limits comes as `MCU_POWER_ALERT`
+- The CM5's CPU temperature, from the kernel's thermal zone 0
 
 Scheduled by the 1 Hz rate group. Publishes telemetry channels for downlink.
 
-- **sensorStatus**: bit 2 the BNO086; bits 0 and 1, the INA260s of v1r1, stay unused
+- **sensorStatus**: bit 2 the BNO086, bit 3 the CPU temperature; bits 0 and 1, the INA260s of v1r1, stay unused
+- **CPU temperature**: each cycle reads `/sys/class/thermal/thermal_zone0/temp`, in millidegrees Celsius, and
+  sends `cpuTemp` in tenths of a degree, rounded, the unit of `imuTemp`. The zone's `type` is read once it
+  holds a line, and a zone 0 that is not `cpu-thermal` is never sent as the CPU, which catches a kernel that
+  numbers its zones another way. `SENSOR_READ_FAIL` for `CPU` carries 1 when a file of the zone does not open
+  or its `type` reads empty, 2 when `temp` holds no temperature that fits I16 in tenths, 3 when zone 0 is not
+  `cpu-thermal`
 - **BNO086** (SH-2 over SHTP on SPI): HkCollector talks to the part itself, with no kernel driver. `imuSpi`
   (`Drv.LinuxSpiDriver`, `/dev/spidev1.0`, mode 3, 1 MHz) carries the transfers; `imuInt`, `imuReset` and
   `imuWake` (`Drv.LinuxGpioDriver` on `gpiochip0`) are H_INTN (GPIO12), NRST (GPIO16) and PS0/WAKE (GPIO24).
@@ -250,7 +257,7 @@ Scheduled by the 1 Hz rate group. Publishes telemetry channels for downlink.
   vectors, which the part sends now and then, is a normal cycle
 - **Threading**: `schedIn` is async, so the transfers run on HkCollector's own thread, one cycle at a time
   with `POLL_SENSORS`, and a tick the queue cannot take is dropped
-- **FPP model**: commands (RESET, POLL_SENSORS), telemetry (imuQuat[W/X/Y/Z], imuTemp, sensorStatus),
+- **FPP model**: commands (RESET, POLL_SENSORS), telemetry (imuQuat[W/X/Y/Z], imuTemp, sensorStatus, cpuTemp),
   events (SENSOR_READ_OK, SENSOR_READ_FAIL, IMU_CYCLE), ports (schedIn, imuSpi, imuInt, imuReset, imuWake,
   pingIn/pingOut)
 
@@ -390,12 +397,14 @@ connects to the deployment via the ComCcsds subtopology components.
 - **Uplink**: fprime-gds → FrameAccumulator → TcDeframer → SpacePacketDeframer → FprimeRouter → CommandDispatcher → target component
 - **Downlink**: TlmSend/EventManager → ComQueue → SpacePacketFramer → TmFramer → ComStub → fprime-gds
 - **Telemetry packets**: `CdhCore.tlmSend` is a `Svc.TlmPacketizer` (`BacSbc/RociConfig/CdhCoreTlmConfig.fpp`)
-  with the packet set of `BacSbc/Top/BacSbcPackets.fppi`: twenty-one packets by subsystem. A packet goes out
+  with the packet set of `BacSbc/Top/BacSbcPackets.fppi`: twenty-two packets by subsystem. A packet goes out
   whole, with the time of its newest channel and a channel never written as 0. So each small node's
   housekeeping and its heartbeat count have packets apart (`EpsNode` and `EpsHeartbeat`, the same for MCU 1
   and 2), and a heartbeat never sends old or zeroed housekeeping under its own time; and the BNO086 has a
-  packet of its own (`Imu`) and `sensorStatus` another (`Sensors`, with the SPI byte count of `imuSpi`): a
-  silent sensor writes none of its channels and its packet never goes out. A unit test runs the packet set
+  packet of its own (`Imu`), the CPU temperature another (`CpuTemp`) and `sensorStatus` a third (`Sensors`,
+  with the SPI byte count of `imuSpi`): a silent sensor writes none of its channels, so its packet never
+  carries a zero. Nothing goes out before its first reading, and after its last one that reading goes out
+  again every 10 cycles, under its own time. A unit test runs the packet set
   through the `TlmPacketizer` of the pinned F Prime (`BacSbc/Top/test/ut`). Every group starts as
   `ON_CHANGE_MIN_OR_EVERY_MAX` with
   minimum 0 and maximum 10: a packet goes out on the 1 Hz cycle after one of its channels is written, and

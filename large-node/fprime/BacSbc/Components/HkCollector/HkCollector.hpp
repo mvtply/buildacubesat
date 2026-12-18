@@ -19,9 +19,15 @@ extern "C" {
 namespace BacSbc {
 
 class HkCollector final : public HkCollectorComponentBase {
+    // The unit tests give the CPU temperature a thermal zone of their own.
+    friend class HkCollectorTester;
+
   public:
     //! Room of the IMU_CYCLE trace: ten entries of eight characters, their spaces and the terminator.
     static constexpr FwSizeType IMU_TRACE_SIZE = 96;
+
+    //! Room of the path of the CPU's thermal zone directory.
+    static constexpr FwSizeType CPU_ZONE_DIR_SIZE = 128;
 
     //! Construct HkCollector component.
     //! @param compName  component instance name
@@ -46,11 +52,17 @@ class HkCollector final : public HkCollectorComponentBase {
                         U32 key               //!< The key value
                         ) override;
 
-    //! Read the BNO086 and write its telemetry when it answered.
+    //! Read the BNO086 and the CPU temperature, and write the telemetry of each that answered.
     void readSensors();
 
     //! Log SENSOR_READ_FAIL when the sensor of bit stopped answering this cycle.
     void reportFailure(I32 code, U8 status, U8 bit, const char* sensor);
+
+    //! Write cpuTemp from the CPU's thermal zone; 0 when written, else the errCode of SENSOR_READ_FAIL.
+    I32 readCpuTemp();
+
+    //! A file's first line in the CPU's thermal zone, empty when too long; false when it does not open.
+    bool readZoneLine(const char* name, char* line, FwSizeType size);
 
     //! One BNO086 cycle: release once, drain, enable the rotation vector; SPI_OK when one arrived.
     Drv::SpiStatus pollImu();
@@ -132,6 +144,11 @@ class HkCollector final : public HkCollectorComponentBase {
     U8 m_imuVectors;
     char m_imuTrace[IMU_TRACE_SIZE];
     FwSizeType m_imuTraceLen;
+
+    // CM5 CPU temperature: its thermal zone, and the type of the zone once it was read.
+    enum class CpuZone : U8 { UNREAD, CPU, OTHER };
+    char m_cpuZoneDir[CPU_ZONE_DIR_SIZE];
+    CpuZone m_cpuZone;
 
     // sensorStatus of the last cycle, so each failure logs once, on its edge.
     U8 m_sensorStatus;

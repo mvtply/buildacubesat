@@ -76,6 +76,36 @@ TEST(Commands, ResetAndPoll) {
     tester.test_commands();
 }
 
+TEST(CpuTemp, Reads) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_cpu_temp();
+}
+
+TEST(CpuTemp, Missing) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_cpu_temp_missing();
+}
+
+TEST(CpuTemp, Garbage) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_cpu_temp_garbage();
+}
+
+TEST(CpuTemp, NotCpuZone) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_cpu_zone_not_cpu();
+}
+
+TEST(CpuTemp, LateZone) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_cpu_zone_late();
+}
+
+TEST(CpuTemp, FailsWithTheImu) {
+    BacSbc::HkCollectorTester tester;
+    tester.test_cpu_and_imu_fail();
+}
+
 int main(int argc, char** argv) {
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();

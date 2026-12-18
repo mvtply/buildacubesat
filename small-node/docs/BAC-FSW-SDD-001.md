@@ -1,8 +1,8 @@
 # Build a CubeSat – Flight Software Architecture
 
 **Document ID:** BAC-FSW-SDD-001
-**Version:** 0.4.9 (Draft)
-**Date:** 2026-12-08
+**Version:** 0.4.10 (Draft)
+**Date:** 2026-12-16
 **Status:** Draft – Community Review
 **License:** CC BY-SA 4.0
 
@@ -379,7 +379,7 @@ For the Dev Kit the SBC holds the OBC role. The OBC is a role, not a node: small
 
 | Component | Function | Status |
 |-----------|----------|--------|
-| HkCollector | Reads the BNO086 IMU rotation vector (quaternion) over SHTP / SH-2 on SPI1 and publishes it as F Prime telemetry; the v2 carrier has no power monitor of its own | BNO086 rotation-vector read implemented and tested against a simulated part. `imuTemp` is reserved (the SH-2 rotation-vector report carries no ambient temperature). The reads on the v2 carrier are a hardware-validation item (the dev board has no BNO086). |
+| HkCollector | Reads the BNO086 IMU rotation vector (quaternion) over SHTP / SH-2 on SPI1, and the CM5's CPU temperature from thermal zone 0 (`cpuTemp`, tenths of a degree), and publishes them as F Prime telemetry; the v2 carrier has no power monitor of its own | BNO086 rotation-vector read implemented and tested against a simulated part, the CPU temperature against a zone of the tests. `imuTemp` is reserved (the SH-2 rotation-vector report carries no ambient temperature). The reads on the v2 carrier are a hardware-validation item (the dev board has no BNO086). |
 | CamCapture | Dual CSI camera control (capture, set-camera) modeled around libcamera | Modeled (component, commands, telemetry, dual Primary/Secondary cameras), but the libcamera initialization and capture sequence are not yet implemented (scaffold). |
 
 ### 3.3 MCU-1 – Microcontroller Unit 1
@@ -1536,6 +1536,7 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | 0.4.7 | 2026-11-27 | Tiago Cabrita | §3 MCU-1: optional radio-app stream forwarding, provisional CSP port and queue/delivery semantics; selectable-node radio/GDS simulation in SUM-002. |
 | 0.4.8 | 2026-12-07 | G. Ito | Appendix A housekeeping packet: the board temperature in 0.1 °C (`mcu_temp_dC` and `imu_temp_dC`, #297), and `sensor_stale` in its last reserved byte, set when a sensor read fails and its field repeats the last good reading (#303). |
 | 0.4.9 | 2026-12-08 | G. Ito | Section 5.5: on a bus that acknowledges nothing each CAN frame of a CSP send waits at most `CONFIG_ROCI_CSP_CAN_TX_TIMEOUT_MS` (#253), a frame given up on goes out once the bus acknowledges again, and a failed send counts twice in `can_err_count`. Section 9.4: that bound on the sender thread of the FDIR and power alerts. Appendix A: the interface the CAN counters come from. |
+| 0.4.10 | 2026-12-16 | G. Ito | Section 3.2: HkCollector also reads the CM5's CPU temperature from thermal zone 0 into `cpuTemp`, in tenths of a degree (#334). |
 
 ---
 
