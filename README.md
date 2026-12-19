@@ -101,7 +101,7 @@ Manufacturing files are attached to each part's release. The parts dated 2026-12
 | – | PCB Mezzanine with Standoff Mount | `TESTING` | [pcb-daughter-standoff-mount-v3r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-daughter-standoff-mount-v3r1) (pre-release) | v3r1 | 2026-01-22 | STEP, DXF, PDF |
 | – | PCB Mezzanine with Rail Mount | `TESTING` | [pcb-daughter-rail-mount-v3r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-daughter-rail-mount-v3r2) (pre-release) | v3r2 | 2026-01-22 | STEP, DXF, PDF |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/pcb-clamp-v2r1/bac-pcb-clamp-v2r1-render.webp) | PCB Clamp | `TESTING` | [pcb-clamp-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-clamp-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP and PDF per jaw (30mm and 20mm), ordering (PCBWay); for Rail v3r1 |
-| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/pcb-holder-fdm-v2r2/bac-pcb-holder-fdm-v2r2-render.webp) | PCB Holder FDM | `TESTING` | [pcb-holder-fdm-v2r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-fdm-v2r2) (pre-release) | v2r2 | 2026-12-16 | STEP, PDF, 3MF and STL, 10 to 100 mm, with nut pockets (`-nut`) or self-tapping (`-selftap`) |
+| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/pcb-holder-fdm-v2r2/bac-pcb-holder-fdm-v2r2-render.webp) | PCB Holder FDM | `TESTING` | [pcb-holder-fdm-v2r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-fdm-v2r2) (pre-release) | v2r2 | 2026-12-19 | STEP, PDF, 3MF and STL, 10 to 100 mm, with nut pockets (`-nut`) or self-tapping (`-selftap`) |
 
 ### Inhibits
 
@@ -154,7 +154,7 @@ Per part:
 | EPS Heatsink Lower CM5 | v1r2 | 6061-T6 | 62.0 |
 | PCB Clamp 30mm, fixed / moving jaw | v2r1 | 6061-T6 | 4.61 / 3.06 |
 | PCB Clamp 20mm, fixed / moving jaw | v2r1 | 6061-T6 | 2.98 / 2.04 |
-| PCB Holder FDM, 10 to 100 mm, -nut / -selftap | v2r2 | PLA | 1.08 to 12.3 / 1.32 to 14.7 |
+| PCB Holder FDM, 10 to 100 mm, -nut / -selftap | v2r2 | PLA | 1.09 to 12.6 / 1.31 to 14.8 |
 | Deployment Switch Housing / Cover Clamp | v1r2 | 6061-T6 | 0.74 / 0.97 |
 | Deployment Switch Actuator | v1r2 | PLA (dev), PEEK (flight) | 0.12 |
 | Deployment Switch Plunger | v1r2 | CuSn8 | 0.24 |
