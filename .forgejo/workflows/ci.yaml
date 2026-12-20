@@ -93,6 +93,12 @@ jobs:
         # Keep the valid board/overlay combinations explicit. This avoids an
         # accidental Cartesian product when board-specific roles are added.
         include:
+          # Physical BAC processor and function-board wiring only; RF stays off.
+          - board: bac_micromod_stm32f405
+            app: small-node/tests/micromod_f405_wiring
+          - board: bac_micromod_stm32f405
+            app: small-node/tests/micromod_f405_wiring
+            shield: bac_lr2021_v1r1
           - board: micromod_stm32f405
             overlay: node_a.conf
           - board: micromod_stm32f405
@@ -186,6 +192,10 @@ jobs:
           EXTRA_ARGS=()
           if [ -n "${{ matrix.dtc_overlay }}" ]; then
             EXTRA_ARGS+=("-DDTC_OVERLAY_FILE=${PWD}/${{ matrix.dtc_overlay }}")
+          fi
+
+          if [ -n "${{ matrix.shield }}" ]; then
+            EXTRA_ARGS+=("-DSHIELD=${{ matrix.shield }}")
           fi
 
           if [ -n "${{ matrix.smoke_endpoint }}" ]; then

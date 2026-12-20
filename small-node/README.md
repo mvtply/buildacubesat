@@ -24,6 +24,13 @@ CSP-over-UART). Bench validation on the powered board is in progress (issue #96)
 | [Renode MCU Simulation](renode/README.md) | – | Platform, scripts, and Robot Framework tests for hardware-free simulation |
 | [Radio Node Build and Simulation Guide](docs/BAC-FSW-SUM-002.md) | BAC-FSW-SUM-002 | Radio builds, optional LR2021 backend, inhibit behavior and native/Renode verification (#172) |
 
+## BAC processor wiring foundation
+
+The [BAC MicroMod STM32F405 board](boards/bac/bac_micromod_stm32f405/README.md)
+and [LR2021 v1r1 shield](boards/shields/bac_lr2021/README.md) provide compile-checked
+physical wiring for #307. This separate 20 MHz target keeps radio power off and
+CAN/SPI/I2C disabled; full application and hardware bring-up remain follow-ups.
+
 ## Development Sequence
 
 1. ~~Architecture definition~~ – complete (SDD-001 v0.4.0)
