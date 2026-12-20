@@ -55,7 +55,7 @@ def main():
                                       simulator_log, re.IGNORECASE):
         raise RuntimeError(f"Renode failed; inspect {log_path}")
     failed = False
-    for n, expected in ((1, 41), (2, 25)):
+    for n, expected in ((1, 53), (2, 27)):
         uart = output / f"node{n}.log"
         text = uart.read_text(errors="replace") if uart.exists() else ""
         checks = re.findall(rf"DRIVER {n} (\w+) (PASS|FAIL)", text)
@@ -67,7 +67,7 @@ def main():
         failed |= not good
     if failed:
         raise RuntimeError(f"Guest checks failed or missing; inspect UART logs in {output}")
-    print("LR2021 smoke: PASS (66 checks)")
+    print("LR2021 smoke: PASS (80 checks)")
 
 
 if __name__ == "__main__":

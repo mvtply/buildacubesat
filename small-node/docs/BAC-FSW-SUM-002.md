@@ -1,9 +1,9 @@
 # BAC-FSW-SUM-002 – Radio Node Build and Simulation Guide
 
 **Document ID:** BAC-FSW-SUM-002
-**Version:** 0.5.0 (Draft)
-**Date:** 2026-11-27
-**Status:** Draft – optional LR2021 software backend; physical carrier/radio validation pending
+**Version:** 0.5.2 (Draft)
+**Date:** 2026-12-18
+**Status:** Draft – Ebyte devkit bench exchange demonstrated; BAC carrier validation pending
 **License:** CC BY-SA 4.0
 
 ---
@@ -19,7 +19,7 @@ responder/publisher run over CAN; the radio reports **unavailable**.
 
 An opt-in LR2021 backend connects `roci_radio` to the Zephyr 3.7.1 LoRa API,
 using the pinned Semtech command library and Zephyr SPI/GPIO. Sections 3.2 and
-5.1 describe its configuration and supported operations. Physical Ebyte/carrier
+5.1 describe its configuration and supported operations. Physical Ebyte devkit exchange has been demonstrated (section 8); BAC carrier
 bring-up remains pending; the default radio profile stays backend-free.
 
 ## 2. Prerequisites
@@ -320,19 +320,22 @@ Test firmware calls the actual `roci_radio` service, Zephyr LoRa API, BAC driver
 pinned Semtech library and Zephyr SPI/GPIO. It does not replace the LoRa API
 with a fake device as the native service tests do.
 
-The runner requires all 66 guest checks to pass, including two-way byte-exact
+The runner requires all 80 guest checks to pass, including two-way byte-exact
 packet exchange, denied TX without a guard/with RF_EN low, unsupported API/power
 rejection, RX timeout/buffer preservation, mid-TX RF_EN abort, stuck BUSY and
 unavailable-backend handling, cached/changed configuration, failed explicit
 recovery, reset/PRAM reload after the fault clears, cache invalidation and
 subsequent service TX. Additional checks cover cache expiry, actual RX payload
 length, unexpected reset detection before TX, and RX BUSY error accounting.
-Unexpected SPI commands
-also fail the guest checks. Missing checks, guest failures or simulator errors
+The model also starts with a reset-time oscillator error and injects a synthetic
+`0x8000` calibration error. Checks require correct two-status-byte SPI response
+decoding, capture before reset, and retention across explicit recovery. This
+fault injection is a protocol test, not a physical calibration model.
+Unexpected SPI commands also fail the guest checks. Missing checks, guest failures or simulator errors
 produce a nonzero exit. To verify the optional latch, build into a separate
 `build/radio-lr2021-smoke-latch` root using the same commands plus
 `-DCONFIG_ROCI_RADIO_RF_EN_LATCH=y`, then pass that root with `--build-root` and add `--rf-en-latch` to the runner.
-The same 66 checks expect TX to continue across the RF_EN drop in that variant,
+The same 80 checks expect TX to continue across the RF_EN drop in that variant,
 and keep RF_EN low across peripheral recovery to verify that it preserves the
 latch. The runner verifies that the firmware policy matches its selected mode. Each new MCU boot
 starts with RF_EN low and must deny TX before release. As a negative control, this command **must fail** its
@@ -372,7 +375,15 @@ SBC). That check is not authentication. It carries opaque chunks, not an
 arbitrary CSP routing tunnel. Four-message TX/RX queues, fragmentation, CRC,
 ACKs, bounded retries, duplicate rejection and backpressure are implemented in
 `roci_radio_link`; ACK means acceptance into the receiver queue, not command
-execution. `roci_forward_get_status()` exposes queue depth, delivery/retry/error
+execution. A backend that becomes unavailable terminates the forwarding worker
+and marks its session `-ENODEV`; it does not spin, acknowledge queued data as
+delivered, or automatically replay it after recovery. The CSP client and node
+services stay alive. Driver recovery alone does not restart this failed session;
+an explicit node restart is required. `roci_forward_start()` retains its
+`started` state after the worker stops and returns `-EALREADY` on another start
+attempt. Session restart support remains a follow-up pending the recalibration
+and reconnection policy.
+`roci_forward_get_status()` exposes queue depth, delivery/retry/error
 counters locally; this does not extend the on-wire housekeeping packet.
 
 The link and host RPC share a 200-byte message limit; an oversized peer message
@@ -388,7 +399,7 @@ anti-replay security. Eight unanswered HELLO attempts terminate the initial hand
 depends on TX opportunities). A late ground modem will require a node/bench
 restart. There is no automatic reconnection or replay; contact scheduling and
 backoff stay with #207. Session or sequence exhaustion requires an explicit
-restart; pending commands are not automatically replayed. Finite RX windows
+node restart; pending commands are not automatically replayed. Finite RX windows
 leave status readable and give each TX attempt a receive turn before retrying,
 even when transmission takes longer than the retry timer. The non-Renode window
 is configured by `ROCI_FORWARD_RX_WINDOW_MS` (default 1000 ms); match it to the
@@ -461,13 +472,43 @@ liveness deadlines.
 
 ## 8. Hardware Limitations and Follow-Up
 
-The optional driver is a software implementation, not a hardware-validated
-Ebyte board support package. There is no verified carrier SPI/GPIO overlay. The optional CAN/CSP-to-LoRa
-data path is exercised in simulation, not validated on physical hardware. Remaining hardware work includes
-final BUSY/reset/IRQ routing, RF-switch/DIO and PA settings, Ebyte SDK/licensing
-clarification, TX/RX against actual radios, timeout recovery, RF_EN read failures
-on physical hardware and measured inhibit/abort behaviour. STM32U5 build/board coverage remains a
-follow-up. This work does not close issue #172.
+Two Ebyte E80-400MBL-02 devkits (STM32F103 + LR2021) demonstrated bidirectional
+RF delivery and 193/200-byte message fragmentation using the actual radio
+service/driver/link core through temporary USB bench adapters. A native SBC/GDS
+command executed and its event returned over physical LoRa, with 73 telemetry
+samples decoded. This experiment used a replacement USB CSP/RPC boundary, not
+the full flight radio-node application or physical CAN. The report is on
+[#172](https://codeberg.org/buildacubesat-project/bac-software/issues/172).
+The Ebyte BSP, USB adapters and test-only timing remain separate local fixtures.
+
+Hardware exposed two driver fixes: the read-response phase has Stat1 and Stat2
+before payload, and reset-time oscillator history must be cleared before TCXO
+setup while keeping subsequent errors fatal. The Renode subset follows that
+response framing and exercises reset-error clearing.
+
+Live-session periodic recalibration also failed with `0x8000`, Semtech's
+`SRC_TOLERANCE_CALIB` error. A controlled bench run calibrated both peers while
+disarmed and stopped RF after 45 seconds, before its 60-second bench cache
+expired. This is not a flight policy or thermal qualification. Operational
+calibration reuse remains disabled; safe recalibration windows, temperature
+validity and sustained operation still need a separately agreed design. This
+change neither extends cache ages nor suppresses runtime calibration faults.
+
+`roci_lr2021_get_fault()` copies a local first-fatal snapshot captured before
+hardware reset: error-register value/read result, transport errno, last IRQ and
+command/reset status, and a bounded history of eight opcodes. `count == 0`
+means no captured fault. Reads do not access SPI or wait for RX/TX. The snapshot
+survives explicit recovery and is replaced by the first fault of the next
+attempt; a failed register read is distinct from a successfully read zero.
+No on-wire housekeeping or packet layout changes. Fault capture does not add
+background retries or a flight FDIR/reconnection policy.
+
+BAC carrier pin/power/expander support, module-specific RF/PA settings,
+physical CAN integration, timeout recovery and inhibit/abort validation on the
+carrier remain open. The function-board requirements are tracked in #307;
+operational RF_EN latch/cease-emission stays with #208/#226, and air-interface
+profiles with #207. STM32U5 coverage is a follow-up. This work does not close
+#172 or #208.
 
 The pinned Semtech dependency and its original Clear BSD licence are documented
 in [third-party/semtech](../../third-party/semtech/README.md). New BAC driver/HAL
@@ -508,5 +549,6 @@ bench validation. Renode radio modeling is discussed separately in issue #173.
 | 0.4.1 | 2026-11-09 | Clarified interim live RF_EN checks, the enable-latch follow-up (#208) and placeholder air-interface defaults (#207). |
 | 0.4.2 | 2026-11-16 | #208: readable status during RX, finite receive windows, separate RX timeout counts, configuration caching, explicit recovery, pinned-vendor checksum hook and smoke image CI coverage; optional RAM-only RF_EN latch defaults off, with operational enablement and cease-emission remaining separate. |
 | 0.4.3 | 2026-11-17 | #248 review: enforce latch bench/test gating, detect chip resets, bound bench cache age and disable reuse operationally pending thermal validation, distinguish RX transport errors, and strengthen independent sequence and Renode regression checks. |
-
 | 0.5.0 | 2026-11-27 | Opt-in radio-app forwarding, unreadable RF_EN regressions and selectable-node radio/GDS simulation. |
+| 0.5.1 | 2026-12-12 | Hardware response framing/reset fixes, retained local fatal diagnostics, forwarding stop on backend loss, and Ebyte bench findings/calibration limitations. |
+| 0.5.2 | 2026-12-18 | #326 review: clarify that forwarding recovery currently requires a node restart; session restart remains a follow-up. |
