@@ -14,7 +14,7 @@ unknown status label, a relative link – stops the build with a message. A boar
 needs its status (and revision) in data/boards.toml instead; its page says so until the first summary is there.
 
 The Hardware Index takes the board index of the bac-hardware README the same way: a copy in ext/, with
-each status cell drawn as a chip.
+each status cell drawn as a chip and each board that has a page here linked to it.
 """
 
 from __future__ import annotations
@@ -149,6 +149,30 @@ def _read_unreleased(entry: dict, labels: list[str], repo: str) -> dict:
     }
 
 
+_INDEX_ROW = re.compile(
+    r"^\| (?:!\[(?P<alt>[^\]]*)\]\((?P<src>[^)\s]+)\))? *\| \[(?P<name>[^\]]+)\]\((?P<url>[^)\s]+)\) \|", re.M
+)
+
+
+def _link_index(section: str, boards: dict, repo: str) -> str:
+    """The Hardware Index rows with the render and the board name both linking to the board's page on this
+    site where it has one (the page is found by the board's folder, as data/boards.toml gives it), else to
+    its folder on Codeberg as in the README. A board with a page shows the render of its release summary,
+    the one its page shows too; the README's file name can differ from the release's."""
+    pages = {f"{repo}/src/branch/main/{b['folder']}": b for b in boards.values()}
+
+    def row(m: re.Match) -> str:
+        board = pages.get(m["url"])
+        target = f"boards/{board['page']}.md" if board else m["url"]
+        src = m["src"]
+        if board and (own := re.match(r"!\[[^\]]*\]\(([^)\s]+)\)", board["image"])):
+            src = own[1]
+        render = f"[![{m['alt'] or 'render'}]({src})]({target})" if src else ""
+        return f"| {render} | [{m['name']}]({target}) |"
+
+    return _INDEX_ROW.sub(row, section)
+
+
 def _table(header: list[str], rows: list[list[str]]) -> str:
     lines = ["| " + " | ".join(header) + " |", "|" + " --- |" * len(header)]
     lines += ["| " + " | ".join(row) + " |" for row in rows]
@@ -180,7 +204,7 @@ def define_env(env) -> None:
     cells = re.compile(r"\| `(" + "|".join(re.escape(label) for label in labels) + r")` (?=\|)")
     dates = re.compile(r"\| (\d{4}-\d{2}-\d{2}) (?=\|)")
     section = dates.sub(r'| <span class="bac-nowrap">\1</span> ', cells.sub(lambda m: f"| {chip(m[1])} ", section))
-    _write_if_changed(INDEX, section.strip() + "\n")
+    _write_if_changed(INDEX, _link_index(section, boards, values["repos"]["hardware"]["url"]).strip() + "\n")
 
     @env.macro
     def status(label: str) -> str:
