@@ -89,6 +89,8 @@ class Screw:
     prefer: int | None = None  # stock length to use where it fits (else the shortest that fits)
     thread: float | None = None  # tap: usable thread from where it starts, if shorter than the drilled hole
     runout: float | None = None  # tap: the tip may run this far past the thread's end into open space (not further)
+    washer_head: int = 0  # washers under the head (std.WASHER_H each): the Dev Kit assembly guide's washer pattern
+    washer_nut: int = 0  # washers under the nut
 
 
 @dataclass
@@ -146,7 +148,7 @@ def rails(t, b):
         for z in bolts:  # from the outer corner along the diagonal
             p0 = turned(Part.Vertex(V(-HALF, HALF, z)), k).Point
             d = turned(Part.Vertex(V(1, -1, 0) / SQ2), k).Point
-            b.screws.append(Screw(f"rail {c} z {z:+g}", p0 - d, d))
+            b.screws.append(Screw(f"rail {c} z {z:+g}", p0 - d, d, washer_head=1))  # guide: washer outside
 
 
 def ends(t, b):
@@ -178,7 +180,9 @@ def ends(t, b):
             p0 = place(Part.Vertex(d * (end.t_inner() - 3) + V(0, 0, zs))).Point
             d = place(Part.Vertex(d)).Point - place(Part.Vertex(V())).Point
             thread = rail.P["end_thread_depth"]
-            b.screws.append(Screw(f"end {side} {corner(d)}", p0, d, prefer=std.END_PIECE_BOLT, thread=thread))
+            b.screws.append(
+                Screw(f"end {side} {corner(d)}", p0, d, prefer=std.END_PIECE_BOLT, thread=thread, washer_head=1)
+            )
 
 
 def bay(t, b):
@@ -203,6 +207,8 @@ def bay(t, b):
     for s in b.screws:  # rail bolts into the bay's corner at its centre station
         if s.name.startswith("rail ") and abs(s.start.z - off) < 1e-6:
             s.short_thread_ok = ": holds the rails during assembly only (proven, Manuel 2026-12-05)"
+        if s.name.startswith("rail ") and abs(abs(s.start.z - off) - pitch) < 1e-6:
+            s.washer_nut = 1  # through holes: a washer inside the bay under the nut too (assembly guide)
     sv = "peek" if b.stage == "flight" else "fdm"
     for k, s in enumerate(standoff.positions(standoff.build(sv))):
         b.parts.append(Placed(f"eps bay standoff {k + 1}", standoff, sv, at(s)))
@@ -214,6 +220,7 @@ def bay(t, b):
                 V(0, 0, -1),
                 "through" if hs != "none" else "nut",
                 tip_out=std.HEATSINK_TIP_OUT if hs != "none" else std.NUT_TIP_OUT,
+                washer_head=1,
             )
         )
     # no alignment shims: they come out once the rails are bolted (Manuel 2026-12-05)
@@ -258,6 +265,15 @@ def holders(t, b):
         for k, c in enumerate(CORNERS):
             b.parts.append(Placed(f"pcb holder {i + 1} {c}", pcb_holder_fdm, v, turned(sh, k)))
         z0, z1 = sh.BoundBox.ZMin, sh.BoundBox.ZMax
+        at = sorted(s.start.z for s in b.screws if s.name.startswith("rail ") and z0 < s.start.z < z1)
+        ends_ = (at[0], at[-1]) if at else ()
+        # two rail bolts per holder and rail, at its top and bottom bolt stations, the holes between stay empty
+        # (Manuel 2026-12-21, Dev Kit BOM rev 79: 16 per kit)
+        b.screws = [
+            s
+            for s in b.screws
+            if not (s.name.startswith("rail ") and z0 < s.start.z < z1 and all(abs(s.start.z - e) > 1e-6 for e in ends_))
+        ]
         for s in b.screws:  # rail bolts at the holder's bolt stations: into a nut in its pocket, or self-tapping
             if s.name.startswith("rail ") and z0 < s.start.z < z1:
                 s.kind = "nut"
@@ -291,7 +307,7 @@ def clamps(t, b):
         z0, z1 = sh.BoundBox.ZMin, sh.BoundBox.ZMax
         for s in b.screws:  # rail bolts at the clamp's bolt stations: through both jaws into the moving jaw's nut
             if s.name.startswith("rail ") and z0 < s.start.z < z1:
-                s.kind = "nut"
+                s.kind, s.washer_head = "nut", 0  # not a Dev Kit joint: the assembly guide sets no washers here
 
 
 BOARDS = files.BOARDS
@@ -491,6 +507,8 @@ def screw(s, b, length=60.0):
     if len(hits) < 2:
         return None  # nothing to fasten here
     head = min(body[0][0] for _p, _a, _t, body in hits if body)
+    head -= s.washer_head * std.WASHER_H  # the head stands on its washers
+    wn = s.washer_nut * std.WASHER_H
     blocks = sorted((iv[0], p.name) for p, axis, _t, _b in hits for iv in axis if iv[1] > head)
     res = {"name": s.name, "kind": s.kind}
     if s.kind == "tap":
@@ -511,11 +529,11 @@ def screw(s, b, length=60.0):
             chain = merge([iv for _p, _a, _t, body in hits for iv in body if head < iv[1] <= stop + 1e-6])
             t0 = chain[-1][1] if chain else head
             room = stop - t0
-            if not blocks or room < std.M3_NUT_H:
+            if not blocks or room < std.M3_NUT_H + wn:
                 where = f"blocked by {blocks[0][1]}" if blocks else "nothing to screw into"
                 return res | {"clamped": clamped(hits, head, stop), "error": where}
             into = f"nut held by {blocks[0][1]}"
-            lmin = t0 - head + std.M3_NUT_H + 2 * std.M3_PITCH
+            lmin = t0 - head + wn + std.M3_NUT_H + 2 * std.M3_PITCH
             # the tip may reach the face: the insert's corner slot is a runout (Manuel 2026-12-05)
             stop += std.TIP_CLEAR
         lmax = stop - head - std.TIP_CLEAR
@@ -523,20 +541,20 @@ def screw(s, b, length=60.0):
         t0 = max(iv[1] for _p, _a, _t, body in hits for iv in body)
         owner = next(p for p, _a, _t, body in hits if any(abs(iv[1] - t0) < 1e-6 for iv in body))
         into, room = f"nut under {owner.name}", std.M3_NUT_H + s.tip_out
-        lmin = t0 - head + std.M3_NUT_H + 2 * std.M3_PITCH
-        lmax = t0 - head + std.M3_NUT_H + s.tip_out
+        lmin = t0 - head + wn + std.M3_NUT_H + 2 * std.M3_PITCH
+        lmax = t0 - head + wn + std.M3_NUT_H + s.tip_out
     else:  # nut in the first pocket at least a nut high after the head, open to the far face of its part
         chain = merge([iv for _p, _a, _t, body in hits for iv in body if iv[1] > head], std.M3_NUT_H)
         t0 = chain[0][1]
         owner = next(p for p, _a, _t, body in hits if any(abs(iv[1] - t0) < 1e-6 for iv in body))
         stop = max((v.Point - s.start).dot(d) for v in owner.shape.Vertexes)
         into, room = f"nut in {owner.name}", stop - t0
-        lmin = t0 - head + std.M3_NUT_H + 2 * std.M3_PITCH
+        lmin = t0 - head + wn + std.M3_NUT_H + 2 * std.M3_PITCH
         lmax = stop - head + s.tip_out
     fits = [n for n in std.M3_LENGTHS if lmin - 1e-6 <= n <= lmax + 1e-6]
     res |= {"clamped": clamped(hits, head, t0), "thread_in": into, "grip": t0 - head, "room": room}
     pick = s.prefer if s.prefer in fits else (fits[0] if fits else None)
-    res |= {"lmin": lmin, "lmax": lmax, "length": pick}
+    res |= {"lmin": lmin, "lmax": lmax, "length": pick, "washers": (s.washer_head, s.washer_nut)}
     if not fits:
         res.setdefault("warning", "no stock length fits")
     return res
@@ -601,26 +619,28 @@ def report(cfg_name, b, failures, screws, rows, total, cog, full=False):
     refs = sorted({std.stem(p.family, p.variant) for p in b.parts if p.ref})
     if refs:
         L += ["", f"Reference bodies in the overlap check: {', '.join(refs)}."]
-    L += ["", "## Screws (M3)", "", "| Screw | Clamps | Into | Grip | Room | Length range | Stock |"]
-    L += ["| :-- | :-- | :-- | --: | --: | :-- | --: |"]
+    L += ["", "## Screws (M3)", "", "| Screw | Clamps | Into | Washers | Grip | Room | Length range | Stock |"]
+    L += ["| :-- | :-- | :-- | :-- | --: | --: | :-- | --: |"]
     for r in screws:
         if "error" in r:
-            L.append(f"| {r['name']} | {', '.join(r['clamped'])} | {r['error']} | | | | |")
+            L.append(f"| {r['name']} | {', '.join(r['clamped'])} | {r['error']} | | | | | |")
             continue
         stock = f"{r['length']}" if r["length"] else "**none**"
         if "warning" in r or "note" in r:
             stock += f" ({r.get('warning') or r['note']})"
         L.append(
-            f"| {r['name']} | {', '.join(r['clamped'])} | {r['thread_in']} | {r['grip']:.2f} | {r['room']:.2f} | "
+            f"| {r['name']} | {', '.join(r['clamped'])} | {r['thread_in']} | {washer_text(r)} | {r['grip']:.2f} | "
+            f"{r['room']:.2f} | "
             f"{r['lmin']:.1f}–{r['lmax']:.1f} | {stock} |"
         )
     L += [
         "",
-        f"Grip: head to the thread or nut. Room: thread length, the gap for a nut or hex standoff, or nut pocket to "
+        f"Grip: head to the thread or nut, with the washers ({std.WASHER_H:g} each). Room: thread length, the gap for a nut or hex standoff, or nut pocket to "
         f"the far face. Length range: from {std.M3_ENGAGE_MIN:g} engagement (thread in a part) or a nut + 2 pitches, "
         f"up to {std.TIP_CLEAR:g} short of the next face (standoff bolts: up to {std.NUT_TIP_OUT:g} past the bay's "
         "bottom face).",
     ]
+    L += fastener_totals(b, screws)
     mmax, cz = std.MASS_MAX.get(b.size), std.COG_Z.get(b.size)
     L += ["", "## Mass", "", f"Structure: {total:.1f} g (printed parts as solid PLA)."]
     L.append(f"Centre of gravity: x {cog.x:+.2f}, y {cog.y:+.2f}, z {cog.z:+.2f} mm.")
@@ -632,6 +652,60 @@ def report(cfg_name, b, failures, screws, rows, total, cog, full=False):
     else:
         L.append(f"CDS 14.1 does not cover {b.size}.")
     return "\n".join(L) + "\n"
+
+
+def washer_text(r):
+    head, nut = r.get("washers", (0, 0))
+    return " + ".join([w for n, w in ((head, "head"), (nut, "nut")) for _ in range(n)]) or "–"
+
+
+# Fasteners of the boards, not modelled: by board STEP name prefix, per board (Dev Kit assembly guide and BOM rev 79,
+# Dev Kits 2026-12-21). MCU carrier: processor board 1, function board 2 (MP101, MP201, MP202); CM5 carrier: the
+# M.2 card (the CM5's own M2.5 x 8 come with its heat sink); Z-End breadboard: 4 x M3 x 10 to the end frame bosses.
+BOARD_FASTENERS = {
+    "bac-mcu-micromod-carrier": {"M2.5 × 5": 3, "M2.5 washer": 3},
+    "bac-sbc-cm5-carrier": {"M2.5 × 5": 1, "M2.5 washer": 1},
+    "bac-utilities-z-end-breadboard": {"M3 × 10": 4, "M3 washer": 4, "M3 nut": 4},
+}
+
+
+def fastener_totals(b, screws):
+    """report lines: bolts, nuts and washers of one build, the M3 joints from the screw check plus the boards'"""
+    n = {}
+
+    def add(k, q):
+        n[k] = n.get(k, 0) + q
+
+    for r in screws:
+        if r.get("length"):
+            add(f"M3 × {r['length']}", 1)
+        if "nut" in r.get("thread_in", ""):
+            add("M3 nut", 1)
+        add("M3 washer", sum(r.get("washers", (0, 0))))
+    unset = [r["name"] for r in screws if not r.get("length")]
+    boards_ = []
+    for p in b.parts:
+        if p.board:
+            for prefix, qs in BOARD_FASTENERS.items():
+                if p.variant.startswith(prefix):
+                    boards_.append(p.name[6:])
+                    for k, q in qs.items():
+                        add(k, q)
+
+    def key(k):
+        size, _, rest = k.partition(" ")
+        return (size, rest[0] != "×", float(rest[2:]) if rest.startswith("×") else 0, rest)
+
+    L = ["", "## Fasteners per Build", "", "| Fastener | Qty |", "| :-- | --: |"]
+    L += [f"| {k} | {n[k]} |" for k in sorted(n, key=key) if n[k]]
+    L += ["", "M3 joints from the screw check, washers as in the Dev Kit assembly guide."]
+    if boards_:
+        L[-1] += f" Board fasteners (not modelled) for: {', '.join(boards_)}."
+    if unset:
+        L += [f"Not counted, no stock length fits: {', '.join(unset)}."]
+    if any(r.get("length") == 40 for r in screws):
+        L += ["M3 × 40: the standoff bolts through the split heatsink; no Dev Kit BOM has them yet."]
+    return L
 
 
 # ---------------- colours ----------------

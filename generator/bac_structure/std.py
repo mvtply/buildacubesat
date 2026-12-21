@@ -30,6 +30,7 @@ DOWEL_2_5 = 2.515  # ISO 2338 h8 dia 2.5 pin: finished hole for a light press fi
 M3_LENGTHS = (4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 25, 30, 35, 40)  # stock lengths, ISO 4762 / ISO 7380
 M3_ENGAGE_MIN = 4.5  # thread engagement in aluminium, 1.5 d (provisional rule)
 M3_NUT_H = 2.4  # ISO 4032
+WASHER_H = 0.5  # ISO 7092 M3 (6 mm OD, fits the rail counterbores): one under a head or a nut adds this to the grip
 M3_PITCH = 0.5
 TIP_CLEAR = 0.5  # screw tip to the end of a thread or a face behind it
 NUT_TIP_OUT = 2.0  # EPS bay standoff bolts (30 mm): the tip may stand this far below the bay (Manuel 2026-12-05)
