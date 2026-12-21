@@ -11,6 +11,7 @@ FAMILIES = [
     "deployment-switch-pocket-nut-insert",
     "pcb-clamp",
     "pcb-holder-fdm",
+    "pcb-holder-clip",
     "eps-bay",
     "eps-bay-insert",
     "eps-bay-insert-standoff",

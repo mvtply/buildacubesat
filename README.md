@@ -102,6 +102,7 @@ Manufacturing files are attached to each part's release. The parts dated 2026-12
 | – | PCB Mezzanine with Rail Mount | `TESTING` | [pcb-daughter-rail-mount-v3r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-daughter-rail-mount-v3r2) (pre-release) | v3r2 | 2026-01-22 | STEP, DXF, PDF |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/pcb-clamp-v2r1/bac-pcb-clamp-v2r1-render.webp) | PCB Clamp | `TESTING` | [pcb-clamp-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-clamp-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP and PDF per jaw (30mm and 20mm), ordering (PCBWay); for Rail v3r1 |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/pcb-holder-fdm-v2r2/bac-pcb-holder-fdm-v2r2-render.webp) | PCB Holder FDM | `TESTING` | [pcb-holder-fdm-v2r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-fdm-v2r2) (pre-release) | v2r2 | 2026-12-19 | STEP, PDF, 3MF and STL, 10 to 100 mm, with nut pockets (`-nut`) or self-tapping (`-selftap`) |
+| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/pcb-holder-clip-v1r1/bac-pcb-holder-clip-v1r1-render.webp) | PCB Holder Clip | `TESTING` | [pcb-holder-clip-v1r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-clip-v1r1) (pre-release) | v1r1 | 2026-12-20 | STEP, PDF, 3MF and STL; bolt-free benchtop clip for the `-selftap` holders |
 
 ### Inhibits
 
@@ -155,6 +156,7 @@ Per part:
 | PCB Clamp 30mm, fixed / moving jaw | v2r1 | 6061-T6 | 4.61 / 3.06 |
 | PCB Clamp 20mm, fixed / moving jaw | v2r1 | 6061-T6 | 2.98 / 2.04 |
 | PCB Holder FDM, 10 to 100 mm, -nut / -selftap | v2r2 | PLA | 1.09 to 12.6 / 1.31 to 14.8 |
+| PCB Holder Clip | v1r1 | PLA | 0.68 |
 | Deployment Switch Housing / Cover Clamp | v1r2 | 6061-T6 | 0.74 / 0.97 |
 | Deployment Switch Actuator | v1r2 | PLA (dev), PEEK (flight) | 0.12 |
 | Deployment Switch Plunger | v1r2 | CuSn8 | 0.24 |
@@ -213,7 +215,7 @@ The mezzanine PCBs mount atop a PCB with custom board-to-board connectors and ar
 
 ### PCB Clamps vs. PCB Holders
 
-PCB clamps are two-part assemblies that clamp down on the PCBs inserted into them to hold them securely in place. As a more affordable alternative for development, PCB holders can be 3D printed (10 to 100 mm models are available). These will not hold up in a high-vibration environment and do not conduct heat as well as the PCB clamps, but they suffice for benchtop prototyping. Each length comes as `-nut`, with a nut pocket at each rail bolt, or as `-selftap`, where the rail bolts cut their own thread in the PLA and no nuts are needed.
+PCB clamps are two-part assemblies that clamp down on the PCBs inserted into them to hold them securely in place. As a more affordable alternative for development, PCB holders can be 3D printed (10 to 100 mm models are available). These will not hold up in a high-vibration environment and do not conduct heat as well as the PCB clamps, but they suffice for benchtop prototyping. Each length comes as `-nut`, with a nut pocket at each rail bolt, or as `-selftap`, where the rail bolts cut their own thread in the PLA and no nuts are needed. On the bench, a `-selftap` holder can also be held by PCB holder clips instead of bolts: a printed clip pins the holder through the rail's bolt hole and hooks behind the rail's lips, so holders and boards come out without tools.
 
 ### Side Panels
 
