@@ -34,7 +34,7 @@ A pull request builds the site as a check. A push to `main` builds it and publis
 Some pages pull text in from bac-hardware. The build looks for that repository at `ext/bac-hardware`; link your checkout there once:
 
 ```sh
-mkdir -p ext && ln -sfn ~/bac/bac-hardware-main ext/bac-hardware
+mkdir -p ext && ln -sfn ~/bac/bac-hardware ext/bac-hardware
 ```
 
 ## Writing Pages

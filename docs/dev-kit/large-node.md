@@ -7,11 +7,18 @@ The large node is the [{{ boards["sbc-cm5-carrier"].name }}](../reference/boards
 
 ## Fit the CM5
 
-1. Press the heat sink onto the CM5 first; the CM5 runs hot without it ([Safety](safety.md#power-and-heat)).
-2. Line the CM5 up with its two connectors on the carrier and press it down evenly until both sit fully.
-{{ placeholder("The heat sink on the CM5, and the CM5 over its two connectors on the carrier", kind="Drawing", ratio="4:3") }}
+The official CM5 heat sink comes with thin nylon washers and M2.5 bolts with washers. The bolts go through the carrier and the CM5 into the heat sink, so the heat sink holds the CM5 down. The CM5 runs hot without it ([Safety](safety.md#power-and-heat)).
 
-3. An NVMe card, if you use one, goes into the M.2 slot on the bottom side, held by one M2.5 × 5 bolt and washer from the kit. The slot takes cards of 2230, 2242 and 2260 mm.
+1. Put a thin nylon washer from the heat sink on each mounting hole of the CM5, between the carrier and the CM5.
+2. Line the CM5 up with its two connectors on the carrier and press it down evenly until both sit fully.
+3. Peel the protective film off the heat sink's thermal pads, which come fitted, and set the heat sink on the CM5.
+4. From the bottom side (Zm) of the carrier, screw the M2.5 bolts with their washers through the carrier and the CM5 into the heat sink.
+{{ placeholder("The CM5 on its two connectors with the nylon washers under it, the heat sink on top, and the bolts from the bottom side", kind="Drawing", ratio="4:3") }}
+
+!!! warning "Screw the CM5 Down"
+    Without the bolts, only the two connectors hold the CM5. On a v2r1 carrier, hard taps reset the IMU, and a strong flex unseated a CM5 that was not screwed down.
+
+5. An NVMe card, if you use one, goes into the M.2 slot on the bottom side, held by one M2.5 × 5 bolt and washer from the kit. The slot takes cards of 2230, 2242 and 2260 mm.
 
 ## Switches and Buttons
 
@@ -27,7 +34,8 @@ The large node is the [{{ boards["sbc-cm5-carrier"].name }}](../reference/boards
 ## Power
 
 - **In the stack**, the EPS supplies the carrier over the bacBus.
-- **On the bench**, without the stack, the USB-C port J801 powers the carrier. Use a supply that holds at least 5.0 V at 3 A at the connector, with a short cable – a 5.1 V supply such as the Raspberry Pi 27 W USB-C power supply. Plain 5 V supplies can sag below the CM5's minimum under load, and the CM5 hangs.
+- **To write the image**, a USB port on your computer itself powers the carrier through J801; use a port on the computer, not an unpowered hub. The stack can stay off, and nothing needs to supply the bus.
+- **On the bench under load**, without the stack, the USB-C port J801 powers the carrier. Use a supply that holds at least 5.0 V at 3 A at the connector, with a short cable – a 5.1 V supply such as the Raspberry Pi 27 W USB-C power supply. Plain 5 V supplies can sag below the CM5's minimum under load, and the CM5 hangs.
 
 When both are present, the carrier takes the USB supply and falls back to the bus below about 4.4 V.
 
@@ -42,7 +50,7 @@ The CM5's eMMC is written from your computer over USB. Raspberry Pi's `rpiboot` 
     sudo ./rpiboot -d mass-storage-gadget64
     ```
 
-3. Connect J801 to your computer with a USB-C data cable and power the carrier. Find the new drive and write the image to it. Check twice that `/dev/sdX` is the CM5, not a disk of your computer:
+3. Connect J801 to a USB port on your computer itself (not an unpowered hub) with a USB-C data cable; that port powers the carrier. Find the new drive and write the image to it. Check twice that `/dev/sdX` is the CM5, not a disk of your computer:
 
     ```bash
     lsblk -o NAME,SIZE,TYPE,VENDOR,MODEL
@@ -112,13 +120,15 @@ What you set on the CM5 lives on its `/data` partition, which keeps through upda
 
 ### Wi-Fi Antenna
 
-On the carrier, the CM5's own PCB antenna loses packets: on a v2r1 board about one in five, enough to stall SSH ([bac-hardware #96]({{ repos.hardware.url }}/issues/96)). An external antenna on the CM5's U.FL connector fixes it. Switch the CM5 to it with:
+The image uses the CM5's own PCB antenna, which serves on the bench ([bac-hardware #96]({{ repos.hardware.url }}/issues/96)). If Wi-Fi drops packets where you work, fit an external antenna on the CM5's U.FL connector, such as the Raspberry Pi Antenna Kit ([Bring Your Own](bring-your-own.md#optional)), and switch the CM5 to it:
 
 ```bash
 mkdir -p /data/boot
 echo 'dtparam=ant2' >> /data/boot/config-user.txt
 bac-config-user && reboot
 ```
+
+The CM5 reads the antenna setting at boot only. If you build the image yourself, `BAC_RPI_WIFI_ANT = "ant2"` in `local.conf` sets the U.FL antenna in the image instead ([bac-software #288]({{ repos.software.url }}/pulls/288)).
 
 For a steadier link than Wi-Fi, connect the Ethernet port J401 with a PicoBlade-to-RJ45 cable ([Bring Your Own](bring-your-own.md#optional)).
 

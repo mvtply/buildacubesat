@@ -10,7 +10,7 @@ The kit leaves out the parts that you may already have, that come in variants, o
 | USB-C power supply | 1 | USB Power Delivery, offers 12 V at 3 A or more (36 W and up) – the label lists `12V⎓3A` | Charges the pack and runs the stack from the EPS (see below) |
 | USB-C cable | 1 | USB-C to USB-C, rated for 3 A | For the power supply |
 | Raspberry Pi Compute Module 5 | 1 | Any variant with eMMC; Wi-Fi recommended | The large node |
-| CM5 heat sink | 1 | The official Raspberry Pi CM5 heat sink, or better | The CM5 runs hot without one |
+| CM5 heat sink | 1 | The official Raspberry Pi CM5 heat sink, with its nylon washers and bolts | The CM5 runs hot without one, and its bolts hold the CM5 on the carrier ([Large Node](large-node.md#fit-the-cm5)) |
 | MicroMod processor board | 2 | SparkFun MicroMod STM32 Processor (STM32F405) | One per small node |
 | SWD debug probe | 1 | Any probe with the 10-pin, 1.27 mm Cortex debug connector; an ST-LINK V3MINIE is used in testing | Flashing and debugging the microcontrollers |
 | USB-C data cables | 1 or more | USB-C to your computer | The console of each node, and flashing the CM5 |
@@ -36,7 +36,7 @@ The SparkFun MicroMod STM32 Processor is the only processor board the Rocinante 
 - An antistatic mat and wrist strap.
 - A fireproof bag or box for charging and storing the cells.
 - A small torque screwdriver for M2.5 and M3, for the torques under [Structure Parts and Fasteners](../reference/structure.md).
-- An external Wi-Fi antenna with a U.FL plug for the CM5, such as the Raspberry Pi Antenna Kit. The CM5's own antenna loses packets on the carrier ([Large Node](large-node.md#wi-fi-antenna)).
+- An external Wi-Fi antenna with a U.FL plug for the CM5, such as the Raspberry Pi Antenna Kit, if Wi-Fi drops packets where you use the kit. The CM5's own antenna is the default and serves on the bench ([Large Node](large-node.md#wi-fi-antenna)).
 
 ## Optional
 

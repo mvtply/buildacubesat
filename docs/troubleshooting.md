@@ -16,7 +16,7 @@ No RTC backup cell is fitted, and none ships with the board. Fit a rechargeable 
 ## CM5 Carrier
 
 **SSH stalls over Wi-Fi, pings get lost.**
-The CM5's own PCB antenna loses packets on the carrier. Use an external antenna on the U.FL connector with `dtparam=ant2`, or Ethernet ([Large Node](dev-kit/large-node.md#wi-fi-antenna), [bac-hardware #96]({{ repos.hardware.url }}/issues/96)).
+The CM5's own PCB antenna can lose packets where you work. Use an external antenna on the U.FL connector with `dtparam=ant2`, or Ethernet ([Large Node](dev-kit/large-node.md#wi-fi-antenna), [bac-hardware #96]({{ repos.hardware.url }}/issues/96)).
 
 **The CM5 hangs on a bench USB supply.**
 A plain 5 V supply sags below the CM5's minimum under load. Use a supply that holds 5.0 V at 3 A at the connector, such as a 5.1 V Raspberry Pi supply, with a short cable ([Large Node](dev-kit/large-node.md#power)).

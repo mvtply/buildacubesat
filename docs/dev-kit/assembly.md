@@ -7,7 +7,7 @@ Before you start, read [Safety](safety.md), and fit the processor boards and the
 
 ## The Stack
 
-{{ kit.kit }}, from the Zp end to the Zm end ([Coordinate Frame](../architecture/coordinate-frame.md)). The EPS bay sits in the middle; the boards on either side of it are held by four [PCB Holders 50 mm](in-the-box.md#printed-parts) each, and each pair of neighboring boards is joined on the bacBus by an interconnect.
+{{ kit.kit }}, from the Zp end to the Zm end ([Coordinate Frame](../architecture/coordinate-frame.md)). The EPS bay sits in the middle; the boards on either side of it are held by four self-tapping [PCB Holders 50 mm](in-the-box.md#printed-parts) each, and each pair of neighboring boards is joined on the bacBus by an interconnect.
 
 | Section | Part | Joined to the Next by |
 | --- | --- | --- |
@@ -41,12 +41,14 @@ Every board in the stack faces its top side (F.Cu, the top copper layer in KiCad
 | --- | --- | --- | --- | ---: |
 | Rail to EPS bay, through hole | M3 × 14 | Outside and inside | Inside the bay | 8 |
 | Rail to EPS bay, tapped hole | M3 × 10 | Outside | – | 4 |
-| Rail to PCB holder | M3 × 14 | Outside | Inside, no washer | 16 |
+| Rail to PCB holder | M3 × 14 | Outside | – (the bolt cuts its own thread in the holder) | 16 |
 | End frame and end plate to rail, from the inside into a tapped hole in the rail | M3 × 14 | Under the head | – | 8 |
 | EPS main board through the standoffs and inserts to the EPS bay | M3 × 30 | Under the head | In the hex pocket of the bay | 4 |
 | Processor board, function board, M.2 card | M2.5 × 5 | Under the head | Solder nut on the board | 7 |
 
 The kit has spares of every M3 part; see [In the Box](in-the-box.md#fasteners).
+
+For work on the bench, the kit's eight [PCB Holder Clips](in-the-box.md#printed-parts) hold a self-tapping PCB holder on its rail without a bolt: the clip goes through the rail hole and snaps onto the lips of the rail. The clips are not for vibration or flight.
 
 ## Rails and the EPS Bay
 

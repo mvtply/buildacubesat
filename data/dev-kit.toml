@@ -1,4 +1,5 @@
-# What ships in Dev Kit v1r1, from the kit list of 2026-11-30. Read by main.py for the In the Box page.
+# What ships in Dev Kit v1r1, following the tab "Dev Kit v1r1" of the BOM table "Dev Kit v1r1 BOM", which is the
+# master for parts and counts. Read by main.py for the In the Box page.
 #
 # A board names its page in data/boards.toml and takes its revision, status and release from its newest
 # release summary, so it is written down once. Every other item carries its own revision, status and link.
@@ -170,20 +171,29 @@ url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/eps
 
 [[items]]
 group = "printed"
-name = "PCB Holder 50 mm"
+name = "PCB Holder 50 mm, self-tapping"
+quantity = 8
+revision = "v2r2"
+status = "TESTING"
+url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-fdm-v2r2"
+note = "The rail bolts cut their own thread in the holder; no nut"
+
+[[items]]
+group = "printed"
+name = "PCB Holder Clip"
 quantity = 8
 revision = "v1r1"
-status = "RELEASED"
-url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-fdm-v1r1"
+status = "TESTING"
+url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-clip-v1r1"
+note = "Holds a self-tapping holder on its rail without a bolt, for the bench; not for vibration or flight"
 
 [[items]]
 group = "printed"
 name = "18650 Dummy"
 quantity = 4
-revision = "v1r1"
-status = "DEVELOPMENT"
-url = "https://codeberg.org/buildacubesat-project/bac-structure/issues/10"
-link = "bac-structure#10"
+revision = "v1r2"
+status = "TESTING"
+url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/cell-dummy-18650-v1r2"
 note = "Stand-ins for the cells"
 
 # Fasteners
@@ -191,13 +201,13 @@ note = "Stand-ins for the cells"
 [[items]]
 group = "fasteners"
 name = "M2.5 × 5 bolt"
-quantity = 10
+quantity = 15
 note = "One for each solder nut: three on each MCU carrier (processor board and function board), one for the M.2 card on the CM5 carrier"
 
 [[items]]
 group = "fasteners"
 name = "M2.5 washer"
-quantity = 10
+quantity = 15
 note = "One per M2.5 bolt"
 
 [[items]]
@@ -221,12 +231,12 @@ note = "EPS main board to the EPS bay"
 [[items]]
 group = "fasteners"
 name = "M3 nut"
-quantity = 50
+quantity = 20
 
 [[items]]
 group = "fasteners"
 name = "M3 washer"
-quantity = 60
+quantity = 55
 
 # Tools
 
@@ -300,11 +310,11 @@ url = "https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/bacb
 
 [[items]]
 group = "spares"
-name = "PCB Holder 30 mm"
+name = "PCB Holder 30 mm, self-tapping"
 quantity = 8
-revision = "v1r1"
-status = "RELEASED"
-url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-fdm-v1r1"
+revision = "v2r2"
+status = "TESTING"
+url = "https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pcb-holder-fdm-v2r2"
 
 [[items]]
 group = "spares"
