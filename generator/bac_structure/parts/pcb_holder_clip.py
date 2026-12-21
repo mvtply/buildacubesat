@@ -54,7 +54,7 @@ P = {
     # band and prongs
     "apex": -2.5,  # band centre line on the diagonal
     "band": 1.2,  # thickness
-    "reach": 1.2,  # prong reach onto the 1.95 lip
+    "reach": 1.8,  # prong reach onto the 1.95 lip (first v1r1 print: 1.2, only to the lip edge, Manuel 2026-12-21)
     "prong": 1.2,  # prong thickness
     "play": 0.1,  # prong to the lip end face in the test print ...
     "preload": 1.0,  # ... and moved in by this (Manuel 2026-12-20): bending preload in the band
