@@ -99,6 +99,22 @@ def ordering(tag, family, items, files, date, growth=0.5):
     return "\n".join(out).rstrip() + "\n"
 
 
+def print_notes(tag, family, prints, date):
+    """printing notes of machined parts that also come as print files. prints: {variant: print files}"""
+    out = [f"# Printing: {tag}", ""]
+    out += [f"Release `{tag}` of [bac-structure](https://codeberg.org/buildacubesat-project/bac-structure), "]
+    out[-1] += f"print files generated {date}. PLA (FDM), for development only: not for vibration or flight."
+    out += ["", "## Files", "", *_table([["Part", "Print files"]] + [
+        [f"{std.title(family)} {v}", ", ".join(f"`{f}`" for f in files)] for v, files in prints.items()
+    ])]
+    out += ["", "## Notes", ""]
+    out += ["- The models have the finished sizes of the machined part, with no allowance for printing."]
+    out += ["- Print at 100 %. Holes tend to print undersize: check them with the screws and pins before assembly."]
+    if family.NAME == "rail" and "3U-chamfer" in prints:
+        out += ["- The 3U rail (340.5 mm) fits a 256 × 256 mm bed only on the diagonal."]
+    return "\n".join(out) + "\n"
+
+
 def dfm_report(tag, rows, date):
     """DFM.md text. rows: (part name, findings, accepted {finding: reason})"""
     out = [f"# DFM report: {tag}", "", f"Generated {date}. Rules: cutters of Ø1 mm or more (inside corners "]
@@ -167,6 +183,7 @@ def summary(tag, family, variants, items, files, date):
             out.append(f"    * {v}, {stage}: {std.material(family, v, stage)}{fin}")
         elif how == "print":
             out.append(f"    * {v}: {std.material(family, v, stage)}")
+    out += [f"    * {v}, fdm: {std.PLA}" for v in variants if v in getattr(family, "PRINTS", [])]
     out += [
         "",
         "### Compatibility",
@@ -179,6 +196,7 @@ def summary(tag, family, variants, items, files, date):
         f"* Drawings: {has('.pdf', 'PDF')}",
         f"* Print files: {has('.3mf', '3MF, STL')}",
         f"* Ordering instructions: {order}",
+        *(["* Printing notes: Included (MD)"] if "cnc" in hows and f"bac-{tag}-printing.md" in names else []),
         f"* 3D Render: {has('.webp', 'WebP')}",
         "",
         "### Version Control",

@@ -22,6 +22,9 @@ RENDERS   auto (default: if bac-cad-preview is on the PATH) | yes | no | only; o
           side to the front; render_rotate(variant): bac-cad-preview --rotate); printed parts from the 3MF; a tag with assemblies/illustrations/<tag>-render.toml gets
           that render of several parts instead (bac_structure.illustration). "only": just the render of an existing
           release, and its line in sha256sums (models, drawings and summary untouched)
+PRINTS    yes (default) | no | only; 3MF and STL (finished sizes) and printing notes of the machined variants in the
+          family's PRINTS list. "only": just these files into an existing release, and their lines in sha256sums; fails
+          if the geometry is not the released one (fingerprints)
 GROWTH    share of the anodise coating that grows outward (default 0.5)
 
 Tags: a family whose variants always change together has one tag for all of them (docs_url without the
@@ -245,14 +248,59 @@ def render_only(family, tag, variants, out, growth):
     return []
 
 
+def print_files(family, tag, variants, art, date, shapes=None):
+    """3MF, STL and printing notes of the variants in the family's PRINTS list; -> [(file, description)]"""
+    files, made = [], {}
+    for v in [v for v in variants if v in getattr(family, "PRINTS", [])]:
+        shape = (shapes or {}).get(v) or family.build(v, std.Finish.NONE)
+        stem = std.stem(family, v) + "-model"
+        made[v] = [f"{stem}.3mf", f"{stem}.stl"]
+        for fmt, name in zip(("3mf", "stl"), made[v], strict=True):
+            write(fmt, shape, os.path.join(art, name), stem)
+            files.append((name, f"{std.title(family)} {v}: {WHAT[fmt]}, PLA"))
+        say(f"PRINT {stem:55s} vol {shape.Volume:10.2f}")
+    if made:
+        name = f"bac-{tag}-printing.md"
+        with open(os.path.join(art, name), "w", encoding="utf-8") as f:
+            f.write(ordering.print_notes(tag, family, made, date))
+        files.append((name, "Printing notes"))
+    return files
+
+
+def prints_only(family, tag, variants, out, growth, prints):
+    """PRINTS=only: the print files into the release's artifacts/ (the rest unchanged), and their sha256sums lines"""
+    art, sums = os.path.join(out, "artifacts"), os.path.join(out, "sha256sums")
+    if not os.path.isfile(sums):
+        return [f"{out} has no release files yet: build it without PRINTS=only first"]
+    wanted = [v for v in variants if v in getattr(family, "PRINTS", [])]
+    if not wanted:
+        return [f"{tag}: no variant in the family's PRINTS list"]
+    problems = []
+    for stem, shape in models(family, wanted, growth):
+        problems += released.changes(prints, stem, shape) if stem in prints else [f"{stem}: no fingerprint"]
+    if problems:
+        return problems
+    os.makedirs(art, exist_ok=True)
+    made = [n for n, _w in print_files(family, tag, wanted, art, time.strftime("%Y-%m-%d"))]
+    with open(sums, encoding="utf-8") as f:
+        lines = {ln.split(maxsplit=1)[1]: ln for ln in f.read().splitlines() if ln}
+    for name in made:
+        with open(os.path.join(art, name), "rb") as f:
+            lines[name] = f"{hashlib.sha256(f.read()).hexdigest()}  {name}"
+    with open(sums, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines[n] for n in sorted(lines)) + "\n")
+    say(f"  {len(made)} print file(s) and their sha256sums lines")
+    return []
+
+
 def release(family, tag, variants, out, growth, prints, record):
     """build one tag into ``out`` (freecad26/<part>/releases/<vNrM>/); returns (problems, open DFM findings)"""
     art = os.path.join(out, "artifacts")
     os.makedirs(art, exist_ok=True)
-    problems, items, files, dfm_rows, drawn = [], [], [], [], []
+    problems, items, files, dfm_rows, drawn, nominals = [], [], [], [], [], {}
     accepted = getattr(family, "DFM_ACCEPTED", {})
     for v in variants:
-        nominal = family.build(v, std.Finish.NONE)
+        nominal = nominals[v] = family.build(v, std.Finish.NONE)
         problems += [f"{v}: {m}" for m in family.check(nominal, v)]
         title = f"{std.title(family)} {v}"
         done = set()
@@ -299,6 +347,8 @@ def release(family, tag, variants, out, growth, prints, record):
         problems += [f"drawing {n} was not written" for n in missing]
     files += make_render(family, tag, variants, art, items)
     date = time.strftime("%Y-%m-%d")
+    if settings.env_choice("PRINTS", ["yes", "no", "only"], "yes") == "yes":
+        files += print_files(family, tag, variants, art, date, nominals)
     hows = {i[2] for i in items}
     docs = {}  # path -> text
     if hows - {"none"}:
@@ -354,6 +404,8 @@ def main():
             problems, found = record_only(family, tags[tag], out, growth, prints), []
         elif settings.env_choice("RENDERS", ["auto", "yes", "no", "only"], "auto") == "only":
             problems, found = render_only(family, tag, tags[tag], out, growth), []
+        elif settings.env_choice("PRINTS", ["yes", "no", "only"], "yes") == "only":
+            problems, found = prints_only(family, tag, tags[tag], out, growth, prints), []
         else:
             problems, found = release(family, tag, tags[tag], out, growth, prints, record == "yes")
         for msg in problems:

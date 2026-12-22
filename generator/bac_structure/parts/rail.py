@@ -27,6 +27,7 @@ RENDER_VARIANT, RENDER_STAGE = "2U-chamfer", "dev"  # release render: 2U, clear 
 SIZES = list(std.RAIL_LENGTH)
 EDGES = ["chamfer", "fillet"]
 VARIANTS = [f"{s}-{e}" for s in SIZES for e in EDGES]
+PRINTS = ["1U-chamfer", "1.5U-chamfer", "2U-chamfer", "3U-chamfer"]  # also as print files; 4U is too long for the X2D
 ANODISE = {"dev": "II-clear", "flight": "III-black"}  # CDS 14.1 2.2.13: hard anodise against the deployer
 # release.py DFM findings accepted: {text fragment: reason}
 DFM_ACCEPTED = {

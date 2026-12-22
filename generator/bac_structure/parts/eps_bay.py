@@ -31,6 +31,7 @@ NAME = "eps-bay"
 TITLE = "EPS Bay"
 VERSION = "v5r5"  # v5r4 in Fusion (repo tag v4r3); every redone part gets a new revision
 VARIANTS = ["18650"]
+PRINTS = ["18650"]  # also as print files (sold printed)
 ANODISE = std.ALL_TYPE_II
 
 SQ2 = math.sqrt(2)

@@ -47,6 +47,7 @@ def render_face(variant):
 
 VARIANTS = ["frame", "cap", "plate", *ANTENNA, "antenna-volume"]
 VOLUME = "antenna-volume"
+PRINTS = ["frame", "cap", "plate", "frame-antenna-no-bacbus"]  # also as print files (sold printed)
 
 
 def anodise(variant, stage):
