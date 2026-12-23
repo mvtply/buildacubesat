@@ -7,7 +7,7 @@ The large node is the [{{ boards["sbc-cm5-carrier"].name }}](../reference/boards
 
 ## Fit the CM5
 
-The official CM5 heat sink comes with thin nylon washers and M2.5 bolts with washers. The bolts go through the carrier and the CM5 into the heat sink, so the heat sink holds the CM5 down. The CM5 runs hot without it ([Safety](safety.md#power-and-heat)).
+The kit ships assembled, so take the carrier out of the stack first and put it back when the CM5 is on ([Assembly](assembly.md)). The official CM5 heat sink comes with thin nylon washers and M2.5 bolts with washers. The bolts go through the carrier and the CM5 into the heat sink, so the heat sink holds the CM5 down. The CM5 runs hot without it ([Safety](safety.md#power-and-heat)).
 
 1. Put a thin nylon washer from the heat sink on each mounting hole of the CM5, between the carrier and the CM5.
 2. Line the CM5 up with its two connectors on the carrier and press it down evenly until both sit fully.

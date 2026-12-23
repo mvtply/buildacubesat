@@ -6,8 +6,7 @@ The kit leaves out the parts that you may already have, that come in variants, o
 
 | What | Quantity | Which | Why |
 | --- | --- | --- | --- |
-| 18650 Li-ion cells | 4 | LG INR18650 MJ1, unprotected, flat top, from one batch | The 2S2P pack of the EPS. The charger is set up for this cell, and the battery contact PCBs for its size |
-| USB-C power supply | 1 | USB Power Delivery, offers 12 V at 3 A or more (36 W and up) – the label lists `12V⎓3A` | Charges the pack and runs the stack from the EPS (see below) |
+| USB-C power supply | 1 | USB Power Delivery, offers 12 V at 3 A or more (36 W and up) – the label lists `12V⎓3A` | Runs the stack from the EPS, and charges the cells once they are fitted; with the 18650 dummies in, as shipped, it runs the stack alone ([Run Without Batteries](assembly.md#run-without-batteries)) |
 | USB-C cable | 1 | USB-C to USB-C, rated for 3 A | For the power supply |
 | Raspberry Pi Compute Module 5 | 1 | Any variant with eMMC; Wi-Fi recommended | The large node |
 | CM5 heat sink | 1 | The official Raspberry Pi CM5 heat sink, with its nylon washers and bolts | The CM5 runs hot without one, and its bolts hold the CM5 on the carrier ([Large Node](large-node.md#fit-the-cm5)) |
@@ -28,7 +27,7 @@ The SD card interface is not routed on the carrier, so the CM5 needs its eMMC. A
 
 The SparkFun MicroMod STM32 Processor is the only processor board the Rocinante firmware supports at first. The carrier is also wired for the Teensy MicroMod and the SparkFun MicroMod nRF52840, and they should work, but they are not tested. Function boards are optional; none is needed for the kit.
 
-{{ placeholder("What you add: four cells, a 12 V USB-C PD supply, a CM5 with its heat sink, two MicroMod processor boards", kind="Photo", ratio="16:9") }}
+{{ placeholder("What you add: a 12 V USB-C PD supply, a CM5 with its heat sink, two MicroMod processor boards", kind="Photo", ratio="16:9") }}
 
 ## Recommended
 
@@ -40,6 +39,7 @@ The SparkFun MicroMod STM32 Processor is the only processor board the Rocinante 
 
 ## Optional
 
+- Four 18650 Li-ion cells, LG INR18650 MJ1, unprotected, flat top, from one batch, for the 2S2P pack of the EPS: the charger is set up for this cell, and the battery contact PCBs for its size. The kit runs without them ([Run Without Batteries](assembly.md#run-without-batteries)); the steps to fit them are still being written ([Fit Real Cells](assembly.md#fit-real-cells)).
 - RTC backup cells, Seiko MS621T (rechargeable), for the holders on the EPS main board, the MCU carriers and the CM5 carrier. No board ships with one. Without a cell the clocks run while the board has power and start over after a power cycle. Fit only rechargeable cells: the boards charge them.
 - An Ethernet cable from Molex PicoBlade to RJ45 (Botblox sells one) for the CM5 carrier's Ethernet port J401: a steadier link to the large node than Wi-Fi. The carrier has no magnetics; the port at the RJ45 end provides them.
 - A USB-CAN adapter (a CANable 2.0 is tested), only to talk to the EPS over CAN without the CM5, as in the EPS bring-up guide. The kit does not need one: the CM5 carrier has its own CAN controllers.

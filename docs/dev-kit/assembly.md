@@ -3,7 +3,7 @@
 !!! note "Step-by-Step Pictures Follow"
     The full sequence, with a picture for each step, comes with renders of the assembled kit. This page already has the order of the stack, every joint with its fasteners, and the steps for the EPS bay.
 
-Before you start, read [Safety](safety.md), and fit the processor boards and the CM5 to their carriers ([Small Node](small-node.md), [Large Node](large-node.md)). The torques are under [Structure Parts and Fasteners](../reference/structure.md).
+The kit ships assembled, with the 18650 dummies in the EPS bay. To fit the processor boards and the CM5, take their carrier out of the stack, fit the board to it ([Small Node](small-node.md#the-mcu-carriers), [Large Node](large-node.md#fit-the-cm5)) and put the carrier back; this page shows how the stack comes apart and goes back together. Before you start, read [Safety](safety.md). The torques are under [Structure Parts and Fasteners](../reference/structure.md).
 
 ## The Stack
 
@@ -61,15 +61,21 @@ Each corner of the EPS bay has, from Zp to Zm: a through hole, an alignment shim
 3. Fix it with the M3 × 10 into the tapped hole, washer under the head.
 4. Fit the Zm through hole: M3 × 14 with a washer outside, a washer and a nut inside the bay.
 5. Pull the shims out.
-6. When all four rails are on, build the battery pack into the EPS bay ([The Battery Pack](#the-battery-pack), not written yet; until it is, do not fit cells).
+6. When all four rails are on, put the battery pack into the EPS bay, with the 18650 dummies as shipped ([The Battery Pack](#the-battery-pack)). The steps for real cells are not written yet; until they are, do not fit cells.
 7. Fit the Zp through hole of each corner like the Zm one.
 
 ## The Battery Pack
 
+The kit ships with the pack in the EPS bay, built with four 18650 dummies instead of cells. Either keep them and run the kit without batteries, or fit real cells.
+
+### Run Without Batteries
+
+Keep the pack as shipped: there is nothing to take apart. The stack runs from the USB-C supply alone ([Bring Your Own](bring-your-own.md#power-supply)). Leave the battery bypass JP401 open, as it ships; [Safety](safety.md#lithium-cells) says why.
+
+### Fit Real Cells
+
 !!! warning "Not Written Yet"
     The steps for the battery pack are being written. Until they are on this page, do not fit cells.
-
-{{ placeholder("Which describes you? Kit as shipped: swap the dummies for cells. Loose parts, with cells. Loose parts, with dummies", kind="Chooser", ratio="16:9") }}
 
 {{ placeholder("The two ends of the pack: EPS bay inserts in pairs, a battery contact PCB in each") }}
 

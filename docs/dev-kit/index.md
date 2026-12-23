@@ -10,7 +10,7 @@ It is development hardware, not flight hardware. Its boards are in testing – t
 
 | Node | Board | Runs ([Node Classes](../architecture/node-classes.md)) |
 | --- | --- | --- |
-| EPS | [{{ boards["eps-main-board"].name }}](../reference/boards/eps-main-board.md) with a charger and a buck module, on a 2S2P pack of 18650 cells | Zephyr, with the Rocinante EPS firmware |
+| EPS | [{{ boards["eps-main-board"].name }}](../reference/boards/eps-main-board.md) with a charger and a buck module, on a 2S2P pack of 18650 cells (it ships with dummies in their place) | Zephyr, with the Rocinante EPS firmware |
 | Small node, twice | [{{ boards["mcu-micromod-carrier"].name }}](../reference/boards/mcu-micromod-carrier.md) with a MicroMod processor board | Zephyr |
 | Large node | [{{ boards["sbc-cm5-carrier"].name }}](../reference/boards/sbc-cm5-carrier.md) with a Raspberry Pi Compute Module 5 | Linux and NASA F Prime |
 

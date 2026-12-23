@@ -43,7 +43,7 @@ The CM5 already expects the two [{{ boards["mcu-micromod-carrier"].name }}s](../
 
 For your own firmware:
 
-- **Processor board**: the SparkFun MicroMod STM32 Processor (STM32F405), held by one M2.5 × 5 bolt and washer from the kit ([Bring Your Own](bring-your-own.md)). A function board takes two more.
+- **Processor board**: the SparkFun MicroMod STM32 Processor (STM32F405), held by one M2.5 × 5 bolt and washer from the kit ([Bring Your Own](bring-your-own.md)). A function board takes two more. Take the carrier out of the stack to fit them ([Assembly](assembly.md)).
 - **Debug probe**: the SWD header J102, the same 10-pin connector as on the EPS. The [Utility SWD Breakout](in-the-box.md#tools) and its ribbon cable from the kit bring it out to 2.54 mm pins.
 - **USB bootloader**: hold SW102 (BOOT) while you press and release SW101 (RESET), then flash over the USB-C port J501 with `west flash --runner dfu-util`.
 - **Zephyr board**: `micromod_stm32f405`.
