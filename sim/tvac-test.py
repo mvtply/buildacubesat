@@ -337,6 +337,96 @@ class ArticleTests(unittest.TestCase):
         self.assertEqual(result["C1/S2/TC03"]["share_met"], 1.0)
         self.assertIsNone(tvac.shares(CFG, [nominal])["X/TC03_drop_C"]["share_met"])
 
+    def test_the_extra_steps_follow_tn01_issue_0_9(self):
+        steps = CFG["steps"]
+        self.assertEqual((steps["config"], steps["start_C"]), ("C2", 20.0))
+        self.assertEqual((steps["cold"]["boundary_C"], steps["cold"]["state"]), ([0.0], "S1"))
+        hot = steps["hot"]["boundary_C"]
+        self.assertEqual((hot[:2], steps["hot"]["state"]), ([40.0, 50.0], "S2"))
+        self.assertEqual([b - a for a, b in zip(hot[1:], hot[2:])], [5.0] * (len(hot) - 2))
+        self.assertEqual(steps["hot"]["stop"], {"TC03": 80.0, "TC13": 95.0})
+        self.assertEqual(CFG["nodes"]["eps"]["sensor"], "TC13")
+
+    def test_the_cold_point_cools_down_to_the_rises_of_c2_s1(self):
+        result = tvac.evaluate(CFG, {})
+        nodes = tvac.sensor_nodes(CFG, "C2")
+        net = tvac.network(CFG, "C2", {})
+
+        def rises(boundary):
+            net.boundary = dict.fromkeys(net.boundary, boundary + tvac.ZERO_C)
+            temps = net.steady(CFG["loads_W"]["S1"])
+            return {tc: temps[node] - tvac.ZERO_C - boundary for tc, node in nodes.items()}
+        cold, warm = rises(0.0), rises(20.0)
+        for tc in ("TC03", "TC04", "TC07", "TC13"):
+            with self.subTest(sensor=tc):
+                # Radiation alone moves the steady rise, a little more at the colder boundary.
+                self.assertTrue(0.0 < cold[tc] - warm[tc] < 1.0)
+                # The cold point comes down from 20 degC and S1 up from it, so the criterion meets them on either side.
+                self.assertTrue(0.0 < result[f"C2/cold 0/{tc}"] - cold[tc] < 2.0)
+                self.assertTrue(0.0 < warm[tc] - (result[f"C2/S1/{tc}"] - 20.0) < 2.0)
+
+    def test_the_hot_steps_stop_where_a_sensor_reaches_its_stop(self):
+        result = tvac.evaluate(CFG, {})
+        stop = CFG["steps"]["hot"]["stop"]
+        labels = [f"C2/hot {b:g}" for b in CFG["steps"]["hot"]["boundary_C"]]
+
+        def stopped(label):
+            return [tc for tc in stop if result[f"{label}/stopped_by_{tc}"] == 1.0]
+        ended = [label for label in labels if not math.isnan(result[f"{label}/TC03"]) and stopped(label)]
+        self.assertEqual(len(ended), 1)
+        last = labels.index(ended[0])
+        self.assertEqual(len(stopped(ended[0])), 1)
+        self.assertTrue(math.isnan(result[f"{ended[0]}/stable_after_min"]))
+        for label in labels[:last]:
+            with self.subTest(step=label):
+                self.assertEqual(stopped(label), [])
+                self.assertEqual(result[f"{label}/stable_after_min"], result[f"{label}/minutes"])
+                self.assertTrue(all(result[f"{label}/{tc}"] < limit for tc, limit in stop.items()))
+        for label in labels[last + 1:]:
+            with self.subTest(step=label):
+                self.assertTrue(all(math.isnan(result[f"{label}/{key}"])
+                                    for key in tvac.step_keys(CFG, "C2", stop)))
+
+    def test_a_stop_ends_the_step_at_the_first_row_over_it(self):
+        net = tvac.network(CFG, "C2", {})
+        temps = dict.fromkeys(net.capacity, 20.0 + tvac.ZERO_C)
+        rows = [(0.0, "start", dict.fromkeys(net.capacity, 20.0))]
+        _, stopped = tvac.soak(CFG, "C2", net, temps, rows, "a", "S2", 70.0, {"TC03": 75.0})
+        self.assertEqual(stopped, "TC03")
+        self.assertGreaterEqual(rows[-1][2]["cm5_board"], 75.0)
+        self.assertLess(rows[-2][2]["cm5_board"], 75.0)
+
+    def test_a_step_soaks_until_its_criterion_and_starts_where_the_last_one_ended(self):
+        net = tvac.network(CFG, "C2", {})
+        temps = dict.fromkeys(net.capacity, 20.0 + tvac.ZERO_C)
+        rows = [(0.0, "start", dict.fromkeys(net.capacity, 20.0))]
+        temps, stopped = tvac.soak(CFG, "C2", net, temps, rows, "a", "S2", 40.0)
+        first = len(rows)
+        self.assertIsNone(stopped)
+        self.assertTrue(tvac.stable(rows, first - 1, CFG, "C2"))
+        self.assertGreaterEqual((first - 1) * 10, CFG["profile"]["min_soak_s"])
+        tvac.soak(CFG, "C2", net, temps, rows, "b", "S2", 50.0)
+        self.assertLess(abs(rows[first][2]["cm5_board"] - rows[first - 1][2]["cm5_board"]), 0.5)
+        self.assertEqual(net.boundary, dict.fromkeys(net.boundary, 50.0 + tvac.ZERO_C))
+
+    def test_the_boundary_at_a_limit_puts_that_sensor_on_it_in_steady_state(self):
+        result = tvac.evaluate(CFG, {})
+        nodes = tvac.sensor_nodes(CFG, "C2")
+        loads = CFG["loads_W"]["S2"]
+        for tc, limit in CFG["steps"]["limits"]:
+            boundary = result[f"C2/steady S2/boundary_at_{tc}_{limit:g}_C"]
+            net = tvac.network(CFG, "C2", {})
+            net.boundary = dict.fromkeys(net.boundary, boundary + tvac.ZERO_C)
+            with self.subTest(sensor=tc):
+                self.assertAlmostEqual(net.steady(loads)[nodes[tc]] - tvac.ZERO_C, limit, places=4)
+
+    def test_boundary_moves_the_plate_the_shroud_and_the_start(self):
+        warm = tvac.set_boundary(CFG, 40.0)
+        self.assertEqual({b["C"] for b in warm["boundaries"].values()}, {40.0})
+        self.assertEqual({b["C"] for b in CFG["boundaries"].values()}, {20.0})
+        _, rows = tvac.run(zero_loads(warm), "C1", {})
+        self.assertLess(max(abs(t - 40.0) for _, _, temps in rows for t in temps.values()), 1e-9)
+
     def test_a_value_never_fitted_is_null_in_strict_json(self):
         rows = tvac.table([{"k": math.nan}, {"k": 1.0}, {"k": math.nan}, {"k": 2.0}])
         self.assertEqual((rows["k"]["nominal"], rows["k"]["count"]), (None, 2))

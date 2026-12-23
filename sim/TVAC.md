@@ -1,6 +1,6 @@
 # TVAC chamber scenario
 
-The 1U article of the thermal vacuum campaign at Astrolayers in February 2027, BAC-TVAC-TN01 Issue 0.8, in the chamber. The test plan asks the simulation for a prediction frozen before the campaign (3.4, open item 27): TC03, TC04, TC07 and the heat sink ΔT TC05 − TC06 for runs 1 to 4, each averaged over the last 10 min of its state, plus the S1 recovery and the bay time constant, each with the range that the unknown interfaces give.
+The 1U article of the thermal vacuum campaign at Astrolayers in February 2027, BAC-TVAC-TN01 Issue 0.8, in the chamber. The test plan asks the simulation for a prediction frozen before the campaign (3.4, open item 27): TC03, TC04, TC07 and the heat sink ΔT TC05 − TC06 for runs 1 to 4, each averaged over the last 10 min of its state, plus the S1 recovery and the bay time constant, each with the range that the unknown interfaces give. Issue 0.9 adds two steps in C2 after the main runs, a cold point and hot steps, and the boundary at which each hot limit would be reached ([The extra steps](#the-extra-steps-of-issue-09)).
 
 This is the first prediction, with the loads of RD-20, which are those of `bac2u.json`, on the sections of the article from the CAD (#313, December 9): where the rails end and where their switch pockets are, their profile, the heights of the boards, and the two sets of PCB clamps, which hold the MCU and CM5 carriers while the EPS rests on the standoffs of the bay. The walls of the switch pockets and the finish of each part come from the CAD on #321 (December 13), where the four rails are black hard anodised, and the section along the rails from slices of the finished rail on #331 (December 14). The final one takes the loads measured in Test 3 and the bench conductances of the plan, and is tagged before Test 6, by February 8 if possible. After the campaign the same network is fitted to the four runs and the two recoveries.
 
@@ -10,9 +10,10 @@ This is the first prediction, with the loads of RD-20, which are those of `bac2u
 python3 sim/tvac.py --out sim/results/tvac-prediction.json
 python3 sim/tvac.py --set cu_bay=0.3 --samples 100 --out /tmp/insulator.json
 python3 sim/tvac.py --samples 0 --series sim/build/tvac
+python3 sim/tvac.py --boundary 40 --samples 0 --out /tmp/at-40.json
 ```
 
-The second line is a model variant, a thin polyimide film at the copper to bay joint, which comes out at the low end of the bare joint: a film that thin does not isolate the copper, only a thicker spacer would. The third gives the nominal run alone and writes C1 and C2 as CSV, one row every 10 s with one column per sensor, to set beside the campaign logs. `--set shroud_finish=1` takes a black shroud. The scenario uses the standard library only and takes a little over a minute for the 300 draws of both configurations. `tvac-test.py` runs as a pre-commit hook, and one of its tests checks that `results/tvac-prediction.json` belongs to the `tvac.json` next to it.
+The second line is a model variant, a thin polyimide film at the copper to bay joint, which comes out at the low end of the bare joint: a film that thin does not isolate the copper, only a thicker spacer would. The third gives the nominal run alone and writes C1 and C2 as CSV, one row every 10 s with one column per sensor, to set beside the campaign logs. `--set shroud_finish=1` takes a black shroud. The fourth puts the plate and the shroud of runs 1 to 4 at 40 °C, with the article starting there; the extra steps keep their own boundaries. The scenario uses the standard library only and takes about four minutes for the 300 draws of both configurations and the extra steps, on Python 3.11, which gives `results/tvac-prediction.json` byte for byte (3.12 and later move its last digits). `tvac-test.py` runs as a pre-commit hook, and one of its tests checks that `results/tvac-prediction.json` belongs to the `tvac.json` next to it.
 
 ## The network
 
@@ -25,7 +26,7 @@ The second line is a model variant, a thin polyimide film at the copper to bay j
 | `frame_zp` | | 69.4 | Upper third and the Zp end frame, where the MCU carrier is clamped |
 | `bay` | | 84.7 | EPS bay and half of the PEEK inserts |
 | `dummies` | TC07 | 189.9 | The four 6061 dummies (165.6 J/K) and the other half of the inserts |
-| `eps` | | 40.5 | EPS v2r4 with its buck and charger modules, on the standoffs of the bay |
+| `eps` | TC13 | 40.5 | EPS v2r4 with its buck and charger modules, on the standoffs of the bay; TC13 is the witness on the buck module (TPSM5D1806) that Issue 0.9 adds. The EPS's own sensor sits near the LDO and the load switch, and the charger module barely warms, so one node holds them all |
 | `mcu` | TC08 | 22.5 | MCU carrier v1r2 with one LR2021 |
 | `cm5_board` | TC03 | 45.0 | CM5 carrier v2r2 |
 | `cm5_module` | TC04 | 12.0 | Compute Module 5 |
@@ -106,6 +107,38 @@ The shroud finish moves Y by +1.0 / −1.6 °C and TC04 in C1 by +0.8 / −1.3 �
 
 **The bay time constant.** In C1 TC07 keeps rising for about half an hour into the recovery, on the CM5 heat it still carries, so an exponential fit of its decay is not identifiable in any of the 300 runs. Fitting 166 dTC07/dt = G (TC12 − TC07) over S2 and the recovery gives 0.030 W/K nominal, 2.7 times the model's coupling between the dummies and the bay, and 0.3 to 4.6 times it over the runs, because the fit puts the CM5 radiation on the path between TC12 and TC07. In C2 TC07 falls with a time constant of 31 min, but that is the heat sink, the bay and the frame cooling together: 166 J/K over it gives 0.091 W/K, 2.5 times the model's coupling between the dummies and the bay, while the copper holds them through 4.9 W/K. So neither recovery gives the pack to structure conductance by C over τ, and Table 3-8 takes it from the fit of the network to the four runs and both recoveries, with the CM5 radiation in it.
 
+## The extra steps of Issue 0.9
+
+Issue 0.9 adds two steps in C2 after the main runs (#313, December 16), each from the article settled unpowered at 20 °C:
+
+- **Cold point**, day 5: plate and shroud at 0 °C, the stack idle (S1), soaked to the criteria of C2.
+- **Hot steps**, day 6: max load (S2) at 40 °C, then 50 °C, then 5 °C steps until the CM5 throttles or TC03 reaches 80 °C. The aborts of these steps are TC03 at 80 °C and TC13, the witness on the buck module (TPSM5D1806), at 95 °C, the governing EPS limit. The EPS's own sensor has no abort, and neither has the charger, which has no input in the chamber (env-testing, December 17).
+
+`tvac.json` holds them under `steps`. Each step soaks like S1, the criteria of C2 after at least 45 min and at most 240 min, with the loads of the state and no burst, and the boundary steps at once. A hot step ends early when TC03 reaches 80 °C or TC13 95 °C, and the sequence ends with it. The model has one EPS node, which holds TC13 on the buck module, the EPS's own sensor near the LDO and the load switch, and the charger module, so TC13 also stands for the EPS's own sensor. The model has no SoC node either, so it does not say where throttling sets in until Test 3 gives the offset between the SoC and TC04.
+
+| Boundary | State | Runs | TC03 | TC04 | TC07 | TC05 − TC06 | TC13 | Minutes |
+|---|---|---|---|---|---|---|---|---|
+| 0 °C | S1 | 300 | 10.6 (7.2 to 15.3) | 11.5 (8.8 to 16.4) | 10.6 (7.8 to 15.4) | 0.29 (0.12 to 0.62) | 16.0 (12.4 to 19.9) | 72 (64 to 73) |
+| 40 °C | S2 | 300 | 57.8 (52.3 to 65.2) | 60.5 (55.8 to 68.5) | 58.0 (53.2 to 65.8) | 0.70 (0.31 to 1.48) | 63.3 (58.4 to 68.9) | 106 (85 to 141) |
+| 50 °C | S2 | 300 | 67.5 (62.2 to 74.9) | 70.2 (65.6 to 78.1) | 67.7 (63.0 to 75.5) | 0.70 (0.31 to 1.47) | 72.6 (67.9 to 78.2) | 68 (58 to 80) |
+| 55 °C | S2 | 300 | 72.4 (67.2 to 79.5) | 75.1 (70.6 to 82.1) | 72.6 (68.0 to 79.2) | 0.70 (0.31 to 1.47) | 77.3 (72.7 to 82.3) | 50 (45 to 56) |
+| 60 °C | S2 | 285 | 77.3 (72.1 to 79.7) | 79.9 (75.5 to 84.3) | 77.5 (72.9 to 81.7) | 0.70 (0.30 to 1.46) | 81.9 (77.4 to 85.4) | 50 (12 to 53) |
+| 65 °C | S2 | 212 | 79.4 (76.7 to 79.8) | 81.8 (80.1 to 85.5) | 79.2 (77.1 to 83.2) | 0.70 (0.29 to 1.46) | 83.6 (81.0 to 86.8) | 16 (4 to 48) |
+| 70 °C | S2 | 84 | (79.1 to 79.9) | (80.8 to 85.6) | (77.8 to 83.7) | (0.30 to 1.47) | (82.6 to 87.9) | (1 to 24) |
+
+Runs is how many of the 300 reach the step. A step that ends early gives its last 10 min before the stop. The nominal run stops 16 min into 65 °C on TC03. Over the 300 runs the sequence ends at 55 °C in 15, at 60 °C in 73, at 65 °C in 128, at 70 °C in 83 and at 75 °C in 1, each time on TC03.
+
+The boundary at which each limit is reached in steady state under the loads of S2:
+
+| Limit | Boundary |
+|---|---|
+| TC03 at 80 °C | 61.5 (53.5 to 67.1) |
+| TC04 at 85 °C | 63.8 (55.3 to 68.8) |
+| TC13 at 95 °C, its abort | 72.6 (66.5 to 77.4) |
+| TC13 at 85 °C, information only | 61.8 (55.5 to 67.0) |
+
+**What it says for the plan.** The rises above the boundary hardly move. In steady state TC03 sits 19.7 °C above a 20 °C boundary and 19.1 °C above 40 °C, since radiation to the warmer shroud takes a little more of the heat. The hot steps end on the criterion about 1.3 °C short of that, so TC03 reads 17.8 °C over 40 °C and 17.5 °C over 50 °C, against 19.4 °C over 20 °C after the fixed 120 min of run 4. The cold point comes down from 20 °C while S1 of run 3 goes up to it, so the criterion meets them on either side of the steady state, about 1.5 °C each, and TC03 lies 10.6 °C over the 0 °C boundary against 7.5 °C over 20 °C in run 3. The EPS node runs above the CM5 carrier in every hot step, 5.5 °C at 40 °C. It reaches the 95 °C abort of TC13 only at a boundary of 72.6 °C, about 11 °C above where TC03 reaches 80 °C, so in the model TC03 ends the sequence in every run, with TC13 at about 84 °C and below 90 °C. The test plan expects the TPSM5D1806 to limit the hot steps. If TC13 leads in the chamber, the model underestimates the EPS node, or how much of the buck module's heat stays at its sensor. The 40 °C step takes the longest, 106 min (85 to 141), because it starts from 20 °C, the 50 °C step 68 min (58 to 80), and the steps after it about 50 min. The loads stay those of 20 °C, while the CM5 draws more as it warms and throttles at a fixed SoC temperature, so the hardware may end the sequence one step earlier than the model.
+
 ## What still has to be replaced
 
 - The loads, by the Test 3 measurements, split per node with the rail telemetry of Table 7-6.
@@ -114,6 +147,7 @@ The shroud finish moves Y by +1.0 / −1.6 °C and TC04 in C1 by +0.8 / −1.3 �
 - The contact layout of the adapter plate and the rail end faces against it.
 - The range of every other joint, which comes from contact conductance data and not from this hardware.
 - The finish inside the mini shroud, and the emissivity of the clear anodising, which the model takes at 0.5 to 0.8.
-- The temperatures are chamber values with plate and shroud at 20 °C, not flight predictions (9.3).
+- The offset between the SoC and TC04, which decides at which hot step throttling starts, and how the CM5 power rises with temperature (Test 3).
+- The temperatures are chamber values with plate and shroud at 20 °C, and at the boundaries of the extra steps, not flight predictions (9.3).
 
 The reply on #313 proposed to move the 2U model of `model.py` onto `network.py` in the same change and to check the 2U summaries of #295. It keeps its own three node thermal step for now: moving it changes every 2U run in its last digits, so it waits for the conductances fitted after the campaign, when the 2U runs are redone with them anyway.
