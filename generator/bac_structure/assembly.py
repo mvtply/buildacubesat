@@ -207,6 +207,7 @@ def bay(t, b):
     for s in b.screws:  # rail bolts into the bay's corner at its centre station
         if s.name.startswith("rail ") and abs(s.start.z - off) < 1e-6:
             s.short_thread_ok = ": holds the rails during assembly only (proven, Manuel 2026-12-05)"
+            s.prefer = 10  # M3 x 10 with its washer, the thread shorter still (Manuel 2026-12-22)
         if s.name.startswith("rail ") and abs(abs(s.start.z - off) - pitch) < 1e-6:
             s.washer_nut = 1  # through holes: a washer inside the bay under the nut too (assembly guide)
     sv = "peek" if b.stage == "flight" else "fdm"
@@ -279,6 +280,8 @@ def holders(t, b):
                 s.kind = "nut"
                 if pcb_holder_fdm.selftap(v):  # the tip may reach the PCB groove's floor, not into the groove
                     s.kind, s.runout = "tap", 0.0
+                    s.prefer = 14  # with its washer, about 4 of thread
+                    s.short_thread_ok = ": self-tapping in the PLA holder, fine for the dev kit (Manuel 2026-12-24)"
 
 
 def clamps(t, b):
@@ -521,9 +524,12 @@ def screw(s, b, length=60.0):
             if s.thread is not None and t0 + s.thread < t1:  # drilled deeper than tapped: the thread end stops the tip
                 t1 = stop = t0 + s.thread
             room = t1 - t0
-            lmin = t0 - head + min(std.M3_ENGAGE_MIN, room)
-            if room < std.M3_ENGAGE_MIN:
-                res["note" if s.short_thread_ok else "warning"] = f"thread only {room:.2f} long{s.short_thread_ok}"
+            eng = min(std.M3_ENGAGE_MIN, room)
+            lmin = t0 - head + eng
+            if s.short_thread_ok and s.prefer and t0 - head < s.prefer < lmin:  # accepted: less than the thread
+                lmin, eng = s.prefer, s.prefer - (t0 - head)
+            if eng < std.M3_ENGAGE_MIN:
+                res["note" if s.short_thread_ok else "warning"] = f"thread only {eng:.2f} engaged{s.short_thread_ok}"
         else:  # a gap before the part that blocks the axis takes a nut or a hex standoff
             stop = blocks[0][0] if blocks else length
             chain = merge([iv for _p, _a, _t, body in hits for iv in body if head < iv[1] <= stop + 1e-6])

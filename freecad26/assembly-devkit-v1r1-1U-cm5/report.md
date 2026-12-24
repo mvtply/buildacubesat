@@ -47,42 +47,58 @@ Boards are not weighed and not checked against each other.
 
 ## Screws (M3)
 
-| Screw | Clamps | Into | Grip | Room | Length range | Stock |
-| :-- | :-- | :-- | --: | --: | :-- | --: |
-| rail Xm-Yp z -30 | rail Xm-Yp, pcb clamp 2 fixed-jaw-20mm Xm-Yp, pcb clamp 2 moving-jaw-20mm Xm-Yp | nut in pcb clamp 2 moving-jaw-20mm Xm-Yp | 11.38 | 6.50 | 14.8–17.4 | 16 |
-| rail Xm-Yp z -10 | rail Xm-Yp, eps bay | nut held by eps bay insert +y bottom | 9.54 | 4.95 | 12.9–14.5 | 14 |
-| rail Xm-Yp z +0 | rail Xm-Yp | eps bay | 7.70 | 1.84 | 9.5–16.7 | 10 (thread only 1.84 long: holds the rails during assembly only (proven, Manuel 2026-12-05)) |
-| rail Xm-Yp z +10 | rail Xm-Yp, eps bay | nut held by eps bay insert +y top | 9.54 | 4.95 | 12.9–14.5 | 14 |
-| rail Xm-Yp z +30 | rail Xm-Yp, pcb clamp 1 fixed-jaw-20mm Xm-Yp, pcb clamp 1 moving-jaw-20mm Xm-Yp | nut in pcb clamp 1 moving-jaw-20mm Xm-Yp | 11.38 | 6.50 | 14.8–17.4 | 16 |
-| rail Xm-Ym z -30 | rail Xm-Ym, pcb clamp 2 fixed-jaw-20mm Xm-Ym, pcb clamp 2 moving-jaw-20mm Xm-Ym | nut in pcb clamp 2 moving-jaw-20mm Xm-Ym | 11.38 | 6.50 | 14.8–17.4 | 16 |
-| rail Xm-Ym z -10 | rail Xm-Ym, eps bay | nut held by eps bay insert -y bottom | 9.54 | 4.95 | 12.9–14.5 | 14 |
-| rail Xm-Ym z +0 | rail Xm-Ym | eps bay | 7.70 | 1.84 | 9.5–16.7 | 10 (thread only 1.84 long: holds the rails during assembly only (proven, Manuel 2026-12-05)) |
-| rail Xm-Ym z +10 | rail Xm-Ym, eps bay | nut held by eps bay insert -y top | 9.54 | 4.95 | 12.9–14.5 | 14 |
-| rail Xm-Ym z +30 | rail Xm-Ym, pcb clamp 1 fixed-jaw-20mm Xm-Ym, pcb clamp 1 moving-jaw-20mm Xm-Ym | nut in pcb clamp 1 moving-jaw-20mm Xm-Ym | 11.38 | 6.50 | 14.8–17.4 | 16 |
-| rail Xp-Ym z -30 | rail Xp-Ym, pcb clamp 2 fixed-jaw-20mm Xp-Ym, pcb clamp 2 moving-jaw-20mm Xp-Ym | nut in pcb clamp 2 moving-jaw-20mm Xp-Ym | 11.38 | 6.50 | 14.8–17.4 | 16 |
-| rail Xp-Ym z -10 | rail Xp-Ym, eps bay | nut held by eps bay insert -y bottom | 9.54 | 4.95 | 12.9–14.5 | 14 |
-| rail Xp-Ym z +0 | rail Xp-Ym | eps bay | 7.70 | 1.84 | 9.5–16.7 | 10 (thread only 1.84 long: holds the rails during assembly only (proven, Manuel 2026-12-05)) |
-| rail Xp-Ym z +10 | rail Xp-Ym, eps bay | nut held by eps bay insert -y top | 9.54 | 4.95 | 12.9–14.5 | 14 |
-| rail Xp-Ym z +30 | rail Xp-Ym, pcb clamp 1 fixed-jaw-20mm Xp-Ym, pcb clamp 1 moving-jaw-20mm Xp-Ym | nut in pcb clamp 1 moving-jaw-20mm Xp-Ym | 11.38 | 6.50 | 14.8–17.4 | 16 |
-| rail Xp-Yp z -30 | rail Xp-Yp, pcb clamp 2 fixed-jaw-20mm Xp-Yp, pcb clamp 2 moving-jaw-20mm Xp-Yp | nut in pcb clamp 2 moving-jaw-20mm Xp-Yp | 11.38 | 6.50 | 14.8–17.4 | 16 |
-| rail Xp-Yp z -10 | rail Xp-Yp, eps bay | nut held by eps bay insert +y bottom | 9.54 | 4.95 | 12.9–14.5 | 14 |
-| rail Xp-Yp z +0 | rail Xp-Yp | eps bay | 7.70 | 1.84 | 9.5–16.7 | 10 (thread only 1.84 long: holds the rails during assembly only (proven, Manuel 2026-12-05)) |
-| rail Xp-Yp z +10 | rail Xp-Yp, eps bay | nut held by eps bay insert +y top | 9.54 | 4.95 | 12.9–14.5 | 14 |
-| rail Xp-Yp z +30 | rail Xp-Yp, pcb clamp 1 fixed-jaw-20mm Xp-Yp, pcb clamp 1 moving-jaw-20mm Xp-Yp | nut in pcb clamp 1 moving-jaw-20mm Xp-Yp | 11.38 | 6.50 | 14.8–17.4 | 16 |
-| end zm Xp-Yp | end zm | rail Xp-Yp | 7.50 | 7.00 | 12.0–14.0 | 14 |
-| end zm Xp-Ym | end zm | rail Xp-Ym | 7.50 | 7.00 | 12.0–14.0 | 14 |
-| end zm Xm-Ym | end zm | rail Xm-Ym | 7.50 | 7.00 | 12.0–14.0 | 14 |
-| end zm Xm-Yp | end zm | rail Xm-Yp | 7.50 | 7.00 | 12.0–14.0 | 14 |
-| end zp Xm-Yp | end zp | rail Xm-Yp | 7.50 | 7.00 | 12.0–14.0 | 14 |
-| end zp Xm-Ym | end zp | rail Xm-Ym | 7.50 | 7.00 | 12.0–14.0 | 14 |
-| end zp Xp-Ym | end zp | rail Xp-Ym | 7.50 | 7.00 | 12.0–14.0 | 14 |
-| end zp Xp-Yp | end zp | rail Xp-Yp | 7.50 | 7.00 | 12.0–14.0 | 14 |
-| eps bay standoff 1 | eps bay, eps bay insert +y bottom, eps bay insert +y top, eps bay standoff 1, eps heatsink upper, eps heatsink lower | nut under eps heatsink lower | 34.45 | 6.40 | 37.9–40.9 | 40 |
-| eps bay standoff 2 | eps bay, eps bay insert -y bottom, eps bay insert -y top, eps bay standoff 2, eps heatsink upper, eps heatsink lower | nut under eps heatsink lower | 34.45 | 6.40 | 37.9–40.9 | 40 |
-| eps bay standoff 3 | eps bay, eps bay insert +y bottom, eps bay insert +y top, eps bay standoff 3, eps heatsink upper, eps heatsink lower | nut under eps heatsink lower | 34.45 | 6.40 | 37.9–40.9 | 40 |
-| eps bay standoff 4 | eps bay, eps bay insert -y bottom, eps bay insert -y top, eps bay standoff 4, eps heatsink upper, eps heatsink lower | nut under eps heatsink lower | 34.45 | 6.40 | 37.9–40.9 | 40 |
+| Screw | Clamps | Into | Washers | Grip | Room | Length range | Stock |
+| :-- | :-- | :-- | :-- | --: | --: | :-- | --: |
+| rail Xm-Yp z -30 | rail Xm-Yp, pcb clamp 2 fixed-jaw-20mm Xm-Yp, pcb clamp 2 moving-jaw-20mm Xm-Yp | nut in pcb clamp 2 moving-jaw-20mm Xm-Yp | – | 11.38 | 6.50 | 14.8–17.4 | 16 |
+| rail Xm-Yp z -10 | rail Xm-Yp, eps bay | nut held by eps bay insert +y bottom | head + nut | 10.04 | 4.95 | 13.9–15.0 | 14 |
+| rail Xm-Yp z +0 | rail Xm-Yp | eps bay | head | 8.20 | 1.84 | 10.0–17.2 | 10 (thread only 1.80 engaged: holds the rails during assembly only (proven, Manuel 2026-12-05)) |
+| rail Xm-Yp z +10 | rail Xm-Yp, eps bay | nut held by eps bay insert +y top | head + nut | 10.04 | 4.95 | 13.9–15.0 | 14 |
+| rail Xm-Yp z +30 | rail Xm-Yp, pcb clamp 1 fixed-jaw-20mm Xm-Yp, pcb clamp 1 moving-jaw-20mm Xm-Yp | nut in pcb clamp 1 moving-jaw-20mm Xm-Yp | – | 11.38 | 6.50 | 14.8–17.4 | 16 |
+| rail Xm-Ym z -30 | rail Xm-Ym, pcb clamp 2 fixed-jaw-20mm Xm-Ym, pcb clamp 2 moving-jaw-20mm Xm-Ym | nut in pcb clamp 2 moving-jaw-20mm Xm-Ym | – | 11.38 | 6.50 | 14.8–17.4 | 16 |
+| rail Xm-Ym z -10 | rail Xm-Ym, eps bay | nut held by eps bay insert -y bottom | head + nut | 10.04 | 4.95 | 13.9–15.0 | 14 |
+| rail Xm-Ym z +0 | rail Xm-Ym | eps bay | head | 8.20 | 1.84 | 10.0–17.2 | 10 (thread only 1.80 engaged: holds the rails during assembly only (proven, Manuel 2026-12-05)) |
+| rail Xm-Ym z +10 | rail Xm-Ym, eps bay | nut held by eps bay insert -y top | head + nut | 10.04 | 4.95 | 13.9–15.0 | 14 |
+| rail Xm-Ym z +30 | rail Xm-Ym, pcb clamp 1 fixed-jaw-20mm Xm-Ym, pcb clamp 1 moving-jaw-20mm Xm-Ym | nut in pcb clamp 1 moving-jaw-20mm Xm-Ym | – | 11.38 | 6.50 | 14.8–17.4 | 16 |
+| rail Xp-Ym z -30 | rail Xp-Ym, pcb clamp 2 fixed-jaw-20mm Xp-Ym, pcb clamp 2 moving-jaw-20mm Xp-Ym | nut in pcb clamp 2 moving-jaw-20mm Xp-Ym | – | 11.38 | 6.50 | 14.8–17.4 | 16 |
+| rail Xp-Ym z -10 | rail Xp-Ym, eps bay | nut held by eps bay insert -y bottom | head + nut | 10.04 | 4.95 | 13.9–15.0 | 14 |
+| rail Xp-Ym z +0 | rail Xp-Ym | eps bay | head | 8.20 | 1.84 | 10.0–17.2 | 10 (thread only 1.80 engaged: holds the rails during assembly only (proven, Manuel 2026-12-05)) |
+| rail Xp-Ym z +10 | rail Xp-Ym, eps bay | nut held by eps bay insert -y top | head + nut | 10.04 | 4.95 | 13.9–15.0 | 14 |
+| rail Xp-Ym z +30 | rail Xp-Ym, pcb clamp 1 fixed-jaw-20mm Xp-Ym, pcb clamp 1 moving-jaw-20mm Xp-Ym | nut in pcb clamp 1 moving-jaw-20mm Xp-Ym | – | 11.38 | 6.50 | 14.8–17.4 | 16 |
+| rail Xp-Yp z -30 | rail Xp-Yp, pcb clamp 2 fixed-jaw-20mm Xp-Yp, pcb clamp 2 moving-jaw-20mm Xp-Yp | nut in pcb clamp 2 moving-jaw-20mm Xp-Yp | – | 11.38 | 6.50 | 14.8–17.4 | 16 |
+| rail Xp-Yp z -10 | rail Xp-Yp, eps bay | nut held by eps bay insert +y bottom | head + nut | 10.04 | 4.95 | 13.9–15.0 | 14 |
+| rail Xp-Yp z +0 | rail Xp-Yp | eps bay | head | 8.20 | 1.84 | 10.0–17.2 | 10 (thread only 1.80 engaged: holds the rails during assembly only (proven, Manuel 2026-12-05)) |
+| rail Xp-Yp z +10 | rail Xp-Yp, eps bay | nut held by eps bay insert +y top | head + nut | 10.04 | 4.95 | 13.9–15.0 | 14 |
+| rail Xp-Yp z +30 | rail Xp-Yp, pcb clamp 1 fixed-jaw-20mm Xp-Yp, pcb clamp 1 moving-jaw-20mm Xp-Yp | nut in pcb clamp 1 moving-jaw-20mm Xp-Yp | – | 11.38 | 6.50 | 14.8–17.4 | 16 |
+| end zm Xp-Yp | end zm | rail Xp-Yp | head | 8.00 | 7.00 | 12.5–14.5 | 14 |
+| end zm Xp-Ym | end zm | rail Xp-Ym | head | 8.00 | 7.00 | 12.5–14.5 | 14 |
+| end zm Xm-Ym | end zm | rail Xm-Ym | head | 8.00 | 7.00 | 12.5–14.5 | 14 |
+| end zm Xm-Yp | end zm | rail Xm-Yp | head | 8.00 | 7.00 | 12.5–14.5 | 14 |
+| end zp Xm-Yp | end zp | rail Xm-Yp | head | 8.00 | 7.00 | 12.5–14.5 | 14 |
+| end zp Xm-Ym | end zp | rail Xm-Ym | head | 8.00 | 7.00 | 12.5–14.5 | 14 |
+| end zp Xp-Ym | end zp | rail Xp-Ym | head | 8.00 | 7.00 | 12.5–14.5 | 14 |
+| end zp Xp-Yp | end zp | rail Xp-Yp | head | 8.00 | 7.00 | 12.5–14.5 | 14 |
+| eps bay standoff 1 | eps bay, eps bay insert +y bottom, eps bay insert +y top, eps bay standoff 1, eps heatsink upper, eps heatsink lower | nut under eps heatsink lower | head | 34.95 | 6.40 | 38.4–41.4 | 40 |
+| eps bay standoff 2 | eps bay, eps bay insert -y bottom, eps bay insert -y top, eps bay standoff 2, eps heatsink upper, eps heatsink lower | nut under eps heatsink lower | head | 34.95 | 6.40 | 38.4–41.4 | 40 |
+| eps bay standoff 3 | eps bay, eps bay insert +y bottom, eps bay insert +y top, eps bay standoff 3, eps heatsink upper, eps heatsink lower | nut under eps heatsink lower | head | 34.95 | 6.40 | 38.4–41.4 | 40 |
+| eps bay standoff 4 | eps bay, eps bay insert -y bottom, eps bay insert -y top, eps bay standoff 4, eps heatsink upper, eps heatsink lower | nut under eps heatsink lower | head | 34.95 | 6.40 | 38.4–41.4 | 40 |
 
-Grip: head to the thread or nut. Room: thread length, the gap for a nut or hex standoff, or nut pocket to the far face. Length range: from 4.5 engagement (thread in a part) or a nut + 2 pitches, up to 0.5 short of the next face (standoff bolts: up to 2 past the bay's bottom face).
+Grip: head to the thread or nut, with the washers (0.5 each). Room: thread length, the gap for a nut or hex standoff, or nut pocket to the far face. Length range: from 4.5 engagement (thread in a part) or a nut + 2 pitches, up to 0.5 short of the next face (standoff bolts: up to 2 past the bay's bottom face).
+
+## Fasteners per Build
+
+| Fastener | Qty |
+| :-- | --: |
+| M2.5 × 5 | 4 |
+| M2.5 washer | 4 |
+| M3 × 10 | 4 |
+| M3 × 14 | 16 |
+| M3 × 16 | 8 |
+| M3 × 40 | 4 |
+| M3 nut | 20 |
+| M3 washer | 32 |
+
+M3 joints from the screw check, washers as in the Dev Kit assembly guide. Board fasteners (not modelled) for: mcu carrier, cm5 carrier.
+M3 × 40: the standoff bolts through the split heatsink; no Dev Kit BOM has them yet.
 
 ## Mass
 

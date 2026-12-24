@@ -47,77 +47,67 @@ Reference bodies in the overlap check: bac-end-antenna-volume-v1r2.
 
 ## Screws (M3)
 
-| Screw | Clamps | Into | Grip | Room | Length range | Stock |
-| :-- | :-- | :-- | --: | --: | :-- | --: |
-| rail Xm-Yp z -70 | rail Xm-Yp, pcb holder 2 Xm-Yp | pcb holder 2 Xm-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Yp z -60 | rail Xm-Yp, pcb holder 2 Xm-Yp | pcb holder 2 Xm-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Yp z -50 | rail Xm-Yp, pcb holder 2 Xm-Yp | pcb holder 2 Xm-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Yp z -40 | rail Xm-Yp, pcb holder 2 Xm-Yp | pcb holder 2 Xm-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Yp z -30 | rail Xm-Yp, pcb holder 2 Xm-Yp | pcb holder 2 Xm-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Yp z -10 | rail Xm-Yp, eps bay | nut held by eps bay insert +y bottom | 9.54 | 4.95 | 12.9–14.5 | 14 |
-| rail Xm-Yp z +0 | rail Xm-Yp | eps bay | 7.70 | 1.84 | 9.5–16.7 | 10 (thread only 1.84 long: holds the rails during assembly only (proven, Manuel 2026-12-05)) |
-| rail Xm-Yp z +10 | rail Xm-Yp, eps bay | nut held by eps bay insert +y top | 9.54 | 4.95 | 12.9–14.5 | 14 |
-| rail Xm-Yp z +40 | rail Xm-Yp, pcb holder 1 Xm-Yp | pcb holder 1 Xm-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Yp z +50 | rail Xm-Yp, pcb holder 1 Xm-Yp | pcb holder 1 Xm-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Yp z +60 | rail Xm-Yp, pcb holder 1 Xm-Yp | pcb holder 1 Xm-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Yp z +70 | rail Xm-Yp, pcb holder 1 Xm-Yp | pcb holder 1 Xm-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Yp z +80 | rail Xm-Yp, pcb holder 1 Xm-Yp | pcb holder 1 Xm-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Ym z -70 | rail Xm-Ym, pcb holder 2 Xm-Ym | pcb holder 2 Xm-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Ym z -60 | rail Xm-Ym, pcb holder 2 Xm-Ym | pcb holder 2 Xm-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Ym z -50 | rail Xm-Ym, pcb holder 2 Xm-Ym | pcb holder 2 Xm-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Ym z -40 | rail Xm-Ym, pcb holder 2 Xm-Ym | pcb holder 2 Xm-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Ym z -30 | rail Xm-Ym, pcb holder 2 Xm-Ym | pcb holder 2 Xm-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Ym z -10 | rail Xm-Ym, eps bay | nut held by eps bay insert -y bottom | 9.54 | 4.95 | 12.9–14.5 | 14 |
-| rail Xm-Ym z +0 | rail Xm-Ym | eps bay | 7.70 | 1.84 | 9.5–16.7 | 10 (thread only 1.84 long: holds the rails during assembly only (proven, Manuel 2026-12-05)) |
-| rail Xm-Ym z +10 | rail Xm-Ym, eps bay | nut held by eps bay insert -y top | 9.54 | 4.95 | 12.9–14.5 | 14 |
-| rail Xm-Ym z +40 | rail Xm-Ym, pcb holder 1 Xm-Ym | pcb holder 1 Xm-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Ym z +50 | rail Xm-Ym, pcb holder 1 Xm-Ym | pcb holder 1 Xm-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Ym z +60 | rail Xm-Ym, pcb holder 1 Xm-Ym | pcb holder 1 Xm-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Ym z +70 | rail Xm-Ym, pcb holder 1 Xm-Ym | pcb holder 1 Xm-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xm-Ym z +80 | rail Xm-Ym, pcb holder 1 Xm-Ym | pcb holder 1 Xm-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Ym z -70 | rail Xp-Ym, pcb holder 2 Xp-Ym | pcb holder 2 Xp-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Ym z -60 | rail Xp-Ym, pcb holder 2 Xp-Ym | pcb holder 2 Xp-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Ym z -50 | rail Xp-Ym, pcb holder 2 Xp-Ym | pcb holder 2 Xp-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Ym z -40 | rail Xp-Ym, pcb holder 2 Xp-Ym | pcb holder 2 Xp-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Ym z -30 | rail Xp-Ym, pcb holder 2 Xp-Ym | pcb holder 2 Xp-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Ym z -10 | rail Xp-Ym, eps bay | nut held by eps bay insert -y bottom | 9.54 | 4.95 | 12.9–14.5 | 14 |
-| rail Xp-Ym z +0 | rail Xp-Ym | eps bay | 7.70 | 1.84 | 9.5–16.7 | 10 (thread only 1.84 long: holds the rails during assembly only (proven, Manuel 2026-12-05)) |
-| rail Xp-Ym z +10 | rail Xp-Ym, eps bay | nut held by eps bay insert -y top | 9.54 | 4.95 | 12.9–14.5 | 14 |
-| rail Xp-Ym z +40 | rail Xp-Ym, pcb holder 1 Xp-Ym | pcb holder 1 Xp-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Ym z +50 | rail Xp-Ym, pcb holder 1 Xp-Ym | pcb holder 1 Xp-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Ym z +60 | rail Xp-Ym, pcb holder 1 Xp-Ym | pcb holder 1 Xp-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Ym z +70 | rail Xp-Ym, pcb holder 1 Xp-Ym | pcb holder 1 Xp-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Ym z +80 | rail Xp-Ym, pcb holder 1 Xp-Ym | pcb holder 1 Xp-Ym | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Yp z -70 | rail Xp-Yp, pcb holder 2 Xp-Yp | pcb holder 2 Xp-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Yp z -60 | rail Xp-Yp, pcb holder 2 Xp-Yp | pcb holder 2 Xp-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Yp z -50 | rail Xp-Yp, pcb holder 2 Xp-Yp | pcb holder 2 Xp-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Yp z -40 | rail Xp-Yp, pcb holder 2 Xp-Yp | pcb holder 2 Xp-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Yp z -30 | rail Xp-Yp, pcb holder 2 Xp-Yp | pcb holder 2 Xp-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Yp z -10 | rail Xp-Yp, eps bay | nut held by eps bay insert +y bottom | 9.54 | 4.95 | 12.9–14.5 | 14 |
-| rail Xp-Yp z +0 | rail Xp-Yp | eps bay | 7.70 | 1.84 | 9.5–16.7 | 10 (thread only 1.84 long: holds the rails during assembly only (proven, Manuel 2026-12-05)) |
-| rail Xp-Yp z +10 | rail Xp-Yp, eps bay | nut held by eps bay insert +y top | 9.54 | 4.95 | 12.9–14.5 | 14 |
-| rail Xp-Yp z +40 | rail Xp-Yp, pcb holder 1 Xp-Yp | pcb holder 1 Xp-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Yp z +50 | rail Xp-Yp, pcb holder 1 Xp-Yp | pcb holder 1 Xp-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Yp z +60 | rail Xp-Yp, pcb holder 1 Xp-Yp | pcb holder 1 Xp-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Yp z +70 | rail Xp-Yp, pcb holder 1 Xp-Yp | pcb holder 1 Xp-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| rail Xp-Yp z +80 | rail Xp-Yp, pcb holder 1 Xp-Yp | pcb holder 1 Xp-Yp | 9.47 | 5.65 | 14.0–15.1 | 14 |
-| end zm Xp-Yp | end zm | rail Xp-Yp | 7.50 | 7.00 | 12.0–14.0 | 14 |
-| end zm Xp-Ym | end zm | rail Xp-Ym | 7.50 | 7.00 | 12.0–14.0 | 14 |
-| end zm Xm-Ym | end zm | rail Xm-Ym | 7.50 | 7.00 | 12.0–14.0 | 14 |
-| end zm Xm-Yp | end zm | rail Xm-Yp | 7.50 | 7.00 | 12.0–14.0 | 14 |
-| end zp Xm-Yp | end zp | rail Xm-Yp | 7.50 | 7.00 | 12.0–14.0 | 14 |
-| end zp Xm-Ym | end zp | rail Xm-Ym | 7.50 | 7.00 | 12.0–14.0 | 14 |
-| end zp Xp-Ym | end zp | rail Xp-Ym | 7.50 | 7.00 | 12.0–14.0 | 14 |
-| end zp Xp-Yp | end zp | rail Xp-Yp | 7.50 | 7.00 | 12.0–14.0 | 14 |
-| eps bay standoff 1 | eps bay, eps bay insert +y bottom, eps bay insert +y top, eps bay standoff 1 | nut in eps bay | 23.70 | 4.75 | 27.1–30.4 | 30 |
-| eps bay standoff 2 | eps bay, eps bay insert -y bottom, eps bay insert -y top, eps bay standoff 2 | nut in eps bay | 23.70 | 4.75 | 27.1–30.4 | 30 |
-| eps bay standoff 3 | eps bay, eps bay insert +y bottom, eps bay insert +y top, eps bay standoff 3 | nut in eps bay | 23.70 | 4.75 | 27.1–30.4 | 30 |
-| eps bay standoff 4 | eps bay, eps bay insert -y bottom, eps bay insert -y top, eps bay standoff 4 | nut in eps bay | 23.70 | 4.75 | 27.1–30.4 | 30 |
+| Screw | Clamps | Into | Washers | Grip | Room | Length range | Stock |
+| :-- | :-- | :-- | :-- | --: | --: | :-- | --: |
+| rail Xm-Yp z -70 | rail Xm-Yp, pcb holder 2 Xm-Yp | pcb holder 2 Xm-Yp | head | 9.97 | 5.65 | 14.0–15.6 | 14 (thread only 4.03 engaged: self-tapping in the PLA holder, fine for the dev kit (Manuel 2026-12-24)) |
+| rail Xm-Yp z -30 | rail Xm-Yp, pcb holder 2 Xm-Yp | pcb holder 2 Xm-Yp | head | 9.97 | 5.65 | 14.0–15.6 | 14 (thread only 4.03 engaged: self-tapping in the PLA holder, fine for the dev kit (Manuel 2026-12-24)) |
+| rail Xm-Yp z -10 | rail Xm-Yp, eps bay | nut held by eps bay insert +y bottom | head + nut | 10.04 | 4.95 | 13.9–15.0 | 14 |
+| rail Xm-Yp z +0 | rail Xm-Yp | eps bay | head | 8.20 | 1.84 | 10.0–17.2 | 10 (thread only 1.80 engaged: holds the rails during assembly only (proven, Manuel 2026-12-05)) |
+| rail Xm-Yp z +10 | rail Xm-Yp, eps bay | nut held by eps bay insert +y top | head + nut | 10.04 | 4.95 | 13.9–15.0 | 14 |
+| rail Xm-Yp z +40 | rail Xm-Yp, pcb holder 1 Xm-Yp | pcb holder 1 Xm-Yp | head | 9.97 | 5.65 | 14.0–15.6 | 14 (thread only 4.03 engaged: self-tapping in the PLA holder, fine for the dev kit (Manuel 2026-12-24)) |
+| rail Xm-Yp z +80 | rail Xm-Yp, pcb holder 1 Xm-Yp | pcb holder 1 Xm-Yp | head | 9.97 | 5.65 | 14.0–15.6 | 14 (thread only 4.03 engaged: self-tapping in the PLA holder, fine for the dev kit (Manuel 2026-12-24)) |
+| rail Xm-Ym z -70 | rail Xm-Ym, pcb holder 2 Xm-Ym | pcb holder 2 Xm-Ym | head | 9.97 | 5.65 | 14.0–15.6 | 14 (thread only 4.03 engaged: self-tapping in the PLA holder, fine for the dev kit (Manuel 2026-12-24)) |
+| rail Xm-Ym z -30 | rail Xm-Ym, pcb holder 2 Xm-Ym | pcb holder 2 Xm-Ym | head | 9.97 | 5.65 | 14.0–15.6 | 14 (thread only 4.03 engaged: self-tapping in the PLA holder, fine for the dev kit (Manuel 2026-12-24)) |
+| rail Xm-Ym z -10 | rail Xm-Ym, eps bay | nut held by eps bay insert -y bottom | head + nut | 10.04 | 4.95 | 13.9–15.0 | 14 |
+| rail Xm-Ym z +0 | rail Xm-Ym | eps bay | head | 8.20 | 1.84 | 10.0–17.2 | 10 (thread only 1.80 engaged: holds the rails during assembly only (proven, Manuel 2026-12-05)) |
+| rail Xm-Ym z +10 | rail Xm-Ym, eps bay | nut held by eps bay insert -y top | head + nut | 10.04 | 4.95 | 13.9–15.0 | 14 |
+| rail Xm-Ym z +40 | rail Xm-Ym, pcb holder 1 Xm-Ym | pcb holder 1 Xm-Ym | head | 9.97 | 5.65 | 14.0–15.6 | 14 (thread only 4.03 engaged: self-tapping in the PLA holder, fine for the dev kit (Manuel 2026-12-24)) |
+| rail Xm-Ym z +80 | rail Xm-Ym, pcb holder 1 Xm-Ym | pcb holder 1 Xm-Ym | head | 9.97 | 5.65 | 14.0–15.6 | 14 (thread only 4.03 engaged: self-tapping in the PLA holder, fine for the dev kit (Manuel 2026-12-24)) |
+| rail Xp-Ym z -70 | rail Xp-Ym, pcb holder 2 Xp-Ym | pcb holder 2 Xp-Ym | head | 9.97 | 5.65 | 14.0–15.6 | 14 (thread only 4.03 engaged: self-tapping in the PLA holder, fine for the dev kit (Manuel 2026-12-24)) |
+| rail Xp-Ym z -30 | rail Xp-Ym, pcb holder 2 Xp-Ym | pcb holder 2 Xp-Ym | head | 9.97 | 5.65 | 14.0–15.6 | 14 (thread only 4.03 engaged: self-tapping in the PLA holder, fine for the dev kit (Manuel 2026-12-24)) |
+| rail Xp-Ym z -10 | rail Xp-Ym, eps bay | nut held by eps bay insert -y bottom | head + nut | 10.04 | 4.95 | 13.9–15.0 | 14 |
+| rail Xp-Ym z +0 | rail Xp-Ym | eps bay | head | 8.20 | 1.84 | 10.0–17.2 | 10 (thread only 1.80 engaged: holds the rails during assembly only (proven, Manuel 2026-12-05)) |
+| rail Xp-Ym z +10 | rail Xp-Ym, eps bay | nut held by eps bay insert -y top | head + nut | 10.04 | 4.95 | 13.9–15.0 | 14 |
+| rail Xp-Ym z +40 | rail Xp-Ym, pcb holder 1 Xp-Ym | pcb holder 1 Xp-Ym | head | 9.97 | 5.65 | 14.0–15.6 | 14 (thread only 4.03 engaged: self-tapping in the PLA holder, fine for the dev kit (Manuel 2026-12-24)) |
+| rail Xp-Ym z +80 | rail Xp-Ym, pcb holder 1 Xp-Ym | pcb holder 1 Xp-Ym | head | 9.97 | 5.65 | 14.0–15.6 | 14 (thread only 4.03 engaged: self-tapping in the PLA holder, fine for the dev kit (Manuel 2026-12-24)) |
+| rail Xp-Yp z -70 | rail Xp-Yp, pcb holder 2 Xp-Yp | pcb holder 2 Xp-Yp | head | 9.97 | 5.65 | 14.0–15.6 | 14 (thread only 4.03 engaged: self-tapping in the PLA holder, fine for the dev kit (Manuel 2026-12-24)) |
+| rail Xp-Yp z -30 | rail Xp-Yp, pcb holder 2 Xp-Yp | pcb holder 2 Xp-Yp | head | 9.97 | 5.65 | 14.0–15.6 | 14 (thread only 4.03 engaged: self-tapping in the PLA holder, fine for the dev kit (Manuel 2026-12-24)) |
+| rail Xp-Yp z -10 | rail Xp-Yp, eps bay | nut held by eps bay insert +y bottom | head + nut | 10.04 | 4.95 | 13.9–15.0 | 14 |
+| rail Xp-Yp z +0 | rail Xp-Yp | eps bay | head | 8.20 | 1.84 | 10.0–17.2 | 10 (thread only 1.80 engaged: holds the rails during assembly only (proven, Manuel 2026-12-05)) |
+| rail Xp-Yp z +10 | rail Xp-Yp, eps bay | nut held by eps bay insert +y top | head + nut | 10.04 | 4.95 | 13.9–15.0 | 14 |
+| rail Xp-Yp z +40 | rail Xp-Yp, pcb holder 1 Xp-Yp | pcb holder 1 Xp-Yp | head | 9.97 | 5.65 | 14.0–15.6 | 14 (thread only 4.03 engaged: self-tapping in the PLA holder, fine for the dev kit (Manuel 2026-12-24)) |
+| rail Xp-Yp z +80 | rail Xp-Yp, pcb holder 1 Xp-Yp | pcb holder 1 Xp-Yp | head | 9.97 | 5.65 | 14.0–15.6 | 14 (thread only 4.03 engaged: self-tapping in the PLA holder, fine for the dev kit (Manuel 2026-12-24)) |
+| end zm Xp-Yp | end zm | rail Xp-Yp | head | 8.00 | 7.00 | 12.5–14.5 | 14 |
+| end zm Xp-Ym | end zm | rail Xp-Ym | head | 8.00 | 7.00 | 12.5–14.5 | 14 |
+| end zm Xm-Ym | end zm | rail Xm-Ym | head | 8.00 | 7.00 | 12.5–14.5 | 14 |
+| end zm Xm-Yp | end zm | rail Xm-Yp | head | 8.00 | 7.00 | 12.5–14.5 | 14 |
+| end zp Xm-Yp | end zp | rail Xm-Yp | head | 8.00 | 7.00 | 12.5–14.5 | 14 |
+| end zp Xm-Ym | end zp | rail Xm-Ym | head | 8.00 | 7.00 | 12.5–14.5 | 14 |
+| end zp Xp-Ym | end zp | rail Xp-Ym | head | 8.00 | 7.00 | 12.5–14.5 | 14 |
+| end zp Xp-Yp | end zp | rail Xp-Yp | head | 8.00 | 7.00 | 12.5–14.5 | 14 |
+| eps bay standoff 1 | eps bay, eps bay insert +y bottom, eps bay insert +y top, eps bay standoff 1 | nut in eps bay | head | 24.20 | 4.75 | 27.6–30.9 | 30 |
+| eps bay standoff 2 | eps bay, eps bay insert -y bottom, eps bay insert -y top, eps bay standoff 2 | nut in eps bay | head | 24.20 | 4.75 | 27.6–30.9 | 30 |
+| eps bay standoff 3 | eps bay, eps bay insert +y bottom, eps bay insert +y top, eps bay standoff 3 | nut in eps bay | head | 24.20 | 4.75 | 27.6–30.9 | 30 |
+| eps bay standoff 4 | eps bay, eps bay insert -y bottom, eps bay insert -y top, eps bay standoff 4 | nut in eps bay | head | 24.20 | 4.75 | 27.6–30.9 | 30 |
 
-Grip: head to the thread or nut. Room: thread length, the gap for a nut or hex standoff, or nut pocket to the far face. Length range: from 4.5 engagement (thread in a part) or a nut + 2 pitches, up to 0.5 short of the next face (standoff bolts: up to 2 past the bay's bottom face).
+Grip: head to the thread or nut, with the washers (0.5 each). Room: thread length, the gap for a nut or hex standoff, or nut pocket to the far face. Length range: from 4.5 engagement (thread in a part) or a nut + 2 pitches, up to 0.5 short of the next face (standoff bolts: up to 2 past the bay's bottom face).
+
+## Fasteners per Build
+
+| Fastener | Qty |
+| :-- | --: |
+| M2.5 × 5 | 7 |
+| M2.5 washer | 7 |
+| M3 × 10 | 12 |
+| M3 × 14 | 32 |
+| M3 × 30 | 4 |
+| M3 nut | 20 |
+| M3 washer | 56 |
+
+M3 joints from the screw check, washers as in the Dev Kit assembly guide. Board fasteners (not modelled) for: mcu carrier node 1, mcu carrier node 2, cm5 carrier, z-end breadboard zp, z-end breadboard zm.
 
 ## Mass
 
 Structure: 525.5 g (printed parts as solid PLA).
-Centre of gravity: x +0.00, y +0.07, z +0.37 mm.
+Centre of gravity: x -0.00, y +0.07, z +0.37 mm.
 CDS 14.1 for the whole CubeSat: at most 4.00 kg, centre of gravity within 2 cm in x and y and 4.5 cm in z.
