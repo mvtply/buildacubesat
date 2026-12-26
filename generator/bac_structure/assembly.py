@@ -173,7 +173,7 @@ def ends(t, b):
             return sh
 
         b.parts.append(Placed(f"end {side}", end, v, place(end.build(v))))
-        if v in end.ANTENNA:
+        if end.ANTENNA.get(v):  # the volume fills the bacBus notch: none for the frame without it (Manuel 2026-12-26)
             b.parts.append(Placed(f"antenna volume {side}", end, end.VOLUME, place(end.build(end.VOLUME)), ref=True))
         for k in range(4):
             d = turned(Part.Vertex(V(-1, 1, 0) / SQ2), k).Point

@@ -1,6 +1,6 @@
 # Dev Kit v1r2, 2U, full assembly: the Dev Kit v1r1 stack (devkit-v1r1-2U) with antenna end frames at both ends,
 # each carrying a Utility Z-End Breadboard v1r1 directly on the flange's outer face in the antenna's place, holes on
-# the four M3 bosses (no standoffs, Manuel 2026-12-08). It fills the antenna volume (reference body) by design.
+# the four M3 bosses (no standoffs, Manuel 2026-12-08).
 # Zp board F.Cu toward Zp; Zm board F.Cu toward Zm: the Zm frame's bosses are the mirror pattern (Manuel 2026-12-08)
 size = "2U"
 stage = "dev"
@@ -12,9 +12,11 @@ edge = "chamfer"
 offset = 0
 cells = "dummy"
 
-[ends]
+[ends]  # no bacBus cutout at either end (Manuel 2026-12-26)
 zm = "frame-antenna"
+zm_bacbus = "none"
 zp = "frame-antenna"
+zp_bacbus = "none"
 
 [[pcb_holders]]  # Zp: up against the end frame (Manuel 2026-12-06)
 size = "50mm-selftap"

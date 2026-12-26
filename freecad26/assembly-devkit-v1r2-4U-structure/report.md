@@ -11,13 +11,11 @@ Size 4U, stage dev, rails 454 mm.
 | Part file | Qty | Material | Mass each (g) |
 | :-- | --: | :-- | --: |
 | bac-rail-4U-chamfer-v3r1 | 4 | EN AW-6061-T6 (AlMg1SiCu) | 108.20 |
-| bac-end-frame-antenna-v1r3 | 2 | EN AW-6061-T6 (AlMg1SiCu) | 34.02 |
+| bac-end-frame-antenna-no-bacbus-v1r3 | 2 | EN AW-6061-T6 (AlMg1SiCu) | 34.51 |
 | bac-eps-bay-18650-v5r5 | 1 | EN AW-6061-T6 (AlMg1SiCu) | 67.42 |
 | bac-eps-bay-insert-18650-v4r2 | 4 | PLA, FDM | 8.74 |
 | bac-eps-bay-insert-standoff-fdm-v3r2 | 4 | PLA, FDM | 0.29 |
 | bac-cell-dummy-18650-v1r2 | 4 | PLA, FDM | 21.13 |
-
-Reference bodies in the overlap check: bac-end-antenna-volume-v1r2.
 
 ## Screws (M3)
 
@@ -64,6 +62,6 @@ M3 joints from the screw check, washers as in the Dev Kit assembly guide.
 
 ## Mass
 
-Structure: 688.9 g (printed parts as solid PLA).
-Centre of gravity: x -0.00, y +0.06, z -0.15 mm.
+Structure: 689.8 g (printed parts as solid PLA).
+Centre of gravity: x -0.00, y -0.00, z -0.15 mm.
 CDS 14.1 does not cover 4U.

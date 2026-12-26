@@ -11,13 +11,11 @@ Size 3U, stage dev, rails 340.5 mm.
 | Part file | Qty | Material | Mass each (g) |
 | :-- | --: | :-- | --: |
 | bac-rail-3U-chamfer-v3r1 | 4 | EN AW-6061-T6 (AlMg1SiCu) | 81.13 |
-| bac-end-frame-antenna-v1r3 | 2 | EN AW-6061-T6 (AlMg1SiCu) | 34.02 |
+| bac-end-frame-antenna-no-bacbus-v1r3 | 2 | EN AW-6061-T6 (AlMg1SiCu) | 34.51 |
 | bac-eps-bay-18650-v5r5 | 1 | EN AW-6061-T6 (AlMg1SiCu) | 67.42 |
 | bac-eps-bay-insert-18650-v4r2 | 4 | PLA, FDM | 8.74 |
 | bac-eps-bay-insert-standoff-fdm-v3r2 | 4 | PLA, FDM | 0.29 |
 | bac-cell-dummy-18650-v1r2 | 4 | PLA, FDM | 21.13 |
-
-Reference bodies in the overlap check: bac-end-antenna-volume-v1r2.
 
 ## Screws (M3)
 
@@ -64,6 +62,6 @@ M3 joints from the screw check, washers as in the Dev Kit assembly guide.
 
 ## Mass
 
-Structure: 580.6 g (printed parts as solid PLA).
-Centre of gravity: x -0.00, y +0.07, z -0.17 mm.
+Structure: 581.6 g (printed parts as solid PLA).
+Centre of gravity: x -0.00, y -0.00, z -0.17 mm.
 CDS 14.1 for the whole CubeSat: at most 6.00 kg, centre of gravity within 2 cm in x and y and 7 cm in z.

@@ -4,8 +4,6 @@ Size 2U, stage dev, rails 227 mm.
 
 ## Checks
 
-- FAILED: antenna volume zm and board z-end breadboard zm overlap (7619.071 mm³)
-- FAILED: antenna volume zp and board z-end breadboard zp overlap (7619.071 mm³)
 - FAILED: eps bay insert -y top and board battery contact ym overlap (0.211 mm³)
 - FAILED: eps bay insert +y top and board battery contact yp overlap (0.211 mm³)
 
@@ -14,7 +12,7 @@ Size 2U, stage dev, rails 227 mm.
 | Part file | Qty | Material | Mass each (g) |
 | :-- | --: | :-- | --: |
 | bac-rail-2U-chamfer-v3r1 | 4 | EN AW-6061-T6 (AlMg1SiCu) | 52.70 |
-| bac-end-frame-antenna-v1r3 | 2 | EN AW-6061-T6 (AlMg1SiCu) | 34.02 |
+| bac-end-frame-antenna-no-bacbus-v1r3 | 2 | EN AW-6061-T6 (AlMg1SiCu) | 34.51 |
 | bac-eps-bay-18650-v5r5 | 1 | EN AW-6061-T6 (AlMg1SiCu) | 67.42 |
 | bac-eps-bay-insert-18650-v4r2 | 4 | PLA, FDM | 8.74 |
 | bac-eps-bay-insert-standoff-fdm-v3r2 | 4 | PLA, FDM | 0.29 |
@@ -45,8 +43,6 @@ Size 2U, stage dev, rails 227 mm.
 | z-end breadboard zm | bac-utilities-z-end-breadboard-v1r1-model.step | at (-150, -100, -106.75), rotate 0, tilt 180 |
 
 Boards are not weighed and not checked against each other.
-
-Reference bodies in the overlap check: bac-end-antenna-volume-v1r2.
 
 ## Screws (M3)
 
@@ -112,6 +108,6 @@ M3 × 40: the standoff bolts through the split heatsink; no Dev Kit BOM has them
 
 ## Mass
 
-Structure: 974.1 g (printed parts as solid PLA).
-Centre of gravity: x +0.01, y +0.05, z -6.27 mm.
+Structure: 975.1 g (printed parts as solid PLA).
+Centre of gravity: x +0.01, y +0.01, z -6.26 mm.
 CDS 14.1 for the whole CubeSat: at most 4.00 kg, centre of gravity within 2 cm in x and y and 4.5 cm in z.

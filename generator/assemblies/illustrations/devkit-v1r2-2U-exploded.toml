@@ -12,9 +12,11 @@ offset = 0
 cells = "dummy"
 heatsink = "cm5"
 
-[ends]
+[ends]  # no bacBus cutout at either end (Manuel 2026-12-26)
 zm = "frame-antenna"
+zm_bacbus = "none"
 zp = "frame-antenna"
+zp_bacbus = "none"
 
 [explode]  # mm; laid out for the view above, so that no part hides another
 "rail Xm" = [-125, 0, 0]
