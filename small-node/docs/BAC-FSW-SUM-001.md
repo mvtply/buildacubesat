@@ -182,6 +182,13 @@ deployables may act after ejection; a bench image takes any value from 0. The
 largest value is 65535 s, the range of `hdrm_inhibit_left_s` in housekeeping.
 HDRM_EN high arms the release path and does not fire the release.
 
+**CM5 role.** By default, the EPS drives A_PAYLOAD_EN high at boot for
+CM5-as-OBC. Set `CONFIG_ROCI_CM5_AS_PAYLOAD=y` in a `.conf` overlay or
+use `-DCONFIG_ROCI_CM5_AS_PAYLOAD=y` on the build command line to keep
+A_PAYLOAD_EN low at boot for CM5-as-payload. On the v2r2 carrier, an
+EPS reset, including a reflash, power cycles the CM5 when its supply
+is controlled by the EPS.
+
 To add the CSP-over-UART bench interface on top, see section 8:
 
 ```sh

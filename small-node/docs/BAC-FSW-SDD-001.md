@@ -1,8 +1,8 @@
 # Build a CubeSat – Flight Software Architecture
 
 **Document ID:** BAC-FSW-SDD-001
-**Version:** 0.4.10 (Draft)
-**Date:** 2026-12-16
+**Version:** 0.4.12 (Draft)
+**Date:** 2026-12-24
 **Status:** Draft – Community Review
 **License:** CC BY-SA 4.0
 
@@ -201,11 +201,11 @@ All inter-node communication uses the bacBus system – a custom interconnect st
 | CAN_2_L / CAN_2_H | 5, 6 | Redundant CAN bus (automatic failover) |
 | EPS_OK | 9 | EPS status – high when main rails stable |
 | SYNC_PULSE | 10 | System-wide timing reference (OBC output, 0.1–1 Hz) |
-| SAFE_MODE | 11 | Safe mode control (OBC output) |
+| SAFE_MODE | 11 | High = enter safe mode, shut down non-essential functions. EPS output (PC5), low at boot, and nothing raises it yet |
 | 3V3_BKP_EN | 12 | Backup power enable (OBC output) |
 | HDRM_EN | 13 | Hold-down release enable, driven low by the EPS until its delay is defined |
 | RF_EN | 14 | RF subsystem enable, driven by the EPS: low until 45 min of EPS uptime, and low while a command forces it |
-| PAYLOAD_EN | 15 | Payload operations enable (per bus) |
+| PAYLOAD_EN | 15 | Payload operations enable (per bus). On the v2r2 carrier it switches the 5 V of the CM5. On bus A it is EPS output PD2, high at boot for CM5-as-OBC (default), low with `CONFIG_ROCI_CM5_AS_PAYLOAD=y` |
 | 3V3_MAIN | 24–29 | Regulated 3.3V (3A per bus, enabled after EPS boot) |
 | 3V3_BKP | 35 | Always-on backup 3.3V (EPS bootstrap) |
 | VBAT | 38–41 | Raw battery voltage (2A per bus, power delivery) |
@@ -1537,6 +1537,7 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | 0.4.8 | 2026-12-07 | G. Ito | Appendix A housekeeping packet: the board temperature in 0.1 °C (`mcu_temp_dC` and `imu_temp_dC`, #297), and `sensor_stale` in its last reserved byte, set when a sensor read fails and its field repeats the last good reading (#303). |
 | 0.4.9 | 2026-12-08 | G. Ito | Section 5.5: on a bus that acknowledges nothing each CAN frame of a CSP send waits at most `CONFIG_ROCI_CSP_CAN_TX_TIMEOUT_MS` (#253), a frame given up on goes out once the bus acknowledges again, and a failed send counts twice in `can_err_count`. Section 9.4: that bound on the sender thread of the FDIR and power alerts. Appendix A: the interface the CAN counters come from. |
 | 0.4.10 | 2026-12-16 | G. Ito | Section 3.2: HkCollector also reads the CM5's CPU temperature from thermal zone 0 into `cpuTemp`, in tenths of a degree (#334). |
+| 0.4.12 | 2026-12-24 | Haniyeh Budaqi | bacBus signal allocation: SAFE_MODE boots low and A_PAYLOAD_EN boots according to the CM5 role; both are EPS outputs (#335). |
 
 ---
 

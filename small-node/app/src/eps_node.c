@@ -2,6 +2,8 @@
 
 #include "eps_node.h"
 
+#include <errno.h>
+
 #include <zephyr/kernel.h>
 #include <zephyr/devicetree.h>
 #include <zephyr/drivers/can.h>
@@ -45,8 +47,38 @@ LOG_MODULE_REGISTER(eps_node, CONFIG_LOG_DEFAULT_LEVEL);
 static const struct gpio_dt_spec eps_ok = GPIO_DT_SPEC_GET(DT_NODELABEL(eps_ok), gpios);
 static const struct gpio_dt_spec vreg1_pgood = GPIO_DT_SPEC_GET(DT_NODELABEL(vreg1_pgood), gpios);
 static const struct gpio_dt_spec vreg2_pgood = GPIO_DT_SPEC_GET(DT_NODELABEL(vreg2_pgood), gpios);
-static const struct gpio_dt_spec safe_mode_in = GPIO_DT_SPEC_GET(DT_NODELABEL(safe_mode_in), gpios);
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET_OR(DT_ALIAS(led0), gpios, {0});
+
+/* Configure the output latch and direction together on the first pin setup. */
+static int eps_boot_outputs_init(void)
+{
+	static const struct gpio_dt_spec payload_en =
+		GPIO_DT_SPEC_GET(DT_PATH(zephyr_user), a_payload_en_gpios);
+	static const struct gpio_dt_spec safe_mode =
+		GPIO_DT_SPEC_GET(DT_PATH(zephyr_user), safe_mode_gpios);
+	const gpio_flags_t payload_state =
+		IS_ENABLED(CONFIG_ROCI_CM5_AS_PAYLOAD) ? GPIO_OUTPUT_INACTIVE : GPIO_OUTPUT_ACTIVE;
+	int payload_ret = gpio_is_ready_dt(&payload_en)
+				  ? gpio_pin_configure_dt(&payload_en, payload_state)
+				  : -ENODEV;
+	int safe_ret = gpio_is_ready_dt(&safe_mode)
+			       ? gpio_pin_configure_dt(&safe_mode, GPIO_OUTPUT_INACTIVE)
+			       : -ENODEV;
+
+	if (payload_ret != 0) {
+		LOG_ERR("A_PAYLOAD_EN configure failed: %d", payload_ret);
+	}
+	if (safe_ret != 0) {
+		LOG_ERR("SAFE_MODE configure failed: %d", safe_ret);
+	}
+	return payload_ret != 0 ? payload_ret : safe_ret;
+}
+
+#define EPS_BOOT_OUTPUTS_PRIORITY UTIL_INC(CONFIG_GPIO_INIT_PRIORITY)
+BUILD_ASSERT(EPS_BOOT_OUTPUTS_PRIORITY > CONFIG_GPIO_INIT_PRIORITY &&
+		     EPS_BOOT_OUTPUTS_PRIORITY <= 99,
+	     "EPS outputs must initialize after GPIO within PRE_KERNEL_1");
+SYS_INIT(eps_boot_outputs_init, PRE_KERNEL_1, EPS_BOOT_OUTPUTS_PRIORITY);
 
 /*
  * EPS operating mode (enum bac_node_state). Held in an atomic so the HK
@@ -268,14 +300,6 @@ static int rail_monitor_init(void)
 		return ret;
 	}
 
-	if (gpio_is_ready_dt(&safe_mode_in)) {
-		ret = gpio_pin_configure_dt(&safe_mode_in, GPIO_INPUT);
-		if (ret != 0) {
-			LOG_WRN("SAFE_MODE input configure failed: %d (safe-mode input ignored)",
-				ret);
-		}
-	}
-
 	return 0;
 }
 
@@ -342,7 +366,6 @@ static void rail_monitor_task(void *p1, void *p2, void *p3)
 	 * handle_rail(); they persist across poll iterations. */
 	int fail1 = 0;
 	int fail2 = 0;
-	bool prev_safe_in = false;
 	enum can_state prev_can_state = CAN_STATE_ERROR_ACTIVE;
 #if defined(CONFIG_BAC_PWR_ALERT)
 	/* Decimate the power-threshold check down from the monitor poll rate. */
@@ -369,20 +392,6 @@ static void rail_monitor_task(void *p1, void *p2, void *p3)
 	while (1) {
 		const bool pg1 = gpio_pin_get_dt(&vreg1_pgood) > 0;
 		const bool pg2 = gpio_pin_get_dt(&vreg2_pgood) > 0;
-
-		/* OBC SAFE_MODE input: force SAFE only on the rising edge. A
-		 * held-high line must not re-enter SAFE every poll, or it would
-		 * fight an operator EXIT_SAFE telecommand (the 5V rail would flap).
-		 * Exit stays telecommand-only; re-entry needs a new assertion edge. */
-		if (gpio_is_ready_dt(&safe_mode_in)) {
-			const bool safe_in = gpio_pin_get_dt(&safe_mode_in) > 0;
-
-			if (safe_in && !prev_safe_in) {
-				LOG_WRN("SAFE_MODE input asserted by OBC (rising edge)");
-				bac_eps_set_mode(BAC_STATE_SAFE);
-			}
-			prev_safe_in = safe_in;
-		}
 
 		/* Autonomous per-rail recovery: re-enable on PGOOD loss, then
 		 * raise FDIR and drop to safe mode if it does not come back. */
