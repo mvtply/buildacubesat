@@ -1448,11 +1448,13 @@ A node reports housekeeping as one fixed 64-byte packet on port 11 (the SBC deco
 | Subsystem (8 B) | `error_count` (u16), `fram_usage` (u16), `node_state` (u8), `gnss_fix` (u8), `seq` (u16) |
 | EPS rail, inhibit, status and sensor state (8 B) | `pwr_rail_state` (u8), `inhibit_state` (u8), `rf_inhibit_left_s` (u16), `hdrm_inhibit_left_s` (u16), `eps_status` (u8), `sensor_stale` (u8) |
 
+No MCU node has a driver for GNSS, an IMU or FRAM yet. Their fields are 0, and `gnss_fix` 0 means no fix.
+
 `pwr_rail_state` is a bitfield (`BAC_PWR_ST_*`): VREG1_EN/PGOOD, VREG2_EN/PGOOD, BKP_EN, CHG_EN, CHARGING (0 on non-EPS nodes).
 
 `can_tx_count`, `can_rx_count` and `can_err_count` come from the active CSP CAN interface, CAN_1 or CAN_2 after a failover. `can_err_count` is its transmit plus receive errors, and a packet whose CAN send fails counts twice there (section 5.5).
 
-`sensor_stale` is a bitfield (`BAC_HK_STALE_*`): a bit is set when the read of that sensor failed for this packet and its field repeats the last good reading (0 before the first one). TEMP covers `mcu_temp_dC`, VBUS covers `vbus_mV` and CHARGER covers `ibus_mA` and `power_mW`.
+`sensor_stale` is a bitfield (`BAC_HK_STALE_*`): a bit is set when that sensor gave no reading for this packet, because the read failed, the sensor did not start or the build leaves it out. Its field then repeats the last good reading (0 before the first one). TEMP covers `mcu_temp_dC`, VBUS covers `vbus_mV` and CHARGER covers `ibus_mA` and `power_mW`. 3V3 and 5V are the INA219 of those two rails, which have no field in the packet. While one of them has no reading, the EPS checks neither the limits of its rail nor for a PGOOD without output.
 
 `inhibit_state` is a bitfield (`BAC_INHIBIT_ST_*`): RF_EN high, RF_EN forced low by command, HDRM_EN high, HDRM_EN forced low by command. `rf_inhibit_left_s` is the uptime left before RF_EN may rise, 0 once the 45 minutes are over, and `hdrm_inhibit_left_s` the same for HDRM_EN, whose delay is `CONFIG_ROCI_HDRM_INHIBIT_S` (30 minutes by default, the CubeSat Design Specification minimum for deployables). All three are 0 on non-EPS nodes.
 

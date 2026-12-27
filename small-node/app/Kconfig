@@ -454,7 +454,7 @@ config BAC_TIME
 	help
 	  Read the RTC that ROCI_RTC brings up for the HK rtc_epoch, and run a
 	  listener on BAC_PORT_TIME that lets the SBC set the clock from its
-	  GNSS-disciplined time. Without this the HK rtc_epoch is a placeholder.
+	  GNSS-disciplined time. Without this the HK rtc_epoch is 0.
 
 config ROCI_RTC
 	bool "RTC bring-up with an LSE timeout and an LSI fallback"
@@ -505,8 +505,8 @@ config BAC_SENSOR_TMP1075
 	  Requires a `tmp1075` node label in the board devicetree (using
 	  the `ti,tmp112` compatible as an upstream-compatible workaround).
 
-	  When enabled, the housekeeping module reads the board temperature
-	  from the TMP1075 instead of using a mock value.
+	  Without this the housekeeping sends the board temperature as 0 and
+	  sets its BAC_HK_STALE_TEMP bit.
 
 config BAC_SENSOR_INA219
 	bool "On-board INA219 power-rail monitors"
@@ -518,8 +518,8 @@ config BAC_SENSOR_INA219
 	  `ina219_3v3` (3.3 V regulator rail), `ina219_chg` (charger
 	  module current sensor) and `ina219_5v` (5 V regulator rail).
 
-	  When enabled, the housekeeping module reports bus voltage and
-	  current from the 3.3 V rail instead of using mock values.
+	  Without this the housekeeping sends the charger current and power
+	  as 0 and sets the BAC_HK_STALE_* bits of all three.
 
 config BAC_SENSOR_ADS1115
 	bool "On-board ADS1115 16-bit ADC (replaces ADS1113)"
@@ -543,9 +543,9 @@ config BAC_SENSOR_ADS1115
 
 	  Note that the manual rework is not reliable on every v2r3.1
 	  sample board: on some the part does not respond on the bus
-	  even with this symbol enabled. The wrapper degrades to
-	  -ENODEV and housekeeping falls back to the placeholder
-	  battery voltage.
+	  even with this symbol enabled. The reads then fail and the
+	  housekeeping sets its BAC_HK_STALE_VBUS bit, as it does
+	  without this symbol.
 
 config ROCI_BOR_CHECK
 	bool "Check the brown-out reset level in the option bytes at boot"

@@ -15,7 +15,7 @@ ALERT_TYPES = {0: "undervoltage", 1: "overvoltage", 2: "overcurrent", 3: "overte
 RAILS = {0: "3V3_MAIN", 1: "3V3_BKP", 2: "VBAT", 3: "5V_MAIN"}
 STATES = {0: "BOOT", 1: "NOMINAL", 2: "SAFE", 3: "ERROR"}
 SENSORS = {1: "TMP1075", 2: "charger INA219", 3: "3V3 INA219", 4: "5V INA219", 5: "ADS1115"}
-STALE = {1: "temperature", 2: "battery", 4: "charger"}
+STALE = {1: "temperature", 2: "battery", 4: "charger", 8: "3V3 rail", 16: "5V rail"}
 
 
 def reading(alert_type, value):

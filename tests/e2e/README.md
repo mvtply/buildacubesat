@@ -378,7 +378,7 @@ Check heartbeats and 64-byte housekeeping packets through the existing
 `BacSbc.cspBridge.mcu1HbCount`, `mcu1Hk` and `aliveNodes` (bit 8, `0x100`)
 channels in the MCU1 slot, or `mcu2HbCount`, `mcu2Hk` and bit 9 (`0x200`) in
 the MCU2 slot. This
-validates CAN/CSP integration only: sensor values are placeholders, no LoRa
+validates CAN/CSP integration only: the image has no sensors, no LoRa
 link is modeled, and RF transmission remains disabled. Renode running slower
 than wall clock can cause native F Prime liveness warnings.
 

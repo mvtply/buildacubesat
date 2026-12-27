@@ -287,7 +287,7 @@ Proposal. A single file (`bac-2u.yaml`, location to be decided) with these param
 
 | Where | Missing | Reference |
 |---|---|---|
-| Renode | Models of the INA219, ADS1115, TMP1075 and TPS3813, and the wiring of the GPIOs. Without them the EPS reads fictitious values and falls into SAFE. First versions of the three sensor models, with the PGOOD and CHG_STAT inputs, are in [`small-node/renode/`](../small-node/renode/) ([`RESULTS.md`](RESULTS.md)). The TPS3813 is still missing | `eps_stm32f405.repl`, `hk.c` |
+| Renode | Models of the INA219, ADS1115, TMP1075 and TPS3813, and the wiring of the GPIOs. Without them the EPS has no readings and falls into SAFE. First versions of the three sensor models, with the PGOOD and CHG_STAT inputs, are in [`small-node/renode/`](../small-node/renode/) ([`RESULTS.md`](RESULTS.md)). The TPS3813 is still missing | `eps_stm32f405.repl`, `hk.c` |
 | Renode | Wire time in `BacStmCan` to raise the quantum | `eps-socketcan.resc` |
 | Renode | Check version 1.17.1 and the RTC bug that depends on the date (#161), which the RTC fix of 1.17.0 may have solved. 1.17.1 runs our sensor models at 1.0× but with about 8% of I2C reads failing (RESULTS.md). #161 is not tested yet | Renode changelog |
 | Renode | MCU sleep not modeled (STOP and STANDBY). The sleep consumption stays in the harness and the wakeup is proven in hardware | `STM32_PWR` of Renode |

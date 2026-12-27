@@ -103,9 +103,9 @@ static void t4_client(void)
 
 		bool match = (received.mcu_temp_dC == expected.mcu_temp_dC) &&
 			     (received.node_state == expected.node_state) &&
-			     (received.gnss_fix == expected.gnss_fix) &&
 			     (received.vbus_mV == expected.vbus_mV) &&
-			     (received.imu_quat_w == expected.imu_quat_w);
+			     (received.sensor_stale == expected.sensor_stale) &&
+			     (received.can_rx_count > 0U);
 
 		if (match) {
 			success++;

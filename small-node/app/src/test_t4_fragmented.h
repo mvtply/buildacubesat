@@ -7,7 +7,7 @@
  * T4: Fragmented HK (64-byte) test.
  *
  * Server: runs HK service, replies with 64-byte HK packet.
- * Client: requests HK, verifies byte-level match.
+ * Client: requests HK, checks fields of each response.
  * Success: full 64-byte payload received and verified.
  */
 void test_t4_run(void);

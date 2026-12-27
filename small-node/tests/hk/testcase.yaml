@@ -1,10 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
+common:
+  platform_allow:
+    - native_sim
+    - native_sim/native/64
+  tags:
+    - roci
+    - small-node
+    - hk
 tests:
-  roci.small_node.hk:
-    platform_allow:
-      - native_sim
-      - native_sim/native/64
-    tags:
-      - roci
-      - small-node
-      - hk
+  roci.small_node.hk: {}
+  roci.small_node.hk.no_sensors:
+    extra_configs:
+      - CONFIG_BAC_SENSOR_TMP1075=n
+      - CONFIG_BAC_SENSOR_INA219=n
+      - CONFIG_BAC_SENSOR_ADS1115=n

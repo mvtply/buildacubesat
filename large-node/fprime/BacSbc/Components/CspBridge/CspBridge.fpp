@@ -40,7 +40,7 @@ module BacSbc {
         hdrmInhibitLeft: U16 format "{} s"
         @ EPS input, RTC and BOR state (BAC_EPS_ST_*)
         epsStatus: U8 format "0x{x}"
-        @ Fields repeating their last good reading after a failed read (BAC_HK_STALE_*)
+        @ Sensors without a reading (BAC_HK_STALE_*). Their fields keep the last value or 0, rails have none
         sensorStale: U8 format "0x{x}"
     }
 

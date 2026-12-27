@@ -102,8 +102,8 @@ CSP initialization failures remain fatal; an unavailable radio is non-fatal.
 With the optional backend enabled and successfully initialized, startup instead
 reports the backend ready. Readiness does not itself grant TX permission.
 
-Heartbeat/HK describe bus-node liveness, not radio readiness. The existing HK
-sensor fields retain their documented synthetic placeholders; no radio status
+Heartbeat/HK describe bus-node liveness, not radio readiness. This image has no
+sensors: the HK sensor fields are 0 and `sensor_stale` is 0x1F; no radio status
 bits or new wire format have been added. Radio status is currently exposed by
 the console and `roci_radio_get_status()` only. There is no RF beacon, command
 forwarding or CCSDS/GDS radio transport yet.
@@ -460,8 +460,8 @@ for the same slot on this bus. `candump vcan0` shows CAN traffic and
 `nc localhost 3461` reads UART.
 
 Check that F Prime receives heartbeats and 64-byte HK packets and that the
-heartbeat count and HK sequence of the slot advance. Sensor values remain the existing
-placeholders. This is a manual CAN/CSP integration entry point, not
+heartbeat count and HK sequence of the slot advance. The sensor fields are 0 and
+`sensorStale` is 0x1F. This is a manual CAN/CSP integration entry point, not
 an automated E2E assertion suite or a LoRa/RF simulation. The existing
 `tests/e2e/run.sh` and checker remain EPS-specific. When launching Renode from
 a non-interactive supervisor, keep its stdin open; EOF can stop the emulation.

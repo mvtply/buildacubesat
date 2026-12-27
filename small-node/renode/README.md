@@ -83,8 +83,9 @@ renode renode/scripts/single-node-eps.resc
 ```
 
 This script does not model the off-board sensors (TMP1075, INA219 x3,
-ADS1115), so the firmware will report `-ENODEV` and fall back to the
-placeholder values from `bac_hk_fill`. CSP and CAN1 init still run; the
+ADS1115), so the housekeeping fields they fill are 0 and `sensor_stale` is
+0x1F. The TMP1075, the three INA219 and the ADS1115 send one FDIR alert
+each. CSP and CAN1 init still run; the
 rail-health monitor reads the PGOOD inputs at their Renode default
 level (low), which exercises the PGOOD-loss FDIR path once on first
 poll and then leaves `EPS_OK` low / LED in `SAFE` (fast blink). For a
@@ -240,8 +241,8 @@ External devices on the EPS board (TMP1075, INA219 x3, ADS1115,
 TCAN334G x2, TPS3813K33 watchdog, TPS1HB08 load switch) are not
 modelled in the .repl – they are off-chip peripherals reached through
 the STM32 I2C / CAN / GPIO controllers that the upstream stm32f4.repl
-already provides. The simulation boots fine; sensor reads return errors
-which the firmware's `-ENODEV` fallbacks tolerate. `bac_eps_sensors.repl`
+already provides. The simulation boots fine; sensor reads fail and
+`sensor_stale` marks all five sensors. `bac_eps_sensors.repl`
 adds models of the TMP1075, the three INA219 and the ADS1115 on top of it.
 
 ### Peripherals Inherited from `stm32f4.repl`

@@ -228,7 +228,8 @@ Encodes and decodes the BAC protocol for the MCU nodes. The CSP transport
 Collects housekeeping telemetry from:
 - The carrier's BNO086 (orientation), on SPI1 CE0. The v2 carrier has no power monitor of its own, so the
   INA260 reads of v1r1 are gone. The EPS measures the 3V3 and 5V rails, but its housekeeping carries only
-  their enable and PGOOD bits; a reading out of limits comes as `MCU_POWER_ALERT`
+  their enable and PGOOD bits and whether the INA219 of each rail gives a reading; a reading out of limits
+  comes as `MCU_POWER_ALERT`
 - The CM5's CPU temperature, from the kernel's thermal zone 0
 
 Scheduled by the 1 Hz rate group. Publishes telemetry channels for downlink.

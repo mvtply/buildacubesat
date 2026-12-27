@@ -54,7 +54,7 @@ elif "play" in line:
                                 "vt_start": 10.0 * (k - 1), "vt_end": 10.0 * k}) + "\n")
     hk = [] if os.environ.get("FAKE_NO_HK") else [
         {"step": k, "vt": 10.0 * k - 5.0, "seq": k, "vbus_mV": 7600, "ibus_mA": 100, "mcu_temp_dC": 250,
-         "node_state": 1, "sensor_stale": 2 if k == 2 else 0} for k in range(1, n + 1)]
+         "node_state": 1, "sensor_stale": (0, 2, 8, 24)[(k - 1) % 4]} for k in range(1, n + 1)]
     alerts = [{"step": 1, "vt": 3.0, "alert_type": 0, "rail_id": 2, "measured": 7190, "threshold": 7200}]
     fdir = [{"step": 2, "vt": 13.0, "severity": 1, "subsystem": 32, "error_code": 5, "context": 2 ** 32 - 5}]
     json.dump({"hk": hk, "pwr_alert": alerts, "fdir": fdir}, open(os.path.join(work, run, "decoded.json"), "w"))
@@ -193,11 +193,11 @@ class FswOrbit(Runner):
         summary = json.loads((self.tmp / "sim/results/fsw-orbit.json").read_text())
         self.assertEqual((summary["renode"], summary["scenario"], summary["steps"]), ("9.9.9", "sso450-v1-current_fw-7d", 4))
         self.assertEqual((summary["hk_complete"], summary["hk_stale"]),
-                         (4, {"temperature": 0, "battery": 1, "charger": 0}))
+                         (4, {"temperature": 0, "battery": 1, "charger": 0, "3V3 rail": 2, "5V rail": 1}))
         self.assertEqual(summary["sensor_failures"], {"ADS1115 read failed (errno -5)": 1})
         js = (self.tmp / "sim/viewer/data/fsw_eps.js").read_text(encoding="utf-8")
         self.assertTrue(js.startswith("window.BAC=window.BAC||{};window.BAC.fsw="), js[:80])
-        self.assertIn('"stale":[0,2,0,0]', js)
+        self.assertIn('"stale":[0,2,8,24]', js)
 
 
 if __name__ == "__main__":

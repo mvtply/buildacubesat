@@ -86,7 +86,7 @@ the CM5, against a regulator module that the test breaks (`eps_safe/`).
 
 Testable but not covered yet, each worth its own suite: the parameter table
 lookup in `param.c`, `clamp_status` and the target-node guard in `command.c`,
-the clamping and sensor edge-trigger in `hk.c`, the error paths of the CSP
+the clamping in `hk.c`, the error paths of the CSP
 bring-up in `csp_setup.c`, and the
 rail without an enable line in `roci_pwr_rail_en_bit`, which a table test over
 every rail reaches.

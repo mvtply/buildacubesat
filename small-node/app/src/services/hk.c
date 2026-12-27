@@ -17,10 +17,7 @@
 #include "csp_setup.h"
 #include "fdir.h"
 
-/* The sensor headers expose static-inline no-op stubs returning -ENODEV
- * when their respective CONFIG_BAC_SENSOR_* symbols are disabled, so no
- * `#ifdef` guard is needed around these includes. The -ENODEV branch
- * below drives the placeholder fallback. */
+/* A disabled CONFIG_BAC_SENSOR_* leaves a stub that returns -ENODEV, so no #ifdef here. */
 #include "sensors/tmp1075.h"
 #include "sensors/ina219.h"
 #include "sensors/ads1115.h"
@@ -76,11 +73,12 @@ static atomic_t ina219_5v_last_ok = ATOMIC_INIT(1);
  * the previous value, so the read-modify-write is race-free across
  * the publisher and responder threads.
  */
-static void sensor_mark(atomic_t *flag, bool ok, uint16_t err_code, int ret)
+static void sensor_mark_failure(atomic_t *flag, const char *name, uint16_t err_code, int ret)
 {
-	const atomic_val_t prev = atomic_set(flag, ok ? 1 : 0);
+	const atomic_val_t prev = atomic_set(flag, 0);
 
-	if (!ok && prev == 1) {
+	if (prev == 1) {
+		LOG_WRN("%s read failed (ret=%d)", name, ret);
 		bac_fdir_send(BAC_FDIR_WARNING, BAC_FDIR_SS_HK_SENSOR, err_code, (uint32_t)ret);
 	}
 }
@@ -119,21 +117,7 @@ static struct k_thread hk_server_thread;
 static K_THREAD_STACK_DEFINE(hk_publish_stack, HK_PUBLISH_STACK_SIZE);
 static struct k_thread hk_publish_thread;
 
-/* Q14 fixed-point: 1.0 == (1 << 14) == 16384. */
-#define BAC_Q14_ONE 16384
-
-/* Mock GNSS / RTC values used until the respective drivers land.
- * GNSS fields are integer fixed-point in udeg / mm per msg_defs.h. */
-#define MOCK_GNSS_LAT_UDEG 51493400  /* 51.4934° N */
-#define MOCK_GNSS_LON_UDEG (-9800)   /* 0.0098° W   */
-#define MOCK_GNSS_ALT_MM   400000000 /* 400 km LEO  */
-#define MOCK_RTC_EPOCH     1740700000U
-
-/*
- * Per-source sensor reads. Each helper owns its locals and its own FDIR
- * edge-trigger + placeholder fallback, so bac_hk_fill() stays a flat sequence
- * of calls and a new sensor is one more helper rather than another inline block.
- */
+/* One helper per sensor; a sensor that is not in the build flags its field and raises no alert. */
 static void hk_read_temperature(struct bac_mcu_hk_pkt *pkt)
 {
 	int32_t temp_mC = 0;
@@ -143,15 +127,12 @@ static void hk_read_temperature(struct bac_mcu_hk_pkt *pkt)
 		pkt->mcu_temp_dC = (int16_t)CLAMP(temp_mC / 100, INT16_MIN, INT16_MAX);
 		atomic_set(&last_temp_dC, pkt->mcu_temp_dC);
 		sensor_mark_recovery(&tmp1075_last_ok, "TMP1075");
-	} else if (ret == -ENODEV) {
-		/* Disabled stub (or device not ready): placeholder so the field is
-		 * visibly synthetic rather than zero. */
-		pkt->mcu_temp_dC = 123; /* 12.3 C: obviously synthetic placeholder */
-	} else {
-		LOG_WRN("TMP1075 read failed (ret=%d); mcu_temp_dC stale", ret);
-		pkt->mcu_temp_dC = (int16_t)atomic_get(&last_temp_dC);
-		pkt->sensor_stale |= BAC_HK_STALE_TEMP;
-		sensor_mark(&tmp1075_last_ok, false, BAC_FDIR_ERR_TMP1075_READ, ret);
+		return;
+	}
+	pkt->mcu_temp_dC = (int16_t)atomic_get(&last_temp_dC);
+	pkt->sensor_stale |= BAC_HK_STALE_TEMP;
+	if (IS_ENABLED(CONFIG_BAC_SENSOR_TMP1075)) {
+		sensor_mark_failure(&tmp1075_last_ok, "TMP1075", BAC_FDIR_ERR_TMP1075_READ, ret);
 	}
 }
 
@@ -170,13 +151,12 @@ static void hk_read_battery(struct bac_mcu_hk_pkt *pkt)
 		pkt->vbus_mV = (uint16_t)bat_mV;
 		atomic_set(&last_vbus_mV, pkt->vbus_mV);
 		sensor_mark_recovery(&ads1115_last_ok, "ADS1115");
-	} else if (ret == -ENODEV) {
-		pkt->vbus_mV = 7400; /* 2s2p nominal placeholder */
-	} else {
-		LOG_WRN("ADS1115 battery read failed (ret=%d); vbus_mV stale", ret);
-		pkt->vbus_mV = (uint16_t)atomic_get(&last_vbus_mV);
-		pkt->sensor_stale |= BAC_HK_STALE_VBUS;
-		sensor_mark(&ads1115_last_ok, false, BAC_FDIR_ERR_ADS1115_READ, ret);
+		return;
+	}
+	pkt->vbus_mV = (uint16_t)atomic_get(&last_vbus_mV);
+	pkt->sensor_stale |= BAC_HK_STALE_VBUS;
+	if (IS_ENABLED(CONFIG_BAC_SENSOR_ADS1115)) {
+		sensor_mark_failure(&ads1115_last_ok, "ADS1115", BAC_FDIR_ERR_ADS1115_READ, ret);
 	}
 }
 
@@ -196,35 +176,32 @@ static void hk_read_charger(struct bac_mcu_hk_pkt *pkt)
 		atomic_set(&last_ibus_mA, pkt->ibus_mA);
 		atomic_set(&last_power_mW, pkt->power_mW);
 		sensor_mark_recovery(&ina219_chg_last_ok, "INA219_CHG");
-	} else if (ret == -ENODEV) {
-		pkt->ibus_mA = 0; /* idle charger placeholder */
-		pkt->power_mW = 0;
-	} else {
-		LOG_WRN("INA219 charger read failed (ret=%d); ibus/power stale", ret);
-		pkt->ibus_mA = (int16_t)atomic_get(&last_ibus_mA);
-		pkt->power_mW = (uint16_t)atomic_get(&last_power_mW);
-		pkt->sensor_stale |= BAC_HK_STALE_CHARGER;
-		sensor_mark(&ina219_chg_last_ok, false, BAC_FDIR_ERR_INA219_CHG_READ, ret);
+		return;
+	}
+	pkt->ibus_mA = (int16_t)atomic_get(&last_ibus_mA);
+	pkt->power_mW = (uint16_t)atomic_get(&last_power_mW);
+	pkt->sensor_stale |= BAC_HK_STALE_CHARGER;
+	if (IS_ENABLED(CONFIG_BAC_SENSOR_INA219)) {
+		sensor_mark_failure(&ina219_chg_last_ok, "INA219_CHG", BAC_FDIR_ERR_INA219_CHG_READ,
+				    ret);
 	}
 }
 
-/*
- * Regulator-rail telemetry (3V3 / 5V INA219s): not packed into the HK struct
- * yet (no per-rail fields), logged at DEBUG so it surfaces during bring-up
- * without flooding the nominal stream. Shared by both rails.
- */
-static void hk_log_rail(enum bac_ina219_rail rail, atomic_t *flag, const char *name,
-			uint16_t err_code)
+/* 3V3 and 5V rail INA219: the packet has only their stale bit, the readings go to the log. */
+static void hk_log_rail(struct bac_mcu_hk_pkt *pkt, enum bac_ina219_rail rail, uint8_t stale,
+			atomic_t *flag, const char *name, uint16_t err_code)
 {
 	struct bac_ina219_reading r;
 	int ret = bac_ina219_read(rail, &r);
 
 	if (ret == 0) {
-		LOG_DBG("rail %s: %u mV, %d mA, %u mW", name, r.bus_mV, r.current_mA, r.power_mW);
+		LOG_DBG("%s: %u mV, %d mA, %u mW", name, r.bus_mV, r.current_mA, r.power_mW);
 		sensor_mark_recovery(flag, name);
-	} else if (ret != -ENODEV) {
-		LOG_WRN("INA219 %s read failed (ret=%d)", name, ret);
-		sensor_mark(flag, false, err_code, ret);
+		return;
+	}
+	pkt->sensor_stale |= stale;
+	if (IS_ENABLED(CONFIG_BAC_SENSOR_INA219)) {
+		sensor_mark_failure(flag, name, err_code, ret);
 	}
 }
 
@@ -277,6 +254,7 @@ void bac_hk_fill(struct bac_mcu_hk_pkt *pkt, uint16_t seq)
 		return;
 	}
 
+	/* GNSS, IMU and FRAM have no driver: they stay 0, with BAC_GNSS_NO_FIX. */
 	memset(pkt, 0, sizeof(*pkt));
 
 	pkt->uptime_s = k_uptime_get_32() / 1000U;
@@ -286,20 +264,16 @@ void bac_hk_fill(struct bac_mcu_hk_pkt *pkt, uint16_t seq)
 #else
 	pkt->node_state = BAC_STATE_NOMINAL;
 #endif
-	pkt->gnss_fix = BAC_GNSS_FIX_3D;
-	pkt->gnss_lat_udeg = MOCK_GNSS_LAT_UDEG;
-	pkt->gnss_lon_udeg = MOCK_GNSS_LON_UDEG;
-	pkt->gnss_alt_mm = MOCK_GNSS_ALT_MM;
-	pkt->imu_quat_w = BAC_Q14_ONE; /* identity quaternion */
-	pkt->fram_usage = 128;
 	pkt->error_count = roci_fdir_error_count();
 	pkt->seq = seq;
 
 	hk_read_temperature(pkt);
 	hk_read_battery(pkt);
 	hk_read_charger(pkt);
-	hk_log_rail(BAC_INA219_RAIL_3V3, &ina219_3v3_last_ok, "3V3", BAC_FDIR_ERR_INA219_3V3_READ);
-	hk_log_rail(BAC_INA219_RAIL_5V, &ina219_5v_last_ok, "5V", BAC_FDIR_ERR_INA219_5V_READ);
+	hk_log_rail(pkt, BAC_INA219_RAIL_3V3, BAC_HK_STALE_3V3, &ina219_3v3_last_ok, "INA219_3V3",
+		    BAC_FDIR_ERR_INA219_3V3_READ);
+	hk_log_rail(pkt, BAC_INA219_RAIL_5V, BAC_HK_STALE_5V, &ina219_5v_last_ok, "INA219_5V",
+		    BAC_FDIR_ERR_INA219_5V_READ);
 	hk_log_lsw();
 	hk_read_can_stats(pkt);
 

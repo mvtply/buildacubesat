@@ -20,15 +20,9 @@
  */
 
 /**
- * Fill an HK packet with sensor data.
+ * Fill an HK packet.
  *
- * Reads real sensors where the corresponding Kconfig is enabled (e.g.
- * `CONFIG_BAC_SENSOR_TMP1075` for `mcu_temp_dC`, `CONFIG_BAC_SENSOR_INA219`
- * for the 3.3 V rail). Fields without a driver yet (GNSS, IMU, etc.) are
- * populated with deterministic placeholder values until the corresponding
- * driver lands.
- *
- * A failed sensor read repeats the last good value and sets its BAC_HK_STALE_* bit.
+ * A sensor without a reading repeats its last good value, or 0, and sets its BAC_HK_STALE_* bit.
  *
  * @param pkt Pointer to HK packet to fill.
  * @param seq Sequence number stamped into the packet.

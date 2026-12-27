@@ -121,14 +121,14 @@ struct __attribute__((packed)) bac_mcu_hk_pkt {
 
 	/* Temperature (4 bytes) */
 	int16_t  mcu_temp_dC;   /**< MCU temperature in deci-Celsius (0.1 C)  */
-	int16_t  imu_temp_dC;   /**< IMU temperature in deci-Celsius (0.1 C)  */
+	int16_t  imu_temp_dC;   /**< IMU temperature in deci-Celsius (0.1 C), 0 on a node without it */
 
-	/* GNSS (12 bytes) */
+	/* GNSS (12 bytes), 0 with BAC_GNSS_NO_FIX on a node without it */
 	int32_t  gnss_lat_udeg; /**< Latitude in microdegrees                 */
 	int32_t  gnss_lon_udeg; /**< Longitude in microdegrees                */
 	int32_t  gnss_alt_mm;   /**< Altitude in millimeters                  */
 
-	/* IMU — BNO086 quaternion, Q14 fixed-point (8 bytes) */
+	/* IMU — BNO086 quaternion, Q14 fixed-point (8 bytes), all four 0 on a node without it */
 	int16_t  imu_quat_w;    /**< Quaternion W component (Q14)             */
 	int16_t  imu_quat_x;    /**< Quaternion X component (Q14)             */
 	int16_t  imu_quat_y;    /**< Quaternion Y component (Q14)             */
@@ -141,7 +141,7 @@ struct __attribute__((packed)) bac_mcu_hk_pkt {
 
 	/* Subsystem status (8 bytes) */
 	uint16_t error_count;   /**< Cumulative error counter                 */
-	uint16_t fram_usage;    /**< FRAM usage in bytes                      */
+	uint16_t fram_usage;    /**< FRAM usage in bytes, 0 on a node without it */
 	uint8_t  node_state;    /**< Operating mode (enum bac_node_state)     */
 	uint8_t  gnss_fix;      /**< GNSS fix status (enum bac_gnss_fix)      */
 	uint16_t seq;           /**< Monotonic sequence number                */
@@ -152,7 +152,7 @@ struct __attribute__((packed)) bac_mcu_hk_pkt {
 	uint16_t rf_inhibit_left_s; /**< Uptime left before RF_EN may rise (s); 0 once over */
 	uint16_t hdrm_inhibit_left_s; /**< Uptime left before HDRM_EN may rise (s); 0 once over */
 	uint8_t  eps_status;     /**< EPS input, RTC and BOR state (BAC_EPS_ST_* below); 0 on non-EPS nodes */
-	uint8_t  sensor_stale;   /**< Fields repeating their last good reading (BAC_HK_STALE_* below) */
+	uint8_t  sensor_stale;   /**< Sensors without a reading for this packet (BAC_HK_STALE_* below) */
 };
 
 static_assert(sizeof(struct bac_mcu_hk_pkt) == 64, "bac_mcu_hk_pkt must be exactly 64 bytes (forces CSP fragmentation over CAN)");
@@ -185,10 +185,12 @@ static_assert(sizeof(struct bac_mcu_hk_pkt) == 64, "bac_mcu_hk_pkt must be exact
 #define BAC_EPS_ST_BOR_SHIFT     4U        /* 2 bits: BOR level, 0 off, 1 to 3          */
 #define BAC_EPS_ST_BOR_MASK      (3U << BAC_EPS_ST_BOR_SHIFT)
 
-/* Stale bitfield carried in bac_mcu_hk_pkt.sensor_stale: the read failed, the field repeats. */
+/* Bits of bac_mcu_hk_pkt.sensor_stale: no reading, the field repeats the last good one or is 0. */
 #define BAC_HK_STALE_TEMP    (1U << 0) /* mcu_temp_dC, TMP1075              */
 #define BAC_HK_STALE_VBUS    (1U << 1) /* vbus_mV, ADS1115                  */
 #define BAC_HK_STALE_CHARGER (1U << 2) /* ibus_mA and power_mW, charger INA219 */
+#define BAC_HK_STALE_3V3     (1U << 3) /* 3.3 V rail INA219, no field in the packet */
+#define BAC_HK_STALE_5V      (1U << 4) /* 5 V rail INA219, no field in the packet */
 
 /* ------------------------------------------------------------------ */
 /*  FDIR alert (BAC_PORT_FDIR — 12 bytes)                             */

@@ -214,7 +214,7 @@ The PoC application (`app/`) uses a Kconfig choice to select exactly one test mo
 
 - Request/response cycle matching SDD-001 MCU HK parameters
 - 64-byte packed payload (forces CSP fragmentation over CAN)
-- Mock sensor data for PoC validation (MCU temp, GNSS, IMU, bus V/I, FRAM, RTC)
+- The fields of a sensor that the node does not have are 0 (MCU temp, GNSS, IMU, bus V/I, FRAM)
 
 ---
 
@@ -296,11 +296,11 @@ The PoC application (`app/`) uses a Kconfig choice to select exactly one test mo
 **Procedure:**
 
 1. Build and flash Node A as HK server, Node B as client (use respective overlays with `-DCONFIG_BAC_TEST_T4=y`).
-2. Node A listens on CSP port 11, responds to HK requests with mock data.
+2. Node A listens on CSP port 11, responds to HK requests with its housekeeping packet.
 3. Node B sends 5 HK requests at 2 s intervals.
-4. Each received response is compared byte-by-byte against a locally generated expected packet.
+4. Node B compares `mcu_temp_dC`, `vbus_mV`, `node_state` and `sensor_stale` of each response with a packet it fills itself, and checks that `can_rx_count` is not 0.
 
-**Success criteria:** All 5 requests return 64-byte packets with byte-level match.
+**Success criteria:** All 5 requests return 64-byte packets that pass these checks.
 
 ### 6.5 T5 – Bus Error Recovery
 
@@ -378,7 +378,7 @@ All tests produce structured log output with PASS/FAIL results.
 | T1 | 100/100 frames received | Frame count in UART log |
 | T2 | 10/10 pings, RTT < 50 ms | RTT values in UART log |
 | T3 | 10 min, 0 sequence gaps | Gap counter in UART log |
-| T4 | 5/5 requests, byte-level match | Byte comparison in UART log |
+| T4 | 5/5 requests pass the checks | `ok` and `fail` counts in UART log |
 | T5 | Resume within 1.5 s | CAN state transitions in UART log |
 | T6 | First packet on CAN2 within 100 ms of STB high, route stays on CAN2 | Timeline in UART log |
 
