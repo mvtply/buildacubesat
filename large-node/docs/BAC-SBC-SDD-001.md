@@ -525,7 +525,10 @@ Partition layout (`bac-cm5-rauc-fw.wks.in`):
 
 RAUC uses a custom `bootloader=custom` backend that reads/writes `autoboot.txt`
 and arms the tryboot flag. Bundles are **plain** format (no dm-verity, which the
-image lacks); the kernel ships SquashFS to mount them. The update flow:
+image lacks); the kernel ships SquashFS to mount them. RAUC checks whether the certificate
+of a bundle is valid at the time the bundle was signed (`use-bundle-signing-time`), not at
+the time of the board, since a CM5 that never synced its clock boots in the past and would
+refuse every bundle. The update flow:
 
 ```
 rauc install <bundle>   # writes the inactive slot, arms tryboot
