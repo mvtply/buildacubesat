@@ -34,6 +34,16 @@ target_sources(app PRIVATE
     src/main.c
 )
 
+# A target runs on every build, a configure step would keep the version of the first one.
+set(ROCI_VERSION_DIR ${CMAKE_CURRENT_BINARY_DIR}/roci_version)
+add_custom_target(roci_version
+    COMMAND ${CMAKE_COMMAND} -DOUT=${ROCI_VERSION_DIR}/roci_version.h
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/roci_version.cmake
+    BYPRODUCTS ${ROCI_VERSION_DIR}/roci_version.h
+)
+add_dependencies(app roci_version)
+target_include_directories(app PRIVATE ${ROCI_VERSION_DIR})
+
 target_sources_ifdef(CONFIG_LIBCSP app PRIVATE src/csp_setup.c src/roci_csp_can.c)
 target_sources_ifdef(CONFIG_ROCI_CAN_PHY_QUIET app PRIVATE src/services/roci_can_phy.c)
 target_sources_ifdef(CONFIG_BAC_SENSOR_TMP1075 app PRIVATE src/sensors/tmp1075.c)

@@ -21,6 +21,7 @@
 #include "services/roci_bor.h"
 #include "services/roci_rtc.h"
 #include "sensors/ads1115.h"
+#include "roci_version.h"
 
 #ifdef CONFIG_BAC_TEST_T1
 #include "test_t1_can_raw.h"
@@ -86,7 +87,7 @@ K_THREAD_DEFINE(led_blink_tid, 512, led_blink_entry, NULL, NULL, NULL, 14, 0, 0)
 int main(void)
 {
 	LOG_INF("========================================");
-	LOG_INF("BAC CubeSat PoC");
+	LOG_INF("Rocinante %s", ROCI_VERSION);
 	LOG_INF("Node address: %d", CONFIG_BAC_NODE_ADDRESS);
 	LOG_INF("Peer address: %d", CONFIG_BAC_PEER_ADDRESS);
 	LOG_INF("Role: %s", IS_ENABLED(CONFIG_BAC_NODE_ROLE_SERVER) ? "SERVER" : "CLIENT");

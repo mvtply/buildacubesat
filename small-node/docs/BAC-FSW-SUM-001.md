@@ -322,6 +322,7 @@ A healthy boot looks like this:
 
 ```
 *** Booting Zephyr OS build v3.7.1 ***
+<inf> main: Rocinante v1.0.0
 <inf> main: Node address: 1
 <inf> watchdog: WDI kick thread started, period=1000 ms
 <inf> csp_setup: Initializing CSP - node address 1
@@ -329,6 +330,14 @@ A healthy boot looks like this:
 <inf> eps_node: Rail monitor started - interval 200 ms
 <inf> eps_node: EPS node init complete
 ```
+
+The `Rocinante` line has the version of the build, from the same `git describe`
+as the `projectVersion` of BacSbc, so the EPS and the CM5 show the same one when
+they come from the same commit. `-dirty` at its end means that the checkout had
+changes, and `unknown` that git had no answer, as in an archive without the
+history or in a checkout that another user owns. The build then prints git's
+reason. With an older git, such as 2.39, the version of BacSbc can end in
+`-dirty` on a clean checkout. A `git status` before its first build avoids that.
 
 The status LED on PA15 is the quickest health indicator:
 

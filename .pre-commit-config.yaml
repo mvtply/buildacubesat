@@ -132,6 +132,15 @@ repos:
 
   - repo: local
     hooks:
+      - id: roci-version-test
+        name: small node version test
+        entry: python3 scripts/roci-version-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/roci-version-test\.py|small-node/app/roci_version\.cmake)$
+
+  - repo: local
+    hooks:
       - id: u203-window-test
         name: U203 watchdog window test
         entry: python3 scripts/u203-window-test.py
