@@ -7,7 +7,7 @@
 # the resulting prebuilt aarch64 binary into the image and autostarts it.
 #
 # Build the binary first (on the host):
-#   cd large-node/fprime && export ARM_TOOLS_PATH=/opt/toolchains
+#   cd large-node/fprime && export ARM_TOOLS_PATH=/opt/toolchains/gcc-arm-10.2-2020.11-x86_64-aarch64-none-linux-gnu
 #   fprime-util generate aarch64-linux && fprime-util build aarch64-linux
 
 SUMMARY = "NASA F Prime flight software (BacSbc) for the BAC CubeSat SBC"

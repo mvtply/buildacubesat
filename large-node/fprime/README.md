@@ -25,7 +25,7 @@ from that source with the F Prime toolchain via `add_subdirectory` (no separate
 build step), so cross-compiling BacSbc is just:
 
 ```sh
-export ARM_TOOLS_PATH=/opt/toolchains   # ARM GNU A-profile (aarch64-none-linux-gnu)
+export ARM_TOOLS_PATH=/opt/toolchains/gcc-arm-10.2-2020.11-x86_64-aarch64-none-linux-gnu   # ARM GNU A-profile (aarch64-none-linux-gnu)
 fprime-util generate aarch64-linux
 fprime-util build aarch64-linux
 ```

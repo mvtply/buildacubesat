@@ -232,7 +232,7 @@ eMMC deploy, GDS) is in **[BAC-SBC-SUM-001](docs/BAC-SBC-SUM-001.md)**. Summary:
 ```bash
 # 1. cross-compile the flight software for aarch64 (CM5)
 cd large-node/fprime && . fprime-venv/bin/activate
-export ARM_TOOLS_PATH=/opt/toolchains
+export ARM_TOOLS_PATH=/opt/toolchains/gcc-arm-10.2-2020.11-x86_64-aarch64-none-linux-gnu
 fprime-util generate aarch64-linux && fprime-util build aarch64-linux
 
 # 2. build the systemd Yocto image (MACHINE=bac-cm5-carrier) in the Yocto workspace
