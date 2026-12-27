@@ -206,6 +206,12 @@ static void safe_before(void *fixture)
 
 ZTEST_SUITE(roci_eps_safe, NULL, safe_setup, safe_before, NULL, NULL);
 
+/* main() runs T6 after the node. */
+ZTEST(roci_eps_safe, test_node_returns)
+{
+	zassert_ok(k_thread_join(&node_thread, K_NO_WAIT));
+}
+
 ZTEST(roci_eps_safe, test_by_command)
 {
 	bac_eps_set_mode(BAC_STATE_SAFE);

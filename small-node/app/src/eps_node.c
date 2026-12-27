@@ -480,9 +480,4 @@ void bac_eps_node_run(void)
 	k_thread_name_set(&rail_mon_thread_data, "eps_rail_mon");
 
 	LOG_INF("EPS node init complete");
-
-	/* Services run in their own threads. Park the main thread. */
-	while (1) {
-		k_sleep(K_FOREVER);
-	}
 }

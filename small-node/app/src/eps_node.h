@@ -21,9 +21,7 @@ enum bac_node_state bac_eps_get_mode(void);
  *
  * Orchestrates the EPS node bring-up sequence (LED indicator, CAN2 enable,
  * power-rail power-up, heartbeat TX, HK responder + publisher, telecommand
- * server, and the rail-health monitor) and then blocks on the main thread.
- * Service threads run in the background, so this function does not return
- * under normal operation.
+ * server, and the rail-health monitor) and returns. Its threads keep running.
  *
  * Pre-conditions: CSP must already be initialised by the caller (see
  * `bac_csp_init` in csp_setup.c). The external watchdog kick service
