@@ -21,7 +21,6 @@ LOG_MODULE_REGISTER(roci_t6, CONFIG_LOG_DEFAULT_LEVEL);
 #define T6_WINDOW_US   ((int64_t)CONFIG_ROCI_TEST_T6_WINDOW_MS * 1000)
 #define T6_TARGET_US   ((int64_t)CONFIG_ROCI_TEST_T6_TARGET_MS * 1000)
 
-static const struct device *const can1_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_canbus));
 static const struct gpio_dt_spec can1_stb = GPIO_DT_SPEC_GET(DT_NODELABEL(can1_phy), standby_gpios);
 
 static atomic_t probing;
@@ -182,9 +181,7 @@ enum roci_t6_verdict roci_t6_run(struct roci_t6_timeline *tl)
 	const int64_t t0 = k_uptime_ticks();
 
 	atomic_set(&bus_off_count, 0);
-	can_set_state_change_callback(can1_dev, roci_t6_can1_state, NULL);
 	if (gpio_pin_set_dt(&can1_stb, 1) != 0) {
-		can_set_state_change_callback(can1_dev, NULL, NULL);
 		return report(ROCI_T6_NOT_READY);
 	}
 	LOG_INF("T6: CAN1 STB high at uptime %u ms", (uint32_t)k_ticks_to_ms_floor64((uint64_t)t0));
@@ -192,7 +189,6 @@ enum roci_t6_verdict roci_t6_run(struct roci_t6_timeline *tl)
 	(void)gpio_pin_set_dt(&can1_stb, 0);
 	LOG_INF("T6: CAN1 STB released at +%u us", (uint32_t)us_since(t0));
 	observe(tl, can1, can2, t0, can2_tx0, 2 * T6_WINDOW_US);
-	can_set_state_change_callback(can1_dev, NULL, NULL);
 
 	tl->bus_off_count = (uint32_t)atomic_get(&bus_off_count);
 	if (tl->bus_off_count != 0U) {

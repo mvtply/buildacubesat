@@ -3,8 +3,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#include <zephyr/drivers/can.h>
+#include <zephyr/drivers/can/can_fake.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/drivers/gpio/gpio_emul.h>
+#include <zephyr/fff.h>
+#include <zephyr/irq_offload.h>
 #include <zephyr/kernel.h>
 #include <zephyr/sys/atomic.h>
 #include <zephyr/ztest.h>
@@ -21,6 +25,8 @@
 #include "services/power.h"
 #include "services/sync.h"
 
+DEFINE_FFF_GLOBALS;
+
 #define SPEC(label) GPIO_DT_SPEC_GET(DT_NODELABEL(label), gpios)
 
 /* Only as the OBC does the CM5 keep the 5V rail in SAFE, and A_PAYLOAD_EN in every mode. */
@@ -35,6 +41,8 @@
 /* The FDIR codes and rail ids of eps_node.c. */
 #define SS_EPS_RAIL   0x10
 #define ERR_RAIL_LOST 0x0001
+#define SS_EPS_CAN    0x11
+#define ERR_BUS_OFF   0x0002
 #define ALERT_5V      1U
 #define ALERT_3V3     2U
 
@@ -61,6 +69,9 @@ static struct {
 	int64_t at_ms;
 } last_alert;
 
+static can_state_change_callback_t can1_callback;
+static atomic_t failovers;
+static unsigned int polls_before_failover;
 static atomic_t alerts;
 static int64_t lost_at_ms;
 
@@ -82,6 +93,9 @@ bool bac_csp_redundant_ready(void)
 
 void bac_csp_failover(void)
 {
+	if (atomic_inc(&failovers) == 0) {
+		polls_before_failover = fake_can_get_state_fake.call_count;
+	}
 }
 
 void bac_heartbeat_tx_start(void)
@@ -106,6 +120,22 @@ void bac_sync_server_start(void)
 
 void bac_param_server_start(void)
 {
+}
+
+static void keep_callback(const struct device *dev, can_state_change_callback_t cb, void *user_data)
+{
+	ARG_UNUSED(dev);
+	ARG_UNUSED(user_data);
+	can1_callback = cb;
+}
+
+static int read_error_active(const struct device *dev, enum can_state *state,
+			     struct can_bus_err_cnt *err_cnt)
+{
+	ARG_UNUSED(dev);
+	*state = CAN_STATE_ERROR_ACTIVE;
+	*err_cnt = (struct can_bus_err_cnt){0};
+	return 0;
 }
 
 static int level(const struct gpio_dt_spec *spec)
@@ -194,6 +224,9 @@ static void *safe_setup(void)
 static void safe_before(void *fixture)
 {
 	ARG_UNUSED(fixture);
+	/* can_fake.c clears its fakes before each test. */
+	fake_can_set_state_change_callback_fake.custom_fake = keep_callback;
+	fake_can_get_state_fake.custom_fake = read_error_active;
 	reg_5v.healthy = true;
 	reg_3v3.healthy = true;
 	run_ms(SEEN_MS);
@@ -201,6 +234,7 @@ static void safe_before(void *fixture)
 	zassert_ok(bac_power_set_rail(BAC_RAIL_5V_MAIN, true));
 	run_ms(GIVE_UP_MS);
 	atomic_clear(&alerts);
+	atomic_clear(&failovers);
 	expect(BAC_STATE_NOMINAL, 1, 1);
 }
 
@@ -377,4 +411,35 @@ ZTEST(roci_eps_safe, test_5v_off_in_nominal)
 	run_ms(GIVE_UP_MS);
 	expect(BAC_STATE_NOMINAL, 0, 0);
 	zassert_equal(atomic_get(&alerts), 0);
+}
+
+static void can1_isr(const void *state)
+{
+	can1_callback(DEVICE_DT_GET(DT_CHOSEN(zephyr_canbus)), *(const enum can_state *)state,
+		      (struct can_bus_err_cnt){0}, NULL);
+}
+
+static void can1_goes(enum can_state state)
+{
+	zassert_not_null(can1_callback);
+	irq_offload(can1_isr, &state);
+}
+
+/* The reads of the monitor return ERROR_ACTIVE all the time. */
+ZTEST(roci_eps_safe, test_bus_off_between_two_polls)
+{
+	can1_goes(CAN_STATE_ERROR_PASSIVE);
+	run_ms(SEEN_MS);
+	zassert_equal(atomic_get(&failovers), 0);
+
+	const unsigned int polls = fake_can_get_state_fake.call_count;
+
+	can1_goes(CAN_STATE_BUS_OFF);
+	run_ms(SEEN_MS);
+	zassert_true(atomic_get(&failovers) > 0);
+	zassert_equal(polls_before_failover, polls, "the failover waits for no poll");
+	zassert_equal(atomic_get(&alerts), 1);
+	zassert_equal(last_alert.severity, BAC_FDIR_ERROR);
+	zassert_equal(last_alert.subsystem, SS_EPS_CAN);
+	zassert_equal(last_alert.error_code, ERR_BUS_OFF);
 }

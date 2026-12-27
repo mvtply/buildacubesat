@@ -47,7 +47,7 @@ enum roci_t6_verdict roci_t6_judge(const struct roci_t6_timeline *tl, int64_t ta
 
 const char *roci_t6_verdict_str(enum roci_t6_verdict verdict);
 
-/** CAN1 state change callback; runs in the CAN ISR. */
+/** Takes the CAN1 states that the driver reports to the EPS node; runs in the CAN ISR. */
 void roci_t6_can1_state(const struct device *dev, enum can_state state,
 			struct can_bus_err_cnt err_cnt, void *user_data);
 

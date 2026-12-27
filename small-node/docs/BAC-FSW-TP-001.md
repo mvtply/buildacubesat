@@ -349,11 +349,11 @@ A CSP send waits at most `CONFIG_ROCI_CSP_CAN_TX_TIMEOUT_MS` (100 ms) for each C
 6. T6 logs each time, how many times CAN1 entered BUS_OFF, and `T6 PASS`, or `T6 FAIL:` with the first check that failed.
 7. The EPS stays on CAN2 until reset, since failover is one-way (BAC-FSW-SDD-001 R11).
 
-While STB is high the EPS node logs the CAN1 state it reads on each poll and raises the matching FDIR events; these are expected.
+At the first poll after the BUS_OFF the EPS node logs it and raises the FDIR alert. At the first poll without a new one it logs the state it reads, which is the recovery, or `CAN state degraded` with a warning alert when STB was released while the error counter was rising. All of this is expected.
 
 **Success criteria:** the first packet acknowledged on CAN2 within `CONFIG_ROCI_TEST_T6_TARGET_MS` (100 ms) of STB high, and the route on CAN2 from the switch to the end of both windows.
 
-**Reading the times:** the EPS node reads the CAN1 state every `CONFIG_BAC_RAIL_MONITOR_INTERVAL_MS` (200 ms) and switches the route on a read that returns BUS_OFF, so the switch comes up to one poll after the BUS_OFF, and later when a read falls in a moment where CAN1 has recovered from it. The gap from the BUS_OFF to the switch is that detection latency. The gap from the switch to the first packet on CAN2 is bounded by the 10 ms ping period.
+**Reading the times:** the state change callback of CAN1 starts the switch, which runs in the system work queue, so the route moves within a few milliseconds of the BUS_OFF. The gap from the switch to the first packet on CAN2 is about one ping period, 10 ms.
 
 ---
 

@@ -17,6 +17,7 @@
 #include <bac/pwr_rails.h>
 
 #include "csp_setup.h"
+#include "roci_t6.h"
 #include "sensors/ina219.h"
 #include "services/command.h"
 #include "services/fdir.h"
@@ -120,7 +121,7 @@ static atomic_t led_state;
  *   BAC_FDIR_SS_EPS_CAN — subsystem id used for CAN bus health.
  *   BAC_FDIR_ERR_CAN_DEGRADED — `can_get_state()` left ERROR_ACTIVE
  *                               (ERROR_WARNING or ERROR_PASSIVE).
- *   BAC_FDIR_ERR_CAN_BUS_OFF — `can_get_state()` reached BUS_OFF.
+ *   BAC_FDIR_ERR_CAN_BUS_OFF — CAN1 reached BUS_OFF since the last poll.
  *   `context` carries the raw enum value of the new state.
  *   BAC_FDIR_ERR_CAN2_UNAVAILABLE — the redundant CAN interface did not
  *                               open, so failover is unavailable for the
@@ -134,6 +135,7 @@ static atomic_t led_state;
 #define BAC_FDIR_ERR_CAN2_UNAVAILABLE 0x0003
 
 static const struct device *const canbus_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_canbus));
+static atomic_t bus_off_seen;
 
 #define LED_STACK_SIZE 384
 #define LED_PRIORITY   14
@@ -309,6 +311,27 @@ static int rail_monitor_init(void)
 	return 0;
 }
 
+static void failover_work_handler(struct k_work *work)
+{
+	ARG_UNUSED(work);
+	bac_csp_failover();
+}
+
+static K_WORK_DEFINE(failover_work, failover_work_handler);
+
+/* Runs in the CAN ISR. A controller has one callback, so T6 gets its CAN1 states from here. */
+static void can1_state_changed(const struct device *dev, enum can_state state,
+			       struct can_bus_err_cnt err_cnt, void *user_data)
+{
+	if (IS_ENABLED(CONFIG_ROCI_TEST_T6)) {
+		roci_t6_can1_state(dev, state, err_cnt, user_data);
+	}
+	if (state == CAN_STATE_BUS_OFF) {
+		atomic_set(&bus_off_seen, 1);
+		(void)k_work_submit(&failover_work);
+	}
+}
+
 static void can_state_check(enum can_state *prev_state)
 {
 	enum can_state state;
@@ -322,6 +345,10 @@ static void can_state_check(enum can_state *prev_state)
 	ret = can_get_state(canbus_dev, &state, &err_cnt);
 	if (ret != 0) {
 		return;
+	}
+	/* CAN1 leaves BUS_OFF on its own within ms, so this read alone can miss one. */
+	if (atomic_clear(&bus_off_seen) != 0) {
+		state = CAN_STATE_BUS_OFF;
 	}
 
 	if (state == *prev_state) {
@@ -448,6 +475,7 @@ void bac_eps_node_run(void)
 		bac_fdir_send(BAC_FDIR_ERROR, BAC_FDIR_SS_EPS_CAN, BAC_FDIR_ERR_CAN2_UNAVAILABLE,
 			      0U);
 	}
+	can_set_state_change_callback(canbus_dev, can1_state_changed, NULL);
 
 	/* Bring the regulator rails up under firmware control before the
 	 * monitor and services start, so telemetry reflects powered rails.

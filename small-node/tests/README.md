@@ -82,7 +82,8 @@ passes a unicast to the bus and refuses a broadcast (`csp/`); the bounded
 frame send of `roci_csp_can.c`, against a fake CAN controller that completes a
 frame only when the test completes it (`csp_can/`); and the rail recovery of
 `eps_node.c`, with what SAFE does to the 5 V rail and to EPS_OK in both roles of
-the CM5, against a regulator module that the test breaks (`eps_safe/`).
+the CM5, against a regulator module that the test breaks, and its failover when
+the fake CAN controller reports a BUS_OFF (`eps_safe/`).
 
 Testable but not covered yet, each worth its own suite: the parameter table
 lookup in `param.c`, `clamp_status` and the target-node guard in `command.c`,
@@ -104,7 +105,7 @@ small-node/tests/
   common/eps_emul.overlay   the EPS board's node labels, on native_sim
   csp/                      CSP send path, over the native_sim CAN loopback
   csp_can/                  bounded CAN frame send, against zephyr,fake-can
-  eps_safe/                 rail recovery and SAFE, for both roles of the CM5
+  eps_safe/                 rail recovery, SAFE and the CAN failover, for both roles of the CM5
   power/                    power service and ADS1115 conversion
 ```
 
