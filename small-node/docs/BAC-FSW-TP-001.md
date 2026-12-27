@@ -1,8 +1,8 @@
 # CSP over CAN Proof-of-Concept Test Procedure
 
 **Document ID:** BAC-FSW-TP-001
-**Version:** 0.1.3 (Draft)
-**Date:** 2026-12-07
+**Version:** 0.1.4 (Draft)
+**Date:** 2026-12-24
 **Status:** Draft
 **License:** CC BY-SA 4.0
 
@@ -124,7 +124,10 @@ The west manifest (`west.yml`) pulls Zephyr v3.7.1 and libcsp (pinned to commit 
 cd small-node
 west init -l .
 west update
+west patch apply
 ```
+
+`west patch apply` adds the patches of `small-node/zephyr/patches.yml`, and a build without them stops.
 
 ### 3.3 Build Commands
 
@@ -479,6 +482,7 @@ T6 is an option on top of the EPS node app (`BAC_NODE_EPS`), not a runtime mode.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 0.1.4 | 2026-12-24 | Gui (community) | Section 3.2: `west patch apply` after `west update` (#319). |
 | 0.1.3 | 2026-12-07 | Gui (community) | Sections 5.2 and 6.6: a CSP send waits at most `CONFIG_ROCI_CSP_CAN_TX_TIMEOUT_MS` for each CAN frame, so without a node acknowledging on CAN2 the EPS senders fail instead of waiting forever. |
 | 0.1.2 | 2026-11-10 | Gui (community) | Section 2.3: keep JP803 open for the PoC images on the EPS main board, which never pulse WDI_EXT. |
 | 0.1.1 | 2026-11-09 | Gui (community) | T6 procedure in section 6.6: the fault it covers, the nodes each bus needs, the timeline the EPS node logs and how to read it. T6 options in Appendix B. |

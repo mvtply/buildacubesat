@@ -24,6 +24,60 @@ static int vendor_result(const struct device *dev, lr20xx_status_t status)
 	return status == LR20XX_STATUS_OK ? 0 : (data->hal_error != 0 ? data->hal_error : -EIO);
 }
 
+int roci_lr2021_get_fault(const struct device *dev, struct roci_lr2021_fault *fault)
+{
+	if (dev == NULL || fault == NULL) {
+		return -EINVAL;
+	}
+	if (k_is_in_isr()) {
+		return -EWOULDBLOCK;
+	}
+	struct lr2021_data *data = dev->data;
+	k_spinlock_key_t key = k_spin_lock(&data->fault_lock);
+
+	*fault = data->fault;
+	k_spin_unlock(&data->fault_lock, key);
+	return 0;
+}
+
+/* Called under operation_lock, or during single-threaded device init. */
+void lr2021_capture_fault(const struct device *dev)
+{
+	struct lr2021_data *data = dev->data;
+	struct roci_lr2021_fault fault = {0};
+	lr20xx_system_errors_t errors = 0;
+
+	if (data->fault_captured) {
+		return;
+	}
+	data->fault_captured = true;
+	fault.irq_status = data->last_irq_status;
+	fault.command_status = data->last_command_status;
+	fault.reset_status = data->last_reset_status;
+	fault.transport_error = data->hal_error;
+	fault.command_count = data->command_count;
+	for (uint8_t n = 0; n < fault.command_count; ++n) {
+		unsigned index = (data->command_head + ROCI_LR2021_COMMAND_HISTORY -
+				  data->command_count + n) %
+				 ROCI_LR2021_COMMAND_HISTORY;
+
+		fault.commands[n] = data->commands[index];
+	}
+	/* A failed BUSY/SPI transfer makes another read untrustworthy. Otherwise
+	 * make one bounded attempt before reset destroys the error register. */
+	fault.errors_read_result = data->hal_error;
+	if (fault.errors_read_result == 0) {
+		fault.errors_read_result =
+			vendor_result(dev, lr20xx_system_get_errors(dev, &errors));
+	}
+	fault.radio_errors = errors;
+	k_spinlock_key_t key = k_spin_lock(&data->fault_lock);
+
+	fault.count = data->fault.count + 1U;
+	data->fault = fault;
+	k_spin_unlock(&data->fault_lock, key);
+}
+
 static void irq_event(const struct device *port, struct gpio_callback *cb, uint32_t pins)
 {
 	struct lr2021_data *data = CONTAINER_OF(cb, struct lr2021_data, irq_cb);
@@ -66,12 +120,17 @@ static int permission(struct lr2021_data *data)
 
 static int command_status(const struct device *dev)
 {
-	const struct lr2021_data *data = dev->data;
+	struct lr2021_data *data = dev->data;
 	lr20xx_system_stat1_t status = {0};
 	lr20xx_system_stat2_t status2 = {0};
 	lr20xx_system_irq_mask_t flags = 0;
 	int ret = vendor_result(dev, lr20xx_system_get_status(dev, &status, &status2, &flags));
 
+	if (ret == 0) {
+		data->last_command_status = status.command_status;
+		data->last_reset_status = status2.reset_status;
+		data->last_irq_status = flags;
+	}
 	if (ret == 0 && data->monitor_reset &&
 	    status2.reset_status != LR20XX_SYSTEM_RESET_STATUS_CLEARED) {
 		/* PRAM and RF state may be lost: never reuse or silently reconfigure. */
@@ -89,6 +148,11 @@ static int command_status(const struct device *dev)
 /* Caller holds operation_lock; failure to stop by command asserts hardware reset. */
 static int stop_operation(const struct device *dev, int outcome)
 {
+	const struct lr2021_data *data = dev->data;
+
+	if (atomic_get(&data->available) == 0) {
+		return outcome != 0 ? outcome : -ENODEV;
+	}
 	int ret = vendor_result(dev,
 				lr20xx_system_set_standby_mode(dev, LR20XX_SYSTEM_STANDBY_MODE_RC));
 
@@ -118,6 +182,8 @@ static int await_operation(const struct device *dev, bool tx, k_timeout_t timeou
 			return ret;
 		}
 		if ((flags & (LR20XX_SYSTEM_IRQ_ERROR | LR20XX_SYSTEM_IRQ_CMD_ERROR)) != 0U) {
+			data->last_irq_status = flags;
+			lr2021_hold_reset(dev);
 			return -EIO;
 		}
 		if ((flags & (LR20XX_SYSTEM_IRQ_CRC_ERROR | LR20XX_SYSTEM_IRQ_LORA_HEADER_ERROR)) !=
@@ -439,6 +505,11 @@ static int initialize_radio(const struct device *dev)
 			 (version.major == 255 && version.minor == 255))) {
 		ret = -ENODEV;
 	}
+	/* A TCXO module may latch HF_XOSC_START during reset before TCXO power
+	 * is configured. Clear reset history; subsequent errors remain fatal. */
+	INIT_STEP(lr20xx_system_clear_errors(dev));
+	INIT_STEP(lr20xx_system_clear_irq_status(dev, LR20XX_SYSTEM_IRQ_ERROR |
+							      LR20XX_SYSTEM_IRQ_CMD_ERROR));
 	INIT_STEP(lr20xx_pram_load_pram_lr2021(dev));
 	INIT_STEP(lr20xx_system_set_standby_mode(dev, LR20XX_SYSTEM_STANDBY_MODE_RC));
 	INIT_STEP(lr20xx_system_set_tcxo_mode(dev, cfg->tcxo_voltage, cfg->tcxo_ticks));

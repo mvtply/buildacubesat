@@ -187,8 +187,9 @@ pip install --user west
 ```
 
 This runs `west init -l small-node` and `west update`, pinning Zephyr and
-all modules to the revisions declared in `small-node/west.yml`. The
-resulting `zephyr/` and `modules/` directories live at the repo root and are
+all modules to the revisions declared in `small-node/west.yml`, and then
+`west patch apply`, which adds the patches of `small-node/zephyr/patches.yml`.
+The resulting `zephyr/` and `modules/` directories live at the repo root and are
 covered by `.gitignore`.
 
 After the workspace is initialized, build a board target with:
@@ -197,8 +198,18 @@ After the workspace is initialized, build a board target with:
 west build -b micromod_stm32f405 small-node/app
 ```
 
-To re-sync after the manifest changes (e.g. after pulling new commits that
-bump Zephyr), rerun `west update` or the setup script.
+To re-sync after the manifest or the patches change (e.g. after pulling new
+commits that bump Zephyr), rerun the setup script. A build stops with the name
+of the patch when one is missing.
+
+The script stops when a newer version of a patch does not apply over the old
+one, or when `west update` would overwrite a patched file. Then run
+`west patch clean` and the script again. That command drops every uncommitted
+change in the modules that `patches.yml` lists, your own changes too. It also
+deletes their untracked and ignored files, such as a build folder inside
+`zephyr/`. If the list has no patch for Zephyr any more, run
+`git -C zephyr checkout .` instead. A patch that was taken off the list stays in
+your tree until you run one of the two.
 
 
 ## Development Workflow

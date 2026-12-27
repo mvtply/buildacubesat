@@ -1,0 +1,1 @@
+| | 2026-12-24 | Haniyeh Budaqi | §2.2 identifies the EPS as the driver of SAFE_MODE and A_PAYLOAD_EN (#335). SAFE_MODE boots low. A_PAYLOAD_EN boots high when the CM5 is the OBC and low when it is a payload. |

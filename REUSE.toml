@@ -65,6 +65,15 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "Apache-2.0"
 
+# Patches to Zephyr: they change Apache-2.0 files and carry no header.
+[[annotations]]
+path = ["small-node/zephyr/patches/zephyr/*.patch"]
+SPDX-FileCopyrightText = [
+    "The Zephyr Project Contributors",
+    "2025–2026 nihil.space GmbH and Build a CubeSat contributors",
+]
+SPDX-License-Identifier = "Apache-2.0"
+
 # Patches to the Linux kernel: they change GPL-2.0-or-later files and carry no header.
 [[annotations]]
 path = ["large-node/yocto/meta-bac/recipes-kernel/linux/files/*.patch"]

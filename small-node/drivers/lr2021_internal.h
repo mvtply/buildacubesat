@@ -24,6 +24,12 @@ struct lr2021_config {
 
 struct lr2021_data {
 	struct k_sem operation_lock;
+	struct k_spinlock fault_lock;
+	struct roci_lr2021_fault fault;
+	uint16_t commands[ROCI_LR2021_COMMAND_HISTORY];
+	uint8_t command_head, command_count, last_command_status, last_reset_status;
+	uint32_t last_irq_status;
+	bool fault_captured;
 	struct gpio_callback irq_cb;
 	struct k_sem event;
 	atomic_t available;
@@ -39,5 +45,7 @@ struct lr2021_data {
 
 int lr2021_wait_busy(const struct device *dev);
 void lr2021_hold_reset(const struct device *dev);
+void lr2021_capture_fault(const struct device *dev);
+void lr2021_note_command(const struct device *dev, const uint8_t *command, uint16_t length);
 
 #endif

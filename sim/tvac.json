@@ -37,7 +37,8 @@
     },
     "eps": {
       "capacity_J_K": 40.5,
-      "source": "EPS v2r4, its board at z +14.22 to +15.70 on the PEEK standoffs of the bay, with the buck and charger modules on top, 45 g at 0.9 J/(g K) for a populated FR4 board (assumption until weighed in Test 2)"
+      "sensor": "TC13",
+      "source": "EPS v2r4, its board at z +14.22 to +15.70 on the PEEK standoffs of the bay, with the buck and charger modules on top, 45 g at 0.9 J/(g K) for a populated FR4 board (assumption until weighed in Test 2); TC13 is the witness on the buck module (TPSM5D1806) the plan adds for the hot steps (TN01 Issue 0.9), recorded in every run. The EPS's own sensor sits near the LDO and the load switch, and the charger module has no input in the chamber and barely warms. One node holds them all, so TC13 also stands for the EPS's own sensor"
     },
     "mcu": {
       "capacity_J_K": 22.5,
@@ -317,6 +318,23 @@
       "at_most": 110.0,
       "source": "as for C1"
     }
+  },
+  "steps": {
+    "config": "C2",
+    "start_C": 20.0,
+    "cold": {
+      "boundary_C": [0.0],
+      "state": "S1",
+      "source": "the cold point of TN01 Issue 0.9 (#313, December 16), day 5 after the bacBus fixture: plate and shroud at 0 degC, the stack idle, soaked to the criteria of C2, from the article settled unpowered at 20 degC"
+    },
+    "hot": {
+      "boundary_C": [40.0, 50.0, 55.0, 60.0, 65.0, 70.0, 75.0],
+      "state": "S2",
+      "stop": {"TC03": 80.0, "TC13": 95.0},
+      "source": "the hot steps of TN01 Issue 0.9, day 6: max load at 40 degC, then 50 degC, then 5 degC steps until the CM5 throttles or TC03 reaches 80 degC; the aborts of these steps are TC03 at 80 degC and TC13 at 95 degC, the governing EPS limit, while the EPS's own sensor has none and the charger has no abort, since it has no input in the chamber (env-testing, December 17); from the article settled unpowered at 20 degC after a weekend in vacuum. Each step is soaked to the criteria of C2 like S1, after at least min_soak_s and up to S1_max_s, with the loads of S2 and no burst, and the boundary steps at once. The model has no SoC node, so throttling is not predicted until Test 3 gives the offset between the SoC and TC04; the list ends at 75 degC, past the step where TC03 reaches 80 degC in every run so far"
+    },
+    "limits": [["TC03", 80.0], ["TC04", 85.0], ["TC13", 85.0], ["TC13", 95.0]],
+    "source": "the boundary at which TC03 reaches its 80 degC abort of the hot steps, TC04 the 85 degC rating of the module and its SDRAM and TC13 its 95 degC abort and, as information only, the 85 degC the plan asked for the EPS node (#313, December 16), from the steady state of C2 under the loads of S2. The loads stay as at 20 degC, while the CM5 draws more as it warms, so these boundaries lie on the high side"
   },
   "prediction": {
     "samples": 300,

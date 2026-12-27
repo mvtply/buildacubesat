@@ -22,10 +22,7 @@
 // stays pending in its mailbox instead, with its TME bit clear and no
 // completion interrupt, as on a bus where nothing acknowledges. Setting it back
 // to true sends the held frames one at a time, each at a register access of the
-// CPU once the completion of the one before has been cleared, as on a bus where
-// frames go out one after another. Zephyr's bxCAN interrupt clears RQCP0 with
-// TSR |= RQCP0, which also clears RQCP1 and RQCP2 when they are set, so frames
-// completing together lose their callbacks.
+// CPU, as on a bus where frames go out one after another.
 //
 // STMCAN's interface methods are not virtual, so this subclass must hide them
 // and explicitly reimplement IDoubleWordPeripheral and ICAN. Keep both CAN
@@ -172,7 +169,7 @@ namespace Antmicro.Renode.Peripherals.CAN
 
         private void SendHeldFrame()
         {
-            if(!Acknowledge || (base.ReadDoubleWord(TransmitStatusRegisterOffset) & RequestCompleted) != 0)
+            if(!Acknowledge)
             {
                 return;
             }
@@ -205,7 +202,6 @@ namespace Antmicro.Renode.Peripherals.CAN
         private const int MailboxCount = 3;
         private const uint TransmitRequest = 1u << 0;
         private const uint AbortRequest0 = 1u << 7;
-        private const uint RequestCompleted = (1u << 0) | (1u << 8) | (1u << 16);
         private const uint TransmitMailboxEmpty0 = 1u << 26;
         private const uint InitializationRequest = 1u << 0;
         private const uint SleepRequest = 1u << 1;

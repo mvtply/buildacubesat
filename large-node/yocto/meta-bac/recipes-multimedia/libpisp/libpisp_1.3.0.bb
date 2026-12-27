@@ -16,6 +16,8 @@ DEPENDS = "nlohmann-json"
 
 inherit meson pkgconfig
 
+EXTRA_OEMESON += "-Dlogging=disabled"
+
 # build_rpath leaves the source path in the library's string table after the install drops the entry.
 do_configure:prepend() {
     sed -i '/build_rpath : meson.project_source_root(),/d' ${S}/src/meson.build

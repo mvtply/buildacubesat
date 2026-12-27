@@ -6,6 +6,7 @@
 #include <zephyr/sys/sys_io.h>
 #include <string.h>
 #include <errno.h>
+#include "lr20xx_system.h"
 
 static unsigned int failures;
 
@@ -43,6 +44,13 @@ int main(void)
 	if (!device_is_ready(dev)) {
 		return 0;
 	}
+	lr20xx_system_version_t version;
+	struct roci_lr2021_fault fault;
+
+	check("response_status_bytes",
+	      lr20xx_system_get_version(dev, &version) == LR20XX_STATUS_OK &&
+		      version.major == 0xEE && version.minor == 1);
+	check("no_initial_fault", roci_lr2021_get_fault(dev, &fault) == 0 && fault.count == 0);
 	check("direct_config", lora_config(dev, &config) == 0);
 	uint32_t commands = sys_read32(0x1001003C);
 
@@ -116,13 +124,22 @@ int main(void)
 		check("BUSY_timeout", roci_radio_send(data, sizeof(data)) == -ETIMEDOUT);
 		check("failed_recovery_unavailable",
 		      roci_radio_get_status(&status) == 0 && !status.available);
+		check("fault_capture_transport",
+		      roci_lr2021_get_fault(dev, &fault) == 0 && fault.count == 1 &&
+			      fault.transport_error == -ETIMEDOUT && fault.errors_read_result != 0);
 		check("unavailable_denies_backend", roci_radio_send(data, sizeof(data)) == -ENODEV);
 		/* Persistent BUSY survives reset: one recovery attempt must fail closed. */
 		sys_write32(1, 0x10010060);
 		check("recovery_failure", roci_radio_recover() != 0);
 		check("recovery_failure_unavailable", !roci_lr2021_available(dev));
+		(void)roci_lr2021_get_fault(dev, &fault);
+		uint32_t fault_count = fault.count;
+
 		sys_write32(0, 0x10010060);
 		check("explicit_recovery", roci_radio_recover() == 0);
+		check("fault_survives_recovery", roci_lr2021_get_fault(dev, &fault) == 0 &&
+							 fault.count == fault_count &&
+							 fault_count != 0);
 		check("recovered_available",
 		      roci_lr2021_available(dev) && roci_radio_get_status(&status) == 0 &&
 			      status.rf_en_latched == IS_ENABLED(CONFIG_ROCI_RADIO_RF_EN_LATCH) &&
@@ -156,6 +173,38 @@ int main(void)
 						      status.rx_timeouts == before.rx_timeouts);
 	}
 	until(5500);
+	if (ENDPOINT == 1) {
+		check("prepare_calibration_fault", roci_radio_recover() == 0);
+		sys_write32(1, 0x10010080);
+		check("calibration_fault_fails_closed",
+		      roci_radio_send(data, sizeof(data)) == -EIO && !roci_lr2021_available(dev));
+		check("calibration_error_preserved",
+		      roci_lr2021_get_fault(dev, &fault) == 0 && fault.errors_read_result == 0 &&
+			      fault.radio_errors == 0x8000 &&
+			      (fault.irq_status & 0x30000) == 0x30000 &&
+			      fault.transport_error == 0);
+		bool found_calibration = false;
+		for (uint8_t n = 0; n < fault.command_count; ++n) {
+			found_calibration |= fault.commands[n] == 0x0123;
+		}
+		check("calibration_command_preserved", found_calibration);
+		uint32_t fault_count = fault.count;
+		check("recover_calibration_fault",
+		      roci_radio_recover() == 0 && roci_lr2021_get_fault(dev, &fault) == 0 &&
+			      fault.count == fault_count && fault.radio_errors == 0x8000 &&
+			      roci_lr2021_available(dev));
+		sys_write32(0, 0x10010070); /* Clear the earlier persistent RX-BUSY injection. */
+		sys_write32(1, 0x10010084); /* Fatal IRQ is cleared by GET_AND_CLEAR. */
+		check("RX_fatal_IRQ_fails_closed",
+		      roci_radio_receive(buffer, sizeof(buffer), K_MSEC(100)) == -EIO &&
+			      !roci_lr2021_available(dev));
+		check("RX_fatal_IRQ_preserved",
+		      roci_lr2021_get_fault(dev, &fault) == 0 && fault.count == fault_count + 1U &&
+			      fault.errors_read_result == 0 && fault.radio_errors == 4 &&
+			      (fault.irq_status & 0x10000) != 0);
+		check("recover_RX_fatal_IRQ",
+		      roci_radio_recover() == 0 && roci_lr2021_available(dev));
+	}
 	check("end", failures == 0);
 	return 0;
 }

@@ -7,6 +7,20 @@
 /* Explicit zeros are required: floating/unspecified MOSI bytes can be commands. */
 static const uint8_t zeros[256];
 
+void lr2021_note_command(const struct device *dev, const uint8_t *command, uint16_t length)
+{
+	struct lr2021_data *data = dev->data;
+
+	if (command == NULL || length < 2U || data->fault_captured) {
+		return;
+	}
+	data->commands[data->command_head] = ((uint16_t)command[0] << 8) | command[1];
+	data->command_head = (data->command_head + 1U) % ROCI_LR2021_COMMAND_HISTORY;
+	if (data->command_count < ROCI_LR2021_COMMAND_HISTORY) {
+		data->command_count++;
+	}
+}
+
 int lr2021_wait_busy(const struct device *dev)
 {
 	const struct lr2021_config *cfg = dev->config;
@@ -28,6 +42,7 @@ void lr2021_hold_reset(const struct device *dev)
 	const struct lr2021_config *cfg = dev->config;
 	struct lr2021_data *data = dev->data;
 
+	lr2021_capture_fault(dev);
 	(void)gpio_pin_set_dt(&cfg->reset, 1);
 	atomic_clear(&data->available);
 	data->configured = false;
@@ -56,6 +71,12 @@ lr20xx_hal_status_t lr20xx_hal_reset(const void *context)
 {
 	const struct device *dev = context;
 	const struct lr2021_config *cfg = dev->config;
+	struct lr2021_data *data = dev->data;
+
+	data->fault_captured = false;
+	data->command_head = data->command_count = 0;
+	data->last_irq_status = 0;
+	data->last_command_status = data->last_reset_status = 0;
 	int ret = gpio_pin_set_dt(&cfg->reset, 1);
 
 	if (ret == 0) {
@@ -85,15 +106,21 @@ lr20xx_hal_status_t lr20xx_hal_write(const void *context, const uint8_t *command
 	if (command == NULL || (length != 0U && bytes == NULL)) {
 		return result(context, -EINVAL);
 	}
+	lr2021_note_command(context, command, command_length);
 	return result(context, transfer(context, &tx, NULL));
 }
 
 lr20xx_hal_status_t lr20xx_hal_read(const void *context, const uint8_t *command,
 				    uint16_t command_length, uint8_t *bytes, uint16_t length)
 {
-	struct spi_buf tx_buffers[] = {{.buf = (void *)zeros, .len = 1},
+	/* The pinned lr20xx_hal.h describes one dummy byte, but LR2021 devkit reads
+	 * place Stat1 and Stat2 before the response payload. The pinned library's
+	 * lr20xx_system_get_status() also reads them at data[0] and data[1] through
+	 * lr20xx_hal_direct_read(). Discard both status bytes here.
+	 */
+	struct spi_buf tx_buffers[] = {{.buf = (void *)zeros, .len = 2},
 				       {.buf = (void *)zeros, .len = length}};
-	struct spi_buf rx_buffers[] = {{.buf = NULL, .len = 1}, {.buf = bytes, .len = length}};
+	struct spi_buf rx_buffers[] = {{.buf = NULL, .len = 2}, {.buf = bytes, .len = length}};
 	struct spi_buf_set tx = {.buffers = tx_buffers, .count = ARRAY_SIZE(tx_buffers)};
 	struct spi_buf_set rx = {.buffers = rx_buffers, .count = ARRAY_SIZE(rx_buffers)};
 
@@ -131,6 +158,7 @@ lr20xx_hal_status_t lr20xx_hal_direct_read_fifo(const void *context, const uint8
 	struct spi_buf_set tx = {.buffers = tx_buf, .count = ARRAY_SIZE(tx_buf)};
 	struct spi_buf_set rx = {.buffers = rx_buf, .count = ARRAY_SIZE(rx_buf)};
 
+	lr2021_note_command(context, command, command_length);
 	if (command == NULL || bytes == NULL || length > sizeof(zeros)) {
 		return result(context, -EINVAL);
 	}

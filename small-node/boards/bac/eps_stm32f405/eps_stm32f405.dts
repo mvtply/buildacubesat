@@ -69,12 +69,6 @@
 			zephyr,code = <20>;
 		};
 
-		safe_mode_in: safe-mode-in {
-			gpios = <&gpioc 5 GPIO_ACTIVE_HIGH>;
-			label = "SAFE_MODE (PC5)";
-			zephyr,code = <21>;
-		};
-
 		vreg1_pgood: vreg1-pgood {
 			gpios = <&gpioc 2 GPIO_ACTIVE_HIGH>;
 			label = "VREG_1_PGOOD (PC2)";
@@ -98,22 +92,12 @@
 			label = "USB_MUX_STAT (PA10)";
 			zephyr,code = <25>;
 		};
-
-		/*
-		 * PAYLOAD_EN is an input in the EPS role
-		 * per bac-hardware/eps/main-board/README.md §8 (Dir column),
-		 * driven by the OBC across bacBus. Pull-down resistors live
-		 * on the schematic, so no bias property here.
-		 */
-		payload_en_in: payload-en-in {
-			gpios = <&gpiod 2 GPIO_ACTIVE_HIGH>;
-			label = "PAYLOAD_EN (PD2)";
-			zephyr,code = <28>;
-		};
 	};
 
 	/* U202 ADS1115 on v2r4: AIN, PGA full scale mV, BAT divider <total bottom>, LSW R206 */
 	zephyr,user {
+		a-payload-en-gpios = <&gpiod 2 GPIO_ACTIVE_HIGH>;
+		safe-mode-gpios = <&gpioc 5 GPIO_ACTIVE_HIGH>;
 		bat-vsns-ain = <1>;
 		bat-vsns-fsr-mv = <1024>;
 		bat-vsns-divider-ohms = <105100 5100>;

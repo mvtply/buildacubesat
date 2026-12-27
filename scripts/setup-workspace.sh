@@ -5,7 +5,8 @@
 # This script creates an in-repo West workspace by running `west init -l`
 # against small-node/ (the manifest path), then pulls Zephyr and all
 # required modules (hal_stm32, cmsis, picolibc, mbedtls, libcsp) pinned to
-# the revisions declared in small-node/west.yml.
+# the revisions declared in small-node/west.yml, and applies the patches of
+# small-node/zephyr/patches.yml.
 #
 # The downloaded trees (zephyr/, modules/, .west/) are already covered by
 # .gitignore at the repo root.
@@ -41,6 +42,9 @@ fi
 
 echo "Fetching Zephyr and modules (this may take several minutes on first run)..."
 west update
+
+echo "Applying the patches of small-node/zephyr/patches.yml..."
+west patch apply
 
 echo ""
 echo "Workspace ready. Build with:"

@@ -78,17 +78,18 @@ Covered by the suites: the rail to GPIO mapping and the state bitfield in
 `power.c`, with the bits the switched rails take from `roci_pwr_rail_en_bit`,
 and the raw to millivolt conversions in `ads1115.c` (`power/`); the CSP bring-up
 in `csp_setup.c` over the `native_sim` CAN loopback, and `roci_csp_send`, which
-passes a unicast to the bus and refuses a broadcast (`csp/`); and the bounded
+passes a unicast to the bus and refuses a broadcast (`csp/`); the bounded
 frame send of `roci_csp_can.c`, against a fake CAN controller that completes a
-frame only when the test completes it (`csp_can/`).
+frame only when the test completes it (`csp_can/`); and the rail recovery of
+`eps_node.c`, with what SAFE does to the 5 V rail and to EPS_OK in both roles of
+the CM5, against a regulator module that the test breaks (`eps_safe/`).
 
 Testable but not covered yet, each worth its own suite: the parameter table
 lookup in `param.c`, `clamp_status` and the target-node guard in `command.c`,
 the clamping and sensor edge-trigger in `hk.c`, the error paths of the CSP
 bring-up in `csp_setup.c`, and the
 rail without an enable line in `roci_pwr_rail_en_bit`, which a table test over
-every rail reaches. `handle_rail` in `eps_node.c` belongs here too, but it is
-`static`, so it needs a seam before a suite can reach it.
+every rail reaches.
 
 Outside unit test scope on purpose, covered by the Renode suites and the bench
 procedures instead: thread bodies that block forever on `csp_accept` or
@@ -103,6 +104,7 @@ small-node/tests/
   common/eps_emul.overlay   the EPS board's node labels, on native_sim
   csp/                      CSP send path, over the native_sim CAN loopback
   csp_can/                  bounded CAN frame send, against zephyr,fake-can
+  eps_safe/                 rail recovery and SAFE, for both roles of the CM5
   power/                    power service and ADS1115 conversion
 ```
 
@@ -144,7 +146,8 @@ has to change here too.
 
 `gpio_emul` refuses to drive a pin that is not configured as an input, and on
 hardware it is `bac_power_rails_up` that configures the PGOOD lines. Suites
-configure them in their `before` hook so each test stands on its own.
+configure them in their `before` hook so each test stands on its own, and
+`eps_safe/` once in its setup, because its node runs through all its tests.
 
 ## What the Sensors Do Here
 

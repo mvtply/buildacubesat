@@ -291,7 +291,7 @@ Proposal. A single file (`bac-2u.yaml`, location to be decided) with these param
 | Renode | Wire time in `BacStmCan` to raise the quantum | `eps-socketcan.resc` |
 | Renode | Check version 1.17.1 and the RTC bug that depends on the date (#161), which the RTC fix of 1.17.0 may have solved. 1.17.1 runs our sensor models at 1.0× but with about 8% of I2C reads failing (RESULTS.md). #161 is not tested yet | Renode changelog |
 | Renode | MCU sleep not modeled (STOP and STANDBY). The sleep consumption stays in the harness and the wakeup is proven in hardware | `STM32_PWR` of Renode |
-| EPS firmware | PAYLOAD_EN and SAFE_MODE are inputs in the DTS but outputs of the EPS in the hardware. PAYLOAD_EN switches the 5 V of the CM5, so without it the EPS cannot power the CM5 on or off | DTS of `eps_stm32f405`, EPS and carrier READMEs |
+| EPS firmware | A_PAYLOAD_EN and SAFE_MODE only get their level at boot and nothing changes them later. The EPS can cut the whole 5 V rail, but it cannot switch the CM5 alone | DTS of `eps_stm32f405`, EPS and carrier READMEs |
 | EPS firmware | No LOW_POWER, no load shedding, undervoltage only raises an alert, SAFE only exits by command, no sleep | `eps_node.c`, `pwr_alert.c`, SDD §4 |
 | MCU firmware | No Zephyr power management (STOP or STANDBY). The node state is fixed at NOMINAL | `heartbeat.c`, SDD §4 |
 | SBC | No mode logic. FDIR only raises events. The sequencer has no sequences. Telemetry is live only, and only the events are kept in /data/log (64 MiB) | `CspBridge.cpp`, `topology.fpp`, TN-002 |
@@ -316,7 +316,7 @@ Proposal. A single file (`bac-2u.yaml`, location to be decided) with these param
 | B5 | UVLO, everything drops and comes back at 7.77 V | Blackout and cold start | Exists in hardware | It comes back alone, with the inhibits and the time handled | Basilisk, Renode, harness |
 | B6 | Peak, with camera, TX and CM5 in a pass during eclipse | Current and voltage at the worst moment | Planned | No UV and no OC | Basilisk, Renode, SBC |
 | B7 | Dead panel, stopped charger, swapped input | Sensors and alerts | Partly exists | The right alert, no needless SAFE | Basilisk, Renode |
-| B8 | PGOOD lost on a rail | Three retries, SAFE, 5 V cut | Exists | The sequence matches the code | Renode |
+| B8 | PGOOD lost on a rail | Three retries and SAFE, with the 5 V cut if it is the rail that failed or the CM5 is a payload | Exists | The sequence matches the code | Renode |
 | B9 | LOW_POWER by voltage | Entry and exit with hysteresis | Planned | No chatter at the start and the end of an eclipse | Basilisk, Renode, SBC |
 | B10 | Cold and hot battery | Charging below 0 °C, the 70 °C alert | Planned | No charging in the cold, an alert in the heat | Basilisk with thermal model |
 | C1 | CM5 off for hours and back on | RTC with the cell, time distribution | Exists | The right time in the MCUs after boot | Renode, SBC, faketime |
@@ -354,7 +354,7 @@ The first round ([`RESULTS.md`](RESULTS.md)) covered B1, B2, B3, B5 and H3 in Ba
 
 | Phase | Deliverable | Prerequisites | Size |
 |---|---|---|---|
-| F0 Preparation | Data sheet of the 2U filled in, currents measured per node and state, study orbits and stations chosen, Renode 1.17.1 evaluated with #161, owner of PAYLOAD_EN and SAFE_MODE defined | Bench and the decisions of section 9 | Small |
+| F0 Preparation | Data sheet of the 2U filled in, currents measured per node and state, study orbits and stations chosen, Renode 1.17.1 evaluated with #161, A_PAYLOAD_EN and SAFE_MODE boot levels verified on the bench | Bench and the decisions of section 9 | Small |
 | F1 Mission analysis | Timeline (Skyfield), energy and data budget per mode in Basilisk, lifetime in GMAT, check in Orekit, candidate energy policy | F0 | Medium |
 | F2 EPS in Renode | Sensor and watchdog models, GPIO wiring, values coming from the harness, wire time in `BacStmCan` | F0 | Medium |
 | F3 Closed loop energy | Bridge between the harness and Basilisk, node states turned into loads, Renode machines and `BacSbc` powered on and off, UVLO, time modes 1 and 2 | F1, F2 | Large |
@@ -374,7 +374,7 @@ The simulation code lives in the repository with tests, like the rest. The long 
 3. Study orbits until there is a launcher. One like the ISS orbit and one sun synchronous (with which local time)?
 4. Stations besides Bern.
 5. Energy policy. When the CM5 powers on, the LOW_POWER thresholds, and whether SAFE should exit on its own.
-6. Owner of PAYLOAD_EN and SAFE_MODE in the EPS firmware, so that the EPS can power the CM5 on and off.
+6. Bench traces of A_PAYLOAD_EN and SAFE_MODE from reset through EPS initialization for both CM5 roles.
 7. Sleep. MCUs in STOP? The CM5 powered off by the EPS or halted with an RTC alarm?
 8. Storage between passes. What to keep besides the events.
 9. Mass, center of mass and inertia from the CAD.

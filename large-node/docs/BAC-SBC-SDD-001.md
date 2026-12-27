@@ -120,13 +120,13 @@ the CAN H and L pin assignment for PCB layout reasons:
 
 | Signal | Pin | Direction | Description |
 |--------|-----|-----------|-------------|
-| EPS_OK | 9 | EPS → all | High when main rails stable; low = shutdown imminent |
+| EPS_OK | 9 | EPS → all | High when main rails stable. Low = a main rail is not good, which is not always a shutdown: when the 3.3 V rail fails, a CM5 that is the OBC stays on (BAC-FSW-SDD-001 §3.5) |
 | SYNC_PULSE | 10 | OBC → all | System-wide timing reference (rising edge, 0.1–1 Hz) |
-| SAFE_MODE | 11 | OBC → all | High = enter safe mode, shutdown non-essential functions |
+| SAFE_MODE | 11 | EPS → all | High = enter safe mode, shut down non-essential functions. The EPS drives PC5 low at boot, and nothing raises it yet |
 | 3V3_BKP_EN | 12 | OBC → all | Indicates main rails unavailable, use BKP power |
 | HDRM_EN | 13 | EPS → all | High = hold-down release armed (HDRM_EN arms the release path and does not fire it); the EPS holds it low for `CONFIG_ROCI_HDRM_INHIBIT_S` of uptime (30 min by default), and the OBC can force it low by command, which only holds the release back |
 | RF_EN | 14 | EPS → all | High = enable RF comms; the EPS holds it low for 45 min of uptime, and the OBC can force it low by command, which only holds the release back: a radio node that has latched its enable keeps it |
-| PAYLOAD_EN | 15 | OBC → all | High = enable payload operations (per bus) |
+| A_PAYLOAD_EN | 15 | EPS → bus A | High = enable payload power on bus A. On the v2r2 carrier it switches the 5 V of the CM5. The EPS drives PD2 high at boot for CM5-as-OBC (default) or low for CM5-as-payload |
 
 **Power rails:**
 

@@ -9,3 +9,6 @@ endif()
 target_compile_definitions(app PRIVATE ENDPOINT=${ENDPOINT})
 target_include_directories(app PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../../app/src")
 target_sources(app PRIVATE src/main.c "../../app/src/services/roci_radio.c")
+
+# Assert decoded multi-byte response values against the independent SPI model.
+target_include_directories(app PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../../../third-party/semtech/lr20xx/inc")

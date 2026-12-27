@@ -47,6 +47,8 @@ namespace Antmicro.Renode.Peripherals.RadioLab
             rx.Clear();
             mode = Mode.Standby;
             resetStatus = 2;
+            errors = 1; // Reset-time HF_XOSC_START, before TCXO configuration.
+            irq = 1U << 16;
         }
 
         // Input 0: NSS (active low). Input 1: RESET (active low).
@@ -77,7 +79,9 @@ namespace Antmicro.Renode.Peripherals.RadioLab
             if(readResponse)
             {
                 if(data != 0) Unknown++;
-                int index = position++ - 1; // one discarded dummy byte
+                int index = position++ - 2; // Stat1 and Stat2 precede response data
+                if(index == -2) return (byte)(4 | (IRQ.IsSet ? 1 : 0));
+                if(index == -1) return (byte)((resetStatus << 4) | (byte)mode);
                 return index >= 0 && index < response.Length ? response[index] : (byte)0;
             }
             command.Add(data);
@@ -99,7 +103,7 @@ namespace Antmicro.Renode.Peripherals.RadioLab
             if(rejected) return;
             if(readResponse)
             {
-                if(position != response.Length + 1) Unknown++;
+                if(position != response.Length + 2) Unknown++;
                 response = null;
                 return;
             }
@@ -114,12 +118,22 @@ namespace Antmicro.Renode.Peripherals.RadioLab
                 // Driver-validation-only acknowledgements. No PRAM execution,
                 // calibration or analogue RF behaviour is being simulated.
                 case 0x0100: resetStatus = 0; break;
-                case 0x0104: case 0x0105: case 0x012D:
+                case 0x0104: case 0x0105: case 0x012D: break;
+                case 0x0111: errors = 0; break;
                 case 0x0112: case 0x0113: case 0x0120: case 0x0122:
                 case 0x0201: case 0x0202: case 0x0203: case 0x0206: case 0x0223:
                     break;
-                case 0x0123: Calibrations++; break;
-                case 0x0110: if(Length(2)) response = new byte[] { 0, 0 }; break;
+                case 0x0123:
+                    Calibrations++;
+                    if(failCalibration)
+                    {
+                        failCalibration = false;
+                        errors = 0x8000;
+                        irq |= (1U << 16) | (1U << 17);
+                        UpdateIRQ();
+                    }
+                    break;
+                case 0x0110: if(Length(2)) response = new byte[] { (byte)(errors >> 8), (byte)errors }; break;
                 case 0x022A:
                     if(Length(2)) response = new byte[] { 0x11, (byte)rx.Count, 36, 80, 80, 0, 0, 0, 0 };
                     break;
@@ -178,6 +192,13 @@ namespace Antmicro.Renode.Peripherals.RadioLab
                     operation.Limit = mode == Mode.Tx ? Math.Min(txDelayUs, timeoutUs) : timeoutUs;
                     if(mode == Mode.Rx && timeout == 0xFFFFFF) operation.Limit = 60000000UL;
                     operation.Enabled = true;
+                    if(mode == Mode.Rx && failRx)
+                    {
+                        failRx = false;
+                        errors = 4; // Synthetic PLL_LOCK error during an operation.
+                        irq |= 1U << 16;
+                        UpdateIRQ();
+                    }
                     if(mode == Mode.Rx && busyOnRx) { forceBusy = true; Busy.Set(); }
                     if(mode == Mode.Tx)
                         Lr2021TestControl.Trace(endpointId, "TX_START", tx.ToArray(), "frequency_hz=" + frequency + " to=" + (3 - endpointId));
@@ -297,6 +318,8 @@ namespace Antmicro.Renode.Peripherals.RadioLab
         }
         public void Fault(uint register, uint value)
         {
+            if(register == 0x84) failRx = value != 0;
+            if(register == 0x80) failCalibration = value != 0;
             if(register == 0x30) dropNext = value != 0;
             if(register == 0x34) { forceBusy = value != 0; busyTimer.Enabled = false; Busy.Set(forceBusy); }
             if(register == 0x58) ready = value;
@@ -330,7 +353,8 @@ namespace Antmicro.Renode.Peripherals.RadioLab
         private uint frequency, irq, irqMask, ready;
         private int packetType, position;
         private byte resetStatus;
-        private bool persistentBusy, busyOnRx;
+        private bool persistentBusy, busyOnRx, failCalibration, failRx;
+        private ushort errors;
         private bool selected, readResponse, rejected, inReset, forceBusy, dropNext, commandFailed, corruptPackets, txExpires;
         private Mode mode;
         private uint Unknown, Commands, Delivered, Dropped, Aborted, Calibrations, TxRequests;

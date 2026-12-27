@@ -17,7 +17,7 @@ libcsp is not vendored in this repo. Its source is a West module at
 MCU build). Populate it once:
 
 ```sh
-scripts/setup-workspace.sh        # runs `west init -l small-node && west update`
+scripts/setup-workspace.sh        # runs west init, west update and west patch apply
 ```
 
 That is the only prerequisite. The CspInterface `CMakeLists.txt` builds libcsp
@@ -25,7 +25,7 @@ from that source with the F Prime toolchain via `add_subdirectory` (no separate
 build step), so cross-compiling BacSbc is just:
 
 ```sh
-export ARM_TOOLS_PATH=/opt/toolchains   # ARM GNU A-profile (aarch64-none-linux-gnu)
+export ARM_TOOLS_PATH=/opt/toolchains/gcc-arm-10.2-2020.11-x86_64-aarch64-none-linux-gnu   # ARM GNU A-profile (aarch64-none-linux-gnu)
 fprime-util generate aarch64-linux
 fprime-util build aarch64-linux
 ```

@@ -149,6 +149,25 @@ static void report_stats(void)
 #endif
 }
 
+static bool stop_unavailable_backend(void)
+{
+	struct roci_radio_status radio = {0};
+
+	/* This thread-context snapshot is readable even when the backend failed. */
+	(void)roci_radio_get_status(&radio);
+	if (radio.available) {
+		return false;
+	}
+	k_mutex_lock(&lock, K_FOREVER);
+	link.ready = false;
+	link.error = -ENODEV;
+	k_mutex_unlock(&lock);
+	/* Do not spin on a driver held in reset or silently discard/replay queued
+	 * data after recovery. Keep CSP/HK alive and expose this session failure. */
+	printk("FORWARD_FATAL endpoint=2 error=%d\n", -ENODEV);
+	return true;
+}
+
 static void air_task(void *a, void *b, void *c)
 {
 	uint8_t frame[ROCI_LINK_FRAME_MAX];
@@ -178,6 +197,9 @@ static void air_task(void *a, void *b, void *c)
 			printk("FORWARD_FATAL endpoint=2 error=%d\n", error);
 			return;
 		}
+		if (stop_unavailable_backend()) {
+			return;
+		}
 		if (roci_radio_check_tx_permission() == 0 && transmit_slot(&last_slot)) {
 			k_mutex_lock(&lock, K_FOREVER);
 			int length = roci_link_next(&link, now, frame, sizeof(frame));
@@ -192,6 +214,9 @@ static void air_task(void *a, void *b, void *c)
 					k_mutex_unlock(&lock);
 				}
 			}
+		}
+		if (stop_unavailable_backend()) {
+			return;
 		}
 		/* Always listen after TX: a slow send can outlast the retry timer.
 		 * Retrying first would starve ACK reception until attempts run out.

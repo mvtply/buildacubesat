@@ -2,6 +2,8 @@
 
 #include "eps_node.h"
 
+#include <errno.h>
+
 #include <zephyr/kernel.h>
 #include <zephyr/devicetree.h>
 #include <zephyr/drivers/can.h>
@@ -35,7 +37,7 @@ LOG_MODULE_REGISTER(eps_node, CONFIG_LOG_DEFAULT_LEVEL);
  *
  *   eps_ok                 : EPS_OK system signal (PA7, ACTIVE_HIGH).
  *                            Driven high by the rail-health monitor when
- *                            both regulator rails report PGOOD.
+ *                            both regulator rails report PGOOD (5V off in SAFE aside).
  *   vreg_1_pgood/2_pgood   : Inputs from the buck regulator module on
  *                            PC2 / PC1 (ACTIVE_HIGH from the module).
  *   led0                   : User LED on PA15. Used as a visual state
@@ -45,13 +47,43 @@ LOG_MODULE_REGISTER(eps_node, CONFIG_LOG_DEFAULT_LEVEL);
 static const struct gpio_dt_spec eps_ok = GPIO_DT_SPEC_GET(DT_NODELABEL(eps_ok), gpios);
 static const struct gpio_dt_spec vreg1_pgood = GPIO_DT_SPEC_GET(DT_NODELABEL(vreg1_pgood), gpios);
 static const struct gpio_dt_spec vreg2_pgood = GPIO_DT_SPEC_GET(DT_NODELABEL(vreg2_pgood), gpios);
-static const struct gpio_dt_spec safe_mode_in = GPIO_DT_SPEC_GET(DT_NODELABEL(safe_mode_in), gpios);
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET_OR(DT_ALIAS(led0), gpios, {0});
+
+/* Configure the output latch and direction together on the first pin setup. */
+static int eps_boot_outputs_init(void)
+{
+	static const struct gpio_dt_spec payload_en =
+		GPIO_DT_SPEC_GET(DT_PATH(zephyr_user), a_payload_en_gpios);
+	static const struct gpio_dt_spec safe_mode =
+		GPIO_DT_SPEC_GET(DT_PATH(zephyr_user), safe_mode_gpios);
+	const gpio_flags_t payload_state =
+		IS_ENABLED(CONFIG_ROCI_CM5_AS_PAYLOAD) ? GPIO_OUTPUT_INACTIVE : GPIO_OUTPUT_ACTIVE;
+	int payload_ret = gpio_is_ready_dt(&payload_en)
+				  ? gpio_pin_configure_dt(&payload_en, payload_state)
+				  : -ENODEV;
+	int safe_ret = gpio_is_ready_dt(&safe_mode)
+			       ? gpio_pin_configure_dt(&safe_mode, GPIO_OUTPUT_INACTIVE)
+			       : -ENODEV;
+
+	if (payload_ret != 0) {
+		LOG_ERR("A_PAYLOAD_EN configure failed: %d", payload_ret);
+	}
+	if (safe_ret != 0) {
+		LOG_ERR("SAFE_MODE configure failed: %d", safe_ret);
+	}
+	return payload_ret != 0 ? payload_ret : safe_ret;
+}
+
+#define EPS_BOOT_OUTPUTS_PRIORITY UTIL_INC(CONFIG_GPIO_INIT_PRIORITY)
+BUILD_ASSERT(EPS_BOOT_OUTPUTS_PRIORITY > CONFIG_GPIO_INIT_PRIORITY &&
+		     EPS_BOOT_OUTPUTS_PRIORITY <= 99,
+	     "EPS outputs must initialize after GPIO within PRE_KERNEL_1");
+SYS_INIT(eps_boot_outputs_init, PRE_KERNEL_1, EPS_BOOT_OUTPUTS_PRIORITY);
 
 /*
  * EPS operating mode (enum bac_node_state). Held in an atomic so the HK
  * builder and the command handler can read/update it from their own threads.
- * NOMINAL at boot; SAFE sheds the non-essential 5V rail (see bac_eps_set_mode).
+ * NOMINAL at boot; apply_mode_policy() says what SAFE does to the 5V rail.
  */
 static atomic_t node_mode;
 
@@ -121,22 +153,15 @@ enum bac_node_state bac_eps_get_mode(void)
 	return (enum bac_node_state)atomic_get(&node_mode);
 }
 
-/*
- * Apply the power policy for a mode. NOTE: this is a fixed policy, not a
- * targeted fault mitigation. SAFE always sheds the 5V rail (treated as
- * non-essential) and keeps 3V3 + BKP (the bus and MCU rails); NOMINAL restores
- * 5V. So if SAFE is entered because the 3V3 rail failed, the response still
- * sheds the healthy 5V rail and does nothing to the failed 3V3 rail beyond
- * reporting it. The rail-health monitor skips recovery for a rail that is
- * commanded off, so shedding 5V does not fight the monitor. Called under
- * mode_lock.
- */
+/* Called under mode_lock. As the OBC the CM5 runs from 5V and is the only sender of EXIT_SAFE. */
 static void apply_mode_policy(enum bac_node_state mode)
 {
 	switch (mode) {
 	case BAC_STATE_SAFE:
-		LOG_WRN("entering SAFE mode (shedding 5V rail)");
-		(void)bac_power_set_rail(BAC_RAIL_5V_MAIN, false);
+		LOG_WRN("entering SAFE mode");
+		if (IS_ENABLED(CONFIG_ROCI_CM5_AS_PAYLOAD)) {
+			(void)bac_power_set_rail(BAC_RAIL_5V_MAIN, false);
+		}
 		atomic_set(&led_state, (atomic_val_t)BAC_EPS_LED_SAFE);
 		break;
 	case BAC_STATE_NOMINAL:
@@ -162,7 +187,7 @@ void bac_eps_set_mode(enum bac_node_state mode)
  * Handle one regulator rail in the monitor loop: autonomous recovery.
  * If the rail is commanded on but PGOOD is low, re-assert the enable up to
  * CONFIG_BAC_RAIL_RECOVERY_RETRIES times; if it still does not come back,
- * raise an FDIR alert once and drop to safe mode. A rail that is commanded
+ * raise an FDIR alert once and drop to safe mode (a lost 5V is cut). A rail that is commanded
  * off (e.g. 5V shed in safe mode) is left alone — its PGOOD is low by design.
  */
 static void handle_rail(enum bac_pwr_rail rail, bool pg, int *fail_count, const char *name,
@@ -188,6 +213,12 @@ static void handle_rail(enum bac_pwr_rail rail, bool pg, int *fail_count, const 
 		return;
 	}
 
+	/* EXIT_SAFE came while a rail it gave up on is still bad: the retries start again. */
+	if (*fail_count > CONFIG_BAC_RAIL_RECOVERY_RETRIES &&
+	    bac_eps_get_mode() == BAC_STATE_NOMINAL) {
+		*fail_count = 0;
+	}
+
 	if (*fail_count < CONFIG_BAC_RAIL_RECOVERY_RETRIES) {
 		(*fail_count)++;
 		LOG_WRN("%s PGOOD low — recovery attempt %d/%d", name, *fail_count,
@@ -199,7 +230,14 @@ static void handle_rail(enum bac_pwr_rail rail, bool pg, int *fail_count, const 
 			CONFIG_BAC_RAIL_RECOVERY_RETRIES);
 		bac_fdir_send(BAC_FDIR_ERROR, BAC_FDIR_SS_EPS_RAIL, BAC_FDIR_ERR_RAIL_LOST,
 			      rail_id);
+		k_mutex_lock(&mode_lock, K_FOREVER);
+		/* The policy leaves 5V on for the OBC, and does not run again in SAFE. */
+		if (rail == BAC_RAIL_5V_MAIN) {
+			(void)bac_power_set_rail(rail, false);
+			*fail_count = 0; /* a command may turn it on again before the next poll */
+		}
 		bac_eps_set_mode(BAC_STATE_SAFE);
+		k_mutex_unlock(&mode_lock);
 	}
 }
 
@@ -268,14 +306,6 @@ static int rail_monitor_init(void)
 		return ret;
 	}
 
-	if (gpio_is_ready_dt(&safe_mode_in)) {
-		ret = gpio_pin_configure_dt(&safe_mode_in, GPIO_INPUT);
-		if (ret != 0) {
-			LOG_WRN("SAFE_MODE input configure failed: %d (safe-mode input ignored)",
-				ret);
-		}
-	}
-
 	return 0;
 }
 
@@ -342,7 +372,6 @@ static void rail_monitor_task(void *p1, void *p2, void *p3)
 	 * handle_rail(); they persist across poll iterations. */
 	int fail1 = 0;
 	int fail2 = 0;
-	bool prev_safe_in = false;
 	enum can_state prev_can_state = CAN_STATE_ERROR_ACTIVE;
 #if defined(CONFIG_BAC_PWR_ALERT)
 	/* Decimate the power-threshold check down from the monitor poll rate. */
@@ -370,20 +399,6 @@ static void rail_monitor_task(void *p1, void *p2, void *p3)
 		const bool pg1 = gpio_pin_get_dt(&vreg1_pgood) > 0;
 		const bool pg2 = gpio_pin_get_dt(&vreg2_pgood) > 0;
 
-		/* OBC SAFE_MODE input: force SAFE only on the rising edge. A
-		 * held-high line must not re-enter SAFE every poll, or it would
-		 * fight an operator EXIT_SAFE telecommand (the 5V rail would flap).
-		 * Exit stays telecommand-only; re-entry needs a new assertion edge. */
-		if (gpio_is_ready_dt(&safe_mode_in)) {
-			const bool safe_in = gpio_pin_get_dt(&safe_mode_in) > 0;
-
-			if (safe_in && !prev_safe_in) {
-				LOG_WRN("SAFE_MODE input asserted by OBC (rising edge)");
-				bac_eps_set_mode(BAC_STATE_SAFE);
-			}
-			prev_safe_in = safe_in;
-		}
-
 		/* Autonomous per-rail recovery: re-enable on PGOOD loss, then
 		 * raise FDIR and drop to safe mode if it does not come back. */
 		handle_rail(BAC_RAIL_5V_MAIN, pg1, &fail1, "VREG_1 (5V)", 1U);
@@ -398,13 +413,11 @@ static void rail_monitor_task(void *p1, void *p2, void *p3)
 		}
 #endif
 
-		/* EPS_OK requires every commanded-on rail to report PGOOD. In
-		 * safe mode the 5V rail is intentionally shed, so it does not gate
-		 * EPS_OK; otherwise both rails must be good. Derived from the live
-		 * PGOOD reads and the mode (not the rail-state byte) so the logic
-		 * does not depend on a value cppcheck folds via the power stub. */
+		/* EPS_OK needs both PGOODs, but not that of a 5V rail that is off in SAFE. */
 		const bool in_safe = bac_eps_get_mode() == BAC_STATE_SAFE;
-		const bool ok = in_safe ? pg2 : (pg1 && pg2);
+		/* cppcheck-suppress knownConditionTrueFalse ; the stub, as in handle_rail() */
+		const bool shed = in_safe && (bac_power_rail_state() & BAC_PWR_ST_VREG1_EN) == 0U;
+		const bool ok = pg2 && (pg1 || shed);
 		(void)gpio_pin_set_dt(&eps_ok, ok ? 1 : 0);
 
 		atomic_set(&led_state, (in_safe || !ok) ? (atomic_val_t)BAC_EPS_LED_SAFE

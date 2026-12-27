@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """The 1U article of the February 2027 TVAC (BAC-TVAC-TN01) in the chamber: C1 and C2, each from 20 degC through S1 to
-stabilisation, S2 for 120 min and the S1 recovery, and the prediction of TC03, TC04, TC07 and TC05 - TC06 with the range
-the unknown interfaces of tvac.json give. Standard library only.
+stabilisation, S2 for 120 min and the S1 recovery, then the extra steps of C2 (the cold point and the hot steps), and
+the prediction of TC03, TC04, TC07, TC05 - TC06 and TC13 with the range the unknown interfaces of tvac.json give.
+Standard library only.
 
-Usage: tvac.py [--samples N] [--out FILE] [--series DIR] [--set NAME=VALUE ...]
+Usage: tvac.py [--samples N] [--out FILE] [--series DIR] [--set NAME=VALUE ...] [--boundary C]
 --set fixes a link (W/K or m2) or a factor of tvac.json for every run, like cu_bay=0.3 for a thin insulator at that
-joint or shroud_finish=1 for a black shroud. --samples 0 gives the nominal run alone, without the sensitivity.
+joint or shroud_finish=1 for a black shroud. --boundary puts the plate and the shroud of runs 1 to 4 at C degC, with the
+article starting there. --samples 0 gives the nominal run alone, without the sensitivity.
 """
 
 import argparse
@@ -28,7 +30,8 @@ CONFIGS = ("C1", "C2")
 STATES = ("S1", "S2", "S1 recovery")
 UNITS = {"conductive": "W_K", "radiative": "m2"}
 TAU_MAX_S = 2e5
-SENSITIVE = ("X/TC03_drop_C", "Y/TC07_C2_S2_C", "C1/S2/TC04", "C2/S2/TC05-TC06", "C2/S2/heat_sink_W")
+SENSITIVE = ("X/TC03_drop_C", "Y/TC07_C2_S2_C", "C1/S2/TC04", "C2/S2/TC05-TC06", "C2/S2/heat_sink_W",
+             "C2/steady S2/boundary_at_TC03_80_C")
 
 
 def load(path=HERE / "tvac.json"):
@@ -71,6 +74,14 @@ def apply_set(cfg, items):
         kind = next((k for k in UNITS if name in out[k]), None)
         assert kind, f"no link or factor {name} in tvac.json"
         out[kind][name][UNITS[kind]] = float(number)
+    return out
+
+
+def set_boundary(cfg, celsius):
+    """tvac.json with the plate and the shroud of runs 1 to 4 at `celsius`."""
+    out = json.loads(json.dumps(cfg))
+    for boundary in out["boundaries"].values():
+        boundary["C"] = float(celsius)
     return out
 
 
@@ -224,13 +235,108 @@ def summary(cfg, config, net, rows):
     return out
 
 
+def soak(cfg, config, net, temps, rows, label, state, boundary_c, stop=None):
+    """One step of `steps`: plate and shroud to `boundary_c`, the loads of `state` without the burst, soaked as S1 is,
+    to the stabilisation criteria after min_soak_s and at most S1_max_s. With `stop` (sensor: degC) the step ends
+    when a sensor reaches its value, as the abort would end it. Returns the temperatures in K and the sensor that ended
+    the step, or None."""
+    prof, sensors = cfg["profile"], sensor_nodes(cfg, config)
+    net.boundary = dict.fromkeys(net.boundary, boundary_c + ZERO_C)
+    loads, seconds = cfg["loads_W"][state], 0
+    while True:
+        temps = net.step(temps, loads, prof["step_s"])
+        seconds += prof["step_s"]
+        rows.append((rows[-1][0] + prof["step_s"], label, {n: t - ZERO_C for n, t in temps.items()}))
+        for tc, limit in (stop or {}).items():
+            if rows[-1][2][sensors[tc]] >= limit:
+                return temps, tc
+        if seconds >= prof["S1_max_s"] or seconds >= prof["min_soak_s"] and stable(rows, len(rows) - 1, cfg, config):
+            return temps, None
+
+
+def sensor_nodes(cfg, config):
+    """Each sensor of `config` and the node it sits on."""
+    return {node["sensor"]: name for name, node in cfg["nodes"].items() if node.get("sensor") and applies(node, config)}
+
+
+def step_values(cfg, config, rows, label, stopped, stop=None):
+    """The values of one step: each sensor over its last average_s, TC05 - TC06, its minutes, the minutes to the
+    stabilisation criteria (NaN when not met) and, for each sensor of `stop`, whether it ended the step (1) or not (0)."""
+    prof, sensors = cfg["profile"], sensor_nodes(cfg, config)
+    index = [i for i, r in enumerate(rows) if r[1] == label]
+    last = [rows[i] for i in index if rows[i][0] > rows[index[-1]][0] - prof["average_s"]]
+    out = {f"{label}/{tc}": statistics.fmean(r[2][node] for r in last) for tc, node in sensors.items()}
+    if "TC05" in sensors:
+        out[f"{label}/TC05-TC06"] = out[f"{label}/TC05"] - out[f"{label}/TC06"]
+    minutes = len(index) * prof["step_s"] / 60
+    out[f"{label}/minutes"] = minutes
+    met = not stopped and (minutes * 60 < prof["S1_max_s"] or stable(rows, index[-1], cfg, config))
+    out[f"{label}/stable_after_min"] = minutes if met else math.nan
+    for tc in stop or {}:
+        out[f"{label}/stopped_by_{tc}"] = 1.0 if stopped == tc else 0.0
+    return out
+
+
+def steady_crossing(net, loads, node, limit_c, guess=(40.0, 60.0)):
+    """Plate and shroud temperature in degC at which `node` settles at `limit_c` under constant `loads`, by the
+    secant method on the steady state (the rise above the boundary changes only through radiation)."""
+    def excess(boundary_c):
+        net.boundary = dict.fromkeys(net.boundary, boundary_c + ZERO_C)
+        return net.steady(loads)[node] - ZERO_C - limit_c
+    a, b = guess
+    fa, fb = excess(a), excess(b)
+    for _ in range(50):
+        if abs(fb) < 1e-6:
+            break
+        a, b, fa = b, b - fb * (b - a) / (fb - fa), fb
+        fb = excess(b)
+    return b
+
+
+def run_steps(cfg, draws):
+    """The extra steps of tvac.json (TN01 Issue 0.9): the cold point and the hot steps, each from the article settled
+    unpowered at 20 degC, and the boundary at which each limit would be reached in steady state."""
+    steps = cfg["steps"]
+    config, start_c = steps["config"], steps["start_C"]
+    out = {}
+    for name in ("cold", "hot"):
+        net = network(cfg, config, draws)
+        temps = dict.fromkeys(net.capacity, start_c + ZERO_C)
+        rows = [(0.0, "start", {n: start_c for n in net.capacity})]
+        spec = steps[name]
+        stopped = None
+        for boundary_c in spec["boundary_C"]:
+            label = f"{config}/{name} {boundary_c:g}"
+            if stopped:
+                out.update({f"{label}/{key}": math.nan for key in step_keys(cfg, config, spec.get("stop"))})
+                continue
+            temps, stopped = soak(cfg, config, net, temps, rows, label, spec["state"], boundary_c, spec.get("stop"))
+            out.update(step_values(cfg, config, rows, label, stopped, spec.get("stop")))
+    net = network(cfg, config, draws)
+    sensors = sensor_nodes(cfg, config)
+    for tc, limit in steps["limits"]:
+        out[f"{config}/steady {steps['hot']['state']}/boundary_at_{tc}_{limit:g}_C"] = steady_crossing(
+            net, cfg["loads_W"][steps["hot"]["state"]], sensors[tc], limit)
+    return out
+
+
+def step_keys(cfg, config, stop=None):
+    """The value names of one step, as step_values gives them."""
+    keys = list(sensor_nodes(cfg, config))
+    if "TC05" in keys:
+        keys.append("TC05-TC06")
+    return keys + ["minutes", "stable_after_min"] + [f"stopped_by_{tc}" for tc in stop or {}]
+
+
 def evaluate(cfg, draws):
-    """The predicted values of C1 and C2 on the same draws, with X and Y of Table 9-1."""
+    """The predicted values of C1 and C2 on the same draws, with X and Y of Table 9-1, and the extra steps."""
     result = {}
     for config in CONFIGS:
         result.update(summary(cfg, config, *run(cfg, config, draws)))
     result["X/TC03_drop_C"] = result["C1/S2/TC03"] - result["C2/S2/TC03"]
     result["Y/TC07_C2_S2_C"] = result["C2/S2/TC07"]
+    if "steps" in cfg:
+        result.update(run_steps(cfg, draws))
     return result
 
 
@@ -299,12 +405,16 @@ def main():
     parser.add_argument("--out", type=Path)
     parser.add_argument("--series", type=Path)
     parser.add_argument("--set", action="append", default=[], metavar="NAME=VALUE")
+    parser.add_argument("--boundary", type=float, metavar="C")
     args = parser.parse_args()
     cfg = apply_set(load(), args.set)
+    if args.boundary is not None:
+        cfg = set_boundary(cfg, args.boundary)
     pred = cfg["prediction"]
     samples = pred["samples"] if args.samples is None else args.samples
     runs = predict(cfg, samples, pred["seed"])
     result = {"tvac_json": "sim/tvac.json", "tvac_json_sha256": fingerprint(load()), "set": args.set,
+              "boundary_C": args.boundary,
               "samples": samples, "seed": pred["seed"],
               "unknowns": unknowns(cfg), "values": table(runs), "thresholds": shares(cfg, runs)}
     if samples:

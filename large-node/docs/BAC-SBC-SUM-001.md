@@ -18,16 +18,27 @@ expected to sit next to the `bac-software` checkout:
 ```
 
 > The BAC reference setup uses a Linux x86_64 build host (Pop!_OS / Ubuntu 22.04
-> base). Network/credential values shown (IPs, SSID, GDS host) are the BAC lab
-> defaults and are pointed out where you would change them.
+> base). Scarthgap also supports Ubuntu 24.04 LTS. Network/credential values shown
+> (IPs, SSID, GDS host) are the BAC lab defaults and are pointed out where you
+> would change them.
 
 ---
 
 ## 0. Prerequisites (build host)
 
 - Linux x86_64 with ~60 GB free disk.
-- Yocto (scarthgap) host packages: `gawk wget git diffstat unzip texinfo gcc build-essential chrpath socat cpio python3 python3-pip python3-pexpect xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev pylint xterm python3-subunit zstd liblz4-tool file locales`.
-- For the F Prime cross-compile: Python 3.10+, `python3-venv`, `meson`/`ninja`, and the **ARM GNU toolchain for aarch64** (the BAC setup uses `gcc-arm-10.2-2020.11-x86_64-aarch64-none-linux-gnu` unpacked in `/opt/toolchains`).
+- Yocto (scarthgap) headless host packages on Ubuntu 24.04 (see the
+  [Yocto system requirements](https://docs.yoctoproject.org/scarthgap/ref-manual/system-requirements.html)):
+
+  ```bash
+  sudo apt install build-essential chrpath cpio debianutils diffstat file gawk gcc git \
+      iputils-ping libacl1 lz4 locales python3 python3-git python3-jinja2 python3-pexpect \
+      python3-pip python3-subunit python3-venv socat texinfo unzip wget xz-utils zstd
+  locale -a | grep -i '^en_US\.utf8$'
+  ```
+
+  If the locale is missing, enable it with `sudo locale-gen en_US.UTF-8`.
+- For the F Prime cross-compile: Python 3.10+, `python3-venv`, `west`, `meson`/`ninja`, and the **ARM GNU toolchain for aarch64** (the BAC setup uses `gcc-arm-10.2-2020.11-x86_64-aarch64-none-linux-gnu` unpacked in `/opt/toolchains`).
 - To write the eMMC, `bmap-tools` and `parted` (`sudo apt install bmap-tools parted`), and `rpiboot`
   from Raspberry Pi's [usbboot](https://github.com/raspberrypi/usbboot), built as its README says with
   `sudo apt install git libusb-1.0-0-dev pkg-config build-essential`, then
@@ -37,6 +48,9 @@ expected to sit next to the `bac-software` checkout:
 ---
 
 ## 1. Clone and fetch submodules
+
+Name the checkout `bac-software`: the default `BAC_FPRIME_BUILD`
+path in `meta-bac/conf/layer.conf` expects this directory name.
 
 ```bash
 git clone <bac-software-url> bac-software
@@ -53,13 +67,37 @@ built-in `aarch64-linux` toolchain plus the ARM GNU toolchain. (Doing it on the
 x86 host avoids the FPP autocoder bug on 16 KB-page kernels – the CM5 kernel is
 `-16k`.)
 
+### 2a. Prepare the build environment and libcsp
+
+From the repository root:
+
+```bash
+python3 -m venv large-node/fprime/fprime-venv
+. large-node/fprime/fprime-venv/bin/activate
+pip install west
+west init -l small-node
+west update libcsp
+```
+
+If the West workspace is already initialised, skip `west init`.
+This fetches libcsp without fetching all of Zephyr.
+
+The aarch64 build compiles libcsp v2.2 from source in
+`modules/lib/libcsp` and links it statically through CspInterface.
+No separate libcsp compilation step is needed.
+
+> libcsp v2.2 has no meson `socketcan` option, so `can_socketcan.c` is compiled
+> *inside* CspInterface with a no-op `libsocketcan` shim – the CAN interfaces are brought up by
+> the OS (systemd-networkd), not by libcsp. See `large-node/fprime/BacSbc/Components/CspInterface/`.
+
+### 2b. Cross-compile BacSbc
+
 ```bash
 cd large-node/fprime
-python3 -m venv fprime-venv
-. fprime-venv/bin/activate
 pip install -r lib/fprime/requirements.txt          # fprime-util, fpp, fprime-gds
 
-export ARM_TOOLS_PATH=/opt/toolchains                # parent of the aarch64 toolchain
+export ARM_TOOLS_PATH=/opt/toolchains/gcc-arm-10.2-2020.11-x86_64-aarch64-none-linux-gnu
+# ARM_TOOLS_PATH is the extracted toolchain directory containing bin/
 fprime-util generate aarch64-linux
 fprime-util build   aarch64-linux
 ```
@@ -67,17 +105,6 @@ fprime-util build   aarch64-linux
 Result:
 - Binary: `large-node/fprime/build-artifacts/aarch64-linux/BacSbc/bin/BacSbc` (ELF aarch64, glibc).
 - Dictionary: `large-node/fprime/build-artifacts/aarch64-linux/BacSbc/dict/BacSbcTopologyDictionary.json` (used by the GDS).
-
-### 2a. libcsp (real CAN in CspInterface)
-
-The aarch64 build compiles libcsp v2.2 from source: the CMake of `CspInterface`
-adds `modules/lib/libcsp`, the West module that `scripts/setup-workspace.sh`
-fetches, and links it statically. There is no separate libcsp step: run
-`scripts/setup-workspace.sh` once, then step 2.
-
-> libcsp v2.2 has no meson `socketcan` option, so `can_socketcan.c` is compiled
-> *inside* CspInterface with a no-op `libsocketcan` shim – the CAN interfaces are brought up by
-> the OS (systemd-networkd), not by libcsp. See `large-node/fprime/BacSbc/Components/CspInterface/`.
 
 The dictionary's `projectVersion` is set when the build directory is generated,
 so an existing `build-fprime-automatic-aarch64-linux` keeps reporting the commit
@@ -92,14 +119,82 @@ The image is `core-image-minimal` for `MACHINE = bac-cm5-carrier`. The
 `meta-bac` layer lives in this repo (`large-node/yocto/meta-bac`); the Yocto workspace
 references it.
 
-In `<yocto-workspace>` (poky, meta-openembedded, meta-raspberrypi and meta-rauc,
-all on scarthgap, already present), initialise the build env and configure:
+For a fresh workspace, run the following from anywhere inside the `bac-software`
+checkout (including after step 2). Use the sibling directory layout shown at the
+start of this guide, with `yocto-workspace` as the workspace name here. Leave the
+F Prime virtual environment before setting up Yocto.
+
+```bash
+deactivate 2>/dev/null || true
+BAC_REPO=$(git rev-parse --show-toplevel)
+cd "$BAC_REPO/.."
+mkdir yocto-workspace
+cd yocto-workspace
+git clone -b scarthgap https://git.yoctoproject.org/poky
+git clone -b scarthgap https://git.openembedded.org/meta-openembedded
+git clone -b scarthgap https://git.yoctoproject.org/meta-raspberrypi
+git clone -b scarthgap https://github.com/rauc/meta-rauc.git
+git -C poky checkout 9517df0a9a
+git -C meta-openembedded checkout 2db6aece32
+git -C meta-raspberrypi checkout 018d444
+git -C meta-rauc checkout d63878f
+```
+
+Before running BitBake commands on Ubuntu 24.04, check whether unprivileged user and network
+namespaces are available. BitBake uses them to isolate tasks from the network.
+
+```bash
+unshare -Urn true
+sysctl kernel.apparmor_restrict_unprivileged_userns
+```
+
+If the namespace test succeeds, continue with the build. The AppArmor sysctl
+may be absent (for example, on some WSL2 kernels). If the test fails and the
+sysctl is set to 1, check for AppArmor denials in the kernel log
+(`sudo dmesg | grep -i apparmor`). Prefer an appropriate AppArmor profile that
+allows user namespaces for BitBake. On a dedicated build host, if needed, the
+following temporarily relaxes the system-wide restriction for the build:
+
+```bash
+old_userns_restriction=$(sysctl -n kernel.apparmor_restrict_unprivileged_userns)
+sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+unshare -Urn true
+```
+
+This relaxes a security control for all unprivileged processes on the host,
+increasing the kernel attack surface. See the
+[Ubuntu 24.04 release notes](https://documentation.ubuntu.com/release-notes/24.04/).
+Use this only when the restriction is the cause of the failure. If the sysctl
+is absent or the test still fails, investigate the kernel or other restrictions.
+If you changed the setting and the test still fails, restore it immediately
+using the command below the build step.
+
+On subsequent builds, leave the F Prime virtual environment if active, set
+`BAC_REPO` to the absolute path of the checkout and enter the existing
+workspace. Initialise the build environment (this changes the working
+directory to `<yocto-workspace>/build`):
 
 ```bash
 . poky/oe-init-build-env build
 ```
 
 `conf/bblayers.conf` must include: `meta-openembedded/{meta-oe,meta-python,meta-networking,meta-multimedia}`, `meta-raspberrypi`, `meta-rauc`, and `meta-bac` (point it at `<abs-path>/bac-software/large-node/yocto/meta-bac`).
+For a fresh build directory, add these layers with:
+
+```bash
+bitbake-layers add-layer ../meta-openembedded/meta-oe ../meta-openembedded/meta-python \
+    ../meta-openembedded/meta-networking ../meta-openembedded/meta-multimedia \
+    ../meta-raspberrypi ../meta-rauc "$BAC_REPO/large-node/yocto/meta-bac"
+```
+
+In a fresh `conf/local.conf`, comment out Poky's default line:
+
+```
+# EXTRA_IMAGE_FEATURES ?= "debug-tweaks"
+```
+
+Otherwise, `debug-tweaks` can allow passwordless root access even
+with `BAC_DEV_IMAGE = "0"`.
 
 `conf/local.conf` must set:
 
@@ -127,7 +222,7 @@ The machine is built for RAUC A/B updates (`rauc` in the image, the
 dev signing keys are gitignored; generate them once:
 
 ```bash
-sh large-node/yocto/meta-bac/recipes-bac/rauc-rpi/files/keys/generate-dev-keys.sh
+sh "$BAC_REPO/large-node/yocto/meta-bac/recipes-bac/rauc-rpi/files/keys/generate-dev-keys.sh"
 ```
 
 The script also writes `recipes-core/rauc/files/keyring.pem`, which the image installs as
@@ -137,7 +232,7 @@ the project's release bundles as well, append the release certificate to the key
 once the project publishes it (#90):
 
 ```bash
-cat <release-cert.pem> >> large-node/yocto/meta-bac/recipes-core/rauc/files/keyring.pem
+cat /path/to/release-cert.pem >> "$BAC_REPO/large-node/yocto/meta-bac/recipes-core/rauc/files/keyring.pem"
 ```
 
 RAUC then accepts a bundle signed by either key. `generate-dev-keys.sh -f` writes the keyring anew, so
@@ -172,14 +267,21 @@ antenna is weak, an antenna on the CM5's U.FL connector, with `dtparam=ant2` in
 `/data/boot/config-user.txt`, gives a better link; Raspberry Pi's antenna kit is
 the certified one, but others will work too.
 
-Build:
+Build from `<yocto-workspace>/build`:
 
 ```bash
-deactivate 2>/dev/null        # leave the fprime venv if active
 bitbake core-image-minimal
 ```
 
-Image (compressed wic + bmap):
+If you temporarily changed the AppArmor restriction, restore its saved value
+in the same shell after the build (including if setup or the build fails or is
+aborted):
+
+```bash
+sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns="$old_userns_restriction"
+```
+
+Image (compressed wic + bmap, paths relative to the Yocto workspace):
 
 ```
 build/tmp/deploy/images/bac-cm5-carrier/core-image-minimal-bac-cm5-carrier.rootfs.wic.bz2
@@ -213,6 +315,18 @@ gadget, which shows the eMMC to the host as a USB disk. A write replaces everyth
    sudo bmaptool copy core-image-minimal-bac-cm5-carrier.rootfs.wic.bz2 /dev/sdX
    ```
 
+   Run the copy command in the image's deploy directory (step 3), substituting
+   the identified whole disk for `/dev/sdX`. Alternatively, in Raspberry Pi Imager
+   choose **Use custom**, select the built `.wic.bz2` image and select the CM5
+   eMMC as storage. Write and verify the image.
+
+   Imager may eject the eMMC after writing. If it disappears, power off the
+   carrier, keep SW103 in FLASH (J101 closed on v2r1), start
+   `sudo ./rpiboot -d mass-storage-gadget64` again in the usbboot checkout, then
+   reconnect and power the carrier to re-enumerate the eMMC. Run `lsblk` again.
+   Its device name may have changed. Identify the CM5 disk by its size and
+   vendor/model before proceeding.
+
 4. Before the first boot, put an SSH key for root on the data partition, the seventh, which the
    board mounts as `/data` (step 7), and your Wi-Fi network if the board is to use one. A locked
    image (`BAC_DEV_IMAGE = "0"`, step 3), as the release image is, lets root in only over SSH with a
@@ -221,12 +335,35 @@ gadget, which shows the eMMC to the host as a USB disk. A write replaces everyth
    `wpa_supplicant-wlan0.conf` that is already there instead of copying in the placeholder, whose
    `country=00` is the world regulatory domain: set `country=` to the code of your country.
 
+   Refresh the partition table of the identified disk and verify that partition 7
+   belongs to the CM5 eMMC, has label `data` and filesystem `ext4`, and is not
+   already mounted. Substitute the current device name below.
+
    ```bash
    sudo partprobe /dev/sdX
+   sudo udevadm settle
+   lsblk -o NAME,SIZE,TYPE,FSTYPE,LABEL,MODEL,MOUNTPOINTS /dev/sdX
+   ```
+
+   Only after verifying the partition, mount it at the unused mount point
+   `/mnt` and confirm the mount succeeded:
+
+   ```bash
    sudo mount /dev/sdX7 /mnt
-   sudo install -m 0600 wpa_supplicant-wlan0.conf /mnt/wpa_supplicant-wlan0.conf   # Wi-Fi only
-   sudo install -d -m 0700 /mnt/ssh
-   sudo install -m 0600 ~/.ssh/id_ed25519.pub /mnt/ssh/authorized_keys
+   findmnt --mountpoint /mnt
+   ```
+
+   Once `findmnt` shows the correct data partition, install the files and check
+   their ownership (root:root) and permissions (0700 for `ssh`, 0600 for both
+   files) before unmounting. The Wi-Fi file and its permission check are only
+   needed when using Wi-Fi.
+
+   ```bash
+   sudo install -o root -g root -m 0600 wpa_supplicant-wlan0.conf /mnt/wpa_supplicant-wlan0.conf   # Wi-Fi only
+   sudo install -d -o root -g root -m 0700 /mnt/ssh
+   sudo install -o root -g root -m 0600 ~/.ssh/id_ed25519.pub /mnt/ssh/authorized_keys
+   sudo stat -c '%U:%G %a %n' /mnt/ssh /mnt/ssh/authorized_keys
+   sudo stat -c '%U:%G %a %n' /mnt/wpa_supplicant-wlan0.conf   # Wi-Fi only
    sudo umount /mnt
    ```
 
@@ -335,6 +472,34 @@ The CM5's `bac-sbc` connects to `<gds-host>:50000`; `comm.py.log` in the GDS
 `logs/<timestamp>/` directory shows the FSW connecting and telemetry frames
 arriving.
 
+If the GDS reports an address already in use, check the listeners on the host
+(and on the CM5 for a conflict with the reverse SSH tunnel):
+
+```bash
+sudo ss -ltnp '( sport = :5000 or sport = :50000 )'
+```
+
+Use `ps -fp PID` to identify the process (substitute the PID shown by `ss`).
+Stop a stale GDS with Ctrl-C in its terminal or `kill -TERM PID` as its owner,
+only after confirming the process. Close a stale SSH tunnel from its originating
+host before starting it again. If another service legitimately uses port 50000
+on the host, run the GDS on port 50001 instead (from the same directory and venv
+as above):
+
+```bash
+fprime-gds --dictionary build-artifacts/aarch64-linux/BacSbc/dict/BacSbcTopologyDictionary.json \
+           --gui none -n --ip-address 127.0.0.1 --ip-port 50001
+```
+
+While the GDS is running, start the tunnel in a separate terminal (replace
+`BOARD_IP` with the CM5's IP address):
+
+```bash
+ssh -R 50000:localhost:50001 root@BOARD_IP
+```
+
+The CM5 still connects to port 50000 on its own loopback address.
+
 A ground PC that runs only the GDS needs the `fprime-gds` that the F Prime submodule pins, not the
 latest one on PyPI: `fprime-gds==4.1.1a4` for v4.1.1-94, from `lib/fprime/requirements.txt`, which
 the venv of step 2 installs. From the repository root, this takes the pin as the submodule moves:
@@ -384,8 +549,10 @@ rm /data/bac-update-bundle-bac-cm5-carrier-<build>.raucb
 - **CAN (`bac-can1`, `bac-can2`)**: requires the MCP251863 SPI overlay to be applied correctly
   (`dtoverlay=mcp251xfd` on its own line in `config.txt`) and the hardware
   present. Tracked in the SBC issues.
-- **Camera / sensors**: `CamCapture` (libcamera) and `HkCollector` (I2C
-  BNO055/INA2xx) are still stubs.
+- **Camera / sensors**: `CamCapture` uses `rpicam-still` (libcamera) for
+  image capture and `bac-thumbnail` for previews. `HkCollector` reads the
+  BNO086 IMU over SPI and the CPU temperature through sysfs. Verify these
+  paths on the carrier with the corresponding hardware connected.
 - Without a charged RTC backup cell the CM5 boots with a past-dated clock (on the
   v2 carrier the CM5 PMIC charges the MS621T, BAC-SBC-SDD-001 §10.1); the image
   ships `/etc/e2fsck.conf` (`broken_system_clock = 1`) so that clock does not fail

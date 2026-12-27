@@ -15,8 +15,11 @@ repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.6.0
     hooks:
+      # Whitespace in a patch is part of its content.
       - id: trailing-whitespace
+        exclude: ^small-node/zephyr/patches/
       - id: end-of-file-fixer
+        exclude: ^small-node/zephyr/patches/
       - id: check-yaml
       - id: check-merge-conflict
       - id: check-added-large-files

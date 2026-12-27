@@ -1,8 +1,8 @@
 # BAC-FSW-SUM-001 – EPS Build, Flash and Bring-up Guide
 
 **Document ID:** BAC-FSW-SUM-001
-**Version:** 0.3.12 (Draft)
-**Date:** 2026-12-16
+**Version:** 0.3.14 (Draft)
+**Date:** 2026-12-26
 **Status:** Draft – bring-up in progress on EPS Main Board v2r4
 **License:** CC BY-SA 4.0
 
@@ -83,6 +83,7 @@ git clone https://codeberg.org/buildacubesat-project/bac-software.git
 cd bac-software
 west init -l small-node
 west update
+west patch apply
 ```
 
 This fetches Zephyr and the required modules (HALs, CMSIS, picolibc, mbedTLS,
@@ -90,6 +91,15 @@ libcsp) into `zephyr/` and `modules/` next to the repository, at the revisions
 pinned in `small-node/west.yml`. Both are covered by `.gitignore`: they are not
 part of the repository, west owns them, and re-running `west update` re-syncs
 them whenever the manifest changes.
+
+`west patch apply` adds the patches listed in `small-node/zephyr/patches.yml` to
+those trees. Run it after every `west update`. It skips a patch that is already
+in, and a build stops with the name of the patch when one is missing. When
+`west update` stops because it would overwrite a patched file, run
+`west patch clean` first, or `git -C zephyr checkout .` if `patches.yml` no
+longer lists Zephyr. `west patch clean` drops every uncommitted change in the
+listed modules and deletes their untracked and ignored files, such as a build
+folder inside `zephyr/`.
 
 Python environment for Zephyr's own build tooling:
 
@@ -181,6 +191,16 @@ than 1800 s, the 30 minutes the CubeSat Design Specification sets before
 deployables may act after ejection; a bench image takes any value from 0. The
 largest value is 65535 s, the range of `hdrm_inhibit_left_s` in housekeeping.
 HDRM_EN high arms the release path and does not fire the release.
+
+**CM5 role.** By default, the EPS drives A_PAYLOAD_EN high at boot for
+CM5-as-OBC. Set `CONFIG_ROCI_CM5_AS_PAYLOAD=y` in a `.conf` overlay or
+use `-DCONFIG_ROCI_CM5_AS_PAYLOAD=y` on the build command line to keep
+A_PAYLOAD_EN low at boot for CM5-as-payload. On the v2r2 carrier, an
+EPS reset, including a reflash, power cycles the CM5 when its supply
+is controlled by the EPS. In SAFE the EPS leaves the 5 V rail on for
+CM5-as-OBC and turns it off for CM5-as-payload. A 5 V rail that failed
+goes off in both roles. A CM5 that is the OBC then stays off until the
+EPS is reset, unless USB C powers it.
 
 To add the CSP-over-UART bench interface on top, see section 8:
 
@@ -775,6 +795,8 @@ by someone actually trying this end to end.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 0.3.14 | 2026-12-26 | Gui (community) | Section 5: the CM5 role at build time (#335), and what SAFE does to the 5 V rail in each role (#348). |
+| 0.3.13 | 2026-12-24 | Gui (community) | Section 3: `west patch apply` after `west update`, what `west patch clean` deletes, and the build that stops when a patch is missing (#319). |
 | 0.3.12 | 2026-12-16 | Gui (community) | Section 9: the `SENSOR_READ_FAIL` a desktop logs, for the BNO086 and for the CPU temperature (#334), without the INA260s the v2 carrier dropped. |
 | 0.3.11 | 2026-11-24 | Gui (community) | Section 6: flashing over USB DFU without a probe, with JP801, SW801 and JP803 open, not yet tried on a v2r4, and the two paths of the MCU carrier, SWD on J102 and DFU with SW102 and SW101. |
 | 0.3.10 | 2026-11-11 | Gui (community) | Header: the date of the last revision, and the status and target for v2r4, the default build, with the v2r3.1 sample boards on board revision 2.3.1. |
