@@ -24,7 +24,7 @@ West/Zephyr for the small nodes, CMake/F Prime plus Yocto for the large node.
 bac-software/
 ├── small-node/          MCU firmware – Zephyr RTOS on STM32F405
 │   ├── app/             Application source (EPS node, CSP + CAN)
-│   ├── boards/          Custom board definitions (BAC EPS, WeAct, SparkFun)
+│   ├── boards/          Custom board definitions (BAC EPS, BAC MicroMod, SparkFun MicroMod)
 │   ├── docs/            System-level engineering documents
 │   ├── renode/          Renode simulation of the MCU nodes
 │   ├── tests/           Host unit tests on native_sim

@@ -17,13 +17,13 @@
 #   ./scripts/coverity-scan.sh [board] [overlay]
 #
 # Examples:
-#   ./scripts/coverity-scan.sh                              # default: stm32f405_core, node_a
-#   ./scripts/coverity-scan.sh micromod_stm32f405 node_a    # MicroMod board
-#   ./scripts/coverity-scan.sh stm32f405_core weact_t2_server  # specific test config
+#   ./scripts/coverity-scan.sh                              # default: micromod_stm32f405, node_a
+#   ./scripts/coverity-scan.sh eps_stm32f405 eps_node       # EPS main board
+#   ./scripts/coverity-scan.sh micromod_stm32f405 weact_t2_server  # specific test config
 
 set -euo pipefail
 
-BOARD="${1:-stm32f405_core}"
+BOARD="${1:-micromod_stm32f405}"
 OVERLAY="${2:-node_a}"
 PROJECT_NAME="buildacubesat"
 PROJECT_EMAIL="login+uvdhrymp@buildacubesat.space"

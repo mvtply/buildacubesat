@@ -208,10 +208,10 @@ official `stm32f4.repl` with STM32F405-specific overrides. They differ
 only on the systick frequency, which mirrors the per-board DTS clock
 configuration.
 
-### `micromod_stm32f405.repl` (and Shared with `stm32f405_core`)
+### `micromod_stm32f405.repl`
 
-Dev-kit class boards used during the PoC validation (T1–T5). Same
-silicon (F405RGT6), 168 MHz SYSCLK.
+The SparkFun MicroMod STM32F405, the board of the T1–T5 scenarios
+(F405RGT6, 168 MHz SYSCLK).
 
 | Override | Value | Notes |
 |----------|-------|-------|
@@ -225,7 +225,7 @@ silicon (F405RGT6), 168 MHz SYSCLK.
 
 EPS Main Board v2r3 production target. Same silicon family (F405RGT7
 vs RGT6, functionally compatible). The platform definition matches
-the dev-kit overrides except for the systick frequency, which follows
+the MicroMod overrides except for the systick frequency, which follows
 the EPS DTS clock config (HSE 20 MHz → PLL → 72 MHz SYSCLK, traded for
 lower dynamic power and reduced thermal load on the EPS board).
 
