@@ -38,7 +38,7 @@ callback dispatch without patching firmware binaries.
 ### Build Firmware
 
 ```bash
-# From bac-software/ root; builds all ten T1-T5 role images plus EPS.
+# From bac-software/ root; builds the ten T1-T5 role images, the EPS and the bxCAN test.
 small-node/renode/tools/build-renode-images.sh
 ```
 
@@ -134,10 +134,11 @@ renode-test renode/tests/t4_fragmented.robot
 renode-test renode/tests/t5_bus_error.robot
 renode-test renode/tests/eps_dual_can_init.robot
 renode-test renode/tests/eps_silent_bus.robot
+renode-test renode/tests/bxcan_completions.robot
 
 # Or run all suites in one Renode test process.
 renode-test renode/tests/t[1-5]*.robot renode/tests/eps_dual_can_init.robot \
-    renode/tests/eps_silent_bus.robot
+    renode/tests/eps_silent_bus.robot renode/tests/bxcan_completions.robot
 ```
 
 ## Directory Layout
@@ -259,6 +260,7 @@ RCC, IWDG, RNG, EXTI, timers.
 | `t5_bus_error.robot` | Bus error recovery – CAN error state monitoring | 300 s |
 | `eps_dual_can_init.robot` | EPS image opens both CAN interfaces | 60 s |
 | `eps_silent_bus.robot` | EPS alone on a bus that acknowledges nothing, its sends give up after the frame timeout and resume once the bus acknowledges (`BacStmCan` `Acknowledge false`) | 120 s |
+| `bxcan_completions.robot` | Three frames complete while the interrupt of the first one runs, and each send gets its callback, which needs the bxCAN patch of `zephyr/patches.yml` | 120 s |
 
 The timeout is the `Test Timeout` each suite sets. T4 is the slow one: the
 5 µs global quantum lets the receiving CPU drain the three-entry bxCAN FIFO

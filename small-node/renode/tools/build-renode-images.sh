@@ -36,6 +36,10 @@ build_role build_t4_b weact_t4_client.conf
 build_role build_t5_a weact_t5_a.conf
 build_role build_t5_b weact_t5_b.conf
 
+"$west_cmd" build -p always -b micromod_stm32f405 "$small_node/tests/bxcan_completions" \
+    -d "$small_node/app/build_bxcan" -- \
+    -DPython3_EXECUTABLE="$python_cmd"
+
 "$west_cmd" build -p always -b eps_stm32f405 "$small_node/app" \
     -d "$small_node/app/build_eps_node" -- \
     -DOVERLAY_CONFIG="$small_node/app/eps_node.conf;$small_node/renode/tests/eps_console.conf" \

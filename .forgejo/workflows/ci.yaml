@@ -28,12 +28,17 @@ jobs:
           uv venv
           uv pip install west pyelftools
 
+      - name: Test the patch step
+        run: |
+          source .venv/bin/activate
+          python3 scripts/west-patch-test.py
+
       - name: Update shared west workspace
         run: |
           source .venv/bin/activate
 
           WEST_CACHE_BASE="$HOME/bac-west"
-          MANIFEST_HASH=$(sha256sum small-node/west.yml | cut -d' ' -f1)
+          MANIFEST_HASH=$(cat small-node/west.yml small-node/zephyr/patches.yml | sha256sum | cut -d' ' -f1)
           WEST_CACHE="${WEST_CACHE_BASE}/${MANIFEST_HASH}"
 
           DONE_FILE="${WEST_CACHE}/.done"
@@ -49,12 +54,15 @@ jobs:
           fi
 
           echo "Cache miss — creating new west workspace at ${WEST_CACHE}"
-          mkdir -p "${WEST_CACHE}/small-node"
+          mkdir -p "${WEST_CACHE}/small-node/zephyr"
           cp small-node/west.yml "${WEST_CACHE}/small-node/"
+          cp -R small-node/scripts "${WEST_CACHE}/small-node/"
+          cp -R small-node/zephyr/patches.yml small-node/zephyr/patches "${WEST_CACHE}/small-node/zephyr/"
 
           cd "${WEST_CACHE}"
           uv run west init -l small-node/
           uv run west update
+          uv run west patch apply
           touch "${DONE_FILE}"
 
       - name: Cleanup old west workspaces
@@ -156,6 +164,8 @@ jobs:
             overlay: weact_t5_a.conf
           - board: micromod_stm32f405
             overlay: weact_t5_b.conf
+          - board: micromod_stm32f405
+            app: small-node/tests/bxcan_completions
           - board: stm32f405_core
             overlay: node_a.conf
           - board: stm32f405_core
@@ -186,7 +196,7 @@ jobs:
           source .venv/bin/activate
 
           WEST_CACHE_BASE="$HOME/bac-west"
-          MANIFEST_HASH=$(sha256sum small-node/west.yml | cut -d' ' -f1)
+          MANIFEST_HASH=$(cat small-node/west.yml small-node/zephyr/patches.yml | sha256sum | cut -d' ' -f1)
           WEST_CACHE="${WEST_CACHE_BASE}/${MANIFEST_HASH}"
 
           EXTRA_ARGS=()
@@ -239,7 +249,7 @@ jobs:
             exit 0
           fi
           source .venv/bin/activate
-          WEST_CACHE="$HOME/bac-west/$(sha256sum small-node/west.yml | cut -d' ' -f1)"
+          WEST_CACHE="$HOME/bac-west/$(cat small-node/west.yml small-node/zephyr/patches.yml | sha256sum | cut -d' ' -f1)"
           SMOKE_ROOT="$PWD/build/radio-lr2021-smoke"
           mkdir -p "$SMOKE_ROOT/2/zephyr"
           cp build/zephyr/zephyr.elf "$SMOKE_ROOT/2/zephyr/zephyr.elf"
@@ -315,7 +325,7 @@ jobs:
         run: |
           source .venv/bin/activate
 
-          WEST_CACHE="$HOME/bac-west/$(sha256sum small-node/west.yml | cut -d' ' -f1)"
+          WEST_CACHE="$HOME/bac-west/$(cat small-node/west.yml small-node/zephyr/patches.yml | sha256sum | cut -d' ' -f1)"
           mkdir -p modules/lib
           ln -sfn "${WEST_CACHE}/modules/lib/libcsp" modules/lib/libcsp
           git fetch --depth=1 origin +refs/heads/main:refs/remotes/origin/main

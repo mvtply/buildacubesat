@@ -9,3 +9,5 @@ if(CONFIG_ROCI_LR2021)
     zephyr_library_sources("${vendor}/src/lr20xx_${part}.c")
   endforeach()
 endif()
+
+include(${CMAKE_CURRENT_LIST_DIR}/../zephyr/patches.cmake)

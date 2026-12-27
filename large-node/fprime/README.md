@@ -17,7 +17,7 @@ libcsp is not vendored in this repo. Its source is a West module at
 MCU build). Populate it once:
 
 ```sh
-scripts/setup-workspace.sh        # runs `west init -l small-node && west update`
+scripts/setup-workspace.sh        # runs west init, west update and west patch apply
 ```
 
 That is the only prerequisite. The CspInterface `CMakeLists.txt` builds libcsp
