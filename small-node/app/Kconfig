@@ -79,6 +79,8 @@ config ROCI_CM5_AS_PAYLOAD
 	help
 	  Drive A_PAYLOAD_EN low at boot when the CM5 is a payload.
 	  Leave disabled to drive it high when the CM5 is the OBC.
+	  SAFE sheds the 5 V rail only with this option enabled. A 5 V rail
+	  that does not come back is cut in both roles.
 
 config ROCI_TEST_T6
 	bool "T6: CAN pair failover, on top of the EPS node app"

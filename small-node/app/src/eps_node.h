@@ -7,9 +7,9 @@
 
 /**
  * Set the EPS operating mode (NOMINAL or SAFE) and apply the matching power
- * policy: SAFE sheds the non-essential 5V rail and keeps 3V3 + BKP up;
- * NOMINAL restores the 5V rail. Idempotent. Called from the telecommand handler
- * and autonomous FDIR.
+ * policy: SAFE keeps 3V3 + BKP up and sheds the 5V rail only with
+ * CONFIG_ROCI_CM5_AS_PAYLOAD; NOMINAL restores the 5V rail. Idempotent. Called
+ * from the telecommand handler and autonomous FDIR.
  */
 void bac_eps_set_mode(enum bac_node_state mode);
 

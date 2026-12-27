@@ -316,7 +316,7 @@ Proposal. A single file (`bac-2u.yaml`, location to be decided) with these param
 | B5 | UVLO, everything drops and comes back at 7.77 V | Blackout and cold start | Exists in hardware | It comes back alone, with the inhibits and the time handled | Basilisk, Renode, harness |
 | B6 | Peak, with camera, TX and CM5 in a pass during eclipse | Current and voltage at the worst moment | Planned | No UV and no OC | Basilisk, Renode, SBC |
 | B7 | Dead panel, stopped charger, swapped input | Sensors and alerts | Partly exists | The right alert, no needless SAFE | Basilisk, Renode |
-| B8 | PGOOD lost on a rail | Three retries, SAFE, 5 V cut | Exists | The sequence matches the code | Renode |
+| B8 | PGOOD lost on a rail | Three retries and SAFE, with the 5 V cut if it is the rail that failed or the CM5 is a payload | Exists | The sequence matches the code | Renode |
 | B9 | LOW_POWER by voltage | Entry and exit with hysteresis | Planned | No chatter at the start and the end of an eclipse | Basilisk, Renode, SBC |
 | B10 | Cold and hot battery | Charging below 0 °C, the 70 °C alert | Planned | No charging in the cold, an alert in the heat | Basilisk with thermal model |
 | C1 | CM5 off for hours and back on | RTC with the cell, time distribution | Exists | The right time in the MCUs after boot | Renode, SBC, faketime |

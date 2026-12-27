@@ -120,7 +120,7 @@ the CAN H and L pin assignment for PCB layout reasons:
 
 | Signal | Pin | Direction | Description |
 |--------|-----|-----------|-------------|
-| EPS_OK | 9 | EPS → all | High when main rails stable; low = shutdown imminent |
+| EPS_OK | 9 | EPS → all | High when main rails stable. Low = a main rail is not good, which is not always a shutdown: when the 3.3 V rail fails, a CM5 that is the OBC stays on (BAC-FSW-SDD-001 §3.5) |
 | SYNC_PULSE | 10 | OBC → all | System-wide timing reference (rising edge, 0.1–1 Hz) |
 | SAFE_MODE | 11 | EPS → all | High = enter safe mode, shut down non-essential functions. The EPS drives PC5 low at boot, and nothing raises it yet |
 | 3V3_BKP_EN | 12 | OBC → all | Indicates main rails unavailable, use BKP power |

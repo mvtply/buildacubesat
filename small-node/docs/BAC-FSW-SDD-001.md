@@ -1,8 +1,8 @@
 # Build a CubeSat – Flight Software Architecture
 
 **Document ID:** BAC-FSW-SDD-001
-**Version:** 0.4.12 (Draft)
-**Date:** 2026-12-24
+**Version:** 0.4.13 (Draft)
+**Date:** 2026-12-26
 **Status:** Draft – Community Review
 **License:** CC BY-SA 4.0
 
@@ -199,7 +199,7 @@ All inter-node communication uses the bacBus system – a custom interconnect st
 |--------|------|-------------|
 | CAN_1_L / CAN_1_H | 1, 2 | Primary CAN bus (500 kbps, inter-node communication) |
 | CAN_2_L / CAN_2_H | 5, 6 | Redundant CAN bus (automatic failover) |
-| EPS_OK | 9 | EPS status – high when main rails stable |
+| EPS_OK | 9 | EPS status – high when main rails stable. In SAFE a 5V_MAIN that is off does not count (section 3.5) |
 | SYNC_PULSE | 10 | System-wide timing reference (OBC output, 0.1–1 Hz) |
 | SAFE_MODE | 11 | High = enter safe mode, shut down non-essential functions. EPS output (PC5), low at boot, and nothing raises it yet |
 | 3V3_BKP_EN | 12 | Backup power enable (OBC output) |
@@ -491,7 +491,7 @@ graph TD
     style BUS3 fill:#5ba55b,stroke:#3a7a3a,color:#fff
 ```
 
-> **Power Sequencing:** When the battery is connected, the LDO regulator produces 3V3_BKP immediately. The EPS MCU boots from 3V3_BKP, initializes its watchdog and CAN bus, and then enables the TPSM5D1806 buck converter to produce 5V_MAIN and 3V3_MAIN. All other nodes (MCU-1, MCU-2, CM5) require MAIN rails to operate. In SAFE mode, the MAIN rail status is TBD – they may be disabled to conserve power [PLANNED].
+> **Power Sequencing:** When the battery is connected, the LDO regulator produces 3V3_BKP immediately. The EPS MCU boots from 3V3_BKP, initializes its watchdog and CAN bus, and then enables the TPSM5D1806 buck converter to produce 5V_MAIN and 3V3_MAIN. All other nodes (MCU-1, MCU-2, CM5) require MAIN rails to operate. In SAFE mode 3V3_MAIN stays on. 5V_MAIN stays on while the CM5 is the OBC, because the CM5 runs from it, and goes off when the CM5 is a payload (`CONFIG_ROCI_CM5_AS_PAYLOAD=y`). A 5V_MAIN that failed goes off in both cases. A CM5 that is the OBC then stays off until the EPS is reset, unless USB C powers it. EPS_OK is high while both MAIN rails report power good, and in SAFE a 5V_MAIN that is off does not count. When 3V3_MAIN fails, EPS_OK stays low and a CM5 that is the OBC stays on.
 
 **Hardware Interfaces (planned):**
 
@@ -551,7 +551,7 @@ The CubeSat operates in one of the following system-level modes. The SBC is resp
 | Mode | Description | Active Subsystems | Power Profile |
 |------|-------------|-------------------|---------------|
 | **BOOT** | System initialization after power-on or reset | EPS, then sequential node startup | Minimal |
-| **SAFE** | Minimum operations; default after deployment or critical fault | EPS (3V3_BKP always on; MAIN rails TBD [PLANNED]) | Low |
+| **SAFE** | Minimum operations; default after deployment or critical fault | EPS (3V3_BKP and 3V3_MAIN on, 5V_MAIN as in section 3.5) | Low |
 | **DETUMBLE** | Post-deployment attitude stabilization (ADCS actuators TBD) | EPS, SBC, ADCS | Low-Medium |
 | **COMMISSIONING** | Post-deployment checkout and subsystem calibration | All subsystems, reduced duty cycle | Medium |
 | **NOMINAL** | Standard orbital operations | All subsystems, normal duty cycle | Medium |
@@ -1067,9 +1067,9 @@ sequenceDiagram
 
 ### 7.3 Safe Mode Entry on Boot
 
-After successful initialization, the system enters SAFE mode by default. In SAFE mode:
+After successful initialization, the system enters SAFE mode by default [PLANNED]. The EPS firmware starts in NOMINAL today, and enters SAFE by command or when a rail does not come back. In SAFE mode:
 
-- EPS keeps 3V3_BKP active (always on); MAIN rails (5V_MAIN, 3V3_MAIN) status is TBD – may be disabled to conserve power [PLANNED]
+- EPS keeps 3V3_BKP and 3V3_MAIN on, and 5V_MAIN too while the CM5 is the OBC (section 3.5)
 - SBC runs minimal processes (no payload, no scheduled tasks) – requires MAIN rails active
 - MCU-1 transmits beacon-only telemetry (minimal LoRa packets at low duty cycle) – requires MAIN rails active
 - MCU-2 enters idle (Notecard in low-power sleep mode)
@@ -1286,7 +1286,7 @@ graph TD
     style TIER3 fill:#5bc0de,stroke:#31b0d5,color:#000
 ```
 
-> **Status:** The active EPS controller now exists, so Tier 1 is partially realized. The EPS rail-health monitor pulses its own external hardware watchdog (TPS3813K33, U802) every 2.5 s as the last step of each loop, inside the 0.49 s to 6.3 s worst-case window, with the first pulse before the RTC bring-up and, for a commanded REBOOT, one more edge out of the lower window and a 0.5 s hold before the reset, so a hang of that loop resets the MCU once JP803 is closed and performs autonomous protection locally: on a power-rail PGOOD loss it re-enables the rail up to a configured number of retries and then drops itself to SAFE (shedding the 5V rail), and it raises FDIR alerts on CAN bus faults, all without the SBC in the loop. Those alerts, and the power threshold alerts of port 16, go through a queue that a sender thread of its own drains, so a bus that acknowledges nothing delays that thread, by at most the CAN frame timeout of section 5.5 for each frame, and never the loop or its watchdog pulses (#234, #253). What remains [PLANNED] is the EPS power-cycling or isolating other nodes on the SBC's request (no inter-node power switching is wired yet). Tier 2 (SBC) and Tier 3 (per-node hardware watchdog) are as described.
+> **Status:** The active EPS controller now exists, so Tier 1 is partially realized. The EPS rail-health monitor pulses its own external hardware watchdog (TPS3813K33, U802) every 2.5 s as the last step of each loop, inside the 0.49 s to 6.3 s worst-case window, with the first pulse before the RTC bring-up and, for a commanded REBOOT, one more edge out of the lower window and a 0.5 s hold before the reset, so a hang of that loop resets the MCU once JP803 is closed and performs autonomous protection locally: on a power-rail PGOOD loss it re-enables the rail up to a configured number of retries and then drops itself to SAFE, and it raises FDIR alerts on CAN bus faults, all without the SBC in the loop. SAFE leaves the 5V rail on while the CM5 is the OBC, which is the only sender of `EXIT_SAFE`, and sheds it when the CM5 is a payload. A 5V rail that failed is cut in both cases (section 3.5). An `EXIT_SAFE` that comes while a rail is still bad starts its retries again. If the rail does not come back, the EPS returns to SAFE with a new alert. The FDIR alerts, and the power threshold alerts of port 16, go through a queue that a sender thread of its own drains, so a bus that acknowledges nothing delays that thread, by at most the CAN frame timeout of section 5.5 for each frame, and never the loop or its watchdog pulses (#234, #253). What remains [PLANNED] is the EPS power-cycling or isolating other nodes on the SBC's request (no inter-node power switching is wired yet). Tier 2 (SBC) and Tier 3 (per-node hardware watchdog) are as described.
 
 ---
 
@@ -1538,6 +1538,7 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | 0.4.9 | 2026-12-08 | G. Ito | Section 5.5: on a bus that acknowledges nothing each CAN frame of a CSP send waits at most `CONFIG_ROCI_CSP_CAN_TX_TIMEOUT_MS` (#253), a frame given up on goes out once the bus acknowledges again, and a failed send counts twice in `can_err_count`. Section 9.4: that bound on the sender thread of the FDIR and power alerts. Appendix A: the interface the CAN counters come from. |
 | 0.4.10 | 2026-12-16 | G. Ito | Section 3.2: HkCollector also reads the CM5's CPU temperature from thermal zone 0 into `cpuTemp`, in tenths of a degree (#334). |
 | 0.4.12 | 2026-12-24 | Haniyeh Budaqi | bacBus signal allocation: SAFE_MODE boots low and A_PAYLOAD_EN boots according to the CM5 role; both are EPS outputs (#335). |
+| 0.4.13 | 2026-12-26 | G. Ito | Sections 3.5, 4.1, 7.3 and 9.4: SAFE keeps 3V3_MAIN on, and 5V_MAIN too while the CM5 is the OBC, unless 5V_MAIN is the rail that failed (#348). Section 7.3: the EPS firmware starts in NOMINAL. bacBus signal allocation and section 3.5: what EPS_OK says in SAFE. Section 9.4: `EXIT_SAFE` with a rail still bad starts its retries again. |
 
 ---
 
