@@ -193,8 +193,8 @@ In a fresh `conf/local.conf`, comment out Poky's default line:
 # EXTRA_IMAGE_FEATURES ?= "debug-tweaks"
 ```
 
-Otherwise, `debug-tweaks` can allow passwordless root access even
-with `BAC_DEV_IMAGE = "0"`.
+Otherwise BitBake does not build a locked image (`BAC_DEV_IMAGE = "0"`, see
+below), since `debug-tweaks` would allow passwordless root access.
 
 `conf/local.conf` must set:
 
@@ -211,8 +211,10 @@ development image: root logs in with no password, over SSH and on the serial con
 and `/etc/issue`, `/etc/motd` and the bundle's description say so. `BAC_DEV_IMAGE = "0"`
 in `local.conf` locks root, which then logs in only over SSH with a key in
 `/data/ssh/authorized_keys`, so put one there before updating a board to such an image.
-A `local.conf` that still sets the `EXTRA_IMAGE_FEATURES` of earlier versions of this
-guide opens root whatever `BAC_DEV_IMAGE` says: remove that line.
+An `EXTRA_IMAGE_FEATURES` in `local.conf` that opens root stops the build of a locked
+image, and BitBake says `core-image-minimal was skipped: conflicting image feature`.
+Remove that line. The default `local.conf` of poky has one with `debug-tweaks`, and
+earlier versions of this guide had one with `empty-root-password`.
 
 Do not put a board with the development image on a shared network: anyone who reaches it
 logs in as root over SSH, with no password.

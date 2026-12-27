@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Test of the development image switch: meta-bac opens root only with BAC_DEV_IMAGE = "1" and says so in the image
-and the bundle, nothing else in the layer or the build guide opens it, and the GDS listens on its own host only."""
+and the bundle, a locked image refuses the features that open it, nothing else in the layer or the build guide opens
+it, and the GDS listens on its own host only."""
 
 import glob
 import os
@@ -15,6 +16,7 @@ BUNDLE = os.path.join(LAYER, "recipes-bac", "rauc-rpi", "bac-update-bundle.bb")
 GDS = os.path.join(ROOT, "large-node", "fprime", "BacSbc", "fprime-gds.yml")
 SUM = os.path.join(ROOT, "large-node", "docs", "BAC-SBC-SUM-001.md")
 ROOT_FEATURES = {"empty-root-password", "allow-empty-password", "allow-root-login"}
+OPENS_ROOT = ROOT_FEATURES | {"debug-tweaks"}
 
 
 class Data:
@@ -50,6 +52,11 @@ image = read(IMAGE)
 for dev, expected in (("1", ROOT_FEATURES | {"ssh-server-openssh"}), ("0", {"ssh-server-openssh"})):
     if features(image, dev) != expected:
         wrong.append(f"with BAC_DEV_IMAGE {dev!r} the image must have {sorted(expected)}, not {sorted(features(image, dev))}")
+conflict = re.search(r'^inherit features_check\nCONFLICT_IMAGE_FEATURES = "(.*)"$', image, flags=re.M)
+refused = {dev: set(expand(conflict.group(1), dev).split()) for dev in "01"} if conflict else None
+if refused != {"0": OPENS_ROOT, "1": set()}:
+    wrong.append(f"a locked image, and only that one, must refuse {sorted(OPENS_ROOT)} with features_check, found "
+                 f"{refused or 'no inherit with CONFLICT_IMAGE_FEATURES right below it'}")
 label = re.search(r"bac_label_dev_image\(\) \{(.*?)\n\}", image, flags=re.S)
 if not label or '"${BAC_DEV_IMAGE}" = "1"' not in label.group(1) or "/motd" not in label.group(1) \
         or "/issue" not in label.group(1) or 'ROOTFS_POSTPROCESS_COMMAND += "bac_label_dev_image;"' not in image:
@@ -59,7 +66,7 @@ if not description or "development image" not in expand(description.group(1), "1
         or "development image" in expand(description.group(1), "0"):
     wrong.append("the bundle's description must say whether the image is a development image")
 for path in glob.glob(os.path.join(LAYER, "**", "*"), recursive=True):
-    if os.path.isfile(path) and path != IMAGE and ROOT_FEATURES & set(re.findall(r"[a-z-]+", read(path))):
+    if os.path.isfile(path) and path != IMAGE and OPENS_ROOT & set(re.findall(r"[a-z-]+", read(path))):
         wrong.append(f"{os.path.relpath(path, ROOT)} must leave root access to BAC_DEV_IMAGE")
 guide = re.search(r"`conf/local.conf` must set:\n\n```\n(.*?)```", read(SUM), flags=re.S)
 if not guide or "EXTRA_IMAGE_FEATURES" in guide.group(1):
