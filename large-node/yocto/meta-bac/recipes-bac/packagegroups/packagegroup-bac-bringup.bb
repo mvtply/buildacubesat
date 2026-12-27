@@ -15,6 +15,7 @@ RDEPENDS:${PN} = " \
     usbutils \
     ethtool \
     memtester \
+    stress-ng \
     v4l-utils \
     media-ctl \
 "

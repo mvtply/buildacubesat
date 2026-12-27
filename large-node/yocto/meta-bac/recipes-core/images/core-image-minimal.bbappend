@@ -21,6 +21,7 @@ ROOTFS_POSTPROCESS_COMMAND += "bac_fix_fstab;"
 
 IMAGE_FEATURES += "ssh-server-openssh"
 IMAGE_FEATURES += "${@'empty-root-password allow-empty-password allow-root-login' if d.getVar('BAC_DEV_IMAGE') == '1' else ''}"
+IMAGE_INSTALL += "${@'packagegroup-bac-bringup' if d.getVar('BAC_DEV_IMAGE') == '1' else ''}"
 
 # poky's default local.conf sets debug-tweaks, which opens root as well.
 inherit features_check

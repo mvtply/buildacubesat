@@ -219,6 +219,10 @@ earlier versions of this guide had one with `empty-root-password`.
 Do not put a board with the development image on a shared network: anyone who reaches it
 logs in as root over SSH, with no password.
 
+A development image also carries the bench tools of `packagegroup-bac-bringup`, such as
+`stress-ng` for load runs and `memtester` for memory. A locked image has only can-utils,
+i2c-tools and libgpiod-tools of them.
+
 The machine is built for RAUC A/B updates (`rauc` in the image, the
 `bac-update-bundle` recipe), hence `meta-rauc` and the `rauc` distro feature. Its
 dev signing keys are gitignored; generate them once:

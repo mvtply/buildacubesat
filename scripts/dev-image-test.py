@@ -15,6 +15,7 @@ IMAGE = os.path.join(LAYER, "recipes-core", "images", "core-image-minimal.bbappe
 BUNDLE = os.path.join(LAYER, "recipes-bac", "rauc-rpi", "bac-update-bundle.bb")
 GDS = os.path.join(ROOT, "large-node", "fprime", "BacSbc", "fprime-gds.yml")
 SUM = os.path.join(ROOT, "large-node", "docs", "BAC-SBC-SUM-001.md")
+BENCH = os.path.join(LAYER, "recipes-bac", "packagegroups", "packagegroup-bac-bringup.bb")
 ROOT_FEATURES = {"empty-root-password", "allow-empty-password", "allow-root-login"}
 OPENS_ROOT = ROOT_FEATURES | {"debug-tweaks"}
 
@@ -75,6 +76,16 @@ gds = "\n".join(line for line in read(GDS).splitlines() if not line.lstrip().sta
 binds = dict(re.findall(r"^  (ip-address|gui-addr): (\S+)$", gds, flags=re.M))
 if binds != {"ip-address": "127.0.0.1", "gui-addr": "127.0.0.1"} or "0.0.0.0" in gds:
     wrong.append(f"fprime-gds.yml must bind the link and the GUI to 127.0.0.1, not {binds}")
+installs = re.findall(r'^IMAGE_INSTALL \+= "(.*)"$', image, flags=re.M)
+bench = {dev: "packagegroup-bac-bringup" in " ".join(expand(value, dev) for value in installs).split() for dev in "01"}
+if bench != {"0": False, "1": True} or image.count("packagegroup-bac-bringup") != 1:
+    wrong.append(f"the bench tools must come with a development image and only with it, found {bench}")
+if not {"memtester", "stress-ng"} <= set(read(BENCH).split()):
+    wrong.append("the bench tools must have memtester and stress-ng")
+for path in glob.glob(os.path.join(LAYER, "**", "*"), recursive=True):
+    if os.path.isfile(path) and path not in (IMAGE, BENCH) \
+            and {"packagegroup-bac-bringup", "stress-ng"} & set(re.findall(r"[a-z-]+", read(path))):
+        wrong.append(f"{os.path.relpath(path, ROOT)} must leave the bench tools to BAC_DEV_IMAGE")
 
 for case in wrong:
     print(f"wrong: {case}")
