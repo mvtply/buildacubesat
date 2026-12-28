@@ -78,7 +78,7 @@ Proposal. A single file (`bac-2u.yaml`, location to be decided) with these param
 | Radio | UHF 436 MHz, 32 dBm, GFSK 50 kbit/s (TN-002 analysis), LR2021 with 436 MHz, SF7 and 0 dBm as placeholders, S band 100 kbit/s for the payload (TN-003) | TN-002, TN-003, `Kconfig` | Air profile (#207), UHF antenna (TN-002 assumes a turnstile) |
 | Antennas | S band crossed patch on the camera face, RHCP | `rf/antenna/s-band-cross-patch` | Pattern of the UHF antenna |
 | Station | Bern, X-Quad with rotator, 300 K, margin of +1.7 dB at 10° | TN-002 §4.3 | Other stations |
-| Orbit | Planning at 450 km sun synchronous, launch NET 2035 in the SDD | TN-002, TN-003, SDD | The real orbit depends on the launcher. Study an ISS like orbit and a sun synchronous one |
+| Orbit | Reference 525 km sun synchronous at 97.5°, LTAN 10:30 assumed, with 450 km (shortest life) and 600 km (most dose, longest life) as bounds; launch no later than 2035 (#336) | #336, `results/orbit_stats.txt`, SDD | The real orbit depends on the launcher. Study an ISS like orbit and a sun synchronous one |
 | Time | STM32 RTC in the EPS, CM5 RTC with a cell, timesyncd time saved in /data, distribution on port 10 every 600 ticks and never before 2024 | `roci_rtc_stm32.c`, SBC SDD, `CspBridge.cpp` | Measured drift of both RTCs |
 | Watchdogs | TPS3813 (PC13 every 2.5 s), U203 with 20 s, `bac-sbc.service` with WatchdogSec 20 s and a reboot after three crashes in 5 min | `watchdog.c`, SBC SDD, systemd unit | |
 | ADCS | BNO086 IMU, magnetorquer only a placeholder (`adcs/magnetorquer-placeholder-XY/2U`) | bac-hardware | Flight actuators and sensors |

@@ -1,6 +1,6 @@
 # 2U simulation: first round of results
 
-December 1, 2026, on the lab server, updated on December 3 with the reference configuration of the demo mission, the charge window of the charger and a thermal model with the battery pack, and on December 7 with the finish of each face, plan A (the CM5 warming the pack through a heatsink), payload duty cycles, the hot side and the EPS firmware of `main` with #306, and on December 10 with the sweep of the joint between the split heat sink and the EPS bay that #313 asks for, and on December 13 with the sweep of the cradles that the review of #322 asks for. The plan is in [`PLAN.md`](PLAN.md), and [`README.md`](README.md) says how to run everything again.
+December 1, 2026, on the lab server, updated on December 3 with the reference configuration of the demo mission, the charge window of the charger and a thermal model with the battery pack, and on December 7 with the finish of each face, plan A (the CM5 warming the pack through a heatsink), payload duty cycles, the hot side and the EPS firmware of `main` with #306, and on December 10 with the sweep of the joint between the split heat sink and the EPS bay that #313 asks for, and on December 13 with the sweep of the cradles that the review of #322 asks for, and on December 17 with the reference orbit of #336, 525 km sun synchronous, next to the 450 km of TN-002, which stays as its low bound. The plan is in [`PLAN.md`](PLAN.md), and [`README.md`](README.md) says how to run everything again.
 
 ## How to view
 
@@ -11,9 +11,9 @@ December 1, 2026, on the lab server, updated on December 3 with the reference co
     - a globe with the orbit, the shadow of the Earth at the simulated time and the line to Bern during passes
     - the 2U in 3D, tumbling, with arrows to the Sun, the Earth and Bern and the power of each face
     - the charts, synchronized with the clock
-    - the comparison of the 39 scenarios and a table with them and the 81 study runs, which the run list names
+    - the comparison of the 58 scenarios and a table with them and the 81 study runs, which the run list names
   - Pick the scenario at the top. The timeline of the globe drives everything else.
-- **Vizard.** `build/out/vizard-sso450/bac2u_sso450.bin` holds 6 h of the sun synchronous orbit. Vizard is the 3D viewer of Basilisk, under the ISC license, and can be downloaded from the AVS Lab site.
+- **Vizard.** `build/out/vizard-sso525/bac2u_sso525.bin` holds 6 h of the reference orbit. Vizard is the 3D viewer of Basilisk, under the ISC license, and can be downloaded from the AVS Lab site.
 
 ## What was simulated
 
@@ -26,8 +26,9 @@ December 1, 2026, on the lab server, updated on December 3 with the reference co
 - Values that come from a measurement, a datasheet or a project document say so.
 - The rest are assumptions, namely the loads, the full panel, the battery curve, the thermal model and the battery heater.
 
-**Two orbits**
-- Sun synchronous at 450 km with a 10:30 crossing, the TN-002 orbit.
+**Three orbits**
+- Sun synchronous at 525 km and 97.5°, the ascending node at 10:30 local time, the reference orbit of all tools (#336).
+- Sun synchronous at 450 km with the same crossing, the TN-002 orbit, the low bound of the reference orbit, with the shortest life and the longest eclipses of the two. The study runs stay on it.
 - An orbit like the ISS one, at 410 km and 51.6°.
 
 **Two panel sets**
@@ -58,15 +59,16 @@ December 1, 2026, on the lab server, updated on December 3 with the reference co
 - Passes with LOW_POWER (`low_power`), which enters at 7.30 V and leaves at 7.55 V.
 - Sleep (`sleep`), the previous one with the MCUs sleeping between tasks.
 
-Each policy also runs with the battery heater on the v1 panel. That makes 30 scenarios of 7 days and 9 seasons of 60 days, all with the finish as built, and 81 study runs of 7 days for the finishes, the coupling of the pack, plan A, the hot side and the joint and the cradles of the split heat sink. [`run_all.sh`](run_all.sh) runs all of them, and their summaries are in [`results/`](results/).
+Each policy also runs with the battery heater on the v1 panel. That makes 45 scenarios of 7 days and 13 seasons of 60 days, all with the finish as built, and 81 study runs of 7 days on the 450 km orbit for the finishes, the coupling of the pack, plan A, the hot side and the joint and the cradles of the split heat sink. [`run_all.sh`](run_all.sh) runs all of them, and their summaries are in [`results/`](results/).
 
 ## Fidelity
 
-- **Basilisk against Skyfield.** Two independent propagators, starting from the same state, agree over 7 days on the sun synchronous orbit.
+- **Basilisk against Skyfield.** Two independent propagators, starting from the same state, agree over 7 days on the 450 km sun synchronous orbit.
   - 215 eclipse entries and exits (107 eclipses). The mean difference per day is between −5.1 s and −0.2 s, and the largest is 10.1 s, which is the sampling step.
   - 80 rises and sets at 0° (40 passes). The mean difference per day is between −4.5 s and −0.6 s. The largest is 23.7 s, because near the horizon the elevation changes slowly and the 10 s sampling weighs more.
   - The ISS like orbit gives the same picture, with 217 eclipse entries and exits and 88 rises and sets.
 - **Passes over Bern at 450 km.** 3.3 per day and 17.2 min of contact above 10°. TN-002 computed 3.4 and 18.1 min with another tool.
+- **The reference orbit at 525 km** gives the same picture against Skyfield, with 212 eclipse entries and exits, a mean difference per day between −4.5 s and 0.0 s and at most 10.0 s, and 84 rises and sets at 0°, with means between −3.6 s and −0.4 s. The largest is 38.9 s, for the same reason as above. Over Bern it gives 3.7 passes per day and 21.7 min of contact above 10°.
 - **UHF.** The useful rate was fitted to reproduce the 3221 kB per day of TN-002. The simulation gave 3064 kB per day, with the CM5 on in every pass.
 
 ## Energy results
@@ -75,18 +77,30 @@ All runs below take the finish as built unless the table says otherwise.
 
 | Scenario (7 days) | Mean generation | Panels could give | Mean load | Minimum charge | UVLO trips | Hours in UVLO | Charging suspended | CM5 per day | Data per day |
 |---|---|---|---|---|---|---|---|---|---|
-| SSO, v1, today's firmware | 0.02 W | 1.24 W | 0.17 W | 21% | 1 | 160 of 168 | 98% | 1.2 h | 0.0 MB |
-| SSO, v1, MCUs only | 0.02 W | 1.24 W | 0.17 W | 20% | 1 | 115 of 168 | 98% | 0.0 h | 0.0 MB |
-| SSO, v1, CM5 during passes | 0.02 W | 1.24 W | 0.16 W | 23% | 1 | 133 of 168 | 98% | 0.3 h | 0.8 MB |
-| SSO, v1, with LOW_POWER | 0.02 W | 1.24 W | 0.17 W | 20% | 1 | 118 of 168 | 98% | 0.2 h | 0.5 MB |
-| SSO, v1, sleep | 0.02 W | 1.24 W | 0.17 W | 20% | 1 | 24 of 168 | 98% | 0.4 h | 1.3 MB |
-| SSO, v1, today's firmware, heater | 0.08 W | 1.24 W | 0.22 W (heater 0.03) | 22% | 1 | 158 of 168 | 94% | 1.4 h | 0.1 MB |
-| SSO, v1, MCUs only, heater | 1.07 W | 1.24 W | 1.22 W (heater 0.76) | 21% | 1 | 23 of 168 | 14% | 0.0 h | 0.0 MB |
-| SSO, v1, CM5 during passes, heater | 0.53 W | 1.24 W | 0.67 W (heater 0.36) | 22% | 1 | 97 of 168 | 58% | 0.6 h | 1.8 MB |
-| SSO, v1, with LOW_POWER, heater | 1.24 W | 1.24 W | 1.37 W (heater 0.89) | 29% | 0 | 0 of 168 | 0% | 0.4 h | 1.0 MB |
-| SSO, v1, sleep, heater | 1.24 W | 1.24 W | 1.26 W (heater 0.90) | 64% | 0 | 0 of 168 | 0% | 1.5 h | 4.6 MB |
-| SSO, full, today's firmware | 0.04 W | 2.27 W | 0.18 W | 21% | 1 | 159 of 168 | 98% | 1.3 h | 0.0 MB |
-| SSO, full, CM5 during passes | 0.03 W | 2.27 W | 0.19 W | 20% | 1 | 127 of 168 | 99% | 0.4 h | 0.9 MB |
+| SSO 525, v1, today's firmware | 0.02 W | 1.26 W | 0.17 W | 21% | 1 | 160 of 168 | 98% | 1.2 h | 0.1 MB |
+| SSO 525, v1, MCUs only | 0.02 W | 1.26 W | 0.17 W | 20% | 1 | 115 of 168 | 98% | 0.0 h | 0.0 MB |
+| SSO 525, v1, CM5 during passes | 0.02 W | 1.26 W | 0.16 W | 23% | 1 | 134 of 168 | 98% | 0.3 h | 1.0 MB |
+| SSO 525, v1, with LOW_POWER | 0.02 W | 1.26 W | 0.17 W | 20% | 1 | 116 of 168 | 98% | 0.2 h | 0.6 MB |
+| SSO 525, v1, sleep | 0.02 W | 1.26 W | 0.17 W | 20% | 1 | 22 of 168 | 98% | 0.4 h | 1.3 MB |
+| SSO 525, v1, today's firmware, heater | 0.08 W | 1.26 W | 0.22 W (heater 0.03) | 22% | 1 | 158 of 168 | 94% | 1.4 h | 0.1 MB |
+| SSO 525, v1, MCUs only, heater | 1.26 W | 1.26 W | 1.39 W (heater 0.86) | 27% | 0 | 0 of 168 | 0% | 0.0 h | 0.0 MB |
+| SSO 525, v1, CM5 during passes, heater | 0.53 W | 1.26 W | 0.68 W (heater 0.34) | 23% | 1 | 98 of 168 | 58% | 0.7 h | 2.1 MB |
+| SSO 525, v1, with LOW_POWER, heater | 1.26 W | 1.26 W | 1.35 W (heater 0.86) | 40% | 0 | 0 of 168 | 0% | 0.4 h | 1.3 MB |
+| SSO 525, v1, sleep, heater | 1.26 W | 1.26 W | 1.27 W (heater 0.87) | 69% | 0 | 0 of 168 | 0% | 1.6 h | 5.8 MB |
+| SSO 525, full, today's firmware | 0.04 W | 2.31 W | 0.19 W | 21% | 1 | 159 of 168 | 98% | 1.3 h | 0.1 MB |
+| SSO 525, full, CM5 during passes | 0.03 W | 2.31 W | 0.19 W | 20% | 1 | 129 of 168 | 98% | 0.4 h | 1.3 MB |
+| SSO 450, v1, today's firmware | 0.02 W | 1.24 W | 0.17 W | 21% | 1 | 160 of 168 | 98% | 1.2 h | 0.0 MB |
+| SSO 450, v1, MCUs only | 0.02 W | 1.24 W | 0.17 W | 20% | 1 | 115 of 168 | 98% | 0.0 h | 0.0 MB |
+| SSO 450, v1, CM5 during passes | 0.02 W | 1.24 W | 0.16 W | 23% | 1 | 133 of 168 | 98% | 0.3 h | 0.8 MB |
+| SSO 450, v1, with LOW_POWER | 0.02 W | 1.24 W | 0.17 W | 20% | 1 | 118 of 168 | 98% | 0.2 h | 0.5 MB |
+| SSO 450, v1, sleep | 0.02 W | 1.24 W | 0.17 W | 20% | 1 | 24 of 168 | 98% | 0.4 h | 1.3 MB |
+| SSO 450, v1, today's firmware, heater | 0.08 W | 1.24 W | 0.22 W (heater 0.03) | 22% | 1 | 158 of 168 | 94% | 1.4 h | 0.1 MB |
+| SSO 450, v1, MCUs only, heater | 1.07 W | 1.24 W | 1.22 W (heater 0.76) | 21% | 1 | 23 of 168 | 14% | 0.0 h | 0.0 MB |
+| SSO 450, v1, CM5 during passes, heater | 0.53 W | 1.24 W | 0.67 W (heater 0.36) | 22% | 1 | 97 of 168 | 58% | 0.6 h | 1.8 MB |
+| SSO 450, v1, with LOW_POWER, heater | 1.24 W | 1.24 W | 1.37 W (heater 0.89) | 29% | 0 | 0 of 168 | 0% | 0.4 h | 1.0 MB |
+| SSO 450, v1, sleep, heater | 1.24 W | 1.24 W | 1.26 W (heater 0.90) | 64% | 0 | 0 of 168 | 0% | 1.5 h | 4.6 MB |
+| SSO 450, full, today's firmware | 0.04 W | 2.27 W | 0.18 W | 21% | 1 | 159 of 168 | 98% | 1.3 h | 0.0 MB |
+| SSO 450, full, CM5 during passes | 0.03 W | 2.27 W | 0.19 W | 20% | 1 | 127 of 168 | 99% | 0.4 h | 0.9 MB |
 
 "Panels could give" is what the panels deliver after the charger while it charges, and the mean generation is what they did deliver. Every run starts at 70% charge, so a minimum of 70% means the charge never fell below the start. The mean load includes the hours in UVLO, when the 2U draws 2 mW.
 
@@ -94,18 +108,33 @@ Seasons of 60 days with the v1 panel:
 
 | Season (60 days, v1) | Mean generation | Mean load | Minimum charge | End charge | UVLO trips | Hours in UVLO | Charging suspended | Pack after day 1 |
 |---|---|---|---|---|---|---|---|---|
-| SSO, with LOW_POWER | 0.00 W | 0.02 W | 15% | 15% | 1 | 1390 | 100% | −12.2 °C |
-| SSO, with LOW_POWER, heater | 0.20 W | 0.22 W (heater 0.15) | 18% | 18% | 1 | 1205 | 84% | −9.5 °C |
-| SSO, sleep | 0.00 W | 0.02 W | 15% | 15% | 1 | 1296 | 100% | −12.2 °C |
-| SSO, sleep, heater | 1.22 W | 1.22 W (heater 0.93) | 40% | 45% | 0 | 0 | 0% | 6.5 °C |
+| SSO 525, with LOW_POWER | 0.00 W | 0.02 W | 15% | 15% | 1 | 1388 | 100% | −11.6 °C |
+| SSO 525, with LOW_POWER, heater | 0.47 W | 0.49 W (heater 0.33) | 20% | 20% | 1 | 898 | 62% | −5.1 °C |
+| SSO 525, sleep | 0.00 W | 0.02 W | 15% | 15% | 1 | 1294 | 100% | −11.6 °C |
+| SSO 525, sleep, heater | 1.23 W | 1.24 W (heater 0.90) | 40% | 53% | 0 | 0 | 0% | 6.5 °C |
+| SSO 450, with LOW_POWER | 0.00 W | 0.02 W | 15% | 15% | 1 | 1390 | 100% | −12.2 °C |
+| SSO 450, with LOW_POWER, heater | 0.20 W | 0.22 W (heater 0.15) | 18% | 18% | 1 | 1205 | 84% | −9.5 °C |
+| SSO 450, sleep | 0.00 W | 0.02 W | 15% | 15% | 1 | 1296 | 100% | −12.2 °C |
+| SSO 450, sleep, heater | 1.22 W | 1.22 W (heater 0.93) | 40% | 45% | 0 | 0 | 0% | 6.5 °C |
 | ISS, with LOW_POWER | 0.17 W | 0.12 W | 17% | 18% | 2 | 1217 | 91% | −10.1 °C |
 | ISS, with LOW_POWER, heater | 0.55 W | 0.50 W (heater 0.26) | 20% | 21% | 2 | 898 | 61% | −5.0 °C |
 | ISS, sleep | 0.17 W | 0.09 W | 18% | 18% | 2 | 1029 | 91% | −10.1 °C |
 | ISS, sleep, heater | 1.31 W | 1.16 W (heater 0.83) | 41% | 54% | 0 | 0 | 0% | 6.4 °C |
 
-**The finishes.** The week with the CM5 during passes on the sun synchronous orbit with each finish of `bac2u.json`, where α/ε is the ratio of absorptivity to emissivity over the whole outer surface. The uniform surface of the first round gives the numbers of December 3.
+**The reference orbit at 525 km against the 450 km of TN-002.**
+- The higher orbit has a period of 95.1 min against 93.6 min, and its eclipse lasts at most 34.7 min against 35.0 min. So the panels could give 1.26 W against 1.24 W.
+- Bern sees it 3.7 times a day for 21.7 min above 10°, against 3.3 times and 17.2 min. With the heater and sleep the 2U brings down 5.8 MB a day against 4.6 MB.
+- Without a heater the weeks run as they do at 450 km. The structure averages −11.0 °C after day 1 with the CM5 during passes, against −11.7 °C. Charging stops after 2.6 to 3.0 h, and every week ends in UVLO: today's firmware after 8.5 h, the CM5 during passes after 33.5 h, LOW_POWER after 51.6 h, the MCUs alone after 53.0 h and sleep after 6.1 days.
+- With the heater the higher orbit gives more margin.
+  - LOW_POWER and sleep close the week at 40% and 69% at the lowest, against 29% and 64%.
+  - The MCUs alone close the week too, at 27%, where at 450 km they reach UVLO after 144.6 h.
+  - The CM5 during passes still reaches UVLO after 70.5 h.
+  - Over 60 days, LOW_POWER reaches UVLO after 22.6 days against 9.8 days. Sleep ends at 53% against 45%.
+- So the points below hold at 525 km too, with somewhat more margin for the heater. They come from the 450 km runs, the low bound, where the study runs stay.
 
-| SSO, v1, CM5 during passes, 7 days | α/ε | Structure after day 1 | Pack after day 1 | Charging suspended | Hours in UVLO | Heater | Minimum charge |
+**The finishes.** The week with the CM5 during passes on the 450 km sun synchronous orbit with each finish of `bac2u.json`, where α/ε is the ratio of absorptivity to emissivity over the whole outer surface. The uniform surface of the first round gives the numbers of December 3.
+
+| SSO 450, v1, CM5 during passes, 7 days | α/ε | Structure after day 1 | Pack after day 1 | Charging suspended | Hours in UVLO | Heater | Minimum charge |
 |---|---|---|---|---|---|---|---|
 | uniform surface of the first round | 0.88 | −7.6 °C | −7.6 °C | 98% | 133 | none | 23% |
 | uniform surface of the first round, heater | 0.88 | −7.4 °C | 2.7 °C | 23% | 40 | 0.52 W | 22% |
@@ -119,7 +148,7 @@ Seasons of 60 days with the v1 panel:
 
 **The coupling of the pack** to the structure, as built, with the heater:
 
-| SSO, v1, heater, as built, 7 days | Pack after day 1 | Charging suspended | Hours in UVLO | Heater | Minimum charge |
+| SSO 450, v1, heater, as built, 7 days | Pack after day 1 | Charging suspended | Hours in UVLO | Heater | Minimum charge |
 |---|---|---|---|---|---|
 | coupling 0.02 W/K, CM5 during passes | 6.5 °C | 0% | 0 | 0.36 W | 70% |
 | coupling 0.02 W/K, sleep | 6.5 °C | 0% | 0 | 0.36 W | 70% |
@@ -128,9 +157,9 @@ Seasons of 60 days with the v1 panel:
 | coupling 0.10 W/K, CM5 during passes | −11.4 °C | 84% | 142 | 0.22 W | 21% |
 | coupling 0.10 W/K, sleep | −9.2 °C | 73% | 123 | 0.41 W | 20% |
 
-**Plan A and the payload**, on the sun synchronous orbit with LOW_POWER and no heater. The CM5 heat is what the CM5 drew on average over the week, and it all becomes heat in the CM5 node.
+**Plan A and the payload**, on the 450 km sun synchronous orbit with LOW_POWER and no heater. The CM5 heat is what the CM5 drew on average over the week, and it all becomes heat in the CM5 node.
 
-| SSO, v1, LOW_POWER, no heater, 7 days | CM5 per day | CM5 heat | Pack after day 1 | Pack | CM5 node max | Charging suspended | Hours in UVLO | Minimum charge | Data per day |
+| SSO 450, v1, LOW_POWER, no heater, 7 days | CM5 per day | CM5 heat | Pack after day 1 | Pack | CM5 node max | Charging suspended | Hours in UVLO | Minimum charge | Data per day |
 |---|---|---|---|---|---|---|---|---|---|
 | passes only, no plan A | 0.2 h | 0.03 W | −11.6 °C | −13 to 15 °C |  | 98% | 118 | 20% | 0.5 MB |
 | passes only, plan A 0.1 W/K | 0.2 h | 0.03 W | −11.6 °C | −15 to 17 °C | 27 °C | 99% | 118 | 20% | 0.5 MB |
@@ -148,7 +177,7 @@ Seasons of 60 days with the v1 panel:
 
 The same with the battery heater:
 
-| SSO, v1, LOW_POWER, heater, CM5 task 25%, 7 days | Heater | CM5 per day | Pack after day 1 | CM5 node max | Charging suspended | Hours in UVLO | Minimum charge | Data per day |
+| SSO 450, v1, LOW_POWER, heater, CM5 task 25%, 7 days | Heater | CM5 per day | Pack after day 1 | CM5 node max | Charging suspended | Hours in UVLO | Minimum charge | Data per day |
 |---|---|---|---|---|---|---|---|---|
 | passes only, no plan A | 0.89 W | 0.4 h | 6.5 °C |  | 0% | 0 | 29% | 1.0 MB |
 | task 25%, no plan A | 0.89 W | 0.7 h | 6.5 °C |  | 0% | 0 | 27% | 0.3 MB |
@@ -165,9 +194,9 @@ The same with the battery heater:
 | plan A 1.0 W/K | 38 | 23 °C | 49.0 °C | 52 °C | 0.9 h | 0 | 41% | 5.0 h |
 | plan A 1.0 W/K, pack and CM5 insulated | 38 | 25 °C | 79.1 °C | 83 °C | 58.4 h | 0 | 40% | 2.9 h |
 
-**The split heat sink and its joint to the EPS bay**, the sweep #313 asks for. With `thermal.heatsink` the CM5 with its carrier (57 J/K), the heat sink (204.4 J/K, copper upper part and anodised lower part as one node) and the EPS bay (84.7 J/K) are nodes of their own, and the SoC is a node without heat capacity under its pad. The values are those of the TVAC model of the same parts (`tvac.json` of #318): 4.9 W/K through the four cradles into the pack, 1.59 W/K from the SoC and 1.08 W/K from the RAM and PMIC into the lower part, 1.47 W/K from the bay into the rails, and 0.1 W/K from the CM5 carrier into the structure as RD-20 has it, or 0.02 W/K for a carrier insulated from the structure. The SoC takes 70% of the CM5 power, an assumption. The joint between the upper part and the bay goes from 0.05 to 5 W/K. Apiezon H over its 1503.8 mm² would put it at about 3 W/K and above, and a bare joint at 0.3 to 3 W/K. Insulating washers at the four bolts with a gap elsewhere give 0.03 to 0.08 W/K, and the bolts carry 0.05 to 0.1 W/K in A2 steel in parallel, so an insulated joint sits at 0.08 to 0.18 W/K with A2 bolts and at about 0.055 to 0.13 W/K with titanium; the 0.05 W/K point needs titanium bolts and insulating bushings. Each week runs with the heater and a CM5 task of 25% of each orbit, the cold side on the sun synchronous orbit as built (α/ε 0.81), the hot side on `iss_hot` with bare ENIG (α/ε 1.03) and the CM5 at 6.7 W. The values below are taken while the EPS is on, from the third hour on, since UVLO turns off the heater, the CM5 and charging; the pack gives the minimum, mean and maximum of its coldest or hottest whole orbit.
+**The split heat sink and its joint to the EPS bay**, the sweep #313 asks for. With `thermal.heatsink` the CM5 with its carrier (57 J/K), the heat sink (204.4 J/K, copper upper part and anodised lower part as one node) and the EPS bay (84.7 J/K) are nodes of their own, and the SoC is a node without heat capacity under its pad. The values are those of the TVAC model of the same parts (`tvac.json` of #318): 4.9 W/K through the four cradles into the pack, 1.59 W/K from the SoC and 1.08 W/K from the RAM and PMIC into the lower part, 1.47 W/K from the bay into the rails, and 0.1 W/K from the CM5 carrier into the structure as RD-20 has it, or 0.02 W/K for a carrier insulated from the structure. The SoC takes 70% of the CM5 power, an assumption. The joint between the upper part and the bay goes from 0.05 to 5 W/K. Apiezon H over its 1503.8 mm² would put it at about 3 W/K and above, and a bare joint at 0.3 to 3 W/K. Insulating washers at the four bolts with a gap elsewhere give 0.03 to 0.08 W/K, and the bolts carry 0.05 to 0.1 W/K in A2 steel in parallel, so an insulated joint sits at 0.08 to 0.18 W/K with A2 bolts and at about 0.055 to 0.13 W/K with titanium; the 0.05 W/K point needs titanium bolts and insulating bushings. Each week runs with the heater and a CM5 task of 25% of each orbit, the cold side on the 450 km sun synchronous orbit as built (α/ε 0.81), the hot side on `iss_hot` with bare ENIG (α/ε 1.03) and the CM5 at 6.7 W. The values below are taken while the EPS is on, from the third hour on, since UVLO turns off the heater, the CM5 and charging; the pack gives the minimum, mean and maximum of its coldest or hottest whole orbit.
 
-| Cold side, SSO, as built, heater, CM5 task 25%, 7 days | CM5 carrier to structure | Charging stops | UVLO after | Heater while on | Pack, coldest orbit while on | CM5 heat while on | Into the cells | Into the bay | CM5 carrier into the structure |
+| Cold side, SSO 450, as built, heater, CM5 task 25%, 7 days | CM5 carrier to structure | Charging stops | UVLO after | Heater while on | Pack, coldest orbit while on | CM5 heat while on | Into the cells | Into the bay | CM5 carrier into the structure |
 |---|---|---|---|---|---|---|---|---|---|
 | joint 0.05 W/K | 0.1 W/K | 4.5 h | 16.6 h | 1.74 W (87%) | −0.3 / 2.8 / 5.9 °C | 0.35 W | −1.20 W | 0.51 W | 1.02 W |
 | joint 0.1 W/K | 0.1 W/K | 2.9 h | 13.0 h | 1.76 W (88%) | −1.4 / 3.3 / 8.3 °C | 0.39 W | −1.30 W | 0.81 W | 0.84 W |
@@ -205,7 +234,7 @@ The CM5 heat is what the CM5 drew on average while the EPS was on, and the three
 
 **The cradles between the pack and the heat sink**, the sweep the review of #322 asks for, with the joint at 0.1 W/K and the CM5 carrier insulated at 0.02 W/K, where the joint sweep points. `thermal.heatsink.cradle_W_K` goes from 0 to 2 W/K, below the 4.9 W/K of the four cradles of TGP 3500ULM that the joint sweep took, whose run closes each table, and the pack stays on the bay at the 0.05 W/K of `battery_coupling_W_K`. For scale, PEEK at about 0.25 W/(m K) in place of the 1.5 mm pads gives about 0.6 W/K for the four cradles, and the PEEK inserts of the TVAC article pass 0.015 to 0.08 W/K for all eight zones where the cradles press the dummies against them (`tvac.json`). The columns are those of the joint sweep. As the cradles open the EPS stays on longer, so the CM5 heat while on averages over more hours of a task that LOW_POWER sheds, though the CM5 runs longer in all, 5.3 h in the week at 0 W/K against 3.4 h at 4.9 W/K.
 
-| Cold side, SSO, as built, heater, CM5 task 25%, 7 days, joint 0.1 W/K, CM5 carrier insulated | Charging stops | UVLO after | Heater while on | Pack, coldest orbit while on | CM5 heat while on | Into the cells | Into the bay | CM5 carrier into the structure |
+| Cold side, SSO 450, as built, heater, CM5 task 25%, 7 days, joint 0.1 W/K, CM5 carrier insulated | Charging stops | UVLO after | Heater while on | Pack, coldest orbit while on | CM5 heat while on | Into the cells | Into the bay | CM5 carrier into the structure |
 |---|---|---|---|---|---|---|---|---|
 | cradles 0 W/K | never | none, 34% at the lowest | 0.87 W (44%) | 5.0 / 6.6 / 8.0 °C | 0.07 W | 0.00 W | 0.05 W | 0.02 W |
 | cradles 0.002 W/K | never | none, 25% at the lowest | 0.90 W (45%) | 4.9 / 6.5 / 8.0 °C | 0.07 W | −0.03 W | 0.08 W | 0.03 W |

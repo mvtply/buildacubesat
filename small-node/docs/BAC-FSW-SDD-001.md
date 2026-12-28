@@ -139,7 +139,7 @@ The Build a CubeSat project develops a 2U CubeSat for Low Earth Orbit (LEO) depl
 | Form Factor | 2U (227 x 100 x 100 mm) |
 | Mass Budget | ≤ 2.66 kg (per CDS Rev. 14.1 for 2U) |
 | Target Orbit | LEO |
-| Launch Target | NET 2035 |
+| Launch Target | No later than 2035 |
 | Primary Payload | Dual camera imaging (Raspberry Pi cameras) |
 | Primary Comms | UHF LoRa (868 MHz, SF12, BW 125 kHz) |
 | Secondary Comms | LTE (Blues Wireless Notecard) |
@@ -1539,6 +1539,7 @@ Sent as a `bac_cmd_msg` (cmd_id, target_node, seq, 16-byte payload) and answered
 | 0.4.8 | 2026-12-07 | G. Ito | Appendix A housekeeping packet: the board temperature in 0.1 °C (`mcu_temp_dC` and `imu_temp_dC`, #297), and `sensor_stale` in its last reserved byte, set when a sensor read fails and its field repeats the last good reading (#303). |
 | 0.4.9 | 2026-12-08 | G. Ito | Section 5.5: on a bus that acknowledges nothing each CAN frame of a CSP send waits at most `CONFIG_ROCI_CSP_CAN_TX_TIMEOUT_MS` (#253), a frame given up on goes out once the bus acknowledges again, and a failed send counts twice in `can_err_count`. Section 9.4: that bound on the sender thread of the FDIR and power alerts. Appendix A: the interface the CAN counters come from. |
 | 0.4.10 | 2026-12-16 | G. Ito | Section 3.2: HkCollector also reads the CM5's CPU temperature from thermal zone 0 into `cpuTemp`, in tenths of a degree (#334). |
+| 0.4.11 | 2026-12-19 | M. Imboden | Section 2: Launch Target "No later than 2035" in place of "NET 2035" (#336). |
 | 0.4.12 | 2026-12-24 | Haniyeh Budaqi | bacBus signal allocation: SAFE_MODE boots low and A_PAYLOAD_EN boots according to the CM5 role; both are EPS outputs (#335). |
 | 0.4.13 | 2026-12-26 | G. Ito | Sections 3.5, 4.1, 7.3 and 9.4: SAFE keeps 3V3_MAIN on, and 5V_MAIN too while the CM5 is the OBC, unless 5V_MAIN is the rail that failed (#348). Section 7.3: the EPS firmware starts in NOMINAL. bacBus signal allocation and section 3.5: what EPS_OK says in SAFE. Section 9.4: `EXIT_SAFE` with a rail still bad starts its retries again. |
 

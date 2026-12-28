@@ -3,7 +3,7 @@
 UVLO, passes over Bern, UHF and S band downlink and a thermal model of the structure and the battery pack, in 10 s
 steps.
 
-    python bac2u_sim.py --orbit sso450 --panels v1 --policy low_power --days 7 --patch SPHERE.csv --out DIR [--heater]
+    python bac2u_sim.py --orbit sso525 --panels v1 --policy low_power --days 7 --patch SPHERE.csv --out DIR [--heater]
         [--finish NAME] [--cm5-duty FRACTION] [--set KEY=VALUE]... [--label TEXT]
 
 Policies (model.POLICIES): current_fw keeps the CM5 on with no load shedding, like the firmware today; mcus_only never
@@ -434,7 +434,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--config", default=str(HERE / "bac2u.json"))
     ap.add_argument("--patch", default=str(PATCH), help="far field sphere CSV of the S band patch, from bac-hardware")
-    ap.add_argument("--orbit", default="sso450")
+    ap.add_argument("--orbit", default="sso525")
     ap.add_argument("--panels", default="v1")
     ap.add_argument("--policy", default="low_power", choices=m.POLICIES)
     ap.add_argument("--days", type=float, default=3.0)

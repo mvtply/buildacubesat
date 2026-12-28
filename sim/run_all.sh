@@ -38,15 +38,14 @@ one() {  # tag orbit panels policy days att_hours [bac2u_sim.py options]
 export -f sim one
 scenarios() {  # one line per run: tag orbit panels policy days att_hours [bac2u_sim.py options]
     local o p pol
-    echo "sso450-v1-low_power-60d sso450 v1 low_power 60 0"
-    echo "iss-v1-low_power-60d iss v1 low_power 60 0"
+    for o in sso525 sso450 iss; do for pol in low_power sleep; do
+        echo "$o-v1-$pol-60d $o v1 $pol 60 0"
+    done; done
     echo "iss-full-cm5_passes-60d iss full cm5_passes 60 0"
-    echo "sso450-v1-sleep-60d sso450 v1 sleep 60 0"
-    echo "iss-v1-sleep-60d iss v1 sleep 60 0"
-    for o in sso450 iss; do for pol in low_power sleep; do
+    for o in sso525 sso450 iss; do for pol in low_power sleep; do
         echo "$o-v1-$pol-heater-60d $o v1 $pol 60 0 --heater"
     done; done
-    for o in sso450 iss; do for pol in current_fw mcus_only cm5_passes low_power sleep; do
+    for o in sso525 sso450 iss; do for pol in current_fw mcus_only cm5_passes low_power sleep; do
         for p in v1 full; do echo "$o-$p-$pol-7d $o $p $pol 7 24"; done
         echo "$o-v1-$pol-heater-7d $o v1 $pol 7 24 --heater"
     done; done
@@ -116,11 +115,11 @@ task() {
 
 scenarios > build/scenarios.txt
 xargs -P "${BAC_SIM_JOBS:-8}" -L 1 bash -c 'one "$@"' _ < build/scenarios.txt || fail "a scenario"
-sim bac2u_sim.py --orbit sso450 --panels v1 --policy low_power --days 0.25 --att-hours 6 --patch /patch.csv \
-    --out build/out/vizard-sso450 --vizard build/out/vizard-sso450/bac2u_sso450.bin --vizard-step 2 \
-    > build/out/vizard.log 2>&1 && [ -f build/out/vizard-sso450/summary.json ] || fail "the Vizard run"
+sim bac2u_sim.py --orbit sso525 --panels v1 --policy low_power --days 0.25 --att-hours 6 --patch /patch.csv \
+    --out build/out/vizard-sso525 --vizard build/out/vizard-sso525/bac2u_sso525.bin --vizard-step 2 \
+    > build/out/vizard.log 2>&1 && [ -f build/out/vizard-sso525/summary.json ] || fail "the Vizard run"
 echo "RUN vizard rc=0"
-for o in sso450 iss; do
+for o in sso525 sso450 iss; do
     sim xcheck.py "build/out/$o-v1-low_power-7d" "$o" > "build/out/xcheck-$o.log" 2>&1 \
         && [ -f "build/out/$o-v1-low_power-7d/xcheck.json" ] || fail "the cross check of $o"
     echo "XC $o $(tail -n 1 "build/out/xcheck-$o.log")"
@@ -129,9 +128,9 @@ sim export_viewer.py build/out build/viewer-data > build/out/export.log 2>&1 || 
 echo "EXP $(tail -n 1 build/out/export.log)"
 
 mkdir -p results
-for o in sso450 iss; do copy "build/out/$o-v1-low_power-7d/xcheck.json" "results/xcheck-$o.json"; done
+for o in sso525 sso450 iss; do copy "build/out/$o-v1-low_power-7d/xcheck.json" "results/xcheck-$o.json"; done
 while read -r tag _; do copy "build/out/$tag/summary.json" "results/$tag.json"; done < build/scenarios.txt
-copy build/out/vizard-sso450/summary.json results/vizard-sso450.json
+copy build/out/vizard-sso525/summary.json results/vizard-sso525.json
 [ ! -f viewer/data/fsw_eps.js ] || cp viewer/data/fsw_eps.js build/viewer-data/
 rm -rf viewer/data && mv build/viewer-data viewer/data
 echo "ALL END"

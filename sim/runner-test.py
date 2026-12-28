@@ -120,7 +120,7 @@ class RunAll(Runner):
         self.failed(FAKE_FAIL="--out build/out/iss-v1-sleep-60d( |$)")
 
     def test_a_scenario_without_its_summary(self):
-        self.failed(FAKE_EMPTY="--out build/out/sso450-v1-low_power-7d( |$)")
+        self.failed(FAKE_EMPTY="--out build/out/sso525-v1-low_power-7d( |$)")
 
     def test_a_failed_cross_check(self):
         self.failed(FAKE_FAIL="xcheck.py build/out/iss-")
@@ -134,9 +134,9 @@ class RunAll(Runner):
         self.assertTrue(out.rstrip().endswith("ALL END"), out)
         tags = [line.split()[0] for line in (self.sim / "build/scenarios.txt").read_text().splitlines()]
         self.assertEqual(len(tags), len(set(tags)))
-        for tag in tags + ["vizard-sso450"]:
+        for tag in tags + ["vizard-sso525"]:
             self.assertEqual(json.loads((self.sim / "results" / (tag + ".json")).read_text())["tag"], tag)
-        for orbit in ("sso450", "iss"):
+        for orbit in ("sso525", "sso450", "iss"):
             self.assertEqual(json.loads((self.sim / "results" / ("xcheck-%s.json" % orbit)).read_text()),
                              {"orbit": orbit})
         self.assertFalse((self.sim / "results/stale-v1-sleep-7d.json").exists())

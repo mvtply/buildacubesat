@@ -30,7 +30,7 @@ docker build -t bac-sim:local sim
 BAC_HARDWARE=../bac-hardware sim/run_all.sh
 ```
 
-A 7 day scenario takes 2 to 4 min and a 60 day season 20 to 35 min, depending on the machine, so the 39 scenarios and the 81 study runs take one to two hours, six to eight at a time (`BAC_SIM_JOBS`). A 60 day season holds every row in memory and reaches about 3 GB, so eight of them at once need about 24 GB. The runs with the battery heater of `bac2u.json` (`bac2u_sim.py --heater`) carry `heater` in their name.
+A 7 day scenario takes 2 to 4 min and a 60 day season 20 to 35 min, depending on the machine, so the 58 scenarios and the 81 study runs take one to two hours, six to eight at a time (`BAC_SIM_JOBS`). A 60 day season holds every row in memory and reaches about 3 GB, so eight of them at once need about 24 GB. The runs with the battery heater of `bac2u.json` (`bac2u_sim.py --heater`) carry `heater` in their name.
 
 The study runs carry a label in the viewer. They take another finish of `bac2u.json` (`--finish`), another coupling of the pack, plan A with a payload duty cycle (`--cm5-duty` and the conductance `thermal.cm5_path.to_pack_W_K`), or the hot side on the `iss_hot` orbit with the CM5 at 6.7 W. Another 28 sweep the conductance of the joint between the split heat sink and the EPS bay (`thermal.heatsink`) on the cold and the hot side, with the CM5 carrier mounted as RD-20 has it and insulated, and another 22 the conductance of the cradles between the pack and the heat sink, with that joint at 0.1 W/K and the carrier insulated. `--set KEY=VALUE` changes one value of `bac2u.json` for a run, and the summary lists what it changed. `BAC_SIM_CACHE`, `~/.cache/bac-sim` by default, keeps the SPICE kernels and the Skyfield ephemeris the first run downloads. The outputs go to `sim/build/out`, with every 10 s row of a scenario in its `ts.csv`. Every run starts from an empty `sim/build/out`, and if a scenario, the Vizard run, a cross-check or the viewer export fails, `run_all.sh` exits with 1 before `viewer/data` and `results/` change.
 
@@ -45,7 +45,7 @@ cd sim/viewer && python3 -m http.server 8765
 
 On Windows `viewer/open.cmd` does both. The page loads CesiumJS and Three.js from jsDelivr. Opened straight from disk, the browser blocks the Cesium workers and the globe does not show.
 
-`sim/build/out/vizard-sso450/bac2u_sso450.bin` opens in Vizard, the 3D viewer of Basilisk.
+`sim/build/out/vizard-sso525/bac2u_sso525.bin` opens in Vizard, the 3D viewer of Basilisk.
 
 ## The EPS firmware in the loop
 
