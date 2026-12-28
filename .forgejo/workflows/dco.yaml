@@ -5,8 +5,8 @@ name: DCO
 # Every commit in a pull request needs a Signed-off-by line that matches its
 # author (CONTRIBUTING.md, Project & Tooling Guide §2.12). Merge commits and
 # bot commits are skipped. Only commit objects are fetched, so the size of the
-# repository doesn't matter. TOKEN is set on GitHub so private repositories
-# work too; the public Codeberg repositories fetch without it.
+# repository doesn't matter. TOKEN is the token of the run: at busy times
+# Codeberg answers a fetch without a login with a 504.
 
 on:
   pull_request:
@@ -20,6 +20,7 @@ jobs:
           REPO_URL: ${{ github.server_url }}/${{ github.repository }}
           BASE_REF: ${{ github.event.pull_request.base.ref }}
           PR: ${{ github.event.pull_request.number }}
+          TOKEN: ${{ github.token }}
         run: |
           set -eu
           git init -q --bare dco.git
