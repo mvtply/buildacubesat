@@ -1,6 +1,6 @@
 # SBC – Single Board Computer
 
-NASA F Prime (v4.1.1) flight software on Yocto Linux for the Raspberry Pi CM5
+NASA F Prime (v4.1.1-94) flight software on Yocto Linux for the Raspberry Pi CM5
 carrier board.
 
 ## Status
@@ -19,10 +19,11 @@ sends telecommands, time, SYNC and parameter reads down to the nodes;
 temperature, and
 `CamCapture` takes stills from the CSI cameras and stores them on the
 persistent partition for downlink through `Svc::FileDownlink`. The components
-have unit tests on the native target. Remaining items: `can0` bring-up on the
-real BAC carrier (the stock CM4 IO board has no MCP251863), imaging on a real
-camera, and the space to ground link itself
-([BAC-SBC-TN-002](docs/BAC-SBC-TN-002.md)).
+have unit tests on the native target. On a v2r1 sample of the CM5 carrier the two
+CAN controllers exchanged frames with each other, and both camera ports captured
+with an IMX708. The run with the EPS on the bus is part of #96, and the checks of
+v2r2, the carrier of Dev Kit v1, are in buildacubesat-project/bac-hardware#137.
+The space to ground link is open ([BAC-SBC-TN-002](docs/BAC-SBC-TN-002.md)).
 
 Earlier milestone: native x86 build + fprime-gds integration validated
 (12/12 command tests). Hardware-dependent code compiles in stub mode natively.
@@ -34,7 +35,7 @@ Earlier milestone: native x86 build + fprime-gds integration validated
 | [Software Design Description](docs/BAC-SBC-SDD-001.md) | BAC-SBC-SDD-001 | Components, topology, data flow, shared headers, open items |
 | [Platform Trade Study](docs/BAC-SBC-TN-001.md) | BAC-SBC-TN-001 | cFS vs F Prime vs custom evaluation and recommendation |
 | [Space to Ground Link Architecture](docs/BAC-SBC-TN-002.md) | BAC-SBC-TN-002 | How F Prime missions reach the ground, our constraints, radio options and the open decisions |
-| [Build, Flash and Bring-up Guide](docs/BAC-SBC-SUM-001.md) | BAC-SBC-SUM-001 | Step-by-step: clone, cross-compile, Yocto build, flash, boot on CM5, eMMC deploy |
+| [Build, Flash and Bring-up Guide](docs/BAC-SBC-SUM-001.md) | BAC-SBC-SUM-001 | Step-by-step: clone, cross-compile, Yocto build, write the eMMC, boot the CM5, update it |
 | [Imaging Payload and Camera Selection](docs/BAC-SBC-TN-003.md) | BAC-SBC-TN-003 | Candidate CSI sensors, orbital geometry, payload concepts and the options considered; direction on #140 |
 
 ## Architecture
@@ -53,7 +54,7 @@ graph TD
         FDL["FileDownlink"]
         HLTH["Health"]
         RG1["RateGroup<br>1 Hz"]
-        RG01["RateGroup<br>0.1 Hz"]
+        RG01["RateGroup<br>0.25 Hz"]
     end
 
     subgraph GROUND["GROUND INTERFACE"]
@@ -68,9 +69,9 @@ graph TD
     end
 
     subgraph HW["CM5 CARRIER BOARD"]
-        CAN["MCP251863<br>SPI → CAN 2.0B"]
+        CAN["2 x MCP251863<br>SPI → CAN 2.0B"]
         CSI["Dual CSI<br>Cameras"]
-        SENS["I2C Sensors<br>IMU · Current"]
+        SENS["BNO086<br>IMU"]
     end
 
     CSP & HK & CAM & CMD & SEQ & EVT & TLM & FDL & HLTH --> RG1
@@ -122,7 +123,7 @@ graph LR
     style MCU2 fill:#5ba55b,stroke:#3a7a3a,color:#fff
     style TCAN fill:#f0ad4e,stroke:#c77c25,color:#000
     style MCP fill:#f0ad4e,stroke:#c77c25,color:#000
-    style LIBCSP fill:#d9534f,stroke:#a33a37,color:#fff
+    style CSPI fill:#d9534f,stroke:#a33a37,color:#fff
     style BRIDGE fill:#4a90d9,stroke:#2c5f8a,color:#fff
     style FPRIME fill:#5ba55b,stroke:#3a7a3a,color:#fff
     style HKAPP fill:#4a90d9,stroke:#2c5f8a,color:#fff
@@ -140,7 +141,7 @@ large-node/
 │   ├── CMakeLists.txt           Root CMake (components + deployment)
 │   ├── Main.cpp                 Deployment entry point
 │   ├── lib/
-│   │   └── fprime/              NASA F Prime v4.1.1 (submodule)
+│   │   └── fprime/              NASA F Prime v4.1.1-94 (submodule)
 │   └── BacSbc/
 │       ├── Components/
 │       │   ├── CspInterface/    CSP transport driver (libcsp + SocketCAN)
@@ -172,10 +173,9 @@ large-node/
 ## Build (Native Development)
 
 ```bash
-# Prerequisites: Python 3, pip, CMake >= 3.16, GCC/G++
-pip install fprime-tools fprime-gds
-
+# Prerequisites: Python 3, pip, CMake >= 3.16, GCC/G++, git submodule update --init --recursive
 cd large-node/fprime
+pip install -r lib/fprime/requirements.txt   # the versions F Prime pins
 
 # Generate and build
 fprime-util generate
@@ -226,8 +226,8 @@ the run covers is unmeasured.
 
 ## Build and Run on the CM5
 
-Full procedure (clone, aarch64 cross-compile, libcsp, Yocto image, flash, boot,
-eMMC deploy, GDS) is in **[BAC-SBC-SUM-001](docs/BAC-SBC-SUM-001.md)**. Summary:
+Full procedure (clone, aarch64 cross-compile, libcsp, Yocto image, eMMC, boot,
+GDS, updates) is in **[BAC-SBC-SUM-001](docs/BAC-SBC-SUM-001.md)**. Summary:
 
 ```bash
 # 1. cross-compile the flight software for aarch64 (CM5)
@@ -238,7 +238,7 @@ fprime-util generate aarch64-linux && fprime-util build aarch64-linux
 # 2. build the systemd Yocto image (MACHINE=bac-cm5-carrier) in the Yocto workspace
 bitbake core-image-minimal      # -> ...rootfs.wic.bz2
 
-# 3. flash, boot the CM5, then deploy to eMMC (see SUM-001)
+# 3. write the image to the eMMC, then boot the CM5 (BAC-SBC-SUM-001 steps 4 and 5)
 ```
 
 The `bac-fprime` recipe packages the **prebuilt** aarch64 `BacSbc`, so the
@@ -268,11 +268,12 @@ cross-compile (step 1) must run before the image build (step 2).
 3. ~~CspBridge with libcsp/SocketCAN~~: complete (statically linked, aarch64) (#64)
 4. ~~Yocto image + boot on CM5~~: complete (systemd, WiFi, eMMC standalone, GDS link) (#65–#70)
 5. ~~RAUC A/B over-the-air updates~~: complete (firmware/tryboot backend) (#84)
-6. ~~HkCollector integration~~: complete (local I2C sensors INA260 + BNO086) (#88, #93)
+6. ~~HkCollector integration~~: complete (BNO086 over SPI, CPU temperature) (#93, #245, #339)
 7. ~~MCU uplink + CspInterface driver~~: complete (telecommands, time, SYNC, parameters; unit-tested) (#107, #109)
-8. **CAN interface bring-up**: `can0` via the MCP251863 SPI overlay, on the real BAC carrier (#71)
+8. ~~CAN interface bring-up~~: complete (`bac-can1` and `bac-can2` on a v2r1 sample of the carrier) (#71, #240, #249)
 9. **End-to-end test**: STM32 MCU ↔ CAN ↔ CM5 SBC (issue #96 bench)
-10. ~~CamCapture integration~~: capture, storage and ground downlink implemented and unit tested;
-    pending validation on a real camera (#72)
-11. **Space to ground link**: no radio exists in hardware or software. Options and open decisions in
-    [BAC-SBC-TN-002](docs/BAC-SBC-TN-002.md)
+10. ~~CamCapture integration~~: complete (capture, storage and ground downlink, with a capture from each
+    camera port of a v2r1 sample) (#72, #282, #323)
+11. **Space to ground link**: the radio node and its LR2021 driver are in `small-node/` and run in simulation
+    ([BAC-FSW-SUM-002](../small-node/docs/BAC-FSW-SUM-002.md)). The transport on the SBC and the run on the
+    BAC radio board are open. The options are in [BAC-SBC-TN-002](docs/BAC-SBC-TN-002.md), the decisions in #138

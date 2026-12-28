@@ -602,9 +602,10 @@ The platform layer is split across PRs #76 (meta-bac + machine), #77 (bac-fprime
 - [ ] Carrier watchdog: the kernel, then PID 1, toggle the WDI of the v2 TPS3813 on GPIO45 (§10.1); the scope checks on v2r2 with WDT ARM on and RUN/FLASH in RUN (cold boot, warm reboot, a kernel panic, a stalled BacSbc, and a poweroff that leaves the CM5 off for several windows, since v2r2 keeps U203 powered while its WDI edges stop, bac-hardware #73) are open (#232)
 - [ ] MCP251863 CLKO: the carrier asks for it off, but the `mcp251xfd` driver always sets CLKODIV to /10 and has no device-tree option for it, so both controllers keep toggling CLKO (4 MHz and 2 MHz)
 - [ ] Space to ground link: the deployment reaches the ground over `Drv::TcpClient` on WiFi, which is a
-      bench arrangement. There is no radio in hardware or software. Options, constraints and the open
-      decisions are in [BAC-SBC-TN-002](BAC-SBC-TN-002.md); the framing above is already CCSDS, so the
-      missing pieces are the byte stream driver and the radio itself
+      bench arrangement. The radio node is in `small-node/`, and the SBC has no transport to it yet (§6).
+      Options, constraints and the open decisions are in [BAC-SBC-TN-002](BAC-SBC-TN-002.md); the framing
+      above is already CCSDS, so the missing pieces are the byte stream driver and the run on the BAC
+      radio board
 - [x] Sensor addresses: the v2 carrier has no current sensor (bac-hardware #44) and the BNO086 moved to SPI1, so `i2c_addrs.h` is gone
 - [x] CspBridge to HkCollector forwarding: not needed, heartbeat counts are CspBridge channels
 - [x] Validate v4 subtopology names and accessor syntax (CdhCore, ComCcsds, DataProducts, FileHandling) – validated by the native and aarch64 builds

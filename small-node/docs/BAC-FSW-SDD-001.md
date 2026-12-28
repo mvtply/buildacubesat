@@ -1344,7 +1344,7 @@ graph TD
 
 ### 10.4 First Baseline Acceptance Criteria
 
-The following criteria define the minimum acceptance threshold for the first flight software baseline (v1.0). All criteria must be met before the software is approved for integration testing on flight hardware.
+The following criteria define the minimum acceptance threshold for the first flight software baseline. All criteria must be met before the software is approved for integration testing on flight hardware. The release `v1.0.0` is for Dev Kit v1 and is not this baseline.
 
 | ID | Criterion | Threshold | Test |
 |----|-----------|-----------|------|

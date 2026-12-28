@@ -33,7 +33,7 @@ bac-software/
 │
 ├── large-node/          SBC software – NASA F Prime on Yocto Linux (CM5)
 │   ├── fprime/          F Prime project root
-│   │   ├── lib/fprime/  NASA F Prime v4.1.1 (submodule)
+│   │   ├── lib/fprime/  NASA F Prime v4.1.1-94 (submodule)
 │   │   └── BacSbc/      Deployment (CspBridge, HkCollector, CamCapture)
 │   ├── yocto/           Yocto BSP layer for CM5 carrier board
 │   │   └── meta-bac/    Machine config, kernel config, recipes
@@ -66,6 +66,10 @@ exist in code today each map to one top-level directory:
 Medium nodes (higher-end MCUs running F Prime on Zephyr) are a future
 direction; the directory will appear when the first one does.
 
+The CM5 is the OBC of Dev Kit v1. From Dev Kit v2r1, which supersedes v1, the
+MCU of the EPS v3r1 has that role by default, and it can optionally be assigned
+to another medium node.
+
 The node classes are kept in one repository because:
 
 1. **Shared protocol definitions** – `shared/include/bac/` contains CSP port
@@ -88,17 +92,17 @@ external watchdog kick, and a bench interface (Zephyr shell plus CSP-over-UART)
 for operating the board without CAN.
 
 ### [large-node/](large-node/)
-SBC software running NASA F Prime (v4.1.1) on a minimal Yocto Linux image for
+SBC software running NASA F Prime (v4.1.1-94) on a minimal Yocto Linux image for
 the Raspberry Pi CM5 carrier board. Talks to the CAN bus through the
-`Roci.CspInterface` transport driver (libcsp over an MCP251863 SPI-to-CAN
-controller); the `CspBridge` component decodes incoming housekeeping,
-heartbeats and alerts, and sends telecommands, time, SYNC and parameter reads
-down to the MCU nodes. `HkCollector` reads the carrier's local I2C sensors.
-Integrated ground station support via fprime-gds. The systemd image boots
-standalone on the CM5 from eMMC, updates over the air via RAUC, and the flight
-software has unit tests on the native target. Remaining: the `CamCapture`
-libcamera pipeline, and `can0` bring-up on the real BAC carrier (the stock IO
-board has no CAN controller). See [large-node/README.md](large-node/README.md).
+`Roci.CspInterface` transport driver (libcsp over the carrier's two MCP251863
+SPI-to-CAN controllers); the `CspBridge` component decodes incoming
+housekeeping, heartbeats and alerts, and sends telecommands, time, SYNC and
+parameter reads down to the MCU nodes. `HkCollector` reads the carrier's
+BNO086 IMU and the CM5's temperature, and `CamCapture` takes stills from the
+cameras on its two CSI connectors. Integrated ground station support via
+fprime-gds. The systemd image boots standalone on the CM5 from eMMC, updates
+over the air via RAUC, and the flight software has unit tests on the native
+target. See [large-node/README.md](large-node/README.md).
 
 ### [shared/](shared/)
 The contract between nodes: CSP port assignments, node ID allocations, and
@@ -122,14 +126,13 @@ Contribution workflow and branch policy.
 
 ## Project Status
 
-The flight software is in active development, moving from proof of concept to
-bench validation on the Dev Kit hardware.
+The flight software is in active development.
 
 - Communication protocol: CSP over redundant CAN, with a BAC-defined service set (heartbeat, housekeeping, time, telecommands, parameters, SYNC, alerts) on top (see [TN-001](small-node/docs/BAC-FSW-TN-001.md)).
-- MCU firmware: the EPS node application is code-complete on the custom EPS Main Board (`eps_stm32f405`) and boots on v2r3 hardware; bench validation of the power, safe-mode, RTC and command paths is in progress (issue #96).
-- SBC software: NASA F Prime on a systemd Yocto image, booting standalone on the Raspberry Pi CM5 (eMMC) with WiFi, a live GDS link, and RAUC over-the-air updates. The MCU uplink and housekeeping paths are implemented and unit-tested; `can0` and `CamCapture` are the remaining bring-up items.
-- No stable flight release yet.
-- Interfaces and internal APIs are subject to change.
+- MCU firmware: the EPS node application is code-complete on the custom EPS Main Board (`eps_stm32f405`) and has run on the v2r3.1 sample boards. Issue #96 tracks the bench validation of the power, safe-mode, RTC and command paths on v2r4, the board of Dev Kit v1.
+- SBC software: NASA F Prime on a systemd Yocto image, booting standalone on the Raspberry Pi CM5 (eMMC) with WiFi, a live GDS link, and RAUC over-the-air updates. The MCU uplink and housekeeping paths are implemented and unit-tested. On a v2r1 sample of the CM5 carrier the two CAN controllers exchanged frames with each other, and both camera ports captured with an IMX708. The checks of v2r2, the carrier of Dev Kit v1, are in buildacubesat-project/bac-hardware#137.
+- Both together: [tests/e2e](tests/e2e/) runs the EPS firmware in Renode against a native build of the F Prime deployment, on a virtual CAN bus. The run of the two boards on the bench is part of issue #96.
+- Releases: the first one, `v1.0.0`, is for Dev Kit v1 on the bench, not for flight. Internal APIs can change in any release. [Versioning](#versioning) says which changes take a new major version.
 
 This repository should not be considered flight-ready.
 
@@ -152,13 +155,13 @@ This repository should not be considered flight-ready.
 
 ## Code Quality
 
-All code is checked automatically via pre-commit hooks. The project enforces:
+The pre-commit hooks run on every commit once `scripts/setup-hooks.sh` has installed them, and the CI runs all of them on every pull request. For the C code of the small nodes they check:
 
-- **MISRA-C:2012** (Zephyr's 147-rule subset) via cppcheck
-- **CERT-C** secure coding via clang-tidy
-- **JPL D-60411 Rule 14** nesting depth ≤ 4 levels via `scripts/check-nesting.py`
-- **JPL Power of 10** design rules via compiler flags and code review
 - **Zephyr coding style** (Linux kernel style) via clang-format
+- Bugs, style, performance and portability via cppcheck
+- **JPL D-60411 Rule 14** nesting depth ≤ 4 levels via `scripts/check-nesting.py`
+
+**MISRA-C:2012** (Zephyr's 147-rule subset), **CERT-C** and the **JPL Power of 10** are the coding standards of the project. The tools for the first two, clang-tidy and the MISRA addon of cppcheck, are in no hook or CI job yet.
 
 See [BAC-FSW-QA-001](small-node/docs/BAC-FSW-QA-001.md) for full details, tool versions, and installation instructions.
 
@@ -224,17 +227,28 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for full workflow details.
 ## Versioning
 
 This project follows Semantic Versioning ([SemVer 2.0.0](https://semver.org/spec/v2.0.0.html)).
+One tag covers the whole repository, so the CM5 image and the MCU firmware of a
+release come from the same commit.
 
-Until version 1.0.0:
-- Breaking changes may occur between minor releases.
-- Interfaces are not guaranteed to remain stable.
+Version 1.0.0 is the first release. It is for Dev Kit v1 on the bench. After it,
+a change takes a new major version if it breaks the messages in `shared/`,
+including their port numbers, node addresses, command IDs and parameter IDs, or
+the Kconfig options that configure a node, such as its addresses, intervals and
+limits. New messages, ports and options can come in a minor version.
 
-Stable releases will be tagged once a validated flight baseline exists.
+Not covered are the options for tests, bench images and the radio, those for
+thread priorities, stacks and queues, the GDS dictionary, the settings on `/data`
+of the CM5, and any part that the documents call provisional or experimental.
+The release notes say when one of these changes.
+
+A version number does not say that a release is ready for flight. That takes a
+validated flight baseline, with at least the criteria of section 10.4 of
+[BAC-FSW-SDD-001](small-node/docs/BAC-FSW-SDD-001.md). No release has one yet.
 
 
 ## License
 
-BAC source code, build files and configuration are licensed under the [Apache License 2.0](LICENSE), except for the third-party code noted below. The repository follows the [REUSE](https://reuse.software) specification: licence and copyright information is recorded in file headers and `REUSE.toml`. The engineering documents – the BAC-FSW-\* documents in `small-node/docs/` and the BAC-SBC-\* documents in `large-node/docs/` – are licensed under [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0). READMEs that describe the code follow the code.
+BAC source code, build files and configuration are licensed under the [Apache License 2.0](LICENSE), except for the third-party code noted below and the patch to the Linux kernel in `large-node/yocto/meta-bac/recipes-kernel/linux/files/`, which is `GPL-2.0-or-later` like the file it changes. The repository follows the [REUSE](https://reuse.software) specification: licence and copyright information is recorded in file headers and `REUSE.toml`. The engineering documents – the BAC-FSW-\* documents in `small-node/docs/` and the BAC-SBC-\* documents in `large-node/docs/` – are licensed under [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0). READMEs that describe the code follow the code.
 
 Copyright (c) 2025–2026 nihil.space GmbH and Build a CubeSat contributors.
 
