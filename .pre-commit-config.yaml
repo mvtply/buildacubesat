@@ -99,6 +99,15 @@ repos:
 
   - repo: local
     hooks:
+      - id: changed-nodes-test
+        name: nodes that the CI builds test
+        entry: python3 scripts/changed-nodes-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/changed-nodes.*|(small-node|large-node/fprime)/(.*/)?(CMakeLists\.txt|Kconfig.*|.*\.(cmake|conf|dtsi?|overlay|ya?ml)))$
+
+  - repo: local
+    hooks:
       - id: check-config-override
         name: fprime config override drift
         entry: python3 scripts/check-config-override.py

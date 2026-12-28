@@ -9,12 +9,18 @@ on:
   pull_request:
     branches:
       - main
+  workflow_dispatch:
+
+# A run on main covers only its own merge, so the next merge must not cancel it.
+concurrency:
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   setup:
     runs-on: self-hosted
     outputs:
       runner: ${{ steps.runner-name.outputs.runner }}
+      nodes: ${{ steps.changed-nodes.outputs.nodes }}
     steps:
       - name: Capture runner name
         id: runner-name
@@ -22,6 +28,16 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find the changed nodes
+        id: changed-nodes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          nodes=$(scripts/changed-nodes.sh "$BASE")
+          echo "nodes=$nodes" | tee -a "$GITHUB_OUTPUT"
 
       - name: Setup venv
         run: |
@@ -93,6 +109,7 @@ jobs:
           done
 
   build:
+    if: contains(needs.setup.outputs.nodes, 'small')
     runs-on: ${{ needs.setup.outputs.runner }}
     needs: setup
     strategy:
@@ -291,6 +308,7 @@ jobs:
           pre-commit run --all-files
 
   unit_tests_and_coverage:
+    if: needs.setup.outputs.nodes != ''
     runs-on: ${{ needs.setup.outputs.runner }}
     needs: setup
     steps:
@@ -327,4 +345,4 @@ jobs:
           git fetch --depth=1 origin +refs/heads/main:refs/remotes/origin/main
 
           ZEPHYR_BASE="${WEST_CACHE}/zephyr" WEST_CMD="west -z ${WEST_CACHE}/zephyr" \
-            bash scripts/coverage.sh small large --ref origin/main
+            bash scripts/coverage.sh ${{ needs.setup.outputs.nodes }} --ref origin/main

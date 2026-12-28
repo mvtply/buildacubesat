@@ -1,8 +1,8 @@
 # Code Quality and Static Analysis Guide
 
 **Document ID:** BAC-FSW-QA-001
-**Version:** 0.1.0 (Draft)
-**Date:** 2026-03-01
+**Version:** 0.1.1 (Draft)
+**Date:** 2026-12-27
 **Status:** Draft
 **License:** CC BY-SA 4.0
 
@@ -157,9 +157,9 @@ Layer 2 – Pre-commit (every commit)
   clang-format: code formatting
   cppcheck:     bug detection, style, MISRA-C
 
-Layer 3 – Manual / CI (planned)
-  clang-tidy:   CERT-C, bugprone, clang static analyzer
-  west build:   compilation check (all test modes)
+Layer 3 – Manual / CI
+  clang-tidy:   CERT-C, bugprone, clang static analyzer (manual)
+  west build:   compilation check (CI, see Section 9)
 
 Layer 4 – CI (future, on every PR)
   CodeChecker:  orchestrates cppcheck + clang-tidy + clangsa
@@ -572,26 +572,33 @@ Per-filetype settings applied by editors that support EditorConfig:
 
 ### 9.1 Current State
 
-CI integration is planned but not yet implemented. The current quality gates are enforced locally via pre-commit hooks. clang-tidy and build verification are run manually before pushing (see Section 7.3).
+The workflow `.forgejo/workflows/ci.yaml` runs on every pull request and on every merge to `main`.
+
+| Job | What it does | When it runs |
+|-----|--------------|--------------|
+| `static_analysis` | All pre-commit hooks on all files | Always |
+| `build` | Builds every image of the small node in the matrix. A Kconfig warning fails the job. | When the small node changed |
+| `unit_tests_and_coverage` | Unit tests and coverage ceilings, on a Linux runner only | For each node that changed |
+
+`scripts/changed-nodes.sh` holds the folders that count for each node. Documents do not count. A skipped job does not block the merge. `Run workflow` in the Actions tab runs the jobs of all nodes.
+
+clang-tidy is run manually before pushing (see Section 7.3).
 
 ### 9.2 Planned CI Pipeline
 
 The following CI stages are planned for implementation on Codeberg CI or GitHub Actions:
 
 ```
-Stage 1 – Build
-  west build (all 6 test modes, GCC warnings as errors)
-
-Stage 2 – Static Analysis (cppcheck)
+Stage 1 – Static Analysis (cppcheck)
   west build -- -DZEPHYR_SCA_VARIANT=cppcheck
 
-Stage 3 – Static Analysis (CodeChecker)
+Stage 2 – Static Analysis (CodeChecker)
   west build -- -DZEPHYR_SCA_VARIANT=codechecker
 
-Stage 4 – Static Analysis (GCC -fanalyzer)
+Stage 3 – Static Analysis (GCC -fanalyzer)
   west build -- -DZEPHYR_SCA_VARIANT=gcc
 
-Stage 5 – Deep Analysis (periodic, not per-commit)
+Stage 4 – Deep Analysis (periodic, not per-commit)
   Coverity Scan (free for open-source projects)
 ```
 
@@ -674,3 +681,4 @@ The following checks are suppressed in the default configuration. Each suppressi
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 0.1.0 | 2026-03-01 | BAC Contributors | Initial draft – coding standards, tool configuration, installation guide |
+| 0.1.1 | 2026-12-27 | BAC Contributors | Sections 3.1 and 9 describe the CI as it runs, and which jobs a change starts |
