@@ -59,6 +59,21 @@ fprime-util check
 > through the ctest environment) because F Prime never frees the component
 > message queues; leaks in component code still fail the tests.
 
+## Event Log Burst Test
+
+`scripts/event-log-burst-test.py` sends the longest sequence that `cmdSeq` takes, 269 `CMD_NO_OP` without a
+pause, to a native BacSbc through the GDS and looks for each command in the event log. It takes about 10 s,
+with the F Prime environment active and no other GDS running:
+
+```sh
+fprime-util generate && fprime-util build
+OUT=build-artifacts/Linux/BacSbc
+../../scripts/event-log-burst-test.py $OUT/bin/BacSbc $OUT/dict/BacSbcTopologyDictionary.json ~
+```
+
+The log goes into a temporary folder in the last argument, which has to be on a disk: an `fsync` takes no
+time in RAM, and a queue that is too short can pass there.
+
 ## Ground Data System (GDS)
 
 Run `./run-gds.sh` from `large-node/fprime`. It serves, on this host only (`BacSbc/fprime-gds.yml`):
@@ -74,9 +89,9 @@ asks who is on the other end: a GDS bound to the LAN (`--ip-address 0.0.0.0 --gu
 ### Commanding (Uplink)
 
 Use the GUI Commanding tab, or the REST API. Commands must go through this running
-GDS (it holds the TCP link to the FSW); a separate `fprime-cli` process spins up its
-own pipeline and does NOT reach the FSW. Example, no-arg NO_OP (the protection key
-must be `0xfeedcafe`):
+GDS (it holds the TCP link to the FSW). `fprime-cli` joins it, but it can send a command
+before its own link to the GDS is up, and that command gets lost. Example, no-arg NO_OP
+(the protection key must be `0xfeedcafe`):
 
 ```sh
 curl -X PUT http://127.0.0.1:5000/commands/CdhCore.cmdDisp.CMD_NO_OP \

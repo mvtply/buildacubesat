@@ -17,6 +17,8 @@ OVERRIDES = [
         "large-node/fprime/BacSbc/RociConfig/ComCcsdsConfig.fpp",
         "Svc/Subtopologies/ComCcsds/ComCcsdsConfig/ComCcsdsConfig.fpp",
         [
+            "-        constant comQueue    = 50",
+            "+        constant comQueue    = 2000",
             "-        constant comQueue   = 64 * 1024",
             "-        constant aggregator = 64 * 1024",
             "+        constant comQueue   = 256 * 1024",
@@ -34,12 +36,24 @@ OVERRIDES = [
         "large-node/fprime/BacSbc/RociConfig/CdhCoreConfig.fpp",
         "Svc/Subtopologies/CdhCore/CdhCoreConfig/CdhCoreConfig.fpp",
         [
+            "-        constant events      = 10",
+            "+        constant events      = 2000",
             "-        constant cmdDisp     = 64 * 1024",
             "-        constant events      = 64 * 1024",
             "-        constant tlmSend     = 64 * 1024",
             "+        constant cmdDisp     = 256 * 1024",
             "+        constant events      = 256 * 1024",
             "+        constant tlmSend     = 256 * 1024",
+        ],
+    ),
+    (
+        "large-node/fprime/BacSbc/RociConfig/ComLoggerTeeConfig.fpp",
+        "Svc/Subtopologies/ComLoggerTee/ComLoggerTeeConfig/ComLoggerTeeConfig.fpp",
+        [
+            "-        constant comLog = 10",
+            "+        constant comLog = 2000",
+            "-        constant comLog = 64 * 1024",
+            "+        constant comLog = 256 * 1024",
         ],
     ),
     (

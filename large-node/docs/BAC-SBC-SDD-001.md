@@ -448,6 +448,18 @@ own.
 | Path length | At most `FW_CMD_STRING_MAX_SIZE` (40) bytes, the size of a command string, so `FileDownlink.SendFile` takes it: a `static_assert` holds for the default directory and a longer `-l` logs a warning at start |
 | Budget | 64 MiB, `BAC_LOG_BUDGET` of `bac-event-log-trim.service`, also read from `/data/bac-sbc.env`: `bac-event-log-trim.timer` runs `bac-event-log-trim` an hour, removing the oldest files over it; by size since a clock set after boot would age every file at once |
 | Close | `ComLoggerTee.comLog.CloseFile` ends the current file; the next event starts another |
+| Queues | 2000 entries in the EventManager, in `comLog` and in `comQueue` (`QueueSizes` in `RociConfig`) |
+
+Every record costs two `fsync`, so the events of a burst wait in the queues, and a full queue of `comLog`
+or `comQueue` can end BacSbc with an assert. 2000 entries hold the longest sequence that `cmdSeq` takes, 269
+commands, with `CMD_NO_OP` and no time between them: about 1400 events. Commands that raise more, like
+`DUMP_FILTER_STATE` with nine each, need time between them in a sequence that long. Of the events on the way
+to the ground `comQueue` keeps 200 (`QueueDepths`) and drops the rest with a `QueueOverflow`, so the ground
+may miss part of a burst that the file has.
+
+A power cut or a crash of BacSbc loses what still waits: a CM5 takes about 3.5 s to write such a burst, at
+1.1 ms per `fsync`. The ping of `comLog` waits behind the events too, and it is FATAL after 60 s, so a disk
+that stands still for longer restarts BacSbc.
 
 A ground segment gets the events of an outage back by bringing the file
 down with `FileDownlink.SendFile` and reading its records against the

@@ -4,7 +4,7 @@ module CdhCoreConfig {
 
     module QueueSizes {
         constant cmdDisp     = 10
-        constant events      = 10
+        constant events      = 2000
         constant tlmSend     = 10
         constant $health     = 25
     }

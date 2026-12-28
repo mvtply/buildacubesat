@@ -13,7 +13,6 @@
 #include "Svc/Subtopologies/ComCcsds/PingEntries.hpp"
 #include "Svc/Subtopologies/DataProducts/PingEntries.hpp"
 #include "Svc/Subtopologies/FileHandling/PingEntries.hpp"
-#include "Svc/Subtopologies/ComLoggerTee/PingEntries.hpp"
 
 // SubtopologyTopologyDefs includes
 #include "Svc/Subtopologies/CdhCore/SubtopologyTopologyDefs.hpp"
@@ -56,6 +55,10 @@ enum { WARN = 3, FATAL = 5 };
 }
 namespace BacSbc_camCapture {
 // 36 s and 60 s at 0.25 Hz; a capture blocks for up to 30 s.
+enum { WARN = 9, FATAL = 15 };
+}
+namespace ComLoggerTee_comLog {
+// 36 s and 60 s at 0.25 Hz; a ping waits behind the events in its queue.
 enum { WARN = 9, FATAL = 15 };
 }
 namespace BacSbc_rateGroup1 {
