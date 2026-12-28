@@ -82,8 +82,8 @@ Run `./run-gds.sh` from `large-node/fprime`. It serves, on this host only (`BacS
 - Web GUI on `127.0.0.1:5000` (telemetry, events, commanding).
 
 The image's `bac-sbc.service` connects to `127.0.0.1:50000` on the board, so the link goes through an
-SSH tunnel from this host: `ssh -R 50000:localhost:50000 root@<board>`. Neither the link nor the GUI
-asks who is on the other end: a GDS bound to the LAN (`--ip-address 0.0.0.0 --gui-addr 0.0.0.0`, with
+SSH tunnel from this host: `ssh -R 127.0.0.1:50000:localhost:50000 root@<board>`. Neither the link nor
+the GUI asks who is on the other end: a GDS bound to the LAN (`--ip-address 0.0.0.0 --gui-addr 0.0.0.0`, with
 `BAC_GDS_HOST` in the board's `/data/bac-sbc.env`) lets anyone who reaches it command the board.
 
 ### Commanding (Uplink)

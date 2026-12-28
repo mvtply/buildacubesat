@@ -461,7 +461,8 @@ bac-config-user && reboot
 ## 8. Ground Data System (GDS)
 
 On the host. The image's default GDS host is `127.0.0.1`, a ground reached through an SSH tunnel
-(`ssh -R 50000:localhost:50000 root@<board>` from the host), and the GDS listens on this host only:
+(`ssh -R 127.0.0.1:50000:localhost:50000 root@<board>` from the host), and the GDS listens on this host
+only:
 
 ```bash
 cd large-node/fprime
@@ -477,6 +478,12 @@ no authentication: for a ground on the LAN, set `BAC_GDS_HOST` in `/data/bac-sbc
 The CM5's `bac-sbc` connects to `<gds-host>:50000`; `comm.py.log` in the GDS
 `logs/<timestamp>/` directory shows the FSW connecting and telemetry frames
 arriving.
+
+If `ssh` warns `remote port forwarding failed for listen port 50000`, another tunnel holds the port on the
+CM5. On an image without `/usr/lib/sysctl.d/50-bac-gds-port.conf` it can also be BacSbc, which connects to
+itself after some hours without a GDS: run `systemctl restart bac-sbc` on the board and open the tunnel a
+good minute later. Keep the `127.0.0.1` in the command: without it `ssh` is content with IPv6 when the IPv4
+port is taken, does not warn, and nothing arrives.
 
 If the GDS reports an address already in use, check the listeners on the host
 (and on the CM5 for a conflict with the reverse SSH tunnel):
@@ -501,7 +508,7 @@ While the GDS is running, start the tunnel in a separate terminal (replace
 `BOARD_IP` with the CM5's IP address):
 
 ```bash
-ssh -R 50000:localhost:50001 root@BOARD_IP
+ssh -R 127.0.0.1:50000:localhost:50001 root@BOARD_IP
 ```
 
 The CM5 still connects to port 50000 on its own loopback address.

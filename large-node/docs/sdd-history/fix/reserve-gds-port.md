@@ -1,0 +1,1 @@
+| | 2026-12-28 | Gui (community) | §10.1 the image reserves port 50000 of the GDS (`50-bac-gds-port.conf`), since BacSbc without a GDS connects to itself once the kernel gives it that source port (#369). The tunnel of BAC-SBC-SUM-001 §8 names the address, `-R 127.0.0.1:50000:localhost:50000`. |

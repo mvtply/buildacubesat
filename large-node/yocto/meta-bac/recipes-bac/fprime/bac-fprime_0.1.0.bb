@@ -22,6 +22,7 @@ LIC_FILES_CHKSUM = " \
 
 SRC_URI = " \
     file://bac-sbc.service \
+    file://50-bac-gds-port.conf \
     file://bac-fprime-dirs.conf \
     file://bac-sbc.env.example \
     file://bac-thumbnail \
@@ -96,6 +97,9 @@ do_install() {
 
     install -d ${D}${nonarch_base_libdir}/udev/rules.d
     install -m 0644 ${WORKDIR}/99-bac-sbc.rules ${D}${nonarch_base_libdir}/udev/rules.d/
+
+    install -d ${D}${nonarch_libdir}/sysctl.d
+    install -m 0644 ${WORKDIR}/50-bac-gds-port.conf ${D}${nonarch_libdir}/sysctl.d/
 }
 
 FILES:${PN} = " \
@@ -110,4 +114,5 @@ FILES:${PN} = " \
     ${systemd_unitdir}/system-preset/90-bac.preset \
     ${datadir}/bac/bac-sbc.env.example \
     ${nonarch_base_libdir}/udev/rules.d/99-bac-sbc.rules \
+    ${nonarch_libdir}/sysctl.d/50-bac-gds-port.conf \
 "

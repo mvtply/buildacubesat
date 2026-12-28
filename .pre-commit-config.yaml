@@ -171,6 +171,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^(scripts/sbc-user-test\.py|large-node/yocto/meta-bac/recipes-bac/fprime/(bac-fprime_0\.1\.0\.bb|files/(bac-sbc\.service|bac-fprime-dirs\.conf|99-bac-sbc\.rules)))$
+      - id: gds-port-test
+        name: GDS port of the CM5 image test
+        entry: python3 scripts/gds-port-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/gds-port-test\.py|large-node/yocto/meta-bac/recipes-bac/fprime/(bac-fprime_0\.1\.0\.bb|files/(bac-sbc\.(service|env\.example)|50-bac-gds-port\.conf)))$
 
   - repo: local
     hooks:
