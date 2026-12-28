@@ -29,6 +29,17 @@ fail() {
     exit 1
 }
 
+stopped() {
+    if [ "$($CTL is-system-running)" = stopping ]; then
+        echo "bac-boot-check: the system shuts down"
+        exit 1
+    fi
+    fail "systemd stopped it before it was done"
+}
+
+# systemd sends TERM at a shutdown and at TimeoutStartSec, which comes first when a busy CPU slows the loop.
+trap stopped TERM
+
 up=0
 elapsed=0
 # Success is decided right after a sample, so a change in the last second fails too.
