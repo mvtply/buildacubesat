@@ -12,8 +12,13 @@
 
 SUMMARY = "NASA F Prime flight software (BacSbc) for the BAC CubeSat SBC"
 HOMEPAGE = "https://fprime.jpl.nasa.gov"
-LICENSE = "Apache-2.0"
-LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/Apache-2.0;md5=89aea4e17d99a7cacdbeed46a0096b10"
+# F Prime is Apache-2.0 and libcsp MIT. The two texts are copies from the versions BacSbc is built from.
+LICENSE = "Apache-2.0 & MIT"
+LIC_FILES_CHKSUM = " \
+    file://${COMMON_LICENSE_DIR}/Apache-2.0;md5=89aea4e17d99a7cacdbeed46a0096b10 \
+    file://${WORKDIR}/NOTICE.fprime;md5=b816928c943f5a5380f6436e378a57ed \
+    file://${WORKDIR}/LICENSE.libcsp;md5=e38286c6cb20ecbf85b80bb4af68efdc \
+"
 
 SRC_URI = " \
     file://bac-sbc.service \
@@ -25,6 +30,8 @@ SRC_URI = " \
     file://bac-event-log-trim.service \
     file://bac-event-log-trim.timer \
     file://99-bac-sbc.rules \
+    file://NOTICE.fprime \
+    file://LICENSE.libcsp \
 "
 
 inherit systemd useradd

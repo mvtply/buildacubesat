@@ -231,6 +231,13 @@ repos:
         language: system
         pass_filenames: false
         files: ^(\.gitattributes|scripts/check-lr20xx-vendor.*|third-party/semtech/lr20xx/.*)$
+      # always_run: a bump of F Prime or libcsp changes the texts.
+      - id: roci-licenses-test
+        name: license texts test
+        entry: python3 scripts/roci-licenses-test.py
+        language: system
+        pass_filenames: false
+        always_run: true
       - id: net-data-test
         name: network files test
         entry: python3 scripts/net-data-test.py

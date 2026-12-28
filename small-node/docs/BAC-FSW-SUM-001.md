@@ -212,6 +212,14 @@ west build -b eps_stm32f405 small-node/app -p always -- \
 
 Output: `build/zephyr/zephyr.hex` and `.elf`.
 
+Firmware that goes to other people needs the license texts of the code in it. This writes those of
+this repository, of Zephyr and of the modules of the build to one file, with the notices of the Zephyr
+sources that have a license of their own:
+
+```sh
+python3 scripts/roci-licenses.py build build/licenses.txt
+```
+
 ---
 
 ## 6. Flash

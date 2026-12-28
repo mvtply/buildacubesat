@@ -550,6 +550,104 @@ rm /data/bac-update-bundle-bac-cm5-carrier-<build>.raucb
 
 ---
 
+## 10. Build an image for other people
+
+An image that leaves the lab goes out with the source of its GPL and LGPL packages and with the
+license texts of everything in it. One line at the end of `conf/local.conf` takes care of both:
+
+```
+require conf/bac-release.inc
+```
+
+It also locks the image with `BAC_DEV_IMAGE = "0"` (step 3). It has to be the last line, since a later
+`BAC_DEV_IMAGE` can open root again. Build with an empty `tmp`, since the archiver adds to what an
+earlier build left there.
+
+Once the script of step 3 has run, and before the build, the release certificate takes the place of its
+keyring. With the dev certificate next to it, the board of every user would take a bundle from anyone
+who has the dev key. If you build for users of your own, take the certificate of a release key of your
+own here, since their boards then get their updates from you:
+
+```bash
+cp release-cert.pem "$BAC_REPO/large-node/yocto/meta-bac/recipes-core/rauc/files/keyring.pem"
+```
+
+The build signs the bundle with the dev key, which a board with this image does not know. The holder of
+the release key signs it again, on a host with `rauc`, before it goes out. `ca.cert.pem` is the dev
+certificate that step 3 made in `recipes-bac/rauc-rpi/files/keys`:
+
+```bash
+rauc resign --keyring=ca.cert.pem --cert=release-cert.pem --key=release.key.pem \
+            --signing-keyring=release-cert.pem \
+            bac-update-bundle-bac-cm5-carrier-<build>.raucb release.raucb
+```
+
+A board with this image takes only bundles signed with the release key. Some packages, such as bash, are
+under GPLv3, which lets a user run a changed copy on the board. For that they write an image of their own
+over USB, as in step 4. It needs no key of ours.
+
+Before the next development image, copy `ca.cert.pem` over `keyring.pem`, or its board refuses the
+bundles of this build host. The script of step 3 does nothing once the keys are there.
+
+After the build of step 3, two folders of `tmp/deploy` go out with the image:
+
+- `sources/<arch>/<recipe>` has the source of each GPL, LGPL, AGPL or MPL recipe as it was fetched,
+  the patches with their order in `series`, and the recipe. A few, such as glibc, come as a source
+  tree with the patches already in. The Raspberry Pi firmware package is left out, since its source
+  holds firmware of many vendors that is not in the image.
+- `licenses` has the license texts. The image carries those of its packages itself, under
+  `/usr/share/common-licenses`. The Raspberry Pi boot firmware on the boot partitions is no package,
+  so its text is in this folder only. `native` in it is about the tools of the build host.
+
+The build does not stop when a source is missing, so look for folders without one first:
+
+```bash
+cd tmp/deploy
+for d in sources/*/*/; do ls "$d" | grep -v -e '-recipe\.tar' | grep -qE '\.(tar|tgz|zip)' || echo "$d"; done
+```
+
+The loop names base-files and keymaps, whose source is the small files in the folder. Any other name is a
+source that is missing.
+
+`sources` also has the recipes that only helped to build the image, about 290 of its 650 MB. Pack the
+others. The image names them in its `license.manifest`, apart from `gcc-source`, which is the source of
+`libgcc` and `libstdc++`:
+
+```bash
+for d in sources/*/*/; do
+    recipe=${d%-*-*/}
+    grep -qx "RECIPE NAME: ${recipe##*/}" licenses/*/core-image-minimal-*/license.manifest && echo "$d"
+done > in-image.txt
+ls -d sources/*/gcc-source-*/ >> in-image.txt
+tar --owner=0 --group=0 -cf bac-cm5-sources.tar -T in-image.txt
+tar --owner=0 --group=0 -czf bac-cm5-licenses.tar.gz --exclude=licenses/native --exclude='*.rootfs' licenses
+```
+
+The link that ends in `.rootfs` stays out, since it holds the path of your build folder.
+
+The `ov5647` overlay on the boot partitions comes ready built with the Raspberry Pi boot firmware. It is
+GPL-2.0-only, and the kernel of the image has another version of it. The archive of that firmware in the
+download folder, `raspberrypi-firmware-<revision>.tar.gz`, names the kernel commit of its overlays in
+`extra/git_hash`. With the layers of step 3 it is `3dd2c2c507c2`. The clone of the kernel in the same folder
+has that commit too, so the two source files can go out next to the archive of the sources:
+
+```bash
+for f in ov5647-overlay.dts ov5647.dtsi; do
+    git -C ../../downloads/git2/github.com.raspberrypi.linux.git \
+        show 3dd2c2c507c2:arch/arm/boot/dts/overlays/$f > $f
+done
+```
+
+The recipes are part of the source, so the release also names the tag of this repository and the layer
+revisions of step 3.
+
+Yocto packs BacSbc as a finished binary and cannot see what is in it, so the `bac-fprime` recipe names
+the licenses of F Prime and libcsp and brings F Prime's notice and libcsp's license.
+`scripts/roci-licenses-test.py` compares the two with the versions BacSbc is built from, where those
+are checked out. The CI has F Prime there and not libcsp, so run it once after an update of libcsp.
+
+---
+
 ## Known issues / open items
 
 - **CAN (`bac-can1`, `bac-can2`)**: requires the MCP251863 SPI overlay to be applied correctly

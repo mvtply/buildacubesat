@@ -46,6 +46,13 @@ path = ["small-node/docs/**", "large-node/docs/**"]
 SPDX-FileCopyrightText = "2025–2026 nihil.space GmbH and Build a CubeSat contributors"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
+# F Prime's notice, one of the license texts bac-fprime packs for BacSbc.
+[[annotations]]
+path = ["large-node/yocto/meta-bac/recipes-bac/fprime/files/NOTICE.fprime"]
+precedence = "override"
+SPDX-FileCopyrightText = "2023 California Institute of Technology (NASA F Prime)"
+SPDX-License-Identifier = "Apache-2.0"
+
 # F Prime overrides: copies of upstream files with only the intended
 # lines changed (scripts/check-config-override.py), so they carry no header.
 [[annotations]]
