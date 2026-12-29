@@ -2,6 +2,15 @@
 
 Read this page before you fit the cells or apply power. The kit is development hardware: its boards are in testing, and a fault on the bench is part of what it is for. The points below keep such a fault small.
 
+## The Bypasses
+
+!!! danger "Never Close JP401"
+    The battery bypass JP401 (BAT BYPASS, on the EPS main board) connects the USB-C input straight to the pack. With cells fitted and a 12 V supply, that puts 12 V onto the 2S cells.
+
+    It also stays open whenever the charger module is fitted, even without cells: 12 V would exceed the 11 V absolute maximum of the charger's battery pin. The kit ships with the charger module, so on the kit JP401 always stays open.
+
+The undervoltage lockout bypass SW101 (UVLO BYPASS, on the EPS main board) ships ON. Without cells the board does not start unless the lockout is bypassed, so leave SW101 ON to [run without batteries](assembly.md#run-without-batteries). **Switch SW101 OFF once real cells are fitted.** With it ON the lockout never trips, and the EPS keeps drawing from an empty pack ([EPS Main Board README, Section 11.4]({{ repos.hardware.url }}/src/branch/main/eps/main-board#114-uvlo-u303-tps3842a010)).
+
 ## Lithium Cells
 
 The pack holds four 18650 Li-ion cells, about 50 Wh. Treat it like any loose lithium pack.
@@ -13,7 +22,7 @@ The pack holds four 18650 Li-ion cells, about 50 Wh. Treat it like any loose lit
 - **Check the polarity** of every cell before you close the EPS bay; [Assembly](assembly.md) shows the orientation.
 - **Stop at the first sign of trouble.** A cell that gets warm while resting, swells, smells or leaks comes out and is recycled, not used again.
 - **Charge with the deployment switches released.** While they are held, the charge current takes a path through a diode of the load switch ([EPS Main Board README, Section 14]({{ repos.hardware.url }}/src/branch/main/eps/main-board#14-known-limitations--design-decisions)).
-- **Never close the battery bypass (JP401) with cells fitted.** It connects the USB-C input straight to the pack, and with a 12 V supply that puts 12 V onto 2S cells.
+- **Never close the battery bypass (JP401)**, and switch SW101 OFF once the cells are in ([The Bypasses](#the-bypasses)).
 - **Take the cells out for storage.** The EPS draws a small current from the pack even when it is off (up to about 0.25 mA), and cells keep best at about half charge (3.6 to 3.8 V each). Store them in a fireproof container, with the terminals covered.
 - **Do not short the cells.** Keep tools and loose fasteners away from the open EPS bay, and cover the terminals of loose cells.
 

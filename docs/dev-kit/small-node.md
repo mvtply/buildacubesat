@@ -21,6 +21,7 @@ After the reset, the console shows the boot log. One of its lines reads `BOR lev
 
 - **Debug probe**: the SWD header J801, a 10-pin, 1.27 mm Cortex connector that stays reachable in the stack. Any SWD probe works; an ST-LINK V3MINIE is used in testing.
 - **Without a probe**: the STM32's USB bootloader. Close JP801 (BOOT0), press SW801 (RESET MCU), flash with `west flash --runner dfu-util`, then open JP801 and press SW801 again. This path is not yet tried on a v2r4; SWD is the reference.
+- **UVLO bypass**: SW101 ships ON, so the EPS starts from the USB-C supply without cells. If real cells are fitted, switch it OFF; leave JP401 open either way ([Safety](safety.md#the-bypasses)).
 - **Watchdog jumper**: JP803 ships open, so the external watchdog cannot reset the MCU while you flash or debug. Close it only for flight-like runs.
 - **Console**: the USB-C port, as a USB serial port (CDC).
 
