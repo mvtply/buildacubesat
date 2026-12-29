@@ -19,6 +19,7 @@ FAMILIES = [
     "eps-heatsink-upper",
     "eps-heatsink-lower",
     "handling-fixture",
+    "bench-eps-holder",
     "pcb-edge-cut",
 ]
 

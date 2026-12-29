@@ -27,7 +27,7 @@ Development hardware will be available as part of Dev Kit v1 in December 2026: [
 * **PCB Mounting** – Mezzanine PCB outlines, board edge cuts (side panels, deployment switch PCB, MicroMod boards, 85 mm carrier, battery contact PCB, Z-End breadboard), PCB clamps, and 3D-printed PCB holders
 * **Side Panels** – Edge cuts for 1U, 1.5U, 2U, 3U and 4U panels; the panel boards themselves release from bac-hardware
 * **Inhibits** – Self-contained deployment switch (aluminum housing, PEEK actuator, bronze plunger) that fits the switch pockets at the rail ends
-* **Prototyping Tools** – Module volumes, the deployment switch and antenna volumes, the switch pocket nut insert and the 2U handling fixture
+* **Prototyping Tools** – Module volumes, the deployment switch and antenna volumes, the switch pocket nut insert, the 2U handling fixture and the bench holder for the EPS board
 
 ## Structure Goals
 
@@ -118,6 +118,7 @@ Manufacturing files are attached to each part's release. The parts dated 2026-12
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/end-antenna-volume-v1r2/bac-end-antenna-volume-v1r2-render.webp) | End Antenna Volume | `TESTING` | [end-antenna-volume-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-antenna-volume-v1r2) (pre-release) | v1r2 | 2026-12-10 | STEP |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/pocket-nut-insert-v1r2/bac-pocket-nut-insert-v1r2-render.webp) | Switch Pocket Nut Insert M3 FDM | `TESTING` | [pocket-nut-insert-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pocket-nut-insert-v1r2) (pre-release) | v1r2 | 2026-12-09 | STEP, PDF, 3MF and STL, printing notes |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/handling-fixture-v2r1/bac-handling-fixture-v2r1-render.webp) | Handling Fixture 2U (6F case) | `TESTING` | [handling-fixture-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/handling-fixture-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP, PDF, 3MF and STL, printing notes |
+| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/bench-eps-holder-v1r3/bac-bench-eps-holder-v1r3-render.webp) | Bench EPS and PCB Holder | `TESTING` | [bench-eps-holder-v1r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/bench-eps-holder-v1r3) (pre-release) | v1r3 | 2026-12-29 | STEP, PDF, 3MF and STL, printing notes; short and long, one-sided and two-sided; 4 per stack |
 
 <!-- --8<-- [end:parts-index] -->
 
@@ -157,6 +158,8 @@ Per part:
 | PCB Clamp 20mm, fixed / moving jaw | v2r1 | 6061-T6 | 2.98 / 2.04 |
 | PCB Holder FDM, 10 to 100 mm, -nut / -selftap | v2r2 | PLA | 1.09 to 12.6 / 1.31 to 14.8 |
 | PCB Holder Clip | v1r1 | PLA | 0.90 |
+| Bench EPS and PCB Holder, short / long | v1r3 | PLA | 10.6 / 18.2 |
+| Bench EPS and PCB Holder, short / long two-sided | v1r3 | PLA | 18.1 / 28.2 |
 | Deployment Switch Housing / Cover Clamp | v1r2 | 6061-T6 | 0.74 / 0.97 |
 | Deployment Switch Actuator | v1r2 | PLA (dev), PEEK (flight) | 0.12 |
 | Deployment Switch Plunger | v1r2 | CuSn8 | 0.24 |
@@ -216,6 +219,8 @@ The mezzanine PCBs mount atop a PCB with custom board-to-board connectors and ar
 ### PCB Clamps vs. PCB Holders
 
 PCB clamps are two-part assemblies that clamp down on the PCBs inserted into them to hold them securely in place. As a more affordable alternative for development, PCB holders can be 3D printed (10 to 100 mm models are available). These will not hold up in a high-vibration environment and do not conduct heat as well as the PCB clamps, but they suffice for benchtop prototyping. Each length comes as `-nut`, with a nut pocket at each rail bolt, or as `-selftap`, where the rail bolts cut their own thread in the PLA and no nuts are needed. On the bench, a `-selftap` holder can also be held by PCB holder clips instead of bolts: a printed clip pins the holder through the rail's bolt hole and hooks behind the rail's lips, so holders and boards come out without tools.
+
+To stack boards on the EPS main board without rails or an EPS Bay, use four Bench EPS and PCB Holders of the same variant, one per corner (see [Prototyping Tools](#prototyping-tools)). The one-sided variants hold boards above the EPS board, up to 30 mm (`short`) or 60 mm (`long`); the two-sided ones also hold boards below it.
 
 ### Side Panels
 
