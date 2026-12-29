@@ -17,7 +17,7 @@ The designs are licensed under [CERN OHL-S 2.0](LICENSE) – see [Licensing](#li
 * **Inhibits** – Deployment switch PCB
 * **RF** – S-band cross patch antenna that the camera looks through
 * **Network** – Passive 5-port Ethernet switch PCB for payload nodes
-* **Utilities** – Breadboard PCB, Z-end breadboard PCB and SWD breakout for development and testing
+* **Utilities** – Breadboard PCB, Z-end breadboard PCB, MicroMod function breadboard and SWD breakout for development and testing
 
 ## Status Labels
 
@@ -118,6 +118,7 @@ Manufacturing files (Gerbers, BOMs, ordering instructions for PCBWay) are provid
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-breadboard-v2r2/bac-utilities-breadboard-v2r2-render.webp) | [Utility Breadboard](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/utilities/breadboard) | `RELEASED` | [utils-breadboard-v2r2](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-breadboard-v2r2) | v2r2 | 2026-11-06 | No | Yes | Yes (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-z-end-breadboard-v1r1/bac-utilities-z-end-breadboard-v1r1-render.webp) | [Z-End Breadboard](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/utilities/z-end-breadboard) | `TESTING` | [utils-z-end-breadboard-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-z-end-breadboard-v1r1) | v1r1 | 2026-11-06 | No | No | Yes (PCBWay) |
+| ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-micromod-function-breadboard-v1r1/bac-utilities-micromod-function-breadboard-v1r1-render.webp) | [MicroMod Function Breadboard](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/utilities/micromod-function-breadboard) | `TESTING` | [utils-micromod-function-breadboard-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-micromod-function-breadboard-v1r1) | v1r1 | 2026-12-29 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-micromod-function-breadboard-v1r1/bac-utilities-micromod-function-breadboard-v1r1-schematic.pdf) | No | Yes (PCBWay) |
 | ![render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-swd-breakout-v1r1/bac-utilities-swd-breakout-v1r1-render.webp) | [SWD Breakout](https://codeberg.org/buildacubesat-project/bac-hardware/src/branch/main/utilities/swd-breakout) | `TESTING` | [utils-swd-breakout-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-swd-breakout-v1r1) | v1r1 | 2026-12-03 | [PDF](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-swd-breakout-v1r1/bac-utilities-swd-breakout-v1r1-schematic.pdf) | Yes | Yes (PCBWay) |
 <!-- --8<-- [end:board-index] -->
 

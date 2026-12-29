@@ -1,7 +1,7 @@
 # Build a CubeSat Utility MicroMod Function Breadboard PCB v1
 
 **Subsystem**: Utilities<br>
-**Status**: `DEVELOPMENT`<br>
+**Status**: `TESTING`<br>
 **Docs**: [bac.page/micromod-breadboard-v1r1](https://bac.page/micromod-breadboard-v1r1)
 
 **Design Files**:
@@ -11,7 +11,17 @@
 **Manufacturing Files**:
 - **Version**: v1r1
 - **KiCad**: v10
-- **Date**: Unreleased
+- **Date**: 2026-12-29
+- **Release**: [utils-micromod-function-breadboard-v1r1](https://codeberg.org/buildacubesat-project/bac-hardware/releases/tag/utils-micromod-function-breadboard-v1r1)
+- **Artifacts**:
+    - **Schematics**: Included (PDF)
+    - **Gerbers and Drill**: Included (ZIP)
+    - **Instructions**:
+        - **Ordering**: Included (PCBWay: MD)
+    - **3D Model**: Included (STEP)
+    - **3D Render**: Included (WebP)
+
+    ![3D Render](https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/utils-micromod-function-breadboard-v1r1/bac-utilities-micromod-function-breadboard-v1r1-render.webp)
 
 ## Overview
 
@@ -99,7 +109,7 @@ RSVD positions of the card edge are not broken out; the carrier has no net on th
 - **UART**: TX and RX are named from the function board's side: the TX pad goes to the processor's RX.
 - **USB host**: D+ and D- run as plain tracks to their pads, not as a controlled pair. Fine for bench work at full speed.
 - **Screws**: keep parts, wires and solder out of the 3.5 mm circles around the two screw notches, on both sides.
-- **Bottom side**: the board sits a few millimetres above the carrier. Trim soldered leads on the bottom flush.
+- **Bottom side**: the board sits 2.5 mm above the MCU MicroMod Carrier Single v1r1 (height of its spacers MP201 and MP202), and the carrier has no parts under it. Keep solder and leads on the bottom below 2 mm. A standard pin header with 3 mm tails sticks out 2.2 mm: trim it.
 
 ## ID EEPROM (not fitted)
 
@@ -115,28 +125,29 @@ Same circuit as on the MicroMod Function LR2021. The EA0 to EA2, WP, SDA and SCL
 ## Layout Notes
 
 - All breakout tracks are on the outer layers, 0.15 mm wide at 0.3 mm pitch. They run in the 3 mm between the edge pads and the first free column, under the labels.
-- In1.Cu is a GND plane around the free area. In2.Cu carries +3V3 (right side, bottom and top) and +5V (left side). The planes are not filled in the files as generated – press B in KiCad.
+- In1.Cu is a GND plane around the free area. In2.Cu carries +3V3 (right side, bottom and top) and +5V (left side).
 - SCL and INT change to the bottom layer right at the card edge; E0 to E2 of U5 are fed through vias in line with their pins.
 - The free pads are board-only footprints (H1 to H180) and are not in the schematic.
 
 ## Known Limitations & Design Decisions
 
-- **Not yet opened in KiCad 10**: the files are generated; netlist and design rules were checked on a KiCad 7 copy of the board (no clearance, hole, edge or unconnected findings).
 - **Edge pads off the free grid**: by 1 mm sideways, see Specifications. A header across an edge pad and the free pads does not fit; headers along an edge do.
 - **+5V in the top row** is fed by a 0.3 mm track along the top edge from the first +5V pad. For larger loads use that first pad (TP39, top left), which sits on the +5V plane.
 - **No copper under the screw heads**: unlike the LR2021 board there is no exposed ground ring at the screw notches.
-- **No logo and no docs link on the top side**: there was no room next to the labels. The bottom side carries the name, the docs link and the note on the bottom labels.
+- **No docs link on the top side**: there was no room next to the labels. The top carries the logos; the bottom carries the name, the docs link and the note on the bottom labels.
 - **ID EEPROM**: no flight candidate (as on the LR2021 board).
 
 ## Revision History
 
 | Version | Date | Summary |
 |---|---|---|
-| v1r1 | Unreleased | Initial design |
+| v1r1 | 2026-12-29 | Initial version, not tested yet |
 
 ## Notes
 
 This board is not flight-qualified and is intended for development and integration use only.
+
+The checks of the first boards are tracked in [#163](https://codeberg.org/buildacubesat-project/bac-hardware/issues/163).
 
 ## License
 
