@@ -565,6 +565,7 @@ The schematic values are the short forms of these labels (BAT-BYP, WD-WINDOW, WD
 - **Charging**: only from 12 V USB-C PD (or solar via VPV). Plain 5 V USB powers the MCU via the LDO (for flashing) only with JP401 closed and SW101 ON, with no pack fitted.
 - **Operation**: the system runs fully from the 2S2P pack or 12 V PD.
 - **Without a pack**: 12 V USB-C with the charger module fitted, JP401 open and SW101 ON; with SW101 OFF the board does not start. VBAT is not steady in this mode, and it is not yet verified with the buck module fitted (see 15).
+- **JP102 without a pack**: leave JP102 fitted. With 12 V on VBAT and JP102 out, the enable pin of the load switch sits at about 5.0–5.7 V, which can exceed its recommended 5.5 V (TPS1HB08 DS rev. E, p. 6, p. 9; calculated, not measured).
 - **Without the charger module**: 12 V USB-C with JP401 closed and no pack fitted (see 11.15).
 - **5 V on VBAT** (flashing via JP401): the buck module is below its minimum input for the 5 V rail (6.5 V at 1 MHz) – leave it disabled.
 
