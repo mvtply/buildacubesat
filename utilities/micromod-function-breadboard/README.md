@@ -36,6 +36,7 @@ The MicroMod interface (function board outline and pin assignment) is SparkFun's
 - **Dimensions**: 38 mm × 65 mm including the 4 mm card tab (MicroMod function board)
 - **Thickness**: 0.8 mm
 - **Layer Count**: 4 (F.Cu and B.Cu breakout tracks, In1.Cu GND, In2.Cu +3V3 and +5V) – same 0.8 mm stackup as the MicroMod Function LR2021
+- **Solder mask**: red – marks the board as prototype only
 - **Card edge**: M.2 Key E, 67 contacts, gold fingers with a 20° bevel
 - **Pads**: plated through-hole, 2.0 mm pad, 1.0 mm drill, same net on both sides
     - 38 edge pads (19 per side): 34 signals and 4 GND
