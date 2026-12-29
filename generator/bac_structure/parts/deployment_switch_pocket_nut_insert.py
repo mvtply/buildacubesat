@@ -9,7 +9,7 @@ rail's pocket parameters, with an FDM clearance all round.
 Frame: as the rail (Xm/Yp corner, rail coordinates a, b, s, u as in rail.py), at the +z end of a 1U rail, end face
 z = 56.75. Printed standing on its z_out face, nut slot up.
 
-Bolt length: fixture + end block + insert to the nut + nut, e.g. M3 x 30 for the handling fixture (11.5 under the head).
+Bolt length: fixture + end block + insert to the nut + nut, e.g. M3 x 30 for the handling fixture (11.9 under the head).
 """
 
 from __future__ import annotations

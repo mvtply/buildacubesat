@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""bac Handling Fixture 2U FDM: holds a 2U structure centred in the dev kit storage box and is what you hold it by.
+"""bac Handling Fixture FDM: holds a structure centred in the dev kit storage box and is what you hold it by.
 
 One fixture per z end, the same part at both ends. An 8 mm plate at the outer face carries the plan contour:
 a ring round an opening a Module Volume passes through, arms to the long box walls, ears to the panel and back
@@ -7,15 +7,26 @@ walls. Below the plate only a wall along the opening and a block on each rail en
 (M3 x 30 through the plunger bore into a Deployment Switch Pocket Nut Insert, counterbored from the outer face)
 and carries a lip round the outside of the rail corner: the structure drops 1.5 mm into the pocket the lips form.
 
+One base for every structure size (Manuel 2026-12-29). On its own it holds a 2U in the 6F box. A 1.5U in the 5F and
+a 1U in the 4F need a spacer between the rails and the base at each end: a ring with the section of the base's walls
+and blocks, lips for the rails on one side, and on the other a step that drops into the base's pocket like the rails
+do. The step widens to the blocks at 45 deg, so it prints without supports. Spacers go in any way round.
+
+    2U-6F     base                    M3 x 30
+    1.5U-5F   base + spacer 4.4 mm    M3 x 35
+    1U-4F     base + spacer 8.8 mm    M3 x 40
+
 Labels: the outer face reads right at the +Z end. Turned over about Y for the -Z end, the structure side faces +Z
 and its labels read right (Xm and Xp swap). The structure-side labels sit outside the structure.
 
 Box: bac-kit-case v1.0.1 (S3 sustainer module + S3_Roof), interior 154.8 x 141.1 (back wall to panel), floor
-5.0, roof plate 7.0 above the wall top (48n - 16). A 2U (227.0) needs the 6F module: 274.0 inside. Keep-outs were
-measured on the 6F parts built from bac-kit-case v1.0.1; mirrored in x and y and taken for both ends.
+5.0, roof plate 7.0 above the wall top (48n - 16): 178.0 inside in the 4F, 226.0 in the 5F, 274.0 in the 6F.
+Keep-outs were measured on the 6F parts built from bac-kit-case v1.0.1 (the roof is the same for every height);
+mirrored in x and y and taken for both ends. The case needs the short top hinge: S_Hinge_Top_2U with S3_Roof_2U
+(Manuel 2026-12-28). The leaf of the standard S_Hinge_Top reaches 42.5 into the box and hits the ring.
 
-Frame: CubeSat frame, at the +z end of the 2U, rail end faces at z = 113.5, the fixture from there outward
-(local height h = z - 113.5). Printed on its outer face (h = height()), no supports.
+Frame: CubeSat frame, at the +z end of the structure (the base: of the 2U), rail end faces at z = z_end(), the part
+from there outward (local height h = z - z_end()). Printed on the outward side, lips up, no supports.
 """
 
 from __future__ import annotations
@@ -30,25 +41,28 @@ from FreeCAD import Matrix
 from FreeCAD import Vector as V
 
 from .. import std
+from . import deployment_switch_pocket_nut_insert as nut_insert
 from . import module_volume, rail
 
 NAME = "handling-fixture"
 TITLE = "Handling Fixture"
-VERSION = "v2r1"  # v1r1: solid draft, not released
-VARIANTS = ["2U-6F"]
+VERSION = "v2r2"  # v1r1: solid draft, not released; v2r1: 2U-6F only; v2r2: base and spacers
+# structure, box height units, spacer, M3 bolt length
+SIZES = {"2U-6F": ("2U", 6, 0.0, 30), "1.5U-5F": ("1.5U", 5, 4.4, 35), "1U-4F": ("1U", 4, 8.8, 40)}
+SPACERS = {f"spacer-{size}": size for size, v in SIZES.items() if v[2]}  # variant -> size
+VARIANTS = ["base", *SPACERS]
+RENDER_VARIANT = "base"
 MATERIAL = std.PLA
 
 SQ2 = math.sqrt(2)
 R = rail.P
-Z_END = std.RAIL_LENGTH["2U"] / 2
 FONT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts", "IBMPlexMono-SemiBold.ttf")
 
 P = {
-    # box (bac-kit-case v1.0.1, 6F)
-    "box_units": 6,
+    # box (bac-kit-case v1.0.1)
     "box_x": 154.8,  # side walls 5.0 at W 164.8
     "box_y": 141.1,  # back wall 5.0 to the panel at D 146.1
-    "box_play_z": 0.25,  # per fixture: 0.5 total along z
+    "box_play_z": 0.25,  # per fixture with a 2U: 0.5 total along z (1U 0.2, 1.5U 0.25)
     "box_clearance": 0.5,  # per side to every wall and keep-out (FDM part in an FDM box)
     # plan (first quadrant; mirrored in x and y)
     "ring_x": 56.0,  # ring outside, x sides
@@ -66,14 +80,18 @@ P = {
     "pocket": 50.15,  # half width: 100.0 rails + 0.15 per side (FDM)
     "pocket_d": 1.5,
     "lead": 0.6,  # lead-in chamfer on the pocket side of the lips
-    # bolts: M3 x 30 through the end block into the nut insert: tip 0.2 past the nut, 1.3 short of the pocket end
+    # bolts through the end block into the nut insert, lengths in SIZES. The floor under the head sets how deep the
+    # tips go: M3 x 30 ends 0.2 before the nut's far side, M3 x 40 (1U) 0.5 before the pocket end, see check_bolts()
     "bolt_d": 3.4,
     "cbore_d": 6.5,
-    "clamp": 11.5,  # under the bolt head (Manuel 2026-12-03, was 5)
+    "clamp": 11.9,  # under the bolt head (v2r1: 11.5)
+    # spacers
+    "step_gap": 0.2,  # step to the pocket, per side (printed in printed)
+    "step_ch": 0.4,  # edge of the step on the print bed
     # outer face edges along the walls: chamfer, then R3
     "wall_ch_y": 7.0,  # 45 deg roof slope at the panel (a round would bulge into it)
     "wall_ch_x": 5.0,  # box floor rounds R6.5
-    # keep-outs (6F, roof side, local h)
+    # keep-outs (roof side, local h)
     "hook": (14.56, 45.5, 34.6),  # roof lock hook: depth below the roof, |y| and |x| where its 45 deg flanks start
     "roof_pad": (1.9, 28.55, 35.95, 65.45),  # roof hinge pad: depth, |x| <=, |y| from..to (45 deg ends here)
     # labels (IBM Plex Mono SemiBold, BAC Identity Guide: labels in mono)
@@ -84,10 +102,18 @@ P = {
 }
 
 
+def z_end(size="2U-6F"):
+    return std.RAIL_LENGTH[SIZES[size][0]] / 2
+
+
+def room(size):
+    """rail end face to the box floor or roof: half the inside height left by the structure"""
+    return (48.0 * SIZES[size][1] - 16.0 + 7.0 - 5.0 - std.RAIL_LENGTH[SIZES[size][0]]) / 2
+
+
 def height(p=P):
-    """rail end face to outer face: half the box inside height left by the 2U, less the play"""
-    inside = 48.0 * p["box_units"] - 16.0 + 7.0 - 5.0
-    return (inside - std.RAIL_LENGTH["2U"]) / 2 - p["box_play_z"]
+    """base, rail seat to outer face: what a 2U leaves in the 6F, less the play"""
+    return room("2U-6F") - p["box_play_z"]
 
 
 def walls(p=P):
@@ -192,11 +218,17 @@ def down(p=P):
     )
 
 
+def pocket_corner(p=P):
+    """chamfer of the pocket corner that keeps the lip width round the block's corner"""
+    b, pk = p["block"], p["pocket"]
+    return 2 * pk - (2 * b - p["block_ch"] - (b - pk) * SQ2)
+
+
 def lip(p=P):
     """the +x +y corner block outline less the pocket; the pocket corner keeps the lip width round the corner"""
     face_ = std.ENVELOPE_XY / 2 - R["w"]
     b, pk = p["block"], p["pocket"]
-    corner = 2 * pk - (2 * b - p["block_ch"] - (b - pk) * SQ2)
+    corner = pocket_corner(p)
     block = [((face_, face_), 0), ((b, face_), 2.0), ((b, b), (p["block_ch"], 2.0)), ((face_, b), 2.0)]
     pocket = [((face_ - 1, face_ - 1), 0), ((pk, face_ - 1), 0), ((pk, pk), (corner, 0)), ((face_ - 1, pk), 0)]
     d = p["pocket_d"]
@@ -332,63 +364,130 @@ def build_local(p=P, with_labels=True):
     return body.cut(cuts).removeSplitter()
 
 
+def spacer_local(length, p=P):
+    """ring between the rail ends (h = 0) and the base's rail seat (h = length)"""
+    g, c, b = p["step_gap"], p["step_ch"], p["block"]
+
+    def square(d, h):
+        """pocket outline moved outward by d"""
+        a = p["pocket"] + d
+        ch = pocket_corner(p) + d * (2 - SQ2)  # the corner face moves out by d too
+        return geom.poly([(q[0], q[1]) for q in expand(full([((a, a), (ch, 0))]))[0]], h)
+
+    top = length - p["pocket_d"]  # tips of the base's lips
+    slope = b + 0.1 - (p["pocket"] - g)  # past the blocks
+    if top - slope < -p["pocket_d"]:
+        raise geom.BuildError(f"{NAME}: a {length:g} mm spacer is too short for the 45 deg step")
+    # from the print bed (h = length) to the lip tips
+    lims = [square(-g - c, length), square(-g, length - c), square(-g, top), square(-g + slope, top - slope)]
+    lims.append(square(-g + slope, -p["pocket_d"] - 1))
+    envelope = geom.ruled_stack(lims)
+    body = face(down(p), [opening(p)]).extrude(V(0, 0, length))
+    body = body.fuse(mirrored4(lip(p))).removeSplitter()
+    keep = body.common(envelope)
+    k = bolt_xy()
+    holes = [Part.makeCylinder(p["bolt_d"] / 2, length + 10, V(x * k, y * k, -5)) for x in (1, -1) for y in (1, -1)]
+    return keep.cut(holes).removeSplitter()
+
+
 def build(variant, finish: Finish = Finish.NONE, p=P):
     if variant not in VARIANTS:
         raise ValueError(f"{NAME} variant {variant!r}: choose one of {', '.join(VARIANTS)}")
     if not finish.is_nominal:
         raise geom.BuildError(f"{NAME}: a printed part has no finish")
-    shape = build_local(p)
+    size = SPACERS.get(variant, "2U-6F")
+    shape = spacer_local(SIZES[size][2], p) if variant in SPACERS else build_local(p)
     m = Matrix()
-    m.move(V(0, 0, Z_END))
+    m.move(V(0, 0, z_end(size)))
     shape.transformShape(m, True)  # baked in: a bare placement is lost on STEP export
     return geom.solid(shape, f"{NAME}-{variant}")
 
 
-def rails(edge="chamfer"):
-    one = rail.build(f"2U-{edge}")
+def rails(size, edge="chamfer"):
+    one = rail.build(f"{size}-{edge}")
     return [one.copy().rotate(V(0, 0, 0), V(0, 0, 1), 90 * k) for k in range(4)]
 
 
-def check(shape, variant, p=P):
-    """on the 2U rails, in the box, module volume passes, labels clear -> list of failures"""
+def seated(a, b, what):
+    """a sits on b: touching, not overlapping -> list of failures"""
+    v, d = a.common(b).Volume, a.distToShape(b)[0]
+    return ([f"{what}: overlap {v:.3f} mm3"] if v > 1e-3 else []) + ([f"{what}: {d:.3f} gap"] if d > 1e-6 else [])
+
+
+def check_bolts(size, p=P):
+    """the bolt fills the nut (to half a pitch) and stops TIP_CLEAR before the pocket end -> list of failures"""
+    _s, _u, spacer, length = SIZES[size]
+    tip = length - p["clamp"] - spacer  # below the rail end face
+    n = nut_insert.P
+    pocket_end = R["end_block"] + R["pocket_len"]
+    nut_end = pocket_end - 2 * n["clearance"] - n["slot_d"] + n["nut_m"]  # insert pulled against the end block
     out = []
+    if tip < nut_end - std.M3_PITCH / 2:
+        out.append(f"{size}: M3 x {length} ends {nut_end - tip:.2f} before the nut's far side")
+    if tip > pocket_end - std.TIP_CLEAR:
+        out.append(f"{size}: M3 x {length} ends {pocket_end - tip:.2f} before the pocket end")
+    return out
+
+
+def check(shape, variant):
+    """each size the part is for: on the rails, in the box, module volume passes, bolt length; the base's labels"""
+    out = [] if variant in SPACERS else check_labels(shape)
+    for size in [SPACERS[variant]] if variant in SPACERS else SIZES:
+        spacer = shape if variant in SPACERS else (build(f"spacer-{size}") if SIZES[size][2] else None)
+        base = build("base") if variant in SPACERS else shape
+        out += [f"{size}: {m}" for m in check_size(size, base, spacer)] + check_bolts(size)
+    return out
+
+
+def check_size(size, base, spacer, p=P):
+    """base and spacer on the structure and in the box -> list of failures"""
+    ze, add = z_end(size), SIZES[size][2]
+    base = base.translated(V(0, 0, ze + add - z_end()))
+    out = seated(base, spacer, "spacer on the base") if spacer else []
+    first = spacer or base
     for edge in rail.EDGES:
-        for i, r in enumerate(rails(edge)):
-            v = shape.common(r).Volume
-            if v > 1e-3:
-                out.append(f"overlaps {edge} rail {i} by {v:.3f} mm3")
-            if edge == "chamfer" and i == 0:
-                # the rail end face carries the fixture: it touches, the lips stand clear
-                d = shape.distToShape(r)[0]
-                if d > 1e-6:
-                    out.append(f"not seated on the rail ends ({d:.3f} gap)")
+        for i, r in enumerate(rails(SIZES[size][0], edge)):
+            # the rail end faces carry the fixture, the lips stand clear
+            out += seated(first, r, f"{edge} rail {i}")
+            if spacer and base.common(r).Volume > 1e-3:
+                out.append(f"{edge} rail {i} overlaps the base")
     # a module volume passes the opening: its section between a bolt station and a joint, run through the fixture
     wires = module_volume.build("10mm").slice(V(0, 0, 1), 2.5)
     outer = max(wires, key=lambda w: w.BoundBox.DiagonalLength)
-    z0 = Z_END - p["pocket_d"] - 1
-    column = Part.Face(outer).translated(V(0, 0, z0 - 2.5)).extrude(V(0, 0, height(p) + p["pocket_d"] + 2))
-    v = shape.common(column).Volume
-    if v > 1e-3:
-        out.append(f"module volume does not pass the opening: {v:.3f} mm3 in the way")
-    # footprint, height
-    bb = shape.BoundBox
+    z0 = ze - p["pocket_d"] - 1
+    column = Part.Face(outer).translated(V(0, 0, z0 - 2.5)).extrude(V(0, 0, add + height(p) + p["pocket_d"] + 2))
     wx, wy = walls(p)
-    if bb.XMax > wx + 1e-6 or -bb.XMin > wx + 1e-6 or bb.YMax > wy + 1e-6 or -bb.YMin > wy + 1e-6:
-        out.append(f"footprint {bb.XLength:.2f} x {bb.YLength:.2f} exceeds the box less clearance")
-    if abs(bb.ZMax - Z_END - height(p)) > 1e-6:
-        out.append(f"height {bb.ZMax - Z_END:.3f}, expected {height(p):.3f}")
-    for k in keepouts(p):
-        v = shape.common(k.translated(V(0, 0, Z_END))).Volume
+    play = room(size) - add - height(p)
+    if play < 0.2 - 1e-6:
+        out.append(f"only {play:.3f} to the box floor and roof")
+    for part in [q for q in (spacer, base) if q]:
+        v = part.common(column).Volume
         if v > 1e-3:
-            out.append(f"in a roof keep-out by {v:.2f} mm3")
-    # labels: solid plate under each, nothing below the structure-side ones, those outside the structure
+            out.append(f"module volume does not pass the opening: {v:.3f} mm3 in the way")
+        bb = part.BoundBox
+        if max(bb.XMax, -bb.XMin) > wx + 1e-6 or max(bb.YMax, -bb.YMin) > wy + 1e-6:
+            out.append(f"footprint {bb.XLength:.2f} x {bb.YLength:.2f} exceeds the box less clearance")
+        # the roof features sit relative to the roof, so as far above the base as the play says
+        for k in keepouts(dict(p, box_clearance=p["box_clearance"] - 0.05)):
+            v = part.common(k.translated(V(0, 0, ze + add + play - p["box_play_z"]))).Volume
+            if v > 1e-3:
+                out.append(f"in a roof keep-out by {v:.2f} mm3")
+    if abs(base.BoundBox.ZMax - ze - add - height(p)) > 1e-6:
+        out.append(f"height {base.BoundBox.ZMax - ze - add:.3f}, expected {height(p):.3f}")
+    return out
+
+
+def check_labels(shape, p=P):
+    """solid plate under each label, nothing below the structure-side ones, those outside the structure"""
+    out = []
+    ze = z_end()
     H, zp, m = height(p), height(p) - p["plate"], p["label_margin"]
     for lab, top, cut in labels(p):
         lb = cut.BoundBox
         x0, y0, x1, y1 = lb.XMin - m, lb.YMin - m, lb.XMax + m, lb.YMax + m
 
         def slab_at(h0, h1, x0=x0, y0=y0, x1=x1, y1=y1):
-            return Part.makeBox(x1 - x0, y1 - y0, h1 - h0, V(x0, y0, Z_END + h0))
+            return Part.makeBox(x1 - x0, y1 - y0, h1 - h0, V(x0, y0, ze + h0))
 
         d = p["text"][1]
         if top:
@@ -405,4 +504,12 @@ def check(shape, variant, p=P):
 
 
 def docs_url(variant):
-    return f"https://bac.page/handling-fixture-{VERSION}"  # short tag (bac.page 24 characters)
+    return f"https://bac.page/{NAME}-{VERSION}"  # short tag (bac.page 24 characters)
+
+
+def extra_notes(variant):
+    if variant in SPACERS:
+        size = SPACERS[variant]
+        s, u, _l, bolt = SIZES[size]
+        return [f"For a {s} in the {u}F case: one per end, between the rails and the base, M3 x {bolt} bolts."]
+    return ["One per end. Bolts: M3 x 30 for a 2U; with a spacer M3 x 35 for a 1.5U, M3 x 40 for a 1U."]
