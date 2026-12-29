@@ -27,7 +27,7 @@ Development hardware will be available as part of Dev Kit v1 in December 2026: [
 * **PCB Mounting** – Mezzanine PCB outlines, board edge cuts (side panels, deployment switch PCB, MicroMod boards, 85 mm carrier, battery contact PCB, Z-End breadboard), PCB clamps, and 3D-printed PCB holders
 * **Side Panels** – Edge cuts for 1U, 1.5U, 2U, 3U and 4U panels; the panel boards themselves release from bac-hardware
 * **Inhibits** – Self-contained deployment switch (aluminum housing, PEEK actuator, bronze plunger) that fits the switch pockets at the rail ends
-* **Prototyping Tools** – Module volumes, the deployment switch and antenna volumes, the switch pocket nut insert, the 2U handling fixture and the bench holder for the EPS board
+* **Prototyping Tools** – Module volumes, the deployment switch and antenna volumes, the switch pocket nut insert, the handling fixture and the bench holder for the EPS board
 
 ## Structure Goals
 
@@ -117,7 +117,7 @@ Manufacturing files are attached to each part's release. The parts dated 2026-12
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/module-volume-v2r1/bac-module-volume-v2r1-render.webp) | Module Volumes | `TESTING` | [module-volume-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/module-volume-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP, 10 to 100 mm |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/end-antenna-volume-v1r2/bac-end-antenna-volume-v1r2-render.webp) | End Antenna Volume | `TESTING` | [end-antenna-volume-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/end-antenna-volume-v1r2) (pre-release) | v1r2 | 2026-12-10 | STEP |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/pocket-nut-insert-v1r2/bac-pocket-nut-insert-v1r2-render.webp) | Switch Pocket Nut Insert M3 FDM | `TESTING` | [pocket-nut-insert-v1r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/pocket-nut-insert-v1r2) (pre-release) | v1r2 | 2026-12-09 | STEP, PDF, 3MF and STL, printing notes |
-| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/handling-fixture-v2r1/bac-handling-fixture-v2r1-render.webp) | Handling Fixture 2U (6F case) | `TESTING` | [handling-fixture-v2r1](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/handling-fixture-v2r1) (pre-release) | v2r1 | 2026-12-09 | STEP, PDF, 3MF and STL, printing notes |
+| ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/handling-fixture-v2r2/bac-handling-fixture-v2r2-render.webp) | Handling Fixture | `TESTING` | [handling-fixture-v2r2](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/handling-fixture-v2r2) (pre-release) | v2r2 | 2026-12-29 | STEP, PDF, 3MF and STL, printing notes; base for a 2U (6F case), spacers for a 1.5U (5F case) and a 1U (4F case); 2 of each per structure |
 | ![render](https://codeberg.org/buildacubesat-project/bac-structure/releases/download/bench-eps-holder-v1r3/bac-bench-eps-holder-v1r3-render.webp) | Bench EPS and PCB Holder | `TESTING` | [bench-eps-holder-v1r3](https://codeberg.org/buildacubesat-project/bac-structure/releases/tag/bench-eps-holder-v1r3) (pre-release) | v1r3 | 2026-12-29 | STEP, PDF, 3MF and STL, printing notes; short and long, one-sided and two-sided; 4 per stack |
 
 <!-- --8<-- [end:parts-index] -->
@@ -166,7 +166,7 @@ Per part:
 | Deployment Switch PEEK Bushing | v1r2 | PEEK | 0.05 |
 | Switch Pocket Nut Insert M3 FDM | v1r2 | PLA | 0.51 |
 | Cell Dummy 18650 | v1r2 | PLA | 21.1 |
-| Handling Fixture 2U (6F case) | v2r1 | PLA | 95.8 |
+| Handling Fixture, base / spacer 1.5U / spacer 1U | v2r2 | PLA | 95.8 / 9.2 / 19.0 |
 
 ## Demo Assemblies
 
