@@ -385,7 +385,7 @@ The TPS3842 RESET output (open drain) pulls the LDO EN low on undervoltage. 10 %
 |---|---|---|---|
 | R303 | 100k | UVLO divider, top | Per pack configuration, see 11.5 |
 | R304 + R305 | 10k + 1k | UVLO divider, bottom (11k) | Ratio 0.0991: turn-off 7.06 V (3.53 V/cell), turn-on 7.77 V (3.88 V/cell) for 2S |
-| SW101 | OFF | UVLO bypass (1-position DIP switch, YE DSHP01TSGET) | ON ties SENSE to VBAT: the UVLO never trips and the LDO runs below 7.06 V, e.g. 5 V USB for flashing with JP401 closed and no pack. The LDO comes up ~2.9 s after switching ON. A failed-open contact leaves the UVLO active. May be omitted for flight (not fitted = UVLO active). |
+| SW101 | OFF (Dev Kits ship with it ON) | UVLO bypass (1-position DIP switch, YE DSHP01TSGET) | ON ties SENSE to VBAT: the UVLO never trips and the LDO runs below 7.06 V, e.g. 5 V USB for flashing with JP401 closed and no pack. Also needed to start from 12 V USB-C with the charger module but no pack (see 13). Set it to OFF when cells are fitted: with SW101 ON the EPS keeps drawing from an empty pack. The LDO comes up ~2.9 s after switching ON. A failed-open contact leaves the UVLO active. May be omitted for flight (not fitted = UVLO active). |
 
 ### 11.5. Pack Configuration
 
@@ -489,7 +489,7 @@ Automatic switchover with priority (VREF mode, CP2 to GND via JP1101; DS rev. F,
 
 | Ref | Default | Function | Notes |
 |---|---|---|---|
-| JP401 | Open | Battery bypass | Close to connect VIN (solar or USB-C) directly to VBAT, bypassing the charger module, allowing operation without a battery pack. Located next to the charger module socket. It stays a solder jumper because it carries the full system current. Never close it with a pack fitted and 12 V PD connected – that puts 12 V straight onto the pack. |
+| JP401 | Open | Battery bypass | Close to connect VIN (solar or USB-C) directly to VBAT, to run the board without the charger module fitted. At 12 V the UVLO is satisfied and SW101 has no effect; at 5 V SW101 must be ON. To run without a battery pack but with the charger module, leave JP401 open (see 13). Located next to the charger module socket. It stays a solder jumper because it carries the full system current. **Never close it with 12 V connected while a pack or the charger module is fitted**: 12 V goes straight onto the pack, and onto the BAT pin of the BQ25306 (9 V recommended, 11 V absolute maximum; SLUSDC7A p. 7). |
 
 ### 11.16. User LED
 
@@ -539,7 +539,7 @@ The JP803 pads double as a test point for the watchdog reset output (see 9.1).
 ### 12.3. Buttons and Switches
 
 - **SW801**: Reset button (CK KMS223GP LFG), front, silkscreen "RESET MCU". Horizontal side-actuated SMD part on the Yp edge, accessible even with the board integrated in the stack. Can be DNP – see 11.17.
-- **SW101**: UVLO bypass (YE DSHP01TSGET, 1-position DIP switch), front, silkscreen "UVLO BYPASS", default OFF – see 11.4.
+- **SW101**: UVLO bypass (YE DSHP01TSGET, 1-position DIP switch), front, silkscreen "UVLO BYPASS", default OFF, ON in Dev Kits as shipped; set it to OFF when cells are fitted – see 11.4.
 
 ### 12.4. Jumpers
 
@@ -550,7 +550,7 @@ Silkscreen is the label printed next to the jumper. A "BYP" or "BYPASS" label na
 | JP101 | Front | RBF | Pulls RBF to GND: the LDO stays off and the EPS cannot start (inhibit active) | RBF released: the LDO enables once the UVLO allows (see 7.3) | Closed (jumper fitted) |
 | JP102 | Front | DSW, DEPLOY | Pulls DSW_1 to GND: the load switch stays off, the pack is disconnected (inhibit active) | Same as released deployment switches: the load switch connects the pack | Closed (jumper fitted) |
 | JP103 | – | – | – | – | Not on the board (DSW_1 and DSW_2 are merged) |
-| JP401 | Front | BAT BYPASS | Connects VIN straight to VBAT, bypassing the charger module (see 11.15) | Normal path through the charger module | Open |
+| JP401 | Front | BAT BYPASS | Connects VIN straight to VBAT, to run without the charger module; never with 12 V and a pack or the charger module fitted (see 11.15) | Normal path through the charger module | Open |
 | JP801 | Front | BOOT | BOOT0 high: the STM32 starts the system bootloader after reset | BOOT0 low (R803): normal boot from flash | Open |
 | JP802 | Back | WATCHDOG WINDOW, LONG / SHORT | Three pads. Pads 1 + 2 (LONG end) bridged put WDR on 3V3: long window (lower boundary t_window / 64.5). Cut that bridge and bridge pads 2 + 3 (SHORT end) for WDR on GND: short window (t_window / 25.8). See 9.3 | – | Pads 1 + 2 bridged (long window) |
 | JP803 | Front | WD BYP | Watchdog output connected to NRST: a missed WDI pulse resets the MCU (see 9.1) | Watchdog bypassed: it cannot reset the MCU | Open |
@@ -564,6 +564,8 @@ The schematic values are the short forms of these labels (BAT-BYP, WD-WINDOW, WD
 
 - **Charging**: only from 12 V USB-C PD (or solar via VPV). Plain 5 V USB powers the MCU via the LDO (for flashing) only with JP401 closed and SW101 ON, with no pack fitted.
 - **Operation**: the system runs fully from the 2S2P pack or 12 V PD.
+- **Without a pack**: 12 V USB-C with the charger module fitted, JP401 open and SW101 ON; with SW101 OFF the board does not start. VBAT is not steady in this mode, and it is not yet verified with the buck module fitted (see 15).
+- **Without the charger module**: 12 V USB-C with JP401 closed and no pack fitted (see 11.15).
 - **5 V on VBAT** (flashing via JP401): the buck module is below its minimum input for the 5 V rail (6.5 V at 1 MHz) – leave it disabled.
 
 ## 14. Known Limitations & Design Decisions
@@ -573,7 +575,7 @@ The schematic values are the short forms of these labels (BAT-BYP, WD-WINDOW, WD
 - **Charging with the deployment switches pressed**: the charger feeds the load switch output side (VBAT). With the deployment switches pressed, charge current only flows through the TPS1HB08 body diode. Charge with the switches released. Moving the charger to the cell side is evaluated for v3r1 ([#60](https://codeberg.org/buildacubesat-project/bac-hardware/issues/60)); it would also close the early-boot path described in 7.4.
 - **3V3 off does not mean VBAT off**: RBF and the UVLO only gate the EPS LDO. The load switch (deployment switches) stays on, so VBAT stays on the regulator module input and on bacBus VBAT.
 - **3V3_BKP is the EPS's own 3V3**: a short or overload on bacBus 3V3_BKP or the panel 3V3 pins pulls down the EPS MCU rail too (LDO current limit and thermal shutdown). A switched panel 3V3 is on the v3r1 list ([#108](https://codeberg.org/buildacubesat-project/bac-hardware/issues/108)).
-- **LDO thermal budget** (U301, LDO40L, DFN6, RthJA 42 °C/W, TJ max 125 °C; DS12711 Table 3, p. 5; Table 4, p. 6): I_max = (125 °C − Ta) / (42 °C/W × (VIN − 3.3 V)). 2S at 8.4 V: 303 mA at 60 °C, 187 mA at 85 °C. 12 V PD via JP401: 274 mA at 25 °C, 178 mA at 60 °C. 4S at 16.8 V: 115 mA at 60 °C, 70 mA at 85 °C. The EPS itself draws ~45 mA typ, ~100 mA peak; the rest is the 3V3_BKP budget for bacBus and panels, and 4S leaves almost nothing. RthJA is a JEDEC still-air figure; in vacuum it is worse – confirm with a thermal test.
+- **LDO thermal budget** (U301, LDO40L, DFN6, RthJA 42 °C/W, TJ max 125 °C; DS12711 Table 3, p. 5; Table 4, p. 6): I_max = (125 °C − Ta) / (42 °C/W × (VIN − 3.3 V)). 2S at 8.4 V: 303 mA at 60 °C, 187 mA at 85 °C. 12 V PD via JP401 (only without the charger module and pack, see 11.15): 274 mA at 25 °C, 178 mA at 60 °C. 4S at 16.8 V: 115 mA at 60 °C, 70 mA at 85 °C. The EPS itself draws ~45 mA typ, ~100 mA peak; the rest is the 3V3_BKP budget for bacBus and panels, and 4S leaves almost nothing. RthJA is a JEDEC still-air figure; in vacuum it is worse – confirm with a thermal test.
 - **EPS reset drops the bacBus control lines** (SAFE_MODE, A_EPS_OK, A_PAYLOAD_EN, A_3V3_BKP_EN, RF_EN, HDRM_EN) until the firmware restores them. A released RF_EN or HDRM_EN is held by the latch on the enabled node (see 7.4).
 - **USB VBUS sensing**: PA9 (USB_OTG_FS_VBUS) is not connected; R804/C817 are not on the board. USB VBUS sensing is disabled in firmware, and the device always presents as connected while powered. ADC-based VBUS sensing is planned for v3 ([#106](https://codeberg.org/buildacubesat-project/bac-hardware/issues/106)).
 - **USB ESD protection**: D+/D– and CC are protected by ESD752 parts rated for 24 V working voltage; there is no protection rated for 3.3 V / 5 V lines. Low-voltage protection is on the v3r1 list ([#109](https://codeberg.org/buildacubesat-project/bac-hardware/issues/109)).
@@ -604,6 +606,7 @@ Not yet verified on v2r4 hardware. Checks that need the EPS firmware name the ba
 - USB-C: the CDC console enumerates at 5 V and at 12 V PD with VBUS sensing off, PA9 not connected ([bac-software#202](https://codeberg.org/buildacubesat-project/bac-software/issues/202))
 - LDO temperature at maximum VIN and full 3V3_BKP load (bench, then TVAC if available)
 - UVLO bypass: 5 V USB, no pack, JP401 closed – the LDO starts with SW101 ON (after ~2.9 s) and stays off with OFF
+- Without a pack, buck module fitted (charger module, 12 V USB-C, JP401 open, SW101 ON): 5 V and 3.3 V rails on the scope with the CM5 under load. Without the buck module VBAT averaged 8 V but dipped to 4.4 V at about 18 Hz, below the 6.5 V the buck module needs for the 5 V rail
 - UVLO thresholds: ramp VBAT down and up – off at ~7.06 V, on at ~7.77 V
 - Buck PGOOD with a v2r3 module: PC1/PC2 low with the channel disabled, high after enable, low on an output fault; module removed → FDIR 0x10/0x0004 ([bac-software#204](https://codeberg.org/buildacubesat-project/bac-software/issues/204))
 - Buck v2r3 EN mapping: PC0 switches 5 V, PC3 switches 3.3 V
