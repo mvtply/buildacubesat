@@ -415,6 +415,36 @@ you want to keep from it (`scp -r root@<cm5-ip>:/data .`), and on a locked image
 with item 4 before it boots. A new image for a board that runs goes in over RAUC (step 9), which
 writes the slot that is not running and keeps `/data`.
 
+### A `config-user.txt` that stops the boot
+
+`bac-config-user` (step 7) writes into the slot that runs, and the firmware starts that slot again at
+every boot, also when an option there stops it. Nothing else is lost, and the file can come off over USB:
+
+1. Do items 1 to 3 of step 4 up to `lsblk`, and write no image.
+2. Rename the file on both firmware slots, partitions 2 and 3, and on `/data`, partition 7. A partition
+   without the file says `No such file or directory`. Substitute the name of the eMMC for `/dev/sdX`:
+
+   ```bash
+   for f in 2:config-user.txt 3:config-user.txt 7:boot/config-user.txt; do
+       sudo mount /dev/sdX${f%%:*} /mnt || break
+       sudo mv /mnt/${f#*:} /mnt/${f#*:}.off
+       sudo umount /mnt
+   done
+   sync
+   ```
+
+   If the desktop has mounted the partitions by itself, the `sync` is what writes the new names out at once.
+
+3. Do item 5 of step 4. The board starts with the options of the image alone.
+4. Put the lines you still want into a new `/data/boot/config-user.txt`, from the `config-user.txt.off`
+   next to it, and run `bac-config-user && reboot`. On a v2r1 that includes the line for its RTC cell
+   (step 7).
+
+After an update the board gets out by itself. The new slot has one try, so the next time the power goes
+off and on, the board starts the old slot, which still has its own copy of the file. Take the line out of
+`/data/boot/config-user.txt` before you install the update again, since every update copies that file into
+the new slot.
+
 ---
 
 ## 7. Network and runtime configuration
@@ -456,6 +486,31 @@ echo 'dtparam=rtc_bbat_vchg=0' > /data/boot/config-user.txt
 bac-config-user && reboot
 ```
 
+Step 6 has the way back when an option stops the boot.
+
+The same file names a camera other than the Camera Module 3, which the image names on both connectors.
+This one is for a Camera Module 2 on J302. The `>>` keeps the lines that are in the file already:
+
+```bash
+mkdir -p /data/boot
+echo 'dtoverlay=imx219' >> /data/boot/config-user.txt
+bac-config-user && reboot
+```
+
+| Raspberry Pi camera | Line for J301 (CAM0) | Line for J302 (CAM1) | State |
+|---------------------|----------------------|----------------------|-------|
+| Camera Module 3 (IMX708) | none | none | captures on both connectors (#169) |
+| Camera Module 2 (IMX219) | `dtoverlay=imx219,cam0` | `dtoverlay=imx219` | its driver loads; no capture yet |
+| Camera Module 1 (OV5647) | `dtoverlay=ov5647,cam0` | `dtoverlay=ov5647` | its driver loads; no capture yet |
+| HQ Camera (IMX477), Global Shutter Camera (IMX296), AI Camera (IMX500) | – | – | the image has no driver for them |
+
+`rpicam-hello --list-cameras` lists the cameras that answer.
+
+**Lines of the EPS.** `gpioinfo` shows the bacBus control lines by name. The EPS drives `RF_EN`,
+`HDRM_EN`, `A_3V3_BKP_EN`, `SAFE_MODE` and `A_EPS_OK`, and the CM5 only reads them. Never set one from
+the CM5, with `gpioset` for example. Two outputs would then work against each other on the same line, and
+`RF_EN` and `HDRM_EN` hold back the radio and the deployment.
+
 ---
 
 ## 8. Ground Data System (GDS)
@@ -484,6 +539,10 @@ CM5. On an image without `/usr/lib/sysctl.d/50-bac-gds-port.conf` it can also be
 itself after some hours without a GDS: run `systemctl restart bac-sbc` on the board and open the tunnel a
 good minute later. Keep the `127.0.0.1` in the command: without it `ssh` is content with IPv6 when the IPv4
 port is taken, does not warn, and nothing arrives.
+
+The image reserves port 50000 only. On another `BAC_GDS_PORT` (step 7) BacSbc can still connect to
+itself, so take one outside 32768 to 60999, the range that Linux takes the ports of outgoing connections
+from. It is then the first port in the `-R` of the tunnel.
 
 If the GDS reports an address already in use, check the listeners on the host
 (and on the CM5 for a conflict with the reverse SSH tunnel):
@@ -662,8 +721,8 @@ are checked out. The CI has F Prime there and not libcsp, so run it once after a
   present. Tracked in the SBC issues.
 - **Camera / sensors**: `CamCapture` uses `rpicam-still` (libcamera) for
   image capture and `bac-thumbnail` for previews. `HkCollector` reads the
-  BNO086 IMU over SPI and the CPU temperature through sysfs. Verify these
-  paths on the carrier with the corresponding hardware connected.
+  BNO086 IMU over SPI and the CPU temperature through sysfs. Of the cameras,
+  only the Camera Module 3 has captured on the carrier so far (step 7).
 - Without a charged RTC backup cell the CM5 boots with a past-dated clock (on the
   v2 carrier the CM5 PMIC charges the MS621T, BAC-SBC-SDD-001 §10.1); the image
   ships `/etc/e2fsck.conf` (`broken_system_clock = 1`) so that clock does not fail
