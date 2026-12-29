@@ -70,7 +70,7 @@ The kit ships with the pack in the EPS bay, built with four 18650 dummies instea
 
 ### Run Without Batteries
 
-Keep the pack as shipped: there is nothing to take apart. The stack runs from the USB-C supply alone ([Bring Your Own](bring-your-own.md#power-supply)). Leave the undervoltage lockout bypass SW101 (UVLO BYPASS) ON and the battery bypass JP401 open, both as shipped: without cells the board does not start with SW101 OFF ([Safety](safety.md#the-bypasses)).
+Keep the pack as shipped: there is nothing to take apart. The stack runs from the USB-C supply alone ([Bring Your Own](bring-your-own.md#power-supply)). On the EPS main board of the kit this is not yet tested with the full stack, CM5 included: it worked on the previous revision, and the EPS bring-up checks it. Leave the undervoltage lockout bypass SW101 (UVLO BYPASS) ON and the battery bypass JP401 open, both as shipped: without cells the board does not start with SW101 OFF ([Safety](safety.md#the-bypasses)).
 
 !!! danger "Never Close JP401"
     Keep JP401 open, also without cells. With the kit's charger module fitted, a closed JP401 puts 12 V from the USB-C supply onto the charger's battery pin, above its 11 V maximum ([Safety](safety.md#the-bypasses)).
