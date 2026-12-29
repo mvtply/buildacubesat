@@ -232,17 +232,17 @@ sh "$BAC_REPO/large-node/yocto/meta-bac/recipes-bac/rauc-rpi/files/keys/generate
 ```
 
 The script also writes `recipes-core/rauc/files/keyring.pem`, which the image installs as
-`/etc/rauc/keyring.pem`: the certificates whose bundles the board accepts. With only the dev
+`/etc/rauc/keyring.pem`: the certificates that the board trusts. With only the dev
 certificate in it, a board takes only the bundles signed on the build host that made it. For it to take
-the project's release bundles as well, append the release certificate to the keyring before building,
-once the project publishes it (#90):
+the project's release bundles as well, append the release certificate to the keyring before building. It
+is the certificate of the root key (step 10), and each release has it as `rocinante-release-cert.pem`:
 
 ```bash
-cat /path/to/release-cert.pem >> "$BAC_REPO/large-node/yocto/meta-bac/recipes-core/rauc/files/keyring.pem"
+cat /path/to/rocinante-release-cert.pem >> "$BAC_REPO/large-node/yocto/meta-bac/recipes-core/rauc/files/keyring.pem"
 ```
 
-RAUC then accepts a bundle signed by either key. `generate-dev-keys.sh -f` writes the keyring anew, so
-append the release certificate again after it.
+RAUC then accepts the bundles of this build host and those of a release. `generate-dev-keys.sh -f` writes
+the keyring anew, so append the release certificate again after it.
 
 Layer revisions the image was last built with (2026-11-09, the CM5 carrier v2
 image, kernel 6.6.63-v8-16k):
@@ -504,6 +504,9 @@ bac-config-user && reboot
 | Camera Module 1 (OV5647) | `dtoverlay=ov5647,cam0` | `dtoverlay=ov5647` | its driver loads; no capture yet |
 | HQ Camera (IMX477), Global Shutter Camera (IMX296), AI Camera (IMX500) | – | – | the image has no driver for them |
 
+J301 and J302 have 22 pins. The usual cable of a Raspberry Pi camera has 15 pins at both ends, so take the
+one from 22 to 15 pins, as for a Raspberry Pi 5 or Zero.
+
 `rpicam-hello --list-cameras` lists the cameras that answer.
 
 **Lines of the EPS.** `gpioinfo` shows the bacBus control lines by name. The EPS drives `RF_EN`,
@@ -597,9 +600,9 @@ rauc status                    # after the boot: the new slot under "Booted from
 rm /data/bac-update-bundle-bac-cm5-carrier-<build>.raucb
 ```
 
-- `rauc install` checks the bundle's signature against `/etc/rauc/keyring.pem` and refuses a bundle
-  signed by a key the keyring does not know; step 3 says how a build of your own takes the release
-  certificate too.
+- `rauc install` checks the bundle's signature against `/etc/rauc/keyring.pem`. It refuses a bundle whose
+  certificate is neither in the keyring nor signed by a root key in it; step 3 says how a build of your
+  own takes the release certificate too.
 - `rauc install` does not reboot. Use `reboot`: the one boot into the new slot is armed for a warm
   reboot only, and a power cycle clears it.
 - Keep the power on until `rauc status` shows the new slot under both "Booted from" and "Activated",
@@ -631,26 +634,37 @@ earlier build left there.
 
 Once the script of step 3 has run, and before the build, the release certificate takes the place of its
 keyring. With the dev certificate next to it, the board of every user would take a bundle from anyone
-who has the dev key. If you build for users of your own, take the certificate of a release key of your
-own here, since their boards then get their updates from you:
+who has the dev key. The release certificate is the `root-cert.pem` of the release keys, at the end of
+this step. If you build for users of your own, make a root key of your own there, since their boards then
+get their updates from you:
 
 ```bash
-cp release-cert.pem "$BAC_REPO/large-node/yocto/meta-bac/recipes-core/rauc/files/keyring.pem"
+openssl x509 -in root-cert.pem -noout -fingerprint -sha256
+openssl x509 -in root-cert.pem -out "$BAC_REPO/large-node/yocto/meta-bac/recipes-core/rauc/files/keyring.pem"
 ```
 
-The build signs the bundle with the dev key, which a board with this image does not know. The holder of
-the release key signs it again, on a host with `rauc`, before it goes out. `ca.cert.pem` is the dev
-certificate that step 3 made in `recipes-bac/rauc-rpi/files/keys`:
+Before you build, compare the fingerprint with the one that the holder of the root key gives you, by
+another way than the file. Both commands read only the first certificate of the file, so a second one
+that somebody added to it does not get into the keyring. A `cp` would take it along.
+
+`bitbake bac-update-bundle` signs the bundle with the dev key, which a board with this image does not
+know. The holder of a signing key signs it again before it goes out, on a host with `rauc`. One folder
+there has the bundle, the signing key with its certificate, `root-cert.pem`, and `ca.cert.pem`, the dev
+certificate that step 3 made in `recipes-bac/rauc-rpi/files/keys`. `rauc` asks for the passphrase of the
+key:
 
 ```bash
-rauc resign --keyring=ca.cert.pem --cert=release-cert.pem --key=release.key.pem \
-            --signing-keyring=release-cert.pem \
+rauc resign --keyring=ca.cert.pem --cert=signing-1-cert.pem --key=signing-1.key.pem \
+            --signing-keyring=root-cert.pem \
             bac-update-bundle-bac-cm5-carrier-<build>.raucb release.raucb
 ```
 
-A board with this image takes only bundles signed with the release key. Some packages, such as bash, are
-under GPLv3, which lets a user run a changed copy on the board. For that they write an image of their own
-over USB, as in step 4. It needs no key of ours.
+In a container the bundle has to be a copy inside it. `rauc` 1.13 refuses one on a bind mount with
+`unable to find mounted device for bundle`.
+
+A board with this image takes only bundles from a key whose certificate the root key has signed. Some
+packages, such as bash, are under GPLv3, which lets a user run a changed copy on the board. For that they
+write an image of their own over USB, as in step 4. It needs no key of ours.
 
 Before the next development image, copy `ca.cert.pem` over `keyring.pem`, or its board refuses the
 bundles of this build host. The script of step 3 does nothing once the keys are there.
@@ -711,6 +725,110 @@ Yocto packs BacSbc as a finished binary and cannot see what is in it, so the `ba
 the licenses of F Prime and libcsp and brings F Prime's notice and libcsp's license.
 `scripts/roci-licenses-test.py` compares the two with the versions BacSbc is built from, where those
 are checked out. The CI has F Prime there and not libcsp, so run it once after an update of libcsp.
+
+### The release keys
+
+The root key signs the certificate of each signing key and nothing else, and it stays offline. A signing
+key signs the bundles. The boards only know the root certificate. As long as `system.conf` has no
+`allowed-signer-cns`, a new signing key changes nothing on them.
+
+The commands need OpenSSL 3 or newer. The `openssl` that comes with macOS is LibreSSL and does not know
+all the options. There `brew install openssl` gets a good one, and
+`export PATH="$(brew --prefix openssl)/bin:$PATH"` puts it first in that terminal. Each block stops at
+the first error. Take passphrases of 12 characters or more without accents, since OpenSSL does not
+complain about a short one.
+
+1. The settings go into the folder with the keys, on each computer that runs one of the next blocks:
+
+```bash
+cat > release-keys.cnf <<'END'
+[req]
+distinguished_name = dn
+x509_extensions = root
+[dn]
+[root]
+basicConstraints = critical,CA:TRUE,pathlen:0
+keyUsage = critical,keyCertSign,cRLSign
+subjectKeyIdentifier = hash
+[signing]
+basicConstraints = critical,CA:FALSE
+keyUsage = critical,digitalSignature
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid
+END
+```
+
+2. The root key, once, on a computer without a network. Check its clock first, with the date and the
+   time zone. The certificate starts at that moment, and a board refuses a bundle that was signed before
+   it:
+
+```bash
+(
+set -e
+umask 077
+ls release-keys.cnf
+[ -s root.key.pem ] || [ ! -s root-cert.pem ] || { echo "root-cert.pem is here without its key. Bring root.key.pem back, or take an empty folder for a new root."; exit 1; }
+[ -s root.key.pem ] || openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 | openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256 -iter 1000000 -out root.key.pem
+openssl pkey -in root.key.pem -passin pass: -noout 2> /dev/null && { echo "The passphrase is empty. Delete root.key.pem and start again."; exit 1; }
+[ -s root-cert.pem ] || openssl req -x509 -new -config release-keys.cnf -key root.key.pem -sha256 -days 10950 -subj "/O=BAC CubeSat/CN=Rocinante root" -out root-cert.pem
+openssl x509 -in root-cert.pem -noout -subject -dates -fingerprint -sha256
+)
+```
+
+   On the first run `notBefore` has to be the time of now in GMT. If it is not, set the clock, delete
+   `root-cert.pem` and run the block again. A later run changes nothing and shows the same certificate.
+   Never delete a `root-cert.pem` that is in use. A new one starts later, and a board that has it refuses
+   the bundles from before.
+
+3. A signing key, on the computer of the person who signs, with a passphrase of its own. Here 1 and 2
+   are taken. Change `N=1` to the next free number before you paste, and never take an old one again. To
+   shut out a stolen key, a later image can bring `allowed-signer-cns` and `min-bundle-version` in
+   `system.conf`. The first is a list that only has names. The second keeps out the older releases, which
+   have no such list:
+
+```bash
+(
+set -e
+umask 077
+N=1
+ls release-keys.cnf
+[ -s signing-$N.key.pem ] || openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 | openssl pkcs8 -topk8 -v2 aes-256-cbc -v2prf hmacWithSHA256 -iter 1000000 -out signing-$N.key.pem
+openssl pkey -in signing-$N.key.pem -passin pass: -noout 2> /dev/null && { echo "The passphrase is empty. Delete signing-$N.key.pem and start again."; exit 1; }
+openssl req -new -config release-keys.cnf -key signing-$N.key.pem -sha256 -subj "/O=BAC CubeSat/CN=Rocinante signing $N" -out signing-$N.csr.pem
+openssl req -in signing-$N.csr.pem -noout -pubkey | openssl pkey -pubin -outform DER | openssl dgst -sha256
+)
+```
+
+4. The certificate of a signing key, in the folder of the root key, with its number in `N`. The request
+   `signing-N.csr.pem` has to be in the same folder, and the clock has to be right again:
+
+```bash
+(
+set -e
+umask 077
+N=1
+openssl req -in signing-$N.csr.pem -noout -pubkey | openssl pkey -pubin -outform DER | openssl dgst -sha256
+openssl req -config release-keys.cnf -in signing-$N.csr.pem -noout -verify -subject | grep "Rocinante signing $N\$"
+openssl x509 -req -in signing-$N.csr.pem -sha256 -days 3650 -CA root-cert.pem -CAkey root.key.pem -extfile release-keys.cnf -extensions signing -out signing-$N-cert.pem
+openssl x509 -in signing-$N-cert.pem -noout -subject -dates
+openssl verify -x509_strict -CAfile root-cert.pem -purpose smimesign signing-$N-cert.pem
+)
+```
+
+   The first line is the hash of the key in the request. It has to be the one of block 3, which comes from
+   the person who made the key, by another way than the file. Compare it before you type the passphrase.
+   `notBefore` has to be the time of now again, and the last line `signing-N-cert.pem: OK`.
+
+   Then `signing-N-cert.pem` and `root-cert.pem` go to the person who signs, into the folder with the key.
+   `root-cert.pem` also goes to the build host. Neither of them is a secret.
+
+The files that end in `.key.pem` never leave their holder. Keep two copies of `root.key.pem` in two
+places, each with `root-cert.pem` next to it, and the passphrase apart from both. From the key alone,
+block 2 makes a new certificate.
+
+The root certificate runs for 30 years and a signing certificate for 10. A board goes by the time in the
+signature, so a bundle that was signed in those 10 years stays good. The signer writes that time, so the
+end of a certificate does not shut out a stolen key.
 
 ---
 
