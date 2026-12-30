@@ -12,3 +12,7 @@ T1 = ["rf/antenna/*/generated/**"]
 # Template placeholders and a diagnostics key of bac-antenna-optimizer v0.7.3, the version the S-band antenna
 # folder pins. They take the American names when the folder is regenerated with 0.8 or later.
 allow = ["centre_mhz", "gain_centre", "hybrid_load_fraction_at_primary_centre"]
+
+[options.U2]
+# A release note is also the text of the Codeberg release and of the docs site, where a relative link leads nowhere.
+paths = ["**/releases/*.md"]
