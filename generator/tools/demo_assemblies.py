@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
 """Release files of the demo assemblies: one zip per assembly config with its STEP and report.
 
-    python3 generator/tools/demo_assemblies.py [vNrM]     (default v1r4)
+    python3 generator/tools/demo_assemblies.py [vNrM]     (default v1r5)
 
 Plain Python, no FreeCAD. Takes the STEP and report.md that `PART=assembly CONFIG=<name> freecadcmd
 generator/build.py` wrote into freecad26/assembly-<name>/ (build them first; the STEP is git-ignored) and writes
@@ -42,7 +42,7 @@ def sha256(path):
 
 
 def main(argv):
-    version = argv[0] if argv else "v1r4"
+    version = argv[0] if argv else "v1r5"
     out = os.path.join(FREECAD, "demo-assemblies", "releases", version)
     art = os.path.join(out, "artifacts")
     os.makedirs(art, exist_ok=True)

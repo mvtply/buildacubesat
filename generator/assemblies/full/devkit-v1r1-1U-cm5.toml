@@ -1,7 +1,8 @@
 # TVAC article: Dev Kit v1r1 stack in 1U, C2 with the split heatsink (Manuel 2026-12-08). End frame at Zp, end plate at Zm;
-# EPS bay with inserts, standoffs, battery contact halves and 4 cell dummies (bare Al 6061 for the TVAC); EPS main
+# EPS bay with inserts, standoffs and 4 cell dummies (bare Al 6061 for the TVAC); EPS main
 # board with buck and charger on the bay; one MCU MicroMod Carrier above it on the 25 mm card; CM5 carrier v2r2 at z -30
 # on the 45 mm card. Both carriers held in PCB Clamps 30mm (Manuel 2026-12-08); no PCB holders in the 1U.
+# No battery contact boards: the 7.4 V feed goes into the EPS main board's battery receptacles (Manuel 2026-12-30)
 size = "1U"
 stage = "dev"
 
@@ -63,26 +64,6 @@ at = [-150, 100, -30.72]
 name = "cm5"
 step = "CM5R5-3dsteps.step"
 at = [-27.5, -20, -27.78]
-
-[[boards]]  # battery contact v2r2 panel, Ym half (J3-J6): in the -y inserts' PCB slot, back on the slot wall (y -34.43),
-# body edge on the top insert's slot floor (z 5.2), tabs up through its tab slots towards the EPS main board, domes
-# toward the cells. Halves split from the panel STEP at the snap line
-name = "battery contact ym"
-step = "bac-eps-battery-contact-18650-2s2p-v2r2-ym-half-model.step"
-at = [-150, 34.43, 113.8]
-rotate = 180
-tilt = 90
-
-# tab roots touch the insert tab slots by 0.25 in CAD, fits in practice: bac-structure #11
-
-[[boards]]  # battery contact v2r2 panel, Yp half (J7-J10): the same at the +y inserts; R on its back in the wall notch.
-# 2s2p dev kit pack: the Yp half carries the 4 Mill-Max pins, plugged into the EPS main board's receptacles at
-# (+-27.95, +-30.45; 33.63); on the Ym half they are unpopulated (Manuel 2026-12-08)
-name = "battery contact yp"
-step = "bac-eps-battery-contact-18650-2s2p-v2r2-yp-half-model.step"
-at = [-150, -34.43, -86.2]
-rotate = 180
-tilt = -90
 
 [[boards]]  # 25 mm, node 2 to the EPS main board
 name = "interconnect 3"
