@@ -58,6 +58,12 @@ name = "cm5 carrier"
 step = "bac-sbc-cm5-carrier-board-v2r2-model.step"
 at = [-150, 100, -30.72]
 
+[[boards]]  # Raspberry Pi CM5 on the carrier's J201/J203, placed as in full/devkit-v1r2-2U-cm5: same carrier height, BCM2712
+# lid top z -24.27, 0.37 below the heatsink lower pads (gap pads) (Manuel 2026-12-30)
+name = "cm5"
+step = "CM5R5-3dsteps.step"
+at = [-27.5, -20, -27.78]
+
 [[boards]]  # battery contact v2r2 panel, Ym half (J3-J6): in the -y inserts' PCB slot, back on the slot wall (y -34.43),
 # body edge on the top insert's slot floor (z 5.2), tabs up through its tab slots towards the EPS main board, domes
 # toward the cells. Halves split from the panel STEP at the snap line

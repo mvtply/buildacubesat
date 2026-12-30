@@ -38,6 +38,7 @@ Size 1U, stage dev, rails 113.5 mm.
 | buck module | bac-eps-tpsm5d1806-buck-module-v2r3-soldered-model.step | at (-165, 85, 15.865), rotate 0 |
 | charger module | bac-eps-bq25306-charger-module-v1r4-soldered-model.step | at (-135, 85, 15.865), rotate 0 |
 | cm5 carrier | bac-sbc-cm5-carrier-board-v2r2-model.step | at (-150, 100, -30.72), rotate 0 |
+| cm5 | CM5R5-3dsteps.step | at (-27.5, -20, -27.78), rotate 0 |
 | battery contact ym | bac-eps-battery-contact-18650-2s2p-v2r2-ym-half-model.step | at (-150, 34.43, 113.8), rotate 180, tilt 90 |
 | battery contact yp | bac-eps-battery-contact-18650-2s2p-v2r2-yp-half-model.step | at (-150, -34.43, -86.2), rotate 180, tilt -90 |
 | interconnect 3 | bac-bacbus-interconnect-25mm-v2r3-model.step | at (-150.29, -37.645, 126.365), rotate 0, tilt 90 |
