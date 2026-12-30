@@ -1,0 +1,71 @@
+# ---> KiCad
+# For PCBs designed using KiCad: https://www.kicad.org/
+# Format documentation: https://kicad.org/help/file-formats/
+
+# Temporary files
+*.000
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.kicad_prl
+*.sch-bak
+_autosave-*
+*.tmp
+*-save.pro
+*-save.kicad_pcb
+*-backups/
+fp-info-cache
+*auto_saved_files*
+*~
+~*.lck
+*.lck
+.history/
+*.history
+
+# Netlist files (exported from Eeschema)
+*.net
+
+# Autorouter files (exported from Pcbnew)
+*.dsn
+*.ses
+
+# Directories containing binaries / generated outputs
+resources/appnotes/
+resources/datasheets/
+resources/devkits/
+**/fabrication/
+**/assembly/
+**/release/
+**/releases/*
+
+# Release summaries (releases/vXrX.md) are tracked: the docs site and the Codeberg release take their text from them
+!**/releases/*.md
+
+# Retired library files: the #unused- prefix marks 3D models and footprints no longer
+# in use, the "#unused " prefix the symbols in the split symbol library. They stay on the
+# local disk but are not tracked (escaped: a leading # is a comment).
+\#unused-*
+resources/kicad-libraries/symbols/*.kicad_symdir/\#unused *
+
+# Large binaries
+**/*.zip
+
+# Simulation runs: not tracked. The small result files travel with each antenna's
+# release (sim-runs archive); the field data is never kept. Regenerate: see the antenna README.
+**/sim/runs/**
+
+# Sensitivity packs for the antenna visualizer: regenerated from the runs, zips go to the release
+**/generated/sensitivity*/
+
+# Python / uv / notebooks
+.venv/
+__pycache__/
+*.pyc
+.marimo/
+__marimo__/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+*-frozen-*/

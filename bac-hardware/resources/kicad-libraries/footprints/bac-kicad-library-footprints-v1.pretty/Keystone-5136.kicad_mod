@@ -1,0 +1,124 @@
+(footprint "Keystone-5136"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Battery contact dome for 18650 EPS v1 battery contact PCB.")
+	(property "Reference" "REF**"
+		(at 0 -4 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "65fb14b2-9068-4d4c-8cc1-685cd60c14c7")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "Keystone 5136"
+		(at 0 4.2 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "cd1e7bd1-4490-4ba6-8936-90191f6729f2")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.keyelco.com/product-pdf.cfm?p=14287"
+		(at 0 4.3 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b3138a98-e450-46e6-a720-5bc5aec2c68a")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Description" "Battery contact dome for 18650 EPS v1 battery contact PCB."
+		(at 0 4.3 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e9dca8da-7b77-48d3-b518-ef69a07ae496")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -3.5 -3.5)
+		(end 3.5 3.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "2ddb0357-ff04-4be4-9b78-f49d43de8f98")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 5.7 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "87fefc87-77e1-49fe-8e69-3e579b69f371")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "1" smd circle
+		(at -2.74 -2.74)
+		(size 1.5 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f3bb5479-12d0-4ce1-8536-6de63fce5d10")
+	)
+	(pad "1" smd circle
+		(at -2.74 2.74)
+		(size 1.5 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "0d6cd673-3563-48a8-b883-60fd1bf5ef3b")
+	)
+	(pad "1" smd circle
+		(at 0 0)
+		(size 1.5 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "3e1355b5-7133-4758-81bf-5bddbff4a818")
+	)
+	(pad "1" smd circle
+		(at 2.74 -2.74)
+		(size 1.5 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f49e927f-77e7-47e6-8b22-e0191eba2f1a")
+	)
+	(pad "1" smd circle
+		(at 2.74 2.74)
+		(size 1.5 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "b241f428-648e-48a5-8238-8589f6201ebb")
+	)
+	(embedded_fonts no)
+	(model "${BAC_LIB_DIR}/3d/Keystone-5136.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1.2857 1.2857 1.2857)
+		)
+		(rotate
+			(xyz -0 -0 -45)
+		)
+	)
+)

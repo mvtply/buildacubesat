@@ -1,0 +1,48 @@
+# Manifest for `bac-antenna report antenna.toml`. Paths are relative to this file.
+
+[antenna]
+name = "BAC S-band Camera-through Patch Antenna"
+tool = "bac-antenna-optimizer"
+tool_tag = "bac-antenna-optimizer-v0.7.3"                 # tag in the bac-utils repo
+tool_url = "https://github.com/buildacubesat/bac-utils"
+tool_subdir = "tools/bac-antenna-optimizer"                 # where the tool sits inside bac-utils
+tool_project = "../../../../bac-utils/tools/bac-antenna-optimizer"  # the tool checkout, relative to this folder (both repos under ~/bac/)
+repo_url = "https://codeberg.org/buildacubesat-project/bac-hardware"
+repo_path = "rf/antenna/s-band-cross-patch"
+date = "2026-09-23"
+hybrid = "X3C22E3-03S"
+
+# One entry per band. `reference_run` is the case directory the charts and the numbers come from: a dedicated run
+# (`bac-antenna simulate … --set dump.efield=true --output runs/ref-<band>`) or any sweep case with the same design.
+# A list means: the first directory that exists is used – so ref-2200 takes over from the frozen case as soon as it
+# has been copied in.
+[bands.2200]
+label = "2200–2290 MHz"
+config = "design/2200.toml"
+design = "design/2200.json"
+reference_run = ["sim/runs/ref-2200", "sim/runs/freeze/frozen"]
+sweeps = ["sim/runs/freeze", "sim/runs/through_pin", "sim/runs/robustness", "sim/runs/beamwidth"]
+extra_ticks = [[58.9, "58.9 FR4"]]        # additional silk trim marks on the patch board
+
+[bands.2400]
+label = "2400–2450 MHz"
+config = "design/2400.toml"
+design = "design/2400.json"
+reference_run = "sim/runs/ref-2400"
+sweeps = ["sim/runs/s2400"]
+
+[boards]
+ground_stack = "fr4_1.0"        # prototype ground board: line width; flight is ro4003c_0.813
+patch_thickness = 0.6           # prototype patch board
+order_scale = 1.03              # patch arms ordered long, trimmed on the bench
+
+[output]
+generated = "generated"
+
+[[documents]]
+template = "templates/README.md"
+output = "README.md"
+
+[[documents]]
+template = "templates/simulation.md"
+output = "docs/simulation.md"

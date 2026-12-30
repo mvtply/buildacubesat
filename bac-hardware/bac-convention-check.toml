@@ -1,0 +1,18 @@
+# bac-convention-check – settings for bac-hardware
+# Build a CubeSat – https://buildacubesat.space
+#
+# The rules are the bundled `guide` set (Project & Tooling Guide).
+
+[exclude]
+# Written by `bac-antenna report`: the text follows the tool version that wrote it (`tool_tag` in antenna.toml).
+S2 = ["rf/antenna/*/generated/**"]
+T1 = ["rf/antenna/*/generated/**"]
+
+[options.S2]
+# Template placeholders and a diagnostics key of bac-antenna-optimizer v0.7.3, the version the S-band antenna
+# folder pins. They take the American names when the folder is regenerated with 0.8 or later.
+allow = ["centre_mhz", "gain_centre", "hybrid_load_fraction_at_primary_centre"]
+
+[options.U2]
+# A release note is also the text of the Codeberg release and of the docs site, where a relative link leads nowhere.
+paths = ["**/releases/*.md"]

@@ -1,0 +1,196 @@
+(footprint "C-0805"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "0805 capacitor with silkscreen value marking for easier hand placing.")
+	(tags "capacitor")
+	(property "Reference" "REF**"
+		(at 0 -1.68 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "40fafe2d-32ab-465c-b3ad-860a333788a7")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "C 0805"
+		(at 0 1.68 0)
+		(layer "F.Fab")
+		(uuid "593a8796-b104-42d2-a7b7-ec0286f78ea7")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d7eaa901-6d5b-4d13-b55d-3ed0394b0faa")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Description" "0805 capacitor with silkscreen value marking for easier hand placing."
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f1924b9a-0a52-49bc-8a57-f349cca23d16")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.4 -0.85)
+		(end 1.4 -0.85)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6f9913ab-1959-4f83-b0ec-972527823762")
+	)
+	(fp_line
+		(start -1.4 0.85)
+		(end 1.4 0.85)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "74965ef8-3a67-4cd5-958e-49b07f2029a8")
+	)
+	(fp_line
+		(start -1.6 -0.98)
+		(end 1.6 -0.98)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c8543042-6bd7-4225-913a-9246882011c7")
+	)
+	(fp_line
+		(start -1.6 0.98)
+		(end -1.6 -0.98)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "9d3953c0-cc8c-44e6-b13a-82bdd1c0f9f5")
+	)
+	(fp_line
+		(start 1.6 -0.98)
+		(end 1.6 0.98)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f10cc97b-2534-416f-af23-feca49aa6a81")
+	)
+	(fp_line
+		(start 1.6 0.98)
+		(end -1.6 0.98)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e4341387-268a-41dd-ae07-ab766683ee53")
+	)
+	(fp_line
+		(start -1 -0.625)
+		(end 1 -0.625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3f0928c5-4aac-4c7e-8639-bbd3b53fa1df")
+	)
+	(fp_line
+		(start -1 0.625)
+		(end -1 -0.625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "cd450954-c22b-4b8e-bb73-a8b109ffd6e1")
+	)
+	(fp_line
+		(start 1 -0.625)
+		(end 1 0.625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "49608c96-d563-4058-b556-09f797d9113c")
+	)
+	(fp_line
+		(start 1 0.625)
+		(end -1 0.625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "35e1c213-002d-426b-a075-37aa5dbb8590")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0.05 2.8 0)
+		(layer "F.Fab")
+		(uuid "6f81f59f-7a34-41bd-acbc-16aff703bb01")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -0.95 0)
+		(size 1 1.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "3bb95c7d-0e65-4f23-8cb2-a4037d065b64")
+	)
+	(pad "2" smd roundrect
+		(at 0.95 0)
+		(size 1 1.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "6c45d308-9fdc-44b9-b949-2a7fff977d7e")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
