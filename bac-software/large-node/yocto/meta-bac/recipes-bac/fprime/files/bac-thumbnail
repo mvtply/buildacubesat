@@ -1,0 +1,31 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+#
+# Derive a preview from a JPEG: djpeg scales in the DCT domain, cjpeg re-encodes.
+# Usage: bac-thumbnail <source.jpg> <thumbnail.jpg>
+# Environment: BAC_THUMB_SCALE (default 1/4), BAC_THUMB_QUALITY (default 60).
+
+set -eu
+
+if [ $# -ne 2 ]; then
+    echo "usage: $0 <source.jpg> <thumbnail.jpg>" >&2
+    exit 2
+fi
+
+src="$1"
+dst="$2"
+scale="${BAC_THUMB_SCALE:-1/4}"
+quality="${BAC_THUMB_QUALITY:-60}"
+
+# Temporary names, moved into place at the end.
+tmp_ppm="${dst}.ppm.part"
+tmp_jpg="${dst}.part"
+
+cleanup() {
+    rm -f "$tmp_ppm" "$tmp_jpg"
+}
+trap cleanup EXIT
+
+djpeg -scale "$scale" -outfile "$tmp_ppm" "$src"
+cjpeg -quality "$quality" -outfile "$tmp_jpg" "$tmp_ppm"
+mv "$tmp_jpg" "$dst"

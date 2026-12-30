@@ -1,0 +1,19 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Keeps the newest files of the on-board event log within a budget of bytes, the oldest removed first.
+set -eu
+
+dir=${1:?usage: bac-event-log-trim DIR BUDGET_BYTES}
+budget=${2:?usage: bac-event-log-trim DIR BUDGET_BYTES}
+total=0
+# One name per line, newest first, so a directory with spaces in its path stays one path.
+ls -1t "$dir" 2>/dev/null | while IFS= read -r name; do
+    case $name in
+    ev_*.com) ;;
+    *) continue ;;
+    esac
+    total=$((total + $(wc -c < "$dir/$name")))
+    if [ "$total" -gt "$budget" ]; then
+        rm -f "$dir/$name" "$dir/$name.CRC32"
+    fi
+done

@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: Apache-2.0
+# Run from small-node/ via tools/run-lr2021-smoke.py, which sets the ELF/log paths.
+# No CAN, SBC, ground modem or real radio. Fixed timings are synthetic.
+using sysbus
+include @renode/peripherals/Lr2021TestControl.cs
+include @renode/peripherals/Lr2021Subset.cs
+$platform ?= @renode/platforms/micromod_stm32f405.repl
+$corrupt ?= false
+$rfEnAfterDrop ?= true
+
+mach create "node1"
+machine LoadPlatformDescription $platform
+machine LoadPlatformDescription @renode/platforms/lr2021-smoke-1.repl
+sysbus LoadELF $bin1
+sysbus.usart1 CreateFileBackend $uart1 true
+sysbus.radio SetTraceFile $packets
+sysbus.spi1.lr2021 SetCorruption $corrupt
+cpu PerformanceInMips 168
+sysbus.gpioPortA OnGPIO 3 false
+
+mach create "node2"
+machine LoadPlatformDescription $platform
+machine LoadPlatformDescription @renode/platforms/lr2021-smoke-2.repl
+sysbus LoadELF $bin2
+sysbus.usart1 CreateFileBackend $uart2 true
+sysbus.radio SetTraceFile $packets
+sysbus.spi1.lr2021 SetCorruption $corrupt
+cpu PerformanceInMips 168
+sysbus.gpioPortA OnGPIO 3 false
+
+emulation SetGlobalQuantum "0.0001"
+emulation RunFor "0.5"
+mach set "node1"
+sysbus.gpioPortA OnGPIO 3 true
+mach set "node2"
+sysbus.gpioPortA OnGPIO 3 true
+emulation RunFor "2.56"
+mach set "node1"
+sysbus.gpioPortA OnGPIO 3 false
+emulation RunFor "0.44"
+sysbus.gpioPortA OnGPIO 3 $rfEnAfterDrop
+emulation RunFor "2.5"

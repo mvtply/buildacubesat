@@ -1,0 +1,1 @@
+| | 2026-12-28 | Gui (community) | §9.1 the event log takes a burst: 2000 entries for the EventManager, `comLog` and `comQueue`, a ping of 60 s for `comLog`, and what a power cut or a crash loses. `comLog` gets the stack of 256 KiB that §4 gives every active instance. |

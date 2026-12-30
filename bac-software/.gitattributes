@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Preserve the exact pinned vendor bytes, including on core.autocrlf checkouts.
+third-party/semtech/lr20xx/** -text
+# git apply refuses a CRLF patch on files with LF.
+small-node/zephyr/patches/** -text

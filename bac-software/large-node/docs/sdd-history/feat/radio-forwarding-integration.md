@@ -1,0 +1,1 @@
+| | 2026-12-01 | Tiago Cabrita (community) | §6 and §8 record allocated radio-stream port 19, reserved node-status port 20 (#279), platform ports 19–25 and mission/user ports 26–31. CSP remains on bacBus; the provisional radio stream and E2E test adapter follow TN-002, with the production SBC transport still pending. |

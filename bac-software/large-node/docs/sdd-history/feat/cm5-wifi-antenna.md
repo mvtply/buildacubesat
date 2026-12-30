@@ -1,0 +1,1 @@
+| | 2026-11-26 | Gui (community) | §10.1 the CM5's Wi-Fi antenna: `BAC_RPI_WIFI_ANT` puts `dtparam=ant1`, the PCB antenna, in `config.txt`, and `ant2` takes the U.FL connector; on the v2 carrier the PCB antenna sits over the ground planes, against the CM5 datasheet, but serves on the bench, and an antenna on the U.FL is the way out of a weak spot. |

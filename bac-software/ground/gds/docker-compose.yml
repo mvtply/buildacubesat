@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+
+services:
+  bac-gds:
+    build:
+      context: .
+      additional_contexts:
+        fprime: ../../large-node/fprime/lib/fprime
+    image: bac-gds:local
+    container_name: bac-gds
+    command: >
+      fprime-gds --no-app --gui-addr 0.0.0.0
+      --dictionary /dict/BacSbcTopologyDictionary.json
+      --file-storage-directory /files
+      --logs /logs
+    ports:
+      - "5000:5000"    # web GUI
+      - "50000:50000"  # bac-sbc connects here
+    volumes:
+      - ${BAC_DICT_DIR:-../../large-node/fprime/build-artifacts/aarch64-linux/BacSbc/dict}:/dict:ro
+      - ./files:/files
+      - ./logs:/logs
+    mem_limit: 4g
+    restart: "no"

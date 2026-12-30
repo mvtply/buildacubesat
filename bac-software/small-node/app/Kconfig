@@ -1,0 +1,691 @@
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "BAC CubeSat PoC Configuration"
+
+choice BAC_TEST_MODE
+	prompt "Select runtime mode"
+	default BAC_TEST_T1
+
+config BAC_TEST_T1
+	bool "T1: Raw CAN TX/RX"
+	help
+	  Validate CAN bus connectivity using Zephyr CAN API directly.
+	  Sends/receives 100 frames at 500 kbps without CSP.
+
+config BAC_TEST_T2
+	bool "T2: CSP Ping"
+	depends on LIBCSP
+	help
+	  Validate CSP over CAN using built-in ping service.
+	  Sends 10 pings with 1s timeout, logs round-trip time.
+
+config BAC_TEST_T3
+	bool "T3: Heartbeat 2 Hz / 10 min"
+	depends on LIBCSP
+	help
+	  Validate heartbeat service over CSP. Broadcasts at 2 Hz
+	  and monitors for gaps over a 10-minute window.
+
+config BAC_TEST_T4
+	bool "T4: Fragmented HK (64-byte)"
+	depends on LIBCSP
+	help
+	  Validate CSP fragmentation (CFP) with a 64-byte housekeeping
+	  packet. Uses request/report cycle on CSP port 11.
+
+config BAC_TEST_T5
+	bool "T5: Bus Error Recovery"
+	depends on LIBCSP
+	select CAN_MANUAL_RECOVERY_MODE
+	help
+	  Validate CAN bus error recovery. Runs heartbeat + HK exchange
+	  while bus is physically disconnected and reconnected.
+
+config BAC_NODE_EPS
+	bool "EPS node application"
+	depends on LIBCSP
+	help
+	  Run the EPS node application instead of a PoC test. Brings up
+	  the dual-CAN transceivers, starts the heartbeat TX and HK
+	  responder services, and drives the user LED as a visual state
+	  indicator. Intended for the EPS Main Board v2 (board target
+	  `eps_stm32f405`).
+
+	  Companion symbols typically enabled alongside:
+	    CONFIG_BAC_WATCHDOG_EXT, CONFIG_BAC_FDIR,
+	    CONFIG_BAC_SENSOR_TMP1075, CONFIG_BAC_SENSOR_INA219,
+	    CONFIG_BAC_SENSOR_ADS1113
+
+	  Tracked in #27 (parent) and #55 (this skeleton). HK periodic
+	  publishing and EPS_OK / FDIR triggers land in follow-up PRs
+	  (#56 and #57).
+
+config ROCI_NODE_RADIO
+	bool "Radio node application"
+	depends on LIBCSP && GPIO
+	select ROCI_RADIO_SERVICE
+	help
+	  Run CSP heartbeat and housekeeping services, with an optional LR2021
+	  backend and stream forwarder. Without a backend, the radio reports
+	  unavailable while CAN services remain active. No radio hardware is
+	  required for the default foundation configuration.
+
+endchoice
+
+config ROCI_CM5_AS_PAYLOAD
+	bool "CM5 is a payload"
+	depends on BAC_NODE_EPS
+	default n
+	help
+	  Drive A_PAYLOAD_EN low at boot when the CM5 is a payload.
+	  Leave disabled to drive it high when the CM5 is the OBC.
+	  SAFE sheds the 5 V rail only with this option enabled. A 5 V rail
+	  that does not come back is cut in both roles.
+
+config ROCI_TEST_T6
+	bool "T6: CAN pair failover, on top of the EPS node app"
+	depends on BAC_NODE_EPS && GPIO
+	help
+	  Bench test for the failover from CAN1 to CAN2 (BAC-FSW-TP-001,
+	  section 6.6), layered on the EPS node with eps_t6.conf. After
+	  ROCI_TEST_T6_SETTLE_S it pings the peer every 10 ms through the
+	  default route, drives STB of the CAN1 TCAN334G (PB4) high so the
+	  controller reaches BUS_OFF on bit errors, and logs the BUS_OFF, the
+	  route switch and the first packet acknowledged on CAN2 from that
+	  moment. The route has to stay on CAN2 while CAN1 recovers from
+	  BUS_OFF on its own and after STB is released. Needs the EPS Main
+	  Board v2r3 or later with both TCAN334G on bacBus v4r2, and a node
+	  acknowledging frames on each bus. The EPS stays on CAN2 until reset.
+
+if ROCI_TEST_T6
+
+config ROCI_TEST_T6_SETTLE_S
+	int "Seconds after boot before T6 starts"
+	default 10
+	range 0 300
+
+config ROCI_TEST_T6_WINDOW_MS
+	int "Time STB stays high, and the time after its release, in ms"
+	default 2000
+	range 100 60000
+
+config ROCI_TEST_T6_TARGET_MS
+	int "Failover time limit in ms"
+	default 100
+	range 1 10000
+	help
+	  From STB high on CAN1 to the first packet acknowledged on CAN2.
+
+endif # ROCI_TEST_T6
+
+config ROCI_RADIO_SERVICE
+	bool "Radio service"
+	depends on GPIO
+	help
+	  Provide the radio init, send, receive and status interface. This
+	  service is backend-free unless ROCI_RADIO_LORA_BACKEND is enabled.
+	  The optional zephyr,user rf-en-gpios property identifies an input;
+	  an absent or unreadable input denies TX. The service never drives
+	  the EPS-owned enable line.
+
+config ROCI_RADIO_LORA_BACKEND
+	bool "Connect radio service to the lora0 Zephyr device"
+	depends on ROCI_RADIO_SERVICE && LORA
+	help
+	  Opt-in real backend. The devicetree must supply a lora0 alias.
+	  RF_EN remains required for TX; an absent input denies permission.
+
+config ROCI_RADIO_FORWARD
+	bool "Bounded radio stream forwarding service"
+	depends on ROCI_NODE_RADIO && ROCI_RADIO_LORA_BACKEND && LIBCSP
+	default n
+	help
+	  Run the provisional v1 stream protocol on allocated CSP port 19. One configured
+	  client may enqueue chunks and poll accepted uplink chunks. The link
+	  handles fragmentation, bounded queues, ACKs, retries and backpressure.
+	  The build fails without a CSPRNG or the bench-only Renode session source.
+	  Hardware requires a validated module/carrier configuration.
+	  Enable an entropy driver and its devicetree device before selecting this
+	  service, or use the bench-only synthetic Renode session source.
+
+config ROCI_FORWARD_CLIENT_ADDRESS
+	int "CSP address permitted to use the forwarder"
+	depends on ROCI_RADIO_FORWARD
+	default BAC_PEER_ADDRESS
+	range 1 62
+
+config ROCI_FORWARD_RX_WINDOW_MS
+	int "Forwarding receive window (ms)"
+	depends on ROCI_RADIO_FORWARD
+	default 1000
+	range 10 15000
+	help
+	  Finite listen window after each TX attempt or idle poll. It must cover
+	  the selected profile's packet airtime and scheduling margin; the default
+	  is for the current SF7/125 kHz settings, not every supported profile.
+	  The synthetic Renode slot scheduler supplies its own window instead.
+	  Profile-derived timing and a validated flight MAC remain with #207.
+
+config ROCI_FORWARD_RENODE_SLOTS
+	bool "Synthetic Renode slots and session source (never hardware)"
+	depends on ROCI_RADIO_FORWARD && BAC_BENCH_IMAGE
+	default n
+	help
+	  Use the Renode test-control registers for a per-run session ID and
+	  alternating 40 ms slots, instead of requiring a CSPRNG for the session.
+	  Enable alongside ROCI_RADIO_FORWARD. This is a test schedule, not a flight MAC
+	  or profile-derived airtime. The ground test guest occupies slot 1.
+
+config ROCI_RADIO_RF_EN_LATCH
+	bool "Experimental RF_EN release latch (verification only)"
+	depends on ROCI_RADIO_SERVICE && (BAC_BENCH_IMAGE || ZTEST)
+	default n
+	help
+	  Remember the first asserted RF_EN until this radio MCU resets.
+	  Later low or unreadable RF_EN no longer inhibits TX, including after
+	  a driver recovery. This is for opt-in simulation/bench verification.
+	  Keep disabled in operational firmware until the separate cease-emission
+	  command and its reset policy are implemented (#226).
+
+if ROCI_RADIO_LORA_BACKEND
+config ROCI_LORA_FREQUENCY
+	int "LoRa frequency (Hz)"
+	default 436000000
+	range 410000000 493000000
+config ROCI_LORA_SF
+	int "LoRa spreading factor"
+	default 7
+	range 7 12
+config ROCI_LORA_TX_POWER
+	int "Module-validated TX power point (dBm)"
+	default 0
+	range -9 22
+endif
+
+config BAC_NODE_ADDRESS
+	int "CSP node address"
+	default 8
+	range 1 62
+	help
+	  CSP address for this node (see shared/include/bac/node_ids.h).
+	  PoC: MCU-1 = 8 (Node A / server), MCU-2 = 9 (Node B / client).
+
+config BAC_PEER_ADDRESS
+	int "CSP peer node address"
+	default 9
+	range 1 62
+	help
+	  CSP address of the peer node: the OBC on a flight node, which receives
+	  the heartbeat, HK, FDIR and power alerts, or the other board in the
+	  point-to-point tests.
+
+config BAC_NODE_ROLE_SERVER
+	bool "Run as server (listener) role"
+	default y
+	help
+	  When enabled, this node acts as the server/listener.
+	  When disabled, this node acts as the client/sender.
+
+config BAC_HEARTBEAT_INTERVAL_MS
+	int "Heartbeat broadcast interval (ms)"
+	default 500
+	range 100 5000
+	help
+	  Interval between heartbeat broadcasts in milliseconds.
+	  Default 500 ms = 2 Hz.
+
+config BAC_HEARTBEAT_MISS_THRESHOLD
+	int "Heartbeat miss threshold"
+	default 3
+	range 1 10
+	help
+	  Number of consecutive missed heartbeats before declaring
+	  a node as lost. At 500 ms interval, 3 misses = 1.5 s.
+
+config BAC_RAIL_MONITOR_INTERVAL_MS
+	int "EPS rail-health monitor poll interval (ms)"
+	depends on GPIO
+	default 200
+	range 50 2000
+	help
+	  Polling interval for the EPS rail-health monitor thread that
+	  reads `vreg_1_pgood` / `vreg_2_pgood` from the EPS DTS, drives
+	  the `eps_ok` output, and emits an FDIR alert on each PGOOD edge
+	  transition. 200 ms is a compromise between responsiveness for
+	  the SBC (which sees PGOOD loss inside one second on average) and
+	  CPU / power cost on the EPS node.
+
+	  Only consumed by `bac_eps_node_run`; non-EPS builds keep the
+	  default but the monitor thread is not spawned.
+
+	  Tracked in #57.
+
+config BAC_POWER_RAILS
+	bool "EPS firmware power-rail control"
+	depends on GPIO
+	default y if BAC_NODE_EPS
+	help
+	  Drive the regulator-module enable lines (vreg1_en / vreg2_en) and
+	  the 3V3_BKP enable from firmware, and run a power-up sequence that
+	  brings the rails up and confirms PGOOD before the rail-health
+	  monitor starts. Without this the EN pins sit at the board default
+	  and the rails are not under firmware control. The PGOOD monitor
+	  and EPS_OK output work either way.
+
+config BAC_RAIL_PGOOD_TIMEOUT_MS
+	int "Rail PGOOD assert timeout during power-up (ms)"
+	depends on BAC_POWER_RAILS
+	default 100
+	range 1 2000
+	help
+	  How long the power-up sequence waits for a rail's PGOOD to assert
+	  after enabling it before logging a fault and raising an FDIR alert.
+	  The TPSM5D1806 asserts PGOOD within ~50 us of regulation, so 100 ms
+	  is generous and tolerates soft-start.
+
+config ROCI_RAIL_PGOOD_BLANK_MS
+	int "Rail PGOOD blanking after an enable edge (ms)"
+	depends on BAC_POWER_RAILS
+	default 5
+	range 2 1000
+	help
+	  The rail-health monitor ignores a rail's PGOOD for this long after
+	  its enable goes high. The TPSM5D1806 soft start takes 1 ms and
+	  PGOOD follows 50 us after the output enters its window (DS SLUSDV8B
+	  p. 19), so the default leaves a margin.
+
+config BAC_RAIL_RECOVERY_RETRIES
+	int "Rail PGOOD-loss recovery attempts before safing"
+	depends on BAC_POWER_RAILS
+	default 3
+	range 0 10
+	help
+	  How many times the rail-health monitor re-asserts a regulator
+	  enable after losing PGOOD before it gives up, raises an FDIR alert,
+	  and drops the node to safe mode. 0 disables autonomous recovery
+	  (the first PGOOD loss safes immediately). Each retry is spaced one
+	  monitor poll (CONFIG_BAC_RAIL_MONITOR_INTERVAL_MS) apart.
+
+config BAC_PWR_ALERT
+	bool "EPS power threshold alerts (PWR_ALERT, port 16)"
+	depends on LIBCSP && SENSOR
+	select BAC_FDIR
+	default y if BAC_NODE_EPS
+	help
+	  Periodically compare the regulated rails (INA219), battery voltage
+	  (ADS1115) and LDO temperature (TMP1075) against the thresholds below
+	  and send a bac_pwr_alert to the SBC on BAC_PORT_PWR_ALERT when a limit
+	  is crossed. The alerts go through the queue and the sender thread of
+	  BAC_FDIR, so a check never waits on the bus. Edge-triggered (one
+	  alert per crossing), re-armed once the reading is back past the
+	  threshold by the BAC_PWR_HYST_* margin. This is
+	  notification only; the hardware UVLO/OCP and the rail-monitor safing
+	  handle protection.
+
+if BAC_PWR_ALERT
+
+config BAC_PWR_ALERT_INTERVAL_MS
+	int "Power-alert evaluation interval (ms)"
+	default 1000
+	range 100 60000
+	help
+	  How often the rail-health monitor evaluates the power thresholds.
+	  Decimated from the monitor poll, so the effective period is rounded
+	  up to a multiple of CONFIG_BAC_RAIL_MONITOR_INTERVAL_MS.
+
+config BAC_PWR_3V3_UV_MV
+	int "3V3 rail under-voltage threshold (mV)"
+	default 3000
+
+config BAC_PWR_3V3_OV_MV
+	int "3V3 rail over-voltage threshold (mV)"
+	default 3600
+
+config BAC_PWR_3V3_OC_MA
+	int "3V3 rail over-current threshold (mA)"
+	default 4000
+	help
+	  A reading in the top 1% of the INA219 range counts as over-current
+	  too, since the INA219 clips there: 3960 mA with the 4 A range of
+	  the v2r4 board.
+
+config BAC_PWR_5V_UV_MV
+	int "5V rail under-voltage threshold (mV)"
+	default 4500
+
+config BAC_PWR_5V_OV_MV
+	int "5V rail over-voltage threshold (mV)"
+	default 5500
+
+config BAC_PWR_5V_OC_MA
+	int "5V rail over-current threshold (mA)"
+	default 3500
+	help
+	  Below the 4 A limit of the 5V rail and the 4 A range of its INA219
+	  on the v2r4 board. A reading in the top 1% of that range counts as
+	  over-current too.
+
+config BAC_PWR_BAT_UV_MV
+	int "Battery under-voltage threshold (mV)"
+	default 7200
+	help
+	  2s Li-ion warning floor. The hardware UVLO (TPS3842, ~7.0 V off) is the
+	  hard cutoff; this firmware warning must sit above it (default 7200) so the
+	  EPS can react before the UVLO removes power, otherwise the warning could
+	  never fire.
+
+config BAC_PWR_BAT_OV_MV
+	int "Battery over-voltage threshold (mV)"
+	default 8500
+
+config BAC_PWR_OT_MC
+	int "LDO over-temperature threshold (milli-Celsius)"
+	default 70000
+
+config BAC_PWR_HYST_MV
+	int "Voltage alert hysteresis (mV)"
+	default 50
+	range 0 500
+	help
+	  A voltage alert re-arms once the reading is back past its threshold
+	  by this much: the 7200 mV battery alert re-arms at 7250 mV.
+
+config BAC_PWR_HYST_MA
+	int "Over-current alert hysteresis (mA)"
+	default 200
+	range 0 1000
+
+config BAC_PWR_HYST_MC
+	int "Over-temperature alert hysteresis (milli-Celsius)"
+	default 5000
+	range 0 20000
+	help
+	  5 degC, the gap between the default limits of the TMP1075 (75 and
+	  80 degC).
+
+endif # BAC_PWR_ALERT
+
+config BAC_RF_INHIBIT
+	bool "EPS drives RF_EN and HDRM_EN, with the RF_EN inhibit timer"
+	depends on GPIO
+	default y if BAC_NODE_EPS
+	help
+	  RF_EN (PB2) and HDRM_EN (PB1) become EPS outputs, driven low during
+	  init. RF_EN rises once the uptime reaches BAC_RF_INHIBIT_S, unless a
+	  BAC_CMD_SET_RF_EN command forces it low, and a request to lift the
+	  force is refused until then. The deployment switch powers the EPS,
+	  so the uptime counts from deployment, and a reset starts it again.
+	  HDRM_EN stays low until its own delay is defined.
+
+config BAC_BENCH_IMAGE
+	bool "Bench image, never flown"
+	help
+	  Set by eps_bench.conf. Allows a shorter BAC_RF_INHIBIT_S and the
+	  `wdt_park` shell command, which stops the external watchdog pulses.
+
+config BAC_RF_INHIBIT_S
+	int "Uptime before RF_EN may rise (s)"
+	depends on BAC_RF_INHIBIT
+	default 2700
+	range 0 2700 if BAC_BENCH_IMAGE
+	range 2700 2700
+	help
+	  45 minutes. A shorter value needs BAC_BENCH_IMAGE: in any other
+	  image it is outside the active range and the build stops.
+
+config ROCI_HDRM_INHIBIT_S
+	int "Uptime before HDRM_EN may rise (s)"
+	depends on BAC_RF_INHIBIT
+	default 1800
+	range 0 65535 if BAC_BENCH_IMAGE
+	range 1800 65535
+	help
+	  30 minutes by default, the minimum the CubeSat Design Specification
+	  sets before deployables may act after ejection; the mission value is
+	  still open. HDRM_EN follows RF_EN: low from boot, a command can
+	  force it low at any time, and a request to lift it before this
+	  time is refused. A value under 1800 needs BAC_BENCH_IMAGE. At most
+	  65535, the range of hdrm_inhibit_left_s in housekeeping.
+
+config BAC_TIME
+	bool "EPS real-time clock and time distribution (port 10)"
+	depends on LIBCSP
+	default y if BAC_NODE_EPS
+	help
+	  Read the RTC that ROCI_RTC brings up for the HK rtc_epoch, and run a
+	  listener on BAC_PORT_TIME that lets the SBC set the clock from its
+	  GNSS-disciplined time. Without this the HK rtc_epoch is 0.
+
+config ROCI_RTC
+	bool "RTC bring-up with an LSE timeout and an LSI fallback"
+	depends on SOC_SERIES_STM32F4X
+	default y if BAC_TIME
+	select USE_STM32_LL_RTC
+	help
+	  Bring up the RTC with LL calls instead of the Zephyr RTC driver. That
+	  driver needs clk_lse in the devicetree, and with it the Zephyr 3.7.1
+	  clock driver waits for LSERDY with no timeout before main(), so a dead
+	  crystal stops the board. This service waits ROCI_RTC_LSE_TIMEOUT_MS
+	  for the LSE and falls back to the LSI, leaves a running RTC alone
+	  across resets (marker in RTC_BKP0R), and reports the source and
+	  whether the time survived the reset.
+
+config ROCI_RTC_LSE_TIMEOUT_MS
+	int "LSE start-up timeout (ms)"
+	depends on ROCI_RTC
+	default 3000
+	range 500 10000
+	help
+	  The STM32F405 LSE takes about 2 s to start (DS8626, LSE oscillator
+	  characteristics).
+
+config BAC_HK_PUBLISH_INTERVAL_MS
+	int "Periodic HK publish interval (ms)"
+	depends on LIBCSP
+	default 1000
+	range 0 60000
+	help
+	  Interval between unsolicited HK packets published to the OBC
+	  (CONFIG_BAC_PEER_ADDRESS) on CSP port 11 (BAC_PORT_HK) by the HK publisher
+	  thread (`bac_hk_publish_start`). A value of 0 disables the
+	  publisher entirely; the HK responder is independent and still
+	  answers inbound HK requests when the publisher is off.
+
+	  At the 1000 ms default the EPS node emits one 64-byte
+	  bac_mcu_hk_pkt per second, which fragments to ~9 CAN frames at
+	  the 8-byte MTU. Range capped at 60 s so the SBC always sees
+	  fresh telemetry within one minute. Tracked in #56.
+
+config BAC_SENSOR_TMP1075
+	bool "On-board TMP1075 temperature sensor"
+	depends on SENSOR && I2C
+	default y if DT_HAS_TI_TMP112_ENABLED
+	help
+	  Enable the application-level TMP1075 temperature sensor wrapper.
+	  Requires a `tmp1075` node label in the board devicetree (using
+	  the `ti,tmp112` compatible as an upstream-compatible workaround).
+
+	  Without this the housekeeping sends the board temperature as 0 and
+	  sets its BAC_HK_STALE_TEMP bit.
+
+config BAC_SENSOR_INA219
+	bool "On-board INA219 power-rail monitors"
+	depends on SENSOR && I2C
+	default y if DT_HAS_TI_INA219_ENABLED
+	help
+	  Enable the application-level INA219 current/voltage sensor
+	  wrapper. Requires three node labels in the board devicetree:
+	  `ina219_3v3` (3.3 V regulator rail), `ina219_chg` (charger
+	  module current sensor) and `ina219_5v` (5 V regulator rail).
+
+	  Without this the housekeeping sends the charger current and power
+	  as 0 and sets the BAC_HK_STALE_* bits of all three.
+
+config BAC_SENSOR_ADS1115
+	bool "On-board ADS1115 16-bit ADC (replaces ADS1113)"
+	depends on ADC && I2C
+	default y if DT_HAS_TI_ADS1115_ENABLED
+	help
+	  Enable the application-level ADS1115 ADC wrapper. Requires an
+	  `ads1115` node label in the board devicetree (EPS I2C1 @ 0x48).
+
+	  The wrapper reads BAT_VSNS and LSW_VSNS single-ended. The AIN
+	  pin and PGA range of each, the battery divider and the
+	  load-switch sense resistor come from the zephyr,user node of
+	  the board devicetree, once per board revision.
+
+	  The ADS1115 replaces the ADS1113 originally specified on the
+	  EPS Main Board v2r3 (sample boards are manually reworked per
+	  bac-hardware#41; v2r4 specs ADS1115 directly). The two parts
+	  are pin-compatible; the ADS1115 adds the internal MUX that
+	  unlocks single-ended reads on all four AIN pins. Migration
+	  plan tracked in bac-software#25.
+
+	  Note that the manual rework is not reliable on every v2r3.1
+	  sample board: on some the part does not respond on the bus
+	  even with this symbol enabled. The reads then fail and the
+	  housekeeping sets its BAC_HK_STALE_VBUS bit, as it does
+	  without this symbol.
+
+config ROCI_BOR_CHECK
+	bool "Check the brown-out reset level in the option bytes at boot"
+	default y if BAC_NODE_EPS
+	help
+	  Read BOR_LEV from FLASH_OPTCR at boot, log it, and raise an FDIR
+	  warning (0x12/0x0001) when it is not ROCI_BOR_LEVEL. The level is
+	  set once at production with STM32CubeProgrammer, as
+	  BAC-FSW-SUM-001 describes; the firmware does not write the option
+	  bytes. With JP803 open, the default on the dev kits, U802 no
+	  longer holds NRST low below 2.93 V and the MCU's own BOR has to.
+
+config ROCI_BOR_LEVEL
+	int "Expected BOR level (0 = off, 1 to 3)"
+	depends on ROCI_BOR_CHECK
+	default 3
+	range 0 3
+	help
+	  Level 3 resets the MCU below the 2.70 V supply range
+	  (OB_BOR_LEVEL3 in the STM32F4 HAL, RM0090 FLASH_OPTCR).
+
+config ROCI_CAN_PHY_QUIET
+	bool "Both CAN transceivers in standby and shutdown from PRE_KERNEL_1"
+	depends on GPIO
+	default y if BAC_NODE_EPS
+	help
+	  Drive STB and SHDN of can1_phy and can2_phy high right after the
+	  GPIO ports come up, instead of waiting for can_transceiver_gpio at
+	  POST_KERNEL. The TCAN334G pulls STB and SHDN low inside, so a
+	  floating pin means normal mode, and the TXD pull-ups R901 and R1001
+	  are not fitted. can_start() releases both through the transceiver
+	  driver as before.
+
+config ROCI_CSP_BROADCAST_RX
+	bool "Receive CSP broadcasts (CFP2 destination 0x3FFF)"
+	depends on LIBCSP && CSP_HAVE_CAN
+	default y
+	help
+	  The libcsp Zephyr driver installs one exact-match destination
+	  filter, so a node never received a frame sent to 0x3FFF. This adds
+	  a second CAN filter for that destination, on each CAN interface,
+	  feeding a shadow CSP interface with its own fragment buffers and RX
+	  thread, and delivers the packet as addressed to this node, as the
+	  large node's SocketCAN driver does. Only broadcast frames pass the
+	  extra filter: the node does not become promiscuous.
+
+config ROCI_CSP_BROADCAST_RX_DEPTH
+	int "CAN frames queued for broadcast reception, per interface"
+	depends on ROCI_CSP_BROADCAST_RX
+	default 16
+	range 4 64
+
+config ROCI_CSP_CAN_TX_TIMEOUT_MS
+	int "Longest wait for a CSP frame on CAN to go out (ms)"
+	depends on LIBCSP
+	default 100
+	range 10 1000
+	help
+	  A CSP send on CAN waits for each frame until the controller reports
+	  it sent, and gives up after this long with an error, so on a bus
+	  that acknowledges nothing a sender loses this long per packet
+	  instead of hanging. The frame stays in its mailbox and goes out once
+	  the bus acknowledges again. The wait for a free mailbox counts
+	  toward it. The default is the libcsp driver's own wait for a free
+	  mailbox. A frame takes about 0.3 ms at 500 kbit/s.
+
+config BAC_WATCHDOG_EXT
+	bool "External hardware watchdog (TPS3813K33) on WDI_EXT"
+	depends on GPIO
+	help
+	  Configure the `wdi_ext` GPIO early in boot and send the first
+	  pulse; after that the EPS rail-health monitor pulses it every
+	  2.5 s, last in each loop. A hang of that loop stops the pulses,
+	  and with JP803 closed U802 resets the MCU after 6.3 to 11.6 s.
+	  Keep JP803 open while the core is halted in a debugger.
+
+	  Requires a `wdi_ext` node label in the board devicetree (PC13
+	  on the EPS board). Boards without that label keep the default
+	  `n` and the service is not built.
+
+	  Without this, an EPS board with the external watchdog enabled
+	  will reset every 2.5 s.
+
+config BAC_FDIR
+	bool "FDIR send helper (BAC_PORT_FDIR alerts to SBC)"
+	depends on LIBCSP
+	help
+	  Enable the application-level `bac_fdir_send()` helper. It wraps
+	  `bac_fdir_alert` (defined in shared/include/bac/msg_defs.h) and
+	  delivers a 12-byte anomaly notification to the SBC node on
+	  CSP port 17 (BAC_PORT_FDIR).
+
+	  Never waits: alerts go into a queue that a sender thread of its own
+	  drains, so a bus nobody acknowledges holds that thread only, for
+	  ROCI_CSP_CAN_TX_TIMEOUT_MS per alert. A full queue or a failed send
+	  drops the alert, counts it and never retries.
+	  The power alerts of BAC_PWR_ALERT share the queue and the sender.
+
+	  Default `n` so test/PoC builds without CSP are unaffected; EPS
+	  and Dev Kit configs that need it opt in via overlay or board
+	  defconfig.
+
+config ROCI_FDIR_QUEUE_DEPTH
+	int "Alerts waiting for the FDIR sender thread"
+	depends on BAC_FDIR
+	default 8
+	range 1 64
+	help
+	  FDIR and power alerts alike, 16 bytes each. An alert that finds the
+	  queue full is dropped and counted in roci_fdir_dropped().
+
+config ROCI_FDIR_TX_PRIORITY
+	int "Priority of the FDIR sender thread"
+	depends on BAC_FDIR
+	range 9 14
+	default 9
+	help
+	  Below the EPS health loop (7) and the command handler (8), which it
+	  must never preempt, down to the lowest preemptible priority: 14 with
+	  Zephyr's default NUM_PREEMPT_PRIORITIES of 15. A build with fewer
+	  preemptible priorities fails at a BUILD_ASSERT in fdir.c.
+
+config ROCI_FDIR_TX_STACK_SIZE
+	int "Stack of the FDIR sender thread (bytes)"
+	depends on BAC_FDIR
+	default 1024
+
+config BAC_CSP_UART
+	bool "CSP over UART (KISS) bench interface"
+	depends on LIBCSP
+	help
+	  Bench-only debug interface. Adds a CSP KISS interface on the UART
+	  selected by the `bac,csp-uart` devicetree chosen node (UART4 / J803 by
+	  default) and makes it the default route, so a host with a serial adapter
+	  can exercise telecommands (port 12), HK (port 11) and SYNC (port 9) and
+	  receive FDIR alerts (port 17) without a CAN bus or USB-CAN adapter.
+
+	  The libcsp Zephyr USART RX thread allocates its context from the system
+	  heap, so a non-zero CONFIG_HEAP_MEM_POOL_SIZE is required (see
+	  eps_bench.conf). Leave `n` for flight: routing then stays on CAN.
+	  See issue #99.
+
+source "Kconfig.zephyr"

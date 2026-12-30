@@ -1,0 +1,1 @@
+| | 2026-12-26 | Gui (community) | §10.1 the sources and license texts of an image that goes to other people (#347): `conf/bac-release.inc` turns on the `archiver` for the GPL, LGPL, AGPL and MPL recipes, puts the license texts into the image and locks it; `bac-fprime` brings the texts of F Prime and libcsp. BAC-SBC-SUM-001 step 10 says how to build it. |

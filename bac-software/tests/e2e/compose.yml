@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+# Satellite-only E2E: native SBC plus the MCU slots selected by TOML.
+name: bac-e2e
+services:
+  satellite:
+    build:
+      context: .
+      args:
+        BASE_IMAGE: ${E2E_BASE_IMAGE:-debian:bookworm-slim}
+    image: bac-e2e:local
+    command:
+      - tests/e2e/run.sh
+      - --scenario
+      - ${E2E_SCENARIO:-tests/e2e/scenarios/all.toml}
+      - --seconds
+      - ${E2E_SECONDS:-180}
+      - --out
+      - ${E2E_OUT:-build/runs/satellite}
+    environment:
+      - E2E_STATE_TIMEOUT
+    working_dir: /work
+    volumes:
+      - ../..:/work
+    cap_add: [NET_ADMIN]
+    cpus: 2
+    init: true
+    stop_grace_period: 15s
+    restart: "no"

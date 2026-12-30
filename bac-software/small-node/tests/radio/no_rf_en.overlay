@@ -1,0 +1,7 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Explicit overlay replaces app.overlay: no RF_EN property is supplied. */
+/ {
+	zephyr,user {
+		/delete-property/ rf-en-gpios;
+	};
+};

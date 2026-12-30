@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+
+west-commands:
+  - file: scripts/west_commands/patch.py
+    commands:
+      - name: patch
+        class: Patch
+        help: apply the patches of zephyr/patches.yml to Zephyr and its modules

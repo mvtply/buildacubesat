@@ -1,0 +1,41 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Removes the journal directories on /data whose machine-id neither RAUC slot has (#257).
+set -eu
+
+dir=${BAC_JOURNAL_DIR:-/data/journal}
+self=${BAC_MACHINE_ID-$(cat /etc/machine-id 2>/dev/null || true)}
+
+is_id() {
+	case "$1" in
+	"" | *[!0-9a-f]*) return 1 ;;
+	esac
+	[ ${#1} -eq 32 ]
+}
+
+other_id() {
+	case "$(cat /proc/cmdline)" in
+	*rauc.slot=A*) dev=/dev/mmcblk0p6 ;;
+	*rauc.slot=B*) dev=/dev/mmcblk0p5 ;;
+	*) return 1 ;;
+	esac
+	mnt=$(mktemp -d)
+	if mount -o ro,noload -t ext4 "$dev" "$mnt"; then
+		cat "$mnt/etc/machine-id" 2>/dev/null || true
+		umount "$mnt"
+	fi
+	rmdir "$mnt"
+}
+
+other=${BAC_OTHER_MACHINE_ID-$(other_id || true)}
+if ! is_id "$self" || ! is_id "$other"; then
+	echo "bac-journal-prune: this slot's or the other slot's machine-id is unknown, nothing removed"
+	exit 0
+fi
+for path in "$dir"/*; do
+	name=${path##*/}
+	if [ -d "$path" ] && is_id "$name" && [ "$name" != "$self" ] && [ "$name" != "$other" ]; then
+		rm -rf "$path"
+		echo "bac-journal-prune: removed $name"
+	fi
+done

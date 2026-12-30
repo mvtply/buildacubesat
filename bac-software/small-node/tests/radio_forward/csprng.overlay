@@ -1,0 +1,9 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* COMPILE-ONLY fixture: the included radio pinout is not a hardware BSP.
+ * Enable the STM32 RNG to compile the non-Renode forwarding path in CI.
+ */
+#include "../lr2021_compile/board.overlay"
+
+&rng {
+	status = "okay";
+};

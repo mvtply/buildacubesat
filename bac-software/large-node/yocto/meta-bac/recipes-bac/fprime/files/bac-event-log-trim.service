@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+
+[Unit]
+Description=BAC CubeSat: the on-board event log within its budget
+ConditionPathIsMountPoint=/data
+
+[Service]
+Type=oneshot
+Environment=BAC_LOG_DIR=/data/log
+# 64 MiB, the budget of the journal on /data; a clock set after boot does not age the files.
+Environment=BAC_LOG_BUDGET=67108864
+EnvironmentFile=-/data/bac-sbc.env
+ExecStart=/usr/bin/bac-event-log-trim ${BAC_LOG_DIR} ${BAC_LOG_BUDGET}

@@ -1,0 +1,1 @@
+| | 2026-12-26 | Gui (community) | §10.1 the bench tools of `packagegroup-bac-bringup`, stress-ng now among them, come with a development image; a locked one keeps only can-utils, i2c-tools and libgpiod-tools (#333). |

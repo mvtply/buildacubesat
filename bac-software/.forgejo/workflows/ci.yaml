@@ -1,0 +1,348 @@
+# SPDX-License-Identifier: Apache-2.0
+
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+# A run on main covers only its own merge, so the next merge must not cancel it.
+concurrency:
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  setup:
+    runs-on: self-hosted
+    outputs:
+      runner: ${{ steps.runner-name.outputs.runner }}
+      nodes: ${{ steps.changed-nodes.outputs.nodes }}
+    steps:
+      - name: Capture runner name
+        id: runner-name
+        run: echo "runner=$RUNNER_NAME" >> $GITHUB_OUTPUT
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find the changed nodes
+        id: changed-nodes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          nodes=$(scripts/changed-nodes.sh "$BASE")
+          echo "nodes=$nodes" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Setup venv
+        run: |
+          uv venv
+          uv pip install west pyelftools
+
+      - name: Test the patch step
+        run: |
+          source .venv/bin/activate
+          python3 scripts/west-patch-test.py
+
+      - name: Update shared west workspace
+        run: |
+          source .venv/bin/activate
+
+          WEST_CACHE_BASE="$HOME/bac-west"
+          MANIFEST_HASH=$(cat small-node/west.yml small-node/zephyr/patches.yml | sha256sum | cut -d' ' -f1)
+          WEST_CACHE="${WEST_CACHE_BASE}/${MANIFEST_HASH}"
+
+          DONE_FILE="${WEST_CACHE}/.done"
+
+          if [ -d "${WEST_CACHE}" ]; then
+            if [ -f "${DONE_FILE}" ]; then
+              echo "Cache hit (${MANIFEST_HASH}) — skipping west update"
+              exit 0
+            fi
+
+            echo "Incomplete cache detected (${MANIFEST_HASH}) — deleting and rebuilding"
+            rm -rf "${WEST_CACHE}"
+          fi
+
+          echo "Cache miss — creating new west workspace at ${WEST_CACHE}"
+          mkdir -p "${WEST_CACHE}/small-node/zephyr"
+          cp small-node/west.yml "${WEST_CACHE}/small-node/"
+          cp -R small-node/scripts "${WEST_CACHE}/small-node/"
+          cp -R small-node/zephyr/patches.yml small-node/zephyr/patches "${WEST_CACHE}/small-node/zephyr/"
+
+          cd "${WEST_CACHE}"
+          uv run west init -l small-node/
+          uv run west update
+          uv run west patch apply
+          touch "${DONE_FILE}"
+
+      - name: Cleanup old west workspaces
+        run: |
+          WEST_CACHE_BASE="$HOME/bac-west"
+          MAX_WORKSPACES=10
+
+          mkdir -p "${WEST_CACHE_BASE}"
+          WORKSPACES=()
+          while IFS= read -r workspace; do
+            WORKSPACES+=("${workspace}")
+          done < <(ls -1dt "${WEST_CACHE_BASE}"/*/ 2>/dev/null || true)
+
+          WORKSPACE_COUNT=${#WORKSPACES[@]}
+
+          if [ "${WORKSPACE_COUNT}" -le "${MAX_WORKSPACES}" ]; then
+            echo "Workspace count (${WORKSPACE_COUNT}) is within limit (${MAX_WORKSPACES})"
+            exit 0
+          fi
+
+          TO_DELETE=$((WORKSPACE_COUNT - MAX_WORKSPACES))
+          echo "Found ${WORKSPACE_COUNT} workspaces, deleting ${TO_DELETE} oldest"
+
+          for ((i=WORKSPACE_COUNT-1; i>=MAX_WORKSPACES; i--)); do
+            WORKSPACE="${WORKSPACES[$i]}"
+            echo "Removing ${WORKSPACE}"
+            rm -rf "${WORKSPACE}"
+          done
+
+  build:
+    if: contains(needs.setup.outputs.nodes, 'small')
+    runs-on: ${{ needs.setup.outputs.runner }}
+    needs: setup
+    strategy:
+      fail-fast: false
+      matrix:
+        # Keep the valid board/overlay combinations explicit. This avoids an
+        # accidental Cartesian product when board-specific roles are added.
+        include:
+          # Physical BAC processor and function-board wiring only; RF stays off.
+          - board: bac_micromod_stm32f405
+            app: small-node/tests/micromod_f405_wiring
+          - board: bac_micromod_stm32f405
+            app: small-node/tests/micromod_f405_wiring
+            shield: bac_lr2021_v1r1
+          - board: micromod_stm32f405
+            overlay: node_a.conf
+          - board: micromod_stm32f405
+            overlay: node_b.conf
+          - board: micromod_stm32f405
+            overlay: "radio_node.conf;slot_mcu1.conf"
+          - board: micromod_stm32f405
+            overlay: "radio_node.conf;slot_mcu1.conf;radio_lr2021.conf"
+            dtc_overlay: small-node/tests/lr2021_compile/board.overlay
+          - board: micromod_stm32f405
+            overlay: "radio_node.conf;slot_mcu1.conf;radio_lr2021.conf;radio_forward.conf;../tests/radio_forward/space.conf"
+            dtc_overlay: small-node/tests/lr2021_compile/board.overlay
+          # Compile the real entropy path too: forwarding cannot silently vanish
+          # on a board whose RNG devicetree node was left disabled.
+          - board: micromod_stm32f405
+            overlay: "radio_node.conf;slot_mcu1.conf;radio_lr2021.conf;radio_forward.conf;../tests/radio_forward/csprng.conf"
+            dtc_overlay: small-node/tests/radio_forward/csprng.overlay
+          - board: micromod_stm32f405
+            app: small-node/tests/radio_forward
+            overlay: ground.conf
+            dtc_overlay: small-node/tests/radio_forward/ground.overlay
+          # Both Renode-only endpoints must compile even on the macOS runner.
+          - board: micromod_stm32f405
+            app: small-node/tests/lr2021_smoke
+            smoke_endpoint: 1
+            dtc_overlay: small-node/tests/lr2021_compile/board.overlay
+          - board: micromod_stm32f405
+            app: small-node/tests/lr2021_smoke
+            smoke_endpoint: 2
+            dtc_overlay: small-node/tests/lr2021_compile/board.overlay
+          - board: micromod_stm32f405
+            app: small-node/tests/lr2021_smoke
+            smoke_endpoint: 1
+            rf_en_latch: 'y'
+            dtc_overlay: small-node/tests/lr2021_compile/board.overlay
+          - board: micromod_stm32f405
+            app: small-node/tests/lr2021_smoke
+            smoke_endpoint: 2
+            rf_en_latch: 'y'
+            dtc_overlay: small-node/tests/lr2021_compile/board.overlay
+          # The T2 to T5 scenarios do not depend on the board, so the reference board alone builds them.
+          - board: micromod_stm32f405
+            overlay: weact_t2_server.conf
+          - board: micromod_stm32f405
+            overlay: weact_t2_client.conf
+          - board: micromod_stm32f405
+            overlay: weact_t3_a.conf
+          - board: micromod_stm32f405
+            overlay: weact_t3_b.conf
+          - board: micromod_stm32f405
+            overlay: weact_t4_server.conf
+          - board: micromod_stm32f405
+            overlay: weact_t4_client.conf
+          - board: micromod_stm32f405
+            overlay: weact_t5_a.conf
+          - board: micromod_stm32f405
+            overlay: weact_t5_b.conf
+          - board: micromod_stm32f405
+            app: small-node/tests/bxcan_completions
+          - board: eps_stm32f405
+            overlay: eps_node.conf
+          - board: eps_stm32f405
+            overlay: eps_t4.conf
+          - board: eps_stm32f405
+            overlay: "eps_node.conf;eps_bench.conf"
+          - board: eps_stm32f405
+            overlay: "eps_node.conf;eps_t6.conf"
+          - board: eps_stm32f405@2.3.1
+            overlay: eps_node.conf
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup venv
+        run: |
+          uv venv
+          uv pip install west pyelftools
+
+      - name: Build (${{ matrix.board }} / ${{ matrix.overlay }})
+        run: |
+          set -o pipefail
+          source .venv/bin/activate
+
+          WEST_CACHE_BASE="$HOME/bac-west"
+          MANIFEST_HASH=$(cat small-node/west.yml small-node/zephyr/patches.yml | sha256sum | cut -d' ' -f1)
+          WEST_CACHE="${WEST_CACHE_BASE}/${MANIFEST_HASH}"
+
+          EXTRA_ARGS=()
+          if [ -n "${{ matrix.dtc_overlay }}" ]; then
+            EXTRA_ARGS+=("-DDTC_OVERLAY_FILE=${PWD}/${{ matrix.dtc_overlay }}")
+          fi
+
+          if [ -n "${{ matrix.shield }}" ]; then
+            EXTRA_ARGS+=("-DSHIELD=${{ matrix.shield }}")
+          fi
+
+          if [ -n "${{ matrix.smoke_endpoint }}" ]; then
+            EXTRA_ARGS+=("-DENDPOINT=${{ matrix.smoke_endpoint }}"
+                          "-DCONFIG_ROCI_RADIO_RF_EN_LATCH=${{ matrix.rf_en_latch || 'n' }}")
+          fi
+
+          ZEPHYR_BASE="${WEST_CACHE}/zephyr" \
+          uv run west -z "${WEST_CACHE}/zephyr" build -b ${{ matrix.board }} \
+            "${{ matrix.app || 'small-node/app' }}" --pristine \
+            -- -DOVERLAY_CONFIG="${{ matrix.overlay }}" \
+            -DEXTRA_ZEPHYR_MODULES="${PWD}/small-node" \
+            "${EXTRA_ARGS[@]}" \
+            -DEXTRA_CFLAGS="-Wno-conversion -Wno-sign-conversion" 2>&1 | tee build.log
+
+      # kconfig.py prints a symbol it could not set as "warning: ..." and exits 0.
+      - name: Fail on a Kconfig warning
+        run: |
+          if grep -A3 '^warning: ' build.log; then
+            exit 1
+          fi
+          echo "No Kconfig warning in $(wc -l < build.log) lines of build output"
+
+      - name: Fail unless the board comes from the checkout
+        run: |
+          BOARD_DIR="$(sed -n 's/^BOARD_DIR:[A-Z]*=//p' build/CMakeCache.txt)"
+          echo "BOARD_DIR=${BOARD_DIR}"
+          case "$(cd "${BOARD_DIR}" && pwd -P)" in
+            "$(pwd -P)"/*) ;;
+            *)
+              echo "BOARD_DIR is outside the checkout $(pwd -P)"
+              exit 1
+              ;;
+          esac
+
+      - name: LR2021 Renode smoke on a capable Linux runner
+        if: matrix.smoke_endpoint == 2
+        run: |
+          if [ "$(uname -s)" != Linux ] || ! command -v renode >/dev/null 2>&1; then
+            echo "SKIPPED: LR2021 execution requires Linux and Renode 1.16.1; both images are compile-checked by the matrix"
+            exit 0
+          fi
+          source .venv/bin/activate
+          WEST_CACHE="$HOME/bac-west/$(cat small-node/west.yml small-node/zephyr/patches.yml | sha256sum | cut -d' ' -f1)"
+          SMOKE_ROOT="$PWD/build/radio-lr2021-smoke"
+          mkdir -p "$SMOKE_ROOT/2/zephyr"
+          cp build/zephyr/zephyr.elf "$SMOKE_ROOT/2/zephyr/zephyr.elf"
+          ZEPHYR_BASE="${WEST_CACHE}/zephyr" \
+          uv run west -z "${WEST_CACHE}/zephyr" build -b micromod_stm32f405 \
+            small-node/tests/lr2021_smoke -d "$SMOKE_ROOT/1" -o=-j2 -- \
+            -DEXTRA_ZEPHYR_MODULES="$PWD/small-node" \
+            -DDTC_OVERLAY_FILE="$PWD/small-node/tests/lr2021_compile/board.overlay" \
+            -DENDPOINT=1 \
+            -DCONFIG_ROCI_RADIO_RF_EN_LATCH="${{ matrix.rf_en_latch || 'n' }}"
+          SMOKE_ARGS=()
+          if [ "${{ matrix.rf_en_latch }}" = y ]; then SMOKE_ARGS+=(--rf-en-latch); fi
+          python3 small-node/renode/tools/run-lr2021-smoke.py --build-root "$SMOKE_ROOT" "${SMOKE_ARGS[@]}"
+          if python3 small-node/renode/tools/run-lr2021-smoke.py --build-root "$SMOKE_ROOT" "${SMOKE_ARGS[@]}" --corrupt; then
+            echo "ERROR: LR2021 checker accepted corrupted payloads"
+            exit 1
+          fi
+
+  static_analysis:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Setup venv
+        run: |
+          uv venv
+          uv pip install pre-commit
+
+      - name: Install pre-commit hooks
+        run: |
+          source .venv/bin/activate
+          scripts/setup-hooks.sh --strict
+
+      - name: Show the cppcheck version
+        run: cppcheck --version
+
+      - name: Run static analysis
+        run: |
+          source .venv/bin/activate
+          pre-commit run --all-files
+
+  unit_tests_and_coverage:
+    if: needs.setup.outputs.nodes != ''
+    runs-on: ${{ needs.setup.outputs.runner }}
+    needs: setup
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      # native_sim and setarch exist only on Linux.
+      - name: Host check
+        id: host
+        run: |
+          if [ "$(uname -s)" = Linux ]; then
+            echo "linux=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "linux=false" >> "$GITHUB_OUTPUT"
+            echo "SKIPPED: unit tests and coverage need a Linux runner, and this runner is $(uname -s)"
+          fi
+
+      - name: Setup venv
+        if: steps.host.outputs.linux == 'true'
+        run: |
+          uv venv --python 3.11
+          uv pip install west pyelftools gcovr -r large-node/fprime/lib/fprime/requirements.txt
+
+      - name: Unit tests and line coverage against the ceilings on main
+        if: steps.host.outputs.linux == 'true'
+        run: |
+          source .venv/bin/activate
+
+          WEST_CACHE="$HOME/bac-west/$(cat small-node/west.yml small-node/zephyr/patches.yml | sha256sum | cut -d' ' -f1)"
+          mkdir -p modules/lib
+          ln -sfn "${WEST_CACHE}/modules/lib/libcsp" modules/lib/libcsp
+          git fetch --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+
+          ZEPHYR_BASE="${WEST_CACHE}/zephyr" WEST_CMD="west -z ${WEST_CACHE}/zephyr" \
+            bash scripts/coverage.sh ${{ needs.setup.outputs.nodes }} --ref origin/main

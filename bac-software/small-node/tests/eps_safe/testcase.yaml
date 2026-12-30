@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+common:
+  platform_allow:
+    - native_sim
+    - native_sim/native/64
+  tags:
+    - roci
+    - small-node
+    - power
+tests:
+  roci.small_node.eps_safe: {}
+  roci.small_node.eps_safe.payload:
+    extra_configs:
+      - CONFIG_ROCI_CM5_AS_PAYLOAD=y

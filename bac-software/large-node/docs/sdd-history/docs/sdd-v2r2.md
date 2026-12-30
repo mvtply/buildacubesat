@@ -1,0 +1,1 @@
+| | 2026-11-24 | Gui (community) | §2.1, §10.1 and §11 the v2r2 carrier (bac-hardware #73, #91): the watchdog resets the CM5 only with WDT ARM (SW201) on, off from the factory, and RUN/FLASH (SW103) in RUN, in place of J202, with its 11.3 s to 31.4 s worst-case window; the RTC cell charges through R201 (1k) in series, with D201 removed. |

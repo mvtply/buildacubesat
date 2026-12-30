@@ -1,0 +1,31 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* COMPILE-ONLY fixture. These GPIOs and PA values are NOT carrier wiring/BSP.
+ * Never flash this overlay. Replace every module-specific property for hardware.
+ */
+/ {
+	aliases { lora0 = &compile_radio; };
+	zephyr,user { rf-en-gpios = <&gpioa 3 GPIO_ACTIVE_HIGH>; };
+};
+&spi1 {
+	status = "okay";
+	pinctrl-0 = <&spi1_sck_pa5 &spi1_miso_pa6 &spi1_mosi_pa7>;
+	pinctrl-names = "default";
+	cs-gpios = <&gpiob 0 GPIO_ACTIVE_LOW>;
+	compile_radio: radio@0 {
+		compatible = "bac,lr2021";
+		reg = <0>;
+		spi-max-frequency = <1000000>;
+		reset-gpios = <&gpiob 1 GPIO_ACTIVE_LOW>;
+		busy-gpios = <&gpioa 1 GPIO_ACTIVE_HIGH>;
+		irq-gpios = <&gpioa 2 GPIO_ACTIVE_HIGH>;
+		irq-dio = <5>;
+		tcxo-voltage = <6>;
+		tcxo-startup-us = <5000>;
+		frequency-min-hz = <410000000>;
+		frequency-max-hz = <493000000>;
+		pa-config = <0 0 6 7 16>;
+		tx-power-dbm = <0>;
+		tx-ramp = <7>;
+		rf-switch = <>;
+	};
+};

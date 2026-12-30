@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: Apache-2.0
+// Synthetic smoke-test wiring only; not a hardware carrier definition.
+radio: RadioLab.Lr2021TestControl @ sysbus 0x10010000
+    endpointId: 1
+lr2021: RadioLab.Lr2021Subset @ spi1
+    endpointId: 1
+    Busy -> gpioPortA@1
+    IRQ -> gpioPortA@4
+gpioPortB:
+    0 -> lr2021@0
+    1 -> lr2021@1

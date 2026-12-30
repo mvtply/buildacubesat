@@ -1,0 +1,89 @@
+version = 1
+SPDX-PackageName = "bac-software"
+SPDX-PackageSupplier = "nihil.space GmbH <hello@buildacubesat.space>"
+SPDX-PackageDownloadLocation = "https://codeberg.org/buildacubesat-project/bac-software"
+
+# Copyright for every file. The license comes from each file's own SPDX line
+# (aggregate: the two are combined). The blocks below override it for their paths.
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2025–2026 nihil.space GmbH and Build a CubeSat contributors"
+
+# Files without a comment syntax, boot files, tool dotfiles, and READMEs, which follow the
+# code (Project & Tooling Guide §2.1). A header in the file itself wins.
+[[annotations]]
+path = [
+    "**/*.md",
+    "**/*.json",
+    "**/*.png",
+    "**/*.jpg",
+    "**/*.svg",
+    "**/.gitignore",
+    ".gitmodules",
+    ".mailmap",
+    ".editorconfig",
+    "**/.clang-format",
+    ".clang-tidy",
+    # Read by the Raspberry Pi bootloader and kernel; no comment syntax.
+    "large-node/yocto/meta-bac/recipes-bac/rauc-rpi/files/autoboot.txt",
+    "large-node/yocto/meta-bac/recipes-bac/rauc-rpi/files/cmdline-*.txt",
+]
+SPDX-FileCopyrightText = "2025–2026 nihil.space GmbH and Build a CubeSat contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Unmodified pinned Semtech code. Its copyright and Clear BSD notices remain.
+[[annotations]]
+path = ["third-party/semtech/lr20xx/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2022–2026 Semtech Corporation"
+SPDX-License-Identifier = "BSD-3-Clause-Clear"
+
+# Engineering documents BAC-FSW-* and BAC-SBC-* with their figures. Listed
+# after the block above, so it wins for the Markdown files in these folders.
+[[annotations]]
+path = ["small-node/docs/**", "large-node/docs/**"]
+SPDX-FileCopyrightText = "2025–2026 nihil.space GmbH and Build a CubeSat contributors"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# F Prime's notice, one of the license texts bac-fprime packs for BacSbc.
+[[annotations]]
+path = ["large-node/yocto/meta-bac/recipes-bac/fprime/files/NOTICE.fprime"]
+precedence = "override"
+SPDX-FileCopyrightText = "2023 California Institute of Technology (NASA F Prime)"
+SPDX-License-Identifier = "Apache-2.0"
+
+# F Prime overrides: copies of upstream files with only the intended
+# lines changed (scripts/check-config-override.py), so they carry no header.
+[[annotations]]
+path = [
+    "large-node/fprime/BacSbc/RociConfig/ComCcsdsConfig.fpp",
+    "large-node/fprime/BacSbc/RociConfig/CdhCoreTlmConfig.fpp",
+    "large-node/fprime/BacSbc/RociConfig/CdhCoreTlmConfig.fpp.intended",
+    "large-node/fprime/BacSbc/RociConfig/CdhCoreConfig.fpp",
+    "large-node/fprime/BacSbc/RociConfig/ComLoggerTeeConfig.fpp",
+    "large-node/fprime/BacSbc/RociConfig/FileHandlingConfig.fpp",
+    "large-node/fprime/BacSbc/RociConfig/DataProductsConfig.fpp",
+    "large-node/fprime/BacSbc/Os/Linux/Memory.cpp",
+    "large-node/fprime/BacSbc/Os/Linux/DefaultMemory.cpp",
+]
+SPDX-FileCopyrightText = [
+    "California Institute of Technology (NASA F Prime)",
+    "2025–2026 nihil.space GmbH and Build a CubeSat contributors",
+]
+SPDX-License-Identifier = "Apache-2.0"
+
+# Patches to Zephyr: they change Apache-2.0 files and carry no header.
+[[annotations]]
+path = ["small-node/zephyr/patches/zephyr/*.patch"]
+SPDX-FileCopyrightText = [
+    "The Zephyr Project Contributors",
+    "2025–2026 nihil.space GmbH and Build a CubeSat contributors",
+]
+SPDX-License-Identifier = "Apache-2.0"
+
+# Patches to the Linux kernel: they change GPL-2.0-or-later files and carry no header.
+[[annotations]]
+path = ["large-node/yocto/meta-bac/recipes-kernel/linux/files/*.patch"]
+SPDX-FileCopyrightText = "2025–2026 nihil.space GmbH and Build a CubeSat contributors"
+SPDX-License-Identifier = "GPL-2.0-or-later"

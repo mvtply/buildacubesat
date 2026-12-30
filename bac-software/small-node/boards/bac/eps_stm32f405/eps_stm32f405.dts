@@ -1,0 +1,346 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * BAC CubeSat — EPS Board (Dev Kit v1)
+ *
+ * STM32F405RGT7 SoC (LQFP64), HSE 20 MHz, 1 MB flash, 192 KB SRAM.
+ * Dual CAN via 2x TCAN334G transceivers (bacBus v4r1, single M.2).
+ * I2C1: ADS1115 (0x48), TMP1075 (0x49).
+ * I2C2: INA219 x3 (0x40 regulator 3V3, 0x42 charger module, 0x45 regulator 5V).
+ * Revision 2.4.0 is EPS v2r4 (20 mOhm shunts), 2.3.1 is v2r3.1 (2 mOhm, eps_stm32f405_2_3_1.overlay).
+ * Battery voltage and load-switch current: ADS1115 inputs in zephyr,user, not an INA219.
+ *
+ * The U202 footprint takes either ADS1113 or ADS1115 (pin-compatible).
+ * v2r3 sample boards ship with manual ADS1115 swap per
+ * bac-hardware#41; v2r4 will spec ADS1115 directly. The Zephyr binding
+ * follows the chip actually fitted.
+ * External watchdog: TPS3813K33, WDI on PC13.
+ * Console via USB CDC (no USART).
+ *
+ * Source: bac-hardware eps-v2 branch (CubeMX + KiCad, synced 2026-04-15).
+ */
+
+/dts-v1/;
+#include <st/f4/stm32f405Xg.dtsi>
+#include <st/f4/stm32f405rgtx-pinctrl.dtsi>
+#include "eps_stm32f405-pinctrl.dtsi"
+
+/ {
+	model = "BAC CubeSat EPS Board (STM32F405RGT6)";
+	compatible = "bac,eps-stm32f405";
+
+	chosen {
+		zephyr,console = &cdc_acm_uart0;
+		zephyr,shell-uart = &cdc_acm_uart0;
+		zephyr,sram = &sram0;
+		zephyr,flash = &flash0;
+		zephyr,ccm = &ccm0;
+		zephyr,canbus = &can1;
+		/*
+		 * UART for the optional CSP-over-KISS bench interface
+		 * (CONFIG_BAC_CSP_UART). Defaults to UART4 on J803 so it stays
+		 * off the USB CDC console/shell; override in an overlay to move
+		 * it elsewhere without touching the firmware.
+		 */
+		bac,csp-uart = &uart4;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+		led0: led_0 {
+			gpios = <&gpioa 15 GPIO_ACTIVE_HIGH>;
+			label = "EPS Status LED (PA15)";
+		};
+	};
+
+	/*
+	 * EPS input signals.
+	 *
+	 * Reused gpio-keys binding as a lightweight container for input GPIOs.
+	 * No bias configured here; the pull resistors live in the hardware
+	 * schematic. zephyr,code values are arbitrary unique identifiers.
+	 */
+	gpio_keys {
+		compatible = "gpio-keys";
+
+		sync_pulse_in: sync-pulse-in {
+			gpios = <&gpioc 4 GPIO_ACTIVE_HIGH>;
+			label = "SYNC_PULSE (PC4)";
+			zephyr,code = <20>;
+		};
+
+		vreg1_pgood: vreg1-pgood {
+			gpios = <&gpioc 2 GPIO_ACTIVE_HIGH>;
+			label = "VREG_1_PGOOD (PC2)";
+			zephyr,code = <22>;
+		};
+
+		vreg2_pgood: vreg2-pgood {
+			gpios = <&gpioc 1 GPIO_ACTIVE_HIGH>;
+			label = "VREG_2_PGOOD (PC1)";
+			zephyr,code = <23>;
+		};
+
+		chg_stat: chg-stat {
+			gpios = <&gpioa 0 GPIO_ACTIVE_HIGH>;
+			label = "CHG_STAT (PA0)";
+			zephyr,code = <24>;
+		};
+
+		usb_mux_stat: usb-mux-stat {
+			gpios = <&gpioa 10 GPIO_ACTIVE_HIGH>;
+			label = "USB_MUX_STAT (PA10)";
+			zephyr,code = <25>;
+		};
+	};
+
+	/* U202 ADS1115 on v2r4: AIN, PGA full scale mV, BAT divider <total bottom>, LSW R206 */
+	zephyr,user {
+		a-payload-en-gpios = <&gpiod 2 GPIO_ACTIVE_HIGH>;
+		safe-mode-gpios = <&gpioc 5 GPIO_ACTIVE_HIGH>;
+		bat-vsns-ain = <1>;
+		bat-vsns-fsr-mv = <1024>;
+		bat-vsns-divider-ohms = <105100 5100>;
+		lsw-vsns-ain = <0>;
+		lsw-vsns-fsr-mv = <2048>;
+		lsw-vsns-sense-ohms = <1000>;
+	};
+
+	aliases {
+		led0 = &led0;
+		can-primary = &can1;
+		can-redundant = &can2;
+		/*
+		 * The TPS3813K33 external watchdog is refreshed by toggling
+		 * WDI_EXT (PC13) from application code. It has no Zephyr driver
+		 * node, so no watchdog0 alias is exposed here. The internal
+		 * STM32 IWDG is intentionally not used per hardware design.
+		 */
+	};
+
+	/* TCAN334G: STB and SHDN are low in normal mode; standby and shutdown until can_start(). */
+	can1_phy: can-phy1 {
+		compatible = "can-transceiver-gpio";
+		max-bitrate = <5000000>;
+		standby-gpios = <&gpiob 4 GPIO_ACTIVE_HIGH>;
+		enable-gpios = <&gpiob 5 GPIO_ACTIVE_LOW>;
+		#phy-cells = <0>;
+	};
+
+	can2_phy: can-phy2 {
+		compatible = "can-transceiver-gpio";
+		max-bitrate = <5000000>;
+		standby-gpios = <&gpiob 14 GPIO_ACTIVE_HIGH>;
+		enable-gpios = <&gpiob 15 GPIO_ACTIVE_LOW>;
+		#phy-cells = <0>;
+	};
+
+	/*
+	 * EPS control GPIOs.
+	 *
+	 * These are exposed as gpio-leds for simple output control
+	 * from application code via the GPIO API.
+	 */
+	eps_ctrl {
+		compatible = "gpio-leds";
+
+		eps_ok: eps-ok {
+			gpios = <&gpioa 7 GPIO_ACTIVE_HIGH>;
+			label = "EPS_OK (PA7)";
+		};
+
+		vreg1_en: vreg1-en {
+			gpios = <&gpioc 0 GPIO_ACTIVE_HIGH>;
+			label = "VREG_1_EN (PC0)";
+		};
+
+		vreg2_en: vreg2-en {
+			gpios = <&gpioc 3 GPIO_ACTIVE_HIGH>;
+			label = "VREG_2_EN (PC3)";
+		};
+
+		bkp_3v3_en: bkp-3v3-en {
+			gpios = <&gpiob 0 GPIO_ACTIVE_HIGH>;
+			label = "3V3_BKP_EN (PB0)";
+		};
+
+		chg_stb: chg-stb {
+			gpios = <&gpioa 1 GPIO_ACTIVE_HIGH>;
+			label = "CHG_STB (PA1)";
+		};
+
+		lsw_dia_en: lsw-dia-en {
+			gpios = <&gpioa 2 GPIO_ACTIVE_HIGH>;
+			label = "LSW_DIA_EN (PA2)";
+		};
+
+		lsw_sel: lsw-sel {
+			gpios = <&gpioa 3 GPIO_ACTIVE_HIGH>;
+			label = "LSW_SEL (PA3)";
+		};
+
+		wdi_ext: wdi-ext {
+			gpios = <&gpioc 13 GPIO_ACTIVE_HIGH>;
+			label = "WDI_EXT (PC13)";
+		};
+
+		hdrm_en: hdrm-en {
+			gpios = <&gpiob 1 GPIO_ACTIVE_HIGH>;
+			label = "HDRM_EN (PB1)";
+		};
+
+		rf_en: rf-en {
+			gpios = <&gpiob 2 GPIO_ACTIVE_HIGH>;
+			label = "RF_EN (PB2)";
+		};
+	};
+};
+
+/*
+ * Clock tree: HSE 20 MHz → PLL → 72 MHz SYSCLK
+ *
+ * Follows the CubeMX configuration on bac-hardware eps-v2 (updated
+ * 2026-04-15). 72 MHz trades off peak CPU throughput for lower dynamic
+ * power and reduced thermal load on the EPS board, which is acceptable
+ * for the node workload (2x CAN @ 500 kbps, 2x I2C @ 400 kHz, USB CDC
+ * console, periodic sensor reads, GPIO watchdog refresh). USB still
+ * clocks at 48 MHz via PLLQ=3 from the 144 MHz VCO.
+ */
+
+&clk_hse {
+	clock-frequency = <DT_FREQ_M(20)>;
+	status = "okay";
+};
+
+&pll {
+	div-m = <10>;
+	mul-n = <72>;
+	div-p = <2>;
+	div-q = <3>;
+	clocks = <&clk_hse>;
+	status = "okay";
+};
+
+&rcc {
+	clocks = <&pll>;
+	clock-frequency = <DT_FREQ_M(72)>;
+	ahb-prescaler = <1>;
+	apb1-prescaler = <2>;
+	apb2-prescaler = <1>;
+};
+
+/* LSE (Y802 on PC14, PC15) and RTC come up in roci_rtc_stm32.c, with a timeout on LSERDY. */
+&rtc {
+	status = "disabled";
+};
+
+/* ── USB OTG FS: Console via CDC ACM ── */
+
+/* No VBUS pin in pinctrl-0, so usb_dc_stm32.c leaves VBUS sensing off (NOVBUSSENS). */
+&usbotg_fs {
+	pinctrl-0 = <&usb_otg_fs_dm_pa11 &usb_otg_fs_dp_pa12 &eps_pa9_analog>;
+	pinctrl-names = "default";
+	status = "okay";
+
+	cdc_acm_uart0: cdc_acm_uart0 {
+		compatible = "zephyr,cdc-acm-uart";
+	};
+};
+
+/* ── UART4: Secondary debug console on J803 (115200 8N1) ── */
+
+/*
+ * J803 is a 1×4 pin header (unpopulated by default) on the EPS board
+ * carrying +3V3 / GND / UART_RX / UART_TX, wired to UART4 on PC10 (TX)
+ * and PC11 (RX). See bac-hardware/eps/main-board/README.md §5 and §8.
+ *
+ * Enabled here as a peripheral only; `zephyr,console` stays on the
+ * USB CDC ACM port (see chosen{} above). To reroute the console to
+ * UART4 instead, override `zephyr,console` in an overlay.
+ */
+&uart4 {
+	pinctrl-0 = <&uart4_tx_pc10 &uart4_rx_pc11>;
+	pinctrl-names = "default";
+	current-speed = <115200>;
+	status = "okay";
+};
+
+/* ── CAN1: Primary bus — 500 kbps via TCAN334G #1 ── */
+
+&can1 {
+	pinctrl-0 = <&can1_rx_pb8 &can1_tx_pb9>;
+	pinctrl-names = "default";
+	phys = <&can1_phy>;
+	bitrate = <500000>;
+	sample-point = <875>;
+	status = "okay";
+};
+
+/* ── CAN2: Redundant bus — 500 kbps via TCAN334G #2 ── */
+
+&can2 {
+	pinctrl-0 = <&can2_rx_pb12 &can2_tx_pb13>;
+	pinctrl-names = "default";
+	phys = <&can2_phy>;
+	bitrate = <500000>;
+	sample-point = <875>;
+	status = "okay";
+};
+
+/* ── I2C1: ADS1113 + TMP1075 (400 kHz) ── */
+
+&i2c1 {
+	pinctrl-0 = <&i2c1_scl_pb6 &i2c1_sda_pb7>;
+	pinctrl-names = "default";
+	clock-frequency = <I2C_BITRATE_FAST>;
+	status = "okay";
+
+	ads1115: ads1115@48 {
+		compatible = "ti,ads1115";
+		reg = <0x48>;
+		#io-channel-cells = <1>;
+	};
+
+	tmp1075: tmp1075@49 {
+		compatible = "ti,tmp112";
+		reg = <0x49>;
+	};
+};
+
+/* ── I2C2: 3x INA219 power monitors (400 kHz) ── */
+
+&i2c2 {
+	pinctrl-0 = <&i2c2_scl_pb10 &i2c2_sda_pb11>;
+	pinctrl-names = "default";
+	clock-frequency = <I2C_BITRATE_FAST>;
+	status = "okay";
+
+	/* lsb-microamp counts 10 uA in the 3.7.1 driver (INA219_SI_MUL); R401, R601, R602 are 20 mOhm */
+
+	ina219_3v3: ina219@40 {
+		compatible = "ti,ina219";
+		reg = <0x40>;
+		shunt-milliohm = <20>;
+		lsb-microamp = <13>; /* 130 uA, cal 15753 */
+		pg = <1>; /* 80 mV, 4 A */
+		brng = <0>; /* 16 V */
+	};
+
+	ina219_chg: ina219@42 {
+		compatible = "ti,ina219";
+		reg = <0x42>;
+		shunt-milliohm = <20>;
+		lsb-microamp = <7>; /* 70 uA, cal 29257 */
+		pg = <0>; /* 40 mV, 2 A */
+		brng = <1>; /* 32 V, VIN from USB-C PD up to 20 V */
+	};
+
+	ina219_5v: ina219@45 {
+		compatible = "ti,ina219";
+		reg = <0x45>;
+		shunt-milliohm = <20>;
+		lsb-microamp = <13>; /* 130 uA, cal 15753 */
+		pg = <1>; /* 80 mV, 4 A */
+		brng = <0>; /* 16 V */
+	};
+};

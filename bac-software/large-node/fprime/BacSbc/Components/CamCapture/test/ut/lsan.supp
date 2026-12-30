@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# F Prime never frees the component queue allocated in init(); only that allocation is suppressed.
+leak:Os::Generic::PriorityQueue::create

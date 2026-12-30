@@ -1,0 +1,152 @@
+# -----------------------------------------------------------------------------
+# Python
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions / native modules
+*.so
+*.pyd
+*.dylib
+
+# Packaging / build artifacts
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+MANIFEST
+
+# Test / coverage
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Tools / docs
+.ipynb_checkpoints/
+docs/_build/
+sim/viewer/data/
+.site/
+site/
+
+# Virtual envs / env files
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+__pypackages__/
+.pdm.toml
+
+# -----------------------------------------------------------------------------
+# C / C++ (generic)
+# -----------------------------------------------------------------------------
+*.o
+*.obj
+*.a
+*.lib
+*.so.*
+*.dll
+*.dylib.*
+*.exe
+*.out
+*.elf
+*.map
+*.d
+*.i
+*.s
+*.su
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
+Testing/
+*.cmake.user
+
+# Build directories (common conventions)
+build*/
+out*/
+bin/
+bin-*/
+obj*/
+
+# F Prime build/GDS logs
+large-node/fprime/logs/
+ground/gds/files/
+ground/gds/logs/
+
+# -----------------------------------------------------------------------------
+# Rust
+# -----------------------------------------------------------------------------
+target/
+Cargo.lock
+
+# (If you end up making binaries/apps and want reproducible builds, you can
+# commit Cargo.lock; for libs, it's usually ignored. Adjust later if needed.)
+
+# -----------------------------------------------------------------------------
+# Zephyr / west
+# -----------------------------------------------------------------------------
+# Zephyr build output (anchored to repo root)
+/zephyr/
+*.lst
+*.dts.pre.tmp
+*.config
+*.config.old
+
+# West workspace metadata and downloaded modules
+.west/
+/modules/
+
+# Twister / test artifacts (if you use them)
+twister-out/
+
+# (Optional) If you generate these locally:
+# coverage files produced by some Zephyr workflows
+gcovr/
+lcov.info
+
+# -----------------------------------------------------------------------------
+# Editors / OS junk
+# -----------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+
+# (Optional IDE folders — uncomment if you want them ignored repo-wide)
+# .idea/
+# .vscode/
+
+# -----------------------------------------------------------------------------
+# Secrets
+# -----------------------------------------------------------------------------
+secrets.py
+secrets.env
+*key.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# -----------------------------------------------------------------------------
+# Future docs
+# -----------------------------------------------------------------------------
+CONTRIBUTING-future.md

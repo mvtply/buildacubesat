@@ -1,0 +1,1 @@
+| | 2026-12-26 | Gui (community) | §10.1 a locked image (`BAC_DEV_IMAGE = "0"`) does not build with an image feature that opens root (#347): `core-image-minimal.bbappend` declares `debug-tweaks`, which poky's default `local.conf` sets, and the three features of the development image as conflicts. |

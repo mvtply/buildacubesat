@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: Apache-2.0
+description: Experimental synchronous LR2021 driver with explicit module settings
+compatible: "bac,lr2021"
+include: spi-device.yaml
+properties:
+  reset-gpios:
+    type: phandle-array
+    required: true
+    description: Active-low radio reset (use GPIO_ACTIVE_LOW).
+  busy-gpios:
+    type: phandle-array
+    required: true
+  irq-gpios:
+    type: phandle-array
+    required: true
+  irq-dio:
+    type: int
+    required: true
+    enum: [5, 6, 7, 8, 9, 10, 11]
+  tcxo-voltage:
+    type: int
+    required: true
+    enum: [0, 1, 2, 3, 4, 5, 6, 7]
+    description: Semtech TCXO supply enumeration (6 means 3.0 V).
+  tcxo-startup-us:
+    type: int
+    required: true
+    description: Startup time for the 32 MHz TCXO, in microseconds.
+  frequency-min-hz:
+    type: int
+    required: true
+  frequency-max-hz:
+    type: int
+    required: true
+  pa-config:
+    type: array
+    required: true
+    description: Five Semtech PA fields (selection, LF mode, LF duty, LF slices, HF duty).
+  tx-power-dbm:
+    type: int
+    required: true
+    description: Only this board-validated power point is accepted by lora_config.
+  tx-ramp:
+    type: int
+    required: true
+    description: Semtech ramp-time enumeration, 0 to 18.
+  rf-switch:
+    type: array
+    required: true
+    description: DIO and RF-state mask pairs; empty only for a module requiring no DIO switch.
+  tx-timeout-ms:
+    type: int
+    default: 15000
+    description: Bounded transmit operation and recovery timeout.

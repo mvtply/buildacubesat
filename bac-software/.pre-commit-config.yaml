@@ -1,0 +1,287 @@
+# SPDX-License-Identifier: Apache-2.0
+# pre-commit hooks for BAC flight software
+# Install: pre-commit install
+#
+# Standards enforced:
+#   - Zephyr coding style (clang-format, Linux kernel style)
+#   - MISRA-C:2012 subset (cppcheck --addon=misra)
+#   - CERT-C + bugprone (clang-tidy — run via CI or manually, see QA-001 §7)
+#   - JPL Power of 10 / D-60411 Rule 14 (nesting depth ≤ 4)
+
+exclude: "^(build/|third-party/)"
+
+repos:
+  # ── Generic file checks ──────────────────────────────────────────
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      # Whitespace in a patch is part of its content.
+      - id: trailing-whitespace
+        exclude: ^small-node/zephyr/patches/
+      - id: end-of-file-fixer
+        exclude: ^small-node/zephyr/patches/
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=256]
+
+  # ── Licensing — REUSE (SPDX tag on every file, see REUSE.toml) ───
+  - repo: https://github.com/fsfe/reuse-tool
+    rev: v6.3.0
+    hooks:
+      - id: reuse
+
+  # ── Code formatting — Zephyr/Linux kernel style ──────────────────
+  - repo: https://github.com/pre-commit/mirrors-clang-format
+    rev: v18.1.8
+    hooks:
+      - id: clang-format
+        files: ^small-node/(app|boards|drivers|tests)/.*\.(c|h)$
+
+  # ── Static analysis — cppcheck ───────────────────────────────────
+  # Catches: null deref, out-of-bounds, uninit vars, dead code,
+  #          MISRA-C:2012 (via addon, when rule text is available)
+  - repo: local
+    hooks:
+      - id: cppcheck
+        name: cppcheck (static analysis)
+        entry: cppcheck
+        language: system
+        types: [c]
+        files: ^small-node/(app|boards|drivers|tests)/.*\.(c|h)$
+        args:
+          - --enable=warning,style,performance,portability
+          - --error-exitcode=1
+          - --inline-suppr
+          - --suppress=missingIncludeSystem
+          - --suppress=unusedFunction
+          - --suppress=variableScope
+          - --suppress=normalCheckLevelMaxBranches
+          - --std=c11
+          - --quiet
+
+  # ── Nesting depth — JPL Power of 10 / D-60411 Rule 14 ────────────
+  # Enforces max 4 levels of control-flow nesting per function.
+  # Uses scripts/check-nesting.py (no external dependencies).
+  - repo: local
+    hooks:
+      - id: check-nesting
+        name: nesting depth (JPL ≤ 4)
+        entry: python3 scripts/check-nesting.py --max-depth 4
+        language: system
+        types: [c]
+        files: ^small-node/(app|boards|drivers|tests)/.*\.(c|h)$
+
+  # always_run: a submodule bump changes the upstream file.
+  - repo: local
+    hooks:
+      - id: timesync-data-test
+        name: timesyncd clock on /data test
+        entry: python3 scripts/timesync-data-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/timesync-data-test\.py|large-node/yocto/meta-bac/(recipes-bac/timesync/.*|conf/machine/bac-cm5-carrier\.conf))$
+      - id: dev-image-test
+        name: development image switch test
+        entry: python3 scripts/dev-image-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/dev-image-test\.py|large-node/yocto/meta-bac/.*|large-node/fprime/BacSbc/fprime-gds\.yml|large-node/docs/BAC-SBC-SUM-001\.md)$
+
+  - repo: local
+    hooks:
+      - id: camera-stack-test
+        name: CM5 camera path test
+        entry: python3 scripts/camera-stack-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/camera-stack-test\.py|large-node/docs/BAC-SBC-SDD-001\.md|large-node/yocto/meta-bac/(conf/machine/bac-cm5-carrier\.conf|recipes-kernel/linux/files/bac-camera\.cfg|recipes-bsp/(bac-dtoverlays/.*|bootfiles/rpi-bootfiles\.bbappend)|recipes-bac/fprime/(bac-fprime_.*\.bb|files/99-bac-sbc\.rules)|recipes-multimedia/.*))$
+
+  - repo: local
+    hooks:
+      - id: changed-nodes-test
+        name: nodes that the CI builds test
+        entry: python3 scripts/changed-nodes-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/changed-nodes.*|(small-node|large-node/fprime)/(.*/)?(CMakeLists\.txt|Kconfig.*|.*\.(cmake|conf|dtsi?|overlay|ya?ml)))$
+
+  - repo: local
+    hooks:
+      - id: check-config-override
+        name: fprime config override drift
+        entry: python3 scripts/check-config-override.py
+        language: system
+        pass_filenames: false
+        always_run: true
+
+  - repo: local
+    hooks:
+      - id: wifi-antenna-test
+        name: CM5 Wi-Fi antenna in config.txt test
+        entry: python3 scripts/wifi-antenna-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/wifi-antenna-test\.py|large-node/yocto/meta-bac/conf/machine/bac-cm5-carrier\.conf)$
+
+  - repo: local
+    hooks:
+      - id: check-wire-structs
+        name: packed struct size assertion
+        entry: python3 scripts/check-wire-structs.py
+        language: system
+        types_or: [c, c++]
+        files: ^(shared|small-node/app|large-node/fprime/BacSbc)/
+      - id: check-wire-structs-test
+        name: packed struct hook table test
+        entry: python3 scripts/check-wire-structs-test.py
+        language: system
+        pass_filenames: false
+        files: ^scripts/check-wire-structs
+
+  - repo: local
+    hooks:
+      - id: roci-version-test
+        name: small node version test
+        entry: python3 scripts/roci-version-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/roci-version-test\.py|small-node/app/roci_version\.cmake)$
+
+  - repo: local
+    hooks:
+      - id: u203-window-test
+        name: U203 watchdog window test
+        entry: python3 scripts/u203-window-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/u203-window-test\.py|large-node/yocto/meta-bac/recipes-(bsp/bac-dtoverlays/files/bac-u203-wdi-overlay\.dts|kernel/linux/(linux-raspberrypi_%\.bbappend|files/0001-gpio_wdt-min_hw_heartbeat_ms\.patch)))$
+
+  - repo: local
+    hooks:
+      - id: event-log-trim-test
+        name: event log trim test
+        entry: python3 scripts/event-log-trim-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/event-log-trim-test\.py|large-node/yocto/meta-bac/recipes-bac/fprime/files/(bac-event-log-trim(\.service)?|bac-sbc\.service))$
+      - id: sbc-user-test
+        name: BacSbc user test
+        entry: python3 scripts/sbc-user-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/sbc-user-test\.py|large-node/yocto/meta-bac/recipes-bac/fprime/(bac-fprime_0\.1\.0\.bb|files/(bac-sbc\.service|bac-fprime-dirs\.conf|99-bac-sbc\.rules)))$
+      - id: gds-port-test
+        name: GDS port of the CM5 image test
+        entry: python3 scripts/gds-port-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/gds-port-test\.py|large-node/yocto/meta-bac/recipes-bac/fprime/(bac-fprime_0\.1\.0\.bb|files/(bac-sbc\.(service|env\.example)|50-bac-gds-port\.conf)))$
+
+  - repo: local
+    hooks:
+      - id: e2e-checker-tests
+        name: E2E checker regression tests
+        entry: python3 -m unittest discover -s tests/e2e/unit -p test_*.py
+        language: system
+        pass_filenames: false
+        files: ^(tests/e2e/(harness/.*\.py|unit/.*\.py|radio/.*\.py|run\.sh|scenarios/.*\.toml)|shared/include/bac/node_ids\.h|small-node/(app/src/services/(roci_radio_link|roci_forward_rpc)\.[ch]|tests/radio_link/.*))$
+
+  - repo: local
+    hooks:
+      - id: eps-sensors-test
+        name: EPS sensor models against the devicetree and msg_defs.h
+        entry: python3 small-node/renode/tools/eps-sensors-test.py
+        language: system
+        pass_filenames: false
+        files: ^(small-node/(renode/(tools/eps[-_]sensors.*\.py|platforms/bac_eps_sensors\.repl|scripts/eps-sensors\.resc)|boards/bac/eps_stm32f405/eps_stm32f405\.dts|app/src/services/power\.c)|shared/include/bac/(msg_defs|node_ids)\.h|tests/e2e/harness/check_protocol\.py)$
+
+  - repo: local
+    hooks:
+      - id: sim-model-test
+        name: 2U mission simulation model
+        entry: python3 sim/model-test.py
+        language: system
+        pass_filenames: false
+        files: ^sim/(model(-test)?\.py|bac2u\.json)$
+
+  - repo: local
+    hooks:
+      - id: sim-runner-test
+        name: 2U mission simulation runners stop on a failure
+        entry: python3 sim/runner-test.py
+        language: system
+        pass_filenames: false
+        files: ^sim/(run_all\.sh|runner-test\.py|fsw/.*)$
+
+  - repo: local
+    hooks:
+      - id: sim-tvac-test
+        name: TVAC chamber scenario and thermal network
+        entry: python3 sim/tvac-test.py
+        language: system
+        pass_filenames: false
+        files: ^sim/(network\.py|tvac(-test)?\.py|tvac\.json|results/tvac-prediction\.json)$
+
+  - repo: local
+    hooks:
+      - id: check-lr20xx-vendor
+        name: pinned Semtech checksums
+        entry: python3 scripts/check-lr20xx-vendor.py
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: check-lr20xx-vendor-test
+        name: vendor Windows line-ending regression
+        entry: python3 scripts/check-lr20xx-vendor-test.py
+        language: system
+        pass_filenames: false
+        files: ^(\.gitattributes|scripts/check-lr20xx-vendor.*|third-party/semtech/lr20xx/.*)$
+      # always_run: a bump of F Prime or libcsp changes the texts.
+      - id: roci-licenses-test
+        name: license texts test
+        entry: python3 scripts/roci-licenses-test.py
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: net-data-test
+        name: network files test
+        entry: python3 scripts/net-data-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/net-data-test\.py|large-node/yocto/meta-bac/recipes-bac/network/(bac-net_1\.0\.bb|files/(bac-net-data(\.service)?|[^/]+\.network)))$
+      - id: boot-timeout-test
+        name: boot timeout and emergency reboot test
+        entry: python3 scripts/boot-timeout-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/boot-timeout-test\.py|large-node/docs/BAC-SBC-SDD-001\.md|large-node/yocto/meta-bac/(conf/machine/bac-cm5-carrier\.conf|recipes-bac/rauc-rpi/(bac-boot-timeout\.bb|files/50-bac-(boot-timeout|emergency-reboot)\.conf)))$
+      - id: boot-check-test
+        name: boot check before mark-good test
+        entry: python3 scripts/boot-check-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/boot-check-test\.py|large-node/yocto/meta-bac/recipes-bac/rauc-rpi/files/(bac-boot-check(\.service)?|50-bac-sync\.conf))$
+      - id: can-names-test
+        name: CAN interface names test
+        entry: python3 scripts/can-names-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/can-names-test\.py|large-node/yocto/meta-bac/recipes-bac/(network/(bac-net_1\.0\.bb|files/.*\.(link|network))|fprime/files/bac-sbc\.(service|env\.example)))$
+      - id: config-user-test
+        name: config-user.txt of /data test
+        entry: python3 scripts/config-user-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/config-user-test\.py|large-node/yocto/meta-bac/(conf/machine/bac-cm5-carrier\.conf|recipes-bac/rauc-rpi/(bac-update-bundle\.bb|files/bac-bundle-hooks\.sh)))$
+      - id: journal-prune-test
+        name: journal prune test
+        entry: python3 scripts/journal-prune-test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/journal-prune-test\.py|large-node/yocto/meta-bac/recipes-bac/journal/.*)$
+
+# Note: west build check and clang-tidy require a full Zephyr build
+# environment with compile_commands.json. These are suited for CI
+# pipelines, not local pre-push hooks. See docs/BAC-FSW-QA-001.md
+# for manual and CI usage instructions.

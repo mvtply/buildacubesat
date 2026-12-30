@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Radio-node foundation bridged to native F Prime over SocketCAN (#172).
+# Models the MicroMod processor and CAN, not a LoRa peripheral or RF link.
+# The firmware fills a Dev Kit v1 MCU slot fitted with the LR2021 function
+# board, at the address of its slot overlay (slot_mcu1.conf 8, slot_mcu2.conf 9),
+# with the SBC at 24. Do not run two images for the same slot on the bus.
+#
+# Run from small-node/ after creating a Linux vcan interface:
+#   sudo ./renode/tools/setup-vcan.sh
+#   renode --console --disable-xwt --plain \
+#       -e "include @renode/scripts/radio-socketcan.resc" -e "start"
+#
+# Override variables with `-e` commands before including this script:
+#   $bin       – radio_node.conf plus slot overlay ELF (default: ../build-radio/...)
+#   $platform  – processor platform description
+#   $fixed_can – repository-local bxCAN replacement description
+#   $vcan      – existing host SocketCAN interface (default: vcan0)
+#   $uart_port – TCP port for the usart1 console (default: 3461)
+# Like eps-socketcan.resc, this script configures but does not start emulation.
+
+using sysbus
+
+include @renode/peripherals/BacStmCan.cs
+
+$bin       ?= @../build-radio/zephyr/zephyr.elf
+$platform  ?= @renode/platforms/micromod_stm32f405.repl
+$fixed_can ?= @renode/platforms/bac_stmcan.repl
+$vcan      ?= "vcan0"
+$uart_port ?= 3461
+
+emulation CreateCANHub "canHub"
+
+mach create "radio"
+machine LoadPlatformDescription $platform
+sysbus Unregister sysbus.can2
+sysbus Unregister sysbus.can1
+machine LoadPlatformDescription $fixed_can
+sysbus LoadELF $bin
+connector Connect sysbus.can1 canHub
+cpu PerformanceInMips 168
+
+emulation CreateServerSocketTerminal $uart_port "radioTerm" true
+connector Connect sysbus.usart1 radioTerm
+
+machine CreateSocketCANBridge "socketcan" $vcan
+connector Connect socketcan canHub
+
+# Allow the CAN FIFO to drain during fragmented 64-byte HK bursts.
+emulation SetGlobalQuantum "0.000005"
+
+echo "=== BAC CubeSat – radio node bridged to SocketCAN ==="
+echo "  Firmware:"
+echo $bin
+echo "  CAN: canHub -> host interface:"
+echo $vcan
+echo "  usart1: TCP port:"
+echo $uart_port
+echo "  No LoRa backend; RF transmission remains disabled."

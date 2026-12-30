@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Patches to Zephyr and its modules, put in by "west patch apply" after "west update".
+# A patch is the "git diff" of its module. It goes into patches/<path of the module in the workspace>/,
+# and "module" is that same path. scripts/schemas/patch-schema.yml explains the fields.
+# Each patch is checked on its own, so changes within three lines of each other go into one patch.
+
+patches:
+  - path: zephyr/can-stm32-bxcan-rqcp.patch
+    sha256sum: 358e3ad78f30031ddd1a38d6b7146c3d14871683af4c9821dc7cea0b05a8db69
+    module: zephyr
+    author: Zewen Zhu
+    email: 963052936@qq.com
+    date: 2026-10-16
+    merge-pr: https://github.com/zephyrproject-rtos/zephyr/pull/122433
+    merge-status: true
+    merge-commit: a4c362eac761ea54264f52bebab4df8723ece32b
+    comments: v4.5.0 is the first release that has it.
+
+  - path: zephyr/ina219-cnvr-timeout.patch
+    sha256sum: 5bffac3b03e0d17c31627ae705d3d39313bcbb7099004e60154eb1438f5b69c0
+    module: zephyr
+    author: Haniyeh Budaqi
+    email: haniyehz.budaqi@gmail.com
+    date: 2026-12-24
+    merge-pr: https://github.com/zephyrproject-rtos/zephyr/pull/130264
+    merge-status: false

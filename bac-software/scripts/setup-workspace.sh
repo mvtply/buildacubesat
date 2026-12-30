@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# Initialize the West workspace for BAC flight software development.
+#
+# This script creates an in-repo West workspace by running `west init -l`
+# against small-node/ (the manifest path), then pulls Zephyr and all
+# required modules (hal_stm32, cmsis, picolibc, mbedtls, libcsp) pinned to
+# the revisions declared in small-node/west.yml, and applies the patches of
+# small-node/zephyr/patches.yml.
+#
+# The downloaded trees (zephyr/, modules/, .west/) are already covered by
+# .gitignore at the repo root.
+#
+# Prerequisites:
+#   pip install west       (or: pipx install west)
+#
+# After this script finishes, build with:
+#   west build -b <board> small-node/app
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$REPO_ROOT"
+
+echo "Checking prerequisites..."
+
+command -v west >/dev/null 2>&1 || {
+    echo "ERROR: west not found. Install with: pip install west"
+    exit 1
+}
+
+if [ ! -f small-node/west.yml ]; then
+    echo "ERROR: small-node/west.yml not found. Run this script from a clean clone of bac-software."
+    exit 1
+fi
+
+if [ -d .west ]; then
+    echo "West workspace already initialized (.west/ exists). Skipping init."
+else
+    echo "Initializing West workspace with small-node/ as manifest path..."
+    west init -l small-node
+fi
+
+echo "Fetching Zephyr and modules (this may take several minutes on first run)..."
+west update
+
+echo "Applying the patches of small-node/zephyr/patches.yml..."
+west patch apply
+
+echo ""
+echo "Workspace ready. Build with:"
+echo "  west build -b <board> small-node/app"
+echo ""
+echo "Available boards:"
+echo "  micromod_stm32f405   SparkFun MicroMod STM32F405, on the MCU carriers"
+echo "  eps_stm32f405        BAC EPS main board v2r4 (eps_stm32f405@2.3.1 for v2r3.1)"

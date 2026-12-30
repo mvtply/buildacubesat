@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: Apache-2.0
+//
+// A fake CAN controller as the chosen bus, so a frame completes only when the test completes it.
+
+/ {
+	chosen {
+		zephyr,canbus = &fake_can;
+	};
+
+	fake_can: fake-can {
+		compatible = "zephyr,fake-can";
+		status = "okay";
+	};
+};

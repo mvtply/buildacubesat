@@ -1,0 +1,1 @@
+| | 2026-12-26 | Gui (community) | §2.2 EPS_OK low does not always mean that the CM5 is about to lose its power (#348): with the CM5 as the OBC, the EPS keeps the 5 V rail on when the 3.3 V rail fails. |
