@@ -39,18 +39,18 @@ at = [-150, 100, 39.305]
 
 [[boards]]  # on the bay top and the standoffs (z 14.225): its 3.2 holes on the M3 axes x +-20, y +-36.95
 name = "eps main board"
-step = "bac-eps-main-board-v2r4-model.step"
+step = "bac-eps-main-board-v2r4-no-module-sockets-model.step"
 at = [-150, 100, 14.225]
 
-[[boards]]  # J601 at (-15, -15): on the 8.5 sockets, 2.5 header body
+[[boards]]  # J601 at (-15, -15): soldered flat onto the board with bare pins (Manuel 2026-12-30)
 name = "buck module"
-step = "bac-eps-tpsm5d1806-buck-module-v2r3-model.step"
-at = [-165, 85, 26.785]
+step = "bac-eps-tpsm5d1806-buck-module-v2r3-soldered-model.step"
+at = [-165, 85, 15.865]
 
-[[boards]]  # J401 at (15, -15): on the 8.5 sockets, 2.5 header body
+[[boards]]  # J401 at (15, -15): soldered flat onto the board with bare pins (Manuel 2026-12-30)
 name = "charger module"
-step = "bac-eps-bq25306-charger-module-v1r4-model.step"
-at = [-135, 85, 26.785]
+step = "bac-eps-bq25306-charger-module-v1r4-soldered-model.step"
+at = [-135, 85, 15.865]
 
 [[boards]]  # Zm 20mm clamps, top groove z -30: 1.44 PCB
 name = "cm5 carrier"

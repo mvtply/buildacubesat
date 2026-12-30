@@ -1083,7 +1083,7 @@ def paint(jobs, say):
         json.dump(jobs, f)
     env = dict(os.environ, PAINT_JOBS=path, QT_QPA_PLATFORM=os.environ.get("QT_QPA_PLATFORM", "offscreen"))
     run = subprocess.run([gui_binary(), tool], env=env, capture_output=True, text=True, errors="replace")
-    for line in re.findall(r"(?:PAINT|BUILD FAILED)[^\n]*", run.stdout):  # GUI output may share the line
+    for line in re.findall(r"(?:PAINT|DERIVE|BUILD FAILED)[^\n]*", run.stdout):  # GUI output may share the line
         say(line)
     os.remove(path)
     for job in jobs:

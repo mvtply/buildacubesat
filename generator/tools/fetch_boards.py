@@ -6,7 +6,8 @@
 1. Download each board STEP from its bac-hardware release (skipped if freecad26/boards/ already holds it with the
    same sha256), check the sha256. A vendor model with no download (``local``, e.g. the Raspberry Pi CM5) has to be
    copied into the folder by hand; its sha256 is checked the same way.
-2. Split the panels into their halves (entries with ``split``).
+2. Split the panels into their halves (entries with ``split``) and derive the variants of a board without some of its
+   components (entries with ``derive``; this too needs the GUI, for the colours).
 3. Convert every STEP into a FreeCAD file, freecad26/boards/<stem>.FCStd, with the KiCad colours; the linked
    assemblies point at these. The colours need the FreeCAD GUI importer, which this starts offscreen (FREECAD_GUI if
    it isn't next to freecadcmd); CONVERT=no stops after step 2. A vendor model with ``recolour`` gets the BAC material
@@ -118,6 +119,26 @@ def split(entry, folder):
     return out, True
 
 
+def derive(entry, folder):
+    """tools/paint.py job for a board variant: without the components in ``drop``, with bare ``pins``"""
+    dv = entry["derive"]
+    return {
+        "derive": os.path.join(folder, dv["from"]),
+        "step": os.path.join(folder, entry["file"]),
+        "fcstd": os.path.join(folder, entry["file"]),  # only for the folder of the jobs file
+        "drop": dv["drop"],
+        "pins": dv.get("pins"),
+        "pin_rgb": assembly.token_rgb("material.gold"),
+    }
+
+
+def stale(job):
+    """the derived STEP is missing or older than its source or boards.toml"""
+    out = job["step"]
+    newest = max(os.path.getmtime(job["derive"]), os.path.getmtime(MANIFEST))
+    return not os.path.isfile(out) or os.path.getmtime(out) < newest
+
+
 def recolour(entry):
     """the entry's recolour table with the tokens resolved to RGB, for tools/paint.py"""
     rc = entry["recolour"]
@@ -138,7 +159,7 @@ def main():
     os.makedirs(folder, exist_ok=True)
     steps = []
     for e in man["board"]:
-        if "split" in e:
+        if "split" in e or "derive" in e:
             continue
         path, new = fetch(e, None if "local" in e else man["source"].format(**e), folder)
         say(f"BOARD {e['file']:60s} {'downloaded' if new else 'ok'}")
@@ -149,6 +170,13 @@ def main():
             say(f"SPLIT {e['file']:60s} {'written' if new else 'ok'}")
             steps.append(path)
     force = settings.env_bool("FORCE", False)
+    derived = [derive(e, folder) for e in man["board"] if "derive" in e]
+    jobs = [j for j in derived if force or stale(j)]
+    if jobs:
+        assembly.paint(jobs, say)
+    for j in derived:
+        say(f"DERIVE {os.path.basename(j['step']):60s} {'written' if j in jobs else 'ok'}")
+        steps.append(j["step"])
     recolours = {os.path.join(folder, e["file"]): recolour(e) for e in man["board"] if "recolour" in e}
     jobs = []
     for step in steps:

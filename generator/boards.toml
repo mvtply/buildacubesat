@@ -70,6 +70,30 @@ split = { from = "bac-eps-battery-contact-18650-2s2p-v2r2-model.step", half = "y
 file = "bac-eps-battery-contact-18650-2s2p-v2r2-yp-half-model.step"
 split = { from = "bac-eps-battery-contact-18650-2s2p-v2r2-model.step", half = "yp", snap_y = -100.0, pins = "yp" }
 
+# TVAC article (Manuel 2026-12-30): the buck and charger modules are soldered flat onto the EPS main board with bare pins,
+# no sockets, no plastic header bodies. The buck's capacitors and the charger's R10 and thermistor on the undersides go
+# through the board's windows under the modules. drop = component name (start of its label) and count; pins = square pins
+# in place of the module's headers, z from the module's underside: through the 1.56 board and 1.0 out below, 1.0 above.
+[[board]]
+file = "bac-eps-main-board-v2r4-no-module-sockets-model.step"
+derive = { from = "bac-eps-main-board-v2r4-model.step", drop = { "PinSocket_1x08" = 8 } }
+
+[[board]]
+file = "bac-eps-tpsm5d1806-buck-module-v2r3-soldered-model.step"
+
+[board.derive]
+from = "bac-eps-tpsm5d1806-buck-module-v2r3-model.step"
+drop = { "PinHeader-1x08" = 4 }
+pins = { of = "PinHeader-1x08", n = 8, pitch = 2.54, w = 0.64, z = [-2.64, 2.56] }
+
+[[board]]
+file = "bac-eps-bq25306-charger-module-v1r4-soldered-model.step"
+
+[board.derive]
+from = "bac-eps-bq25306-charger-module-v1r4-model.step"
+drop = { "PinHeader-1x08" = 4 }
+pins = { of = "PinHeader-1x08", n = 8, pitch = 2.54, w = 0.64, z = [-2.64, 2.56] }
+
 # Raspberry Pi Compute Module 5 (R5 model, from the Raspberry Pi product information portal, pip.raspberrypi.com
 # "Design files"): no download URL we can rely on, so it is copied into freecad26/boards/ by hand. Recoloured to the
 # BAC material palette (Identity Guide 4.6): a label rule colours a whole solid, else each vendor face colour maps to

@@ -7,7 +7,8 @@ takes them from there. build.py starts it after the assemblies are built:
 jobs.json: [{"fcstd": path, "step": path or null, "colours": {label: [r, g, b, transparency]}, "skip": [label],
 "boards": {label: {"step": path, "at": [x, y, z], "rotate": degrees, "tilt": degrees}}, "save": true,
 "export_root": object name (a linked assembly: export its App::Part)}, or {"convert": board STEP, "fcstd": path,
-"recolour": optional {"labels": [[regex, rgb]], "colours": {"#RRGGBB": rgb}, "palette": [rgb]}}]
+"recolour": optional {"labels": [[regex, rgb]], "colours": {"#RRGGBB": rgb}, "palette": [rgb]}}, or {"derive": source
+board STEP, "step": path, "drop": {component name: count}, "pins": optional table of boards.toml, "pin_rgb": rgb}]
 Saves each FCStd with the colours and writes the STEP from it, without the "skip" objects (reference bodies). A board
 is read again from its STEP with the GUI importer, which keeps the KiCad colours, and replaces its plain solid.
 """
@@ -26,6 +27,7 @@ for _p in (_here, os.path.join(_here, "vendor")):
 
 import FreeCAD  # noqa: E402
 import ImportGui  # noqa: E402
+import Part  # noqa: E402
 from bac_cad.run import guarded, say  # noqa: E402
 from PySide import QtCore  # noqa: E402
 
@@ -149,14 +151,60 @@ def convert(job):
     say(f"CONVERT {os.path.basename(job['fcstd'])}")
 
 
+def derive(job):
+    """board STEP without some of its components, and with bare pins in place of its pin headers (boards.toml
+    ``derive``) -> STEP. "drop" is checked against the number of components found, by name (the start of the label)"""
+    doc = FreeCAD.newDocument("derive")
+    try:
+        ImportGui.insert(job["derive"], doc.Name)
+        parts = [o for o in doc.Objects if o.TypeId == "App::Part"]
+        gone, spots = [], []
+        for name, count in job["drop"].items():
+            hits = [o for o in parts if o.Label.startswith(name)]
+            if len(hits) != count:
+                raise ValueError(f"{os.path.basename(job['derive'])}: {len(hits)} x {name}, expected {count}")
+            gone += hits
+            if job.get("pins") and name == job["pins"]["of"]:
+                spots = [o.Shape.BoundBox if hasattr(o, "Shape") else Part.getShape(o).BoundBox for o in hits]
+        board = gone[0].getParentGeoFeatureGroup()
+        for o in gone:
+            for c in list(o.Group):
+                doc.removeObject(c.Name)
+            doc.removeObject(o.Name)
+        if spots:
+            n, pitch, w, (z0, z1) = (job["pins"][k] for k in ("n", "pitch", "w", "z"))
+            pins = []
+            for bb in spots:  # one row per header, along its longer side
+                along_x = bb.XLength > bb.YLength
+                for i in range(n):
+                    d = (i - (n - 1) / 2) * pitch
+                    x, y = (bb.Center.x + d, bb.Center.y) if along_x else (bb.Center.x, bb.Center.y + d)
+                    pins.append(Part.makeBox(w, w, z1 - z0, FreeCAD.Vector(x - w / 2, y - w / 2, z0)))
+            o = doc.addObject("Part::Feature", "Pins")
+            o.Label = "Bare pins"
+            o.Shape = Part.makeCompound(pins)
+            o.ViewObject.ShapeColor = tuple(job["pin_rgb"])
+            board.addObject(o)
+        doc.recompute()
+        ImportGui.export([o for o in doc.Objects if not o.InList and o.TypeId == "App::Part"], job["step"])
+        edge_colours(job["step"])
+    finally:
+        FreeCAD.closeDocument(doc.Name)
+    say(f"DERIVE {os.path.basename(job['step'])}")
+
+
 def paint(job):
     if "convert" in job:
         return convert(job)
+    if "derive" in job:
+        return derive(job)
     doc = FreeCAD.openDocument(job["fcstd"])
     tmp = None
     try:
         objs, boards = [], []
         for o in list(doc.Objects):
+            if o.TypeId == "App::Link":
+                o.ViewObject.Visibility = True  # written headless they are hidden, and the STEP marks them invisible
             if o.TypeId != "Part::Feature":
                 continue
             if o.Label in job.get("boards", {}):
