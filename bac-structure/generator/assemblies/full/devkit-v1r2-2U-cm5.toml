@@ -1,0 +1,139 @@
+# Dev Kit v1r2, 2U, full assembly with the split heatsink: the Dev Kit v1r1 stack (devkit-v1r1-2U-cm5) with antenna end frames at both ends,
+# each carrying a Utility Z-End Breadboard v1r1 directly on the flange's outer face in the antenna's place, holes on
+# the four M3 bosses (no standoffs, Manuel 2026-12-08).
+# Zp board F.Cu toward Zp; Zm board F.Cu toward Zm: the Zm frame's bosses are the mirror pattern (Manuel 2026-12-08)
+size = "2U"
+stage = "dev"
+
+[rails]
+edge = "chamfer"
+
+[eps_bay]
+offset = 0
+cells = "dummy"
+heatsink = "cm5"
+
+[ends]  # no bacBus cutout at either end (Manuel 2026-12-26)
+zm = "frame-antenna"
+zm_bacbus = "none"
+zp = "frame-antenna"
+zp_bacbus = "none"
+
+[[pcb_holders]]  # Zp: up against the end frame (Manuel 2026-12-06)
+size = "50mm-selftap"
+top = "end zp"
+
+[[pcb_holders]]  # Zm: up against the heatsink plates (one pitch lower than without the heatsink)
+size = "50mm-selftap"
+top = "eps bay"
+
+# Board stack (Dev Kits notes 1796712676, 1796712909): F.Cu toward Zp, KiCad right edge toward Xp (rotate 0).
+# No MicroMod modules; the CM5 module is in (Manuel 2026-12-16, for env-testing's ray trace).
+
+[[boards]]  # Zp holders groove 1 (z 80): 1.48 PCB centred in the groove
+name = "utility breadboard zp"
+step = "bac-utilities-breadboard-v2r2-model.step"
+at = [-150, 100, 79.26]
+
+[[boards]]  # Zp holders groove 5 (z 60): 1.39 PCB
+name = "mcu carrier node 1"
+step = "bac-mcu-micromod-carrier-board-single-v1r1-model.step"
+at = [-150, 100, 59.305]
+
+[[boards]]  # Zp holders groove 9 (z 40): 1.39 PCB
+name = "mcu carrier node 2"
+step = "bac-mcu-micromod-carrier-board-single-v1r1-model.step"
+at = [-150, 100, 39.305]
+
+[[boards]]  # on the bay top and the standoffs (z 14.225): its 3.2 holes on the M3 axes x +-20, y +-36.95
+name = "eps main board"
+step = "bac-eps-main-board-v2r4-model.step"
+at = [-150, 100, 14.225]
+
+[[boards]]  # J601 at (-15, -15): on the 8.5 sockets, 2.5 header body
+name = "buck module"
+step = "bac-eps-tpsm5d1806-buck-module-v2r3-model.step"
+at = [-165, 85, 26.785]
+
+[[boards]]  # J401 at (15, -15): on the 8.5 sockets, 2.5 header body
+name = "charger module"
+step = "bac-eps-bq25306-charger-module-v1r4-model.step"
+at = [-135, 85, 26.785]
+
+[[boards]]  # Zm holders groove 1 (z -30): 1.44 PCB
+name = "cm5 carrier"
+step = "bac-sbc-cm5-carrier-board-v2r2-model.step"
+at = [-150, 100, -30.72]
+
+[[boards]]  # Raspberry Pi CM5 on the carrier's J201/J203 (Amphenol 10164227, CM5 centred, footprints at -90 in KiCad):
+# the STEP's corner origin to (-27.5, -20), unturned; module bottom 1.5 above the carrier top (z -29.28, BergStak
+# 1.5 mm stack). BCM2712 lid top z -24.27, LPDDR4X and PMIC -25.86: 0.37 below the heatsink lower pads (gap pads)
+name = "cm5"
+step = "CM5R5-3dsteps.step"
+at = [-27.5, -20, -27.78]
+
+[[boards]]  # Zm holders groove 5 (z -50): 1.48 PCB
+name = "utility breadboard zm"
+step = "bac-utilities-breadboard-v2r2-model.step"
+at = [-150, 100, -50.74]
+
+# tab roots touch the insert tab slots by 0.25 in CAD, fits in practice: bac-structure #11
+[[boards]]  # battery contact v2r2 panel, Ym half (J3-J6): in the -y inserts' PCB slot, back on the slot wall (y -34.43),
+# body edge on the top insert's slot floor (z 5.2), tabs up through its tab slots towards the EPS main board, domes
+# toward the cells. Halves split from the panel STEP at the snap line
+name = "battery contact ym"
+step = "bac-eps-battery-contact-18650-2s2p-v2r2-ym-half-model.step"
+at = [-150, 34.43, 113.8]
+rotate = 180
+tilt = 90
+
+# tab roots touch the insert tab slots by 0.25 in CAD, fits in practice: bac-structure #11
+[[boards]]  # battery contact v2r2 panel, Yp half (J7-J10): the same at the +y inserts; R on its back in the wall notch.
+# 2s2p dev kit pack: the Yp half carries the 4 Mill-Max pins, plugged into the EPS main board's receptacles at
+# (+-27.95, +-30.45; 33.63); on the Ym half they are unpopulated (Manuel 2026-12-08)
+name = "battery contact yp"
+step = "bac-eps-battery-contact-18650-2s2p-v2r2-yp-half-model.step"
+at = [-150, -34.43, -86.2]
+rotate = 180
+tilt = -90
+
+[[boards]]  # 20 mm, breadboard zp to node 1: on edge between the facing bacBus sockets at (0, -38), card bbox centred on them in x, midway between the socket mouths in z
+name = "interconnect 1"
+step = "bac-bacbus-interconnect-20mm-v2r3-model.step"
+at = [-150.29, -37.645, 168.847]
+tilt = 90
+
+[[boards]]  # 20 mm, node 1 to node 2
+name = "interconnect 2"
+step = "bac-bacbus-interconnect-20mm-v2r3-model.step"
+at = [-150.29, -37.645, 148.87]
+tilt = 90
+
+[[boards]]  # 25 mm, node 2 to the EPS main board
+name = "interconnect 3"
+step = "bac-bacbus-interconnect-25mm-v2r3-model.step"
+at = [-150.29, -37.645, 126.365]
+tilt = 90
+
+[[boards]]  # 45 mm, EPS main board to the CM5 carrier, through the bay's centre slots
+name = "interconnect 4"
+step = "bac-bacbus-interconnect-45mm-v2r3-model.step"
+at = [-150.29, -37.645, 91.3375]
+tilt = 90
+
+[[boards]]  # 20 mm, CM5 carrier to breadboard zm
+name = "interconnect 5"
+step = "bac-bacbus-interconnect-20mm-v2r3-model.step"
+at = [-150.29, -37.645, 58.885]
+tilt = 90
+
+[[boards]]  # Utility Z-End Breadboard v1r1 at Zp: B.Cu side on the flange's outer face (boss tops, z 106.75), F.Cu toward Zp
+name = "z-end breadboard zp"
+step = "bac-utilities-z-end-breadboard-v1r1-model.step"
+at = [-150, 100, 106.75]
+
+[[boards]]  # Utility Z-End Breadboard v1r1 at Zm: flipped, B.Cu side on the flange's outer face (z -106.75), F.Cu toward Zm
+name = "z-end breadboard zm"
+step = "bac-utilities-z-end-breadboard-v1r1-model.step"
+at = [-150, -100, -106.75]
+tilt = 180

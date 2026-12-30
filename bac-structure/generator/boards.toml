@@ -1,0 +1,154 @@
+# Board models for the full assemblies: bac-hardware release STEPs, kept out of git in freecad26/boards/.
+# generator/tools/fetch_boards.py downloads each one from its release, checks the sha256, splits the panels and
+# converts every STEP into a FreeCAD file (freecad26/boards/<stem>.FCStd), which the linked assemblies point at.
+# A new board revision: add or change its entry (file, release tag, sha256 of the release asset).
+
+source = "https://codeberg.org/buildacubesat-project/bac-hardware/releases/download/{release}/{file}"
+
+[[board]]
+file = "bac-utilities-breadboard-v2r2-model.step"
+release = "utils-breadboard-v2r2"
+sha256 = "5b627f1a3ef2427f8cf6c0cd85e070ec268b13871674b1fb46faa6a0f280c201"
+
+[[board]]
+file = "bac-mcu-micromod-carrier-board-single-v1r1-model.step"
+release = "mcu-micromod-carrier-board-single-v1r1"
+sha256 = "79941bb7e33e5ed8f1d85ee67fb25c37230bd9dca3102fbfea9fed58fa954e68"
+
+[[board]]
+file = "bac-eps-main-board-v2r4-model.step"
+release = "eps-main-board-v2r4"
+sha256 = "c94f50b29555e13c81e65b07fbcced406e0d17c8621930d9caa65aac239a9971"
+
+[[board]]
+file = "bac-eps-tpsm5d1806-buck-module-v2r3-model.step"
+release = "eps-buck-module-tpsm5d1806-v2r3"
+sha256 = "280d7aa0d40c22f09d38e8e7fe22b22bd6e433aeb91ad83de40d85745d1326bb"
+
+[[board]]
+file = "bac-eps-bq25306-charger-module-v1r4-model.step"
+release = "eps-charger-module-bq25306-v1r4"
+sha256 = "f1c2c7fffa246ed9e57f8973355e5626b40640bbb9754ed022f16f37f234eb12"
+
+[[board]]
+file = "bac-eps-battery-contact-18650-2s2p-v2r2-model.step"
+release = "eps-battery-contact-18650-2s2p-v2r2"
+sha256 = "09d484a5ab5405187bf92a0a27daf7ec74863015b760e80759cc460b2069d0c4"
+
+[[board]]
+file = "bac-sbc-cm5-carrier-board-v2r2-model.step"
+release = "sbc-cm5-carrier-board-v2r2"
+sha256 = "112d28518fb25a9050d421954cd59f73f8b6a9264d81ac1583df582eddc23182"
+
+[[board]]
+file = "bac-bacbus-interconnect-20mm-v2r3-model.step"
+release = "bacbus-interconnect-20mm-v2r3"
+sha256 = "8bc6562829be215fe03223b953727e0a4439b52bd6af8d68b4da8c1bef708162"
+
+[[board]]
+file = "bac-bacbus-interconnect-25mm-v2r3-model.step"
+release = "bacbus-interconnect-25mm-v2r3"
+sha256 = "4766d659d8d85e6cf9bc3e9a3545cfa62602c3b85f9a98e7cfcd0ce108c59910"
+
+[[board]]
+file = "bac-bacbus-interconnect-45mm-v2r3-model.step"
+release = "bacbus-interconnect-45mm-v2r3"
+sha256 = "f3776fc3c98a9ada91929aa18570e8ccc76a8a44463adf0ff1773a8e1e1b7991"
+
+[[board]]
+file = "bac-utilities-z-end-breadboard-v1r1-model.step"
+release = "utils-z-end-breadboard-v1r1"
+sha256 = "1be04e3ceda768e3df12408c491926c4a780ecc30f1761b1057627fc60fe73f1"
+
+# The battery contact panel snaps apart in the middle (Manuel 2026-12-08): one half at each cell end. The solids are
+# sorted by their side of the snap line; the Mill-Max pins across it go with the pins half (2S2P: Yp, Ym unpopulated).
+[[board]]
+file = "bac-eps-battery-contact-18650-2s2p-v2r2-ym-half-model.step"
+split = { from = "bac-eps-battery-contact-18650-2s2p-v2r2-model.step", half = "ym", snap_y = -100.0, pins = "yp" }
+
+[[board]]
+file = "bac-eps-battery-contact-18650-2s2p-v2r2-yp-half-model.step"
+split = { from = "bac-eps-battery-contact-18650-2s2p-v2r2-model.step", half = "yp", snap_y = -100.0, pins = "yp" }
+
+# TVAC article (Manuel 2026-12-30): the buck and charger modules are soldered flat onto the EPS main board with bare pins,
+# no sockets, no plastic header bodies. The buck's capacitors and the charger's R10 and thermistor on the undersides go
+# through the board's windows under the modules. drop = component name (start of its label) and count; pins = square pins
+# in place of the module's headers, z from the module's underside: through the 1.56 board and 1.0 out below, 1.0 above.
+[[board]]
+file = "bac-eps-main-board-v2r4-no-module-sockets-model.step"
+derive = { from = "bac-eps-main-board-v2r4-model.step", drop = { "PinSocket_1x08" = 8 } }
+
+[[board]]
+file = "bac-eps-tpsm5d1806-buck-module-v2r3-soldered-model.step"
+
+[board.derive]
+from = "bac-eps-tpsm5d1806-buck-module-v2r3-model.step"
+drop = { "PinHeader-1x08" = 4 }
+pins = { of = "PinHeader-1x08", n = 8, pitch = 2.54, w = 0.64, z = [-2.64, 2.56] }
+
+[[board]]
+file = "bac-eps-bq25306-charger-module-v1r4-soldered-model.step"
+
+[board.derive]
+from = "bac-eps-bq25306-charger-module-v1r4-model.step"
+drop = { "PinHeader-1x08" = 4 }
+pins = { of = "PinHeader-1x08", n = 8, pitch = 2.54, w = 0.64, z = [-2.64, 2.56] }
+
+# Raspberry Pi Compute Module 5 (R5 model, from the Raspberry Pi product information portal, pip.raspberrypi.com
+# "Design files"): no download URL we can rely on, so it is copied into freecad26/boards/ by hand. Recoloured to the
+# BAC material palette (Identity Guide 4.6): a label rule colours a whole solid, else each vendor face colour maps to
+# a token, else the nearest board token (Manuel 2026-12-16).
+[[board]]
+file = "CM5R5-3dsteps.step"
+local = "Raspberry Pi CM5 R5 3D STEP, from Manuel"
+sha256 = "6adc64e5f69b2799b65d56c94b3543bad136fa4191cadaba0aa0e49fa345598f"
+
+[board.recolour.labels]
+'^2712 v2 STEP\.STEP$' = "material.steel"  # BCM2712 lid
+'^2712 v2 STEP\.STEP002$' = "material.board-substrate"  # BCM2712 package substrate
+'^2712 v2 STEP\.STEP001$' = "material.epoxy-black"  # BCM2712 underfill
+'^ProjectY' = "material.tin"  # wireless module shield can
+'^Fusion' = "material.steel"  # antenna U.FL connector
+
+[board.recolour.colours]
+"#FCFFD6" = "material.board-mask-green"  # PCB
+"#006C00" = "material.board-substrate"  # eMMC package substrate
+"#CAD1EE" = "material.epoxy-black"  # SOT883 mould bodies
+"#CCCCCC" = "material.plastic-black"  # 100-way board-to-board connectors, eMMC top
+"#CCCC00" = "material.gold"
+"#D6D930" = "material.gold"
+"#FFEB87" = "material.gold"
+"#FFCF80" = "material.gold"
+"#000000" = "material.epoxy-black"
+"#191919" = "material.epoxy-black"  # resistor top coat
+"#2F2B39" = "material.epoxy-black"
+"#323232" = "material.epoxy-black"
+"#333333" = "material.epoxy-black"
+"#404040" = "material.epoxy-black"
+"#4D4D4D" = "material.epoxy-black"
+"#49513F" = "material.epoxy-black"
+"#777777" = "material.epoxy-black"
+"#7F7F7F" = "material.epoxy-black"
+"#ADB5BD" = "material.epoxy-black"  # PMIC
+"#1A1AE5" = "material.epoxy-black"
+"#414141" = "material.ferrite"  # inductors
+"#A99072" = "material.ceramic"  # MLCC bodies
+"#B3AAA5" = "material.tin"  # MLCC terminations
+"#EEEEEE" = "material.steel"  # crystal lids
+"#DDDDDD" = "material.steel"
+"#8C4F38" = "material.copper"  # lead frames
+"#FFFFFF" = "material.white"
+"#FBFBFF" = "material.white"
+"#6D788A" = "material.tin"
+"#808080" = "material.tin"
+"#A0A0A0" = "material.tin"
+"#A59E96" = "material.tin"
+"#ACACAC" = "material.tin"  # BGA balls
+"#B9B9B9" = "material.tin"
+"#BBC5CB" = "material.tin"
+"#BDBCB0" = "material.tin"
+"#C0C0C0" = "material.tin"
+"#C4C4C4" = "material.tin"
+"#C7A6A8" = "material.tin"  # BGA balls
+"#D6785E" = "material.tin"
+"#E5EAED" = "material.tin"

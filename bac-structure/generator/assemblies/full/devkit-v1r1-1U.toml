@@ -1,0 +1,76 @@
+# TVAC article: Dev Kit v1r1 stack in 1U, C1 without the heatsink (Manuel 2026-12-08). End frame at Zp, end plate at Zm;
+# EPS bay with inserts, standoffs and 4 cell dummies (bare Al 6061 for the TVAC); EPS main
+# board with buck and charger on the bay; one MCU MicroMod Carrier above it on the 25 mm card; CM5 carrier v2r2 at z -30
+# on the 45 mm card. Both carriers held in PCB Clamps 30mm (Manuel 2026-12-08); no PCB holders in the 1U.
+# No battery contact boards: the 7.4 V feed goes into the EPS main board's battery receptacles (Manuel 2026-12-30)
+size = "1U"
+stage = "dev"
+
+[rails]
+edge = "chamfer"
+
+[eps_bay]
+offset = 0
+cells = "dummy"
+
+[ends]
+zm = "plate"
+zp = "frame"
+
+[[pcb_clamps]]  # Zp: PCB Clamps 20mm turned over, the mirror of the Zm set (Manuel 2026-12-08): bolt station z 30, body
+# z 25.8 to 44.2 above it; its groove z 40 takes the MCU carrier. One M3 per corner, no dowel (no 1U station higher up)
+z = 30
+size = "20mm"
+flip = true
+
+[[pcb_clamps]]  # Zm: PCB Clamps 20mm (Manuel 2026-12-08), top bolt station z -30, body z -44.5 to -25.5 between the
+# heatsink plates and the end plate; its top groove z -30 takes the CM5 carrier. One M3 per corner, no dowel
+z = -30
+size = "20mm"
+
+[colours]  # TVAC dummies are turned from bare 6061; the TVAC rails are hard anodized black (Manuel 2026-12-10)
+"cell dummy" = "material.aluminum-clear"
+"rail" = "material.aluminum-black"
+
+# Board stack (Dev Kits notes 1796712676, 1796712909): F.Cu toward Zp, KiCad right edge toward Xp (rotate 0).
+[[boards]]  # Zp 20mm clamps (turned over), groove z 40: 1.39 PCB
+name = "mcu carrier"
+step = "bac-mcu-micromod-carrier-board-single-v1r1-model.step"
+at = [-150, 100, 39.305]
+
+[[boards]]  # on the bay top and the standoffs (z 14.225): its 3.2 holes on the M3 axes x +-20, y +-36.95
+name = "eps main board"
+step = "bac-eps-main-board-v2r4-no-module-sockets-model.step"
+at = [-150, 100, 14.225]
+
+[[boards]]  # J601 at (-15, -15): soldered flat onto the board with bare pins (Manuel 2026-12-30)
+name = "buck module"
+step = "bac-eps-tpsm5d1806-buck-module-v2r3-soldered-model.step"
+at = [-165, 85, 15.865]
+
+[[boards]]  # J401 at (15, -15): soldered flat onto the board with bare pins (Manuel 2026-12-30)
+name = "charger module"
+step = "bac-eps-bq25306-charger-module-v1r4-soldered-model.step"
+at = [-135, 85, 15.865]
+
+[[boards]]  # Zm 20mm clamps, top groove z -30: 1.44 PCB
+name = "cm5 carrier"
+step = "bac-sbc-cm5-carrier-board-v2r2-model.step"
+at = [-150, 100, -30.72]
+
+[[boards]]  # Raspberry Pi CM5 on the carrier's J201/J203, placed as in full/devkit-v1r1-1U-cm5 (Manuel 2026-12-30)
+name = "cm5"
+step = "CM5R5-3dsteps.step"
+at = [-27.5, -20, -27.78]
+
+[[boards]]  # 25 mm, node 2 to the EPS main board
+name = "interconnect 3"
+step = "bac-bacbus-interconnect-25mm-v2r3-model.step"
+at = [-150.29, -37.645, 126.365]
+tilt = 90
+
+[[boards]]  # 45 mm, EPS main board to the CM5 carrier, through the bay's centre slots
+name = "interconnect 4"
+step = "bac-bacbus-interconnect-45mm-v2r3-model.step"
+at = [-150.29, -37.645, 91.3375]
+tilt = 90

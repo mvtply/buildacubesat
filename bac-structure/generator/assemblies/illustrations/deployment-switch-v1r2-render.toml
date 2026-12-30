@@ -1,0 +1,24 @@
+# Release render of deployment-switch-v1r2 (bac_structure.illustration, used by release.py): the switch parts as
+# they sit in the rail pocket, pulled apart towards the inside of the CubeSat (Manuel 2026-12-09: "like the v1r1
+# graphic, with the new parts", "bring them closer together"; 2026-12-10: transparent, 720 px, without the PCB).
+family = "deployment-switch"
+view = [25, 30, 0]
+
+[[part]]
+variant = "housing"
+
+[[part]]
+variant = "actuator"
+move = [6.2225, -6.2225, 0]  # 8.8 mm towards the inside (diagonal from the rail's outer corner)
+
+[[part]]
+variant = "cover-clamp"
+move = [12.4451, -12.4451, 0]  # 17.6 mm
+
+[[part]]
+variant = "plunger"
+move = [0, 0, 22]
+
+[[part]]
+variant = "peek-bushing"
+move = [0, 0, 11]

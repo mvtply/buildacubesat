@@ -1,0 +1,13 @@
+# bac-structure – lint settings for the build scripts (they run inside FreeCAD's own Python; nothing to install)
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["generator/vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["bac_structure"]
+known-third-party = ["bac_cad"]

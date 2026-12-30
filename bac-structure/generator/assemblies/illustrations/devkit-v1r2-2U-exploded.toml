@@ -1,0 +1,33 @@
+# Illustration only (not built by CONFIG=all): Dev Kit v1r2, 2U structure with the EPS bay contents and the split
+# heatsink, exploded. Build: PART=assembly CONFIG=illustrations/devkit-v1r2-2U-exploded. Screws stay in place.
+size = "2U"
+stage = "dev"
+view = [25, -30, 0]  # tools/callouts.py: kicad-cli --rotate angles, face ym
+
+[rails]
+edge = "chamfer"
+
+[eps_bay]
+offset = 0
+cells = "dummy"
+heatsink = "cm5"
+
+[ends]  # no bacBus cutout at either end (Manuel 2026-12-26)
+zm = "frame-antenna"
+zm_bacbus = "none"
+zp = "frame-antenna"
+zp_bacbus = "none"
+
+[explode]  # mm; laid out for the view above, so that no part hides another
+"rail Xm" = [-125, 0, 0]
+"rail Xp" = [125, 0, 0]
+"end zp" = [0, 0, 130]
+"end zm" = [0, 0, -150]
+"eps bay insert -y top" = [0, -120, 12]
+"eps bay insert -y bottom" = [0, -120, -12]
+"eps bay insert +y top" = [0, 120, 12]
+"eps bay insert +y bottom" = [0, 120, -12]
+"eps bay standoff" = [0, 0, 95]
+"cell dummy" = [0, 0, 45]
+"eps heatsink upper" = [0, 0, -55]
+"eps heatsink lower" = [0, 0, -100]

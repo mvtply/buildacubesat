@@ -1,0 +1,16 @@
+# Dev Kit v1r2, 4U: antenna end frames at both ends (the prototype PCB there is not modelled)
+size = "4U"
+stage = "dev"
+
+[rails]
+edge = "chamfer"
+
+[eps_bay]
+offset = 0
+cells = "dummy"
+
+[ends]  # no bacBus cutout at either end (Manuel 2026-12-26)
+zm = "frame-antenna"
+zm_bacbus = "none"
+zp = "frame-antenna"
+zp_bacbus = "none"
