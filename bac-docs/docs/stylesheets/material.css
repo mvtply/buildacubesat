@@ -1,0 +1,359 @@
+/* Build a CubeSat docs – the Zensical theme (Material's --md-* variables) on the BAC design tokens (Ops mode).
+
+   This file holds no values of its own: every color, font and weight is a reference to tokens.css, the copy
+   that bac-design-tokens generates in bac-utils. Light and dark follow the system setting, which tokens.css
+   switches on; both schemes of the theme therefore get the same mapping. */
+
+:root,
+[data-md-color-scheme='default'],
+[data-md-color-scheme='slate'] {
+  --md-text-font: 'Nunito Sans';
+  --md-code-font: 'IBM Plex Mono';
+
+  --md-default-bg-color: var(--bg);
+  --md-default-fg-color: var(--text);
+  --md-default-fg-color--light: var(--text-muted);
+  --md-default-fg-color--lighter: var(--text-faint);
+  --md-default-fg-color--lightest: var(--border);
+
+  --md-primary-fg-color: var(--bg-raised);
+  --md-primary-fg-color--light: var(--bg-raised);
+  --md-primary-fg-color--dark: var(--bg-raised);
+  --md-primary-bg-color: var(--text-strong);
+  --md-primary-bg-color--light: var(--text-muted);
+
+  --md-accent-fg-color: var(--link);
+  --md-accent-fg-color--transparent: var(--surface-hover);
+  --md-accent-bg-color: var(--text-on-accent);
+
+  --md-typeset-color: var(--text);
+  --md-typeset-a-color: var(--link);
+  --md-typeset-table-color: var(--border);
+  --md-typeset-table-color--light: var(--surface-hover);
+
+  --md-code-bg-color: var(--surface-sunken);
+  --md-code-fg-color: var(--text-strong);
+
+  --md-footer-bg-color: var(--bg-raised);
+  --md-footer-bg-color--dark: var(--bg-raised);
+  --md-footer-fg-color: var(--text);
+  --md-footer-fg-color--light: var(--text-muted);
+  --md-footer-fg-color--lighter: var(--text-faint);
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+.md-header,
+.md-tabs {
+  box-shadow: none;
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+/* Opaque surfaces from the tokens in place of the theme's translucent header and its footer band. */
+.md-header {
+  background-color: var(--bg-raised);
+  backdrop-filter: none;
+}
+
+.md-footer-meta {
+  background-color: var(--bg-raised);
+}
+
+.md-nav__link:hover {
+  background-color: var(--surface-hover);
+}
+
+/* The current page: strong text and a short state bar – BAC Yellow in light, neutral in dark (Interface
+   Design Guide, Section 2.2). Never the link blue: selection does not borrow a status color (Section 1). */
+.md-nav .md-nav__item .md-nav__link--active,
+.md-nav--primary .md-nav__item .md-nav__link--active {
+  background: none;
+  color: var(--text-strong);
+  font-weight: var(--fw-medium);
+}
+
+.md-nav--primary .md-nav__item a.md-nav__link--active {
+  position: relative;
+}
+
+.md-nav--primary .md-nav__item a.md-nav__link--active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 1.1em;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  background-color: var(--accent-state);
+}
+
+/* Section names and the table-of-contents title are labels: uppercase mono (Identity Guide, Section 2). */
+.md-nav--primary .md-nav__item--section > .md-nav__link,
+.md-nav--secondary > .md-nav__title {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-heading);
+  color: var(--text-strong);
+  letter-spacing: var(--ls-tight);
+}
+
+.md-typeset code,
+.md-typeset kbd,
+.md-typeset pre {
+  font-family: var(--font-mono);
+}
+
+.md-typeset a:focus-visible,
+.md-nav__link:focus-visible {
+  outline: var(--border-w-thick) solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.md-footer-meta {
+  border-top: var(--border-w) solid var(--border);
+}
+
+/* One footer line: copyright left, generator right; they stack on a phone. */
+.md-footer-meta .md-copyright {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+}
+
+.md-footer-meta .md-copyright__highlight {
+  margin: 0;
+}
+
+/* Width. Pages here are dense data – pinouts, release summaries, part tables – so the grid takes the wide
+   container (Identity Guide, Section 5.1) and prose keeps a reading measure of the narrow one. The theme
+   grows the root size on wide screens, which widened the sidebars and narrowed the content; it stays put. */
+html {
+  font-size: 125%;
+}
+
+@media screen and (min-width: 100em) {
+  html { font-size: 125%; }
+}
+
+@media screen and (min-width: 125em) {
+  html { font-size: 125%; }
+}
+
+.md-grid {
+  max-width: var(--container-wide);
+}
+
+.md-typeset > p,
+.md-typeset > ul,
+.md-typeset > ol,
+.md-typeset > dl,
+.md-typeset > blockquote,
+.md-typeset > .admonition,
+.md-typeset > details {
+  max-width: var(--container-narrow);
+}
+
+/* Kicker and eyebrow before the title (Identity Guide, Sections 4.1 and 7.2). */
+.md-typeset .bac-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-strong);
+}
+
+.md-typeset .bac-kicker {
+  flex: none;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--kicker);
+}
+
+.md-typeset .bac-eyebrow + h1 {
+  margin-top: 0;
+}
+
+/* Status chips: shape, fill and word (Interface Design Guide, Sections 2.1 and 6). */
+.md-typeset .bac-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.1em 0.6em;
+  border: var(--border-w) solid color-mix(in srgb, var(--chip-line) 55%, transparent);
+  border-radius: var(--radius-pill);
+  background-color: var(--chip-tint);
+  color: var(--chip-ink);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  white-space: nowrap;
+  vertical-align: 0.1em;
+}
+
+.md-typeset .bac-chip__shape {
+  width: 0.7em;
+  height: 0.7em;
+  background-color: var(--chip-fill);
+}
+
+.bac-chip--nominal { --chip-fill: var(--bac-green); --chip-ink: var(--bac-green-ink); --chip-tint: var(--bac-green-tint); --chip-line: var(--bac-green); }
+.bac-chip--caution { --chip-fill: var(--bac-yellow); --chip-ink: var(--bac-yellow-ink); --chip-tint: var(--bac-yellow-tint); --chip-line: var(--bac-yellow); }
+.bac-chip--alarm { --chip-fill: var(--bac-red); --chip-ink: var(--bac-red-ink); --chip-tint: var(--bac-red-tint); --chip-line: var(--bac-red); }
+.bac-chip--info { --chip-fill: var(--bac-blue); --chip-ink: var(--bac-blue-ink); --chip-tint: var(--bac-blue-tint); --chip-line: var(--bac-blue); }
+.bac-chip--planned { --chip-fill: transparent; --chip-ink: var(--text-muted); --chip-tint: transparent; --chip-line: var(--chart-6); }
+
+.bac-chip--nominal .bac-chip__shape { border-radius: 50%; }
+.bac-chip--caution .bac-chip__shape { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.bac-chip--info .bac-chip__shape { transform: rotate(45deg) scale(0.8); }
+.bac-chip--planned { border-style: dashed; }
+.bac-chip--planned .bac-chip__shape { border-radius: 50%; border: 1.5px dashed var(--chart-6); box-sizing: border-box; }
+
+/* No shadows: depth comes from background steps and hairlines (Section 5.3). */
+.md-header,
+.md-header--shadow,
+.md-search__form,
+.md-search__output,
+.md-typeset .admonition,
+.md-typeset details,
+.md-typeset table:not([class]) {
+  box-shadow: none;
+}
+
+.md-search__form,
+.md-search__button {
+  background-color: var(--surface-sunken);
+  border-radius: var(--radius-pill);
+}
+
+/* Tables: a strong header rule, hairline rows, no outer border and no fills (Section 5.4). */
+.md-typeset table:not([class]) {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.md-typeset table:not([class]) th {
+  font-family: var(--font-mono);
+  font-size: inherit;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: var(--border-w-thick) solid var(--text-strong);
+}
+
+.md-typeset table:not([class]) td {
+  border-top: var(--border-w) solid var(--border);
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background: none;
+  box-shadow: none;
+}
+
+/* Callouts: a card with a hairline, information blue for the note (Sections 4 and 5.2). */
+.md-typeset .admonition,
+.md-typeset details {
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-card);
+  font-size: inherit;
+}
+
+/* Callout kinds map onto the states (Interface Design Guide, Section 6): info blue, green, BAC Yellow for
+   every warning – no second warning hue (Identity Guide, Section 4.1) – and alarm red. Text stays in the body color;
+   the title and icon take the state's ink. */
+.md-typeset :is(.note, .abstract, .info, .question, .example, .quote) { --callout-line: var(--bac-blue-ink); --callout-tint: var(--bac-blue-tint); --callout-ink: var(--bac-blue-ink); }
+.md-typeset :is(.tip, .success) { --callout-line: var(--bac-green-ink); --callout-tint: var(--bac-green-tint); --callout-ink: var(--bac-green-ink); }
+.md-typeset :is(.warning, .caution, .attention) { --callout-line: var(--bac-yellow); --callout-tint: var(--bac-yellow-tint); --callout-ink: var(--bac-yellow-ink); }
+.md-typeset :is(.danger, .error, .failure, .bug) { --callout-line: var(--bac-red-ink); --callout-tint: var(--bac-red-tint); --callout-ink: var(--bac-red-ink); }
+
+.md-typeset :is(.admonition, details)[class*=' '] {
+  border-color: var(--callout-line);
+  background-color: var(--callout-tint);
+}
+
+.md-typeset :is(.admonition, details) > :is(.admonition-title, summary) {
+  background-color: transparent;
+  color: var(--callout-ink, var(--text-strong));
+  font-weight: var(--fw-medium);
+}
+
+.md-typeset :is(.admonition, details) > :is(.admonition-title, summary)::before {
+  background-color: var(--callout-ink, var(--text-muted));
+}
+
+.md-typeset code {
+  border-radius: var(--radius-sm);
+}
+
+/* Header title: Nunito Sans 500, like every heading (Identity Guide, Section 2). */
+.md-header__topic:first-child {
+  font-weight: var(--fw-medium);
+}
+
+/* Icon buttons are transparent until hover (Interface Design Guide, Section 6). */
+.md-typeset .md-content__button {
+  background-color: transparent;
+}
+
+.md-typeset .md-content__button:hover {
+  background-color: var(--surface-hover);
+}
+
+/* Figures line up (Interface Design Guide, Section 5); identifiers in tables do not wrap (Section 7). */
+.md-typeset {
+  font-variant-numeric: tabular-nums;
+}
+
+.md-typeset table:not([class]) td code,
+.md-typeset .bac-nowrap {
+  white-space: nowrap;
+}
+
+/* List bullets as short muted dashes, as in the guides' documents (Identity Guide, Section 7.3). */
+.md-typeset ul > li {
+  list-style-type: '\2013\00a0\00a0';
+}
+
+.md-typeset ul > li::marker {
+  color: var(--text-muted);
+}
+
+/* bacBus signal names: the README colors them by type with inline styles, which here would read as states
+   (Interface Design Guide, Section 1). On this site they are neutral tags in mono. */
+.md-typeset table:not([class]) td span[style] {
+  padding: 0.1em 0.5em !important;
+  border: var(--border-w) solid var(--border) !important;
+  border-radius: var(--radius-pill) !important;
+  background-color: var(--surface-sunken) !important;
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  white-space: nowrap;
+}

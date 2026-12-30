@@ -1,0 +1,4 @@
+- Launch site: Min. 5 km distance from nearest runway
+- Max. 2kg payload
+- Use only helium
+- Personal liability insurance with 1M CHF coverage

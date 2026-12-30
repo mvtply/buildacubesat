@@ -1,0 +1,117 @@
+# The boards that have a page of their own on the docs site. Read by main.py.
+#
+# A board page shows the release summary of the board's newest revision. The summary is the file
+# releases/vXrX.md in the board's folder in bac-hardware; main.py finds the newest one at build
+# time, so a new release needs no change here. A new board needs an entry here, a page under
+# docs/reference/boards/ and a line in the navigation of mkdocs.yml.
+#
+#   page    file name of the page, without .md
+#   name    the board's name, without a version
+#   folder  the board's folder in bac-hardware
+#   tag     the board's release tag, without the revision
+
+[[boards]]
+page = "eps-main-board"
+name = "EPS Main Board"
+folder = "eps/main-board"
+tag = "eps-main-board"
+
+[[boards]]
+page = "eps-buck-module"
+name = "EPS Buck Module TPSM5D1806"
+folder = "eps/voltage-regulator-module/tpsm5d1806-buck-module"
+tag = "eps-buck-module-tpsm5d1806"
+
+[[boards]]
+page = "eps-charger-module"
+name = "EPS Charger Module BQ25306"
+folder = "eps/battery-charger-module/bq25306-charger-module"
+tag = "eps-charger-module-bq25306"
+
+[[boards]]
+page = "eps-battery-contact"
+name = "EPS Battery Contact PCB 18650 2S2P"
+folder = "eps/battery-contact/battery-contact-pcb-18650-2s2p"
+tag = "eps-battery-contact-18650-2s2p"
+
+[[boards]]
+page = "mcu-micromod-carrier"
+name = "MCU MicroMod Carrier Board Single"
+folder = "mcu/micromod-carrier-board-single"
+tag = "mcu-micromod-carrier-board-single"
+
+[[boards]]
+page = "mcu-micromod-f405"
+name = "MCU MicroMod Processor STM32F405"
+folder = "mcu/micromod-processor-stm32f405"
+tag = "mcu-micromod-processor-stm32f405"
+
+[[boards]]
+page = "mcu-micromod-u5a5"
+name = "MCU MicroMod Processor STM32U5A5"
+folder = "mcu/micromod-processor-stm32u5a5"
+tag = "mcu-micromod-processor-stm32u5a5"
+
+[[boards]]
+page = "rf-micromod-lr2021"
+name = "RF MicroMod Function LR2021"
+folder = "rf/micromod-function-lr2021"
+tag = "rf-micromod-function-lr2021"
+
+[[boards]]
+page = "rf-s-band-cross-patch"
+name = "RF S-Band Cross Patch Antenna"
+folder = "rf/antenna/s-band-cross-patch"
+# No release yet: status, revision and render come from here until releases/v1r1.md is in the folder
+status = "DEVELOPMENT"
+revision = "v1r1"
+subsystem = "RF"
+render = "https://codeberg.org/buildacubesat-project/bac-hardware/raw/branch/main/rf/antenna/s-band-cross-patch/docs/renders/assembly.webp"
+
+[[boards]]
+page = "sbc-cm5-carrier"
+name = "SBC CM5 Carrier Board"
+folder = "sbc/cm5-carrier-board"
+tag = "sbc-cm5-carrier-board"
+
+[[boards]]
+page = "network-ethernet-switch"
+name = "Network Ethernet Switch"
+folder = "network/ethernet-switch"
+tag = "network-ethernet-switch"
+
+[[boards]]
+page = "panel-pv-2u"
+name = "Panel PV 2U"
+folder = "panel/pv-2u"
+tag = "panel-pv-2u"
+
+[[boards]]
+page = "inhibit-deployment-switch"
+name = "Inhibit Deployment Switch PCB"
+folder = "inhibit/deployment-switch"
+tag = "inhibit-deployment-switch"
+
+[[boards]]
+page = "utils-breadboard"
+name = "Utility Breadboard PCB"
+folder = "utilities/breadboard"
+tag = "utils-breadboard"
+
+[[boards]]
+page = "utils-z-end-breadboard"
+name = "Utility Z-End Breadboard PCB"
+folder = "utilities/z-end-breadboard"
+tag = "utils-z-end-breadboard"
+
+[[boards]]
+page = "utils-micromod-breadboard"
+name = "Utility MicroMod Function Breadboard PCB"
+folder = "utilities/micromod-function-breadboard"
+tag = "utils-micromod-function-breadboard"
+
+[[boards]]
+page = "utils-swd-breakout"
+name = "Utility SWD Breakout"
+folder = "utilities/swd-breakout"
+tag = "utils-swd-breakout"

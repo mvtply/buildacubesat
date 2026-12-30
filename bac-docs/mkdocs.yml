@@ -1,0 +1,169 @@
+# Build a CubeSat – documentation site
+# Built with Zensical, which reads this file in the MkDocs format.
+# Build:  uv run zensical build --strict
+# Serve:  uv run zensical serve
+
+site_name: Build a CubeSat Docs
+site_description: Documentation for Build a CubeSat, the open-source CubeSat platform.
+site_url: https://docs.buildacubesat.space/
+repo_url: https://codeberg.org/buildacubesat-project/bac-docs
+repo_name: buildacubesat-project/bac-docs
+edit_uri: _edit/main/docs/
+copyright: >-
+  <a href="https://buildacubesat.space">Build a CubeSat</a> by nihil.space GmbH · Content licensed under
+  CC BY-SA 4.0 · <a href="https://buildacubesat.space/policies/legal-notice">Legal Notice</a>
+
+docs_dir: docs
+strict: true
+
+theme:
+  name: material
+  custom_dir: overrides       # the BAC symbol as an icon; partials: content (eyebrow), source-file (Lucide), copyright (one line); main.html: work-in-progress banner
+  language: en
+  font: false                 # fonts are self-hosted, see docs/stylesheets/fonts.css
+  icon:
+    logo: bac/symbol          # overrides/.icons/bac/symbol.svg, inlined so it takes the text color
+    repo: fontawesome/brands/git-alt
+    edit: lucide/pencil       # Lucide for the other icons (Identity Guide, Section 8)
+    view: lucide/eye
+    search: lucide/search
+    menu: lucide/menu
+    close: lucide/x
+    copy: lucide/copy
+    previous: lucide/arrow-left
+    next: lucide/arrow-right
+    top: lucide/arrow-up
+    admonition:               # the warning takes the caution triangle
+      note: lucide/info
+      info: lucide/info
+      tip: lucide/circle-check
+      success: lucide/circle-check
+      warning: lucide/triangle-alert
+      caution: lucide/triangle-alert
+      danger: lucide/octagon-alert
+      failure: lucide/octagon-alert
+  palette:                    # follows the system setting; the colors come from tokens.css
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - content.action.edit
+    - search.suggest
+    - toc.follow
+
+extra_css:
+  - stylesheets/fonts.css
+  - stylesheets/tokens.css
+  - stylesheets/material.css
+
+plugins:
+  - search
+  - macros:
+      module_name: main
+      on_undefined: strict
+      on_error_fail: true       # a failing macro stops the build
+  - git-revision-date-localized:
+      type: iso_date
+      fallback_to_build_date: true
+      enable_creation_date: false
+      strict: false
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+      title: On This Page
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.magiclink            # a bare URL becomes a link, as it does on Codeberg
+  - pymdownx.snippets:
+      # Text pulled in from the board folders of bac-hardware, which is checked out (or linked) at
+      # ext/bac-hardware. A file or section that is missing stops the build. The board pages pull
+      # from ext/boards, where main.py puts the newest release summary of each board.
+      base_path: [ext/bac-hardware, ext]
+      check_paths: true
+  - pymdownx.superfences
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - getting-started/index.md
+      - Learn About CubeSats: getting-started/learn.md
+      - Project Philosophy: getting-started/philosophy.md
+  - Architecture:
+      - architecture/index.md
+      - Node Classes: architecture/node-classes.md
+      - Rocinante: architecture/rocinante.md
+      - bacBus: architecture/bacbus.md
+      - Coordinate Frame: architecture/coordinate-frame.md
+      - Operating Modes: architecture/operating-modes.md
+      - Ground Segment: architecture/ground-segment.md
+  - Dev Kit:
+      - dev-kit/index.md
+      - In the Box: dev-kit/in-the-box.md
+      - Bring Your Own: dev-kit/bring-your-own.md
+      - Safety: dev-kit/safety.md
+      - Assembly: dev-kit/assembly.md
+      - Small Node: dev-kit/small-node.md
+      - Large Node: dev-kit/large-node.md
+      - First Telemetry: dev-kit/first-telemetry.md
+      - Software Releases and Updates: dev-kit/software-updates.md
+      - Next Steps: dev-kit/next-steps.md
+  - Reference:
+      - reference/index.md
+      - bacBus Pinout: reference/bacbus-pinout.md
+      - CSP Ports and Node IDs: reference/csp.md
+      - Hardware Index: reference/hardware.md
+      - Boards:
+          - reference/boards/index.md
+          - EPS Main Board: reference/boards/eps-main-board.md
+          - EPS Buck Module: reference/boards/eps-buck-module.md
+          - EPS Charger Module: reference/boards/eps-charger-module.md
+          - EPS Battery Contact PCB: reference/boards/eps-battery-contact.md
+          - MCU MicroMod Carrier: reference/boards/mcu-micromod-carrier.md
+          - MCU MicroMod Processor STM32F405: reference/boards/mcu-micromod-f405.md
+          - MCU MicroMod Processor STM32U5A5: reference/boards/mcu-micromod-u5a5.md
+          - RF MicroMod Function LR2021: reference/boards/rf-micromod-lr2021.md
+          - RF S-Band Cross Patch Antenna: reference/boards/rf-s-band-cross-patch.md
+          - SBC CM5 Carrier: reference/boards/sbc-cm5-carrier.md
+          - Network Ethernet Switch: reference/boards/network-ethernet-switch.md
+          - Panel PV 2U: reference/boards/panel-pv-2u.md
+          - Inhibit Deployment Switch PCB: reference/boards/inhibit-deployment-switch.md
+          - Utility Breadboard: reference/boards/utils-breadboard.md
+          - Utility Z-End Breadboard: reference/boards/utils-z-end-breadboard.md
+          - Utility MicroMod Function Breadboard: reference/boards/utils-micromod-breadboard.md
+          - Utility SWD Breakout: reference/boards/utils-swd-breakout.md
+      - Structure Parts and Fasteners: reference/structure.md
+      - Status Labels: reference/status-labels.md
+  - Troubleshooting: troubleshooting.md
+  - Contributing:
+      - contributing/index.md
+      - Repositories and Licensing: contributing/repositories.md
+      - Conventions: contributing/conventions.md
+      - Release Process: contributing/release-process.md
+      - Community: contributing/community.md
+  - Roadmap: roadmap.md
+  - Support the Project: support.md
+  - Glossary: glossary.md

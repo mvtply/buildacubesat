@@ -1,0 +1,25 @@
+## Build a CubeSat EPS v2
+
+- Open source (CERN OHL-S 2.0)
+- Modular architecture through 1" squared modules:
+    - 1x Voltage regulator module
+    - 1x Charger module
+- Battery pack topology: 2S2P default, 4S and 4P configurable
+- Extensive README: https://bac.page/eps-v2r3
+- Part of Dev Kit v1, comes with:
+    - 1x TPSM5D1806 Buck Module
+        - Input: 4.5V-15V
+        - Output 1: 5V up to 4A
+        - Output 2: 3.3V up to 4A
+    - 1x BQ25306 Charger Module
+        - Input:  4.1V-17V
+        - Charge: 3.4V-9V
+        - Intended for benchtop use
+        - Not optimal for solar charging, no MPPT
+- MCU: STM32F405 with TPS3813K33 watchdog (mode configurable)
+- USB-C PD via HUSB238 (V and I configurable)
+- 2x CAN FD via TCAN334
+- 3x INA219 power monitors
+- 1x TMP1075 temperature sensor
+- Zephyr based software in development
+- Intended for development, experimentation and learning – not qualified for flight!
